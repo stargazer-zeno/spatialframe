@@ -1,5 +1,8 @@
 """Single-GPU LoRA SFT. Semantic baseline works before evidence annotation.
 
+Usage: python -m mirrorframe.train --help. Reads training JSONL/images and writes
+a new run directory with adapter, configuration and metrics.
+
 Evidence/state SFT is refused without human-verified training records. Tool-policy
 SFT/GRPO remain gated future experiments, not aliases for this baseline trainer.
 """
@@ -35,13 +38,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="data/pilot_v1/gold_private.jsonl")
     parser.add_argument("--images", default="data/mirrorqa_dedup_v1/images")
-    parser.add_argument("--model", default="/home/ALLYOUNEED/Qwen3.5-4B")
+    parser.add_argument("--model", default=None, help="Model path; overrides SPATIALFRAME_MODEL_DIR and project cache")
     parser.add_argument("--out", required=True)
     parser.add_argument("--mode", choices=["semantic", "state"], default="semantic")
     parser.add_argument("--steps", type=int, default=3)
     parser.add_argument("--seed", type=int, default=20260920)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
     args = parser.parse_args()
+    if hasattr(args, "model"):
+        from .model_paths import resolve_model_path
+        args.model = str(resolve_model_path(args.model))
     if args.steps < 1:
         raise ValueError("steps must be positive")
     output = Path(args.out)

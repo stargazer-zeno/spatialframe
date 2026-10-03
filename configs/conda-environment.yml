@@ -1,0 +1,11 @@
+# Purpose: portable Python environment; CUDA PyTorch is installed separately.
+# Usage: conda env create -f configs/conda-environment.yml
+# Then activate spatialframe and follow docs/next_stage_server_guide.md.
+name: spatialframe
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - git

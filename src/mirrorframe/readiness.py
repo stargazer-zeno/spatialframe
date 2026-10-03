@@ -1,4 +1,8 @@
-"""Separate accepted project evidence from this machine's execution resources."""
+"""Separate accepted evidence from local resources.
+
+Usage: scripts/check_readiness.py calls check(root, model). Reads accepted manifests
+and local model/GPU status; returns a report without writing files.
+"""
 import json
 import subprocess
 from collections import Counter, defaultdict
@@ -7,6 +11,7 @@ from pathlib import Path
 from .annotations import index_unique
 from .assisted import validate_review
 from .io import read_jsonl, safe_image, sha256
+from .model_paths import resolve_model_path, model_files_present
 
 ACCEPTED = Path('data/annotations/assisted_reviewed_v1')
 PACKET = Path('data/annotations/assisted_pilot_v1/review_packet.jsonl')
@@ -91,8 +96,10 @@ def check(root='.', model=None, gpu=None):
             raw['valid'] = set(base) == set(rows) and all(not validate_review(r, base[sid]) for sid, r in rows.items())
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         raw['error'] = str(exc)
-    model_path = Path(model).expanduser() if model else None
-    model_files = bool(model_path and (model_path / 'config.json').is_file() and list(model_path.glob('*.safetensors')))
+    model_path = resolve_model_path(model)
+    if not model_path.is_absolute():
+        model_path = root / model_path
+    model_files = model_files_present(model_path)
     gpu = gpu_status() if gpu is None else gpu
     pending = []
     if not accepted['valid']: pending.append('Repair or restore accepted diagnostic data; see errors.')

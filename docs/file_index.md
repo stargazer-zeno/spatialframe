@@ -1,0 +1,88 @@
+# 文件介绍与目录索引
+
+用途：人工快速定位文件及其作用。使用方式：按路径查表；每次新增、移动、删除或改变文件职责时同一提交更新。手写代码/配置/文档逐项登记，数据与自动产物按目录分组，避免逐图维护。历史文件头按后续修改逐步补齐。
+
+## 手写文件
+
+| 路径 | 作用 | 使用方式／输入输出 | 状态 |
+|---|---|---|---|
+| [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs不随push上传 | 当前 |
+| [AGENTS.md](../AGENTS.md) | 执行、文件说明与跨服务器续接规则 | 会话启动读取；约束工作方式 | 当前 |
+| [README.md](../README.md) | 项目入口和快速安装 | 人工/Codex导航至指南与进度 | 当前 |
+| [configs/annotation-tools-tested.txt](../configs/annotation-tools-tested.txt) | RTMLib标注工具依赖快照 | 仅重跑标注工具时用于隔离环境 | 当前 |
+| [configs/conda-environment.yml](../configs/conda-environment.yml) | Python 3.10 Conda基础环境 | conda env create -f；输出spatialframe环境 | 当前 |
+| [configs/environment-tested.txt](../configs/environment-tested.txt) | 模型依赖版本快照 | 先装CUDA PyTorch再pip -r；供环境复现 | 当前 |
+| [configs/protocol_v1.json](../configs/protocol_v1.json) | 实验种子、预算与研究门槛 | 实验配置参考；当前诊断不等待未来门槛 | 当前 |
+| [docs/annotation_protocol.md](../docs/annotation_protocol.md) | 独立标注与辅助审核规范 | 标注/审核及来源判断时使用 | 当前 |
+| [docs/architecture.md](../docs/architecture.md) | 项目架构图 | 理解模块、数据流和Agent流程 | 当前 |
+| [docs/archive/implementation_plan_through_20261003.md](../docs/archive/implementation_plan_through_20261003.md) | 原研究路线及调整记录 | 历史对照；现行计划在docs根目录 | 归档 |
+| [docs/archive/progress_through_20261003.md](../docs/archive/progress_through_20261003.md) | 完整旧进度台账 | 按需复查历史命令/失败，不作为当前待办 | 归档 |
+| [docs/archive/reports/项目进展汇报_20260922.md](../docs/archive/reports/项目进展汇报_20260922.md) | 旧汇报与实验案例 | 历史阅读；配图在同目录assets | 归档 |
+| [docs/experiment_protocol.md](../docs/experiment_protocol.md) | 防泄漏、比较和研究结论规则 | 实验设计及评分时查阅 | 当前 |
+| [docs/file_index.md](../docs/file_index.md) | 本索引；手写文件逐项与批量数据分组介绍 | 新增/移动/删除文件时同一提交维护 | 当前 |
+| [docs/final_collection.md](../docs/final_collection.md) | 新源独立final采集方案 | 进入final阶段再使用 | 当前 |
+| [docs/implementation_plan.md](../docs/implementation_plan.md) | 当前任务与后续顺序 | 读取当前阶段，避免执行历史待办 | 当前 |
+| [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
+| [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | Conda、下载和诊断执行指南 | 首次迁移顺序执行；后续按任务阅读 | 当前 |
+| [docs/progress.md](../docs/progress.md) | 最新进度、资源依赖与下一动作 | 会话先读；阶段完成后更新 | 当前 |
+| [pyproject.toml](../pyproject.toml) | 包定义与依赖范围 | pip install -e .；生成可导入mirrorframe | 当前 |
+| [scripts/annotation/build_packet.py](../scripts/annotation/build_packet.py) | 合并机器候选与助手复核 | python脚本--help；工具运行→待人工审核包 | 当前 |
+| [scripts/annotation/check_browser.py](../scripts/annotation/check_browser.py) | 审核页浏览器交互验证 | 启动本地页面后运行；需要Playwright和浏览器依赖 | 当前 |
+| [scripts/annotation/download_grounding.py](../scripts/annotation/download_grounding.py) | 固定版本DINO权重下载 | python脚本--help；输出独立模型目录 | 当前 |
+| [scripts/annotation/render_review.py](../scripts/annotation/render_review.py) | 生成审核叠图联系表 | python脚本--help；审核包→图片，不新增证据 | 当前 |
+| [scripts/annotation/run_grounding.py](../scripts/annotation/run_grounding.py) | Grounding DINO候选框 | python脚本--help；图像→真实候选/失败记录 | 当前 |
+| [scripts/annotation/run_pose.py](../scripts/annotation/run_pose.py) | 真实姿态预标注 | 独立RTMLib环境运行--help；盲包→版本化工具运行 | 当前 |
+| [scripts/check_readiness.py](../scripts/check_readiness.py) | 本机资源与已接收数据检查 | python scripts/check_readiness.py --help；stdout或新JSON报告 | 当前 |
+| [scripts/download_model.py](../scripts/download_model.py) | 官方Qwen3.5-4B固定版本下载入口 | python scripts/download_model.py --help；输出模型/manifest | 当前 |
+| [scripts/near_candidates.py](../scripts/near_candidates.py) | 近重复图片候选筛查 | python scripts/near_candidates.py --help；生成候选清单 | 当前 |
+| [src/mirrorframe/__init__.py](../src/mirrorframe/__init__.py) | Python包入口 | 供import mirrorframe；无CLI | 当前 |
+| [src/mirrorframe/agent.py](../src/mirrorframe/agent.py) | 类型化Agent和工具调用循环 | 由CLI调用；问题/图像→状态、观察和回答 | 当前 |
+| [src/mirrorframe/annotation_ui.py](../src/mirrorframe/annotation_ui.py) | 原独立盲标页面生成 | 由CLI annotation-ui调用；盲包→HTML | 当前 |
+| [src/mirrorframe/annotations.py](../src/mirrorframe/annotations.py) | 独立标注校验、裁决与配对 | 由CLI/assisted调用；标注→校验和问题对 | 当前 |
+| [src/mirrorframe/assisted.py](../src/mirrorframe/assisted.py) | 辅助审核校验及配对导出 | python -m mirrorframe.assisted --help；机器包/审核→报告/派对 | 当前 |
+| [src/mirrorframe/assisted_ui.py](../src/mirrorframe/assisted_ui.py) | 辅助审核页面生成 | 由assisted ui调用；预填包→HTML | 当前 |
+| [src/mirrorframe/cli.py](../src/mirrorframe/cli.py) | 数据/旧推理/评分命令入口 | python -m mirrorframe.cli --help；旧infer需要options | 当前 |
+| [src/mirrorframe/data.py](../src/mirrorframe/data.py) | 数据审计及分层试点抽样 | 由CLI audit/pilot调用；原数据→审计/试点 | 当前 |
+| [src/mirrorframe/diagnostics.py](../src/mirrorframe/diagnostics.py) | 运行成本与证据指标汇总 | 由评分调用；真实记录→诊断统计 | 当前 |
+| [src/mirrorframe/evaluate.py](../src/mirrorframe/evaluate.py) | 单题/配对评分与bootstrap | 由CLI调用；gold+预测→指标，不改变预测 | 当前 |
+| [src/mirrorframe/geometry.py](../src/mirrorframe/geometry.py) | 框、IoU与画面关系计算 | 数据/工具/评分模块调用；坐标→几何结果 | 当前 |
+| [src/mirrorframe/io.py](../src/mirrorframe/io.py) | JSON/JSONL、安全图像路径、SHA256 | 各模块调用；文件读写及校验 | 当前 |
+| [src/mirrorframe/model.py](../src/mirrorframe/model.py) | 本地HF推理与语义提示 | 由CLI/Agent调用；图像+提示→原始输出/成本 | 当前 |
+| [src/mirrorframe/model_download.py](../src/mirrorframe/model_download.py) | 锁定revision、缓存复用及下载状态 | 由download_model脚本调用；Hub→快照/manifest | 当前 |
+| [src/mirrorframe/model_paths.py](../src/mirrorframe/model_paths.py) | 统一模型路径与下载完成筛查 | 由CLI/train/readiness调用；参数/环境→路径 | 当前 |
+| [src/mirrorframe/provenance.py](../src/mirrorframe/provenance.py) | 源码和环境/权重元数据快照 | 推理/训练运行调用；输出来源记录 | 当前 |
+| [src/mirrorframe/readiness.py](../src/mirrorframe/readiness.py) | 区分历史完成和本机就绪 | 由check_readiness脚本调用；文件/GPU→检查报告 | 当前 |
+| [src/mirrorframe/relations.py](../src/mirrorframe/relations.py) | 类型化关系推导 | 由Agent调用；状态→目标参考系关系 | 当前 |
+| [src/mirrorframe/semantics.py](../src/mirrorframe/semantics.py) | 语义规范化与选项投影 | 推理/评分调用；语义/选项→规范答案 | 当前 |
+| [src/mirrorframe/tools.py](../src/mirrorframe/tools.py) | 真实裁剪、定位接口、观察渲染 | 由Agent调用；图像/参数→工具观察 | 当前 |
+| [src/mirrorframe/train.py](../src/mirrorframe/train.py) | LoRA语义/正式证据状态SFT | python -m mirrorframe.train --help；训练数据→新adapter运行 | 当前 |
+| [tests/test_annotations.py](../tests/test_annotations.py) | 独立标注和页面测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
+| [tests/test_assisted.py](../tests/test_assisted.py) | 辅助审核来源和导出测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
+| [tests/test_core.py](../tests/test_core.py) | 核心语义、工具、评分与训练门槛测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
+| [tests/test_model_setup.py](../tests/test_model_setup.py) | 固定版本下载重试及模型路径测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
+| [tests/test_readiness.py](../tests/test_readiness.py) | 迁移资源/数据状态测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
+
+## 批量数据、生成产物与本机文件
+
+| 路径 | 作用、生成方式与使用方法 | 状态／同步方式 |
+|---|---|---|
+| `data/mirrorqa_dedup_v1/` | 原图、原始VQA划分、去重记录；训练/审计读取，不改写 | 原始数据，Git保留 |
+| `idea/` | 原始构想文件；历史设计参考，不修改 | 原始材料，Git保留 |
+| `data/pilot_v1/` | selection、盲包、gold_private和抽样元数据；由data.make_pilot生成；gold只供训练/评分 | 当前试点，Git保留 |
+| `data/annotations/assisted_pilot_v1/` | 待审核包、摘要、助手visual_review/overrides；build_packet生成；submissions子目录另见下行 | 当前预标注来源，Git保留 |
+| `data/annotations/assisted_reviewed_v1/` | manifest哈希、review_report校验、pairs问题对及排除报告；assisted校验/导出生成 | 当前已接收开发标签，Git保留 |
+| `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
+| `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
+| `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
+| `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
+| `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
+| `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |
+| `artifacts/environment.json`、`verification.json`、`readiness.json` | 旧环境/测试/就绪快照；复查历史，不代表当前机器 | 历史证据，Git保留 |
+| `artifacts/runs/`、`artifacts/tool_views/` | 推理/训练/工具的完整真实运行记录与视图；新ID保存，不覆盖 | 本机保存、必要时单独迁移，Git忽略 |
+| `artifacts/model_cache/` | 自动下载模型、Hub缓存和.spatialframe-download.json状态清单 | 可重下载；Git忽略 |
+| `docs/archive/reports/assets/` | 旧汇报引用的两张实验图片，随汇报一起归档 | 历史证据，Git保留 |
+| `temp/` | 用户原始备份及截图；不自动删除 | 本机保存，Git忽略 |
+| `.venv/`、`.venv-annotation/`、Conda环境 | Python运行环境；不复制旧环境到新服务器 | 本机重建，Git不管理 |
+| `__pycache__/`、`*.pyc`、`*.egg-info/`、`build/` | Python或打包自动生成；必要时可重建；不删除在用环境 | 缓存，Git忽略 |
+
+严格JSON/JSONL/CSV和二进制文件不加入注释行；说明维护在本表、manifest或生成器文件头。新增批次在本表登记目录和来源，不逐条列出记录。

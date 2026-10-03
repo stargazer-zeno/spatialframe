@@ -1,109 +1,66 @@
 # 跨服务器持续推进与下一阶段执行指南
 
-本指南与根目录 `AGENTS.md` 一起作为每次 Codex 会话的续接入口。当前已接收120条人工审核，92对有效问题：60对train、32对dev。下一阶段为**配对基线与感知瓶颈诊断**。本次迁移不启动训练，不重做已完成标注。
+用途：新服务器用Conda重建环境、自动下载模型并由Codex续接任务。使用方式：首次迁移按第1–2节操作，后续只执行当前任务涉及的步骤；本指南命令从仓库根目录运行。
 
-## 1. 资源与同步边界
+当前已接收120条人工审核，92对有效问题（60对train、32对dev）；下一阶段为配对基线与感知瓶颈诊断，不重做标注、不立即启动训练。
 
-| 资源 | 下一阶段用途与要求 | 同步方式 |
-|---|---|---|
-| 项目代码、原图、审核派生数据 | 数据校验、诊断实现与评分 | GitHub，保留目录结构 |
-| CPU、内存、磁盘 | CPU校验、报告；建议32GB内存、40GB可用磁盘，属规划预算而非最低实测要求 | 新服务器准备 |
-| 单张GPU | 本地Qwen3.5-4B推理；参考已验证A100 40GB，其他型号须先做兼容性和显存smoke | 查询本机空闲资源 |
-| 模型完整目录 | 旧路径 `/home/ALLYOUNEED/Qwen3.5-4B`，实测约8.8GB；含权重、配置、tokenizer和processor文件 | 单独复制并校验，不随Git迁移 |
-| 原始审核JSONL | 可选：重跑完整120条审核校验时需要；使用已接收92对数据不依赖它 | 单独复制，核对manifest中的SHA256 |
-| 旧实验运行目录 | 可选：复查历史实验所需，缺失不抹除历史完成状态 | 单独归档/复制并核对校验清单 |
-| 自动标注工具环境与权重 | 本阶段不重跑标注，无需先装；后续新增标注才需要 | 按工具脚本和依赖快照重建 |
-
-`.venv`、`artifacts/runs/`、`artifacts/tool_views/`、原始提交目录、`temp/`及私有final不随Git迁移。不要复制旧虚拟环境作为新机运行环境。Git中的 `artifacts/readiness.json` 是旧机历史快照，不能用来判断新机GPU/模型就绪。
-
-## 2. 同步与环境安装（现有可执行步骤）
-
-新目录：
+## 1. 克隆和Conda环境
 
 ```bash
 git clone https://github.com/stargazer-zeno/spatialframe.git
 cd spatialframe
-git status --short --branch
-git log -1 --oneline
+conda env create -f configs/conda-environment.yml
+conda activate spatialframe
 ```
 
-已有目录先检查工作区并保存本地工作，再执行 `git fetch origin` 和 `git pull --ff-only`。若分叉，先检查双方提交并保留工作，禁止强推或reset清理。默认同一任务只在一台服务器运行；交接后旧机不继续推进同一任务。
+默认环境名spatialframe，Python 3.10；已有同名环境先查看，不删除或强制重建。Conda管理Python/pip，模型依赖由pip安装。已有仓库先保存本地工作，再fetch并按可快进方式更新。没有Conda时先安装适合本机架构的Miniconda/Miniforge，不改动其他用户环境。
 
-下面命令从项目根目录执行。先确认Python 3.10可用，再创建独立环境：
+先运行 `nvidia-smi` 确认驱动。旧机实测torch 2.5.1+cu121；驱动支持此wheel时：
 
 ```bash
-python3.10 -m venv .venv
-.venv/bin/python -m pip install --upgrade pip
-nvidia-smi
+python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+python -m pip install -r configs/environment-tested.txt
+python -m pip install -e .
+python -m pip check
+python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())'
 ```
 
-先安装与目标驱动兼容的PyTorch。旧机实测为 `torch==2.5.1+cu121`；若新机支持同一CUDA wheel，可执行：
+依赖快照保留固定Transformers提交。若目标驱动不支持该wheel，安装兼容的PyTorch并记录实际环境；不要反复安装或静默升级其他模型依赖。模型环境和后续RTMLib自动标注环境分开，本阶段无需安装标注工具。无人交互可将命令中的 `python` 替换为 `conda run -n spatialframe python`。旧机`.venv`仍可用于维护，不需要在旧机重装Conda环境。
+
+## 2. 自动下载模型与资源准备
 
 ```bash
-.venv/bin/python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
-.venv/bin/python -m pip install -r configs/environment-tested.txt
-.venv/bin/python -m pip install -e .
-.venv/bin/python -m pip check
-.venv/bin/python -m unittest discover -s tests -v
+python scripts/download_model.py
+python scripts/check_readiness.py
 ```
 
-依赖快照不是跨CUDA平台锁文件。需要更换PyTorch时记录原因与完整环境，不静默升级模型栈；Transformers沿用快照中固定commit。若安装失败，保存报错并解决环境兼容性，不把测试替换为模拟推理。
+下载默认使用官方 `Qwen/Qwen3.5-4B`，输出到Git忽略的 `artifacts/model_cache/Qwen3.5-4B/`。首次解析main为固定commit，写入 `.spatialframe-download.json` 后开始下载；网络中断后重复同一命令即可复用缓存和原commit。失败目录不会被就绪检查认定为已完成。下载完成记录文件大小与SHA256；重复调用只检查文件存在和大小，不反复读取全量权重做哈希。
 
-检查本机CUDA：
-
-```bash
-.venv/bin/python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())'
-nvidia-smi --query-gpu=index,name,memory.free,utilization.gpu --format=csv
-```
-
-### 单独转移模型和可选原始提交
-
-在旧机生成模型校验清单（这不是模型下载）：
-
-```bash
-.venv/bin/python - <<'PY'
-from pathlib import Path
-from mirrorframe.io import sha256, write_json
-root = Path('/home/ALLYOUNEED/Qwen3.5-4B')
-write_json('/tmp/spatialframe-model-sha256.json', {
-    str(p.relative_to(root)): sha256(p) for p in sorted(root.rglob('*')) if p.is_file()
-})
-PY
-```
-
-以下是**需要替换主机和目录的传输模板**，可在新机执行：
-
-```bash
-rsync -aL --partial OLD_USER@OLD_HOST:/home/ALLYOUNEED/Qwen3.5-4B/ /NEW_MODEL_DIR/
-rsync -a OLD_USER@OLD_HOST:/tmp/spatialframe-model-sha256.json /NEW_MANIFEST_PATH.json
-mkdir -p data/annotations/assisted_pilot_v1/submissions
-rsync -a OLD_USER@OLD_HOST:/home/pengxingchen/spatialframe/data/annotations/assisted_pilot_v1/submissions/001_assisted_v1_a0b4a3a9dc79971e.jsonl data/annotations/assisted_pilot_v1/submissions/
-```
-
-模型目录复制时使用 `-L` 展开可能存在的缓存符号链接。没有旧机SSH通道时使用等效文件传输方式，保持完整文件并用同一清单校验。不要把SSH凭据写进仓库。
-
-在新机设置实际路径并验证所有模型文件：
+可指定位置或revision：
 
 ```bash
 export SPATIALFRAME_MODEL_DIR=/actual/path/to/Qwen3.5-4B
-export SPATIALFRAME_MODEL_MANIFEST=/actual/path/to/spatialframe-model-sha256.json
-.venv/bin/python - <<'PY'
-import json, os
-from pathlib import Path
-from mirrorframe.io import sha256
-root = Path(os.environ['SPATIALFRAME_MODEL_DIR'])
-manifest = json.loads(Path(os.environ['SPATIALFRAME_MODEL_MANIFEST']).read_text())
-assert manifest, 'empty model manifest'
-for name, digest in manifest.items():
-    assert sha256(root / name) == digest, name
-print('Model transfer checksums verified:', len(manifest))
-PY
-.venv/bin/python scripts/check_readiness.py --model "$SPATIALFRAME_MODEL_DIR"
+python scripts/download_model.py --out "$SPATIALFRAME_MODEL_DIR"
+# 指定固定revision时：--revision <commit>；不同版本使用新的输出目录。
+python scripts/check_readiness.py --model "$SPATIALFRAME_MODEL_DIR"
 ```
 
-就绪检查默认只输出，不写仓库。可用 `--out /tmp/readiness-new-host-001.json` 保存新报告；已有输出不会覆盖。`cpu_diagnostic_preparation_ready` 代表已接收数据可用于CPU工作；`inference_resource_candidate_ready` 仅表示本地存在模型配置/权重和保守筛选出的GPU候选，仍需真实加载、tokenizer/processor、CUDA及模型smoke。筛选阈值为空闲显存至少24000MiB且利用率不超过5%，不是最低显存承诺或GPU预约；启动前再检查进程与占用，仅用一张空闲卡。
+推理、训练和就绪检查统一优先级：`--model` > `SPATIALFRAME_MODEL_DIR` > 默认项目缓存目录；下载脚本对应选项为 `--out`。目录必须由本脚本管理或为空，不覆盖既有未知模型目录。首次下载的模型不假定与旧机权重相同：新运行记录真实commit，同一轮四组使用同一快照，无需等待旧机逐字节比对。官方访问失败时保存失败原因并重试；不静默切换模型、镜像或revision。
 
-原始审核文件期望SHA256：`112c20760b4874f07826f31a3bf35e5c6b5e24bff17e744208e252c9fca50675`。恢复后就绪检查会重验其哈希及120条确认快照；未恢复时显示原始提交复验不可用，不要求用户重新标注。
+| 资源 | 当前阶段要求 | 是否随Git同步 |
+|---|---|---|
+| 代码、原图、审核派对、文档 | 保留仓库目录结构 | 是 |
+| GPU | 一张空闲卡；参考已验证A100 40GB，其他卡先做一次smoke | 否 |
+| 内存/磁盘 | 建议32GB内存、40GB可用磁盘，是规划预算 | 否 |
+| 模型 | 旧目录约8.8GB，新机默认自动下载，下载缓存可能额外占空间 | 否 |
+| 原始审核提交 | 仅重做完整120条提交复验时需要 | 否 |
+| 完整旧运行目录 | 仅复查对应历史实验时需要 | 否 |
+
+CPU可先实现诊断入口、校验和报告；GPU只在真实推理前检查。不抢占他人卡，不因旧运行目录缺失推翻历史完成状态。就绪检查默认stdout只读；`--out <新路径>`才保存本机报告，仓库已有readiness是历史快照。GPU候选筛选为至少24000MiB空闲且利用率≤5%，只是保守建议，不是最低显存要求或预约。真实加载仍需兼容性smoke。
+
+已接收92对数据可直接用于开发；可选恢复原始审核文件时，将其复制到manifest指定的submissions路径，SHA256应为 `112c20760b4874f07826f31a3bf35e5c6b5e24bff17e744208e252c9fca50675`。旧机模型复制也可作为备用方式，但必须完整复制并记录来源，不能冒充已下载的官方commit。私有提交、完整runs、模型、环境均不因Git push而备份。
+
+官方参考：[Conda环境创建](https://docs.conda.io/projects/conda/en/stable/commands/env/create.html)、[Hub下载及revision](https://huggingface.co/docs/huggingface_hub/en/guides/download)、[模型仓库](https://huggingface.co/Qwen/Qwen3.5-4B)。
 
 ## 3. 下一阶段实施任务（尚未实现，不要直接启动旧infer）
 
@@ -130,6 +87,6 @@ PY
 
 ## 5. 新服务器Codex启动消息
 
-> 阅读AGENTS.md、迁移指南和最新进度，检查Git状态及本机资源，继续完成“32对开发集配对基线与感知瓶颈诊断”。按指南实现缺失入口，自动完成可执行工作、测试、报告和核验页，阶段完成后同步GitHub。我只做最终结果核验。缺少GPU时先完成CPU侧工作并记录依赖；不要重做已接收标注，不要扩大到训练或独立final。
+> 阅读AGENTS.md、迁移指南和最新进度，检查Git状态及本机资源（默认Conda与自动下载模型），继续完成“32对开发集配对基线与感知瓶颈诊断”。按指南实现缺失入口，自动完成可执行工作、测试、报告和核验页，阶段完成后同步GitHub。我只做最终结果核验。缺少GPU时先完成CPU侧工作并记录依赖；不要重做已接收标注，不要扩大到训练或独立final。
 
 这段消息用于启动当前会话；规则和交接文档负责保存上下文，不会自动在无人启动的服务器上创建常驻任务。跨会话继续时仍先检查最新进度，避免重复实验。

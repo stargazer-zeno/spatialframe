@@ -1,4 +1,8 @@
-"""Read-only by default; use --out to save this machine's readiness report."""
+"""Read-only readiness inspection of accepted data and local resources.
+
+Usage: python scripts/check_readiness.py [--model PATH] [--out NEW_REPORT.json]
+Reads project manifests and model/GPU status; prints JSON. --out optionally saves.
+"""
 import argparse
 import json
 from mirrorframe.io import write_json
@@ -8,7 +12,7 @@ from mirrorframe.readiness import check
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', default='.')
-    parser.add_argument('--model', help='Local model path on this machine')
+    parser.add_argument('--model', help='Model path; defaults to SPATIALFRAME_MODEL_DIR or project cache')
     parser.add_argument('--out', help='Optional report path; existing files are not overwritten')
     args = parser.parse_args()
     if args.out:

@@ -1,3 +1,8 @@
+"""Project CLI for data, annotation, inference and scoring.
+
+Usage: python -m mirrorframe.cli --help; each subcommand documents its I/O.
+Model paths resolve via --model, SPATIALFRAME_MODEL_DIR, then project cache.
+"""
 import argparse
 import json
 import platform
@@ -37,7 +42,7 @@ def main():
     p = sub.add_parser("infer")
     p.add_argument("--input", default="data/pilot_v1/gold_private.jsonl")
     p.add_argument("--images", default="data/mirrorqa_dedup_v1/images")
-    p.add_argument("--model", default="/home/ALLYOUNEED/Qwen3.5-4B")
+    p.add_argument("--model", default=None, help="Model path; overrides SPATIALFRAME_MODEL_DIR and project cache")
     p.add_argument("--out", required=True)
     p.add_argument("--limit", type=int, default=0)
     p.add_argument("--split", choices=["train", "dev"])
@@ -45,6 +50,9 @@ def main():
     p.add_argument("--max-new-tokens", type=int, default=256)
     p.add_argument("--adapter")
     args = parser.parse_args()
+    if hasattr(args, "model"):
+        from .model_paths import resolve_model_path
+        args.model = str(resolve_model_path(args.model))
     if args.command == "audit":
         from .data import audit
         result = audit(args.data, args.out)
