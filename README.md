@@ -7,6 +7,8 @@
 
 ## 从这里开始
 
+- [跨服务器续接与下一阶段指南](docs/next_stage_server_guide.md)：新服务器安装、资源迁移、Codex续接指令和诊断验收。
+
 - [实施计划](docs/implementation_plan.md)：研究问题、阶段门槛、12–16 周路线。
 - [执行台账](docs/progress.md)：已完成、当前证据、下一步。
 - [标注规范](docs/annotation_protocol.md)：当前机器辅助审核路线，以及独立标注与裁决要求。
@@ -101,3 +103,11 @@ CUDA_VISIBLE_DEVICES=3 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 审核编号001的120条记录全部通过来源、确认快照与坐标校验。派生数据在 `data/annotations/assisted_reviewed_v1/`：`manifest.json` 记录来源SHA256和统计，`review_report.json` 为逐条校验，`pairs.jsonl` 为92对/184题，`pairs.jsonl.report.json` 记录28条未导出的原因。原始备份和提交归档仅保存在本机（Git忽略），新机器若需重跑完整审核，请从备份恢复manifest指定的submission文件并核对SHA256；已导出问题对带机器/人工来源。
 
 后续开发默认沿用本地自动预标注→助手监督→用户最终审核。下一会话先阅读执行台账和协议，在现有32对dev上建立单题/配对基线及无侧别框点诊断；训练集为60对。所有模型输入须排除派生文件中的答案、身份标签、人工记录及机器来源信息。辅助标签不等同于独立证据，当前正式状态训练门槛仍未满足。
+
+跨服务器工作规则见根目录 `AGENTS.md`。就绪检查现在默认只读：
+
+```bash
+.venv/bin/python scripts/check_readiness.py --model /actual/path/to/Qwen3.5-4B
+```
+
+使用 `--out <新文件路径>` 才保存本机报告；Git中的旧 `artifacts/readiness.json` 保留为历史快照。缺少本机原始审核提交或旧实验目录不会撤销项目已完成状态；正式推理仍需模型、空闲GPU及诊断入口smoke通过。

@@ -2,6 +2,8 @@
 
 更新：2026-10-03。**P0完成；机器辅助试点120条人工审核全部校验通过，导出92对问题（60对train、32对dev）。当前下一步为配对基线与感知瓶颈诊断；P2–P5未完成。**
 
+跨服务器续接规则与迁移指南已完成，见 `AGENTS.md` 和 `docs/next_stage_server_guide.md`。下一服务器先恢复模型/环境，再实现诊断入口并运行32对开发集；本机GPU繁忙，未启动本轮模型实验。
+
 当前默认开发路线为自动预标注、助手监督、用户最终审核。最新来源和统计见 `data/annotations/assisted_reviewed_v1/manifest.json`，执行顺序见本文末尾。下列2026-09-20记录保留为历史，不再将双人从零标注作为辅助开发分支的前置依赖。
 
 ## 2026-09-20历史记录
@@ -128,3 +130,17 @@ FONTCONFIG_FILE=/tmp/spatialframe-fonts.conf LD_LIBRARY_PATH=/tmp/spatialframe-b
 本轮不启动训练或新增GPU实验。仓库同步已获用户明确授权；提交包含本次审核派生数据、此前自动标注工具/页面与测试、协议和进度。
 
 验证：`.venv/bin/python -m unittest discover -s tests -v`，19项全部通过；`.venv/bin/python scripts/check_readiness.py` 返回120条有效审核、无当前人工输入等待。`git fetch origin` 后提交前领先/落后0/0。
+
+## 2026-10-03：跨服务器持续执行交接
+
+用户授权通过GitHub跨服务器续接，由Codex自动推进已授权阶段，用户只做最终核验。已扩展AGENTS规则（会话读取顺序、单任务单服务器、路径可移植、运行ID、保存中断、提交推送和交接责任），新增 `docs/next_stage_server_guide.md`，README提供入口。指南区分现有命令和待实现诊断入口，列明模型/原始审核/完整运行等非Git产物的传输与校验；不把Git push当作这些文件的备份。
+
+本轮源码基点 `911d9ed97e9764ceea5bb0cbd285382ae204fe23`，分支main，主机gpu-8xa100。未创建实验run，未使用GPU。就绪检查重构到 `mirrorframe.readiness`：历史完成记录、已接收数据验证、原始提交复验、本机资源分别报告；默认stdout只读，显式--out保存且拒绝覆盖。为已接收manifest增加派对数据和审核报告SHA256，未修改任何人工记录或配对标签。通过哈希、ID覆盖、92对完整性、60/32划分、source_group隔离和图像存在性检查；历史readiness快照保留。
+
+验证命令：`.venv/bin/python -m unittest discover -s tests -v`；`.venv/bin/python scripts/check_readiness.py --model /home/ALLYOUNEED/Qwen3.5-4B`；`git diff --check`。新增迁移无私有提交/旧运行、缺模型、忙GPU、哈希不符、源组跨划分、GPU工具缺失测试。实机检查：派对数据有效、原始审核复验通过、CPU准备就绪；8卡均仅余2776MiB且利用率95–100%，无空闲推理候选。缺GPU是资源依赖，未要求重新人工标注。
+
+待迁移：模型完整目录约8.8GB（仍在旧机 `/home/ALLYOUNEED/Qwen3.5-4B`，尚未转移）；可选原始审核归档见accepted manifest（仍在本机，尚未转移）；旧完整实验同样未转移。模型内容哈希清单尚未生成，指南提供生成/验证命令；不得将未实做的传输或校验写为完成。下一服务器执行克隆/环境安装/模型复制校验/只读就绪检查；随后按指南完成四组基线诊断入口、smoke、64题×4组推理与结果核验包。CPU侧实现可以先行，诊断阶段尚未完成，不启动训练/扩标/final。
+
+本轮将以上代码、测试、哈希清单与文档一起提交推送main；远程同步以最终Git引用核验为准。后续每次交接记录真实提交及未同步产物。
+
+最终验证：24项单元/集成测试全部通过，`git diff --check`无错误；提交前fetch确认本地与origin/main领先/落后0/0。
