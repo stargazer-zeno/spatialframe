@@ -1,0 +1,48 @@
+{
+  "checked_utc": "2026-09-20T15:31:51Z",
+  "unit_integration_tests": {
+    "command": ".venv/bin/python -m unittest discover -s tests -v",
+    "passed": 12,
+    "failed": 0,
+    "files_sha256": {
+      "test_annotations.py": "8a047db03fa2b061d40cc591b707e276da1047ae64d1e878c55a98140f06b531",
+      "test_core.py": "f17cd05b026ad7d9500b2c0c4312c825dc534bb779ce23e2786583803ed82855"
+    }
+  },
+  "annotation_javascript_syntax": "passed node --check",
+  "annotation_browser_interactive_test": "not performed",
+  "data_audit": "passed 5470 images",
+  "pilot": {
+    "train": 80,
+    "dev": 40,
+    "gold_in_blind_packet": false
+  },
+  "gpu_model_smoke": "passed inference, 3-step LoRA, adapter save/reload",
+  "agent_policy_smoke": "two schema failures; not a trained policy",
+  "source_sha256": {
+    "cli.py": "37c8d879ee1ae75bd376e8017fbd8df630acff2220a9145a00851c1bd4e7cb43",
+    "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+    "annotation_ui.py": "617d2946f30db40c6801cf52dea75410a877c1bb02a67935c0cde815a80ff8f0",
+    "evaluate.py": "a528b070bdb892156892caf52c2f40892edbb299d6e227412ee9115abdf18013",
+    "tools.py": "a5901cf224905c1c118adee1fada1349ec5ade630d038d5d5f8f4f5bd5771903",
+    "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+    "provenance.py": "9a0ba78116df6ce2363f2bfd209cefa4d991454473f36de10d21176083504e01",
+    "train.py": "f19cd14b56ddcde299418171ee3b7e48ba72ed84da95b78e1eb637a361b85c98",
+    "agent.py": "14a60034a4ca69e468d1e4c32788e2da48b9f508275e9986311893f1f6cc8220",
+    "semantics.py": "01275bd4e020d1a73fdbd76a7080d39c2bd3c588931b8ef429d34cd1bef72495",
+    "__init__.py": "90a2aeacd26de016f384e16c73cbd71c79df06a97da051799c30bcd2cd81769a",
+    "relations.py": "5c00abd8bae3903e01197f23fde80ff0aa446ab3db85b3ccd3d25262a9e00d1a",
+    "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+    "data.py": "262b7b6dfe34cccc3a4c5b792e0dc52921095a92679dc6b3f7e925ed48efbea4",
+    "annotations.py": "b8bfbc47a29bf91681793dc9d393546697650f82a1c5798579f04c563746afbd",
+    "diagnostics.py": "d3426293e170bd8c3c0a21cb12ee6d8d5bcb67ad8ef7d594430d1240698f99f9"
+  },
+  "limitations": [
+    "Independent human annotations absent",
+    "Pose locator not configured/calibrated",
+    "No tool-policy SFT or GRPO yet",
+    "No independent final dataset",
+    "Near-duplicate hash screening is not exhaustive",
+    "Original model runtime logs exclude image preprocessing from latency; latest source records both total and generation time"
+  ]
+}

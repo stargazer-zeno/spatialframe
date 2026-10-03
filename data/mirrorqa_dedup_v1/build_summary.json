@@ -1,0 +1,54 @@
+{
+  "version": "mirrorqa_dedup_v1",
+  "source_rows": 5549,
+  "retained": 5470,
+  "removed": 79,
+  "seed": 20260919,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.1,
+    "test": 0.2
+  },
+  "policy": "One lexicographically smallest filename per audited exact+near connected component; do not inspect gold when choosing representative.",
+  "gold_review": "User reports manual gold review passed; not independently re-annotated by Codex.",
+  "near_policy": "User authorized deduplication using all previously detected candidates, not a claim of manual pair confirmation.",
+  "counts": {
+    "train": 3828,
+    "test": 1095,
+    "val": 547
+  },
+  "families": {
+    "train": {
+      "animal2": 364,
+      "animal4": 936,
+      "human2": 2528
+    },
+    "val": {
+      "animal2": 52,
+      "animal4": 134,
+      "human2": 361
+    },
+    "test": {
+      "animal2": 104,
+      "animal4": 268,
+      "human2": 723
+    }
+  },
+  "audit_input_sha256": {
+    "mirrorqa_images.csv": "249d03b74a64bac1241df7a8ce09a9564eeb5e7438a2c16b1d48d5fdbd1058ee",
+    "mirrorqa_near_candidates.csv": "02c649361c3425a318ec309490d0fd1721c243a696a8551a73f4cffd3ef3f896",
+    "mirrorqa_audit.json": "33c030eb32e0a255b53d30b6e032ce6574eb476e4e80642e8bf25cb3d88365b3"
+  },
+  "source_jsonl_sha256": {
+    "train": "2706171de76cd63cb0ae41592e004c460f2b1ca02033a0e40c3fac93de24c409",
+    "val": "7e7f3438808d035e248d5f65d9b164083530ff855b5a7910d720d0a122a7d70c",
+    "test": "f1e84d6170958ea16f76cb16e54ec2e6349261b498132c886fdc53a6811cd004",
+    "all": "2811c2412cc3b170f75179a085e84abac493b0060dfae6f9605300cf1bbe7686"
+  },
+  "output_jsonl_sha256": {
+    "train.jsonl": "d502d95a81a6ab05950ac6a885c0c09811a0fb602dfc21a187606b334bee1969",
+    "val.jsonl": "7528de386ed79224a469aab14389ecfb75551ff3d3115e1569794e6891ba5d39",
+    "test.jsonl": "ba44b73e81a4ef75be0004d3a27f7ab38f94e8a6cd8a43ec3b442a202c1f7d09",
+    "all.jsonl": "c13355727d5599fc5a90f755d87cb535e6c4dc14ffaaa6f6fb4cb1e6f4c201cc"
+  }
+}

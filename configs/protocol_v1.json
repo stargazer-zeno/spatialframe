@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "status": "provisional_until_p1_freeze",
+  "seeds": [20260920, 20260921, 20260922],
+  "primary_backbone": "Qwen/Qwen3.5-4B",
+  "fallback_backbone": "Qwen/Qwen3-VL-4B-Instruct",
+  "pilot": {"train": 80, "dev": 40, "selection": "split_x_limb", "independent_final": false},
+  "evidence_initial": {"train": 320, "dev": 80},
+  "final_initial": {"human_limbs": 400, "animal4": 100, "animal2": 100, "new_sources_required": true},
+  "tools": {"crop_view": 1, "locate_parts": 1, "render_frame": 1, "failed_call_consumes_budget": true},
+  "screen_boundary": {"min_pixels": 2, "owner_width_fraction": 0.02},
+  "gates": {"annotation_identity_agreement": 0.95, "binding_pair_gain_pp": 5, "dynamic_gain_pp": 2, "dynamic_noninferiority_pp": 1, "dynamic_call_reduction": 0.25, "grpo_gain_pp": 3, "critical_class_drop_stop_pp": 10},
+  "bootstrap": {"unit": "source_group", "iterations": 2000, "confidence": 0.95}
+}
