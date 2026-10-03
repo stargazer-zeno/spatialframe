@@ -2,14 +2,14 @@
 
 身体身份与参考系绑定的证据引导研究项目。目标是方法论文及可复现实验。
 
-**当前状态：P0 工程与模型验证；P1 盲标注试点已准备。尚无经独立验证的方法增益。**
+**当前状态：P0完成；P1的120张机器辅助标注已通过用户审核校验，导出92对问题（60对train、32对dev）；下一步开展配对基线和感知瓶颈诊断。尚无经独立验证的方法增益。**
 原始数据位于 `data/mirrorqa_dedup_v1`，保持不变。现有 test 有历史训练暴露，不能作为新独立 final。
 
 ## 从这里开始
 
 - [实施计划](docs/implementation_plan.md)：研究问题、阶段门槛、12–16 周路线。
 - [执行台账](docs/progress.md)：已完成、当前证据、下一步。
-- [标注规范](docs/annotation_protocol.md)：两人独立标注及裁决流程。
+- [标注规范](docs/annotation_protocol.md)：当前机器辅助审核路线，以及独立标注与裁决要求。
 - [标注页面](artifacts/annotation/index.html)：浏览器打开；相对图片路径要求保留项目目录结构。
 - [实验协议](docs/experiment_protocol.md)：预算、指标、泄漏控制和 final 冻结。
 - [文献对照](docs/literature.md)：创新边界与官方来源。
@@ -76,3 +76,28 @@ CUDA_VISIBLE_DEVICES=3 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
 `artifacts`：可复查运行产物；`docs`：研究与执行文档。
 `data/final_private`：未来独立 final 保留目录，不包含现有数据的重命名副本。
 
+
+## 当前试点：自动预标注后逐张审核
+
+用户已选择机器辅助、单人逐张审核路线。审核入口为 `artifacts/annotation_assisted_v1/index.html`，本机访问 http://127.0.0.1:8765/artifacts/annotation_assisted_v1/index.html。输入自己的审核编号并载入，核对预填框/关节/侧别，可拖动修改；勾选已核对后确认下一张，结束时导出备份。原盲标页和浏览器记录保留。
+
+审核结果不是独立双人人工证据，机器来源与人工改动可追溯。将导出文件放入 `data/annotations/assisted_pilot_v1/submissions/` 后运行：
+
+```bash
+.venv/bin/python -m mirrorframe.assisted review \
+  --packet data/annotations/assisted_pilot_v1/review_packet.jsonl \
+  --submission data/annotations/assisted_pilot_v1/submissions/reviewer.jsonl \
+  --out artifacts/annotation_assisted_v1/review_report_v1.json
+.venv/bin/python -m mirrorframe.assisted export-pairs \
+  --packet data/annotations/assisted_pilot_v1/review_packet.jsonl \
+  --submission data/annotations/assisted_pilot_v1/submissions/reviewer.jsonl \
+  --out data/annotations/assisted_pilot_v1/pairs_reviewed_v1.jsonl
+```
+
+工具复现命令与版本见该轮进度台账；未人工确认的记录不能导出有效配对，正式状态训练仍拒绝此单人来源。
+
+## 已接收的试点审核（2026-10-03）
+
+审核编号001的120条记录全部通过来源、确认快照与坐标校验。派生数据在 `data/annotations/assisted_reviewed_v1/`：`manifest.json` 记录来源SHA256和统计，`review_report.json` 为逐条校验，`pairs.jsonl` 为92对/184题，`pairs.jsonl.report.json` 记录28条未导出的原因。原始备份和提交归档仅保存在本机（Git忽略），新机器若需重跑完整审核，请从备份恢复manifest指定的submission文件并核对SHA256；已导出问题对带机器/人工来源。
+
+后续开发默认沿用本地自动预标注→助手监督→用户最终审核。下一会话先阅读执行台账和协议，在现有32对dev上建立单题/配对基线及无侧别框点诊断；训练集为60对。所有模型输入须排除派生文件中的答案、身份标签、人工记录及机器来源信息。辅助标签不等同于独立证据，当前正式状态训练门槛仍未满足。

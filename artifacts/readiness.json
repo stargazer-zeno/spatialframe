@@ -1,12 +1,31 @@
 {
   "p0_artifacts_present": true,
-  "pending_inputs": [
+  "formal_evidence_training_ready": false,
+  "final_ready": false,
+  "note": "File presence is insufficient; annotation and adjudication validation must also pass.",
+  "assisted_review": {
+    "packet_present": true,
+    "protocol": "assisted_single_human_v1",
+    "independent_evidence": false,
+    "submission_files": [
+      "data/annotations/assisted_pilot_v1/submissions/001_assisted_v1_a0b4a3a9dc79971e.jsonl"
+    ],
+    "note": "Presence does not validate review. Run mirrorframe.assisted review on each submission.",
+    "validated_submissions": [
+      {
+        "file": "data/annotations/assisted_pilot_v1/submissions/001_assisted_v1_a0b4a3a9dc79971e.jsonl",
+        "valid_reviewed": 120,
+        "total": 120
+      }
+    ],
+    "all_reviewed": true
+  },
+  "active_protocol": "assisted_single_human_v1",
+  "independent_evidence_pending_inputs": [
     "data/annotations/submissions/rater_a.jsonl",
     "data/annotations/submissions/rater_b.jsonl",
     "data/annotations/adjudicated_v1.jsonl",
     "data/annotations/pairs_v1.jsonl"
   ],
-  "formal_evidence_training_ready": false,
-  "final_ready": false,
-  "note": "File presence is insufficient; annotation and adjudication validation must also pass."
+  "pending_inputs": []
 }

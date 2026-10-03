@@ -1,0 +1,123 @@
+{
+  "5": {
+    "clear_keypoints": [
+      "left_shoulder",
+      "left_elbow",
+      "left_wrist"
+    ],
+    "note": "放大原图：鸟遮挡该侧肩臂，模型点落在鸟身上，不采纳"
+  },
+  "38": {
+    "clear_target": true,
+    "clear_keypoints": [
+      "right_shoulder",
+      "right_elbow",
+      "right_wrist"
+    ],
+    "note": "手在马后方不可见，不补造目标位置"
+  },
+  "41": {
+    "clear_keypoints": [
+      "left_shoulder",
+      "left_elbow",
+      "left_wrist"
+    ],
+    "note": "该侧手臂与旁边男子交叠，不保留疑似错配点"
+  },
+  "43": {
+    "clear_keypoints": [
+      "left_hip",
+      "right_hip",
+      "left_elbow",
+      "right_elbow",
+      "left_wrist",
+      "right_wrist"
+    ],
+    "note": "冲浪板遮挡身体中部，清除被遮挡的候选点"
+  },
+  "95": {
+    "clear_target": true,
+    "clear_keypoints": [
+      "left_shoulder",
+      "right_shoulder",
+      "left_elbow",
+      "right_elbow",
+      "left_wrist",
+      "right_wrist",
+      "left_hip",
+      "right_hip",
+      "left_knee",
+      "right_knee",
+      "left_ankle",
+      "right_ankle"
+    ],
+    "note": "水下目标不可见，禁止根据侧别猜位置"
+  },
+  "19": {
+    "clear_target": true,
+    "clear_keypoints": [
+      "left_wrist"
+    ],
+    "note": "插入口袋的手不可见，清空推测框和腕点"
+  },
+  "21": {
+    "clear_keypoints": [
+      "left_hip",
+      "right_hip",
+      "left_knee",
+      "right_knee",
+      "left_ankle",
+      "right_ankle"
+    ],
+    "note": "下半身在水下，不采纳工具补点"
+  },
+  "23": {
+    "clear_keypoints": [
+      "left_hip",
+      "right_hip",
+      "left_knee",
+      "right_knee",
+      "left_ankle",
+      "right_ankle"
+    ],
+    "note": "水花与水面遮挡下半身"
+  },
+  "54": {
+    "clear_keypoints": [
+      "left_shoulder",
+      "right_shoulder",
+      "left_elbow",
+      "right_elbow",
+      "left_wrist",
+      "right_wrist"
+    ],
+    "note": "工具上肢混入搭档，清除疑似错配"
+  },
+  "58": {
+    "clear_keypoints": [
+      "left_shoulder",
+      "right_shoulder",
+      "left_hip",
+      "right_hip",
+      "left_knee",
+      "right_knee",
+      "left_ankle",
+      "right_ankle"
+    ],
+    "note": "蓝衣与红衣多人高度交叠，工具骨架混入对手"
+  },
+  "66": {
+    "clear_keypoints": [
+      "left_hip",
+      "right_hip"
+    ],
+    "note": "包遮挡髋部，清空推测锚点"
+  },
+  "69": {
+    "clear_keypoints": [
+      "left_shoulder",
+      "right_shoulder"
+    ],
+    "note": "伞遮挡肩部，不保留模型推测"
+  }
+}

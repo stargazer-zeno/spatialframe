@@ -1,6 +1,10 @@
 # 执行台账
 
-更新：2026-09-20。**P0基础工程与模型验证完成；P1已生成试点和开发基线，等待独立人工标注。P2–P5尚未完成。**
+更新：2026-10-03。**P0完成；机器辅助试点120条人工审核全部校验通过，导出92对问题（60对train、32对dev）。当前下一步为配对基线与感知瓶颈诊断；P2–P5未完成。**
+
+当前默认开发路线为自动预标注、助手监督、用户最终审核。最新来源和统计见 `data/annotations/assisted_reviewed_v1/manifest.json`，执行顺序见本文末尾。下列2026-09-20记录保留为历史，不再将双人从零标注作为辅助开发分支的前置依赖。
+
+## 2026-09-20历史记录
 
 ## 本轮完成
 
@@ -63,3 +67,64 @@
 用户指定远程仓库 `https://github.com/stargazer-zeno/spatialframe.git` 并授权初始化、提交和同步当前项目。检查确认本地原无 `.git`，远程 `git ls-remote` 无引用；已执行 `git init -b main`、`git remote add origin` 和 `git fetch origin`。首次检查共5527个待跟踪文件、767395564字节，最大单文件约13.5 MB，常见私钥及令牌标记检查无命中。沿用 `.gitignore`，虚拟环境、实验运行目录、工具视图、人工提交和私有最终集均不提交；本地数据及原始idea文件保留。本次没有修改研究代码或数据，未运行研究测试，研究阶段和人工输入依赖不变。沙箱启动及编辑工具因bwrap失败，后续命令经批准在沙箱外执行。下一步创建首次提交并推送 `main`，再核验远程引用和工作区状态；实际推送结果以Git远程引用为准。
 
 同步结果：首次提交 `45ecc01a343e5cfd8ca138500794b15fa876829c` 已通过 `git push -u origin main` 成功上传，已建立上游跟踪。随后 `git fetch origin` 和 `git pull --ff-only` 成功，提示 Already up to date；本地HEAD与GitHub main引用一致，领先/落后计数为0/0，工作区干净。首次图片上传耗时较长但正常完成。此记录作为后续文档提交同步；后续开发继续遵循原有研究门槛，人工标注依赖不变。
+
+## 2026-10-03：机器辅助标注实施（用户已授权的新试点路线）
+
+用户选择本地工具优先、助手复核候选、用户逐张审核120张。已实现独立的 `assisted_single_human_v1` 数据/校验/配对导出与审核页面，不覆写原盲标页面或其localStorage。新路线不冒充双人独立证据；正式状态训练、独立final和原P1一致率验收仍未完成。
+
+实际工具：隔离环境 `/tmp/spatialframe-annotation-env`，RTMLib 0.0.16 + ONNX Runtime 1.30.0，Wholebody balanced（YOLOX人物检测、RTMW全身关键点），CPU运行。GPU检查发现8卡均有显存占用、6卡高利用率，本轮未使用GPU、未停止他人任务。依赖快照 `configs/annotation-tools-tested.txt`。Grounding DINO tiny使用公开权重固定revision `a2bb814dd30d776dcf7e30523b00659f4f141c71`，同样CPU运行。
+
+失败与恢复：Grounding运行v1缺socksio，v2镜像连接失败，v3官方Hub客户端加载失败，三轮逐样本错误均保留；随后通过官方固定revision地址下载公开文件并本地加载，v4已获得真实候选。姿态初次12张smoke为上肢；随后运行固定6上肢+6下肢smoke_v2，12/12正常返回，才运行full_v1。浏览器初次缺共享库，用apt download解压到 `/tmp/spatialframe-browser-libs/root`，没有改动系统库；真实交互测试发现一个HTML选项拼写错误，已修复。
+
+助手已检查全部120张原图联系表和姿态叠图；局部放大核对了鸟遮挡、马遮挡与雪板持握案例。机器视觉候选保存在 `data/annotations/assisted_pilot_v1/visual_review.tsv`，关节清除等修订保存在 `visual_overrides.json`。部分题目有运动类型表述错误，部分姿态侧别有冲突；保留疑难原因和unknown。口袋内、马后方、水下不可见目标不补造框。上述均为机器判断，尚无本轮人工批准。
+
+主要命令：
+
+```bash
+python3 -m venv /tmp/spatialframe-annotation-env
+/tmp/spatialframe-annotation-env/bin/pip install rtmlib onnxruntime opencv-python-headless
+/tmp/spatialframe-annotation-env/bin/python scripts/annotation/run_pose.py --out artifacts/runs/assisted_pose_20261003_smoke_v2 --limit 12
+/tmp/spatialframe-annotation-env/bin/python scripts/annotation/run_pose.py --out artifacts/runs/assisted_pose_20261003_full_v1
+.venv/bin/python scripts/annotation/run_grounding.py --model /tmp/spatialframe-grounding-dino-tiny --out artifacts/runs/assisted_grounding_20261003_v4
+```
+
+后续复现公开权重下载使用 `scripts/annotation/download_grounding.py --out <新的模型目录>`；原下载辅助脚本位于/tmp，已将固定revision下载逻辑纳入项目。新运行必须使用新ID。各工具run.json含权重SHA256，正式全量工具运行另有source.py快照。网页初步测试通过：120图可解码、确认/刷新恢复、修改撤销、历史保留、框点拖动、导出导入和旧存储保留；最终包检查结果另记下文。
+
+本轮交付完成：RTMLib full_v1与Grounding DINO v4均120/120正常返回（返回正常不代表检测正确）；匹配到姿态候选110张，预填侧别82张，unknown 38张，3张不可见目标留空。96张具有双侧锚点候选，仍需人工检查可见性、题意和中线条件，不能报告为96对已验证问题。所有120张status=pending，人工审核数0。最终审核包 `data/annotations/assisted_pilot_v1/review_packet.jsonl`，packet_id=`assisted_v1_a0b4a3a9dc79971e`。
+
+网页入口：`http://127.0.0.1:8765/artifacts/annotation_assisted_v1/index.html`，HTTP 200已核验；沿用先前用户要求启动的回环静态服务。异地浏览器需转发8765端口。输入审核编号，逐张确认/修正，结束导出JSONL；原盲标页及其记录保留。若服务停止，从项目根目录运行 `python3 -m http.server 8765 --bind 127.0.0.1`。
+
+最终生成与验证命令：
+
+```bash
+.venv/bin/python scripts/annotation/build_packet.py --pose artifacts/runs/assisted_pose_20261003_full_v1/predictions.jsonl --grounding artifacts/runs/assisted_grounding_20261003_v4/predictions.jsonl --out data/annotations/assisted_pilot_v1/review_packet.jsonl
+.venv/bin/python -m mirrorframe.assisted ui --packet data/annotations/assisted_pilot_v1/review_packet.jsonl --out artifacts/annotation_assisted_v1
+.venv/bin/python scripts/annotation/render_review.py --packet data/annotations/assisted_pilot_v1/review_packet.jsonl --out artifacts/runs/assisted_packet_20261003_v1/overlays
+FONTCONFIG_FILE=/tmp/spatialframe-fonts.conf LD_LIBRARY_PATH=/tmp/spatialframe-browser-libs/root/usr/lib/x86_64-linux-gnu .venv/bin/python scripts/annotation/check_browser.py
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python scripts/check_readiness.py
+```
+
+19项单元/集成测试全部通过；最终Chromium交互测试通过并拒绝篡改机器来源的导入。浏览器测试使用隔离context和browser_test_only编号，测试导出仅位于/tmp，不计入用户提交。完整验证、最终源码快照和叠图保存在 `artifacts/runs/assisted_packet_20261003_v1/`，页面测试摘要为 `artifacts/annotation_assisted_v1/browser_verification.json`。工具失败运行均未删除；原始数据与idea未修改。本轮没有训练模型，没有将该预标注姿态后端标为已校准的Agent工具。
+
+待用户输入：逐张检查后导出的JSONL，放入 `data/annotations/assisted_pilot_v1/submissions/`。下一会话先运行就绪检查，再按README的 `mirrorframe.assisted review` 校验，报告有效审核数、修改比例和疑难项；有效且题意确认的记录可通过独立辅助导出入口生成配对。未经逐张确认的记录不能升级为已审核；正式状态训练、定位器独立校准、原P1一致率、P2–P5及独立final继续保持未完成。
+
+## 2026-10-03：接收001审核并建立下一会话入口
+
+用户确认审核完成并指定后续沿用当前自动化方法。原备份 `temp/001_assisted_v1_a0b4a3a9dc79971e.jsonl` 已原样归档至 `data/annotations/assisted_pilot_v1/submissions/`，未改写用户记录；SHA256为 `112c20760b4874f07826f31a3bf35e5c6b5e24bff17e744208e252c9fca50675`。原始备份/提交依照Git忽略规则留在本机，版本化派生数据和来源摘要纳入仓库。
+
+实际执行 `mirrorframe.assisted.review_file` 和 `export_reviewed_pairs`，输出至新目录 `data/annotations/assisted_reviewed_v1/`。120/120记录通过完整ID覆盖、机器来源不可变、确认快照、字段与坐标校验；120条确认配对题意，118条可回答。92对通过配对导出：60对train、32对dev，共184题。排除28条：25条缺少可见锚点，2条不可回答，1条靠近画面中线；不会为凑满120对补造关节点。
+
+74条相对初始预填有字段变化，其中identity44、visibility28、answerable36、target_box35、keypoints44；统计包括unknown补全等，不能等同自动标注错误率。用户反馈“几乎全对”作为使用反馈记录，未转为独立准确率。所有派生标签保留 `assisted_single_human_v1`、`machine_assisted_human_reviewed`、`evidence_verified=false`。就绪检查已确认all_reviewed=true、pending_inputs为空；正式独立证据训练及final仍未就绪。
+
+当前待办（按顺序）：
+
+1. 冻结本版92对清单与辅助标签诊断协议；核验train/dev源图组隔离，构建排除答案/身份/来源元数据的推理输入，使用新run ID建立32对dev的单题和配对基线。
+2. 对比原图、无侧别目标框/主体框、允许的无侧别几何观察，分类定位、归属、身份、参考系及格式错误。不能把带left/right名称的关键点作为无侧别输入直接泄漏身份。
+3. 将真实定位工具接入Agent并审计失败和预算，先验证固定工具收益；辅助审核数据上的工具一致性不作为独立校准准确率。
+4. 有可修复错误后扩展320/80开发标注，沿用自动预标注与最终人工审核；为辅助标签状态SFT实现独立协议与来源检查，不绕过现有正式证据trainer门槛。
+5. 再按证据推进轨迹SFT、条件性GRPO及新源独立final，未通过门槛不标为完成。
+
+本轮不启动训练或新增GPU实验。仓库同步已获用户明确授权；提交包含本次审核派生数据、此前自动标注工具/页面与测试、协议和进度。
+
+验证：`.venv/bin/python -m unittest discover -s tests -v`，19项全部通过；`.venv/bin/python scripts/check_readiness.py` 返回120条有效审核、无当前人工输入等待。`git fetch origin` 后提交前领先/落后0/0。

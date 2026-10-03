@@ -12,3 +12,5 @@
 - Record completed steps, commands, evidence, failures, pending human inputs, and next actions in the progress log. Do not mark gated future stages complete.
 - Continue already authorized independent work without repeated permission requests. Human annotation requirements are data dependencies, not permission gates.
 
+
+- Default development annotation workflow: local automatic preannotation, assistant supervision, then user review. Preserve `assisted_single_human_v1` provenance; never relabel it as independent evidence. Latest accepted pilot: `data/annotations/assisted_reviewed_v1/manifest.json`.
