@@ -61,3 +61,5 @@
 ## 2026-10-03：初始化版本管理
 
 用户指定远程仓库 `https://github.com/stargazer-zeno/spatialframe.git` 并授权初始化、提交和同步当前项目。检查确认本地原无 `.git`，远程 `git ls-remote` 无引用；已执行 `git init -b main`、`git remote add origin` 和 `git fetch origin`。首次检查共5527个待跟踪文件、767395564字节，最大单文件约13.5 MB，常见私钥及令牌标记检查无命中。沿用 `.gitignore`，虚拟环境、实验运行目录、工具视图、人工提交和私有最终集均不提交；本地数据及原始idea文件保留。本次没有修改研究代码或数据，未运行研究测试，研究阶段和人工输入依赖不变。沙箱启动及编辑工具因bwrap失败，后续命令经批准在沙箱外执行。下一步创建首次提交并推送 `main`，再核验远程引用和工作区状态；实际推送结果以Git远程引用为准。
+
+同步结果：首次提交 `45ecc01a343e5cfd8ca138500794b15fa876829c` 已通过 `git push -u origin main` 成功上传，已建立上游跟踪。随后 `git fetch origin` 和 `git pull --ff-only` 成功，提示 Already up to date；本地HEAD与GitHub main引用一致，领先/落后计数为0/0，工作区干净。首次图片上传耗时较长但正常完成。此记录作为后续文档提交同步；后续开发继续遵循原有研究门槛，人工标注依赖不变。
