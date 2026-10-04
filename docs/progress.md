@@ -2,6 +2,18 @@
 
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-04。
 
+## 当前交接摘要
+
+- **文档阶段：跨服务器指南修订完成；实验状态：仍为用户暂停。** 本轮只更新规则、指南与入口，不启动推理、下载、训练或等待器。新服务器收到继续指令后，按[共享NAS／仅GitHub提示词](next_stage_server_guide.md#5-两种可复用的codex启动提示词)接管，继续未完成阶段；阶段完成时才进入下一已授权阶段。
+- 分支main，本轮文档修改基点ac656adf9b5c8f285eb545f7d90e33ba5f93581d，接手时工作区干净。实验实现检查点4053d623cedc29fa7bbd1b22b5e210ddbad43a05，实际推理源码以各run snapshot和冻结SHA为准。后续交接提交及远端核验以交付消息和Git引用为准，不将文档提交冒充实验源码。
+- 上一运行主机pengxingchen-91，仓库 `/root/nas/spatialframe`；这只是旧机位置，不是共享挂载已核验的证明。新机需确认NAS源、实际挂载和单一写入方。GPU等待及CPU备用均在上次用户暂停时停止；本轮未重启。
+- 十一组协议／输入与实现已完成，56项测试为上次代码交付结果；仅有31条CPU smoke，dev为0。完整run身份、已停止进程和紧凑原始输出见[pause_handoff](../artifacts/pose_diagnostic_v1/pause_handoff.json)。四组／九组历史实验已完成，不因换机器重做。
+- Git保存代码、原图、已接收问题对、冻结协议及紧凑结果。模型、完整runs、PNG、环境和私有原件不随Git；NAS可见性待目标机确认。模型可按固定revision下载，PNG可按字体／输入哈希重建；未知或未传输产物不能当作已备份。
+- 下一任务：收到继续指令后恢复本机环境和固定模型，按[姿态实验交接](pose_diagnostic_v1_report.md#暂停与跨服务器续接)处理冻结路径／manifest迁移，空闲单GPU启动新的44条smoke＋704条dev，再复算、核验页面并比较匿名／身份oracle结果。当前无resume，不拼接31条旧CPU输出。默认GPU累计等待≤60秒，不启动长CPU备用；资源不足则完成独立工作并交接。
+- 当前文档验收：本地链接及锚点、CLI帮助与源码行为、共享NAS／GitHub × 已完成／已暂停场景和diff检查；不重跑模型或全套测试。具体结果见本页末尾本轮记录。
+
+以下历史日志中的章节编号、PID、绝对路径与“下一步”描述只代表当时状态；当前接管依据本摘要及新版指南，历史命令按对应实验报告查阅。
+
 ## 已完成与当前任务
 
 - P0数据审计、模型推理和LoRA smoke完成；这些证明工程可运行，不证明方法有效。
@@ -10,7 +22,7 @@
 - **上一阶段：32对dev的四组真实配对诊断已完成自动验收。** [中文报告](paired_diagnostic_v3_report.md)、[只读核验页](../artifacts/paired_diagnostic_v3/results/review.html)、[指标](../artifacts/paired_diagnostic_v3/results/metrics.json)。A/B/C/D单题正确率53.125%/45.3125%/48.4375%/48.4375%；无总体增益，不作独立final结论。
 - 本阶段不训练、不扩标、不运行final。后续顺序见[实施计划](implementation_plan.md)。
 
-- **当前任务已完成：九组提示／数值／真实框点叠图开发对照及最终分析。** 完整叠图VD为37/64（57.8125%），原基线A为34/64（53.125%）；同提示V0→VD纠错6、致错1，全部为screen，body逐题对错状态不变；格式敏感性检查显示1道body侧别内容退化。相对原基线配对正确仍9/32，区间不支持稳定优越性主张。[最终分析](overlay_diagnostic_v1_report.md)、[实际输入核验页](../artifacts/overlay_diagnostic_v1/results/review.html)、[指标](../artifacts/overlay_diagnostic_v1/results/metrics.json)。未训练、未扩标、未运行独立final。
+- **此前已完成：九组提示／数值／真实框点叠图开发对照及最终分析。** 完整叠图VD为37/64（57.8125%），原基线A为34/64（53.125%）；同提示V0→VD纠错6、致错1，全部为screen，body逐题对错状态不变；格式敏感性检查显示1道body侧别内容退化。相对原基线配对正确仍9/32，区间不支持稳定优越性主张。[最终分析](overlay_diagnostic_v1_report.md)、[实际输入核验页](../artifacts/overlay_diagnostic_v1/results/review.html)、[指标](../artifacts/overlay_diagnostic_v1/results/metrics.json)。未训练、未扩标、未运行独立final。
 
 - **当前任务已按用户要求暂停，等待后续在其他服务器继续。** 11组关键点／骨架／图像数值组合协议与输入检查完成，全套56项测试通过；GPU等待与CPU备用进程均已停止。CPU仅完成31条smoke，dev为0，尚无新组准确率结论。[暂停交接与续接步骤](pose_diagnostic_v1_report.md#暂停与跨服务器续接)、[机器可读交接及部分原始输出](../artifacts/pose_diagnostic_v1/pause_handoff.json)。Agent工具选择思路已记入[实施计划](implementation_plan.md)。未经用户后续继续指令不自动重启。
 
@@ -122,3 +134,10 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - CPU31条smoke：A/VD/C/P/S/F/G各4条，N为3条，GN/I/IN尚未运行；dev共0条。已生成的每条raw连同哈希保存在pause_handoff.json并随Git提交；完整run、权重、PNG仍仅本机，未冒充已推送备份。
 - 实现检查点4053d623cedc29fa7bbd1b22b5e210ddbad43a05（main）已推送；本次暂停记录会另作后续提交。来源、协议SHA、路径、实际停止状态均在pause_handoff.json。未改变冻结协议或评分，未训练、未扩标。
 - 后续只在用户要求继续时：先读本页与pose报告的跨服务器说明，恢复环境和固定模型；必要时新增迁移协议适配本地路径/manifest，保留v1；新run从44条smoke开始，再执行704条dev。不能从N第4题接着拼，也不能混合旧CPU和新GPU答案。
+
+## 2026-10-04 跨服务器操作指南修订
+
+- 用户已确认：通用续接指令完成一个阶段，旧阶段完成则推进下一已授权阶段；无NAS时保持普通Git同步，不引入Release/LFS。仅更新文档，原实验暂停继续生效。
+- AGENTS写入单一写入方、NAS接管、GitHub资源分类、恢复边界、60秒等待和完成／暂停统一交接规则；指南保存两段长期可用提示词。README改为链接当前状态，避免再次执行已完成四组诊断；实施计划的旧章节引用改为报告链接，文件索引同步更新。
+- 修正冻结实验runner的实际限制：prepare接受模型路径，run读取冻结路径与完整manifest；迁移仍需下一执行阶段做版本化适配，本轮没有实现或声称已支持路径覆盖／断点恢复。
+- 检查仅涉及文档链接／锚点、shell语法、CLI帮助和相关源码、两种存储方式的完成／暂停场景及git diff；未安装依赖、下载权重、重跑实验或全套测试。验收通过：129个本地链接／锚点、7段bash命令语法，download_model／check_readiness／pose_diagnostic／overlay_diagnostic的--help与相关源码行为一致，git diff --check通过。四种场景走读：NAS完成→确认单一写入后推进下一已授权阶段；NAS暂停→保留共享改动与部分run后续接；GitHub完成→核对任务提交及必要资源后推进；GitHub暂停→恢复可重建资源，缺失不可重建断点则只阻塞依赖工作。本机未发现本任务姿态推理／等待进程；提交前fetch后领先／落后0/0。

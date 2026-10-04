@@ -1,23 +1,78 @@
-# 跨服务器持续推进与下一阶段执行指南
+# 跨服务器持续推进与交接指南
 
-用途：新服务器用Conda重建环境、自动下载模型并由Codex续接任务。使用方式：首次迁移按第1–2节操作，后续只执行当前任务涉及的步骤；本指南命令从仓库根目录运行。
+用途：指导Codex在共享NAS或仅通过GitHub同步的服务器间接管任务，保存完成／暂停状态并交付下一阶段。使用方式：先按第1节接管，按需执行第2–3节，第4节交接；第5节提供可直接复制的提示词。命令从仓库根目录运行。
 
-当前已接收120条人工审核，92对有效问题（60对train、32对dev）；下一阶段为配对基线与感知瓶颈诊断，不重做标注、不立即启动训练。
+当前阶段只以[进度顶部交接摘要](progress.md)为准，任务顺序见[实施计划](implementation_plan.md)，研究要求见[实验协议](experiment_protocol.md)。本指南不固定“下一阶段”为某个历史实验。新续接指令解除该任务的暂停：未完成则继续当前阶段，已完成则推进下一已授权阶段，每次交付一个阶段；明确的人工核查要求和未授权范围仍须遵守。单纯更新文档不解除实验暂停。
 
-## 1. 克隆和Conda环境
+## 1. 接管仓库：先区分存储方式
+
+先检查主机、实际路径、Git状态、分支和提交；不要先pull、切分支或启动推理：
+
+```bash
+hostname
+pwd -P
+findmnt -T .
+git status --short --branch
+git branch --show-current
+git rev-parse HEAD
+git remote -v
+```
+
+`findmnt`只帮助识别挂载，应结合交接中的NAS源/共享相对路径核验是否同一仓库；同名目录不证明共享。缺少该命令时查本机挂载信息。进程的host、启动时间、命令、run ID共同用于身份判断；本机查不到旧PID不能证明旧服务器停止了任务。
+
+### 共享NAS
+
+1. 定位共享仓库并阅读进度摘要，确认旧机已完成或已停止本任务的计算和GPU等待，且旧会话不再写此checkout。交接已明确停止且无冲突迹象时直接接管，不重复索要许可；状态不明或记录仍在运行时，只读核查并取得必要的旧机状态，不能启动重复任务。
+2. NAS上的未提交改动、模型、完整runs和忽略文件可能是唯一副本。保留它们；记录与交接不一致的改动，正常解决可确定的差异，不reset、不强推、不暗中stash，不为了工作区干净提交无关文件。
+3. 确认单一写入方后，才fetch并更新交接指定的任务分支。NAS代码可能已领先GitHub，此时不得用远端覆盖本地；旧机push失败但NAS内容完整时，可保留并补同步。共享可见不等于已备份到GitHub。
+4. 复用已存在、身份核验通过的数据、模型和产物。挂载点可能不同，按本机实际路径定位；Conda环境、驱动、CUDA、GPU编号及浏览器依赖按本机核查，不默认执行旧机虚拟环境。
+
+默认一个任务只有一个活动服务器和一个写入方。用户明确要求并行时，用独立checkout、分支、run和输出目录；只读共享原图／权重，不能在同一工作目录同时切分支或更新execution指针。本流程不引入锁服务或常驻调度器。
+
+### 仅通过GitHub同步
+
+无仓库时：
 
 ```bash
 git clone https://github.com/stargazer-zeno/spatialframe.git
 cd spatialframe
+```
+
+已有仓库先保留本地改动，再fetch。先从默认分支找到最新交接，随后跟随交接指定的任务分支；未指定才使用main。下面变量须由实际交接填写，不能原样猜测：
+
+```bash
+TASK_BRANCH='交接指定的任务分支'
+HANDOFF_COMMIT='交接提交的完整SHA'
+git fetch origin
+# 已在正确分支、确认本地改动不会被覆盖且能够快进后：
+git merge --ff-only "origin/$TASK_BRANCH"
+git merge-base --is-ancestor "$HANDOFF_COMMIT" HEAD
+```
+
+如尚未切到任务分支，先检查其本地／远端状态并安全切换或建立跟踪；不可自动覆盖现有分支。发生分叉时审查差异并正常解决，不reset/force-push。如果交接提交尚未推送或不在远端，该服务器还没有完整交接；明确缺失，不拿旧main冒充最新状态。
+
+|资源类别|典型内容|无NAS时如何处理|
+|---|---|---|
+|Git已保存|代码、原图、已接收问题对、冻结协议、紧凑原始输出／指标和索引|随任务分支取得；按清单确认存在，不假定所有产物都受Git管理|
+|可下载|公开基础模型、固定依赖、可获得的字体|使用登记版本／revision及校验记录恢复|
+|可重建|确定性叠图、可从紧凑输出生成的页面或报告|使用对应生成器和输入；按哈希核验，不覆盖历史结果|
+|必须另行转移|未发布的训练权重／断点、私有提交、无法重建的原始记录|登记位置、校验和、是否可访问／已传输；仅普通Git无法恢复，不伪造已备份|
+
+继续采用普通Git；不自动引入Release/LFS或上传大型／私有文件。必要训练断点不可得时，依赖它的续训不能无损继续；不要擅自重新训练。先完成独立工作，报告具体缺失资源。缺少非必需的旧runs／审核原件不推翻历史完成状态，也不重做已接收标注。
+
+## 2. 本机环境、固定模型与路径适配
+
+已有同名Conda环境先检查，不删除或强制重建；需要新环境时：
+
+```bash
 conda env create -f configs/conda-environment.yml
 conda activate spatialframe
 ```
 
-默认环境名spatialframe，Python 3.10；已有同名环境先查看，不删除或强制重建。Conda管理Python/pip，模型依赖由pip安装。已有仓库先保存本地工作，再fetch并按可快进方式更新。没有Conda时先安装适合本机架构的Miniconda/Miniforge，不改动其他用户环境。
-
-先运行 `nvidia-smi` 确认驱动。旧机实测torch 2.5.1+cu121；驱动支持此wheel时：
+默认Python 3.10。没有Conda时按本机架构准备Miniconda/Miniforge，不改动其他用户环境。驱动支持仓库已验证的CUDA wheel时：
 
 ```bash
+nvidia-smi
 python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
 python -m pip install -r configs/environment-tested.txt
 python -m pip install -e .
@@ -25,110 +80,92 @@ python -m pip check
 python -c 'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())'
 ```
 
-依赖快照保留固定Transformers提交。若目标驱动不支持该wheel，安装兼容的PyTorch并记录实际环境；不要反复安装或静默升级其他模型依赖。模型环境和后续RTMLib自动标注环境分开，本阶段无需安装标注工具。无人交互可将命令中的 `python` 替换为 `conda run -n spatialframe python`。旧机`.venv`仍可用于维护，不需要在旧机重装Conda环境。
+无人交互可用 `conda run -n spatialframe python`。依赖已可用则复用；不为迁移反复安装、静默升级或重新哈希大模型。若驱动不兼容，记录替代环境及其对严格复现的影响，不能声称后端完全相同。RTMLib标注环境和浏览器工具只在当前阶段需要时安装。
 
-## 2. 自动下载模型与资源准备
-
-```bash
-python scripts/download_model.py
-python scripts/check_readiness.py
-```
-
-下载默认使用官方 `Qwen/Qwen3.5-4B`，输出到Git忽略的 `artifacts/model_cache/Qwen3.5-4B/`。首次解析main为固定commit，写入 `.spatialframe-download.json` 后开始下载；网络中断后重复同一命令即可复用缓存和原commit。失败目录不会被就绪检查认定为已完成。下载完成记录文件大小与SHA256；重复调用只检查文件存在和大小，不反复读取全量权重做哈希。
-
-可指定位置或revision：
+模型优先复用可访问的完整缓存；需下载时，从**当前实验协议**读取模型身份与revision。恢复冻结实验不得使用未固定的main。以下为参数模板，本机路径和revision都需先填写：
 
 ```bash
-export SPATIALFRAME_MODEL_DIR=/actual/path/to/Qwen3.5-4B
-python scripts/download_model.py --out "$SPATIALFRAME_MODEL_DIR"
-# 指定固定revision时：--revision <commit>；不同版本使用新的输出目录。
-python scripts/check_readiness.py --model "$SPATIALFRAME_MODEL_DIR"
+MODEL_DIR='/本机实际位置/Qwen3.5-4B'
+MODEL_REVISION='当前实验协议登记的commit'
+python scripts/download_model.py --revision "$MODEL_REVISION" --out "$MODEL_DIR"
+python scripts/check_readiness.py --model "$MODEL_DIR"
 ```
 
-推理、训练和就绪检查统一优先级：`--model` > `SPATIALFRAME_MODEL_DIR` > 默认项目缓存目录；下载脚本对应选项为 `--out`。目录必须由本脚本管理或为空，不覆盖既有未知模型目录。首次下载的模型不假定与旧机权重相同：新运行记录真实commit，同一轮四组使用同一快照，无需等待旧机逐字节比对。官方访问失败时保存失败原因并重试；不静默切换模型、镜像或revision。
+下载默认项目缓存为 `artifacts/model_cache/Qwen3.5-4B/`；`--out`也接受模型集合目录。目录须为空或由下载脚本管理，不覆盖未知模型。下载脚本在 `.spatialframe-download.json` 记录固定commit、状态、文件大小和SHA；网络中断可重复相同命令重试原revision。失败目录不算下载完成，不静默换模型、镜像或revision。
 
-| 资源 | 当前阶段要求 | 是否随Git同步 |
-|---|---|---|
-| 代码、原图、审核派对、文档 | 保留仓库目录结构 | 是 |
-| GPU | 一张空闲卡；参考已验证A100 40GB，其他卡先做一次smoke | 否 |
-| 内存/磁盘 | 建议32GB内存、40GB可用磁盘，是规划预算 | 否 |
-| 模型 | 旧目录约8.8GB，新机默认自动下载，下载缓存可能额外占空间 | 否 |
-| 原始审核提交 | 仅重做完整120条提交复验时需要 | 否 |
-| 完整旧运行目录 | 仅复查对应历史实验时需要 | 否 |
+**模型参数不是所有入口都相同：** 通用路径解析入口（CLI推理／训练、就绪检查）使用 `--model` > `SPATIALFRAME_MODEL_DIR` > 项目缓存；下载使用 `--out`。当前 `pose_diagnostic` 和 `overlay_diagnostic` 的 `prepare --model` 负责首次冻结，但 `run --model` **不会覆盖协议中的模型路径**；运行还比较完整下载manifest。即使重新下载相同权重，元数据也可能不同。以源码和对应报告为准，不能因CLI接受参数就假定已经生效。
 
-CPU可先实现诊断入口、校验和报告；GPU只在真实推理前检查。不抢占他人卡，不因旧运行目录缺失推翻历史完成状态。就绪检查默认stdout只读；`--out <新路径>`才保存本机报告，仓库已有readiness是历史快照。GPU候选筛选为至少24000MiB空闲且利用率≤5%，只是保守建议，不是最低显存要求或预约。真实加载仍需兼容性smoke。
+冻结路径或manifest不兼容时，下一执行者先做必要的版本化迁移适配／登记，绑定真实本机路径并核验同revision和文件身份，保留旧协议、旧源码及部分run。提示、样本、几何、权重身份、解码和预算保持原条件；记录实际环境差异。不得原地编辑冻结协议、伪造旧下载manifest或绕过verify。当前文档修订不等于已实现这一适配。
 
-已接收92对数据可直接用于开发；可选恢复原始审核文件时，将其复制到manifest指定的submissions路径，SHA256应为 `112c20760b4874f07826f31a3bf35e5c6b5e24bff17e744208e252c9fca50675`。旧机模型复制也可作为备用方式，但必须完整复制并记录来源，不能冒充已下载的官方commit。私有提交、完整runs、模型、环境均不因Git push而备份。
+派生PNG恢复需同时满足字体和渲染依赖要求。无法取得相同字体而产生不同像素时，新版本如实登记变化，不声称逐像素复现。原始数据无需因此重新标注。
 
-官方参考：[Conda环境创建](https://docs.conda.io/projects/conda/en/stable/commands/env/create.html)、[Hub下载及revision](https://huggingface.co/docs/huggingface_hub/en/guides/download)、[模型仓库](https://huggingface.co/Qwen/Qwen3.5-4B)。
+## 3. 执行、资源不足与恢复边界
 
-## 3. 配对诊断实施与验收
+- 根据进度和实施计划选择当前一个阶段，先完成不依赖缺失GPU／模型的实现、校验、分析和报告；不等待未来阶段要求，也不重跑已完成工作。
+- 数据首次在新机使用或变化时检查；依赖安装／变更后检查；GPU在加载前即时检查。复用本机对未变输入的有效检查，不为展示就绪反复加载／哈希权重。
+- 最多用一张确实空闲的GPU，不停止其他用户进程。除用户明确要求外，累计等待最多60秒，不连续重启等待器，也不启动数小时CPU替代。支持等待参数的入口显式设置 `--wait-seconds 60`，不能沿用当前旧runner的六小时默认值。
+- 没有资源时，结束本任务等待器，完成独立工作后记录依赖和下一步并交接；不留后台等待冒充已暂停，不把整组未运行记成完成。
+- 仅在运行器支持resume且代码、输入、模型、配置与完整恢复状态匹配时恢复断点。当前推理不支持resume，中断需新UTC时间＋host的run，从该协议要求的smoke开始完整运行。训练保存adapter不等同具备优化器／调度器／随机数等完整恢复状态；不得仅凭存在checkpoint目录宣称可续训。
+- 部分结果与失败保留，不混合旧CPU与新GPU答案，不覆盖旧目录；下载脚本的重试能力不代表推理／训练可恢复。
+- 阶段交付按对应协议完成真实运行、严格评分、来源与成本、紧凑原始记录和核验包。只有文档变化时检查链接、命令和diff；实现／评分等变化按AGENTS运行适用测试及一次全套测试。
 
-现有 `mirrorframe.cli infer` 依赖 `options`，当前审核派对数据不含该字段；不能将它直接用于本轮诊断，也不能为适配旧接口加入历史答案。独立入口已实现为 `python -m mirrorframe.paired_diagnostic`，报告入口为 `python -m mirrorframe.paired_report`；实际状态见[进度](progress.md)。
+只读 `check_readiness.py` 默认打印报告；指定 `--out` 时使用新文件。其GPU筛选只是建议，不是资源预约；仍由实际加载与smoke验证可行性。资源或流程无法继续时按真实情况记录，不能保证任何缺失条件下都“不间断运行”。
 
-1. **冻结协议与数据。** 使用 `data/annotations/assisted_reviewed_v1/pairs.jsonl`；核对哈希、92对完整性、60/32划分、source_group隔离和原图可用性。保留数据来源未知的限制，不把当前分组当作已证明的来源独立性。模型输入只含图像、当前问题与当前组允许的观察；ID/路径仅供调度，不进入提示。评分标签另存。
-2. **实现四组对照。** A原图；B原图+目标框；C再加主体框；D再加问题对应的两个匿名肩/髋锚点。框点均来自已审核辅助数据，属于感知诊断，不是实际定位器收益。使用原图像素坐标，固定提示，锚点按(x,y)排序，不给left/right名称、人体身份、完整审核记录或配对另一题。四组均使用同一张原图，B/C/D以数值坐标提供额外观察，不另加图像视图。
-3. **固定运行配置。** 本地同一Qwen3.5-4B，无adapter；greedy生成，关闭thinking，max_pixels=262144，max_new_tokens=64，seed=20260920；输出JSON字段semantic_answer，允许left/right/unknown。不提供选项。先按pair_id排序选择最前两对训练样本执行四组smoke，再对32对dev的64题逐题独立运行四组。不得根据dev结果反复调提示后仍报告同一协议。
-4. **保存与容错。** 每组唯一run ID含UTC时间、host标识和组名，保留源码/输入/模型/环境/提示哈希、逐题原始返回、token、耗时与显存。非法JSON、unknown、推理失败如实记录，不按gold修复。OOM先处理资源并新建运行，不自动换模型/量化/缩减预算。现有runner无断点恢复；新入口默认同样不覆盖旧目录，中断后保留部分结果并新run重跑。
-5. **评分与诊断。** 报告64题单题正确率、body/screen分项、32对两题均正确率、2000次source_group bootstrap区间、纠错/致错、格式失败、覆盖率及资源成本。对比A→B、B→C、C→D及A→D。定位、归属、身份、参考系错误仅在证据充分时归因，其他保留未确定；推断不当作独立真值。维持evidence_verified=false。
-6. **最终核验包。** 新版静态HTML核验页展示32对原图、允许的观察、四组输出和评分，可筛选错误/改善/退化；配套Markdown报告、机器可读指标、运行索引及下一步建议。页面只读，不改写人工标注。可用 `python3 -m http.server 8765 --bind 127.0.0.1`，从本机通过SSH转发端口访问；不要默认对公网开放。用户只需最终核验结果。
+## 4. 完成或暂停时的统一交接
 
-验收：四组各64条预测或明确失败记录、可复算指标、输入防泄漏测试、匿名点排序/配对完整性/缺失与非法预测计分测试、全套单元测试通过、核验页图片可加载、最新进度和运行索引齐全。若整组模型无法运行，阶段保持未完成；没有正向收益不妨碍完成真实诊断。真实定位器Agent接入、320/80扩标、辅助状态SFT、GRPO和独立final属于后续阶段，不在本轮自动扩大范围。
+`docs/progress.md` 顶部维护唯一当前交接摘要，详细证据链接至各run／报告；旧历史按需查阅。使用以下结构，不另建重复的全局状态文件或审批框架：
 
-## 4. 每次交接的持久记录
+|字段|必须记录的内容|
+|---|---|
+|阶段与状态|当前阶段；完成、用户暂停、资源受限或失败；下一已授权阶段及尚未满足的明确人工核查要求|
+|代码与同步|任务分支、实际源码commit／snapshot、未提交改动与是否属于当前任务、远端同步情况；源码commit与后来的交接commit分别说明|
+|归属与进程|host、共享挂载源及相对目录或本机仓库、run ID、PID与启动时间／命令；已结束、已停止还是仍未确认|
+|已完成工作|实际命令、检查结果、产物和完成数量；未执行或中断项目明确列出|
+|输入与产物|数据／模型revision／配置及协议身份；产物路径、已有校验清单、四类资源归属、实际可访问及传输状态|
+|中断与依赖|最后完成位置、失败原因、部分输出位置、runner是否支持resume、缺失资源或必要输入|
+|下一动作|下一条可执行任务／命令、必要迁移适配、验收标准；命令不能假设旧路径或GPU编号|
 
-`docs/progress.md` 顶部写当前阶段和下一动作，末尾追加实际执行日志；不要只依赖聊天上下文。每轮记录：
+交接顺序：
 
-- 分支、源码commit、主机标识、阶段状态、已完成命令和验证结果。
-- 数据/模型/配置身份、运行ID、产物路径及校验清单；大文件的实际传输位置与状态。尚未上传必须明确写出。
-- 中断点、失败原因、资源依赖、必要的人类输入、下一条可执行任务及验收标准。
-
-代码、紧凑报告/指标/运行索引进入Git；权重、完整运行目录、私有提交仍在独立存储。下一阶段把小型审阅产物放在受Git管理的版本化目录，运行索引指向完整记录。提交前检查差异，禁止顺手加入无关或私有文件。提交并push后用 `git ls-remote origin refs/heads/main` 与本地commit核对（工作分支则替换分支名）。如推送失败保留本地提交并记录原因，不报告迁移完成。
-
-## 5. 新服务器Codex启动消息
-
-> 阅读AGENTS.md、迁移指南和最新进度，检查Git状态及本机资源（默认Conda与自动下载模型），继续完成“32对开发集配对基线与感知瓶颈诊断”。按指南实现缺失入口，自动完成可执行工作、测试、报告和核验页，阶段完成后同步GitHub。我只做最终结果核验。缺少GPU时先完成CPU侧工作并记录依赖；不要重做已接收标注，不要扩大到训练或独立final。
-
-这段消息用于启动当前会话；规则和交接文档负责保存上下文，不会自动在无人启动的服务器上创建常驻任务。跨会话继续时仍先检查最新进度，避免重复实验。
-
-## 6. 本机配置（2026-10-04）
-
-本机环境为 `/opt/conda/envs/spatialframe`，模型集合目录 `/root/nas/model`，权重保存于 `/root/nas/model/Qwen3.5-4B`。这些是本机路径，不要求其他服务器照搬。下载CLI对新的集合目录创建模型名称子目录，已有受管理平铺下载保持原布局；加载/就绪检查可解析集合目录。
+1. 阶段完成时确认本任务计算与等待进程已退出；用户要求暂停时，在所属主机核实命令和身份后停止本任务进程，保存真实退出状态和部分输出。旧PID不可直接作为新机kill目标。实验已结束的只读预览服务若保留，单独说明其用途，不混同实验计算任务。
+2. 更新进度和文件索引，保存紧凑原始记录、指标、报告与产物索引；保留完整runs和私有材料，不声称它们会随Git同步。共享NAS中能看到文件也不代表对方已核验。
+3. 检查差异，只提交本任务修改；有无关改动则保留并记录。执行适用检查后提交，推送当前任务分支。
+4. 用本地与远端SHA验证同步；不要假定所有任务都在main。将实际交接提交和同步结果告知用户，无需为了把提交自身的SHA写入该提交而反复制造新提交。
 
 ```bash
-conda env create --prefix /opt/conda/envs/spatialframe -f configs/conda-environment.yml
-conda run --prefix /opt/conda/envs/spatialframe python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
-conda run --prefix /opt/conda/envs/spatialframe python -m pip install -r configs/environment-tested.txt
-conda run --prefix /opt/conda/envs/spatialframe python -m pip install -e . 'httpx[socks]'
-export SPATIALFRAME_MODEL_DIR=/root/nas/model
-conda run --prefix /opt/conda/envs/spatialframe python scripts/download_model.py --out /root/nas/model
-conda run --prefix /opt/conda/envs/spatialframe python scripts/check_readiness.py --model /root/nas/model
+git diff --check
+TASK_BRANCH=$(git branch --show-current)
+# 确认分支非空（不是detached HEAD），完成审查、git add和git commit后：
+git push origin "$TASK_BRANCH"
+git rev-parse HEAD
+git ls-remote origin "refs/heads/$TASK_BRANCH"
 ```
 
-`httpx[socks]` 是本机代理依赖。首次四组smoke按A/B/C/D分别运行（每次使用GPU前复查空闲卡；下方2仅为本轮候选）：
+最后两条的完整SHA必须一致。推送失败保留本地提交、记录原因，标记GitHub交接未完成；NAS可接管和GitHub已备份是不同状态。独立分支先审查再合并，不强推覆盖他人工作。
 
-```bash
-CUDA_VISIBLE_DEVICES=2 conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_diagnostic --model /root/nas/model --split smoke --group A
-# B/C/D同上，仅改group。通过后运行dev，每组提供同一套四个smoke目录：
-CUDA_VISIBLE_DEVICES=2 conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_diagnostic --model /root/nas/model --split dev --group A --smoke-runs SMOKE_A SMOKE_B SMOKE_C SMOKE_D
-# B/C/D同上。报告：
-conda run --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_report --runs DEV_A DEV_B DEV_C DEV_D --out artifacts/paired_diagnostic_v3/results
-```
+## 5. 两种可复用的Codex启动提示词
 
-v2修正历史v1从配对审核文本选锚点的实现，现仅解析当前问题；不读取配对另一题来构建观察。冻结文件为 `artifacts/paired_diagnostic_v2/protocol.json`，不覆盖v1历史记录。输入保持原图及数值坐标；核验页叠图仅供人查看，不输入模型。
+提示词用于用户在目标服务器启动会话时授权继续；文档保存上下文，不会自动创建无人值守任务。无需改写阶段名称，Codex从最新进度选择阶段；若仓库不在当前目录，应在消息中附上实际路径。
 
-本机浏览器核验使用可选 `playwright==1.63.0` 和Chromium 153.0.8010.12。系统缺失库仅解压到 `/root/.cache/spatialframe-browser-deps`，未安装系统包；版本和校验和见 `artifacts/paired_diagnostic_v2/browser_environment.json`。启动回环静态服务后执行：
+### 共享NAS提示词
 
-```bash
-LD_LIBRARY_PATH=/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux-gnu conda run --prefix /opt/conda/envs/spatialframe python scripts/check_diagnostic_review.py --url http://127.0.0.1:8765/artifacts/paired_diagnostic_v3/results/review.html --out artifacts/paired_diagnostic_v3/results/browser_verification.json
-```
+> 请接管并继续 spatialframe 项目。本机与上一服务器共享 NAS，请先定位共享仓库，阅读 AGENTS.md、docs/progress.md 顶部交接摘要及跨服务器指南，按需查阅实施计划和当前实验报告。先核验挂载、任务分支、提交、本地改动与旧机运行状态，确认同一任务没有另一服务器继续写入；不要覆盖共享改动，也不要把本机查不到旧 PID 当作旧任务已停止。
+>
+> 本消息授权恢复交接中暂停的任务：未完成则继续当前阶段，已完成则推进下一已授权阶段，完成一个阶段后交付。优先复用 NAS 上已有数据、模型和产物，本机环境与 GPU 单独检查。遵守冻结实验条件；只有运行器支持且恢复条件匹配才恢复断点，否则保留部分结果并建立新 run。不要重做已完成标注或实验。默认最多使用一张空闲 GPU、等待不超过 60 秒，不自动启动长时间 CPU 替代；资源不足时先完成独立工作，再记录交接。除缺失关键输入、接管状态不明或明确人工核查要求外，自主推进，不反复确认。阶段完成或中途停止时，按 AGENTS.md 更新交接记录、检查、提交并推送任务分支，核对远端同步，说明产物实际保存位置及下一步。
 
-检查器验证64题、32张原图实际解码、四类筛选及辅助叠图；仅测试生成页，不创建或提交人工标注。
+### 仅GitHub同步提示词
 
-v2训练smoke A的4条输出均带代码围栏，严格评分判格式失败且未启动dev。v3仅在提示中明确禁止Markdown/代码围栏，冻结于artifacts/paired_diagnostic_v3/protocol.json；预算、严格评分及数据不变。v2失败原始输出见artifacts/paired_diagnostic_v2/failed_smoke_index.json。当前入口执行v3。
+> 请在本机接管并继续 spatialframe 项目，仓库为 https://github.com/stargazer-zeno/spatialframe.git。本机不共享上一服务器的 NAS，只通过普通 Git 同步项目。先克隆或检查已有仓库，保留本地改动，读取 AGENTS.md、docs/progress.md 顶部交接摘要和跨服务器指南，获取并核对交接指定的任务分支及提交；未指定分支时以 main 为入口。
+>
+> 本消息授权恢复交接中暂停的任务：未完成则继续当前阶段，已完成则推进下一已授权阶段，完成一个阶段后交付。按本机位置建立环境，按固定 revision 下载公开模型，按生成器和哈希恢复可再生产物，不假定旧机路径可用。区分已随 Git 保存与未同步资源；缺少旧 runs 不推翻历史完成状态，缺少不可重建的必要训练断点则记录依赖，不擅自从头训练或上传大文件。冻结路径不兼容时，按指南做版本化迁移适配，保留原协议。仅在运行器支持且条件匹配时恢复断点，否则使用新 run，不拼接部分结果。默认最多使用一张空闲 GPU、等待不超过 60 秒，不自动启动长时间 CPU 替代；资源不足时完成独立工作后交接。除必要缺失输入或明确人工核查要求外，自主推进。完成或暂停时更新交接记录、检查、提交并推送任务分支，核对远端同步，明确哪些产物已在 GitHub、哪些仍只在本机。
 
-## 九组叠图交付与中文核验字体
+## 6. 历史配置与实验入口参考
 
-当前完成的九组真实叠图对照、复算及跨服务器PNG重建命令见[最终分析](overlay_diagnostic_v1_report.md)，不要重启已完成的推理。模型/完整runs不随Git迁移；PNG可从原图按冻结SHA重建。
+以下只用于定位历史记录，不代表当前待执行阶段或新机配置：
 
-本机Chromium核验额外使用用户级 `WenQuanYi Micro Hei` 字体，位置 `/root/.local/share/fonts/spatialframe/wqy-microhei.ttc`。Ubuntu包仅解压、未安装系统包；官方URL、版本和SHA见[字体记录](../artifacts/overlay_diagnostic_v1/browser_font_setup.json)。迁移后若要运行同一browser验收，应按该记录取得并核验字体，解压到用户字体目录，执行 `fc-cache`，再按最终分析中的核验脚本检查。Python推理与原始图片不依赖该字体。
+- 2026-10-04主机pengxingchen-91曾使用 `/opt/conda/envs/spatialframe`、`/root/nas/model/Qwen3.5-4B`，九组对照实际使用RTX3090 GPU2。新机不必照搬路径、环境或GPU编号。本机曾需 `httpx[socks]`，仅实际代理需要时安装。
+- 四组诊断已交付，v2格式失败与v3结果见[四组报告](paired_diagnostic_v3_report.md)；九组真实叠图已交付，重建和复算命令见[九组报告](overlay_diagnostic_v1_report.md)。不要因迁移重复执行已完成实验。
+- 十一组关键点／骨架实验的冻结路径、字体、暂停记录与具体迁移限制见[姿态实验报告](pose_diagnostic_v1_report.md#暂停与跨服务器续接)。是否继续及真实进度只查progress顶部。
+- 历史浏览器为Playwright 1.63.0／Chromium 153.0.8010.12；共享库曾仅解压到用户缓存，见[浏览器环境记录](../artifacts/paired_diagnostic_v2/browser_environment.json)。核验页面仅监听回环地址，必要时SSH转发，不默认公开。
+- 中文核验页曾使用用户级WenQuanYi Micro Hei字体，来源、版本、SHA和位置见[字体记录](../artifacts/overlay_diagnostic_v1/browser_font_setup.json)。它与姿态PNG渲染依赖的DejaVuSans是不同用途，分别核验。
+- 当前已接收标注及来源见[manifest](../data/annotations/assisted_reviewed_v1/manifest.json)，不因旧机私有submissions缺失而重做。完整原始提交复验才按manifest恢复所需原件。

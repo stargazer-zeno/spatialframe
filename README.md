@@ -1,12 +1,12 @@
 # MirrorFrame-Agent
 
-用途：身体身份与参考系绑定研究项目的入口。使用方式：新服务器先按迁移指南安装，Codex按AGENTS和当前进度继续，人工通过文件索引与核验页面检查成果。
+用途：身体身份与参考系绑定研究项目的入口。使用方式：新服务器先按迁移指南接管，Codex按AGENTS和当前进度继续，人工通过文件索引与核验页面检查成果。
 
-**当前：P0完成，120条机器辅助人工审核已接收，92对问题（60对train、32对dev）。下一步为四组配对诊断，尚未取得独立验证的方法增益。**
+**当前阶段、完成状态与下一动作以[进度顶部交接摘要](docs/progress.md)为准。** 新服务器使用[共享NAS提示词](docs/next_stage_server_guide.md#共享nas提示词)或[仅GitHub提示词](docs/next_stage_server_guide.md#仅github同步提示词)，不用重新描述整个项目。
 
 ## 主要入口
 
-- [迁移与执行指南](docs/next_stage_server_guide.md)：Conda、自动模型下载、资源和具体诊断任务。
+- [迁移与执行指南](docs/next_stage_server_guide.md)：两种存储场景、Conda、固定模型、运行限制和完成／暂停交接。
 - [当前进度](docs/progress.md)：最新状态、资源依赖及下一动作。
 - [实施计划](docs/implementation_plan.md)：当前任务与后续顺序。
 - [文件介绍索引](docs/file_index.md)：文件用途、入口及目录职责。
@@ -15,27 +15,9 @@
 
 ## 新服务器快速开始
 
-先安装Conda，进入仓库根目录。下列CUDA wheel适用于支持CUDA 12.1 wheel的驱动；其他驱动按迁移指南调整PyTorch。
+先确认旧机任务已停止写入及本机仓库状态，再按[迁移指南](docs/next_stage_server_guide.md)恢复环境和当前协议指定的模型。共享NAS优先复用可访问产物；仅GitHub同步时区分已保存、可下载、可重建及必须转移的资源。
 
-```bash
-conda env create -f configs/conda-environment.yml
-conda activate spatialframe
-python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
-python -m pip install -r configs/environment-tested.txt
-python -m pip install -e .
-python scripts/download_model.py
-python scripts/check_readiness.py
-```
-
-模型默认下载官方Qwen3.5-4B至 `artifacts/model_cache/Qwen3.5-4B/`，不会上传Git。首次解析固定commit，重复运行复用该版本的缓存；新模型版本不假定与旧机权重相同。推理/训练模型路径优先级为 `--model`、`SPATIALFRAME_MODEL_DIR`、项目缓存。显式指定旧模型路径仍可继续旧实验协议。
-
-```bash
-python -m mirrorframe.cli --help
-python -m mirrorframe.train --help
-python -m unittest discover -s tests -v
-```
-
-旧语义infer需要options；不能直接将当前无options派对文件传入。下一阶段的专用诊断入口尚待实现，具体任务见迁移指南。工具定位器仍未校准，正式状态trainer不把辅助审核标签视为独立证据。
+不同入口的模型路径行为及resume能力不同，冻结实验不能仅靠传入新 `--model` 路径就认定已迁移。诊断入口已实现，具体运行和报告命令见当前进度链接的实验报告；旧语义infer需要options，不能直接传入当前无options问题对。工具定位器仍需真实后端，正式状态trainer不把辅助审核标签视为独立证据。
 
 ## 审核数据与页面
 

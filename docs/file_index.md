@@ -7,8 +7,8 @@
 | 路径 | 作用 | 使用方式／输入输出 | 状态 |
 |---|---|---|---|
 | [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs不随push上传 | 当前 |
-| [AGENTS.md](../AGENTS.md) | 执行、文件说明与跨服务器续接规则 | 会话启动读取；约束工作方式 | 当前 |
-| [README.md](../README.md) | 项目入口和快速安装 | 人工/Codex导航至指南与进度 | 当前 |
+| [AGENTS.md](../AGENTS.md) | 执行、文件说明、NAS单一写入方及GitHub恢复／交接规则 | 会话启动读取；按存储场景接管，一个阶段交付，完成或暂停均记录 | 当前 |
+| [README.md](../README.md) | 项目入口和两种跨服务器续接提示词导航 | 人工/Codex先接管，再按当前进度恢复环境和执行 | 当前 |
 | [configs/annotation-tools-tested.txt](../configs/annotation-tools-tested.txt) | RTMLib标注工具依赖快照 | 仅重跑标注工具时用于隔离环境 | 当前 |
 | [configs/conda-environment.yml](../configs/conda-environment.yml) | Python 3.10 Conda基础环境 | conda env create -f；输出spatialframe环境 | 当前 |
 | [configs/environment-tested.txt](../configs/environment-tested.txt) | 模型依赖版本快照（含处理器所需torchvision） | 先装CUDA PyTorch再pip -r；供环境复现 | 当前 |
@@ -23,9 +23,9 @@
 | [docs/final_collection.md](../docs/final_collection.md) | 新源独立final采集方案 | 进入final阶段再使用 | 当前 |
 | [docs/implementation_plan.md](../docs/implementation_plan.md) | 当前任务及人工核查后VD自动工具、扩数据/模型容量和训练顺序 | 读取当前阶段与固定对照安排，避免执行历史待办 | 当前 |
 | [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
-| [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | Conda、下载和诊断执行指南 | 首次迁移顺序执行；后续按任务阅读 | 当前 |
+| [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | NAS／GitHub接管、固定模型迁移限制、资源策略与统一交接指南 | 先选存储场景；两种可复用提示词→继续一个已授权阶段、检查并同步 | 当前 |
 | [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |
-| [docs/progress.md](../docs/progress.md) | 最新进度、资源依赖与下一动作 | 会话先读；阶段完成后更新 | 当前 |
+| [docs/progress.md](../docs/progress.md) | 唯一当前交接摘要、资源依赖、产物位置与下一动作 | 会话先读顶部；阶段完成或中途暂停均更新，详细证据链接run | 当前 |
 | [pyproject.toml](../pyproject.toml) | 包定义与依赖范围 | pip install -e .；生成可导入mirrorframe | 当前 |
 | [scripts/annotation/build_packet.py](../scripts/annotation/build_packet.py) | 合并机器候选与助手复核 | python脚本--help；工具运行→待人工审核包 | 当前 |
 | [scripts/annotation/check_browser.py](../scripts/annotation/check_browser.py) | 审核页浏览器交互验证 | 启动本地页面后运行；需要Playwright和浏览器依赖 | 当前 |
