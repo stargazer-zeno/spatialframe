@@ -21,7 +21,7 @@
 | [docs/experiment_protocol.md](../docs/experiment_protocol.md) | 防泄漏、比较和研究结论规则 | 实验设计及评分时查阅 | 当前 |
 | [docs/file_index.md](../docs/file_index.md) | 本索引；手写文件逐项与批量数据分组介绍 | 新增/移动/删除文件时同一提交维护 | 当前 |
 | [docs/final_collection.md](../docs/final_collection.md) | 新源独立final采集方案 | 进入final阶段再使用 | 当前 |
-| [docs/implementation_plan.md](../docs/implementation_plan.md) | 当前任务与后续顺序 | 读取当前阶段，避免执行历史待办 | 当前 |
+| [docs/implementation_plan.md](../docs/implementation_plan.md) | 当前任务及人工核查后VD自动工具、扩数据/模型容量和训练顺序 | 读取当前阶段与固定对照安排，避免执行历史待办 | 当前 |
 | [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
 | [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | Conda、下载和诊断执行指南 | 首次迁移顺序执行；后续按任务阅读 | 当前 |
 | [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |
