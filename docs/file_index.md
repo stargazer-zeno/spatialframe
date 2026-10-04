@@ -24,6 +24,7 @@
 | [docs/implementation_plan.md](../docs/implementation_plan.md) | 当前任务与后续顺序 | 读取当前阶段，避免执行历史待办 | 当前 |
 | [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
 | [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | Conda、下载和诊断执行指南 | 首次迁移顺序执行；后续按任务阅读 | 当前 |
+| [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |
 | [docs/progress.md](../docs/progress.md) | 最新进度、资源依赖与下一动作 | 会话先读；阶段完成后更新 | 当前 |
 | [pyproject.toml](../pyproject.toml) | 包定义与依赖范围 | pip install -e .；生成可导入mirrorframe | 当前 |
 | [scripts/annotation/build_packet.py](../scripts/annotation/build_packet.py) | 合并机器候选与助手复核 | python脚本--help；工具运行→待人工审核包 | 当前 |
@@ -78,8 +79,8 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
-| `artifacts/paired_diagnostic_v3/` | v3严格无代码围栏提示协议；paired_diagnostic真实运行、paired_report生成紧凑预测/指标/报告/HTML，v2保留环境及失败smoke来源 | 当前开发诊断，紧凑产物Git保留 |
-| `artifacts/paired_diagnostic_v2/` | v2冻结protocol、data_validation/processor_check、environment/browser_environment、download_transport、model_manifest/readiness及failed_smoke_index；paired_diagnostic/paired_report生成，指标可从紧凑原始预测复算，evidence_verified=false | 当前开发诊断，紧凑产物Git保留 |
+| `artifacts/paired_diagnostic_v3/` | v3冻结protocol、artifact_manifest交付哈希清单、smoke/execution索引、tests日志；paired_diagnostic真实运行、paired_report生成results内紧凑预测/指标/错误分析/报告/HTML。coordinate_audit按中文报告的x坐标公式生成；verification逐项复算原始输出，browser_verification由check_diagnostic_review生成；run_index为来源manifest | 当前开发诊断，紧凑产物Git保留 |
+| `artifacts/paired_diagnostic_v2/` | v2冻结protocol与失败smoke保留；data_validation/processor_check为数据/预处理检查，environment/browser_environment为实际依赖，model_manifest/readiness为下载脚本/就绪检查输出，download_transport记录官方SHA核验；v3沿用这些资源，evidence_verified=false | 本轮资源与失败证据，Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |

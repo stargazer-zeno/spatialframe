@@ -1,0 +1,147 @@
+{
+  "stage_directory": "artifacts/runs/stage_20261004T043126Z_pengxingchen-91",
+  "runs": {
+    "smoke": {
+      "A": "artifacts/runs/20261004T042831Z_pengxingchen-91_smoke_A_0b939652",
+      "B": "artifacts/runs/20261004T043135Z_pengxingchen-91_smoke_B_b871c03e",
+      "C": "artifacts/runs/20261004T043213Z_pengxingchen-91_smoke_C_dfea4d01",
+      "D": "artifacts/runs/20261004T043254Z_pengxingchen-91_smoke_D_6540a194"
+    },
+    "dev": {
+      "A": "artifacts/runs/20261004T043338Z_pengxingchen-91_dev_A_94aceeed",
+      "B": "artifacts/runs/20261004T043517Z_pengxingchen-91_dev_B_3c1fd3db",
+      "C": "artifacts/runs/20261004T043654Z_pengxingchen-91_dev_C_1ff88c3e",
+      "D": "artifacts/runs/20261004T043822Z_pengxingchen-91_dev_D_4d932d17"
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.paired_diagnostic",
+        "--model",
+        "/root/nas/model",
+        "--split",
+        "smoke",
+        "--group",
+        "B"
+      ],
+      "gpu_query": "0, 640, 0\n1, 620, 0\n2, 24126, 0\n3, 24126, 0\n",
+      "log": "artifacts/runs/stage_20261004T043126Z_pengxingchen-91/smoke_B.log"
+    },
+    {
+      "argv": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.paired_diagnostic",
+        "--model",
+        "/root/nas/model",
+        "--split",
+        "smoke",
+        "--group",
+        "C"
+      ],
+      "gpu_query": "0, 640, 0\n1, 620, 0\n2, 24126, 0\n3, 24126, 0\n",
+      "log": "artifacts/runs/stage_20261004T043126Z_pengxingchen-91/smoke_C.log"
+    },
+    {
+      "argv": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.paired_diagnostic",
+        "--model",
+        "/root/nas/model",
+        "--split",
+        "smoke",
+        "--group",
+        "D"
+      ],
+      "gpu_query": "0, 640, 0\n1, 620, 0\n2, 24126, 0\n3, 24126, 0\n",
+      "log": "artifacts/runs/stage_20261004T043126Z_pengxingchen-91/smoke_D.log"
+    },
+    {
+      "argv": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.paired_diagnostic",
+        "--model",
+        "/root/nas/model",
+        "--split",
+        "dev",
+        "--group",
+        "A",
+        "--smoke-runs",
+        "artifacts/runs/20261004T042831Z_pengxingchen-91_smoke_A_0b939652",
+        "artifacts/runs/20261004T043135Z_pengxingchen-91_smoke_B_b871c03e",
+        "artifacts/runs/20261004T043213Z_pengxingchen-91_smoke_C_dfea4d01",
+        "artifacts/runs/20261004T043254Z_pengxingchen-91_smoke_D_6540a194"
+      ],
+      "gpu_query": "0, 640, 0\n1, 620, 0\n2, 24126, 0\n3, 24126, 0\n",
+      "log": "artifacts/runs/stage_20261004T043126Z_pengxingchen-91/dev_A.log"
+    },
+    {
+      "argv": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.paired_diagnostic",
+        "--model",
+        "/root/nas/model",
+        "--split",
+        "dev",
+        "--group",
+        "B",
+        "--smoke-runs",
+        "artifacts/runs/20261004T042831Z_pengxingchen-91_smoke_A_0b939652",
+        "artifacts/runs/20261004T043135Z_pengxingchen-91_smoke_B_b871c03e",
+        "artifacts/runs/20261004T043213Z_pengxingchen-91_smoke_C_dfea4d01",
+        "artifacts/runs/20261004T043254Z_pengxingchen-91_smoke_D_6540a194"
+      ],
+      "gpu_query": "0, 640, 0\n1, 620, 0\n2, 24126, 0\n3, 24126, 0\n",
+      "log": "artifacts/runs/stage_20261004T043126Z_pengxingchen-91/dev_B.log"
+    },
+    {
+      "argv": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.paired_diagnostic",
+        "--model",
+        "/root/nas/model",
+        "--split",
+        "dev",
+        "--group",
+        "C",
+        "--smoke-runs",
+        "artifacts/runs/20261004T042831Z_pengxingchen-91_smoke_A_0b939652",
+        "artifacts/runs/20261004T043135Z_pengxingchen-91_smoke_B_b871c03e",
+        "artifacts/runs/20261004T043213Z_pengxingchen-91_smoke_C_dfea4d01",
+        "artifacts/runs/20261004T043254Z_pengxingchen-91_smoke_D_6540a194"
+      ],
+      "gpu_query": "0, 640, 0\n1, 620, 0\n2, 24126, 0\n3, 24126, 0\n",
+      "log": "artifacts/runs/stage_20261004T043126Z_pengxingchen-91/dev_C.log"
+    },
+    {
+      "argv": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.paired_diagnostic",
+        "--model",
+        "/root/nas/model",
+        "--split",
+        "dev",
+        "--group",
+        "D",
+        "--smoke-runs",
+        "artifacts/runs/20261004T042831Z_pengxingchen-91_smoke_A_0b939652",
+        "artifacts/runs/20261004T043135Z_pengxingchen-91_smoke_B_b871c03e",
+        "artifacts/runs/20261004T043213Z_pengxingchen-91_smoke_C_dfea4d01",
+        "artifacts/runs/20261004T043254Z_pengxingchen-91_smoke_D_6540a194"
+      ],
+      "gpu_query": "0, 640, 0\n1, 620, 0\n2, 24126, 0\n3, 24126, 0\n",
+      "log": "artifacts/runs/stage_20261004T043126Z_pengxingchen-91/dev_D.log"
+    }
+  ],
+  "status": "complete",
+  "omp_num_threads": 4,
+  "gpu": 2
+}

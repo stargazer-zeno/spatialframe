@@ -1,0 +1,1122 @@
+{
+  "runs": {
+    "A": {
+      "path": "artifacts/runs/20261004T043338Z_pengxingchen-91_dev_A_94aceeed",
+      "config": {
+        "protocol": "paired_perception_v3",
+        "adapter": null,
+        "do_sample": false,
+        "enable_thinking": false,
+        "max_pixels": 262144,
+        "max_new_tokens": 64,
+        "seed": 20260920,
+        "evidence_verified": false,
+        "group": "A",
+        "split": "dev",
+        "run_id": "20261004T043338Z_pengxingchen-91_dev_A_94aceeed",
+        "data_sha256": "12e2ca258b70a6ba7e69f3cdafaa393a943e82cab8d18d2404e60dc8afb42494",
+        "model": "/root/nas/model/Qwen3.5-4B",
+        "sample_ids": [
+          "mq_05206315ca35c2797159_body",
+          "mq_05206315ca35c2797159_screen",
+          "mq_0fb38e76803865796ae8_body",
+          "mq_0fb38e76803865796ae8_screen",
+          "mq_1ba32801a4abd75c80a3_body",
+          "mq_1ba32801a4abd75c80a3_screen",
+          "mq_1c9714c8fbc162e0642c_body",
+          "mq_1c9714c8fbc162e0642c_screen",
+          "mq_1e062ee4a76852608df4_body",
+          "mq_1e062ee4a76852608df4_screen",
+          "mq_26812d2fb7e63d1c1a9b_body",
+          "mq_26812d2fb7e63d1c1a9b_screen",
+          "mq_2871956011a44d7dd0c0_body",
+          "mq_2871956011a44d7dd0c0_screen",
+          "mq_2a5539bc6ce89aeeade3_body",
+          "mq_2a5539bc6ce89aeeade3_screen",
+          "mq_3497abc19be48249ef81_body",
+          "mq_3497abc19be48249ef81_screen",
+          "mq_4369eff61e70c9b1e561_body",
+          "mq_4369eff61e70c9b1e561_screen",
+          "mq_4be05c627366e12ed52e_body",
+          "mq_4be05c627366e12ed52e_screen",
+          "mq_54add6f1444e6ffcd1ee_body",
+          "mq_54add6f1444e6ffcd1ee_screen",
+          "mq_5687c614bbb8c9262663_body",
+          "mq_5687c614bbb8c9262663_screen",
+          "mq_631bdbd4232fcc2c4e53_body",
+          "mq_631bdbd4232fcc2c4e53_screen",
+          "mq_67e497d7a21d4ef1c735_body",
+          "mq_67e497d7a21d4ef1c735_screen",
+          "mq_7e07c2ec16f26a0dca67_body",
+          "mq_7e07c2ec16f26a0dca67_screen",
+          "mq_8b44ab687d0a3d214377_body",
+          "mq_8b44ab687d0a3d214377_screen",
+          "mq_8b716e0e87ca73d6833f_body",
+          "mq_8b716e0e87ca73d6833f_screen",
+          "mq_8d958a931e61675b42ac_body",
+          "mq_8d958a931e61675b42ac_screen",
+          "mq_8f7c71e0bab338660e3a_body",
+          "mq_8f7c71e0bab338660e3a_screen",
+          "mq_935b89a9d856cc42fb70_body",
+          "mq_935b89a9d856cc42fb70_screen",
+          "mq_9e1886f3c23584dddb55_body",
+          "mq_9e1886f3c23584dddb55_screen",
+          "mq_a97c7dd86310199f737a_body",
+          "mq_a97c7dd86310199f737a_screen",
+          "mq_bd830c4783e496766c93_body",
+          "mq_bd830c4783e496766c93_screen",
+          "mq_be8004085ef3d22b6397_body",
+          "mq_be8004085ef3d22b6397_screen",
+          "mq_bedcc2cdf2732e8eb62e_body",
+          "mq_bedcc2cdf2732e8eb62e_screen",
+          "mq_bf4e9bf0831737df3996_body",
+          "mq_bf4e9bf0831737df3996_screen",
+          "mq_cd66690dbc1494a908db_body",
+          "mq_cd66690dbc1494a908db_screen",
+          "mq_cfcc5675778dca1ef0f7_body",
+          "mq_cfcc5675778dca1ef0f7_screen",
+          "mq_d5bcc0ce31140582a79b_body",
+          "mq_d5bcc0ce31140582a79b_screen",
+          "mq_e3c8dee2a7846f4836b5_body",
+          "mq_e3c8dee2a7846f4836b5_screen",
+          "mq_fd854a4da185b5bf9d12_body",
+          "mq_fd854a4da185b5bf9d12_screen"
+        ],
+        "instruction": "Answer the current question using the original image and any supplied observations. Body side means the subject's anatomical side; image side means image coordinates. Coordinates are original-image pixels; boxes are [x_min,y_min,x_max,y_max]. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+        "image_sha256": {
+          "human_lower_limb1122.jpg": "05206315ca35c27971596fa6d67a1f80ba1fd0348118e3188a6ac0f1e16172d6",
+          "human_upper_limb0276.jpg": "0fb38e76803865796ae8b61f7e259f2d0389e1997d70311367cc7b702179f6c8",
+          "human_upper_limb0911.jpg": "1ba32801a4abd75c80a37404503e766e3b8278fd9c6613231055cf6947e19daf",
+          "human_lower_limb1353.jpg": "1c9714c8fbc162e0642c4acaa77efe7a3733c2c640627e889476c6f041e7fd5e",
+          "human_lower_limb0648.jpg": "1e062ee4a76852608df4a57c0d233620a5e8e69505148016adbcb79a2252b1aa",
+          "human_upper_limb0303.jpg": "26812d2fb7e63d1c1a9b6f9feb7f883828ee86faacf5a375971b3dd8dc17d11e",
+          "human_upper_limb0722.jpg": "2871956011a44d7dd0c02f62a49185ec47038050b8d8f8d98f0e67a655d3d52b",
+          "human_lower_limb1876.jpg": "2a5539bc6ce89aeeade36024c241e31fb28e44fe8bb8c529985511fbcbeb9572",
+          "human_upper_limb1760.jpg": "3497abc19be48249ef8135c89f55e5564799708b4c283289fe61b26ed515af2e",
+          "human_upper_limb0955.jpg": "4369eff61e70c9b1e561f6745ccd95d51f48fe25d8620b5d37f40f38f632cbcf",
+          "human_upper_limb1822.jpg": "4be05c627366e12ed52e6c47854e44f368ff690ed0757f816473fd2d2a710a7e",
+          "human_lower_limb0013.jpg": "54add6f1444e6ffcd1ee68846e0837803f19106695a5f669f61e0968abb62ccc",
+          "human_upper_limb0666.jpg": "5687c614bbb8c9262663327f596a0c80a90bdce5de80ecdafe77e429c2cc20a1",
+          "human_lower_limb1411.jpg": "631bdbd4232fcc2c4e537894c0dea32ef1f8be9774c53c3fb1fcbccbd6e423ad",
+          "human_lower_limb0609.jpg": "67e497d7a21d4ef1c735b10f1f9c54259ca639673f4579259a0c2ec054cb9398",
+          "human_upper_limb0688.jpg": "7e07c2ec16f26a0dca67971523f554e97b9d4630f7e1a19f7e9067f1599d6daf",
+          "human_lower_limb0958.jpg": "8b44ab687d0a3d2143775643fcb440f2e4b6481dc78e69b9ad26fe8f9d05cb66",
+          "human_upper_limb1151.jpg": "8b716e0e87ca73d6833fdc354c60ebc8e6a8c079e0bcf9c10bc89a2ee5aa8797",
+          "human_upper_limb1057.jpg": "8d958a931e61675b42ac8617228e1c5095f8f74f3806bf673f7cfae332bb6893",
+          "human_lower_limb0365.jpg": "8f7c71e0bab338660e3aed9288a0acfa7229709a547986a189c955363632267c",
+          "human_lower_limb0819.jpg": "935b89a9d856cc42fb70629536e5b8c8cf021b187e0e08d00a5c48491697b500",
+          "human_upper_limb0078.jpg": "9e1886f3c23584dddb553abf1baec9751aba85a75f94dc47f0b3bcf47ab524b3",
+          "human_lower_limb0280.jpg": "a97c7dd86310199f737a64fa03370ccecfcdbad458970d4227bcf8156a2eef27",
+          "human_upper_limb1089.jpg": "bd830c4783e496766c93b845385d15bd6054286262c51ed713cc940c37d878a4",
+          "human_lower_limb0254.jpg": "be8004085ef3d22b63979cc668484add39e24ce62508ecbfe8421fcfa1027cf2",
+          "human_upper_limb0653.jpg": "bedcc2cdf2732e8eb62e1f44518133ee48cc85d4e3d9ceb203b0905d036cf11a",
+          "human_upper_limb0638.jpg": "bf4e9bf0831737df3996b7b0cbea1aa0e0a78b87480021fd62b1793bdec7d3d7",
+          "human_upper_limb1015.jpg": "cd66690dbc1494a908db3b4955d9fdd6fd250286a02aa096925164d1ce61e224",
+          "human_upper_limb1014.jpg": "cfcc5675778dca1ef0f7d93c7e6dcf7d7fb4f685a8a553454bdd6f21a9ff3988",
+          "human_upper_limb0066.jpg": "d5bcc0ce31140582a79b4a1dd3e02505735dec8837de3a3b9de068fe8c19a834",
+          "human_upper_limb1186.jpg": "e3c8dee2a7846f4836b5c52bca2748730e7ef3ce8f96d0c7600467ce7e7e3609",
+          "human_lower_limb1775.jpg": "fd854a4da185b5bf9d12589f9440533d7666212023c91e276390d7674fafe0d9"
+        },
+        "provenance": {
+          "python": "3.10.21",
+          "packages": {
+            "torch": "2.5.1+cu121",
+            "torchvision": "0.20.1+cu121",
+            "transformers": "5.6.0.dev0",
+            "Pillow": "12.2.0",
+            "peft": "0.18.1",
+            "accelerate": "1.13.0",
+            "huggingface-hub": "1.10.1",
+            "tokenizers": "0.22.2",
+            "safetensors": "0.7.0",
+            "qwen-vl-utils": "0.0.14"
+          },
+          "created_utc": "2026-10-04T04:33:42Z",
+          "cuda_visible_devices": "2",
+          "model_metadata_sha256": {
+            "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+            "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+            "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+            "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+          },
+          "weight_files": [
+            {
+              "name": "model.safetensors-00001-of-00002.safetensors",
+              "bytes": 5329398688,
+              "mtime_ns": 1791087615592432500
+            },
+            {
+              "name": "model.safetensors-00002-of-00002.safetensors",
+              "bytes": 3990429408,
+              "mtime_ns": 1791087186472816900
+            }
+          ],
+          "source_sha256": {
+            "__init__.py": "90a2aeacd26de016f384e16c73cbd71c79df06a97da051799c30bcd2cd81769a",
+            "agent.py": "14a60034a4ca69e468d1e4c32788e2da48b9f508275e9986311893f1f6cc8220",
+            "annotation_ui.py": "617d2946f30db40c6801cf52dea75410a877c1bb02a67935c0cde815a80ff8f0",
+            "annotations.py": "b8bfbc47a29bf91681793dc9d393546697650f82a1c5798579f04c563746afbd",
+            "assisted.py": "55b5a72a31bad3df9c1bea3a46b04f6857fb77c004d7ab29e94e686b08e6e682",
+            "assisted_ui.py": "a4b5378186ce0287453555fc8b153b65d474c2e98ca2394ce1a54fe6f83effe2",
+            "cli.py": "a4685493ec1168b6083016c9b85c46599019182ea64cb2f93b20738b086b6453",
+            "data.py": "262b7b6dfe34cccc3a4c5b792e0dc52921095a92679dc6b3f7e925ed48efbea4",
+            "diagnostics.py": "d3426293e170bd8c3c0a21cb12ee6d8d5bcb67ad8ef7d594430d1240698f99f9",
+            "evaluate.py": "a528b070bdb892156892caf52c2f40892edbb299d6e227412ee9115abdf18013",
+            "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+            "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+            "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+            "model_download.py": "b54543c3a32b35c54edd25c785bae9628bf6553a5df232ce8bc79ccd1244e14c",
+            "model_paths.py": "15dfe76a057eee17aeae5c641f263897df7431ba59c3c033788afd97a641f2ed",
+            "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+            "paired_report.py": "e80d353612dd9469716514d86dbeb2f88356c9e95bbf91d342699a7cb602f74e",
+            "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb",
+            "readiness.py": "9be25ceada0bcfd4736b331003843327d7d0073fade8cf56ceb9df53f7b6d5c6",
+            "relations.py": "5c00abd8bae3903e01197f23fde80ff0aa446ab3db85b3ccd3d25262a9e00d1a",
+            "semantics.py": "01275bd4e020d1a73fdbd76a7080d39c2bd3c588931b8ef429d34cd1bef72495",
+            "tools.py": "a5901cf224905c1c118adee1fada1349ec5ade630d038d5d5f8f4f5bd5771903",
+            "train.py": "87770a504b2dcdfe1a387a5d873e5015280ef942615dc320f7deccfc2fb03a93"
+          },
+          "weight_content_sha256_recorded": false
+        },
+        "git_commit": "b69f49147b942309899d95c3160d3adc0406bc3c",
+        "protocol_sha256": "6362f34bffa1eea4d0914fb69e56163dd08091ba374ecce45232faff519e2ec5",
+        "prompt_sha256": "c6728d85a78feedf6d32bc3b01af0e46491480b01e4a0a1fe56acf0683bf46c4",
+        "gpu": "index, uuid, name, memory.used [MiB], utilization.gpu [%]\n0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, NVIDIA GeForce RTX 3090, 23488 MiB, 0 %\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, NVIDIA GeForce RTX 3090, 23508 MiB, 0 %\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, NVIDIA GeForce RTX 3090, 1 MiB, 0 %\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, NVIDIA GeForce RTX 3090, 1 MiB, 0 %\n",
+        "model_download": {
+          "repo_id": "Qwen/Qwen3.5-4B",
+          "requested_revision": "main",
+          "resolved_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "expected_files": [
+            ".gitattributes",
+            "LICENSE",
+            "README.md",
+            "chat_template.jinja",
+            "config.json",
+            "merges.txt",
+            "model.safetensors-00001-of-00002.safetensors",
+            "model.safetensors-00002-of-00002.safetensors",
+            "model.safetensors.index.json",
+            "preprocessor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "video_preprocessor_config.json",
+            "vocab.json"
+          ],
+          "status": "complete",
+          "files": [
+            {
+              "name": ".gitattributes",
+              "bytes": 1570,
+              "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+            },
+            {
+              "name": "LICENSE",
+              "bytes": 11544,
+              "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+            },
+            {
+              "name": "README.md",
+              "bytes": 77661,
+              "sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb"
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 7756,
+              "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+            },
+            {
+              "name": "config.json",
+              "bytes": 3161,
+              "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 3353259,
+              "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+            },
+            {
+              "name": "model.safetensors-00001-of-00002.safetensors",
+              "bytes": 5329398688,
+              "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61"
+            },
+            {
+              "name": "model.safetensors-00002-of-00002.safetensors",
+              "bytes": 3990429408,
+              "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+            },
+            {
+              "name": "model.safetensors.index.json",
+              "bytes": 76196,
+              "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d"
+            },
+            {
+              "name": "preprocessor_config.json",
+              "bytes": 390,
+              "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 12807982,
+              "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 16710,
+              "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+            },
+            {
+              "name": "video_preprocessor_config.json",
+              "bytes": 385,
+              "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 6722759,
+              "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+            }
+          ]
+        }
+      },
+      "predictions_sha256": "da4498aa0fdeffce1736dcfc3ec454c8aa7d9ab3629ad19635ad2d0792624dac"
+    },
+    "B": {
+      "path": "artifacts/runs/20261004T043517Z_pengxingchen-91_dev_B_3c1fd3db",
+      "config": {
+        "protocol": "paired_perception_v3",
+        "adapter": null,
+        "do_sample": false,
+        "enable_thinking": false,
+        "max_pixels": 262144,
+        "max_new_tokens": 64,
+        "seed": 20260920,
+        "evidence_verified": false,
+        "group": "B",
+        "split": "dev",
+        "run_id": "20261004T043517Z_pengxingchen-91_dev_B_3c1fd3db",
+        "data_sha256": "12e2ca258b70a6ba7e69f3cdafaa393a943e82cab8d18d2404e60dc8afb42494",
+        "model": "/root/nas/model/Qwen3.5-4B",
+        "sample_ids": [
+          "mq_05206315ca35c2797159_body",
+          "mq_05206315ca35c2797159_screen",
+          "mq_0fb38e76803865796ae8_body",
+          "mq_0fb38e76803865796ae8_screen",
+          "mq_1ba32801a4abd75c80a3_body",
+          "mq_1ba32801a4abd75c80a3_screen",
+          "mq_1c9714c8fbc162e0642c_body",
+          "mq_1c9714c8fbc162e0642c_screen",
+          "mq_1e062ee4a76852608df4_body",
+          "mq_1e062ee4a76852608df4_screen",
+          "mq_26812d2fb7e63d1c1a9b_body",
+          "mq_26812d2fb7e63d1c1a9b_screen",
+          "mq_2871956011a44d7dd0c0_body",
+          "mq_2871956011a44d7dd0c0_screen",
+          "mq_2a5539bc6ce89aeeade3_body",
+          "mq_2a5539bc6ce89aeeade3_screen",
+          "mq_3497abc19be48249ef81_body",
+          "mq_3497abc19be48249ef81_screen",
+          "mq_4369eff61e70c9b1e561_body",
+          "mq_4369eff61e70c9b1e561_screen",
+          "mq_4be05c627366e12ed52e_body",
+          "mq_4be05c627366e12ed52e_screen",
+          "mq_54add6f1444e6ffcd1ee_body",
+          "mq_54add6f1444e6ffcd1ee_screen",
+          "mq_5687c614bbb8c9262663_body",
+          "mq_5687c614bbb8c9262663_screen",
+          "mq_631bdbd4232fcc2c4e53_body",
+          "mq_631bdbd4232fcc2c4e53_screen",
+          "mq_67e497d7a21d4ef1c735_body",
+          "mq_67e497d7a21d4ef1c735_screen",
+          "mq_7e07c2ec16f26a0dca67_body",
+          "mq_7e07c2ec16f26a0dca67_screen",
+          "mq_8b44ab687d0a3d214377_body",
+          "mq_8b44ab687d0a3d214377_screen",
+          "mq_8b716e0e87ca73d6833f_body",
+          "mq_8b716e0e87ca73d6833f_screen",
+          "mq_8d958a931e61675b42ac_body",
+          "mq_8d958a931e61675b42ac_screen",
+          "mq_8f7c71e0bab338660e3a_body",
+          "mq_8f7c71e0bab338660e3a_screen",
+          "mq_935b89a9d856cc42fb70_body",
+          "mq_935b89a9d856cc42fb70_screen",
+          "mq_9e1886f3c23584dddb55_body",
+          "mq_9e1886f3c23584dddb55_screen",
+          "mq_a97c7dd86310199f737a_body",
+          "mq_a97c7dd86310199f737a_screen",
+          "mq_bd830c4783e496766c93_body",
+          "mq_bd830c4783e496766c93_screen",
+          "mq_be8004085ef3d22b6397_body",
+          "mq_be8004085ef3d22b6397_screen",
+          "mq_bedcc2cdf2732e8eb62e_body",
+          "mq_bedcc2cdf2732e8eb62e_screen",
+          "mq_bf4e9bf0831737df3996_body",
+          "mq_bf4e9bf0831737df3996_screen",
+          "mq_cd66690dbc1494a908db_body",
+          "mq_cd66690dbc1494a908db_screen",
+          "mq_cfcc5675778dca1ef0f7_body",
+          "mq_cfcc5675778dca1ef0f7_screen",
+          "mq_d5bcc0ce31140582a79b_body",
+          "mq_d5bcc0ce31140582a79b_screen",
+          "mq_e3c8dee2a7846f4836b5_body",
+          "mq_e3c8dee2a7846f4836b5_screen",
+          "mq_fd854a4da185b5bf9d12_body",
+          "mq_fd854a4da185b5bf9d12_screen"
+        ],
+        "instruction": "Answer the current question using the original image and any supplied observations. Body side means the subject's anatomical side; image side means image coordinates. Coordinates are original-image pixels; boxes are [x_min,y_min,x_max,y_max]. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+        "image_sha256": {
+          "human_lower_limb1122.jpg": "05206315ca35c27971596fa6d67a1f80ba1fd0348118e3188a6ac0f1e16172d6",
+          "human_upper_limb0276.jpg": "0fb38e76803865796ae8b61f7e259f2d0389e1997d70311367cc7b702179f6c8",
+          "human_upper_limb0911.jpg": "1ba32801a4abd75c80a37404503e766e3b8278fd9c6613231055cf6947e19daf",
+          "human_lower_limb1353.jpg": "1c9714c8fbc162e0642c4acaa77efe7a3733c2c640627e889476c6f041e7fd5e",
+          "human_lower_limb0648.jpg": "1e062ee4a76852608df4a57c0d233620a5e8e69505148016adbcb79a2252b1aa",
+          "human_upper_limb0303.jpg": "26812d2fb7e63d1c1a9b6f9feb7f883828ee86faacf5a375971b3dd8dc17d11e",
+          "human_upper_limb0722.jpg": "2871956011a44d7dd0c02f62a49185ec47038050b8d8f8d98f0e67a655d3d52b",
+          "human_lower_limb1876.jpg": "2a5539bc6ce89aeeade36024c241e31fb28e44fe8bb8c529985511fbcbeb9572",
+          "human_upper_limb1760.jpg": "3497abc19be48249ef8135c89f55e5564799708b4c283289fe61b26ed515af2e",
+          "human_upper_limb0955.jpg": "4369eff61e70c9b1e561f6745ccd95d51f48fe25d8620b5d37f40f38f632cbcf",
+          "human_upper_limb1822.jpg": "4be05c627366e12ed52e6c47854e44f368ff690ed0757f816473fd2d2a710a7e",
+          "human_lower_limb0013.jpg": "54add6f1444e6ffcd1ee68846e0837803f19106695a5f669f61e0968abb62ccc",
+          "human_upper_limb0666.jpg": "5687c614bbb8c9262663327f596a0c80a90bdce5de80ecdafe77e429c2cc20a1",
+          "human_lower_limb1411.jpg": "631bdbd4232fcc2c4e537894c0dea32ef1f8be9774c53c3fb1fcbccbd6e423ad",
+          "human_lower_limb0609.jpg": "67e497d7a21d4ef1c735b10f1f9c54259ca639673f4579259a0c2ec054cb9398",
+          "human_upper_limb0688.jpg": "7e07c2ec16f26a0dca67971523f554e97b9d4630f7e1a19f7e9067f1599d6daf",
+          "human_lower_limb0958.jpg": "8b44ab687d0a3d2143775643fcb440f2e4b6481dc78e69b9ad26fe8f9d05cb66",
+          "human_upper_limb1151.jpg": "8b716e0e87ca73d6833fdc354c60ebc8e6a8c079e0bcf9c10bc89a2ee5aa8797",
+          "human_upper_limb1057.jpg": "8d958a931e61675b42ac8617228e1c5095f8f74f3806bf673f7cfae332bb6893",
+          "human_lower_limb0365.jpg": "8f7c71e0bab338660e3aed9288a0acfa7229709a547986a189c955363632267c",
+          "human_lower_limb0819.jpg": "935b89a9d856cc42fb70629536e5b8c8cf021b187e0e08d00a5c48491697b500",
+          "human_upper_limb0078.jpg": "9e1886f3c23584dddb553abf1baec9751aba85a75f94dc47f0b3bcf47ab524b3",
+          "human_lower_limb0280.jpg": "a97c7dd86310199f737a64fa03370ccecfcdbad458970d4227bcf8156a2eef27",
+          "human_upper_limb1089.jpg": "bd830c4783e496766c93b845385d15bd6054286262c51ed713cc940c37d878a4",
+          "human_lower_limb0254.jpg": "be8004085ef3d22b63979cc668484add39e24ce62508ecbfe8421fcfa1027cf2",
+          "human_upper_limb0653.jpg": "bedcc2cdf2732e8eb62e1f44518133ee48cc85d4e3d9ceb203b0905d036cf11a",
+          "human_upper_limb0638.jpg": "bf4e9bf0831737df3996b7b0cbea1aa0e0a78b87480021fd62b1793bdec7d3d7",
+          "human_upper_limb1015.jpg": "cd66690dbc1494a908db3b4955d9fdd6fd250286a02aa096925164d1ce61e224",
+          "human_upper_limb1014.jpg": "cfcc5675778dca1ef0f7d93c7e6dcf7d7fb4f685a8a553454bdd6f21a9ff3988",
+          "human_upper_limb0066.jpg": "d5bcc0ce31140582a79b4a1dd3e02505735dec8837de3a3b9de068fe8c19a834",
+          "human_upper_limb1186.jpg": "e3c8dee2a7846f4836b5c52bca2748730e7ef3ce8f96d0c7600467ce7e7e3609",
+          "human_lower_limb1775.jpg": "fd854a4da185b5bf9d12589f9440533d7666212023c91e276390d7674fafe0d9"
+        },
+        "provenance": {
+          "python": "3.10.21",
+          "packages": {
+            "torch": "2.5.1+cu121",
+            "torchvision": "0.20.1+cu121",
+            "transformers": "5.6.0.dev0",
+            "Pillow": "12.2.0",
+            "peft": "0.18.1",
+            "accelerate": "1.13.0",
+            "huggingface-hub": "1.10.1",
+            "tokenizers": "0.22.2",
+            "safetensors": "0.7.0",
+            "qwen-vl-utils": "0.0.14"
+          },
+          "created_utc": "2026-10-04T04:35:17Z",
+          "cuda_visible_devices": "2",
+          "model_metadata_sha256": {
+            "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+            "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+            "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+            "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+          },
+          "weight_files": [
+            {
+              "name": "model.safetensors-00001-of-00002.safetensors",
+              "bytes": 5329398688,
+              "mtime_ns": 1791087615592432500
+            },
+            {
+              "name": "model.safetensors-00002-of-00002.safetensors",
+              "bytes": 3990429408,
+              "mtime_ns": 1791087186472816900
+            }
+          ],
+          "source_sha256": {
+            "__init__.py": "90a2aeacd26de016f384e16c73cbd71c79df06a97da051799c30bcd2cd81769a",
+            "agent.py": "14a60034a4ca69e468d1e4c32788e2da48b9f508275e9986311893f1f6cc8220",
+            "annotation_ui.py": "617d2946f30db40c6801cf52dea75410a877c1bb02a67935c0cde815a80ff8f0",
+            "annotations.py": "b8bfbc47a29bf91681793dc9d393546697650f82a1c5798579f04c563746afbd",
+            "assisted.py": "55b5a72a31bad3df9c1bea3a46b04f6857fb77c004d7ab29e94e686b08e6e682",
+            "assisted_ui.py": "a4b5378186ce0287453555fc8b153b65d474c2e98ca2394ce1a54fe6f83effe2",
+            "cli.py": "a4685493ec1168b6083016c9b85c46599019182ea64cb2f93b20738b086b6453",
+            "data.py": "262b7b6dfe34cccc3a4c5b792e0dc52921095a92679dc6b3f7e925ed48efbea4",
+            "diagnostics.py": "d3426293e170bd8c3c0a21cb12ee6d8d5bcb67ad8ef7d594430d1240698f99f9",
+            "evaluate.py": "a528b070bdb892156892caf52c2f40892edbb299d6e227412ee9115abdf18013",
+            "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+            "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+            "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+            "model_download.py": "b54543c3a32b35c54edd25c785bae9628bf6553a5df232ce8bc79ccd1244e14c",
+            "model_paths.py": "15dfe76a057eee17aeae5c641f263897df7431ba59c3c033788afd97a641f2ed",
+            "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+            "paired_report.py": "e80d353612dd9469716514d86dbeb2f88356c9e95bbf91d342699a7cb602f74e",
+            "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb",
+            "readiness.py": "9be25ceada0bcfd4736b331003843327d7d0073fade8cf56ceb9df53f7b6d5c6",
+            "relations.py": "5c00abd8bae3903e01197f23fde80ff0aa446ab3db85b3ccd3d25262a9e00d1a",
+            "semantics.py": "01275bd4e020d1a73fdbd76a7080d39c2bd3c588931b8ef429d34cd1bef72495",
+            "tools.py": "a5901cf224905c1c118adee1fada1349ec5ade630d038d5d5f8f4f5bd5771903",
+            "train.py": "87770a504b2dcdfe1a387a5d873e5015280ef942615dc320f7deccfc2fb03a93"
+          },
+          "weight_content_sha256_recorded": false
+        },
+        "git_commit": "b69f49147b942309899d95c3160d3adc0406bc3c",
+        "protocol_sha256": "6362f34bffa1eea4d0914fb69e56163dd08091ba374ecce45232faff519e2ec5",
+        "prompt_sha256": "c6728d85a78feedf6d32bc3b01af0e46491480b01e4a0a1fe56acf0683bf46c4",
+        "gpu": "index, uuid, name, memory.used [MiB], utilization.gpu [%]\n0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, NVIDIA GeForce RTX 3090, 23488 MiB, 0 %\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, NVIDIA GeForce RTX 3090, 23508 MiB, 0 %\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, NVIDIA GeForce RTX 3090, 1 MiB, 0 %\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, NVIDIA GeForce RTX 3090, 1 MiB, 0 %\n",
+        "model_download": {
+          "repo_id": "Qwen/Qwen3.5-4B",
+          "requested_revision": "main",
+          "resolved_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "expected_files": [
+            ".gitattributes",
+            "LICENSE",
+            "README.md",
+            "chat_template.jinja",
+            "config.json",
+            "merges.txt",
+            "model.safetensors-00001-of-00002.safetensors",
+            "model.safetensors-00002-of-00002.safetensors",
+            "model.safetensors.index.json",
+            "preprocessor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "video_preprocessor_config.json",
+            "vocab.json"
+          ],
+          "status": "complete",
+          "files": [
+            {
+              "name": ".gitattributes",
+              "bytes": 1570,
+              "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+            },
+            {
+              "name": "LICENSE",
+              "bytes": 11544,
+              "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+            },
+            {
+              "name": "README.md",
+              "bytes": 77661,
+              "sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb"
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 7756,
+              "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+            },
+            {
+              "name": "config.json",
+              "bytes": 3161,
+              "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 3353259,
+              "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+            },
+            {
+              "name": "model.safetensors-00001-of-00002.safetensors",
+              "bytes": 5329398688,
+              "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61"
+            },
+            {
+              "name": "model.safetensors-00002-of-00002.safetensors",
+              "bytes": 3990429408,
+              "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+            },
+            {
+              "name": "model.safetensors.index.json",
+              "bytes": 76196,
+              "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d"
+            },
+            {
+              "name": "preprocessor_config.json",
+              "bytes": 390,
+              "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 12807982,
+              "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 16710,
+              "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+            },
+            {
+              "name": "video_preprocessor_config.json",
+              "bytes": 385,
+              "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 6722759,
+              "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+            }
+          ]
+        }
+      },
+      "predictions_sha256": "f2c17722cc4ab1b9d4d37fdc7f6d315f9ddd3743bae057c559dfeb19f4c35067"
+    },
+    "C": {
+      "path": "artifacts/runs/20261004T043654Z_pengxingchen-91_dev_C_1ff88c3e",
+      "config": {
+        "protocol": "paired_perception_v3",
+        "adapter": null,
+        "do_sample": false,
+        "enable_thinking": false,
+        "max_pixels": 262144,
+        "max_new_tokens": 64,
+        "seed": 20260920,
+        "evidence_verified": false,
+        "group": "C",
+        "split": "dev",
+        "run_id": "20261004T043654Z_pengxingchen-91_dev_C_1ff88c3e",
+        "data_sha256": "12e2ca258b70a6ba7e69f3cdafaa393a943e82cab8d18d2404e60dc8afb42494",
+        "model": "/root/nas/model/Qwen3.5-4B",
+        "sample_ids": [
+          "mq_05206315ca35c2797159_body",
+          "mq_05206315ca35c2797159_screen",
+          "mq_0fb38e76803865796ae8_body",
+          "mq_0fb38e76803865796ae8_screen",
+          "mq_1ba32801a4abd75c80a3_body",
+          "mq_1ba32801a4abd75c80a3_screen",
+          "mq_1c9714c8fbc162e0642c_body",
+          "mq_1c9714c8fbc162e0642c_screen",
+          "mq_1e062ee4a76852608df4_body",
+          "mq_1e062ee4a76852608df4_screen",
+          "mq_26812d2fb7e63d1c1a9b_body",
+          "mq_26812d2fb7e63d1c1a9b_screen",
+          "mq_2871956011a44d7dd0c0_body",
+          "mq_2871956011a44d7dd0c0_screen",
+          "mq_2a5539bc6ce89aeeade3_body",
+          "mq_2a5539bc6ce89aeeade3_screen",
+          "mq_3497abc19be48249ef81_body",
+          "mq_3497abc19be48249ef81_screen",
+          "mq_4369eff61e70c9b1e561_body",
+          "mq_4369eff61e70c9b1e561_screen",
+          "mq_4be05c627366e12ed52e_body",
+          "mq_4be05c627366e12ed52e_screen",
+          "mq_54add6f1444e6ffcd1ee_body",
+          "mq_54add6f1444e6ffcd1ee_screen",
+          "mq_5687c614bbb8c9262663_body",
+          "mq_5687c614bbb8c9262663_screen",
+          "mq_631bdbd4232fcc2c4e53_body",
+          "mq_631bdbd4232fcc2c4e53_screen",
+          "mq_67e497d7a21d4ef1c735_body",
+          "mq_67e497d7a21d4ef1c735_screen",
+          "mq_7e07c2ec16f26a0dca67_body",
+          "mq_7e07c2ec16f26a0dca67_screen",
+          "mq_8b44ab687d0a3d214377_body",
+          "mq_8b44ab687d0a3d214377_screen",
+          "mq_8b716e0e87ca73d6833f_body",
+          "mq_8b716e0e87ca73d6833f_screen",
+          "mq_8d958a931e61675b42ac_body",
+          "mq_8d958a931e61675b42ac_screen",
+          "mq_8f7c71e0bab338660e3a_body",
+          "mq_8f7c71e0bab338660e3a_screen",
+          "mq_935b89a9d856cc42fb70_body",
+          "mq_935b89a9d856cc42fb70_screen",
+          "mq_9e1886f3c23584dddb55_body",
+          "mq_9e1886f3c23584dddb55_screen",
+          "mq_a97c7dd86310199f737a_body",
+          "mq_a97c7dd86310199f737a_screen",
+          "mq_bd830c4783e496766c93_body",
+          "mq_bd830c4783e496766c93_screen",
+          "mq_be8004085ef3d22b6397_body",
+          "mq_be8004085ef3d22b6397_screen",
+          "mq_bedcc2cdf2732e8eb62e_body",
+          "mq_bedcc2cdf2732e8eb62e_screen",
+          "mq_bf4e9bf0831737df3996_body",
+          "mq_bf4e9bf0831737df3996_screen",
+          "mq_cd66690dbc1494a908db_body",
+          "mq_cd66690dbc1494a908db_screen",
+          "mq_cfcc5675778dca1ef0f7_body",
+          "mq_cfcc5675778dca1ef0f7_screen",
+          "mq_d5bcc0ce31140582a79b_body",
+          "mq_d5bcc0ce31140582a79b_screen",
+          "mq_e3c8dee2a7846f4836b5_body",
+          "mq_e3c8dee2a7846f4836b5_screen",
+          "mq_fd854a4da185b5bf9d12_body",
+          "mq_fd854a4da185b5bf9d12_screen"
+        ],
+        "instruction": "Answer the current question using the original image and any supplied observations. Body side means the subject's anatomical side; image side means image coordinates. Coordinates are original-image pixels; boxes are [x_min,y_min,x_max,y_max]. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+        "image_sha256": {
+          "human_lower_limb1122.jpg": "05206315ca35c27971596fa6d67a1f80ba1fd0348118e3188a6ac0f1e16172d6",
+          "human_upper_limb0276.jpg": "0fb38e76803865796ae8b61f7e259f2d0389e1997d70311367cc7b702179f6c8",
+          "human_upper_limb0911.jpg": "1ba32801a4abd75c80a37404503e766e3b8278fd9c6613231055cf6947e19daf",
+          "human_lower_limb1353.jpg": "1c9714c8fbc162e0642c4acaa77efe7a3733c2c640627e889476c6f041e7fd5e",
+          "human_lower_limb0648.jpg": "1e062ee4a76852608df4a57c0d233620a5e8e69505148016adbcb79a2252b1aa",
+          "human_upper_limb0303.jpg": "26812d2fb7e63d1c1a9b6f9feb7f883828ee86faacf5a375971b3dd8dc17d11e",
+          "human_upper_limb0722.jpg": "2871956011a44d7dd0c02f62a49185ec47038050b8d8f8d98f0e67a655d3d52b",
+          "human_lower_limb1876.jpg": "2a5539bc6ce89aeeade36024c241e31fb28e44fe8bb8c529985511fbcbeb9572",
+          "human_upper_limb1760.jpg": "3497abc19be48249ef8135c89f55e5564799708b4c283289fe61b26ed515af2e",
+          "human_upper_limb0955.jpg": "4369eff61e70c9b1e561f6745ccd95d51f48fe25d8620b5d37f40f38f632cbcf",
+          "human_upper_limb1822.jpg": "4be05c627366e12ed52e6c47854e44f368ff690ed0757f816473fd2d2a710a7e",
+          "human_lower_limb0013.jpg": "54add6f1444e6ffcd1ee68846e0837803f19106695a5f669f61e0968abb62ccc",
+          "human_upper_limb0666.jpg": "5687c614bbb8c9262663327f596a0c80a90bdce5de80ecdafe77e429c2cc20a1",
+          "human_lower_limb1411.jpg": "631bdbd4232fcc2c4e537894c0dea32ef1f8be9774c53c3fb1fcbccbd6e423ad",
+          "human_lower_limb0609.jpg": "67e497d7a21d4ef1c735b10f1f9c54259ca639673f4579259a0c2ec054cb9398",
+          "human_upper_limb0688.jpg": "7e07c2ec16f26a0dca67971523f554e97b9d4630f7e1a19f7e9067f1599d6daf",
+          "human_lower_limb0958.jpg": "8b44ab687d0a3d2143775643fcb440f2e4b6481dc78e69b9ad26fe8f9d05cb66",
+          "human_upper_limb1151.jpg": "8b716e0e87ca73d6833fdc354c60ebc8e6a8c079e0bcf9c10bc89a2ee5aa8797",
+          "human_upper_limb1057.jpg": "8d958a931e61675b42ac8617228e1c5095f8f74f3806bf673f7cfae332bb6893",
+          "human_lower_limb0365.jpg": "8f7c71e0bab338660e3aed9288a0acfa7229709a547986a189c955363632267c",
+          "human_lower_limb0819.jpg": "935b89a9d856cc42fb70629536e5b8c8cf021b187e0e08d00a5c48491697b500",
+          "human_upper_limb0078.jpg": "9e1886f3c23584dddb553abf1baec9751aba85a75f94dc47f0b3bcf47ab524b3",
+          "human_lower_limb0280.jpg": "a97c7dd86310199f737a64fa03370ccecfcdbad458970d4227bcf8156a2eef27",
+          "human_upper_limb1089.jpg": "bd830c4783e496766c93b845385d15bd6054286262c51ed713cc940c37d878a4",
+          "human_lower_limb0254.jpg": "be8004085ef3d22b63979cc668484add39e24ce62508ecbfe8421fcfa1027cf2",
+          "human_upper_limb0653.jpg": "bedcc2cdf2732e8eb62e1f44518133ee48cc85d4e3d9ceb203b0905d036cf11a",
+          "human_upper_limb0638.jpg": "bf4e9bf0831737df3996b7b0cbea1aa0e0a78b87480021fd62b1793bdec7d3d7",
+          "human_upper_limb1015.jpg": "cd66690dbc1494a908db3b4955d9fdd6fd250286a02aa096925164d1ce61e224",
+          "human_upper_limb1014.jpg": "cfcc5675778dca1ef0f7d93c7e6dcf7d7fb4f685a8a553454bdd6f21a9ff3988",
+          "human_upper_limb0066.jpg": "d5bcc0ce31140582a79b4a1dd3e02505735dec8837de3a3b9de068fe8c19a834",
+          "human_upper_limb1186.jpg": "e3c8dee2a7846f4836b5c52bca2748730e7ef3ce8f96d0c7600467ce7e7e3609",
+          "human_lower_limb1775.jpg": "fd854a4da185b5bf9d12589f9440533d7666212023c91e276390d7674fafe0d9"
+        },
+        "provenance": {
+          "python": "3.10.21",
+          "packages": {
+            "torch": "2.5.1+cu121",
+            "torchvision": "0.20.1+cu121",
+            "transformers": "5.6.0.dev0",
+            "Pillow": "12.2.0",
+            "peft": "0.18.1",
+            "accelerate": "1.13.0",
+            "huggingface-hub": "1.10.1",
+            "tokenizers": "0.22.2",
+            "safetensors": "0.7.0",
+            "qwen-vl-utils": "0.0.14"
+          },
+          "created_utc": "2026-10-04T04:36:54Z",
+          "cuda_visible_devices": "2",
+          "model_metadata_sha256": {
+            "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+            "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+            "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+            "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+          },
+          "weight_files": [
+            {
+              "name": "model.safetensors-00001-of-00002.safetensors",
+              "bytes": 5329398688,
+              "mtime_ns": 1791087615592432500
+            },
+            {
+              "name": "model.safetensors-00002-of-00002.safetensors",
+              "bytes": 3990429408,
+              "mtime_ns": 1791087186472816900
+            }
+          ],
+          "source_sha256": {
+            "__init__.py": "90a2aeacd26de016f384e16c73cbd71c79df06a97da051799c30bcd2cd81769a",
+            "agent.py": "14a60034a4ca69e468d1e4c32788e2da48b9f508275e9986311893f1f6cc8220",
+            "annotation_ui.py": "617d2946f30db40c6801cf52dea75410a877c1bb02a67935c0cde815a80ff8f0",
+            "annotations.py": "b8bfbc47a29bf91681793dc9d393546697650f82a1c5798579f04c563746afbd",
+            "assisted.py": "55b5a72a31bad3df9c1bea3a46b04f6857fb77c004d7ab29e94e686b08e6e682",
+            "assisted_ui.py": "a4b5378186ce0287453555fc8b153b65d474c2e98ca2394ce1a54fe6f83effe2",
+            "cli.py": "a4685493ec1168b6083016c9b85c46599019182ea64cb2f93b20738b086b6453",
+            "data.py": "262b7b6dfe34cccc3a4c5b792e0dc52921095a92679dc6b3f7e925ed48efbea4",
+            "diagnostics.py": "d3426293e170bd8c3c0a21cb12ee6d8d5bcb67ad8ef7d594430d1240698f99f9",
+            "evaluate.py": "a528b070bdb892156892caf52c2f40892edbb299d6e227412ee9115abdf18013",
+            "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+            "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+            "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+            "model_download.py": "b54543c3a32b35c54edd25c785bae9628bf6553a5df232ce8bc79ccd1244e14c",
+            "model_paths.py": "15dfe76a057eee17aeae5c641f263897df7431ba59c3c033788afd97a641f2ed",
+            "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+            "paired_report.py": "e80d353612dd9469716514d86dbeb2f88356c9e95bbf91d342699a7cb602f74e",
+            "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb",
+            "readiness.py": "9be25ceada0bcfd4736b331003843327d7d0073fade8cf56ceb9df53f7b6d5c6",
+            "relations.py": "5c00abd8bae3903e01197f23fde80ff0aa446ab3db85b3ccd3d25262a9e00d1a",
+            "semantics.py": "01275bd4e020d1a73fdbd76a7080d39c2bd3c588931b8ef429d34cd1bef72495",
+            "tools.py": "a5901cf224905c1c118adee1fada1349ec5ade630d038d5d5f8f4f5bd5771903",
+            "train.py": "87770a504b2dcdfe1a387a5d873e5015280ef942615dc320f7deccfc2fb03a93"
+          },
+          "weight_content_sha256_recorded": false
+        },
+        "git_commit": "b69f49147b942309899d95c3160d3adc0406bc3c",
+        "protocol_sha256": "6362f34bffa1eea4d0914fb69e56163dd08091ba374ecce45232faff519e2ec5",
+        "prompt_sha256": "c6728d85a78feedf6d32bc3b01af0e46491480b01e4a0a1fe56acf0683bf46c4",
+        "gpu": "index, uuid, name, memory.used [MiB], utilization.gpu [%]\n0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, NVIDIA GeForce RTX 3090, 23488 MiB, 0 %\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, NVIDIA GeForce RTX 3090, 23508 MiB, 0 %\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, NVIDIA GeForce RTX 3090, 1 MiB, 0 %\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, NVIDIA GeForce RTX 3090, 1 MiB, 0 %\n",
+        "model_download": {
+          "repo_id": "Qwen/Qwen3.5-4B",
+          "requested_revision": "main",
+          "resolved_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "expected_files": [
+            ".gitattributes",
+            "LICENSE",
+            "README.md",
+            "chat_template.jinja",
+            "config.json",
+            "merges.txt",
+            "model.safetensors-00001-of-00002.safetensors",
+            "model.safetensors-00002-of-00002.safetensors",
+            "model.safetensors.index.json",
+            "preprocessor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "video_preprocessor_config.json",
+            "vocab.json"
+          ],
+          "status": "complete",
+          "files": [
+            {
+              "name": ".gitattributes",
+              "bytes": 1570,
+              "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+            },
+            {
+              "name": "LICENSE",
+              "bytes": 11544,
+              "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+            },
+            {
+              "name": "README.md",
+              "bytes": 77661,
+              "sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb"
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 7756,
+              "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+            },
+            {
+              "name": "config.json",
+              "bytes": 3161,
+              "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 3353259,
+              "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+            },
+            {
+              "name": "model.safetensors-00001-of-00002.safetensors",
+              "bytes": 5329398688,
+              "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61"
+            },
+            {
+              "name": "model.safetensors-00002-of-00002.safetensors",
+              "bytes": 3990429408,
+              "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+            },
+            {
+              "name": "model.safetensors.index.json",
+              "bytes": 76196,
+              "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d"
+            },
+            {
+              "name": "preprocessor_config.json",
+              "bytes": 390,
+              "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 12807982,
+              "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 16710,
+              "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+            },
+            {
+              "name": "video_preprocessor_config.json",
+              "bytes": 385,
+              "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 6722759,
+              "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+            }
+          ]
+        }
+      },
+      "predictions_sha256": "a6a1c6abe0973af1976f3807dc01bd5f5a35f5bebacc8807bbe230925acc5283"
+    },
+    "D": {
+      "path": "artifacts/runs/20261004T043822Z_pengxingchen-91_dev_D_4d932d17",
+      "config": {
+        "protocol": "paired_perception_v3",
+        "adapter": null,
+        "do_sample": false,
+        "enable_thinking": false,
+        "max_pixels": 262144,
+        "max_new_tokens": 64,
+        "seed": 20260920,
+        "evidence_verified": false,
+        "group": "D",
+        "split": "dev",
+        "run_id": "20261004T043822Z_pengxingchen-91_dev_D_4d932d17",
+        "data_sha256": "12e2ca258b70a6ba7e69f3cdafaa393a943e82cab8d18d2404e60dc8afb42494",
+        "model": "/root/nas/model/Qwen3.5-4B",
+        "sample_ids": [
+          "mq_05206315ca35c2797159_body",
+          "mq_05206315ca35c2797159_screen",
+          "mq_0fb38e76803865796ae8_body",
+          "mq_0fb38e76803865796ae8_screen",
+          "mq_1ba32801a4abd75c80a3_body",
+          "mq_1ba32801a4abd75c80a3_screen",
+          "mq_1c9714c8fbc162e0642c_body",
+          "mq_1c9714c8fbc162e0642c_screen",
+          "mq_1e062ee4a76852608df4_body",
+          "mq_1e062ee4a76852608df4_screen",
+          "mq_26812d2fb7e63d1c1a9b_body",
+          "mq_26812d2fb7e63d1c1a9b_screen",
+          "mq_2871956011a44d7dd0c0_body",
+          "mq_2871956011a44d7dd0c0_screen",
+          "mq_2a5539bc6ce89aeeade3_body",
+          "mq_2a5539bc6ce89aeeade3_screen",
+          "mq_3497abc19be48249ef81_body",
+          "mq_3497abc19be48249ef81_screen",
+          "mq_4369eff61e70c9b1e561_body",
+          "mq_4369eff61e70c9b1e561_screen",
+          "mq_4be05c627366e12ed52e_body",
+          "mq_4be05c627366e12ed52e_screen",
+          "mq_54add6f1444e6ffcd1ee_body",
+          "mq_54add6f1444e6ffcd1ee_screen",
+          "mq_5687c614bbb8c9262663_body",
+          "mq_5687c614bbb8c9262663_screen",
+          "mq_631bdbd4232fcc2c4e53_body",
+          "mq_631bdbd4232fcc2c4e53_screen",
+          "mq_67e497d7a21d4ef1c735_body",
+          "mq_67e497d7a21d4ef1c735_screen",
+          "mq_7e07c2ec16f26a0dca67_body",
+          "mq_7e07c2ec16f26a0dca67_screen",
+          "mq_8b44ab687d0a3d214377_body",
+          "mq_8b44ab687d0a3d214377_screen",
+          "mq_8b716e0e87ca73d6833f_body",
+          "mq_8b716e0e87ca73d6833f_screen",
+          "mq_8d958a931e61675b42ac_body",
+          "mq_8d958a931e61675b42ac_screen",
+          "mq_8f7c71e0bab338660e3a_body",
+          "mq_8f7c71e0bab338660e3a_screen",
+          "mq_935b89a9d856cc42fb70_body",
+          "mq_935b89a9d856cc42fb70_screen",
+          "mq_9e1886f3c23584dddb55_body",
+          "mq_9e1886f3c23584dddb55_screen",
+          "mq_a97c7dd86310199f737a_body",
+          "mq_a97c7dd86310199f737a_screen",
+          "mq_bd830c4783e496766c93_body",
+          "mq_bd830c4783e496766c93_screen",
+          "mq_be8004085ef3d22b6397_body",
+          "mq_be8004085ef3d22b6397_screen",
+          "mq_bedcc2cdf2732e8eb62e_body",
+          "mq_bedcc2cdf2732e8eb62e_screen",
+          "mq_bf4e9bf0831737df3996_body",
+          "mq_bf4e9bf0831737df3996_screen",
+          "mq_cd66690dbc1494a908db_body",
+          "mq_cd66690dbc1494a908db_screen",
+          "mq_cfcc5675778dca1ef0f7_body",
+          "mq_cfcc5675778dca1ef0f7_screen",
+          "mq_d5bcc0ce31140582a79b_body",
+          "mq_d5bcc0ce31140582a79b_screen",
+          "mq_e3c8dee2a7846f4836b5_body",
+          "mq_e3c8dee2a7846f4836b5_screen",
+          "mq_fd854a4da185b5bf9d12_body",
+          "mq_fd854a4da185b5bf9d12_screen"
+        ],
+        "instruction": "Answer the current question using the original image and any supplied observations. Body side means the subject's anatomical side; image side means image coordinates. Coordinates are original-image pixels; boxes are [x_min,y_min,x_max,y_max]. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+        "image_sha256": {
+          "human_lower_limb1122.jpg": "05206315ca35c27971596fa6d67a1f80ba1fd0348118e3188a6ac0f1e16172d6",
+          "human_upper_limb0276.jpg": "0fb38e76803865796ae8b61f7e259f2d0389e1997d70311367cc7b702179f6c8",
+          "human_upper_limb0911.jpg": "1ba32801a4abd75c80a37404503e766e3b8278fd9c6613231055cf6947e19daf",
+          "human_lower_limb1353.jpg": "1c9714c8fbc162e0642c4acaa77efe7a3733c2c640627e889476c6f041e7fd5e",
+          "human_lower_limb0648.jpg": "1e062ee4a76852608df4a57c0d233620a5e8e69505148016adbcb79a2252b1aa",
+          "human_upper_limb0303.jpg": "26812d2fb7e63d1c1a9b6f9feb7f883828ee86faacf5a375971b3dd8dc17d11e",
+          "human_upper_limb0722.jpg": "2871956011a44d7dd0c02f62a49185ec47038050b8d8f8d98f0e67a655d3d52b",
+          "human_lower_limb1876.jpg": "2a5539bc6ce89aeeade36024c241e31fb28e44fe8bb8c529985511fbcbeb9572",
+          "human_upper_limb1760.jpg": "3497abc19be48249ef8135c89f55e5564799708b4c283289fe61b26ed515af2e",
+          "human_upper_limb0955.jpg": "4369eff61e70c9b1e561f6745ccd95d51f48fe25d8620b5d37f40f38f632cbcf",
+          "human_upper_limb1822.jpg": "4be05c627366e12ed52e6c47854e44f368ff690ed0757f816473fd2d2a710a7e",
+          "human_lower_limb0013.jpg": "54add6f1444e6ffcd1ee68846e0837803f19106695a5f669f61e0968abb62ccc",
+          "human_upper_limb0666.jpg": "5687c614bbb8c9262663327f596a0c80a90bdce5de80ecdafe77e429c2cc20a1",
+          "human_lower_limb1411.jpg": "631bdbd4232fcc2c4e537894c0dea32ef1f8be9774c53c3fb1fcbccbd6e423ad",
+          "human_lower_limb0609.jpg": "67e497d7a21d4ef1c735b10f1f9c54259ca639673f4579259a0c2ec054cb9398",
+          "human_upper_limb0688.jpg": "7e07c2ec16f26a0dca67971523f554e97b9d4630f7e1a19f7e9067f1599d6daf",
+          "human_lower_limb0958.jpg": "8b44ab687d0a3d2143775643fcb440f2e4b6481dc78e69b9ad26fe8f9d05cb66",
+          "human_upper_limb1151.jpg": "8b716e0e87ca73d6833fdc354c60ebc8e6a8c079e0bcf9c10bc89a2ee5aa8797",
+          "human_upper_limb1057.jpg": "8d958a931e61675b42ac8617228e1c5095f8f74f3806bf673f7cfae332bb6893",
+          "human_lower_limb0365.jpg": "8f7c71e0bab338660e3aed9288a0acfa7229709a547986a189c955363632267c",
+          "human_lower_limb0819.jpg": "935b89a9d856cc42fb70629536e5b8c8cf021b187e0e08d00a5c48491697b500",
+          "human_upper_limb0078.jpg": "9e1886f3c23584dddb553abf1baec9751aba85a75f94dc47f0b3bcf47ab524b3",
+          "human_lower_limb0280.jpg": "a97c7dd86310199f737a64fa03370ccecfcdbad458970d4227bcf8156a2eef27",
+          "human_upper_limb1089.jpg": "bd830c4783e496766c93b845385d15bd6054286262c51ed713cc940c37d878a4",
+          "human_lower_limb0254.jpg": "be8004085ef3d22b63979cc668484add39e24ce62508ecbfe8421fcfa1027cf2",
+          "human_upper_limb0653.jpg": "bedcc2cdf2732e8eb62e1f44518133ee48cc85d4e3d9ceb203b0905d036cf11a",
+          "human_upper_limb0638.jpg": "bf4e9bf0831737df3996b7b0cbea1aa0e0a78b87480021fd62b1793bdec7d3d7",
+          "human_upper_limb1015.jpg": "cd66690dbc1494a908db3b4955d9fdd6fd250286a02aa096925164d1ce61e224",
+          "human_upper_limb1014.jpg": "cfcc5675778dca1ef0f7d93c7e6dcf7d7fb4f685a8a553454bdd6f21a9ff3988",
+          "human_upper_limb0066.jpg": "d5bcc0ce31140582a79b4a1dd3e02505735dec8837de3a3b9de068fe8c19a834",
+          "human_upper_limb1186.jpg": "e3c8dee2a7846f4836b5c52bca2748730e7ef3ce8f96d0c7600467ce7e7e3609",
+          "human_lower_limb1775.jpg": "fd854a4da185b5bf9d12589f9440533d7666212023c91e276390d7674fafe0d9"
+        },
+        "provenance": {
+          "python": "3.10.21",
+          "packages": {
+            "torch": "2.5.1+cu121",
+            "torchvision": "0.20.1+cu121",
+            "transformers": "5.6.0.dev0",
+            "Pillow": "12.2.0",
+            "peft": "0.18.1",
+            "accelerate": "1.13.0",
+            "huggingface-hub": "1.10.1",
+            "tokenizers": "0.22.2",
+            "safetensors": "0.7.0",
+            "qwen-vl-utils": "0.0.14"
+          },
+          "created_utc": "2026-10-04T04:38:23Z",
+          "cuda_visible_devices": "2",
+          "model_metadata_sha256": {
+            "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+            "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+            "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+            "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+          },
+          "weight_files": [
+            {
+              "name": "model.safetensors-00001-of-00002.safetensors",
+              "bytes": 5329398688,
+              "mtime_ns": 1791087615592432500
+            },
+            {
+              "name": "model.safetensors-00002-of-00002.safetensors",
+              "bytes": 3990429408,
+              "mtime_ns": 1791087186472816900
+            }
+          ],
+          "source_sha256": {
+            "__init__.py": "90a2aeacd26de016f384e16c73cbd71c79df06a97da051799c30bcd2cd81769a",
+            "agent.py": "14a60034a4ca69e468d1e4c32788e2da48b9f508275e9986311893f1f6cc8220",
+            "annotation_ui.py": "617d2946f30db40c6801cf52dea75410a877c1bb02a67935c0cde815a80ff8f0",
+            "annotations.py": "b8bfbc47a29bf91681793dc9d393546697650f82a1c5798579f04c563746afbd",
+            "assisted.py": "55b5a72a31bad3df9c1bea3a46b04f6857fb77c004d7ab29e94e686b08e6e682",
+            "assisted_ui.py": "a4b5378186ce0287453555fc8b153b65d474c2e98ca2394ce1a54fe6f83effe2",
+            "cli.py": "a4685493ec1168b6083016c9b85c46599019182ea64cb2f93b20738b086b6453",
+            "data.py": "262b7b6dfe34cccc3a4c5b792e0dc52921095a92679dc6b3f7e925ed48efbea4",
+            "diagnostics.py": "d3426293e170bd8c3c0a21cb12ee6d8d5bcb67ad8ef7d594430d1240698f99f9",
+            "evaluate.py": "a528b070bdb892156892caf52c2f40892edbb299d6e227412ee9115abdf18013",
+            "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+            "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+            "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+            "model_download.py": "b54543c3a32b35c54edd25c785bae9628bf6553a5df232ce8bc79ccd1244e14c",
+            "model_paths.py": "15dfe76a057eee17aeae5c641f263897df7431ba59c3c033788afd97a641f2ed",
+            "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+            "paired_report.py": "e80d353612dd9469716514d86dbeb2f88356c9e95bbf91d342699a7cb602f74e",
+            "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb",
+            "readiness.py": "9be25ceada0bcfd4736b331003843327d7d0073fade8cf56ceb9df53f7b6d5c6",
+            "relations.py": "5c00abd8bae3903e01197f23fde80ff0aa446ab3db85b3ccd3d25262a9e00d1a",
+            "semantics.py": "01275bd4e020d1a73fdbd76a7080d39c2bd3c588931b8ef429d34cd1bef72495",
+            "tools.py": "a5901cf224905c1c118adee1fada1349ec5ade630d038d5d5f8f4f5bd5771903",
+            "train.py": "87770a504b2dcdfe1a387a5d873e5015280ef942615dc320f7deccfc2fb03a93"
+          },
+          "weight_content_sha256_recorded": false
+        },
+        "git_commit": "b69f49147b942309899d95c3160d3adc0406bc3c",
+        "protocol_sha256": "6362f34bffa1eea4d0914fb69e56163dd08091ba374ecce45232faff519e2ec5",
+        "prompt_sha256": "c6728d85a78feedf6d32bc3b01af0e46491480b01e4a0a1fe56acf0683bf46c4",
+        "gpu": "index, uuid, name, memory.used [MiB], utilization.gpu [%]\n0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, NVIDIA GeForce RTX 3090, 23488 MiB, 0 %\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, NVIDIA GeForce RTX 3090, 23508 MiB, 0 %\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, NVIDIA GeForce RTX 3090, 1 MiB, 0 %\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, NVIDIA GeForce RTX 3090, 1 MiB, 0 %\n",
+        "model_download": {
+          "repo_id": "Qwen/Qwen3.5-4B",
+          "requested_revision": "main",
+          "resolved_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+          "expected_files": [
+            ".gitattributes",
+            "LICENSE",
+            "README.md",
+            "chat_template.jinja",
+            "config.json",
+            "merges.txt",
+            "model.safetensors-00001-of-00002.safetensors",
+            "model.safetensors-00002-of-00002.safetensors",
+            "model.safetensors.index.json",
+            "preprocessor_config.json",
+            "tokenizer.json",
+            "tokenizer_config.json",
+            "video_preprocessor_config.json",
+            "vocab.json"
+          ],
+          "status": "complete",
+          "files": [
+            {
+              "name": ".gitattributes",
+              "bytes": 1570,
+              "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+            },
+            {
+              "name": "LICENSE",
+              "bytes": 11544,
+              "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+            },
+            {
+              "name": "README.md",
+              "bytes": 77661,
+              "sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb"
+            },
+            {
+              "name": "chat_template.jinja",
+              "bytes": 7756,
+              "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+            },
+            {
+              "name": "config.json",
+              "bytes": 3161,
+              "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+            },
+            {
+              "name": "merges.txt",
+              "bytes": 3353259,
+              "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+            },
+            {
+              "name": "model.safetensors-00001-of-00002.safetensors",
+              "bytes": 5329398688,
+              "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61"
+            },
+            {
+              "name": "model.safetensors-00002-of-00002.safetensors",
+              "bytes": 3990429408,
+              "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+            },
+            {
+              "name": "model.safetensors.index.json",
+              "bytes": 76196,
+              "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d"
+            },
+            {
+              "name": "preprocessor_config.json",
+              "bytes": 390,
+              "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+            },
+            {
+              "name": "tokenizer.json",
+              "bytes": 12807982,
+              "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+            },
+            {
+              "name": "tokenizer_config.json",
+              "bytes": 16710,
+              "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+            },
+            {
+              "name": "video_preprocessor_config.json",
+              "bytes": 385,
+              "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+            },
+            {
+              "name": "vocab.json",
+              "bytes": 6722759,
+              "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+            }
+          ]
+        }
+      },
+      "predictions_sha256": "e07a15f80fe4d9495636545712e51737ff3c00312e9403fb502507411da25f37"
+    }
+  },
+  "data_sha256": "12e2ca258b70a6ba7e69f3cdafaa393a943e82cab8d18d2404e60dc8afb42494",
+  "full_runs_synced_to_git": false
+}

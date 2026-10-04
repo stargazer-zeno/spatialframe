@@ -7,16 +7,16 @@
 - P0数据审计、模型推理和LoRA smoke完成；这些证明工程可运行，不证明方法有效。
 - 120条机器辅助人工审核已接收，92对有效问题（60对train、32对dev）；来源见 `data/annotations/assisted_reviewed_v1/manifest.json`。不重做标注。
 - 跨服务器规则、只读就绪检查、迁移指南已实现。新机默认Conda环境+自动下载Qwen3.5-4B，不再要求复制旧机模型。
-- **当前任务：v3配对诊断入口与报告生成器已实现，模型下载及官方SHA256核验完成；下一步重新执行四组训练smoke及64题×4组真实开发诊断，阶段尚未完成。** 参数与验收见[迁移指南第3节](next_stage_server_guide.md#3-下一阶段实施任务尚未实现不要直接启动旧infer)。旧infer依赖options，不能直接运行派对文件。
+- **当前阶段：32对dev的四组真实配对诊断已完成自动验收；等待用户最终结果核验。** [中文报告](paired_diagnostic_v3_report.md)、[只读核验页](../artifacts/paired_diagnostic_v3/results/review.html)、[指标](../artifacts/paired_diagnostic_v3/results/metrics.json)。A/B/C/D单题正确率53.125%/45.3125%/48.4375%/48.4375%；无总体增益，不作独立final结论。
 - 本阶段不训练、不扩标、不运行final。后续顺序见[实施计划](implementation_plan.md)。
 
 ## 资源与未完成事项
 
-新服务器需要Conda、互联网下载官方模型、驱动兼容的PyTorch和一张空闲GPU；CPU实现可先行。模型目录默认 `artifacts/model_cache/Qwen3.5-4B/`，旧机模型仍在 `/home/ALLYOUNEED/Qwen3.5-4B`。本轮没有安装Conda环境、下载整套权重或运行GPU实验；新服务器真实安装与模型smoke仍待执行。
+本机主机pengxingchen-91：环境 `/opt/conda/envs/spatialframe`，模型 `/root/nas/model/Qwen3.5-4B`，父目录 `/root/nas/model` 可由加载命令解析。官方revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`，下载完成且官方SHA256匹配。真实运行仅用GPU2（RTX3090），四组已结束；环境和权重不入Git。其他服务器遵循迁移指南，不要求同路径。
 
 原始审核备份和完整旧runs仍仅在旧机（Git忽略），未转移。当前92对开发诊断不依赖它们；完整原始提交复验或历史运行复查才需要恢复。重新下载模型记录实际commit，不冒充旧权重严格复现。
 
-## 本轮变更与交接
+## 上轮变更与交接（历史）
 
 源码基点 `4d59ed12cf3472836373aa45958bc8ee4d9c4ea1`，main分支。用户选择减少重复验证、归档历史保留证据。本轮新增Conda配置、模型下载与统一路径模块；首次下载锁定commit，失败状态保留，重复运行复用缓存。推理/训练/就绪检查路径统一为显式参数→环境变量→项目缓存，保留旧机显式路径兼容。
 
@@ -54,3 +54,15 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 04:22 UTC模型下载完成：14文件齐全，两个权重及tokenizer.json的大小/SHA256均与官方revision851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a的LFS元数据一致。manifest/hash核验/readiness保存在paired_diagnostic_v2目录；父目录解析到/root/nas/model/Qwen3.5-4B。模型下载session28843已成功退出，无需重下或重复哈希。
 
 04:23 UTC真实v2 smoke A完成4题，GPU2，torch慢速兼容后端正常（未装可选FLA/causal-conv1d）。全部输出为带Markdown代码围栏的JSON，被严格解析器判为格式失败；停止后续smoke与全部dev。完整记录artifacts/runs/20261004T042305Z_pengxingchen-91_smoke_A_779e9759，紧凑原始失败输出与配置在paired_diagnostic_v2/failed_smoke_index.json。已在任何dev推理之前注册v3，明确禁止围栏；不放宽评分、不改变预算、不覆盖v2。v3从头做四组smoke，之后才运行dev。
+
+## 2026-10-04 阶段交付（最新）
+
+- 推理源码基点b69f491，main；v3协议冻结后未根据dev结果修改提示或预算。四组smoke全部通过，共16题。v3 smoke A完成后组间GPU短时利用率采样未回落，调度器保守停止；重新核实空闲后仅继续B/C/D，未重复A、未中断任何推理记录、未停止他人进程。
+- 实际完成四组dev各64题，共256条真实预测，0格式失败、0unknown、0推理失败；单题正确数34/29/31/31，配对两题均正确数9/6/7/7。A→D纠错5/致错8，净−4.6875pp，95%区间[−14.0625,+6.25]pp。保持机器辅助来源和evidence_verified=false，不作独立最终结论。
+- 完整运行及原始日志在 `artifacts/runs/stage_20261004T043126Z_pengxingchen-91/` 的执行索引和所指8个run目录；v3 smoke A来自已完成的前一调度。正式紧凑执行索引 `artifacts/paired_diagnostic_v3/execution_index.json` 包含每条实际argv及GPU检查。完整源码快照在每个run的source_snapshot，调度器源码另存launcher_snapshot.py；完整runs未入Git。
+- 报告命令实际调用 `mirrorframe.paired_report.build`，A/B/C/D目录为执行索引的runs.dev，输出 `artifacts/paired_diagnostic_v3/results/`；等价CLI及从紧凑预测独立复算的命令见中文报告。既有原始输出哈希不变，四组整数正确数、配对计数和所有2000次source_group bootstrap/转移指标复算一致，见results/verification.json。
+- 交付完整测试命令 `conda run --prefix /opt/conda/envs/spatialframe python -m unittest discover -s tests -v`，41项全部通过，日志 `artifacts/paired_diagnostic_v3/tests.txt`。数据首次校验和模型SHA已经通过，输入未变化未重复读取全量权重。
+- 浏览器验收命令见迁移指南第6节，results/browser_verification.json确认32张原图全部实际解码、64题、错误/改善/退化筛选及叠图通过，无pageerror，不修改标注。回环服务从仓库根目录运行 `conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python -m http.server 8765 --bind 127.0.0.1`（本会话session79692；下次先检查实际服务，不凭句柄假定存活）。访问地址和SSH转发命令见中文报告。
+- 助手查看了婴儿遥控器、甜甜圈、麦克风、7号球员四个案例的原图，解释记录在中文报告；不是新的人类审核，不改标签。额外坐标算术审计显示D的14/32道screen题不符所给坐标关系，错误因果归因仍未确定。
+- 下一动作：用户核验四个重点案例及完整页面，然后另行冻结真实定位器/明确坐标关系使用对照的后续协议；本轮不继续扩标、训练、GRPO或final。旧私有提交、旧完整runs仍未转移；当前模型、Conda、浏览器缓存及完整runs仅本机/挂载NAS存在，不因Git推送而备份。
+- 本轮先后检查点e050654、5390089、9a3c51b、b69f491已推送；最终结果提交和远程同步以最终Git引用核验为准。
