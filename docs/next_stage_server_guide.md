@@ -18,7 +18,7 @@ conda activate spatialframe
 先运行 `nvidia-smi` 确认驱动。旧机实测torch 2.5.1+cu121；驱动支持此wheel时：
 
 ```bash
-python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
 python -m pip install -r configs/environment-tested.txt
 python -m pip install -e .
 python -m pip check
@@ -97,7 +97,7 @@ CPU可先实现诊断入口、校验和报告；GPU只在真实推理前检查�
 
 ```bash
 conda env create --prefix /opt/conda/envs/spatialframe -f configs/conda-environment.yml
-conda run --prefix /opt/conda/envs/spatialframe python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+conda run --prefix /opt/conda/envs/spatialframe python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
 conda run --prefix /opt/conda/envs/spatialframe python -m pip install -r configs/environment-tested.txt
 conda run --prefix /opt/conda/envs/spatialframe python -m pip install -e . 'httpx[socks]'
 export SPATIALFRAME_MODEL_DIR=/root/nas/model

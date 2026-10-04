@@ -1,3 +1,9 @@
+"""Snapshot inference/training source, dependencies and model metadata.
+
+Called by experiment runners via snapshot(output, model_path). Inputs: local
+source, installed environment and weights; outputs: copied source and provenance
+dictionary. Weight content hashes are supplied separately by download manifests.
+"""
 import importlib.metadata
 import os
 import platform
@@ -12,7 +18,8 @@ def snapshot(output, model_path):
     source = Path(__file__).parent
     shutil.copytree(source, Path(output) / "source_snapshot", ignore=shutil.ignore_patterns("__pycache__"))
     package_versions = {}
-    for name in ("torch", "transformers", "Pillow", "peft", "accelerate"):
+    for name in ("torch", "torchvision", "transformers", "Pillow", "peft", "accelerate",
+                 "huggingface-hub", "tokenizers", "safetensors", "qwen-vl-utils"):
         try: package_versions[name] = importlib.metadata.version(name)
         except importlib.metadata.PackageNotFoundError: package_versions[name] = None
     model_path = Path(model_path)

@@ -46,3 +46,7 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 浏览器验收准备：安装可选playwright 1.63.0和Chromium 153.0.8010.12。首轮浏览器下载超时，安装器重试成功。Chromium启动先后暴露缺少共享库，已将Ubuntu Noble所需deb解压至/root/.cache/spatialframe-browser-deps，仅给浏览器设置LD_LIBRARY_PATH；未安装系统包。旧apt更新版本URL返回404，改用明确基础发行版本下载成功。Chromium真实启动通过，pip check通过；版本、deb校验和见browser_environment.json。新增scripts/check_diagnostic_review.py，等待真实结果页面后检查32张图片解码、64题、筛选和叠图。
 
 03:56 UTC续接状态：官方模型下载仍存活（本会话exec session 25001，实际下载PID 71360；这些句柄仅供定位，续接必须重新核实进程/文件状态），日志持续有成功传输，未终止，不重新启动下载。直连官方HTTPS测试ConnectError，保持当前可用代理。smoke/dev仍未开始，阶段未完成；后续先等待现存下载的完成/失败返回，再执行迁移指南第6节。
+
+04:03 UTC下载传输调整：Xet日志连续数分钟降至个位数KB/s且部分文件不增长，官方HTTPS Range试读1MiB成功（206，2.6秒）。已对本任务PID71360发送TERM并确认退出143，缓存未删除；原会话25001已终止。随后执行 `HF_HUB_DISABLE_XET=1 HF_HUB_DOWNLOAD_TIMEOUT=60 SPATIALFRAME_MODEL_DIR=/root/nas/model conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python scripts/download_model.py --out /root/nas/model`（本会话session28843），从同一固定revision和现有缓存改用官方HTTP续传，未换镜像/模型/版本。缓存文件重新增长。下载后必须将manifest中的SHA256与已获取的官方LFS摘要逐项比较，结果保存在download_transport.json；未比较通过前不加载模型。Xet自适应并发机制见[官方文档](https://huggingface.co/docs/hub/xet/using-xet-storage)。
+
+处理器预检：在权重下载期间仅CPU加载已完成的配置/tokenizer，发现原环境清单缺少torchvision，已安装与torch 2.5.1+cu121匹配的torchvision 0.20.1+cu121；处理器加载及pip check通过。已补入configs/environment-tested.txt、model可选依赖及迁移命令；provenance补记torchvision等全部模型相关版本。用首个训练smoke成员构造A/B/C/D输入，四组pixel_values SHA256完全一致，CPU检查结果见processor_check.json；无模型答案、不计为真实smoke。

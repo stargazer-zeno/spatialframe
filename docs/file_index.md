@@ -11,7 +11,7 @@
 | [README.md](../README.md) | 项目入口和快速安装 | 人工/Codex导航至指南与进度 | 当前 |
 | [configs/annotation-tools-tested.txt](../configs/annotation-tools-tested.txt) | RTMLib标注工具依赖快照 | 仅重跑标注工具时用于隔离环境 | 当前 |
 | [configs/conda-environment.yml](../configs/conda-environment.yml) | Python 3.10 Conda基础环境 | conda env create -f；输出spatialframe环境 | 当前 |
-| [configs/environment-tested.txt](../configs/environment-tested.txt) | 模型依赖版本快照 | 先装CUDA PyTorch再pip -r；供环境复现 | 当前 |
+| [configs/environment-tested.txt](../configs/environment-tested.txt) | 模型依赖版本快照（含处理器所需torchvision） | 先装CUDA PyTorch再pip -r；供环境复现 | 当前 |
 | [configs/protocol_v1.json](../configs/protocol_v1.json) | 实验种子、预算与研究门槛 | 实验配置参考；当前诊断不等待未来门槛 | 当前 |
 | [docs/annotation_protocol.md](../docs/annotation_protocol.md) | 独立标注与辅助审核规范 | 标注/审核及来源判断时使用 | 当前 |
 | [docs/architecture.md](../docs/architecture.md) | 项目架构图 | 理解模块、数据流和Agent流程 | 当前 |
@@ -51,7 +51,7 @@
 | [src/mirrorframe/model.py](../src/mirrorframe/model.py) | 本地HF推理与语义提示 | 由CLI/Agent调用；图像+提示→原始输出/成本 | 当前 |
 | [src/mirrorframe/model_download.py](../src/mirrorframe/model_download.py) | 锁定revision、缓存复用及下载状态 | 由download_model脚本调用；Hub→快照/manifest | 当前 |
 | [src/mirrorframe/model_paths.py](../src/mirrorframe/model_paths.py) | 统一模型路径与下载完成筛查 | 由CLI/train/readiness调用；参数/环境→模型路径，支持含Qwen3.5-4B子目录的集合目录 | 当前 |
-| [src/mirrorframe/provenance.py](../src/mirrorframe/provenance.py) | 源码和环境/权重元数据快照 | 推理/训练运行调用；输出来源记录 | 当前 |
+| [src/mirrorframe/provenance.py](../src/mirrorframe/provenance.py) | 源码、完整模型相关依赖及权重元数据快照 | 推理/训练运行调用；输出来源记录 | 当前 |
 | [src/mirrorframe/readiness.py](../src/mirrorframe/readiness.py) | 区分历史完成和本机就绪 | 由check_readiness脚本调用；文件/GPU→检查报告 | 当前 |
 | [src/mirrorframe/relations.py](../src/mirrorframe/relations.py) | 类型化关系推导 | 由Agent调用；状态→目标参考系关系 | 当前 |
 | [src/mirrorframe/semantics.py](../src/mirrorframe/semantics.py) | 语义规范化与选项投影 | 推理/评分调用；语义/选项→规范答案 | 当前 |
@@ -78,7 +78,7 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
-| `artifacts/paired_diagnostic_v2/` | v2冻结protocol、data_validation、environment/browser_environment及后续results；paired_diagnostic/paired_report生成，指标可从紧凑原始预测复算，evidence_verified=false | 当前开发诊断，紧凑产物Git保留 |
+| `artifacts/paired_diagnostic_v2/` | v2冻结protocol、data_validation/processor_check、environment/browser_environment、download_transport及后续results；paired_diagnostic/paired_report生成，指标可从紧凑原始预测复算，evidence_verified=false | 当前开发诊断，紧凑产物Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |
