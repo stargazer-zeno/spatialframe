@@ -62,6 +62,10 @@
 | [tests/test_model_setup.py](../tests/test_model_setup.py) | 固定版本下载重试及模型路径测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_readiness.py](../tests/test_readiness.py) | 迁移资源/数据状态测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 
+| [src/mirrorframe/paired_diagnostic.py](../src/mirrorframe/paired_diagnostic.py) | 冻结四组无选项独立推理入口及数据校验 | python -m mirrorframe.paired_diagnostic --help；审核派对/模型→新run原始预测及来源 | 当前开发 |
+| [src/mirrorframe/paired_report.py](../src/mirrorframe/paired_report.py) | 原始输出复算、聚类bootstrap、纠错/致错、成本和只读报告生成 | python -m mirrorframe.paired_report --runs A B C D --out 新目录；gold+真实runs→紧凑核验包 | 当前开发 |
+| [tests/test_paired_diagnostic.py](../tests/test_paired_diagnostic.py) | 诊断输入隔离、匿名点、严格输出与smoke选择测试 | unittest discovery；合成/已接收输入→断言，无模型加载 | 当前 |
+
 ## 批量数据、生成产物与本机文件
 
 | 路径 | 作用、生成方式与使用方法 | 状态／同步方式 |
@@ -74,6 +78,7 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
+| `artifacts/paired_diagnostic_v1/` | paired_diagnostic协议冻结及首次数据校验；后续紧凑指标/报告/核验页，JSON由入口及报告生成器输出 | 当前开发，Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |

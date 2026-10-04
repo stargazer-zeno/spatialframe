@@ -1,0 +1,23 @@
+{
+  "protocol": "paired_perception_v1",
+  "adapter": null,
+  "do_sample": false,
+  "enable_thinking": false,
+  "max_pixels": 262144,
+  "max_new_tokens": 64,
+  "seed": 20260920,
+  "evidence_verified": false,
+  "instruction": "Answer the current question using the original image and any supplied observations. Body side means the subject's anatomical side; image side means image coordinates. Coordinates are original-image pixels; boxes are [x_min,y_min,x_max,y_max]. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient.\n",
+  "data_sha256": "12e2ca258b70a6ba7e69f3cdafaa393a943e82cab8d18d2404e60dc8afb42494",
+  "groups": {
+    "A": "original image",
+    "B": "A + numeric target box",
+    "C": "B + numeric subject box",
+    "D": "C + two anonymous shoulder/hip anchors sorted by (x,y)"
+  },
+  "bootstrap_iterations": 2000,
+  "anchor_family_source": "reviewed screen question; scheduler only, not supplied to model",
+  "format_policy": "strict JSON object with exactly semantic_answer; invalid, missing, unknown and inference failure score incorrect",
+  "smoke_selection": "first two sorted train pair IDs",
+  "status": "frozen before dev inference"
+}
