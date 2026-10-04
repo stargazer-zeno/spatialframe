@@ -1,13 +1,13 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-03。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-04。
 
 ## 已完成与当前任务
 
 - P0数据审计、模型推理和LoRA smoke完成；这些证明工程可运行，不证明方法有效。
 - 120条机器辅助人工审核已接收，92对有效问题（60对train、32对dev）；来源见 `data/annotations/assisted_reviewed_v1/manifest.json`。不重做标注。
 - 跨服务器规则、只读就绪检查、迁移指南已实现。新机默认Conda环境+自动下载Qwen3.5-4B，不再要求复制旧机模型。
-- **当前下一任务：实现专用配对诊断入口，完成64题×4组基线、错误分析、报告及核验页面。** 参数与验收见[迁移指南第3节](next_stage_server_guide.md#3-下一阶段实施任务尚未实现不要直接启动旧infer)。旧infer依赖options，不能直接运行派对文件。
+- **当前任务：v2配对诊断入口与报告生成器已实现，模型下载中；下一步四组训练smoke及64题×4组真实开发诊断，阶段尚未完成。** 参数与验收见[迁移指南第3节](next_stage_server_guide.md#3-下一阶段实施任务尚未实现不要直接启动旧infer)。旧infer依赖options，不能直接运行派对文件。
 - 本阶段不训练、不扩标、不运行final。后续顺序见[实施计划](implementation_plan.md)。
 
 ## 资源与未完成事项
@@ -29,3 +29,16 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 本轮验证结果：在旧机既有`.venv`执行 `python -m unittest discover -s tests -v`，30项全部通过；模型下载、就绪检查、infer、train的--help均可运行。Conda YAML静态解析通过，51个手写配置/代码/文档/测试文件在索引中有记录，本地Markdown链接检查通过，`git diff --check`通过。Conda环境尚未真实创建，完整模型尚未下载，这两项由新机按指南完成。提交前fetch后本地与origin/main领先/落后0/0。
 
 只清理src/scripts/tests内可再生的__pycache__缓存；环境、原始数据、idea、审核记录和实验运行未清理。此次交付准备同步main；最终提交与远程状态以Git引用核验为准。
+
+## 2026-10-04 本机自动执行记录
+
+- 分支main，来源8f9f6d630fe70b6f75f315c771b8e77654076725，主机pengxingchen-91。工作区原先干净，fetch及fast-forward成功。历史49364be实现曾被回退；本轮审查复用代码并修复锚点选择读取配对审核文本的问题，注册paired_perception_v2。
+- 使用用户指定prefix创建 `/opt/conda/envs/spatialframe`，未修改base或其他环境。安装torch 2.5.1+cu121及configs/environment-tested.txt的固定依赖、项目editable；pip check通过。完整版本见artifacts/paired_diagnostic_v2/environment.json。
+- 首次下载因代理缺少socksio失败，补装httpx[socks]后重试官方Qwen/Qwen3.5-4B。当前下载进程锁定revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`，保存于 `/root/nas/model/Qwen3.5-4B`。未换镜像、模型或revision；权重不入Git。下载完整性以目录中.spatialframe-download.json和实际文件为准，不以此日志认定完成。
+- 本机启动命令：`SPATIALFRAME_MODEL_DIR=/root/nas/model conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python scripts/download_model.py --out /root/nas/model`。创建环境、安装及后续完整命令见迁移指南第6节。
+- 数据首次校验：184题/92对、train120题/dev64题、92张原图均可读取；哈希12e2ca258b70a6ba7e69f3cdafaa393a943e82cab8d18d2404e60dc8afb42494与manifest一致，source_group跨split无交叉。仍不证明来源独立，evidence_verified=false。
+- CPU实现：当前题独立白名单输入、匿名肩/髋锚点、严格JSON评分、完整配对、2000次source_group bootstrap、四组纠错/致错及成本、中文报告和带原图/辅助叠图/筛选的只读页面。v2协议在dev推理前冻结于artifacts/paired_diagnostic_v2/protocol.json。
+- 相关测试：10项诊断测试及7项模型路径/下载测试通过；pip check通过。尚无本轮真实smoke或dev结果，不以合成测试输出充当实验。初检GPU2空闲，其他卡忙；实际运行前重新检查，最多占用一张空闲卡。
+- 本机环境、模型及完整runs不随Git备份；旧私有审核提交和旧runs仍未转移。下一动作：等待现存下载完成，执行就绪检查和四组smoke，再执行四组dev，生成核验包并完成阶段验收。
+
+实现检查点：`conda run --prefix /opt/conda/envs/spatialframe python -m unittest discover -s tests -v` 全部41项通过；`git diff --check`通过。此为CPU实现检查点，不是阶段完成。

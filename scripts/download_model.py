@@ -13,9 +13,13 @@ from mirrorframe.model_paths import resolve_model_path
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--revision', help='Hub revision; first invocation defaults to main and records its commit')
-    parser.add_argument('--out', help='Output directory; defaults to SPATIALFRAME_MODEL_DIR or project model cache')
+    parser.add_argument('--out', help='Model collection or Qwen3.5-4B directory; defaults to environment or project cache')
     args = parser.parse_args()
-    state = download_model(resolve_model_path(args.out), args.revision)
+    output = resolve_model_path(args.out)
+    # Preserve managed flat downloads; new collections receive a named child.
+    if output.name != 'Qwen3.5-4B' and not (output / '.spatialframe-download.json').exists():
+        output = output / 'Qwen3.5-4B'
+    state = download_model(output, args.revision)
     print(json.dumps({k: state[k] for k in ('repo_id', 'resolved_revision', 'status')}, indent=2))
 
 

@@ -62,9 +62,9 @@ CPU可先实现诊断入口、校验和报告；GPU只在真实推理前检查�
 
 官方参考：[Conda环境创建](https://docs.conda.io/projects/conda/en/stable/commands/env/create.html)、[Hub下载及revision](https://huggingface.co/docs/huggingface_hub/en/guides/download)、[模型仓库](https://huggingface.co/Qwen/Qwen3.5-4B)。
 
-## 3. 下一阶段实施任务（尚未实现，不要直接启动旧infer）
+## 3. 配对诊断实施与验收
 
-现有 `mirrorframe.cli infer` 依赖 `options`，当前审核派对数据不含该字段；不能将它直接用于本轮诊断，也不能为适配旧接口加入历史答案。下一位Codex需要实现独立诊断入口，再记录真实可执行命令。
+现有 `mirrorframe.cli infer` 依赖 `options`，当前审核派对数据不含该字段；不能将它直接用于本轮诊断，也不能为适配旧接口加入历史答案。独立入口已实现为 `python -m mirrorframe.paired_diagnostic`，报告入口为 `python -m mirrorframe.paired_report`；实际状态见[进度](progress.md)。
 
 1. **冻结协议与数据。** 使用 `data/annotations/assisted_reviewed_v1/pairs.jsonl`；核对哈希、92对完整性、60/32划分、source_group隔离和原图可用性。保留数据来源未知的限制，不把当前分组当作已证明的来源独立性。模型输入只含图像、当前问题与当前组允许的观察；ID/路径仅供调度，不进入提示。评分标签另存。
 2. **实现四组对照。** A原图；B原图+目标框；C再加主体框；D再加问题对应的两个匿名肩/髋锚点。框点均来自已审核辅助数据，属于感知诊断，不是实际定位器收益。使用原图像素坐标，固定提示，锚点按(x,y)排序，不给left/right名称、人体身份、完整审核记录或配对另一题。四组均使用同一张原图，B/C/D以数值坐标提供额外观察，不另加图像视图。
@@ -90,3 +90,29 @@ CPU可先实现诊断入口、校验和报告；GPU只在真实推理前检查�
 > 阅读AGENTS.md、迁移指南和最新进度，检查Git状态及本机资源（默认Conda与自动下载模型），继续完成“32对开发集配对基线与感知瓶颈诊断”。按指南实现缺失入口，自动完成可执行工作、测试、报告和核验页，阶段完成后同步GitHub。我只做最终结果核验。缺少GPU时先完成CPU侧工作并记录依赖；不要重做已接收标注，不要扩大到训练或独立final。
 
 这段消息用于启动当前会话；规则和交接文档负责保存上下文，不会自动在无人启动的服务器上创建常驻任务。跨会话继续时仍先检查最新进度，避免重复实验。
+
+## 6. 本机配置（2026-10-04）
+
+本机环境为 `/opt/conda/envs/spatialframe`，模型集合目录 `/root/nas/model`，权重保存于 `/root/nas/model/Qwen3.5-4B`。这些是本机路径，不要求其他服务器照搬。下载CLI对新的集合目录创建模型名称子目录，已有受管理平铺下载保持原布局；加载/就绪检查可解析集合目录。
+
+```bash
+conda env create --prefix /opt/conda/envs/spatialframe -f configs/conda-environment.yml
+conda run --prefix /opt/conda/envs/spatialframe python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+conda run --prefix /opt/conda/envs/spatialframe python -m pip install -r configs/environment-tested.txt
+conda run --prefix /opt/conda/envs/spatialframe python -m pip install -e . 'httpx[socks]'
+export SPATIALFRAME_MODEL_DIR=/root/nas/model
+conda run --prefix /opt/conda/envs/spatialframe python scripts/download_model.py --out /root/nas/model
+conda run --prefix /opt/conda/envs/spatialframe python scripts/check_readiness.py --model /root/nas/model
+```
+
+`httpx[socks]` 是本机代理依赖。首次四组smoke按A/B/C/D分别运行（每次使用GPU前复查空闲卡；下方2仅为本轮候选）：
+
+```bash
+CUDA_VISIBLE_DEVICES=2 conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_diagnostic --model /root/nas/model --split smoke --group A
+# B/C/D同上，仅改group。通过后运行dev，每组提供同一套四个smoke目录：
+CUDA_VISIBLE_DEVICES=2 conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_diagnostic --model /root/nas/model --split dev --group A --smoke-runs SMOKE_A SMOKE_B SMOKE_C SMOKE_D
+# B/C/D同上。报告：
+conda run --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_report --runs DEV_A DEV_B DEV_C DEV_D --out artifacts/paired_diagnostic_v2/results
+```
+
+v2修正历史v1从配对审核文本选锚点的实现，现仅解析当前问题；不读取配对另一题来构建观察。冻结文件为 `artifacts/paired_diagnostic_v2/protocol.json`，不覆盖v1历史记录。输入保持原图及数值坐标；核验页叠图仅供人查看，不输入模型。

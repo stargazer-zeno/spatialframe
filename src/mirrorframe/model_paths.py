@@ -10,7 +10,11 @@ DEFAULT_MODEL_DIR = Path('artifacts/model_cache/Qwen3.5-4B')
 
 
 def resolve_model_path(explicit=None):
-    return Path(explicit or os.environ.get('SPATIALFRAME_MODEL_DIR') or DEFAULT_MODEL_DIR).expanduser()
+    path = Path(explicit or os.environ.get('SPATIALFRAME_MODEL_DIR') or DEFAULT_MODEL_DIR).expanduser()
+    # A model collection may contain other projects; never reinterpret a model.
+    if not (path / 'config.json').exists() and (path / 'Qwen3.5-4B').is_dir():
+        return path / 'Qwen3.5-4B'
+    return path
 
 
 def model_files_present(path):

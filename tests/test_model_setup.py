@@ -48,6 +48,13 @@ class ModelSetupTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'revision differs'):
             download_model(self.root, revision='different')
 
+    def test_collection_resolution_preserves_flat_model(self):
+        child = self.root / 'Qwen3.5-4B'
+        child.mkdir(parents=True)
+        self.assertEqual(resolve_model_path(self.root), child)
+        (self.root / 'config.json').write_text('{}')
+        self.assertEqual(resolve_model_path(self.root), self.root)
+
     def test_retry_reuses_commit_after_failure(self):
         with self.assertRaisesRegex(RuntimeError, 'network interrupted'):
             download_model(self.root, api=self.api, downloader=Mock(side_effect=RuntimeError('network interrupted')))

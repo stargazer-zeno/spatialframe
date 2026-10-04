@@ -49,7 +49,7 @@
 | [src/mirrorframe/io.py](../src/mirrorframe/io.py) | JSON/JSONL、安全图像路径、SHA256 | 各模块调用；文件读写及校验 | 当前 |
 | [src/mirrorframe/model.py](../src/mirrorframe/model.py) | 本地HF推理与语义提示 | 由CLI/Agent调用；图像+提示→原始输出/成本 | 当前 |
 | [src/mirrorframe/model_download.py](../src/mirrorframe/model_download.py) | 锁定revision、缓存复用及下载状态 | 由download_model脚本调用；Hub→快照/manifest | 当前 |
-| [src/mirrorframe/model_paths.py](../src/mirrorframe/model_paths.py) | 统一模型路径与下载完成筛查 | 由CLI/train/readiness调用；参数/环境→路径 | 当前 |
+| [src/mirrorframe/model_paths.py](../src/mirrorframe/model_paths.py) | 统一模型路径与下载完成筛查 | 由CLI/train/readiness调用；参数/环境→模型路径，支持含Qwen3.5-4B子目录的集合目录 | 当前 |
 | [src/mirrorframe/provenance.py](../src/mirrorframe/provenance.py) | 源码和环境/权重元数据快照 | 推理/训练运行调用；输出来源记录 | 当前 |
 | [src/mirrorframe/readiness.py](../src/mirrorframe/readiness.py) | 区分历史完成和本机就绪 | 由check_readiness脚本调用；文件/GPU→检查报告 | 当前 |
 | [src/mirrorframe/relations.py](../src/mirrorframe/relations.py) | 类型化关系推导 | 由Agent调用；状态→目标参考系关系 | 当前 |
@@ -61,6 +61,10 @@
 | [tests/test_core.py](../tests/test_core.py) | 核心语义、工具、评分与训练门槛测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_model_setup.py](../tests/test_model_setup.py) | 固定版本下载重试及模型路径测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_readiness.py](../tests/test_readiness.py) | 迁移资源/数据状态测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
+
+| [src/mirrorframe/paired_diagnostic.py](../src/mirrorframe/paired_diagnostic.py) | v2冻结配对感知诊断，当前题选匿名锚点、防泄漏输入、smoke门槛及真实推理 | python -m mirrorframe.paired_diagnostic --help；已接收数据/模型→新完整runs | 当前 |
+| [src/mirrorframe/paired_report.py](../src/mirrorframe/paired_report.py) | 四组原始输出重评分、聚类bootstrap、中文报告及只读叠图核验页 | python -m mirrorframe.paired_report --runs A B C D --out 新目录；gold和完整runs→紧凑核验包 | 当前 |
+| [tests/test_paired_diagnostic.py](../tests/test_paired_diagnostic.py) | 防泄漏、当前题锚点、配对/划分、异常评分与页面资源测试 | unittest discovery；实际结构与临时合成输出→断言，无模型 | 当前 |
 
 ## 批量数据、生成产物与本机文件
 
@@ -74,6 +78,7 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
+| `artifacts/paired_diagnostic_v2/` | v2冻结protocol、data_validation、environment及后续results；paired_diagnostic/paired_report生成，指标可从紧凑原始预测复算，evidence_verified=false | 当前开发诊断，紧凑产物Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |
