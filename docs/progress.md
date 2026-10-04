@@ -75,3 +75,8 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - 九组A/D复跑旧基线，V0/T为原图/数值＋清晰说明，R为数值＋画面比较规则，VB/VC/VD依次叠目标/主体/匿名点，H同时给完整叠图和数值。V0/VB/VC/VD提示逐字相同，T/H提示逐字相同。
 - 冻结前无本轮dev推理；已生成34张来源图的102张确定性PNG，和原图共136张输入图，68题输入哈希通过。PNG在artifacts/tool_views/overlay_diagnostic_v1，Git忽略，可按冻结清单重建。
 - 运行命令：`conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python -m mirrorframe.overlay_diagnostic run --wait-seconds 21600`。四卡均被占用，进程等待内存<1000MiB且利用率<10%的单卡；每30秒记录状态，不停止任何其他进程。实际run目录和状态见execution.json与其指向的status.json。尚未获得新实验结果。
+
+- CPU预处理检查完成：四道smoke题九组的真实HF视觉张量表明叠图已进入视觉输入，视觉token数和尺寸保持一致。未运行模型预测。助手查看麦克风/7号运动员实际PNG，框点位置与配色正常；不新增标注证据。方法与命令见[叠图对照报告](overlay_diagnostic_v1_report.md)。
+- 报告生成与逐项验证代码已实现，额外2项配对指标/错误输入拒绝测试通过。GPU等待进程仍活跃，尚无本轮真实smoke/dev输出；协议提交4f58659已推送。
+
+- 完整单元测试48项通过（artifacts/overlay_diagnostic_v1/tests.txt），本次实现未再改源码则交付可复用该结果。文档本地链接检查通过。当前待GPU的run为artifacts/runs/20261004T055952Z_pengxingchen-91_overlay_6db2995d；06:09 UTC确认Python PID97891仍活跃，exec会话42927；续接必须再查实际状态，不凭历史PID判断。
