@@ -116,3 +116,11 @@ conda run --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_rep
 ```
 
 v2修正历史v1从配对审核文本选锚点的实现，现仅解析当前问题；不读取配对另一题来构建观察。冻结文件为 `artifacts/paired_diagnostic_v2/protocol.json`，不覆盖v1历史记录。输入保持原图及数值坐标；核验页叠图仅供人查看，不输入模型。
+
+本机浏览器核验使用可选 `playwright==1.63.0` 和Chromium 153.0.8010.12。系统缺失库仅解压到 `/root/.cache/spatialframe-browser-deps`，未安装系统包；版本和校验和见 `artifacts/paired_diagnostic_v2/browser_environment.json`。启动回环静态服务后执行：
+
+```bash
+LD_LIBRARY_PATH=/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux-gnu conda run --prefix /opt/conda/envs/spatialframe python scripts/check_diagnostic_review.py --url http://127.0.0.1:8765/artifacts/paired_diagnostic_v2/results/review.html --out artifacts/paired_diagnostic_v2/results/browser_verification.json
+```
+
+检查器验证64题、32张原图实际解码、四类筛选及辅助叠图；仅测试生成页，不创建或提交人工标注。

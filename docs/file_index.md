@@ -32,6 +32,7 @@
 | [scripts/annotation/render_review.py](../scripts/annotation/render_review.py) | 生成审核叠图联系表 | python脚本--help；审核包→图片，不新增证据 | 当前 |
 | [scripts/annotation/run_grounding.py](../scripts/annotation/run_grounding.py) | Grounding DINO候选框 | python脚本--help；图像→真实候选/失败记录 | 当前 |
 | [scripts/annotation/run_pose.py](../scripts/annotation/run_pose.py) | 真实姿态预标注 | 独立RTMLib环境运行--help；盲包→版本化工具运行 | 当前 |
+| [scripts/check_diagnostic_review.py](../scripts/check_diagnostic_review.py) | Chromium检查只读诊断页、全部原图、筛选与叠图 | python脚本--url 页面 --out 新JSON；需可选playwright/Chromium，不修改标注 | 当前 |
 | [scripts/check_readiness.py](../scripts/check_readiness.py) | 本机资源与已接收数据检查 | python scripts/check_readiness.py --help；stdout或新JSON报告 | 当前 |
 | [scripts/download_model.py](../scripts/download_model.py) | 官方Qwen3.5-4B固定版本下载入口 | python scripts/download_model.py --help；输出模型/manifest | 当前 |
 | [scripts/near_candidates.py](../scripts/near_candidates.py) | 近重复图片候选筛查 | python scripts/near_candidates.py --help；生成候选清单 | 当前 |
@@ -61,7 +62,6 @@
 | [tests/test_core.py](../tests/test_core.py) | 核心语义、工具、评分与训练门槛测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_model_setup.py](../tests/test_model_setup.py) | 固定版本下载重试及模型路径测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_readiness.py](../tests/test_readiness.py) | 迁移资源/数据状态测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
-
 | [src/mirrorframe/paired_diagnostic.py](../src/mirrorframe/paired_diagnostic.py) | v2冻结配对感知诊断，当前题选匿名锚点、防泄漏输入、smoke门槛及真实推理 | python -m mirrorframe.paired_diagnostic --help；已接收数据/模型→新完整runs | 当前 |
 | [src/mirrorframe/paired_report.py](../src/mirrorframe/paired_report.py) | 四组原始输出重评分、聚类bootstrap、中文报告及只读叠图核验页 | python -m mirrorframe.paired_report --runs A B C D --out 新目录；gold和完整runs→紧凑核验包 | 当前 |
 | [tests/test_paired_diagnostic.py](../tests/test_paired_diagnostic.py) | 防泄漏、当前题锚点、配对/划分、异常评分与页面资源测试 | unittest discovery；实际结构与临时合成输出→断言，无模型 | 当前 |
@@ -78,7 +78,7 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
-| `artifacts/paired_diagnostic_v2/` | v2冻结protocol、data_validation、environment及后续results；paired_diagnostic/paired_report生成，指标可从紧凑原始预测复算，evidence_verified=false | 当前开发诊断，紧凑产物Git保留 |
+| `artifacts/paired_diagnostic_v2/` | v2冻结protocol、data_validation、environment/browser_environment及后续results；paired_diagnostic/paired_report生成，指标可从紧凑原始预测复算，evidence_verified=false | 当前开发诊断，紧凑产物Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |

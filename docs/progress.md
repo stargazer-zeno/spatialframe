@@ -42,3 +42,7 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - 本机环境、模型及完整runs不随Git备份；旧私有审核提交和旧runs仍未转移。下一动作：等待现存下载完成，执行就绪检查和四组smoke，再执行四组dev，生成核验包并完成阶段验收。
 
 实现检查点：`conda run --prefix /opt/conda/envs/spatialframe python -m unittest discover -s tests -v` 全部41项通过；`git diff --check`通过。此为CPU实现检查点，不是阶段完成。
+
+浏览器验收准备：安装可选playwright 1.63.0和Chromium 153.0.8010.12。首轮浏览器下载超时，安装器重试成功。Chromium启动先后暴露缺少共享库，已将Ubuntu Noble所需deb解压至/root/.cache/spatialframe-browser-deps，仅给浏览器设置LD_LIBRARY_PATH；未安装系统包。旧apt更新版本URL返回404，改用明确基础发行版本下载成功。Chromium真实启动通过，pip check通过；版本、deb校验和见browser_environment.json。新增scripts/check_diagnostic_review.py，等待真实结果页面后检查32张图片解码、64题、筛选和叠图。
+
+03:56 UTC续接状态：官方模型下载仍存活（本会话exec session 25001，实际下载PID 71360；这些句柄仅供定位，续接必须重新核实进程/文件状态），日志持续有成功传输，未终止，不重新启动下载。直连官方HTTPS测试ConnectError，保持当前可用代理。smoke/dev仍未开始，阶段未完成；后续先等待现存下载的完成/失败返回，再执行迁移指南第6节。
