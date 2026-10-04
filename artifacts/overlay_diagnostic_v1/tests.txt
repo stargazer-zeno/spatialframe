@@ -29,8 +29,10 @@ test_no_gold_review_or_identity_leak (test_overlay_diagnostic.OverlayTests) ... 
 test_pair_overlay_geometry_identical_without_side_labels (test_overlay_diagnostic.OverlayTests) ... ok
 test_raster_locations_and_unmarked_pixels_preserved (test_overlay_diagnostic.OverlayTests) ... ok
 test_render_deterministic_empty_observations_exact (test_overlay_diagnostic.OverlayTests) ... ok
+test_cpu_registration_and_source_must_match (test_overlay_report.OverlayReportTests) ... ok
 test_loader_checks_actual_images_prompts_and_complete_groups (test_overlay_report.OverlayReportTests) ... ok
 test_pair_effect_is_not_question_effect (test_overlay_report.OverlayReportTests) ... ok
+test_posthoc_fence_check_never_relaxes_primary_parser (test_overlay_report.OverlayReportTests) ... ok
 test_package_and_image_links (test_paired_diagnostic.DiagnosticReviewTests) ... ok
 test_duplicate_extra_and_incomplete_pair_rejected (test_paired_diagnostic.DiagnosticScoringTests) ... ok
 test_raw_scoring_and_missing_unknown_failures (test_paired_diagnostic.DiagnosticScoringTests) ... ok
@@ -48,7 +50,7 @@ test_missing_gpu_tool (test_readiness.ReadinessTests) ... ok
 test_missing_model_and_busy_gpu_are_separate (test_readiness.ReadinessTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 2.891s
+Ran 50 tests in 4.170s
 
 OK
 

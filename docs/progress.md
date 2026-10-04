@@ -10,11 +10,11 @@
 - **上一阶段：32对dev的四组真实配对诊断已完成自动验收。** [中文报告](paired_diagnostic_v3_report.md)、[只读核验页](../artifacts/paired_diagnostic_v3/results/review.html)、[指标](../artifacts/paired_diagnostic_v3/results/metrics.json)。A/B/C/D单题正确率53.125%/45.3125%/48.4375%/48.4375%；无总体增益，不作独立final结论。
 - 本阶段不训练、不扩标、不运行final。后续顺序见[实施计划](implementation_plan.md)。
 
-- **当前授权任务：验证提示说明、画面比较规则及将相同框点直接叠加到图片上的实际作用。** 九组开发协议已冻结于 `artifacts/overlay_diagnostic_v1/protocol.json`；原图与相同提示下的完整叠图为重点比较。未预设正增益，不训练、不读取独立final。
+- **当前任务已完成：九组提示／数值／真实框点叠图开发对照及最终分析。** 完整叠图VD为37/64（57.8125%），原基线A为34/64（53.125%）；同提示V0→VD纠错6、致错1，全部为screen，body逐题对错状态不变；格式敏感性检查显示1道body侧别内容退化。相对原基线配对正确仍9/32，区间不支持稳定优越性主张。[最终分析](overlay_diagnostic_v1_report.md)、[实际输入核验页](../artifacts/overlay_diagnostic_v1/results/review.html)、[指标](../artifacts/overlay_diagnostic_v1/results/metrics.json)。未训练、未扩标、未运行独立final。
 
 ## 资源与未完成事项
 
-本机主机pengxingchen-91：环境 `/opt/conda/envs/spatialframe`，模型 `/root/nas/model/Qwen3.5-4B`，父目录 `/root/nas/model` 可由加载命令解析。官方revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`，下载完成且官方SHA256匹配。真实运行仅用GPU2（RTX3090），四组已结束；环境和权重不入Git。其他服务器遵循迁移指南，不要求同路径。
+本机主机pengxingchen-91：环境 `/opt/conda/envs/spatialframe`，模型 `/root/nas/model/Qwen3.5-4B`，父目录 `/root/nas/model` 可由加载命令解析。官方revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`，下载完成且官方SHA256匹配。本次九组正式运行仅用GPU2（RTX3090），已结束并释放；CPU备用已按登记规则停止、保留部分smoke。环境和权重不入Git。其他服务器遵循迁移指南，不要求同路径。
 
 原始审核备份和完整旧runs仍仅在旧机（Git忽略），未转移。当前92对开发诊断不依赖它们；完整原始提交复验或历史运行复查才需要恢复。重新下载模型记录实际commit，不冒充旧权重严格复现。
 
@@ -87,3 +87,15 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - CPU启动时git基点1d43efe，新增CPU源码尚未提交但完整source_snapshot和冻结SHA已记录；后续以快照/哈希复现，不将该git基点误称完整推理源码。CPU成本记录peak_cpu_rss_bytes，peak_gpu_bytes=null；报告与验证器已区分后端。当前阶段仍未完成。
 
 - 06:21 UTC最新：GPU2释放后，原等待进程97891自动取得该卡，九组训练smoke已全部通过，dev A已进行到28/64。GPU只占一张卡，CPU备用仍在独立smoke；等待整套GPU完成后按登记规则保留并终止自己的CPU备用。GPU加载时基点同为1d43efe，完整source_snapshot/协议哈希为实际代码依据。
+
+## 2026-10-04 九组叠图对照交付（最新）
+
+- GPU完整run：artifacts/runs/20261004T055952Z_pengxingchen-91_overlay_6db2995d，36条训练smoke和576条dev全部完成；dev共7条格式失败（V0:3、R:2、VC:1、VD:1），严格计错；unknown/推理失败均0。A/D共128条原始回答逐字复现v3。输入、模型元数据、依赖与冻结来源核验通过。
+- 正确数A/D/V0/T/R/VB/VC/VD/H分别34/31/32/32/34/35/35/37/35。主要同提示V0→VD净+7.8125pp，95%区间[0,15.625]pp；相对原基线A→VD净+4.6875pp，区间[−6.25,17.1875]pp。VD画面题24/32，身体题13/32；与V0的身体32题对错状态相同，不能等同答案内容相同。VD再加数值H净少对2题。
+- GPU整套先完成后，仅终止自己CPU备用PID104526，完整保留23条训练smoke、0条dev及中断状态；selection/cpu_partial_index记录选择规则和哈希，不混合后端。GPU和CPU推理进程均已退出，核验HTTP服务继续提供只读页面。
+- 报告与复算命令实际完成，所有指标、13项比较、来源分组bootstrap和单题/配对整数计数一致；全部dev视觉token数一致，V0/VB/VC/VD及T/H输入token公平对照通过。最终结果见overlay_diagnostic_v1/results。
+- Chromium成功解码128张实际输入图，64题和筛选通过。截图发现缺CJK字体，已只在用户字体目录添加官方Ubuntu文泉驿Micro Hei并核对SHA；保留此前检查/截图，复验平台字体实际使用及中文可读性。字体来源在browser_font_setup.json。
+- 最后源码变更后全套50项测试通过；中文分析包含4个助手视觉核查案例，仍保持evidence_verified=false。仅紧凑产物入Git，102张派生PNG可按冻结SHA重建；模型、Conda、完整runs及浏览器缓存不随Git备份。
+- 当前阶段分析已完成。下一步仅为用户阅读/核验结果；后续可另行登记画面坐标计算器与身体身份绑定对照，当前不自动追加新实验或训练。最终提交与远程同步以Git引用检查为准。
+
+- 最终逐题审计纠正了早先“全部无格式失败／body答案未变”的过强表述：实际7条围栏格式失败已正确计入原主指标；原指标无需修改。新增不改raw、只去围栏的事后敏感性检查：4条内容正确、3条内容也错，VD内容正确38/64、V0为34/64；VD仍保留screen净+5题，body内容净少对1题。VD→H的body严格纠错是格式修复，非新增侧别判断收益。中文报告已明确分开主评分与敏感性结果。

@@ -20,6 +20,16 @@ from .paired_report import score, transitions, unique
 from .overlay_diagnostic import ROOT, GROUPS, COMPARISONS, verify
 
 
+def sensitivity_answer(text):
+    """Posthoc only: remove an exact JSON code fence; never alter primary scoring."""
+    answer, reason = parse(text)
+    if reason:
+        stripped=text.strip()
+        if stripped.startswith('```json') and stripped.endswith('```'):
+            answer, _ = parse(stripped[7:-3].strip())
+    return answer
+
+
 def pair_transition(gold, before, after):
     a, b = unique(before), unique(after)
     pairs = defaultdict(list)

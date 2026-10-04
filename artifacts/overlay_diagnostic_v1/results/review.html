@@ -1,0 +1,1739 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>框点叠图九组实际对照</title><style>body{font:16px sans-serif;margin:24px}article{border-top:2px solid #777;padding:20px 0}.images{display:flex;flex-wrap:wrap;gap:12px}figure{margin:0}img{max-width:420px;max-height:420px}figcaption{padding:8px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:8px}pre{white-space:pre-wrap;overflow-wrap:anywhere}article[hidden]{display:none}select{padding:8px}</style><h1>32对／64题 × 九组：实际输入与原始输出</h1><p>红框=目标，蓝框=主体，黄点=匿名肩或髋点。叠图为实际送入模型的PNG；一题只输入一张图。无身体侧别标签。辅助审核，evidence_verified=false；既有开发集有历史暴露。</p><p><a href="report_zh.md">结果表</a> · <a href="metrics.json">全部指标</a> · <a href="audit.json">数值与复现审计</a></p><label>筛选 <select id="filter"><option value="all">全部</option><option value="error">任一组错误</option><option value="improve">V0→VD改善</option><option value="harm">V0→VD退化</option></select></label><article id="mq_05206315ca35c2797159_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_05206315ca35c2797159_body</h2><p>橙裤滑冰者的位于后方的冰鞋属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1122.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8b85e63105b3210785550e58254f4df2767d55818d98753acf6c1ce29e9aafef.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/fcc059003d480a91b3e61650d40db75a7e84be639086ecd6806b9bfe53d1f14f.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/cf967fa03148225f66421008ad3313fc8488c6427baf192bf42099ddc203c873.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [51.52, 134.4, 71.68, 163.52], &quot;subject_box&quot;: [49.28, 6.72, 132.16, 168], &quot;anonymous_anchors&quot;: [[92.23, 68.75], [106.23, 78.09]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_05206315ca35c2797159_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_05206315ca35c2797159_screen</h2><p>橙裤滑冰者的位于后方的冰鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1122.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8b85e63105b3210785550e58254f4df2767d55818d98753acf6c1ce29e9aafef.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/fcc059003d480a91b3e61650d40db75a7e84be639086ecd6806b9bfe53d1f14f.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/cf967fa03148225f66421008ad3313fc8488c6427baf192bf42099ddc203c873.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [51.52, 134.4, 71.68, 163.52], &quot;subject_box&quot;: [49.28, 6.72, 132.16, 168], &quot;anonymous_anchors&quot;: [[92.23, 68.75], [106.23, 78.09]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_0fb38e76803865796ae8_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_0fb38e76803865796ae8_body</h2><p>右侧红衣运动员的握网球拍的手属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0276.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/3a3d1a18dea01562dd489c87bba4b4e1d03766911f8a84c0e81809d4c55e3af5.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/9b59890ae9e46b6814eebe20a5040c33c9a62ed894a85c54c41eaa966364a47a.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/377e154a80471b874a191728a7c883597ba37786e085cff1ae59d1f3be96f741.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [416, 442, 492.8, 509.6], &quot;subject_box&quot;: [275.2, 31.2, 640, 520], &quot;anonymous_anchors&quot;: [[476.37, 226.18], [541, 225]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>```json
+{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+```
+</pre></td><td>0 / format_failure</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_0fb38e76803865796ae8_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_0fb38e76803865796ae8_screen</h2><p>右侧红衣运动员的握网球拍的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0276.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/3a3d1a18dea01562dd489c87bba4b4e1d03766911f8a84c0e81809d4c55e3af5.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/9b59890ae9e46b6814eebe20a5040c33c9a62ed894a85c54c41eaa966364a47a.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/377e154a80471b874a191728a7c883597ba37786e085cff1ae59d1f3be96f741.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [416, 442, 492.8, 509.6], &quot;subject_box&quot;: [275.2, 31.2, 640, 520], &quot;anonymous_anchors&quot;: [[476.37, 226.18], [541, 225]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_1ba32801a4abd75c80a3_body" data-error="0" data-improve="0" data-harm="0"><h2>mq_1ba32801a4abd75c80a3_body</h2><p>前景婴儿的握遥控器的手属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0911.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8a71d0fa8b92af47f1b6a973d3cbc0146441b052a587d91f805a542a2d8bb673.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/1ed724e411b94d55c3761d2426589ddf8d1bac395fcc8f0b4f77f2efc9b8893e.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/d2cf69e8ced542707cf3e520b053669d0b20835dfe7b0d45a18cf6dd41bfa14e.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [236.8, 220.8, 300.8, 288], &quot;subject_box&quot;: [160, 33.6, 460.8, 432], &quot;anonymous_anchors&quot;: [[261.64, 218.27], [412.14, 224.32]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_1ba32801a4abd75c80a3_screen" data-error="1" data-improve="1" data-harm="0"><h2>mq_1ba32801a4abd75c80a3_screen</h2><p>前景婴儿的握遥控器的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0911.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8a71d0fa8b92af47f1b6a973d3cbc0146441b052a587d91f805a542a2d8bb673.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/1ed724e411b94d55c3761d2426589ddf8d1bac395fcc8f0b4f77f2efc9b8893e.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/d2cf69e8ced542707cf3e520b053669d0b20835dfe7b0d45a18cf6dd41bfa14e.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [236.8, 220.8, 300.8, 288], &quot;subject_box&quot;: [160, 33.6, 460.8, 432], &quot;anonymous_anchors&quot;: [[261.64, 218.27], [412.14, 224.32]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_1c9714c8fbc162e0642c_body" data-error="0" data-improve="0" data-harm="0"><h2>mq_1c9714c8fbc162e0642c_body</h2><p>蓝衣摔跤运动员的被抱住的腿属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1353.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/3068c44393325f9bfce7e94374e18d39ad1545b428611a5ae02cc7ce80441d7f.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/dd5d3f85293d2945f35ed0bf7256500a17108ed9d29fcf00c983b08db1613057.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/855b586fa8336f47e843a337708e0e2adae35b39527e135db2a1039bda02e0f2.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [91.84, 89.6, 145.6, 203.84], &quot;subject_box&quot;: [53.76, 8.96, 190.4, 224], &quot;anonymous_anchors&quot;: [[143.99, 89.65], [156.65, 89.65]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_1c9714c8fbc162e0642c_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_1c9714c8fbc162e0642c_screen</h2><p>蓝衣摔跤运动员的被抱住的腿中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1353.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/3068c44393325f9bfce7e94374e18d39ad1545b428611a5ae02cc7ce80441d7f.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/dd5d3f85293d2945f35ed0bf7256500a17108ed9d29fcf00c983b08db1613057.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/855b586fa8336f47e843a337708e0e2adae35b39527e135db2a1039bda02e0f2.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [91.84, 89.6, 145.6, 203.84], &quot;subject_box&quot;: [53.76, 8.96, 190.4, 224], &quot;anonymous_anchors&quot;: [[143.99, 89.65], [156.65, 89.65]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{&quot;semantic_answer&quot;: &quot;right&quot;}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{&quot;semantic_answer&quot;: &quot;right&quot;}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_1e062ee4a76852608df4_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_1e062ee4a76852608df4_body</h2><p>白衣网球运动员的向前迈出的鞋属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0648.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/bd55eddd8899fc81641efc124104471f206930a2064e4db01f204bca1707367e.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/d3bede173ed4af89e23294262ffc492093f96f346c032fd2c6f93b1acc522b61.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e3f5a4a851ea79e0096f4430ca4277d50029bda7205653c724cd61695e916896.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [339.2, 417.68, 409.6, 454], &quot;subject_box&quot;: [243.2, 113.5, 409.6, 454], &quot;anonymous_anchors&quot;: [[338.2, 255.26], [375.97, 261.14]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>```json
+{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+```
+</pre></td><td>0 / format_failure</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>```json
+{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+```
+</pre></td><td>0 / format_failure</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>```json
+{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+```
+</pre></td><td>0 / format_failure</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_1e062ee4a76852608df4_screen" data-error="0" data-improve="0" data-harm="0"><h2>mq_1e062ee4a76852608df4_screen</h2><p>白衣网球运动员的向前迈出的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0648.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/bd55eddd8899fc81641efc124104471f206930a2064e4db01f204bca1707367e.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/d3bede173ed4af89e23294262ffc492093f96f346c032fd2c6f93b1acc522b61.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e3f5a4a851ea79e0096f4430ca4277d50029bda7205653c724cd61695e916896.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [339.2, 417.68, 409.6, 454], &quot;subject_box&quot;: [243.2, 113.5, 409.6, 454], &quot;anonymous_anchors&quot;: [[338.2, 255.26], [375.97, 261.14]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_26812d2fb7e63d1c1a9b_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_26812d2fb7e63d1c1a9b_body</h2><p>灰衣男子的伸向飞盘的手属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0303.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e80d508fc533fb3c8490716f25eb8a1bfe12af8a55dc9cf7a4d343c478c353ae.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/a9bbf44f45fadbf0a3aa3daa132c0e18f1d6ae8fda1fd6dbc877bb19dac75e63.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c3b2d131e75f078c07ecedcf1c28f75680318e2e444a6591c502f5f2a4ca6704.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [291.72, 115.2, 331.76, 179.2], &quot;subject_box&quot;: [40.04, 115.2, 337.48, 601.6], &quot;anonymous_anchors&quot;: [[177.7, 244.71], [243.29, 235.51]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>```json
+{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+```
+</pre></td><td>0 / format_failure</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_26812d2fb7e63d1c1a9b_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_26812d2fb7e63d1c1a9b_screen</h2><p>灰衣男子的伸向飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0303.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e80d508fc533fb3c8490716f25eb8a1bfe12af8a55dc9cf7a4d343c478c353ae.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/a9bbf44f45fadbf0a3aa3daa132c0e18f1d6ae8fda1fd6dbc877bb19dac75e63.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c3b2d131e75f078c07ecedcf1c28f75680318e2e444a6591c502f5f2a4ca6704.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [291.72, 115.2, 331.76, 179.2], &quot;subject_box&quot;: [40.04, 115.2, 337.48, 601.6], &quot;anonymous_anchors&quot;: [[177.7, 244.71], [243.29, 235.51]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_2871956011a44d7dd0c0_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_2871956011a44d7dd0c0_body</h2><p>戴墨镜男子的握麦克风的手属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0722.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ecba7cd035fad11fabf5a30fdec604d99108f29893e5397c03bfc68efa6fd7d0.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c20c6ef26f5c20ed31c16fe430bc838a04e0f4080c11442d27a0b812336f3a9d.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/da8b883884adbc1d7d99bd02dbdaa36039095641d1eed010ce6973f502b46293.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [170.8, 115.2, 234.85, 192], &quot;subject_box&quot;: [128.1, 0, 427, 640], &quot;anonymous_anchors&quot;: [[250.37, 208.03], [406.31, 161.71]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_2871956011a44d7dd0c0_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_2871956011a44d7dd0c0_screen</h2><p>戴墨镜男子的握麦克风的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0722.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ecba7cd035fad11fabf5a30fdec604d99108f29893e5397c03bfc68efa6fd7d0.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c20c6ef26f5c20ed31c16fe430bc838a04e0f4080c11442d27a0b812336f3a9d.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/da8b883884adbc1d7d99bd02dbdaa36039095641d1eed010ce6973f502b46293.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [170.8, 115.2, 234.85, 192], &quot;subject_box&quot;: [128.1, 0, 427, 640], &quot;anonymous_anchors&quot;: [[250.37, 208.03], [406.31, 161.71]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_2a5539bc6ce89aeeade3_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_2a5539bc6ce89aeeade3_body</h2><p>黑裤滑冰者的位于前方的冰鞋属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1876.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0ffc30c37148a6a558f25893d981d9a1852c2ca73657a3e71ad7b95cdab5b1e8.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0c7829bfea170daa25a43f39b3f2ce61c8a4ad60c6c053d091aa8637da51648d.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/f3e857adba1d020492a2521a6ed14a79acd4c3f343a6e101426acaadc721ff45.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [104.77419354838709, 162.21935483870968, 134.15914346018144, 191.6043157762097], &quot;subject_box&quot;: [67.2, 6.72, 172.48, 192.64], &quot;anonymous_anchors&quot;: [[103.21, 100.25], [125.51, 93.12]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_2a5539bc6ce89aeeade3_screen" data-error="0" data-improve="0" data-harm="0"><h2>mq_2a5539bc6ce89aeeade3_screen</h2><p>黑裤滑冰者的位于前方的冰鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1876.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0ffc30c37148a6a558f25893d981d9a1852c2ca73657a3e71ad7b95cdab5b1e8.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0c7829bfea170daa25a43f39b3f2ce61c8a4ad60c6c053d091aa8637da51648d.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/f3e857adba1d020492a2521a6ed14a79acd4c3f343a6e101426acaadc721ff45.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [104.77419354838709, 162.21935483870968, 134.15914346018144, 191.6043157762097], &quot;subject_box&quot;: [67.2, 6.72, 172.48, 192.64], &quot;anonymous_anchors&quot;: [[103.21, 100.25], [125.51, 93.12]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_3497abc19be48249ef81_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_3497abc19be48249ef81_body</h2><p>举球的水球运动员的水下的手属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1760.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/f111d9b8af41ed278244eea7537d55e2c92368cd7d08788277c2d78c2c1148ac.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/3b544ead34a1bd96d7dc4e120ecd07033fd7a1242bca381e01c635ccaf375832.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8f2742939be34789e9b9154d2589e4eec12e97dc4213138e4331519e33781740.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [161.13548387096773, 184.86022240423387, 172.69677419354838, 200.51612903225805], &quot;subject_box&quot;: [64.96, 53.76, 174.72, 208.32], &quot;anonymous_anchors&quot;: [[104.29248046875, 128.49892105594756], [153.6688208795363, 149.2129142515121]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_3497abc19be48249ef81_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_3497abc19be48249ef81_screen</h2><p>举球的水球运动员的水下的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1760.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/f111d9b8af41ed278244eea7537d55e2c92368cd7d08788277c2d78c2c1148ac.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/3b544ead34a1bd96d7dc4e120ecd07033fd7a1242bca381e01c635ccaf375832.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8f2742939be34789e9b9154d2589e4eec12e97dc4213138e4331519e33781740.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [161.13548387096773, 184.86022240423387, 172.69677419354838, 200.51612903225805], &quot;subject_box&quot;: [64.96, 53.76, 174.72, 208.32], &quot;anonymous_anchors&quot;: [[104.29248046875, 128.49892105594756], [153.6688208795363, 149.2129142515121]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_4369eff61e70c9b1e561_body" data-error="0" data-improve="0" data-harm="0"><h2>mq_4369eff61e70c9b1e561_body</h2><p>左侧女子的握吹风机的手属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0955.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ed2ffda73cd280fe8280846ffa362db9395d820d76444c109972ce66eab815c1.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/cff8525e9935506eca45f97fadafb4e6806132ec07542da3c075e84b5956bf35.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/b1e215a1c692467715a2cbc392303e73de557cf19e819a6ecf107f44f2f45198.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [126.02937003851706, 118.34032804427608, 194.05657545964522, 172.7661399595199], &quot;subject_box&quot;: [25, 9.99, 295, 333], &quot;anonymous_anchors&quot;: [[106.06, 120.47], [195.4, 128.24]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_4369eff61e70c9b1e561_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_4369eff61e70c9b1e561_screen</h2><p>左侧女子的握吹风机的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0955.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ed2ffda73cd280fe8280846ffa362db9395d820d76444c109972ce66eab815c1.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/cff8525e9935506eca45f97fadafb4e6806132ec07542da3c075e84b5956bf35.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/b1e215a1c692467715a2cbc392303e73de557cf19e819a6ecf107f44f2f45198.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [126.02937003851706, 118.34032804427608, 194.05657545964522, 172.7661399595199], &quot;subject_box&quot;: [25, 9.99, 295, 333], &quot;anonymous_anchors&quot;: [[106.06, 120.47], [195.4, 128.24]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_4be05c627366e12ed52e_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_4be05c627366e12ed52e_body</h2><p>前景白帽运动员的伸向水球的手属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1822.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0edb722481e3d6d6c5509c43e7a2fa1323487f756ac5e7ddcf94d2966334fd33.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c5547c4c771c401da44afe72a630dfd20067c439fbe3ea8f849edd626d75cfa0.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/91e1ab9b7cfa0ead6dda9e4d1a3de03518aac461bbd0ff55671c18771e01cd91.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [123.2, 73.92, 172.48, 98.56], &quot;subject_box&quot;: [2.24, 60.48, 172.48, 136.64], &quot;anonymous_anchors&quot;: [[74.90753055695565, 112.12042826990927], [108.38709677419355, 102.2451668031754]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_4be05c627366e12ed52e_screen" data-error="0" data-improve="0" data-harm="0"><h2>mq_4be05c627366e12ed52e_screen</h2><p>前景白帽运动员的伸向水球的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1822.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0edb722481e3d6d6c5509c43e7a2fa1323487f756ac5e7ddcf94d2966334fd33.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c5547c4c771c401da44afe72a630dfd20067c439fbe3ea8f849edd626d75cfa0.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/91e1ab9b7cfa0ead6dda9e4d1a3de03518aac461bbd0ff55671c18771e01cd91.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [123.2, 73.92, 172.48, 98.56], &quot;subject_box&quot;: [2.24, 60.48, 172.48, 136.64], &quot;anonymous_anchors&quot;: [[74.90753055695565, 112.12042826990927], [108.38709677419355, 102.2451668031754]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_54add6f1444e6ffcd1ee_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_54add6f1444e6ffcd1ee_body</h2><p>前景白衣击球者的抬起的鞋属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0013.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8201eb324e55186298d6d59d1c5a03f3f581cfb8b29b995c4bed576c8f5a066e.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/bfc32c5e73692e8098719acc73db70484275bf9cfb04faf637392a2c65cdaa8e.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/74f1d89ddb07cee1d833730f018882166b0c9f1cf1b2f5f5f14723306996c3b6.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [320, 354.41, 345.6, 384.3], &quot;subject_box&quot;: [313.6, 192.15, 435.2, 409.92], &quot;anonymous_anchors&quot;: [[343.9, 292.76], [360.11, 296.42]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_54add6f1444e6ffcd1ee_screen" data-error="1" data-improve="1" data-harm="0"><h2>mq_54add6f1444e6ffcd1ee_screen</h2><p>前景白衣击球者的抬起的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0013.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8201eb324e55186298d6d59d1c5a03f3f581cfb8b29b995c4bed576c8f5a066e.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/bfc32c5e73692e8098719acc73db70484275bf9cfb04faf637392a2c65cdaa8e.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/74f1d89ddb07cee1d833730f018882166b0c9f1cf1b2f5f5f14723306996c3b6.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [320, 354.41, 345.6, 384.3], &quot;subject_box&quot;: [313.6, 192.15, 435.2, 409.92], &quot;anonymous_anchors&quot;: [[343.9, 292.76], [360.11, 296.42]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_5687c614bbb8c9262663_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_5687c614bbb8c9262663_body</h2><p>深色衣服女子的握切蛋糕刀的手属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0666.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/39211400bc5f10e6c6b70f5ff8379c3d08026e22382dc4d286dd16fd4e6e0cb1.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/4b4d38ae2c70d41c11da16a31c8277df23f323f71df11044422b00dab32c1cde.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/876718b7bf24ed8468da86b57a137c8a6136d32d0e88e255fb543bbe7fa70940.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [209.21839605528731, 295.56993447580646, 339.97989555885056, 378.83870967741933], &quot;subject_box&quot;: [210.76, 6.4, 479, 435.2], &quot;anonymous_anchors&quot;: [[266.31, 185.56], [409.21, 148.01]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_5687c614bbb8c9262663_screen" data-error="1" data-improve="1" data-harm="0"><h2>mq_5687c614bbb8c9262663_screen</h2><p>深色衣服女子的握切蛋糕刀的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0666.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/39211400bc5f10e6c6b70f5ff8379c3d08026e22382dc4d286dd16fd4e6e0cb1.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/4b4d38ae2c70d41c11da16a31c8277df23f323f71df11044422b00dab32c1cde.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/876718b7bf24ed8468da86b57a137c8a6136d32d0e88e255fb543bbe7fa70940.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [209.21839605528731, 295.56993447580646, 339.97989555885056, 378.83870967741933], &quot;subject_box&quot;: [210.76, 6.4, 479, 435.2], &quot;anonymous_anchors&quot;: [[266.31, 185.56], [409.21, 148.01]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_631bdbd4232fcc2c4e53_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_631bdbd4232fcc2c4e53_body</h2><p>最左侧白衣球员的向后抬起的脚属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1411.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/edee2fd1a6399322c1e44b0e61bb95a332539ff1bdb9cd8ad40b7e97286be369.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/1f1549c019ffe512735c174047174f3b0b38e518dbedf8f418e67ec8a8439cb0.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/89f1029cc8f39b26fa2d039c696ea778e9f1d9b41b196b249f27c79e26a829b0.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [84.78280304939516, 128.25806451612905, 109.35054498487904, 152.8258064516129], &quot;subject_box&quot;: [38.08, 4.48, 105.28, 221.76], &quot;anonymous_anchors&quot;: [[60.29, 111.74], [80.1, 103.4]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>```json
+{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+```
+</pre></td><td>0 / format_failure</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_631bdbd4232fcc2c4e53_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_631bdbd4232fcc2c4e53_screen</h2><p>最左侧白衣球员的向后抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1411.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/edee2fd1a6399322c1e44b0e61bb95a332539ff1bdb9cd8ad40b7e97286be369.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/1f1549c019ffe512735c174047174f3b0b38e518dbedf8f418e67ec8a8439cb0.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/89f1029cc8f39b26fa2d039c696ea778e9f1d9b41b196b249f27c79e26a829b0.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [84.78280304939516, 128.25806451612905, 109.35054498487904, 152.8258064516129], &quot;subject_box&quot;: [38.08, 4.48, 105.28, 221.76], &quot;anonymous_anchors&quot;: [[60.29, 111.74], [80.1, 103.4]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>```json
+{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+```
+</pre></td><td>0 / format_failure</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_67e497d7a21d4ef1c735_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_67e497d7a21d4ef1c735_body</h2><p>左侧打电话的男子的向前迈出的鞋属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0609.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/aeb84402e113f9056c9dcf2e61b44e6cc2e0d126c42cf4dd45ec776929ce22c9.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0e5f96df3db1572980f7ebd7aa067ae4b00f90e1c87400ccfb7d83979ca137d7.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ba9373936738004d7d242a62568ba2cc4fd138c574e2391dd9bfdccdaa1b82bf.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [428.8, 375.76, 460.8, 414.19], &quot;subject_box&quot;: [396.8, 149.45, 518.4, 418.46], &quot;anonymous_anchors&quot;: [[440.53, 278.19], [469.43, 282.22]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_67e497d7a21d4ef1c735_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_67e497d7a21d4ef1c735_screen</h2><p>左侧打电话的男子的向前迈出的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0609.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/aeb84402e113f9056c9dcf2e61b44e6cc2e0d126c42cf4dd45ec776929ce22c9.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0e5f96df3db1572980f7ebd7aa067ae4b00f90e1c87400ccfb7d83979ca137d7.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ba9373936738004d7d242a62568ba2cc4fd138c574e2391dd9bfdccdaa1b82bf.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [428.8, 375.76, 460.8, 414.19], &quot;subject_box&quot;: [396.8, 149.45, 518.4, 418.46], &quot;anonymous_anchors&quot;: [[440.53, 278.19], [469.43, 282.22]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_7e07c2ec16f26a0dca67_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_7e07c2ec16f26a0dca67_body</h2><p>黑衣男孩的放在桌边的手属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0688.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/f60de4de4079b2753db05268f583ecc7798d13cf24865f9cf990bb56b136269c.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/14fe3f1de9c8e8ebdca34a8b0bf782675457debbbfc768cb6c75ebb9a6cca94f.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/1b6dcaa770c5e6dc29f98980f72218506749cb7a9f77ed251e29a068b313670d.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [430.34088233315396, 327.59625057097406, 548.8338855624328, 415.75108928065146], &quot;subject_box&quot;: [121.6, 0, 640, 427], &quot;anonymous_anchors&quot;: [[306.15, 251.45], [572, 322.12]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_7e07c2ec16f26a0dca67_screen" data-error="0" data-improve="0" data-harm="0"><h2>mq_7e07c2ec16f26a0dca67_screen</h2><p>黑衣男孩的放在桌边的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0688.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/f60de4de4079b2753db05268f583ecc7798d13cf24865f9cf990bb56b136269c.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/14fe3f1de9c8e8ebdca34a8b0bf782675457debbbfc768cb6c75ebb9a6cca94f.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/1b6dcaa770c5e6dc29f98980f72218506749cb7a9f77ed251e29a068b313670d.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [430.34088233315396, 327.59625057097406, 548.8338855624328, 415.75108928065146], &quot;subject_box&quot;: [121.6, 0, 640, 427], &quot;anonymous_anchors&quot;: [[306.15, 251.45], [572, 322.12]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_8b44ab687d0a3d214377_body" data-error="0" data-improve="0" data-harm="0"><h2>mq_8b44ab687d0a3d214377_body</h2><p>蓝衣男孩的踩在滑板上的鞋属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0958.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/facea55593b7b53dce9edd704cb34f7b3d30e046cef905f190f40b2a405f3f67.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/597b98ef762b7771937318f0aa71a375daf63d079e76e91cd25ac27c66486a21.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/60f1e267b6325933fbe68e16db0f722317cb5cfa1ff2ca1f6b3ff8c3f9120ec5.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [136.12, 400, 189.24, 435], &quot;subject_box&quot;: [119.52, 115, 288.84, 450], &quot;anonymous_anchors&quot;: [[203.28, 303.54], [238.9, 306.02]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_8b44ab687d0a3d214377_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_8b44ab687d0a3d214377_screen</h2><p>蓝衣男孩的踩在滑板上的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0958.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/facea55593b7b53dce9edd704cb34f7b3d30e046cef905f190f40b2a405f3f67.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/597b98ef762b7771937318f0aa71a375daf63d079e76e91cd25ac27c66486a21.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/60f1e267b6325933fbe68e16db0f722317cb5cfa1ff2ca1f6b3ff8c3f9120ec5.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [136.12, 400, 189.24, 435], &quot;subject_box&quot;: [119.52, 115, 288.84, 450], &quot;anonymous_anchors&quot;: [[203.28, 303.54], [238.9, 306.02]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_8b716e0e87ca73d6833f_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_8b716e0e87ca73d6833f_body</h2><p>红外套女子的握伞柄的手属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1151.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/a09fd112e4bc1564ff7d3a8aebde159d43bec51e6438ca4037fcd2242e99af42.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/1e5be5b68f6faf551dd00e86f9355306e638e98e77b554657e055d65a00c98f8.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/689d2e3e0f571e9e1d0080837e229bdd37c8f0c8f6dbd46a7097fc8c8a66a1e9.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [167.74193548387098, 190.59139374763734, 213.97850282730596, 226.0752647153793], &quot;subject_box&quot;: [146.25, 85, 277.5, 475], &quot;anonymous_anchors&quot;: [[177.73, 178.78], [249.42, 177.87]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_8b716e0e87ca73d6833f_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_8b716e0e87ca73d6833f_screen</h2><p>红外套女子的握伞柄的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1151.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/a09fd112e4bc1564ff7d3a8aebde159d43bec51e6438ca4037fcd2242e99af42.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/1e5be5b68f6faf551dd00e86f9355306e638e98e77b554657e055d65a00c98f8.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/689d2e3e0f571e9e1d0080837e229bdd37c8f0c8f6dbd46a7097fc8c8a66a1e9.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [167.74193548387098, 190.59139374763734, 213.97850282730596, 226.0752647153793], &quot;subject_box&quot;: [146.25, 85, 277.5, 475], &quot;anonymous_anchors&quot;: [[177.73, 178.78], [249.42, 177.87]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_8d958a931e61675b42ac_body" data-error="0" data-improve="0" data-harm="0"><h2>mq_8d958a931e61675b42ac_body</h2><p>白衣男子的举飞盘的手属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1057.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e8217170d64403cb6a11ce1e8d57e5cfafbf67800e7222e70e382f1e31e0510e.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/7655172f715498a359c97639eec2bf074df9fa349af97e95eb494154f8d87477.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/a1c0e3ab8a13f2fdee545bc504ccfabf52bbfd79775b857a35927b69f002d84d.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [165, 106.56, 195, 136.53], &quot;subject_box&quot;: [165, 69.93, 315, 309.69], &quot;anonymous_anchors&quot;: [[217.51, 127.35], [266.19, 119.05]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_8d958a931e61675b42ac_screen" data-error="1" data-improve="1" data-harm="0"><h2>mq_8d958a931e61675b42ac_screen</h2><p>白衣男子的举飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1057.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e8217170d64403cb6a11ce1e8d57e5cfafbf67800e7222e70e382f1e31e0510e.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/7655172f715498a359c97639eec2bf074df9fa349af97e95eb494154f8d87477.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/a1c0e3ab8a13f2fdee545bc504ccfabf52bbfd79775b857a35927b69f002d84d.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [165, 106.56, 195, 136.53], &quot;subject_box&quot;: [165, 69.93, 315, 309.69], &quot;anonymous_anchors&quot;: [[217.51, 127.35], [266.19, 119.05]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_8f7c71e0bab338660e3a_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_8f7c71e0bab338660e3a_body</h2><p>黑衣2号击球者的脚跟抬起脚尖着地的鞋属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0365.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/495d7611f0332f3495779853279d73e0a0b8d299c078593e255d1b07394dcf7d.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0d3f07332ff37e6e2d35c59e703a1d58d4c8751b25f83d3b3df29d9c0916d033.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/94000a65a689b8022593d6e7e4f02f1d9d3cc438309f5e1cf614b09be0cc4ef4.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [206.4, 448, 259.2, 537.6], &quot;subject_box&quot;: [9.6, 160, 264, 537.6], &quot;anonymous_anchors&quot;: [[144.56, 366.85], [176.59, 360.15]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_8f7c71e0bab338660e3a_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_8f7c71e0bab338660e3a_screen</h2><p>黑衣2号击球者的脚跟抬起脚尖着地的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0365.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/495d7611f0332f3495779853279d73e0a0b8d299c078593e255d1b07394dcf7d.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0d3f07332ff37e6e2d35c59e703a1d58d4c8751b25f83d3b3df29d9c0916d033.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/94000a65a689b8022593d6e7e4f02f1d9d3cc438309f5e1cf614b09be0cc4ef4.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [206.4, 448, 259.2, 537.6], &quot;subject_box&quot;: [9.6, 160, 264, 537.6], &quot;anonymous_anchors&quot;: [[144.56, 366.85], [176.59, 360.15]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_935b89a9d856cc42fb70_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_935b89a9d856cc42fb70_body</h2><p>黑衣击球者的脚跟抬起脚尖着地的鞋属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0819.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/68b9fb16d60affe425060af29615d1ac59dfb1a3558b8d9af26befa6132d153d.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/48f95e2e0a25f444ec436206d751d659eae5be4cf23096000ebafd77293b2a5e.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/b1418d8cfaf5860e62945a876d35d70f17a91eec02265d61fa7d2c2463236c4e.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [313.6, 345.6, 352, 417.6], &quot;subject_box&quot;: [76.8, 72, 352, 427.2], &quot;anonymous_anchors&quot;: [[209.51, 238.13], [237.74, 247]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_935b89a9d856cc42fb70_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_935b89a9d856cc42fb70_screen</h2><p>黑衣击球者的脚跟抬起脚尖着地的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0819.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/68b9fb16d60affe425060af29615d1ac59dfb1a3558b8d9af26befa6132d153d.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/48f95e2e0a25f444ec436206d751d659eae5be4cf23096000ebafd77293b2a5e.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/b1418d8cfaf5860e62945a876d35d70f17a91eec02265d61fa7d2c2463236c4e.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [313.6, 345.6, 352, 417.6], &quot;subject_box&quot;: [76.8, 72, 352, 427.2], &quot;anonymous_anchors&quot;: [[209.51, 238.13], [237.74, 247]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_9e1886f3c23584dddb55_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_9e1886f3c23584dddb55_body</h2><p>右侧戴眼镜女子的握酒杯的手属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0078.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/445fded96fa9473c1237e48fb5894a8af39b0993d3ab2267f06d81086d143aab.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8ab4692afe9eafbaf3c0cdc695e759861c15224b70eccf43241604198f1acdb7.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/74577704ec4040fc6997bf7cb08a9f53205f99d73f4d857002d701cb60bb4a58.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [219.5335626345533, 244.03282372259326, 356.8568353067815, 365.2457269483997], &quot;subject_box&quot;: [211.2, 0, 601.6, 427], &quot;anonymous_anchors&quot;: [[361.31, 221.79], [490.94, 214.16]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_9e1886f3c23584dddb55_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_9e1886f3c23584dddb55_screen</h2><p>右侧戴眼镜女子的握酒杯的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0078.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/445fded96fa9473c1237e48fb5894a8af39b0993d3ab2267f06d81086d143aab.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8ab4692afe9eafbaf3c0cdc695e759861c15224b70eccf43241604198f1acdb7.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/74577704ec4040fc6997bf7cb08a9f53205f99d73f4d857002d701cb60bb4a58.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [219.5335626345533, 244.03282372259326, 356.8568353067815, 365.2457269483997], &quot;subject_box&quot;: [211.2, 0, 601.6, 427], &quot;anonymous_anchors&quot;: [[361.31, 221.79], [490.94, 214.16]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_a97c7dd86310199f737a_body" data-error="0" data-improve="0" data-harm="0"><h2>mq_a97c7dd86310199f737a_body</h2><p>最左侧黑衣女子的向前迈出的鞋属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0280.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8011a252aef4b50e843e8665f3369bbbc2d055ef3f1a93040d825e25f49a9a67.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ed557a65147bfaedc5deb8106adb7037cd1279d5ad8068353ede99bde1a0aa59.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8f4aef532eb3f936170fe780d078e64ecdcf32fff4940a9441d13c3a2a86e294.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [0, 441.6, 38.4, 475.2], &quot;subject_box&quot;: [0, 211.2, 108.8, 475.2], &quot;anonymous_anchors&quot;: [[38.08, 332.97], [67.25, 335.31]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_a97c7dd86310199f737a_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_a97c7dd86310199f737a_screen</h2><p>最左侧黑衣女子的向前迈出的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0280.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8011a252aef4b50e843e8665f3369bbbc2d055ef3f1a93040d825e25f49a9a67.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ed557a65147bfaedc5deb8106adb7037cd1279d5ad8068353ede99bde1a0aa59.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8f4aef532eb3f936170fe780d078e64ecdcf32fff4940a9441d13c3a2a86e294.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [0, 441.6, 38.4, 475.2], &quot;subject_box&quot;: [0, 211.2, 108.8, 475.2], &quot;anonymous_anchors&quot;: [[38.08, 332.97], [67.25, 335.31]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_bd830c4783e496766c93_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_bd830c4783e496766c93_body</h2><p>红帽白球衣男子的握球棒的手属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1089.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/98a565995c85e3015a45c263a14cce6d64b19efee744c21974209483e0516892.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e235653620e20496b3e41b08bc56687f5d75b34534fc8d65e21d265a57ab0d0a.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/3956f4b8c7158c2464d5c54f98dca7546e39ec63ae4cb275091c7b81b65da866.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [288.53, 409.6, 340.56, 505.6], &quot;subject_box&quot;: [33.11, 19.2, 387.86, 640], &quot;anonymous_anchors&quot;: [[83.87, 244.93], [293.63, 216]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_bd830c4783e496766c93_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_bd830c4783e496766c93_screen</h2><p>红帽白球衣男子的握球棒的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1089.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/98a565995c85e3015a45c263a14cce6d64b19efee744c21974209483e0516892.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e235653620e20496b3e41b08bc56687f5d75b34534fc8d65e21d265a57ab0d0a.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/3956f4b8c7158c2464d5c54f98dca7546e39ec63ae4cb275091c7b81b65da866.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [288.53, 409.6, 340.56, 505.6], &quot;subject_box&quot;: [33.11, 19.2, 387.86, 640], &quot;anonymous_anchors&quot;: [[83.87, 244.93], [293.63, 216]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_be8004085ef3d22b6397_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_be8004085ef3d22b6397_body</h2><p>白背心接飞盘者的向后抬起的鞋属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0254.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c25cdbb52188111580f39d79f871f0984920060a76be56f49839ebfa2862f715.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/dfbb807277bd3e36bb7d029d306feda55b3fe2b09e62773907f192ad4eeea991.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/498a2c6c13741623c96bac87180dd3a101d4dafab202455237ad45c5ee274c3d.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [352, 333.06, 396.8, 392.84], &quot;subject_box&quot;: [281.6, 42.7, 422.4, 427], &quot;anonymous_anchors&quot;: [[317.81, 244.51], [368.73, 237.23]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_be8004085ef3d22b6397_screen" data-error="0" data-improve="0" data-harm="0"><h2>mq_be8004085ef3d22b6397_screen</h2><p>白背心接飞盘者的向后抬起的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0254.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c25cdbb52188111580f39d79f871f0984920060a76be56f49839ebfa2862f715.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/dfbb807277bd3e36bb7d029d306feda55b3fe2b09e62773907f192ad4eeea991.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/498a2c6c13741623c96bac87180dd3a101d4dafab202455237ad45c5ee274c3d.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [352, 333.06, 396.8, 392.84], &quot;subject_box&quot;: [281.6, 42.7, 422.4, 427], &quot;anonymous_anchors&quot;: [[317.81, 244.51], [368.73, 237.23]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_bedcc2cdf2732e8eb62e_body" data-error="0" data-improve="0" data-harm="0"><h2>mq_bedcc2cdf2732e8eb62e_body</h2><p>左侧7号运动员的举起击掌的手属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0653.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/4c67b82b0e8d0a3a92a5eecbf4df14977e6e9c6493244841e715283e60950da6.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ac8fe9807440ee6a806960c8a7a993a86e5cdb2a3461c40fb5de55acc4d3d8fc.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/4da6d9e0f9586a96b464fc18b75415923cc3bfbae59305d08f48b2e685eb079a.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [224, 43.9, 249.6, 87.8], &quot;subject_box&quot;: [64, 43.9, 249.6, 412.66], &quot;anonymous_anchors&quot;: [[139.86, 132.52], [193.79, 128.02]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_bedcc2cdf2732e8eb62e_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_bedcc2cdf2732e8eb62e_screen</h2><p>左侧7号运动员的举起击掌的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0653.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/4c67b82b0e8d0a3a92a5eecbf4df14977e6e9c6493244841e715283e60950da6.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/ac8fe9807440ee6a806960c8a7a993a86e5cdb2a3461c40fb5de55acc4d3d8fc.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/4da6d9e0f9586a96b464fc18b75415923cc3bfbae59305d08f48b2e685eb079a.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [224, 43.9, 249.6, 87.8], &quot;subject_box&quot;: [64, 43.9, 249.6, 412.66], &quot;anonymous_anchors&quot;: [[139.86, 132.52], [193.79, 128.02]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_bf4e9bf0831737df3996_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_bf4e9bf0831737df3996_body</h2><p>牛仔外套女子的握甜甜圈的手属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0638.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8e20a2f15c931920fcb2b4f4947541efbfc991111f8f6f29d0c6e6374fff07a3.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/9549380684ab129b43ab201161c8a271cc5177cb8094ec09d2248b2ae806174e.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e98dc26017be88fcd80a6a140c0ece893480c9b7d2ae7ba548a5b30bfaa91620.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [187.2, 307.2, 264, 396.8], &quot;subject_box&quot;: [134.4, 32, 480, 640], &quot;anonymous_anchors&quot;: [[205.89, 269.77], [412.86, 269.77]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_bf4e9bf0831737df3996_screen" data-error="1" data-improve="1" data-harm="0"><h2>mq_bf4e9bf0831737df3996_screen</h2><p>牛仔外套女子的握甜甜圈的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0638.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8e20a2f15c931920fcb2b4f4947541efbfc991111f8f6f29d0c6e6374fff07a3.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/9549380684ab129b43ab201161c8a271cc5177cb8094ec09d2248b2ae806174e.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/e98dc26017be88fcd80a6a140c0ece893480c9b7d2ae7ba548a5b30bfaa91620.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [187.2, 307.2, 264, 396.8], &quot;subject_box&quot;: [134.4, 32, 480, 640], &quot;anonymous_anchors&quot;: [[205.89, 269.77], [412.86, 269.77]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_cd66690dbc1494a908db_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_cd66690dbc1494a908db_body</h2><p>场地中央女子的高举的手臂属于其自身的左侧还是右侧？ · body · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1015.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/5f022206bdb72fd05c2f26cbfd728cd3aa6867b12ef4d45c8dfdffdc1f3f5a65.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/5f0e47d91cc70036ca8ef3e67f04f50c3a67d094db4a9def0ed767d783e13b74.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/79c6e12bd3e26efb4752725cd4fa2c53ae207cd8e43299a5604ccac87a1cd8d6.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [230.4, 172.8, 275.2, 249.6], &quot;subject_box&quot;: [160, 168, 288, 384], &quot;anonymous_anchors&quot;: [[223.94, 253.38], [249.25, 248.24]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_cd66690dbc1494a908db_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_cd66690dbc1494a908db_screen</h2><p>场地中央女子的高举的手臂中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1015.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/5f022206bdb72fd05c2f26cbfd728cd3aa6867b12ef4d45c8dfdffdc1f3f5a65.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/5f0e47d91cc70036ca8ef3e67f04f50c3a67d094db4a9def0ed767d783e13b74.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/79c6e12bd3e26efb4752725cd4fa2c53ae207cd8e43299a5604ccac87a1cd8d6.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [230.4, 172.8, 275.2, 249.6], &quot;subject_box&quot;: [160, 168, 288, 384], &quot;anonymous_anchors&quot;: [[223.94, 253.38], [249.25, 248.24]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_cfcc5675778dca1ef0f7_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_cfcc5675778dca1ef0f7_body</h2><p>粉衣女孩的拿勺子的手属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1014.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/f2a3521004ea12eee9ffeefe0bb0b1f1c0b5a7f1f1cbd678c785aaeaa4a46aec.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8d95a4626c35dfb09528ce05a799ace0de986c49b95dbbe5d216b15d5c6e78f0.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/b2255ea95028e4a7df46bca2db517ec8e952d5d184fcbf386d168e2d29ad2429.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [0, 300.8, 72.59, 416], &quot;subject_box&quot;: [0, 0, 427, 640], &quot;anonymous_anchors&quot;: [[192.21, 308.22], [412.59, 394.53]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_cfcc5675778dca1ef0f7_screen" data-error="0" data-improve="0" data-harm="0"><h2>mq_cfcc5675778dca1ef0f7_screen</h2><p>粉衣女孩的拿勺子的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1014.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/f2a3521004ea12eee9ffeefe0bb0b1f1c0b5a7f1f1cbd678c785aaeaa4a46aec.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/8d95a4626c35dfb09528ce05a799ace0de986c49b95dbbe5d216b15d5c6e78f0.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/b2255ea95028e4a7df46bca2db517ec8e952d5d184fcbf386d168e2d29ad2429.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [0, 300.8, 72.59, 416], &quot;subject_box&quot;: [0, 0, 427, 640], &quot;anonymous_anchors&quot;: [[192.21, 308.22], [412.59, 394.53]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_d5bcc0ce31140582a79b_body" data-error="1" data-improve="0" data-harm="0"><h2>mq_d5bcc0ce31140582a79b_body</h2><p>白背心男子的握飞盘的手属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0066.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c78381be5478f40a64afbeafeefec84375d17c7d2b7cb8bc56d36e158a060f3f.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/251dcf41d1c4992d5ce2e9ef2600ea39ee75c3807a68b83df0ea7077c6c0c6bc.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/58b998168ae3d2fc2c06084c606154056cacc1e3cdbeb81fa82631711ff99a5b.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [250.16, 307.2, 318, 364.8], &quot;subject_box&quot;: [173.84, 102.4, 394.32, 601.6], &quot;anonymous_anchors&quot;: [[224.73, 236.36], [325.09, 205.66]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_d5bcc0ce31140582a79b_screen" data-error="1" data-improve="0" data-harm="1"><h2>mq_d5bcc0ce31140582a79b_screen</h2><p>白背心男子的握飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0066.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c78381be5478f40a64afbeafeefec84375d17c7d2b7cb8bc56d36e158a060f3f.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/251dcf41d1c4992d5ce2e9ef2600ea39ee75c3807a68b83df0ea7077c6c0c6bc.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/58b998168ae3d2fc2c06084c606154056cacc1e3cdbeb81fa82631711ff99a5b.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [250.16, 307.2, 318, 364.8], &quot;subject_box&quot;: [173.84, 102.4, 394.32, 601.6], &quot;anonymous_anchors&quot;: [[224.73, 236.36], [325.09, 205.66]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_e3c8dee2a7846f4836b5_body" data-error="0" data-improve="0" data-harm="0"><h2>mq_e3c8dee2a7846f4836b5_body</h2><p>蓝衣男子的握剪刀的手属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1186.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/6440754c0af5a6ee3b08a155a2328fdf27d787eeb89d252da00fdbd4e92209b2.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/302fd8746c60aa5791c9d23ca50bf15452e79c75a9cea954ccaa1cef2ab0a8ce.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c3ad703da572d84376883e350c6d7313de49096b96792ed2b319df0eee0e6e93.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [180, 209.79, 280, 333], &quot;subject_box&quot;: [40, 3.33, 465, 333], &quot;anonymous_anchors&quot;: [[83.54, 301.21], [399.79, 251.55]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_e3c8dee2a7846f4836b5_screen" data-error="1" data-improve="1" data-harm="0"><h2>mq_e3c8dee2a7846f4836b5_screen</h2><p>蓝衣男子的握剪刀的手中心位于该人物双肩中点的画面左侧还是画面右侧？ · screen · 审核答案：left</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1186.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/6440754c0af5a6ee3b08a155a2328fdf27d787eeb89d252da00fdbd4e92209b2.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/302fd8746c60aa5791c9d23ca50bf15452e79c75a9cea954ccaa1cef2ab0a8ce.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c3ad703da572d84376883e350c6d7313de49096b96792ed2b319df0eee0e6e93.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [180, 209.79, 280, 333], &quot;subject_box&quot;: [40, 3.33, 465, 333], &quot;anonymous_anchors&quot;: [[83.54, 301.21], [399.79, 251.55]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>0 / answered</td></tr></table></article><article id="mq_fd854a4da185b5bf9d12_body" data-error="0" data-improve="0" data-harm="0"><h2>mq_fd854a4da185b5bf9d12_body</h2><p>红裙滑冰者的高举到头后的冰鞋属于其自身的左侧还是右侧？ · body · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1775.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0eabe35e2f7aa44f76973037ea250e1e7b06488913c89f41a64c0e7e85c1d924.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c62fb9b4a1a4df495350ab1045ae73326f143e7029e2bf23933f25cdd9179def.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c6676e89844c776ee030f1b85a75867176cf5566a6a0561bb936699d963aab98.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [120.96, 6.72, 161.28, 47.04], &quot;subject_box&quot;: [11.2, 6.72, 203.84, 224], &quot;anonymous_anchors&quot;: [[63.18, 107.38], [80.44, 146.93]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><article id="mq_fd854a4da185b5bf9d12_screen" data-error="1" data-improve="0" data-harm="0"><h2>mq_fd854a4da185b5bf9d12_screen</h2><p>红裙滑冰者的高举到头后的冰鞋中心位于该人物双髋中点的画面左侧还是画面右侧？ · screen · 审核答案：right</p><div class="images"><figure><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1775.jpg" alt="原图：A/D/V0/T/R"><figcaption>原图：A/D/V0/T/R</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/0eabe35e2f7aa44f76973037ea250e1e7b06488913c89f41a64c0e7e85c1d924.png" alt="实际输入：VB"><figcaption>实际输入：VB</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c62fb9b4a1a4df495350ab1045ae73326f143e7029e2bf23933f25cdd9179def.png" alt="实际输入：VC"><figcaption>实际输入：VC</figcaption></figure><figure><img loading="lazy" src="../../tool_views/overlay_diagnostic_v1/c6676e89844c776ee030f1b85a75867176cf5566a6a0561bb936699d963aab98.png" alt="实际输入：VD/H"><figcaption>实际输入：VD/H</figcaption></figure></div><details><summary>相同数值观察</summary><pre>{&quot;target_box&quot;: [120.96, 6.72, 161.28, 47.04], &quot;subject_box&quot;: [11.2, 6.72, 203.84, 224], &quot;anonymous_anchors&quot;: [[63.18, 107.38], [80.44, 146.93]]}</pre></details><table><tr><th>组</th><th>条件</th><th>原始输出</th><th>正确／状态</th></tr><tr><th>A</th><td>原图／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>D</th><td>数值框点／原提示（复跑）</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>V0</th><td>原图／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>T</th><td>数值框点／字段与图例说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;left&quot;
+}
+</pre></td><td>0 / answered</td></tr><tr><th>R</th><td>数值框点／说明＋画面比较规则</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VB</th><td>红色目标框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VC</th><td>目标＋蓝色主体框叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>VD</th><td>目标＋主体＋黄色匿名点叠图／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr><tr><th>H</th><td>相同完整叠图＋数值框点／说明</td><td><pre>{
+&quot;semantic_answer&quot;: &quot;right&quot;
+}
+</pre></td><td>1 / answered</td></tr></table></article><script>document.getElementById('filter').addEventListener('change',e=>document.querySelectorAll('article').forEach(a=>a.hidden=e.target.value!=='all'&&a.dataset[e.target.value]!=='1'))</script></html>

@@ -126,3 +126,9 @@ LD_LIBRARY_PATH=/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux
 检查器验证64题、32张原图实际解码、四类筛选及辅助叠图；仅测试生成页，不创建或提交人工标注。
 
 v2训练smoke A的4条输出均带代码围栏，严格评分判格式失败且未启动dev。v3仅在提示中明确禁止Markdown/代码围栏，冻结于artifacts/paired_diagnostic_v3/protocol.json；预算、严格评分及数据不变。v2失败原始输出见artifacts/paired_diagnostic_v2/failed_smoke_index.json。当前入口执行v3。
+
+## 九组叠图交付与中文核验字体
+
+当前完成的九组真实叠图对照、复算及跨服务器PNG重建命令见[最终分析](overlay_diagnostic_v1_report.md)，不要重启已完成的推理。模型/完整runs不随Git迁移；PNG可从原图按冻结SHA重建。
+
+本机Chromium核验额外使用用户级 `WenQuanYi Micro Hei` 字体，位置 `/root/.local/share/fonts/spatialframe/wqy-microhei.ttc`。Ubuntu包仅解压、未安装系统包；官方URL、版本和SHA见[字体记录](../artifacts/overlay_diagnostic_v1/browser_font_setup.json)。迁移后若要运行同一browser验收，应按该记录取得并核验字体，解压到用户字体目录，执行 `fc-cache`，再按最终分析中的核验脚本检查。Python推理与原始图片不依赖该字体。

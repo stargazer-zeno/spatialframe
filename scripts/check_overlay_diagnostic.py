@@ -1,6 +1,6 @@
 """Verify processor inputs, actual outputs and browser view of overlay experiment.
 
-Usage: python scripts/check_overlay_diagnostic.py inputs|results|browser [--url URL].
+Usage: python scripts/check_overlay_diagnostic.py inputs|results|browser|formats [--url URL].
 Reads frozen protocol/images or completed compact results. Writes new verification
 JSON alongside artifacts; never changes model outputs, original images or labels.
 """
@@ -88,8 +88,20 @@ def results(run_override=None):
         assert sha256(run/name)==digest
     for name,digest in config['protocol']['source_sha256'].items():
         assert sha256(run/'source_snapshot'/name)==digest
+    indexed={g:unique(v) for g,v in compact.items()}
+    for row in gold:
+        sid=row['sample_id']
+        assert len({indexed[g][sid]['raw']['visual_tokens'] for g in GROUPS})==1
+        assert len({indexed[g][sid]['raw']['input_tokens'] for g in ('V0','VB','VC','VD')})==1
+        assert indexed['T'][sid]['raw']['input_tokens']==indexed['H'][sid]['raw']['input_tokens']
+        assert all(0<indexed[g][sid]['raw']['generated_tokens']<=64 for g in GROUPS)
+    previous=json.loads(Path('artifacts/paired_diagnostic_v3/results/run_index.json').read_text())['runs']['A']['config']
+    for field in ('model_metadata_sha256','weight_files','packages'):
+        assert config['provenance'][field]==previous['provenance'][field]
     return dict(passed=True,dev_predictions=576,smoke_predictions=36,independent_integer_counts=counts,
                 raw_equals_compact=True,all_metrics_bootstraps_recomputed=True,all_transitions_balanced=True,
+                all_dev_visual_token_counts_matched=True,fair_comparison_input_token_counts_matched=True,
+                all_outputs_within_registered_token_budget=True,model_and_dependencies_match_prior_baseline=True,
                 frozen_source_snapshots_verified=True,data_sha256=sha256(DATA),evidence_verified=False)
 
 
@@ -114,24 +126,64 @@ def browser(url):
         page.locator('#filter').select_option('all')
         assert page.locator('article tbody tr').count()==640
         assert not errors,errors
+        # This server's documented user-local CJK font prevents unreadable tofu.
+        cdp=page.context.new_cdp_session(page)
+        cdp.send('DOM.enable')
+        cdp.send('CSS.enable')
+        document=cdp.send('DOM.getDocument')
+        heading=cdp.send('DOM.querySelector',dict(nodeId=document['root']['nodeId'],selector='h1'))
+        fonts=cdp.send('CSS.getPlatformFontsForNode',dict(nodeId=heading['nodeId']))['fonts']
+        assert any('WenQuanYi' in f['familyName'] and f['glyphCount']>0 for f in fonts),fonts
         screenshot=Path('artifacts/tool_views/overlay_diagnostic_v1/review_screenshot.png')
         page.screenshot(path=str(screenshot))
         result=dict(passed=True,browser_version=browser.version,images=images,filters=filters,
-                    page_errors=errors,screenshot=str(screenshot),read_only=True)
+                    page_errors=errors,screenshot=str(screenshot),read_only=True,heading_platform_fonts=fonts)
         browser.close()
         return result
 
 
+def formats():
+    from mirrorframe.overlay_report import sensitivity_answer
+    from mirrorframe.paired_report import unique
+    gold=select(read_jsonl(DATA),'dev')
+    folder=ROOT/'results'
+    groups,answers,cases={}, {}, []
+    hashes={g:sha256(folder/f'predictions_{g}.jsonl') for g in GROUPS}
+    for g in GROUPS:
+        records=unique(read_jsonl(folder/f'predictions_{g}.jsonl'))
+        # Blind format decoding occurs before any comparison with the gold.
+        answers[g]={sid:sensitivity_answer(p['raw'].get('text','')) for sid,p in records.items()}
+        correct={r['sample_id']:answers[g][r['sample_id']]==r['semantic_answer'] for r in gold}
+        groups[g]=dict(total=sum(correct.values()),
+                       body=sum(correct[r['sample_id']] for r in gold if r['frame']=='body'),
+                       screen=sum(correct[r['sample_id']] for r in gold if r['frame']=='screen'),
+                       pairs=sum(all(correct[r['sample_id']] for r in gold if r['pair_id']==pair) for pair in {r['pair_id'] for r in gold}))
+        for row in gold:
+            sid=row['sample_id']
+            if parse(records[sid]['raw'].get('text',''))[1]:
+                cases.append(dict(group=g,sample_id=sid,frame=row['frame'],
+                    content_answer=answers[g][sid],accepted_answer=row['semantic_answer'],
+                    content_correct=correct[sid],primary_still_scored_wrong=True))
+    changed={a+'_'+b:[dict(sample_id=r['sample_id'],before=answers[a][r['sample_id']],
+                     after=answers[b][r['sample_id']],accepted_answer=r['semantic_answer'])
+                     for r in gold if r['frame']=='body' and answers[a][r['sample_id']]!=answers[b][r['sample_id']]]
+             for a,b in [('V0','VD'),('VD','H')]}
+    assert hashes=={g:sha256(folder/f'predictions_{g}.jsonl') for g in GROUPS}
+    return dict(posthoc=True,main_metrics_changed=False,raw_files_unchanged=True,raw_sha256=hashes,
+                rule='Only remove exact ```json ... ``` outer fences, then apply original strict JSON parser. No gold-dependent repair.',
+                groups=groups,format_cases=cases,body_content_changes=changed,evidence_verified=False)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode',choices=['inputs','results','browser'])
+    parser.add_argument('mode',choices=['inputs','results','browser','formats'])
     parser.add_argument('--url',default='http://127.0.0.1:8765/artifacts/overlay_diagnostic_v1/results/review.html')
     parser.add_argument('--run',help='completed run override, including a complete registered CPU suite')
     args=parser.parse_args()
     output=ROOT/(args.mode+'_verification.json')
     if output.exists():
         raise FileExistsError(output)
-    result=browser(args.url) if args.mode=='browser' else inputs() if args.mode=='inputs' else results(args.run)
+    result=browser(args.url) if args.mode=='browser' else inputs() if args.mode=='inputs' else formats() if args.mode=='formats' else results(args.run)
     write_json(output,result)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 

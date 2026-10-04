@@ -1,0 +1,150 @@
+{
+  "posthoc": true,
+  "main_metrics_changed": false,
+  "raw_files_unchanged": true,
+  "raw_sha256": {
+    "A": "8058af7e8b9ad71ee1510c40c2f7fd17d2ee55562683fb9694e0d6efc015e3bd",
+    "D": "7eec17b433140780d818bdeef1f6380ae75f3185dc9d96f8032837453c07bcb0",
+    "V0": "0bfbecc0385cb7ad37ddd45fc78496c2c256da3212c5ace33462bdb99c22037b",
+    "T": "0f8481c330dec56c69bc1ba0c38d2152979010d6b4e2435908489ebdd2b0e83e",
+    "R": "4da79bf4948b69d24c4f15e5bd7ddec2a5a67cfa183fb69e008285271c31fcfe",
+    "VB": "4a090b2485ab1ad5df6fc71fb67dc3571f877deecdf1249e67d42f1a1c45b382",
+    "VC": "3692e1b9186bc2cd32698d5e2f488a4f3b9149b4878597cf1aedcd1b4b737a78",
+    "VD": "974f4840c257e17f900c3a52d55f4c864abb216fc3d3e2beee903cc375a94991",
+    "H": "0467c96333e4f2beb5058118aae769c6b0fa1ca8c29e2450dbdea847edd20107"
+  },
+  "rule": "Only remove exact ```json ... ``` outer fences, then apply original strict JSON parser. No gold-dependent repair.",
+  "groups": {
+    "A": {
+      "total": 34,
+      "body": 15,
+      "screen": 19,
+      "pairs": 9
+    },
+    "D": {
+      "total": 31,
+      "body": 13,
+      "screen": 18,
+      "pairs": 7
+    },
+    "V0": {
+      "total": 34,
+      "body": 15,
+      "screen": 19,
+      "pairs": 8
+    },
+    "T": {
+      "total": 32,
+      "body": 14,
+      "screen": 18,
+      "pairs": 7
+    },
+    "R": {
+      "total": 34,
+      "body": 12,
+      "screen": 22,
+      "pairs": 8
+    },
+    "VB": {
+      "total": 35,
+      "body": 14,
+      "screen": 21,
+      "pairs": 9
+    },
+    "VC": {
+      "total": 36,
+      "body": 14,
+      "screen": 22,
+      "pairs": 9
+    },
+    "VD": {
+      "total": 38,
+      "body": 14,
+      "screen": 24,
+      "pairs": 10
+    },
+    "H": {
+      "total": 35,
+      "body": 14,
+      "screen": 21,
+      "pairs": 8
+    }
+  },
+  "format_cases": [
+    {
+      "group": "V0",
+      "sample_id": "mq_0fb38e76803865796ae8_body",
+      "frame": "body",
+      "content_answer": "right",
+      "accepted_answer": "left",
+      "content_correct": false,
+      "primary_still_scored_wrong": true
+    },
+    {
+      "group": "V0",
+      "sample_id": "mq_1e062ee4a76852608df4_body",
+      "frame": "body",
+      "content_answer": "right",
+      "accepted_answer": "right",
+      "content_correct": true,
+      "primary_still_scored_wrong": true
+    },
+    {
+      "group": "V0",
+      "sample_id": "mq_26812d2fb7e63d1c1a9b_body",
+      "frame": "body",
+      "content_answer": "left",
+      "accepted_answer": "left",
+      "content_correct": true,
+      "primary_still_scored_wrong": true
+    },
+    {
+      "group": "R",
+      "sample_id": "mq_631bdbd4232fcc2c4e53_body",
+      "frame": "body",
+      "content_answer": "right",
+      "accepted_answer": "left",
+      "content_correct": false,
+      "primary_still_scored_wrong": true
+    },
+    {
+      "group": "R",
+      "sample_id": "mq_631bdbd4232fcc2c4e53_screen",
+      "frame": "screen",
+      "content_answer": "left",
+      "accepted_answer": "right",
+      "content_correct": false,
+      "primary_still_scored_wrong": true
+    },
+    {
+      "group": "VC",
+      "sample_id": "mq_1e062ee4a76852608df4_body",
+      "frame": "body",
+      "content_answer": "right",
+      "accepted_answer": "right",
+      "content_correct": true,
+      "primary_still_scored_wrong": true
+    },
+    {
+      "group": "VD",
+      "sample_id": "mq_1e062ee4a76852608df4_body",
+      "frame": "body",
+      "content_answer": "right",
+      "accepted_answer": "right",
+      "content_correct": true,
+      "primary_still_scored_wrong": true
+    }
+  ],
+  "body_content_changes": {
+    "V0_VD": [
+      {
+        "sample_id": "mq_26812d2fb7e63d1c1a9b_body",
+        "before": "left",
+        "after": "right",
+        "accepted_answer": "left"
+      }
+    ],
+    "VD_H": []
+  },
+  "evidence_verified": false
+}

@@ -11,11 +11,21 @@ from unittest.mock import patch
 
 from mirrorframe.io import read_jsonl, write_json, write_jsonl, sha256
 from mirrorframe.overlay_diagnostic import ROOT, GROUPS
-from mirrorframe.overlay_report import pair_transition, load, page
+from mirrorframe.overlay_report import pair_transition, load, page, sensitivity_answer
 from mirrorframe.paired_diagnostic import DATA, model_input, select
 
 
 class OverlayReportTests(unittest.TestCase):
+    def test_posthoc_fence_check_never_relaxes_primary_parser(self):
+        from mirrorframe.paired_diagnostic import parse
+        fenced='```json\n{"semantic_answer":"left"}\n```'
+        self.assertEqual(sensitivity_answer(fenced),'left')
+        self.assertIsNone(parse(fenced)[0])
+        for text in ('explanation '+fenced, fenced+' extra',
+                     '```json\n{"semantic_answer":"left","semantic_answer":"right"}\n```',
+                     '```json\n{"semantic_answer":"left","extra":1}\n```'):
+            self.assertIsNone(sensitivity_answer(text))
+
     def test_cpu_registration_and_source_must_match(self):
         protocol=json.loads((ROOT/'protocol.json').read_text())
         cpu=json.loads((ROOT/'cpu_protocol.json').read_text())
