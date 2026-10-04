@@ -1,0 +1,343 @@
+{
+  "protocol": "pose_diagnostic_v1",
+  "adapter": null,
+  "do_sample": false,
+  "enable_thinking": false,
+  "max_pixels": 262144,
+  "max_new_tokens": 64,
+  "seed": 20260920,
+  "evidence_verified": false,
+  "groups": {
+    "A": {
+      "image": "A",
+      "numeric": false,
+      "label": "原图／原提示"
+    },
+    "VD": {
+      "image": "VD",
+      "numeric": false,
+      "label": "原VD：框＋两个匿名点／原图例"
+    },
+    "C": {
+      "image": "VD",
+      "numeric": false,
+      "label": "框＋两个匿名点／新统一图例"
+    },
+    "P": {
+      "image": "P",
+      "numeric": false,
+      "label": "相关上肢或下肢全部点"
+    },
+    "S": {
+      "image": "S",
+      "numeric": false,
+      "label": "相关肢体全部点＋连线"
+    },
+    "F": {
+      "image": "F",
+      "numeric": false,
+      "label": "全身全部可用点"
+    },
+    "G": {
+      "image": "G",
+      "numeric": false,
+      "label": "全身全部可用点＋骨架"
+    },
+    "N": {
+      "image": "A",
+      "numeric": true,
+      "label": "原图＋全身匿名骨架坐标"
+    },
+    "GN": {
+      "image": "G",
+      "numeric": true,
+      "label": "全身匿名骨架图＋同信息坐标"
+    },
+    "I": {
+      "image": "I",
+      "numeric": false,
+      "label": "全身骨架＋审核左右身份（oracle）"
+    },
+    "IN": {
+      "image": "I",
+      "numeric": true,
+      "label": "左右身份骨架图＋同信息坐标（oracle）"
+    }
+  },
+  "comparisons": [
+    [
+      "A",
+      "VD"
+    ],
+    [
+      "VD",
+      "C"
+    ],
+    [
+      "C",
+      "P"
+    ],
+    [
+      "P",
+      "S"
+    ],
+    [
+      "P",
+      "F"
+    ],
+    [
+      "S",
+      "G"
+    ],
+    [
+      "F",
+      "G"
+    ],
+    [
+      "G",
+      "GN"
+    ],
+    [
+      "N",
+      "GN"
+    ],
+    [
+      "G",
+      "I"
+    ],
+    [
+      "I",
+      "IN"
+    ],
+    [
+      "VD",
+      "P"
+    ],
+    [
+      "VD",
+      "S"
+    ],
+    [
+      "VD",
+      "F"
+    ],
+    [
+      "VD",
+      "G"
+    ],
+    [
+      "VD",
+      "N"
+    ],
+    [
+      "VD",
+      "GN"
+    ],
+    [
+      "VD",
+      "I"
+    ],
+    [
+      "VD",
+      "IN"
+    ]
+  ],
+  "style": {
+    "boxes": "identical to VD",
+    "points": "shoulder/hip yellow; others green (80,230,120)",
+    "edges": "white; max(1, round(min(size)/384)); drawn before joints",
+    "labels": "black stroke, white type code; I/IN add anatomical L-/R- prefix",
+    "font_size": "max(12, round(min(size)/40))",
+    "font_sha256": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "missing": "omit; connect only directly adjacent available endpoints",
+    "anonymous_order": "sort by x,y,joint; edges sorted by spatial indices"
+  },
+  "data_sha256": "12e2ca258b70a6ba7e69f3cdafaa393a943e82cab8d18d2404e60dc8afb42494",
+  "input_manifest_sha256": "a0b17a55cd0d1fff74cb6664d1dfd9a99d882e226c56527c815e811cf60734a1",
+  "source_sha256": {
+    "pose_diagnostic.py": "7619a0a17271ab4efc6e64178a04756881dcc7c72624d181b949fd72edd4fe54",
+    "overlay_diagnostic.py": "d8aa6c3e96fcb82a6e86835e0b1e69463f79a095d29c262d5b78cdefe95ce20c",
+    "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+    "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+    "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+    "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb"
+  },
+  "model": "/root/nas/model/Qwen3.5-4B",
+  "model_download": {
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "requested_revision": "main",
+    "resolved_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "expected_files": [
+      ".gitattributes",
+      "LICENSE",
+      "README.md",
+      "chat_template.jinja",
+      "config.json",
+      "merges.txt",
+      "model.safetensors-00001-of-00002.safetensors",
+      "model.safetensors-00002-of-00002.safetensors",
+      "model.safetensors.index.json",
+      "preprocessor_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "video_preprocessor_config.json",
+      "vocab.json"
+    ],
+    "status": "complete",
+    "files": [
+      {
+        "name": ".gitattributes",
+        "bytes": 1570,
+        "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+      },
+      {
+        "name": "LICENSE",
+        "bytes": 11544,
+        "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+      },
+      {
+        "name": "README.md",
+        "bytes": 77661,
+        "sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb"
+      },
+      {
+        "name": "chat_template.jinja",
+        "bytes": 7756,
+        "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      },
+      {
+        "name": "config.json",
+        "bytes": 3161,
+        "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+      },
+      {
+        "name": "merges.txt",
+        "bytes": 3353259,
+        "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+      },
+      {
+        "name": "model.safetensors-00001-of-00002.safetensors",
+        "bytes": 5329398688,
+        "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61"
+      },
+      {
+        "name": "model.safetensors-00002-of-00002.safetensors",
+        "bytes": 3990429408,
+        "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 76196,
+        "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "bytes": 390,
+        "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      {
+        "name": "tokenizer.json",
+        "bytes": 12807982,
+        "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 16710,
+        "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      },
+      {
+        "name": "video_preprocessor_config.json",
+        "bytes": 385,
+        "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+      },
+      {
+        "name": "vocab.json",
+        "bytes": 6722759,
+        "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      }
+    ]
+  },
+  "frozen_utc": "2026-10-04T12:44:47Z",
+  "selection": {
+    "smoke": [
+      "mq_0218020651b6cdcc0051_body",
+      "mq_0218020651b6cdcc0051_screen",
+      "mq_08d00f4650fb7dc5106c_body",
+      "mq_08d00f4650fb7dc5106c_screen"
+    ],
+    "dev": [
+      "mq_05206315ca35c2797159_body",
+      "mq_05206315ca35c2797159_screen",
+      "mq_0fb38e76803865796ae8_body",
+      "mq_0fb38e76803865796ae8_screen",
+      "mq_1ba32801a4abd75c80a3_body",
+      "mq_1ba32801a4abd75c80a3_screen",
+      "mq_1c9714c8fbc162e0642c_body",
+      "mq_1c9714c8fbc162e0642c_screen",
+      "mq_1e062ee4a76852608df4_body",
+      "mq_1e062ee4a76852608df4_screen",
+      "mq_26812d2fb7e63d1c1a9b_body",
+      "mq_26812d2fb7e63d1c1a9b_screen",
+      "mq_2871956011a44d7dd0c0_body",
+      "mq_2871956011a44d7dd0c0_screen",
+      "mq_2a5539bc6ce89aeeade3_body",
+      "mq_2a5539bc6ce89aeeade3_screen",
+      "mq_3497abc19be48249ef81_body",
+      "mq_3497abc19be48249ef81_screen",
+      "mq_4369eff61e70c9b1e561_body",
+      "mq_4369eff61e70c9b1e561_screen",
+      "mq_4be05c627366e12ed52e_body",
+      "mq_4be05c627366e12ed52e_screen",
+      "mq_54add6f1444e6ffcd1ee_body",
+      "mq_54add6f1444e6ffcd1ee_screen",
+      "mq_5687c614bbb8c9262663_body",
+      "mq_5687c614bbb8c9262663_screen",
+      "mq_631bdbd4232fcc2c4e53_body",
+      "mq_631bdbd4232fcc2c4e53_screen",
+      "mq_67e497d7a21d4ef1c735_body",
+      "mq_67e497d7a21d4ef1c735_screen",
+      "mq_7e07c2ec16f26a0dca67_body",
+      "mq_7e07c2ec16f26a0dca67_screen",
+      "mq_8b44ab687d0a3d214377_body",
+      "mq_8b44ab687d0a3d214377_screen",
+      "mq_8b716e0e87ca73d6833f_body",
+      "mq_8b716e0e87ca73d6833f_screen",
+      "mq_8d958a931e61675b42ac_body",
+      "mq_8d958a931e61675b42ac_screen",
+      "mq_8f7c71e0bab338660e3a_body",
+      "mq_8f7c71e0bab338660e3a_screen",
+      "mq_935b89a9d856cc42fb70_body",
+      "mq_935b89a9d856cc42fb70_screen",
+      "mq_9e1886f3c23584dddb55_body",
+      "mq_9e1886f3c23584dddb55_screen",
+      "mq_a97c7dd86310199f737a_body",
+      "mq_a97c7dd86310199f737a_screen",
+      "mq_bd830c4783e496766c93_body",
+      "mq_bd830c4783e496766c93_screen",
+      "mq_be8004085ef3d22b6397_body",
+      "mq_be8004085ef3d22b6397_screen",
+      "mq_bedcc2cdf2732e8eb62e_body",
+      "mq_bedcc2cdf2732e8eb62e_screen",
+      "mq_bf4e9bf0831737df3996_body",
+      "mq_bf4e9bf0831737df3996_screen",
+      "mq_cd66690dbc1494a908db_body",
+      "mq_cd66690dbc1494a908db_screen",
+      "mq_cfcc5675778dca1ef0f7_body",
+      "mq_cfcc5675778dca1ef0f7_screen",
+      "mq_d5bcc0ce31140582a79b_body",
+      "mq_d5bcc0ce31140582a79b_screen",
+      "mq_e3c8dee2a7846f4836b5_body",
+      "mq_e3c8dee2a7846f4836b5_screen",
+      "mq_fd854a4da185b5bf9d12_body",
+      "mq_fd854a4da185b5bf9d12_screen"
+    ]
+  },
+  "smoke_gate": "4 train questions per group; inference failures stop; formatting failures retained and scored wrong, no prompt tuning",
+  "primary": "Report joint best overall and pair accuracy; rank anonymous and reviewed-identity oracle conditions separately; no global optimum claim",
+  "secondary": "body/screen, VD-relative corrections/harms, 2000 source-group bootstrap, unadjusted descriptive comparisons",
+  "freeze": "No input/prompt/style tuning after dev; preserve all raw failures; no resume",
+  "scope": "Previously exposed assisted 32-pair dev; evidence_verified=false; no real automatic pose tool or training",
+  "backend": "One currently free GPU only; wait before loading; no CPU/GPU result mixing",
+  "output": "Strict paired v3 JSON parser. Secondary exact-fence sensitivity only; never change primary outputs.",
+  "future_agent_idea": "Annotation tools as callable observations; learn selection and stopping with real tool trajectories after fixed-input comparisons."
+}

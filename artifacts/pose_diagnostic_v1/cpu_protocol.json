@@ -1,0 +1,9 @@
+{
+  "base_protocol_sha256": "4b0644caa2ec3c2c41678c40a27601aaa58dfddc831446d2c1429ea80ef63ad1",
+  "runner_sha256": "2a44011a12fcb70f3f50f5373ad4d7ba912069860bc7ae9e66bcb775b0e7feab",
+  "registered_utc": "2026-10-04T12:49:55Z",
+  "backend": "CPU bfloat16 sdpa 16 threads; no CUDA",
+  "reason": "All four GPUs occupied; independent backup while GPU waiter remains active",
+  "selection": "Use first fully completed 11-group smoke/dev run, chosen by completion not accuracy. Stop only our other pending/partial run after completion; preserve partial records. Never mix CPU/GPU answers.",
+  "inputs": "Unchanged main frozen prompts, images, model manifest, seed and budgets. Report backend and baseline reproduction."
+}

@@ -77,6 +77,14 @@
 
 | [src/mirrorframe/overlay_cpu.py](../src/mirrorframe/overlay_cpu.py) | 同冻结九组输入、同权重/bfloat16/预算的独立CPU备用完整对照 | python -m mirrorframe.overlay_cpu；cpu_protocol与原协议→独立CPU运行及execution_cpu；不与GPU混合预测 | 当前 |
 
+| [src/mirrorframe/pose_diagnostic.py](../src/mirrorframe/pose_diagnostic.py) | 11组关键点密度、连线、身份oracle与图像数值融合固定对照 | python -m mirrorframe.pose_diagnostic prepare/verify/run/rebuild-views；审核数据和模型→冻结协议、实际PNG与完整run | 当前 |
+| [src/mirrorframe/pose_cpu.py](../src/mirrorframe/pose_cpu.py) | 16线程CPU独立备用运行，冻结相同11组输入及模型参数 | python -m mirrorframe.pose_cpu；cpu_protocol和主协议→独立完整或保留部分run，不混合GPU结果 | 当前 |
+| [src/mirrorframe/pose_report.py](../src/mirrorframe/pose_report.py) | 输入/源码核验、严格重评分、单题配对转移、格式敏感性与实际图像核验页 | python -m mirrorframe.pose_report --run RUN --out NEW；完整run和独立读取gold→紧凑输出、指标、报告、HTML | 当前 |
+| [scripts/check_pose_diagnostic.py](../scripts/check_pose_diagnostic.py) | 实际预处理张量、旧基线输入复现、指标复算与浏览器图像核验 | python脚本 inputs/results/browser；冻结输入或真实结果→核验JSON | 当前 |
+| [tests/test_pose_diagnostic.py](../tests/test_pose_diagnostic.py) | 无身份条件交换左右名称不变、防答案泄漏、缺失点、成对共图和相同提示测试 | unittest discovery；测试图与已接收数据→断言 | 当前 |
+| [tests/test_pose_report.py](../tests/test_pose_report.py) | 严格格式失败保留、敏感性分析不改raw、身份oracle分开排名与配对退化测试 | unittest discovery；合成输出→断言，不计为模型结果 | 当前 |
+| [docs/pose_diagnostic_v1_report.md](pose_diagnostic_v1_report.md) | 当前关键点与骨架实验状态、实际结果和解释 | 阅读并核对协议与原始记录；不将身份oracle当自动工具收益 | 当前 |
+
 ## 批量数据、生成产物与本机文件
 
 | 路径 | 作用、生成方式与使用方法 | 状态／同步方式 |
@@ -89,6 +97,7 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
+| `artifacts/pose_diagnostic_v1/` | pose_diagnostic生成11组protocol、inputs、execution；PNG由rebuild-views按哈希重建。pose_report生成results原始紧凑输出、metrics、audit、run_index、中文报告及review；check_pose_diagnostic生成inputs/results/browser_verification；cpu_protocol与execution_cpu登记独立CPU备用及先完成整套选择规则；测试记录与最终artifact_manifest随交付保留 | 当前开发实验，紧凑产物Git保留；PNG/完整runs仅本机 |
 | `artifacts/overlay_diagnostic_v1/` | overlay_diagnostic生成九组冻结protocol、inputs哈希清单、execution实际状态；派生PNG存于tool_views并可通过rebuild-views按哈希重建。overlay_report生成results紧凑预测、metrics、audit、run_index、report_zh和review；check_overlay_diagnostic生成inputs/results/browser_verification及不改主指标的事后formats_verification；cpu_protocol冻结备用后端和按整套完成时间选择结果的规则，execution_cpu记录真实CPU运行；cpu_feasibility保存单条训练smoke的CPU资源可行性探测摘要，完整probe源码/日志在runs目录，非dev结果。selection及cpu_partial_index记录完整GPU先完成后停止CPU的实际选择/部分记录；browser_font_setup记录用户级CJK字体来源，before_font/initial检查为补强前记录，artifact_manifest为交付哈希。输出使用既有辅助标签，evidence_verified=false | 已完成开发对照，紧凑产物Git保留 |
 | `artifacts/paired_diagnostic_v3/` | v3冻结protocol、artifact_manifest交付哈希清单、smoke/execution索引、tests日志；paired_diagnostic真实运行、paired_report生成results内紧凑预测/指标/错误分析/报告/HTML。coordinate_audit按中文报告的x坐标公式生成；verification逐项复算原始输出，browser_verification由check_diagnostic_review生成；run_index为来源manifest | 当前开发诊断，紧凑产物Git保留 |
 | `artifacts/paired_diagnostic_v2/` | v2冻结protocol与失败smoke保留；data_validation/processor_check为数据/预处理检查，environment/browser_environment为实际依赖，model_manifest/readiness为下载脚本/就绪检查输出，download_transport记录官方SHA核验；v3沿用这些资源，evidence_verified=false | 本轮资源与失败证据，Git保留 |
