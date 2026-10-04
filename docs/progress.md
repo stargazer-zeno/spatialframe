@@ -12,7 +12,7 @@
 
 - **当前任务已完成：九组提示／数值／真实框点叠图开发对照及最终分析。** 完整叠图VD为37/64（57.8125%），原基线A为34/64（53.125%）；同提示V0→VD纠错6、致错1，全部为screen，body逐题对错状态不变；格式敏感性检查显示1道body侧别内容退化。相对原基线配对正确仍9/32，区间不支持稳定优越性主张。[最终分析](overlay_diagnostic_v1_report.md)、[实际输入核验页](../artifacts/overlay_diagnostic_v1/results/review.html)、[指标](../artifacts/overlay_diagnostic_v1/results/metrics.json)。未训练、未扩标、未运行独立final。
 
-- **当前任务：用户已授权完成更丰富关键点／骨架／图像数值组合的11组对照。** 新协议 `artifacts/pose_diagnostic_v1/protocol.json` 已冻结；推理等待单张空闲GPU，未完成不报告结果。用户关于自动标注工具封装为Agent、学习逐次工具选择与停止的思路已记入[实施计划](implementation_plan.md)。完成后再推进真实自动工具固定流程。
+- **当前任务已按用户要求暂停，等待后续在其他服务器继续。** 11组关键点／骨架／图像数值组合协议与输入检查完成，全套56项测试通过；GPU等待与CPU备用进程均已停止。CPU仅完成31条smoke，dev为0，尚无新组准确率结论。[暂停交接与续接步骤](pose_diagnostic_v1_report.md#暂停与跨服务器续接)、[机器可读交接及部分原始输出](../artifacts/pose_diagnostic_v1/pause_handoff.json)。Agent工具选择思路已记入[实施计划](implementation_plan.md)。未经用户后续继续指令不自动重启。
 
 ## 资源与未完成事项
 
@@ -114,3 +114,11 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - 五项姿态输入测试通过；随后全套55项通过。报告与CPU备用新增后全套56项通过（tests.log），不以工程测试当模型结果。
 - GPU等待run：`artifacts/runs/20261004T124605Z_pengxingchen-91_pose_a78721da`；初检四卡均有他人显存占用，未占用或停止他人GPU进程。CPU备用：`artifacts/runs/20261004T125001Z_pengxingchen-91_pose_cpu_de9e211e`，16线程bfloat16、同冻结输入，登记于cpu_protocol.json。按先完成整套而非准确率选后端，部分记录保留且不混合。
 - 用户Agent工具选择思路已记录在实施计划：先固定输入筛选，再真实工具封装／轨迹SFT／成本约束动态策略；本轮不训练、不扩标。当前下一动作：等待完整run，复算11组、分离匿名与审核身份、生成核验页和分析；运行未完整不得标阶段完成。
+
+### 用户要求暂停（2026-10-04，当前交接状态）
+
+- 用户明确要求避免持续等待的token开销，暂停实验并保留新服务器续接资料；任务未完成，不再等待GPU或继续CPU。
+- 本任务GPU等待PID139177与CPU推理PID142903均按命令行核验身份后TERM退出143，确认进程消失；未动其他进程。两份execution与完整run状态均标记paused_by_user。
+- CPU31条smoke：A/VD/C/P/S/F/G各4条，N为3条，GN/I/IN尚未运行；dev共0条。已生成的每条raw连同哈希保存在pause_handoff.json并随Git提交；完整run、权重、PNG仍仅本机，未冒充已推送备份。
+- 实现检查点4053d623cedc29fa7bbd1b22b5e210ddbad43a05（main）已推送；本次暂停记录会另作后续提交。来源、协议SHA、路径、实际停止状态均在pause_handoff.json。未改变冻结协议或评分，未训练、未扩标。
+- 后续只在用户要求继续时：先读本页与pose报告的跨服务器说明，恢复环境和固定模型；必要时新增迁移协议适配本地路径/manifest，保留v1；新run从44条smoke开始，再执行704条dev。不能从N第4题接着拼，也不能混合旧CPU和新GPU答案。

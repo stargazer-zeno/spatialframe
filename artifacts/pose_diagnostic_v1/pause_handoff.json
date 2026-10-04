@@ -1,0 +1,1261 @@
+{
+  "paused_utc": "2026-10-04T13:02:35Z",
+  "reason": "Explicit user request",
+  "source_commit": "4053d623cedc29fa7bbd1b22b5e210ddbad43a05",
+  "branch": "main",
+  "host": "pengxingchen-91",
+  "protocol_sha256": "4b0644caa2ec3c2c41678c40a27601aaa58dfddc831446d2c1429ea80ef63ad1",
+  "runs": {
+    "execution": {
+      "path": "artifacts/runs/20261004T124605Z_pengxingchen-91_pose_a78721da",
+      "status": {
+        "status": "paused_by_user",
+        "stopped_utc": "2026-10-04T13:02:35Z",
+        "exit_code": 143,
+        "previous_state": {
+          "status": "waiting_gpu",
+          "observed_utc": "2026-10-04T13:01:39Z",
+          "gpu": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 23488, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 23508, 48\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 22010, 51\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 21840, 100\n"
+        },
+        "reason": "User requested pause for cross-server continuation; no automatic resume; preserve partial run"
+      },
+      "files": {},
+      "smoke_records": 0,
+      "dev_records": 0,
+      "config_sha256": null
+    },
+    "execution_cpu": {
+      "path": "artifacts/runs/20261004T125001Z_pengxingchen-91_pose_cpu_de9e211e",
+      "status": {
+        "status": "paused_by_user",
+        "stopped_utc": "2026-10-04T13:02:35Z",
+        "exit_code": 143,
+        "previous_state": {
+          "status": "running_cpu",
+          "split": "smoke",
+          "group": "N",
+          "records": 3,
+          "pid": 142903,
+          "sample_id": "mq_08d00f4650fb7dc5106c_screen"
+        },
+        "reason": "User requested pause for cross-server continuation; no automatic resume; preserve partial run"
+      },
+      "files": {
+        "smoke_A.jsonl": {
+          "records": 4,
+          "sha256": "323689f1f2f9b7ef080fc43da9eb6bdad062a636c1e7278255704f2fb502d9cc",
+          "raw_records": [
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_body",
+              "group": "A",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "a4e37be5343102e82732da802f5f21e446c52a74daa0963f2ba9c968889b6f0f",
+              "image_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 376,
+                "generated_tokens": 14,
+                "elapsed_seconds": 30.322628839872777,
+                "generation_seconds": 30.167547303251922,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 9982914560,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_screen",
+              "group": "A",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "2ce9169feec44250bb04f80e6d7ba14d88bd7d3aa4aa181a2eac3128ef52cebd",
+              "image_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 384,
+                "generated_tokens": 14,
+                "elapsed_seconds": 16.355572655797005,
+                "generation_seconds": 16.329038444906473,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10007404544,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_body",
+              "group": "A",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "3d0411ae0fe697fbeb7e61d36c99c58529e8bbbf5af5b0adc132cfe5d897a10b",
+              "image_sha256": "08d00f4650fb7dc5106c21046243c752793f1864bd7045af0f16f61c4cca7382",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 376,
+                "generated_tokens": 14,
+                "elapsed_seconds": 19.257409101352096,
+                "generation_seconds": 19.23090996593237,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10013286400,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_screen",
+              "group": "A",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "21de3b73318e94dab15015875020e8ff7ed496b78424f293dd7fc02a5c253fa3",
+              "image_sha256": "08d00f4650fb7dc5106c21046243c752793f1864bd7045af0f16f61c4cca7382",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"left\"\n}\n",
+                "input_tokens": 382,
+                "generated_tokens": 14,
+                "elapsed_seconds": 17.259783460758626,
+                "generation_seconds": 17.228913875296712,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10013286400,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "left",
+              "reason": null
+            }
+          ]
+        },
+        "smoke_C.jsonl": {
+          "records": 4,
+          "sha256": "5d20d052d44b94e729ab8ecaee1af3e3ea51445f98c88c13cc792db8aa8b9b7c",
+          "raw_records": [
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_body",
+              "group": "C",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "7dd0bf540b8b970042fb29e513168b8d1e8f4b7f3de6b116d2c439c7f4b390f8",
+              "image_sha256": "ff2b13edf6ed4f1f1dadbe573766c5bf9a3438a9ed5d0d5b2ab0f739153645b4",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.791097131557763,
+                "generation_seconds": 21.75905546080321,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10129985536,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_screen",
+              "group": "C",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "6c26a8cd2ecc913646dfba80fff95b5f1a56714b52a29529ff1298d2c8a6fd20",
+              "image_sha256": "ff2b13edf6ed4f1f1dadbe573766c5bf9a3438a9ed5d0d5b2ab0f739153645b4",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"left\"\n}\n",
+                "input_tokens": 607,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.948964204639196,
+                "generation_seconds": 21.900791354477406,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "left",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_body",
+              "group": "C",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "1db8f864db3ac6726a1d2e7a33217950855d57aa895052804978c868b36bd653",
+              "image_sha256": "c512e566c4fe99fae541acc2d5e2df33bf344055f69f34c4dc07debab5d89a58",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.623646588996053,
+                "generation_seconds": 21.591822649352252,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_screen",
+              "group": "C",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "a7790b696df89ce22d7dc5c9833d3f6152055f8f8f44c6f1d350a6249b68b3b5",
+              "image_sha256": "c512e566c4fe99fae541acc2d5e2df33bf344055f69f34c4dc07debab5d89a58",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 605,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.79233268275857,
+                "generation_seconds": 21.760356163606048,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            }
+          ]
+        },
+        "smoke_F.jsonl": {
+          "records": 4,
+          "sha256": "b9e3bf1ebed06f05f4e35953ab6ee0ad6c1e8767855722297c4ffd0ef42c0e33",
+          "raw_records": [
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_body",
+              "group": "F",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "7dd0bf540b8b970042fb29e513168b8d1e8f4b7f3de6b116d2c439c7f4b390f8",
+              "image_sha256": "86c4a7d8129e251ceea8c224f96cd3beed3d5ffeb2ec674f91e4a46296055e07",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 22.088259185664356,
+                "generation_seconds": 22.05756299570203,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_screen",
+              "group": "F",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "6c26a8cd2ecc913646dfba80fff95b5f1a56714b52a29529ff1298d2c8a6fd20",
+              "image_sha256": "86c4a7d8129e251ceea8c224f96cd3beed3d5ffeb2ec674f91e4a46296055e07",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"left\"\n}\n",
+                "input_tokens": 607,
+                "generated_tokens": 14,
+                "elapsed_seconds": 22.021262172609568,
+                "generation_seconds": 21.988552875816822,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "left",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_body",
+              "group": "F",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "1db8f864db3ac6726a1d2e7a33217950855d57aa895052804978c868b36bd653",
+              "image_sha256": "05ae0c3d04a6ef8e3fb444dfcb09e5972c1af1b86fc26dd2ed126ae93a09ccef",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.56658761948347,
+                "generation_seconds": 21.533068678341806,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_screen",
+              "group": "F",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "a7790b696df89ce22d7dc5c9833d3f6152055f8f8f44c6f1d350a6249b68b3b5",
+              "image_sha256": "05ae0c3d04a6ef8e3fb444dfcb09e5972c1af1b86fc26dd2ed126ae93a09ccef",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 605,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.74544034525752,
+                "generation_seconds": 21.714301543310285,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            }
+          ]
+        },
+        "smoke_G.jsonl": {
+          "records": 4,
+          "sha256": "ac207c8edb577125303a712da063961c8d46658d86e10876a78ecc13d2c8ac1d",
+          "raw_records": [
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_body",
+              "group": "G",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "7dd0bf540b8b970042fb29e513168b8d1e8f4b7f3de6b116d2c439c7f4b390f8",
+              "image_sha256": "c98cca91a5685dd73ae0c6e281647f7bc9e2ca1c4e485ed6ccfc5104b459aa32",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 22.03389384690672,
+                "generation_seconds": 22.00365672633052,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_screen",
+              "group": "G",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "6c26a8cd2ecc913646dfba80fff95b5f1a56714b52a29529ff1298d2c8a6fd20",
+              "image_sha256": "c98cca91a5685dd73ae0c6e281647f7bc9e2ca1c4e485ed6ccfc5104b459aa32",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"left\"\n}\n",
+                "input_tokens": 607,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.845956407487392,
+                "generation_seconds": 21.814506378024817,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "left",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_body",
+              "group": "G",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "1db8f864db3ac6726a1d2e7a33217950855d57aa895052804978c868b36bd653",
+              "image_sha256": "96c8401e65da62a1499faecb41b6646b3de8b35ca78cbb50ba608aa0b76928d7",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 22.16213738452643,
+                "generation_seconds": 22.127237778156996,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_screen",
+              "group": "G",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "a7790b696df89ce22d7dc5c9833d3f6152055f8f8f44c6f1d350a6249b68b3b5",
+              "image_sha256": "96c8401e65da62a1499faecb41b6646b3de8b35ca78cbb50ba608aa0b76928d7",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 605,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.84464689064771,
+                "generation_seconds": 21.81054567731917,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            }
+          ]
+        },
+        "smoke_N.jsonl": {
+          "records": 3,
+          "sha256": "b424e7d3213eaa30dd8e7445a84eeb7bc7a40773f3ce9800b17a27a274e0478f",
+          "raw_records": [
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_body",
+              "group": "N",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+                "observations": {
+                  "target_box": [
+                    377.6,
+                    288,
+                    435.2,
+                    360
+                  ],
+                  "subject_box": [
+                    377.6,
+                    120,
+                    601.6,
+                    408
+                  ],
+                  "anonymous_anchors": [
+                    [
+                      475.08,
+                      244.38
+                    ],
+                    [
+                      501.5,
+                      267.22
+                    ]
+                  ],
+                  "joints": [
+                    {
+                      "joint": "ankle",
+                      "position": [
+                        410.11,
+                        312.92
+                      ]
+                    },
+                    {
+                      "joint": "knee",
+                      "position": [
+                        424.39,
+                        263.65
+                      ]
+                    },
+                    {
+                      "joint": "hip",
+                      "position": [
+                        475.08,
+                        244.38
+                      ]
+                    },
+                    {
+                      "joint": "knee",
+                      "position": [
+                        482.93,
+                        317.92
+                      ]
+                    },
+                    {
+                      "joint": "wrist",
+                      "position": [
+                        483.65,
+                        214.39
+                      ]
+                    },
+                    {
+                      "joint": "elbow",
+                      "position": [
+                        487.22,
+                        172.98
+                      ]
+                    },
+                    {
+                      "joint": "ankle",
+                      "position": [
+                        489.36,
+                        367.18
+                      ]
+                    },
+                    {
+                      "joint": "hip",
+                      "position": [
+                        501.5,
+                        267.22
+                      ]
+                    },
+                    {
+                      "joint": "shoulder",
+                      "position": [
+                        507.92,
+                        172.27
+                      ]
+                    },
+                    {
+                      "joint": "shoulder",
+                      "position": [
+                        551.48,
+                        200.83
+                      ]
+                    },
+                    {
+                      "joint": "elbow",
+                      "position": [
+                        555.76,
+                        245.09
+                      ]
+                    },
+                    {
+                      "joint": "wrist",
+                      "position": [
+                        575.04,
+                        240.09
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      7
+                    ],
+                    [
+                      2,
+                      8
+                    ],
+                    [
+                      3,
+                      6
+                    ],
+                    [
+                      3,
+                      7
+                    ],
+                    [
+                      4,
+                      5
+                    ],
+                    [
+                      5,
+                      8
+                    ],
+                    [
+                      7,
+                      9
+                    ],
+                    [
+                      8,
+                      9
+                    ],
+                    [
+                      9,
+                      10
+                    ],
+                    [
+                      10,
+                      11
+                    ]
+                  ]
+                }
+              },
+              "prompt_sha256": "dd3e4c2dc315cade33b1afc5ba9671b73d592bb947dc7d94fb490e1e2a14b5e1",
+              "image_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 1082,
+                "generated_tokens": 14,
+                "elapsed_seconds": 33.155218882486224,
+                "generation_seconds": 33.12597684841603,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10365513728,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_screen",
+              "group": "N",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+                "observations": {
+                  "target_box": [
+                    377.6,
+                    288,
+                    435.2,
+                    360
+                  ],
+                  "subject_box": [
+                    377.6,
+                    120,
+                    601.6,
+                    408
+                  ],
+                  "anonymous_anchors": [
+                    [
+                      475.08,
+                      244.38
+                    ],
+                    [
+                      501.5,
+                      267.22
+                    ]
+                  ],
+                  "joints": [
+                    {
+                      "joint": "ankle",
+                      "position": [
+                        410.11,
+                        312.92
+                      ]
+                    },
+                    {
+                      "joint": "knee",
+                      "position": [
+                        424.39,
+                        263.65
+                      ]
+                    },
+                    {
+                      "joint": "hip",
+                      "position": [
+                        475.08,
+                        244.38
+                      ]
+                    },
+                    {
+                      "joint": "knee",
+                      "position": [
+                        482.93,
+                        317.92
+                      ]
+                    },
+                    {
+                      "joint": "wrist",
+                      "position": [
+                        483.65,
+                        214.39
+                      ]
+                    },
+                    {
+                      "joint": "elbow",
+                      "position": [
+                        487.22,
+                        172.98
+                      ]
+                    },
+                    {
+                      "joint": "ankle",
+                      "position": [
+                        489.36,
+                        367.18
+                      ]
+                    },
+                    {
+                      "joint": "hip",
+                      "position": [
+                        501.5,
+                        267.22
+                      ]
+                    },
+                    {
+                      "joint": "shoulder",
+                      "position": [
+                        507.92,
+                        172.27
+                      ]
+                    },
+                    {
+                      "joint": "shoulder",
+                      "position": [
+                        551.48,
+                        200.83
+                      ]
+                    },
+                    {
+                      "joint": "elbow",
+                      "position": [
+                        555.76,
+                        245.09
+                      ]
+                    },
+                    {
+                      "joint": "wrist",
+                      "position": [
+                        575.04,
+                        240.09
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    [
+                      0,
+                      1
+                    ],
+                    [
+                      1,
+                      2
+                    ],
+                    [
+                      2,
+                      7
+                    ],
+                    [
+                      2,
+                      8
+                    ],
+                    [
+                      3,
+                      6
+                    ],
+                    [
+                      3,
+                      7
+                    ],
+                    [
+                      4,
+                      5
+                    ],
+                    [
+                      5,
+                      8
+                    ],
+                    [
+                      7,
+                      9
+                    ],
+                    [
+                      8,
+                      9
+                    ],
+                    [
+                      9,
+                      10
+                    ],
+                    [
+                      10,
+                      11
+                    ]
+                  ]
+                }
+              },
+              "prompt_sha256": "4d400059b7856dda966f59bb9ae5a3c72d51daa0b2d9c544c4892fa7ca9fd7ea",
+              "image_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 1090,
+                "generated_tokens": 14,
+                "elapsed_seconds": 33.59599389694631,
+                "generation_seconds": 33.5672919228673,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10389065728,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_body",
+              "group": "N",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手属于其自身的左侧还是右侧？",
+                "observations": {
+                  "target_box": [
+                    271.67872270331327,
+                    264.31346046693864,
+                    307.66265060240966,
+                    293.35323757048576
+                  ],
+                  "subject_box": [
+                    243.2,
+                    215.1,
+                    288,
+                    353.72
+                  ],
+                  "anonymous_anchors": [
+                    [
+                      262.43,
+                      246.43
+                    ],
+                    [
+                      273.22,
+                      248.72
+                    ]
+                  ],
+                  "joints": [
+                    {
+                      "joint": "hip",
+                      "position": [
+                        255.88,
+                        282.42
+                      ]
+                    },
+                    {
+                      "joint": "ankle",
+                      "position": [
+                        257.85,
+                        333.78
+                      ]
+                    },
+                    {
+                      "joint": "elbow",
+                      "position": [
+                        260.79,
+                        261.15
+                      ]
+                    },
+                    {
+                      "joint": "ankle",
+                      "position": [
+                        260.79,
+                        342.94
+                      ]
+                    },
+                    {
+                      "joint": "shoulder",
+                      "position": [
+                        262.43,
+                        246.43
+                      ]
+                    },
+                    {
+                      "joint": "knee",
+                      "position": [
+                        262.43,
+                        312.52
+                      ]
+                    },
+                    {
+                      "joint": "hip",
+                      "position": [
+                        266.68,
+                        283.07
+                      ]
+                    },
+                    {
+                      "joint": "knee",
+                      "position": [
+                        268.97,
+                        309.25
+                      ]
+                    },
+                    {
+                      "joint": "shoulder",
+                      "position": [
+                        273.22,
+                        248.72
+                      ]
+                    },
+                    {
+                      "joint": "wrist",
+                      "position": [
+                        273.55,
+                        269.01
+                      ]
+                    },
+                    {
+                      "joint": "elbow",
+                      "position": [
+                        273.88,
+                        254.61
+                      ]
+                    },
+                    {
+                      "joint": "wrist",
+                      "position": [
+                        285.98,
+                        252.65
+                      ]
+                    }
+                  ],
+                  "edges": [
+                    [
+                      0,
+                      4
+                    ],
+                    [
+                      0,
+                      5
+                    ],
+                    [
+                      0,
+                      6
+                    ],
+                    [
+                      1,
+                      7
+                    ],
+                    [
+                      2,
+                      4
+                    ],
+                    [
+                      2,
+                      9
+                    ],
+                    [
+                      3,
+                      5
+                    ],
+                    [
+                      4,
+                      8
+                    ],
+                    [
+                      6,
+                      7
+                    ],
+                    [
+                      6,
+                      8
+                    ],
+                    [
+                      8,
+                      10
+                    ],
+                    [
+                      10,
+                      11
+                    ]
+                  ]
+                }
+              },
+              "prompt_sha256": "d1ed71fe6cbce02876592cadf231520a885297974307e4ed78e4bfce4b53c464",
+              "image_sha256": "08d00f4650fb7dc5106c21046243c752793f1864bd7045af0f16f61c4cca7382",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 1143,
+                "generated_tokens": 14,
+                "elapsed_seconds": 35.31027479376644,
+                "generation_seconds": 35.28048029914498,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10432311296,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            }
+          ]
+        },
+        "smoke_P.jsonl": {
+          "records": 4,
+          "sha256": "c0166ea27bd26ed4d7de679d3dbee27c59b8d5efe3b145a09f86fd18534b971e",
+          "raw_records": [
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_body",
+              "group": "P",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "7dd0bf540b8b970042fb29e513168b8d1e8f4b7f3de6b116d2c439c7f4b390f8",
+              "image_sha256": "c75199aee13a1baaf4af04e511febf6224e0885a47fe02d15a6bdba8b482be96",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.422387891449034,
+                "generation_seconds": 21.392583985812962,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_screen",
+              "group": "P",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "6c26a8cd2ecc913646dfba80fff95b5f1a56714b52a29529ff1298d2c8a6fd20",
+              "image_sha256": "c75199aee13a1baaf4af04e511febf6224e0885a47fe02d15a6bdba8b482be96",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"left\"\n}\n",
+                "input_tokens": 607,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.515863900072873,
+                "generation_seconds": 21.482470804825425,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "left",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_body",
+              "group": "P",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "1db8f864db3ac6726a1d2e7a33217950855d57aa895052804978c868b36bd653",
+              "image_sha256": "b02ea9a1636094278f215080cb9fab458fe9f9a483d1a2caeed88737dbdc8bab",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.15068545937538,
+                "generation_seconds": 21.11812352668494,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_screen",
+              "group": "P",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "a7790b696df89ce22d7dc5c9833d3f6152055f8f8f44c6f1d350a6249b68b3b5",
+              "image_sha256": "b02ea9a1636094278f215080cb9fab458fe9f9a483d1a2caeed88737dbdc8bab",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 605,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.70672577712685,
+                "generation_seconds": 21.673377871513367,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            }
+          ]
+        },
+        "smoke_S.jsonl": {
+          "records": 4,
+          "sha256": "91f47f1c30282073e401e5fc929d4c6634484d34f7d0c3f3b0206d7393c6ed0f",
+          "raw_records": [
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_body",
+              "group": "S",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "7dd0bf540b8b970042fb29e513168b8d1e8f4b7f3de6b116d2c439c7f4b390f8",
+              "image_sha256": "2c753c1e93ed5cde19673ea572ae8ba97f4a9524a8b792971a257850f8f84155",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.68014779035002,
+                "generation_seconds": 21.65086794551462,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_screen",
+              "group": "S",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "6c26a8cd2ecc913646dfba80fff95b5f1a56714b52a29529ff1298d2c8a6fd20",
+              "image_sha256": "2c753c1e93ed5cde19673ea572ae8ba97f4a9524a8b792971a257850f8f84155",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"left\"\n}\n",
+                "input_tokens": 607,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.609513734467328,
+                "generation_seconds": 21.575879799202085,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "left",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_body",
+              "group": "S",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "1db8f864db3ac6726a1d2e7a33217950855d57aa895052804978c868b36bd653",
+              "image_sha256": "2e98eed5aa9b62ca4d6dba889f3d2dd2efff940423854f84b25a6503b57303e8",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 599,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.499597639776766,
+                "generation_seconds": 21.468834821134806,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_screen",
+              "group": "S",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "a7790b696df89ce22d7dc5c9833d3f6152055f8f8f44c6f1d350a6249b68b3b5",
+              "image_sha256": "2e98eed5aa9b62ca4d6dba889f3d2dd2efff940423854f84b25a6503b57303e8",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 605,
+                "generated_tokens": 14,
+                "elapsed_seconds": 21.720108832232654,
+                "generation_seconds": 21.684748879633844,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10136530944,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            }
+          ]
+        },
+        "smoke_VD.jsonl": {
+          "records": 4,
+          "sha256": "5cb6123dddaadeede65a0e542a9f8f3c926a743490be5a063f5b4fa4f35179ec",
+          "raw_records": [
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_body",
+              "group": "VD",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "7ddf9090430961be913495fa340d043bcf7693438c7f48aa6417ee05a3de7d4a",
+              "image_sha256": "ff2b13edf6ed4f1f1dadbe573766c5bf9a3438a9ed5d0d5b2ab0f739153645b4",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 527,
+                "generated_tokens": 14,
+                "elapsed_seconds": 20.83560426160693,
+                "generation_seconds": 20.800439142622054,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10093019136,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_0218020651b6cdcc0051_screen",
+              "group": "VD",
+              "model_input": {
+                "question": "最右侧红衣女子的抬起的雪鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "d68f36fe61d72a9ec35fcc3a41eb66ddfd115c56c15e270d13590f721c47359f",
+              "image_sha256": "ff2b13edf6ed4f1f1dadbe573766c5bf9a3438a9ed5d0d5b2ab0f739153645b4",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"left\"\n}\n",
+                "input_tokens": 535,
+                "generated_tokens": 14,
+                "elapsed_seconds": 20.037440420128405,
+                "generation_seconds": 20.00566798914224,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10093019136,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "left",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_body",
+              "group": "VD",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手属于其自身的左侧还是右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "42de7d0faf9491b4960bd4252f24554a94971230deaef7f2ddc72cd5d662a7e9",
+              "image_sha256": "c512e566c4fe99fae541acc2d5e2df33bf344055f69f34c4dc07debab5d89a58",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 527,
+                "generated_tokens": 14,
+                "elapsed_seconds": 20.119788164272904,
+                "generation_seconds": 20.088917028158903,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10093019136,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            },
+            {
+              "sample_id": "mq_08d00f4650fb7dc5106c_screen",
+              "group": "VD",
+              "model_input": {
+                "question": "草地中央人物的持飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+                "observations": {}
+              },
+              "prompt_sha256": "d6e08df3fe3a43bdb471b47f193d599165667aa1c2e5b4a604b945c41ee563ab",
+              "image_sha256": "c512e566c4fe99fae541acc2d5e2df33bf344055f69f34c4dc07debab5d89a58",
+              "raw": {
+                "text": "{\n\"semantic_answer\": \"right\"\n}\n",
+                "input_tokens": 533,
+                "generated_tokens": 14,
+                "elapsed_seconds": 20.092727857641876,
+                "generation_seconds": 20.061850127764046,
+                "peak_gpu_bytes": null,
+                "peak_cpu_rss_bytes": 10093019136,
+                "visual_tokens": 234
+              },
+              "semantic_answer": "right",
+              "reason": null
+            }
+          ]
+        }
+      },
+      "smoke_records": 31,
+      "dev_records": 0,
+      "config_sha256": "4cad175b7e10cee4e333567bf9ad64e570bbe79f87334c2d71621145e5132ed6"
+    }
+  },
+  "next": "On a new server establish pinned model/environment and frozen inputs, then start a new complete 11-group run. No partial resume or CPU/GPU mixing.",
+  "full_runs_in_git": false,
+  "compact_partial_raw_in_this_file": true,
+  "model_and_png_in_git": false
+}
