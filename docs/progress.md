@@ -7,8 +7,10 @@
 - P0数据审计、模型推理和LoRA smoke完成；这些证明工程可运行，不证明方法有效。
 - 120条机器辅助人工审核已接收，92对有效问题（60对train、32对dev）；来源见 `data/annotations/assisted_reviewed_v1/manifest.json`。不重做标注。
 - 跨服务器规则、只读就绪检查、迁移指南已实现。新机默认Conda环境+自动下载Qwen3.5-4B，不再要求复制旧机模型。
-- **当前阶段：32对dev的四组真实配对诊断已完成自动验收；等待用户最终结果核验。** [中文报告](paired_diagnostic_v3_report.md)、[只读核验页](../artifacts/paired_diagnostic_v3/results/review.html)、[指标](../artifacts/paired_diagnostic_v3/results/metrics.json)。A/B/C/D单题正确率53.125%/45.3125%/48.4375%/48.4375%；无总体增益，不作独立final结论。
+- **上一阶段：32对dev的四组真实配对诊断已完成自动验收。** [中文报告](paired_diagnostic_v3_report.md)、[只读核验页](../artifacts/paired_diagnostic_v3/results/review.html)、[指标](../artifacts/paired_diagnostic_v3/results/metrics.json)。A/B/C/D单题正确率53.125%/45.3125%/48.4375%/48.4375%；无总体增益，不作独立final结论。
 - 本阶段不训练、不扩标、不运行final。后续顺序见[实施计划](implementation_plan.md)。
+
+- **当前授权任务：验证提示说明、画面比较规则及将相同框点直接叠加到图片上的实际作用。** 九组开发协议已冻结于 `artifacts/overlay_diagnostic_v1/protocol.json`；原图与相同提示下的完整叠图为重点比较。未预设正增益，不训练、不读取独立final。
 
 ## 资源与未完成事项
 
@@ -66,3 +68,10 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - 助手查看了婴儿遥控器、甜甜圈、麦克风、7号球员四个案例的原图，解释记录在中文报告；不是新的人类审核，不改标签。额外坐标算术审计显示D的14/32道screen题不符所给坐标关系，错误因果归因仍未确定。
 - 下一动作：用户核验四个重点案例及完整页面，然后另行冻结真实定位器/明确坐标关系使用对照的后续协议；本轮不继续扩标、训练、GRPO或final。旧私有提交、旧完整runs仍未转移；当前模型、Conda、浏览器缓存及完整runs仅本机/挂载NAS存在，不因Git推送而备份。
 - 本轮先后检查点e050654、5390089、9a3c51b、b69f491已推送；最终结果提交和远程同步以最终Git引用核验为准。
+
+## 2026-10-04 叠图与提示对照执行中
+
+- 起点main 8de9a2a，工作区原先干净，fetch确认与origin/main一致。新增overlay_diagnostic及5项输入／栅格测试均通过。
+- 九组A/D复跑旧基线，V0/T为原图/数值＋清晰说明，R为数值＋画面比较规则，VB/VC/VD依次叠目标/主体/匿名点，H同时给完整叠图和数值。V0/VB/VC/VD提示逐字相同，T/H提示逐字相同。
+- 冻结前无本轮dev推理；已生成34张来源图的102张确定性PNG，和原图共136张输入图，68题输入哈希通过。PNG在artifacts/tool_views/overlay_diagnostic_v1，Git忽略，可按冻结清单重建。
+- 运行命令：`conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python -m mirrorframe.overlay_diagnostic run --wait-seconds 21600`。四卡均被占用，进程等待内存<1000MiB且利用率<10%的单卡；每30秒记录状态，不停止任何其他进程。实际run目录和状态见execution.json与其指向的status.json。尚未获得新实验结果。

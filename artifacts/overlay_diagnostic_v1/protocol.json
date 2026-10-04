@@ -1,0 +1,333 @@
+{
+  "protocol": "overlay_diagnostic_v1",
+  "adapter": null,
+  "do_sample": false,
+  "enable_thinking": false,
+  "max_pixels": 262144,
+  "max_new_tokens": 64,
+  "seed": 20260920,
+  "evidence_verified": false,
+  "groups": {
+    "A": {
+      "text": "A",
+      "image": "A",
+      "instruction": "Answer the current question using the original image and any supplied observations. Body side means the subject's anatomical side; image side means image coordinates. Coordinates are original-image pixels; boxes are [x_min,y_min,x_max,y_max]. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+      "label": "原图／原提示（复跑）"
+    },
+    "D": {
+      "text": "D",
+      "image": "A",
+      "instruction": "Answer the current question using the original image and any supplied observations. Body side means the subject's anatomical side; image side means image coordinates. Coordinates are original-image pixels; boxes are [x_min,y_min,x_max,y_max]. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+      "label": "数值框点／原提示（复跑）"
+    },
+    "V0": {
+      "text": "A",
+      "image": "A",
+      "instruction": "Answer the current question using the image and any supplied observations. Body side means the subject's own anatomical side, not the viewer's side; image side means left or right in the displayed image. Coordinates are original-image pixels, with origin at the top-left; x increases to the right and y increases downward. Boxes are [x_min,y_min,x_max,y_max]. When present, target_box is the region of the body part asked about, and subject_box is the person to whom that part belongs. anonymous_anchors are the two shoulder points for hand/shoulder questions, or the two hip points for foot/leg/shoe/hip questions. If colored marks are present, the red outline marks that same target, the blue outline marks that same subject, and the two yellow dots mark those same anonymous anchors. The dots have no anatomical left/right labels; neither their order nor their color identifies an anatomical side. Marks and coordinates are supplied observations, not answer labels. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+      "label": "原图／字段与图例说明"
+    },
+    "T": {
+      "text": "D",
+      "image": "A",
+      "instruction": "Answer the current question using the image and any supplied observations. Body side means the subject's own anatomical side, not the viewer's side; image side means left or right in the displayed image. Coordinates are original-image pixels, with origin at the top-left; x increases to the right and y increases downward. Boxes are [x_min,y_min,x_max,y_max]. When present, target_box is the region of the body part asked about, and subject_box is the person to whom that part belongs. anonymous_anchors are the two shoulder points for hand/shoulder questions, or the two hip points for foot/leg/shoe/hip questions. If colored marks are present, the red outline marks that same target, the blue outline marks that same subject, and the two yellow dots mark those same anonymous anchors. The dots have no anatomical left/right labels; neither their order nor their color identifies an anatomical side. Marks and coordinates are supplied observations, not answer labels. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+      "label": "数值框点／字段与图例说明"
+    },
+    "R": {
+      "text": "D",
+      "image": "A",
+      "instruction": "Answer the current question using the image and any supplied observations. Body side means the subject's own anatomical side, not the viewer's side; image side means left or right in the displayed image. Coordinates are original-image pixels, with origin at the top-left; x increases to the right and y increases downward. Boxes are [x_min,y_min,x_max,y_max]. When present, target_box is the region of the body part asked about, and subject_box is the person to whom that part belongs. anonymous_anchors are the two shoulder points for hand/shoulder questions, or the two hip points for foot/leg/shoe/hip questions. If colored marks are present, the red outline marks that same target, the blue outline marks that same subject, and the two yellow dots mark those same anonymous anchors. The dots have no anatomical left/right labels; neither their order nor their color identifies an anatomical side. Marks and coordinates are supplied observations, not answer labels. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\nFor a question asking the target's IMAGE side relative to the midpoint of the two shoulders or hips, compute target_x=(target_box[0]+target_box[2])/2 and anchor_x=(anonymous_anchors[0][0]+anonymous_anchors[1][0])/2. If target_x < anchor_x answer left; if target_x > anchor_x answer right; if equal answer unknown. Apply this coordinate rule only to IMAGE-side questions. For BODY-side questions, identify the subject's anatomical limb from the image; do not substitute the image-side comparison for anatomical identity.\n",
+      "label": "数值框点／说明＋画面比较规则"
+    },
+    "VB": {
+      "text": "A",
+      "image": "B",
+      "instruction": "Answer the current question using the image and any supplied observations. Body side means the subject's own anatomical side, not the viewer's side; image side means left or right in the displayed image. Coordinates are original-image pixels, with origin at the top-left; x increases to the right and y increases downward. Boxes are [x_min,y_min,x_max,y_max]. When present, target_box is the region of the body part asked about, and subject_box is the person to whom that part belongs. anonymous_anchors are the two shoulder points for hand/shoulder questions, or the two hip points for foot/leg/shoe/hip questions. If colored marks are present, the red outline marks that same target, the blue outline marks that same subject, and the two yellow dots mark those same anonymous anchors. The dots have no anatomical left/right labels; neither their order nor their color identifies an anatomical side. Marks and coordinates are supplied observations, not answer labels. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+      "label": "红色目标框叠图／说明"
+    },
+    "VC": {
+      "text": "A",
+      "image": "C",
+      "instruction": "Answer the current question using the image and any supplied observations. Body side means the subject's own anatomical side, not the viewer's side; image side means left or right in the displayed image. Coordinates are original-image pixels, with origin at the top-left; x increases to the right and y increases downward. Boxes are [x_min,y_min,x_max,y_max]. When present, target_box is the region of the body part asked about, and subject_box is the person to whom that part belongs. anonymous_anchors are the two shoulder points for hand/shoulder questions, or the two hip points for foot/leg/shoe/hip questions. If colored marks are present, the red outline marks that same target, the blue outline marks that same subject, and the two yellow dots mark those same anonymous anchors. The dots have no anatomical left/right labels; neither their order nor their color identifies an anatomical side. Marks and coordinates are supplied observations, not answer labels. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+      "label": "目标＋蓝色主体框叠图／说明"
+    },
+    "VD": {
+      "text": "A",
+      "image": "D",
+      "instruction": "Answer the current question using the image and any supplied observations. Body side means the subject's own anatomical side, not the viewer's side; image side means left or right in the displayed image. Coordinates are original-image pixels, with origin at the top-left; x increases to the right and y increases downward. Boxes are [x_min,y_min,x_max,y_max]. When present, target_box is the region of the body part asked about, and subject_box is the person to whom that part belongs. anonymous_anchors are the two shoulder points for hand/shoulder questions, or the two hip points for foot/leg/shoe/hip questions. If colored marks are present, the red outline marks that same target, the blue outline marks that same subject, and the two yellow dots mark those same anonymous anchors. The dots have no anatomical left/right labels; neither their order nor their color identifies an anatomical side. Marks and coordinates are supplied observations, not answer labels. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+      "label": "目标＋主体＋黄色匿名点叠图／说明"
+    },
+    "H": {
+      "text": "D",
+      "image": "D",
+      "instruction": "Answer the current question using the image and any supplied observations. Body side means the subject's own anatomical side, not the viewer's side; image side means left or right in the displayed image. Coordinates are original-image pixels, with origin at the top-left; x increases to the right and y increases downward. Boxes are [x_min,y_min,x_max,y_max]. When present, target_box is the region of the body part asked about, and subject_box is the person to whom that part belongs. anonymous_anchors are the two shoulder points for hand/shoulder questions, or the two hip points for foot/leg/shoe/hip questions. If colored marks are present, the red outline marks that same target, the blue outline marks that same subject, and the two yellow dots mark those same anonymous anchors. The dots have no anatomical left/right labels; neither their order nor their color identifies an anatomical side. Marks and coordinates are supplied observations, not answer labels. Return only a JSON object with exactly one field semantic_answer, whose value is left, right, or unknown. Use unknown if evidence is insufficient. Do not use Markdown, backticks, code fences, explanations, or thinking text. Your response must start with { and end with }.\n",
+      "label": "相同完整叠图＋数值框点／说明"
+    }
+  },
+  "comparisons": [
+    [
+      "A",
+      "D"
+    ],
+    [
+      "A",
+      "V0"
+    ],
+    [
+      "D",
+      "T"
+    ],
+    [
+      "T",
+      "R"
+    ],
+    [
+      "V0",
+      "VB"
+    ],
+    [
+      "VB",
+      "VC"
+    ],
+    [
+      "VC",
+      "VD"
+    ],
+    [
+      "V0",
+      "VD"
+    ],
+    [
+      "A",
+      "VD"
+    ],
+    [
+      "D",
+      "VD"
+    ],
+    [
+      "T",
+      "VD"
+    ],
+    [
+      "T",
+      "H"
+    ],
+    [
+      "VD",
+      "H"
+    ]
+  ],
+  "style": {
+    "target": [
+      229,
+      57,
+      53
+    ],
+    "subject": [
+      33,
+      150,
+      243
+    ],
+    "anchor": [
+      255,
+      204,
+      0
+    ],
+    "line_width": "max(2, round(min(width,height)/256))",
+    "radius": "max(3, round(min(width,height)/128))",
+    "box_fills": false,
+    "point_border": "black, 1 pixel",
+    "order": [
+      "subject",
+      "target",
+      "anchors"
+    ]
+  },
+  "data_sha256": "12e2ca258b70a6ba7e69f3cdafaa393a943e82cab8d18d2404e60dc8afb42494",
+  "input_manifest_sha256": "986556a05ba0a3687ca0aa7fee0e1279439c03efaa7bf79ef918ff41c516cade",
+  "source_sha256": {
+    "overlay_diagnostic.py": "d8aa6c3e96fcb82a6e86835e0b1e69463f79a095d29c262d5b78cdefe95ce20c",
+    "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+    "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+    "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+    "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb"
+  },
+  "frozen_utc": "2026-10-04T05:59:51Z",
+  "model": "/root/nas/model/Qwen3.5-4B",
+  "model_download": {
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "requested_revision": "main",
+    "resolved_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "expected_files": [
+      ".gitattributes",
+      "LICENSE",
+      "README.md",
+      "chat_template.jinja",
+      "config.json",
+      "merges.txt",
+      "model.safetensors-00001-of-00002.safetensors",
+      "model.safetensors-00002-of-00002.safetensors",
+      "model.safetensors.index.json",
+      "preprocessor_config.json",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "video_preprocessor_config.json",
+      "vocab.json"
+    ],
+    "status": "complete",
+    "files": [
+      {
+        "name": ".gitattributes",
+        "bytes": 1570,
+        "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+      },
+      {
+        "name": "LICENSE",
+        "bytes": 11544,
+        "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+      },
+      {
+        "name": "README.md",
+        "bytes": 77661,
+        "sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb"
+      },
+      {
+        "name": "chat_template.jinja",
+        "bytes": 7756,
+        "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+      },
+      {
+        "name": "config.json",
+        "bytes": 3161,
+        "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+      },
+      {
+        "name": "merges.txt",
+        "bytes": 3353259,
+        "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+      },
+      {
+        "name": "model.safetensors-00001-of-00002.safetensors",
+        "bytes": 5329398688,
+        "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61"
+      },
+      {
+        "name": "model.safetensors-00002-of-00002.safetensors",
+        "bytes": 3990429408,
+        "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 76196,
+        "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "bytes": 390,
+        "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      {
+        "name": "tokenizer.json",
+        "bytes": 12807982,
+        "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 16710,
+        "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      },
+      {
+        "name": "video_preprocessor_config.json",
+        "bytes": 385,
+        "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+      },
+      {
+        "name": "vocab.json",
+        "bytes": 6722759,
+        "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+      }
+    ]
+  },
+  "scope": "Previously exposed assisted dev; no independent final or training claim.",
+  "selection": {
+    "smoke": [
+      "mq_0218020651b6cdcc0051_body",
+      "mq_0218020651b6cdcc0051_screen",
+      "mq_08d00f4650fb7dc5106c_body",
+      "mq_08d00f4650fb7dc5106c_screen"
+    ],
+    "dev": [
+      "mq_05206315ca35c2797159_body",
+      "mq_05206315ca35c2797159_screen",
+      "mq_0fb38e76803865796ae8_body",
+      "mq_0fb38e76803865796ae8_screen",
+      "mq_1ba32801a4abd75c80a3_body",
+      "mq_1ba32801a4abd75c80a3_screen",
+      "mq_1c9714c8fbc162e0642c_body",
+      "mq_1c9714c8fbc162e0642c_screen",
+      "mq_1e062ee4a76852608df4_body",
+      "mq_1e062ee4a76852608df4_screen",
+      "mq_26812d2fb7e63d1c1a9b_body",
+      "mq_26812d2fb7e63d1c1a9b_screen",
+      "mq_2871956011a44d7dd0c0_body",
+      "mq_2871956011a44d7dd0c0_screen",
+      "mq_2a5539bc6ce89aeeade3_body",
+      "mq_2a5539bc6ce89aeeade3_screen",
+      "mq_3497abc19be48249ef81_body",
+      "mq_3497abc19be48249ef81_screen",
+      "mq_4369eff61e70c9b1e561_body",
+      "mq_4369eff61e70c9b1e561_screen",
+      "mq_4be05c627366e12ed52e_body",
+      "mq_4be05c627366e12ed52e_screen",
+      "mq_54add6f1444e6ffcd1ee_body",
+      "mq_54add6f1444e6ffcd1ee_screen",
+      "mq_5687c614bbb8c9262663_body",
+      "mq_5687c614bbb8c9262663_screen",
+      "mq_631bdbd4232fcc2c4e53_body",
+      "mq_631bdbd4232fcc2c4e53_screen",
+      "mq_67e497d7a21d4ef1c735_body",
+      "mq_67e497d7a21d4ef1c735_screen",
+      "mq_7e07c2ec16f26a0dca67_body",
+      "mq_7e07c2ec16f26a0dca67_screen",
+      "mq_8b44ab687d0a3d214377_body",
+      "mq_8b44ab687d0a3d214377_screen",
+      "mq_8b716e0e87ca73d6833f_body",
+      "mq_8b716e0e87ca73d6833f_screen",
+      "mq_8d958a931e61675b42ac_body",
+      "mq_8d958a931e61675b42ac_screen",
+      "mq_8f7c71e0bab338660e3a_body",
+      "mq_8f7c71e0bab338660e3a_screen",
+      "mq_935b89a9d856cc42fb70_body",
+      "mq_935b89a9d856cc42fb70_screen",
+      "mq_9e1886f3c23584dddb55_body",
+      "mq_9e1886f3c23584dddb55_screen",
+      "mq_a97c7dd86310199f737a_body",
+      "mq_a97c7dd86310199f737a_screen",
+      "mq_bd830c4783e496766c93_body",
+      "mq_bd830c4783e496766c93_screen",
+      "mq_be8004085ef3d22b6397_body",
+      "mq_be8004085ef3d22b6397_screen",
+      "mq_bedcc2cdf2732e8eb62e_body",
+      "mq_bedcc2cdf2732e8eb62e_screen",
+      "mq_bf4e9bf0831737df3996_body",
+      "mq_bf4e9bf0831737df3996_screen",
+      "mq_cd66690dbc1494a908db_body",
+      "mq_cd66690dbc1494a908db_screen",
+      "mq_cfcc5675778dca1ef0f7_body",
+      "mq_cfcc5675778dca1ef0f7_screen",
+      "mq_d5bcc0ce31140582a79b_body",
+      "mq_d5bcc0ce31140582a79b_screen",
+      "mq_e3c8dee2a7846f4836b5_body",
+      "mq_e3c8dee2a7846f4836b5_screen",
+      "mq_fd854a4da185b5bf9d12_body",
+      "mq_fd854a4da185b5bf9d12_screen"
+    ]
+  },
+  "smoke_gate": "all 9 groups x first 2 sorted train pairs; no inference/format failure; accuracy not a gate",
+  "primary": "VD versus V0: pair accuracy and overall accuracy; A versus VD is practical baseline comparison",
+  "secondary": "predeclared comparisons, body/screen, source_group bootstrap 2000 seed 20260920; descriptive multiple comparisons",
+  "freeze": "No prompt/style/sample tuning after dev results; all results including failures retained.",
+  "image_preprocessing": "Original RGB or deterministic same-size PNG geometric overlay; one image per question.",
+  "output": "Strict original v3 JSON parser; no reasoning output, greedy, 64 new tokens.",
+  "full_runs_synced_to_git": false
+}

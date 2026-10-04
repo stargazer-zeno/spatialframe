@@ -67,6 +67,9 @@
 | [src/mirrorframe/paired_report.py](../src/mirrorframe/paired_report.py) | 四组原始输出重评分、聚类bootstrap、中文报告及只读叠图核验页 | python -m mirrorframe.paired_report --runs A B C D --out 新目录；gold和完整runs→紧凑核验包 | 当前 |
 | [tests/test_paired_diagnostic.py](../tests/test_paired_diagnostic.py) | 防泄漏、当前题锚点、配对/划分、异常评分与页面资源测试 | unittest discovery；实际结构与临时合成输出→断言，无模型 | 当前 |
 
+| [src/mirrorframe/overlay_diagnostic.py](../src/mirrorframe/overlay_diagnostic.py) | 冻结九组提示／数值／真实栅格叠图开发对照；确定性几何渲染、防泄漏输入、空闲GPU等待、smoke门槛及真实推理 | python -m mirrorframe.overlay_diagnostic prepare/verify/run/rebuild-views；已接收数据、原图和模型→协议、输入清单、叠图与完整runs | 当前 |
+| [tests/test_overlay_diagnostic.py](../tests/test_overlay_diagnostic.py) | 叠图坐标、像素保留、配对共图、无标签泄漏和公平提示对照检查 | unittest discovery；合成图像及已接收题结构→断言，无GPU | 当前 |
+
 ## 批量数据、生成产物与本机文件
 
 | 路径 | 作用、生成方式与使用方法 | 状态／同步方式 |
@@ -79,6 +82,7 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
+| `artifacts/overlay_diagnostic_v1/` | overlay_diagnostic生成九组冻结protocol、inputs哈希清单、execution实际状态；派生PNG存于tool_views并可通过rebuild-views按哈希重建。输出使用既有辅助标签，evidence_verified=false | 当前开发对照，紧凑产物Git保留 |
 | `artifacts/paired_diagnostic_v3/` | v3冻结protocol、artifact_manifest交付哈希清单、smoke/execution索引、tests日志；paired_diagnostic真实运行、paired_report生成results内紧凑预测/指标/错误分析/报告/HTML。coordinate_audit按中文报告的x坐标公式生成；verification逐项复算原始输出，browser_verification由check_diagnostic_review生成；run_index为来源manifest | 当前开发诊断，紧凑产物Git保留 |
 | `artifacts/paired_diagnostic_v2/` | v2冻结protocol与失败smoke保留；data_validation/processor_check为数据/预处理检查，environment/browser_environment为实际依赖，model_manifest/readiness为下载脚本/就绪检查输出，download_transport记录官方SHA核验；v3沿用这些资源，evidence_verified=false | 本轮资源与失败证据，Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
