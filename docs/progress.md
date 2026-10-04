@@ -80,3 +80,5 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - 报告生成与逐项验证代码已实现，额外2项配对指标/错误输入拒绝测试通过。GPU等待进程仍活跃，尚无本轮真实smoke/dev输出；协议提交4f58659已推送。
 
 - 完整单元测试48项通过（artifacts/overlay_diagnostic_v1/tests.txt），本次实现未再改源码则交付可复用该结果。文档本地链接检查通过。当前待GPU的run为artifacts/runs/20261004T055952Z_pengxingchen-91_overlay_6db2995d；06:09 UTC确认Python PID97891仍活跃，exec会话42927；续接必须再查实际状态，不凭历史PID判断。
+
+- 06:14 UTC续接：确认GPU等待PID97891仍活跃，四卡显存均>21GiB。额外在CPU/bfloat16/4线程对首条训练smoke A做资源可行性检查：加载14.66秒、生成47.13秒、合法JSON，结果见cpu_feasibility.json；未读取dev结果、未改冻结GPU协议，也未将CPU输出混入正式对照。单样本速度粗估全套约8小时，继续现存GPU等待，不启动CPU全量替代。完整probe源码/日志保留在artifacts/runs/20261004T061200Z_pengxingchen-91_overlay_cpu_probe。
