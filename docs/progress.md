@@ -7,7 +7,7 @@
 - P0数据审计、模型推理和LoRA smoke完成；这些证明工程可运行，不证明方法有效。
 - 120条机器辅助人工审核已接收，92对有效问题（60对train、32对dev）；来源见 `data/annotations/assisted_reviewed_v1/manifest.json`。不重做标注。
 - 跨服务器规则、只读就绪检查、迁移指南已实现。新机默认Conda环境+自动下载Qwen3.5-4B，不再要求复制旧机模型。
-- **当前任务：v2配对诊断入口与报告生成器已实现，模型下载中；下一步四组训练smoke及64题×4组真实开发诊断，阶段尚未完成。** 参数与验收见[迁移指南第3节](next_stage_server_guide.md#3-下一阶段实施任务尚未实现不要直接启动旧infer)。旧infer依赖options，不能直接运行派对文件。
+- **当前任务：v3配对诊断入口与报告生成器已实现，模型下载及官方SHA256核验完成；下一步重新执行四组训练smoke及64题×4组真实开发诊断，阶段尚未完成。** 参数与验收见[迁移指南第3节](next_stage_server_guide.md#3-下一阶段实施任务尚未实现不要直接启动旧infer)。旧infer依赖options，不能直接运行派对文件。
 - 本阶段不训练、不扩标、不运行final。后续顺序见[实施计划](implementation_plan.md)。
 
 ## 资源与未完成事项
@@ -50,3 +50,7 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 04:03 UTC下载传输调整：Xet日志连续数分钟降至个位数KB/s且部分文件不增长，官方HTTPS Range试读1MiB成功（206，2.6秒）。已对本任务PID71360发送TERM并确认退出143，缓存未删除；原会话25001已终止。随后执行 `HF_HUB_DISABLE_XET=1 HF_HUB_DOWNLOAD_TIMEOUT=60 SPATIALFRAME_MODEL_DIR=/root/nas/model conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python scripts/download_model.py --out /root/nas/model`（本会话session28843），从同一固定revision和现有缓存改用官方HTTP续传，未换镜像/模型/版本。缓存文件重新增长。下载后必须将manifest中的SHA256与已获取的官方LFS摘要逐项比较，结果保存在download_transport.json；未比较通过前不加载模型。Xet自适应并发机制见[官方文档](https://huggingface.co/docs/hub/xet/using-xet-storage)。
 
 处理器预检：在权重下载期间仅CPU加载已完成的配置/tokenizer，发现原环境清单缺少torchvision，已安装与torch 2.5.1+cu121匹配的torchvision 0.20.1+cu121；处理器加载及pip check通过。已补入configs/environment-tested.txt、model可选依赖及迁移命令；provenance补记torchvision等全部模型相关版本。用首个训练smoke成员构造A/B/C/D输入，四组pixel_values SHA256完全一致，CPU检查结果见processor_check.json；无模型答案、不计为真实smoke。
+
+04:22 UTC模型下载完成：14文件齐全，两个权重及tokenizer.json的大小/SHA256均与官方revision851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a的LFS元数据一致。manifest/hash核验/readiness保存在paired_diagnostic_v2目录；父目录解析到/root/nas/model/Qwen3.5-4B。模型下载session28843已成功退出，无需重下或重复哈希。
+
+04:23 UTC真实v2 smoke A完成4题，GPU2，torch慢速兼容后端正常（未装可选FLA/causal-conv1d）。全部输出为带Markdown代码围栏的JSON，被严格解析器判为格式失败；停止后续smoke与全部dev。完整记录artifacts/runs/20261004T042305Z_pengxingchen-91_smoke_A_779e9759，紧凑原始失败输出与配置在paired_diagnostic_v2/failed_smoke_index.json。已在任何dev推理之前注册v3，明确禁止围栏；不放宽评分、不改变预算、不覆盖v2。v3从头做四组smoke，之后才运行dev。

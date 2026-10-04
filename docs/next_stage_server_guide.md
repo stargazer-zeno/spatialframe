@@ -112,7 +112,7 @@ CUDA_VISIBLE_DEVICES=2 conda run --no-capture-output --prefix /opt/conda/envs/sp
 # B/C/D同上，仅改group。通过后运行dev，每组提供同一套四个smoke目录：
 CUDA_VISIBLE_DEVICES=2 conda run --no-capture-output --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_diagnostic --model /root/nas/model --split dev --group A --smoke-runs SMOKE_A SMOKE_B SMOKE_C SMOKE_D
 # B/C/D同上。报告：
-conda run --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_report --runs DEV_A DEV_B DEV_C DEV_D --out artifacts/paired_diagnostic_v2/results
+conda run --prefix /opt/conda/envs/spatialframe python -m mirrorframe.paired_report --runs DEV_A DEV_B DEV_C DEV_D --out artifacts/paired_diagnostic_v3/results
 ```
 
 v2修正历史v1从配对审核文本选锚点的实现，现仅解析当前问题；不读取配对另一题来构建观察。冻结文件为 `artifacts/paired_diagnostic_v2/protocol.json`，不覆盖v1历史记录。输入保持原图及数值坐标；核验页叠图仅供人查看，不输入模型。
@@ -120,7 +120,9 @@ v2修正历史v1从配对审核文本选锚点的实现，现仅解析当前问�
 本机浏览器核验使用可选 `playwright==1.63.0` 和Chromium 153.0.8010.12。系统缺失库仅解压到 `/root/.cache/spatialframe-browser-deps`，未安装系统包；版本和校验和见 `artifacts/paired_diagnostic_v2/browser_environment.json`。启动回环静态服务后执行：
 
 ```bash
-LD_LIBRARY_PATH=/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux-gnu conda run --prefix /opt/conda/envs/spatialframe python scripts/check_diagnostic_review.py --url http://127.0.0.1:8765/artifacts/paired_diagnostic_v2/results/review.html --out artifacts/paired_diagnostic_v2/results/browser_verification.json
+LD_LIBRARY_PATH=/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux-gnu conda run --prefix /opt/conda/envs/spatialframe python scripts/check_diagnostic_review.py --url http://127.0.0.1:8765/artifacts/paired_diagnostic_v3/results/review.html --out artifacts/paired_diagnostic_v3/results/browser_verification.json
 ```
 
 检查器验证64题、32张原图实际解码、四类筛选及辅助叠图；仅测试生成页，不创建或提交人工标注。
+
+v2训练smoke A的4条输出均带代码围栏，严格评分判格式失败且未启动dev。v3仅在提示中明确禁止Markdown/代码围栏，冻结于artifacts/paired_diagnostic_v3/protocol.json；预算、严格评分及数据不变。v2失败原始输出见artifacts/paired_diagnostic_v2/failed_smoke_index.json。当前入口执行v3。

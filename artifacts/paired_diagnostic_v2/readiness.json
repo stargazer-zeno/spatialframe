@@ -1,0 +1,65 @@
+{
+  "active_protocol": "assisted_single_human_v1",
+  "historical_completion": {
+    "source": "docs/progress.md",
+    "p0_recorded_complete": true,
+    "assisted_review_recorded_complete": true,
+    "note": "Historical record, not a claim that old run files exist locally."
+  },
+  "accepted_diagnostic_data": {
+    "valid": true,
+    "pairs": 92,
+    "question_counts_by_split": {
+      "train": 120,
+      "dev": 64
+    },
+    "independent_evidence": false,
+    "errors": []
+  },
+  "raw_submission_revalidation": {
+    "available": false,
+    "valid": false,
+    "note": "Optional for using accepted pairs; required to repeat full submission validation."
+  },
+  "local_resources": {
+    "model_path": "/root/nas/model/Qwen3.5-4B",
+    "model_files_present": true,
+    "gpu": {
+      "available": true,
+      "devices": [
+        {
+          "index": 0,
+          "free_mib": 640,
+          "utilization_percent": 0
+        },
+        {
+          "index": 1,
+          "free_mib": 620,
+          "utilization_percent": 0
+        },
+        {
+          "index": 2,
+          "free_mib": 24126,
+          "utilization_percent": 0
+        },
+        {
+          "index": 3,
+          "free_mib": 24126,
+          "utilization_percent": 0
+        }
+      ],
+      "candidate_indices": [
+        2,
+        3
+      ],
+      "note": "Conservative scheduling screen only; not a reservation or a tested minimum VRAM requirement."
+    },
+    "old_p0_runs_present": false
+  },
+  "cpu_diagnostic_preparation_ready": true,
+  "inference_resource_candidate_ready": true,
+  "note": "Model loading, CUDA compatibility and the new paired diagnostic runner still require smoke validation.",
+  "formal_evidence_training_ready": false,
+  "final_ready": false,
+  "pending_inputs": []
+}

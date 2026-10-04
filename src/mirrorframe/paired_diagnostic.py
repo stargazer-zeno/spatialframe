@@ -1,4 +1,4 @@
-"""Frozen paired perception diagnostic v1.
+"""Frozen paired perception diagnostic v3.
 
 Usage: python -m mirrorframe.paired_diagnostic --validate or --split smoke/dev
 --group A/B/C/D --model PATH. Reads accepted pairs and original images; writes
@@ -23,14 +23,16 @@ from .model_paths import resolve_model_path, model_files_present
 
 DATA = Path('data/annotations/assisted_reviewed_v1/pairs.jsonl')
 IMAGES = Path('data/mirrorqa_dedup_v1/images')
-CONFIG = dict(protocol='paired_perception_v2', adapter=None, do_sample=False,
+CONFIG = dict(protocol='paired_perception_v3', adapter=None, do_sample=False,
               enable_thinking=False, max_pixels=262144, max_new_tokens=64,
               seed=20260920, evidence_verified=False)
 INSTRUCTION = ('Answer the current question using the original image and any supplied observations. '
                'Body side means the subject\'s anatomical side; image side means image coordinates. '
                'Coordinates are original-image pixels; boxes are [x_min,y_min,x_max,y_max]. '
                'Return only a JSON object with exactly one field semantic_answer, '
-               'whose value is left, right, or unknown. Use unknown if evidence is insufficient.\n')
+               'whose value is left, right, or unknown. Use unknown if evidence is insufficient. '
+               'Do not use Markdown, backticks, code fences, explanations, or thinking text. '
+               'Your response must start with { and end with }.\n')
 
 
 def anchors(row):
@@ -154,7 +156,7 @@ def main():
     args.model = str(resolve_model_path(args.model).resolve())
     if not model_files_present(args.model):
         raise ValueError('model snapshot is incomplete')
-    frozen = json.loads(Path('artifacts/paired_diagnostic_v2/protocol.json').read_text())
+    frozen = json.loads(Path('artifacts/paired_diagnostic_v3/protocol.json').read_text())
     if any(frozen.get(k) != v for k, v in CONFIG.items()) or frozen['instruction'] != INSTRUCTION:
         raise ValueError('runner differs from frozen protocol; register a new version')
     if frozen['data_sha256'] != sha256(DATA):
@@ -193,7 +195,7 @@ def main():
                     image_sha256={r['image']: sha256(safe_image(IMAGES, r['image'])) for r in selected},
                     provenance=snapshot(output, args.model))
     metadata['git_commit'] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
-    metadata['protocol_sha256'] = sha256(Path('artifacts/paired_diagnostic_v2/protocol.json'))
+    metadata['protocol_sha256'] = sha256(Path('artifacts/paired_diagnostic_v3/protocol.json'))
     metadata['prompt_sha256'] = __import__('hashlib').sha256(INSTRUCTION.encode()).hexdigest()
     metadata['gpu'] = subprocess.check_output(['nvidia-smi', '--query-gpu=index,uuid,name,memory.used,utilization.gpu', '--format=csv'], text=True)
     download = Path(args.model) / '.spatialframe-download.json'

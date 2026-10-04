@@ -62,7 +62,7 @@
 | [tests/test_core.py](../tests/test_core.py) | 核心语义、工具、评分与训练门槛测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_model_setup.py](../tests/test_model_setup.py) | 固定版本下载重试及模型路径测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_readiness.py](../tests/test_readiness.py) | 迁移资源/数据状态测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
-| [src/mirrorframe/paired_diagnostic.py](../src/mirrorframe/paired_diagnostic.py) | v2冻结配对感知诊断，当前题选匿名锚点、防泄漏输入、smoke门槛及真实推理 | python -m mirrorframe.paired_diagnostic --help；已接收数据/模型→新完整runs | 当前 |
+| [src/mirrorframe/paired_diagnostic.py](../src/mirrorframe/paired_diagnostic.py) | v3冻结配对感知诊断，当前题选匿名锚点、防泄漏输入、smoke门槛及真实推理 | python -m mirrorframe.paired_diagnostic --help；已接收数据/模型→新完整runs | 当前 |
 | [src/mirrorframe/paired_report.py](../src/mirrorframe/paired_report.py) | 四组原始输出重评分、聚类bootstrap、中文报告及只读叠图核验页 | python -m mirrorframe.paired_report --runs A B C D --out 新目录；gold和完整runs→紧凑核验包 | 当前 |
 | [tests/test_paired_diagnostic.py](../tests/test_paired_diagnostic.py) | 防泄漏、当前题锚点、配对/划分、异常评分与页面资源测试 | unittest discovery；实际结构与临时合成输出→断言，无模型 | 当前 |
 
@@ -78,7 +78,8 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
-| `artifacts/paired_diagnostic_v2/` | v2冻结protocol、data_validation/processor_check、environment/browser_environment、download_transport及后续results；paired_diagnostic/paired_report生成，指标可从紧凑原始预测复算，evidence_verified=false | 当前开发诊断，紧凑产物Git保留 |
+| `artifacts/paired_diagnostic_v3/` | v3严格无代码围栏提示协议；paired_diagnostic真实运行、paired_report生成紧凑预测/指标/报告/HTML，v2保留环境及失败smoke来源 | 当前开发诊断，紧凑产物Git保留 |
+| `artifacts/paired_diagnostic_v2/` | v2冻结protocol、data_validation/processor_check、environment/browser_environment、download_transport、model_manifest/readiness及failed_smoke_index；paired_diagnostic/paired_report生成，指标可从紧凑原始预测复算，evidence_verified=false | 当前开发诊断，紧凑产物Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |
