@@ -47,11 +47,11 @@ def inputs():
                 conclusion='Actual preprocessor tensors change with overlays; image dimensions and visual-token counts are matched. No model inference in this check.')
 
 
-def results():
+def results(run_override=None):
     from mirrorframe.overlay_report import calculate, load
     from mirrorframe.paired_report import unique
     folder=ROOT/'results'
-    run=Path(json.loads((ROOT/'execution.json').read_text())['path'])
+    run=Path(run_override or json.loads((ROOT/'execution.json').read_text())['path'])
     raw,config=load(run)
     gold=select(read_jsonl(DATA),'dev')
     compact={g:read_jsonl(folder/f'predictions_{g}.jsonl') for g in GROUPS}
@@ -73,7 +73,11 @@ def results():
         counts[g]=count
         for p in rows:
             if not (p.get('reason') or '').startswith('inference_failure:'):
-                assert p['raw']['elapsed_seconds']>0 and p['raw']['generated_tokens']>0 and p['raw']['peak_gpu_bytes']>0
+                assert p['raw']['elapsed_seconds']>0 and p['raw']['generated_tokens']>0
+                if config.get('execution_backend')=='cpu':
+                    assert p['raw']['peak_gpu_bytes'] is None and p['raw']['peak_cpu_rss_bytes']>0
+                else:
+                    assert p['raw']['peak_gpu_bytes']>0
     for name,values in recomputed['comparisons'].items():
         a,b=name.split('_')
         assert values['wrong_to_right']-values['right_to_wrong']==counts[b]['total']-counts[a]['total']
@@ -122,11 +126,12 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode',choices=['inputs','results','browser'])
     parser.add_argument('--url',default='http://127.0.0.1:8765/artifacts/overlay_diagnostic_v1/results/review.html')
+    parser.add_argument('--run',help='completed run override, including a complete registered CPU suite')
     args=parser.parse_args()
     output=ROOT/(args.mode+'_verification.json')
     if output.exists():
         raise FileExistsError(output)
-    result=browser(args.url) if args.mode=='browser' else inputs() if args.mode=='inputs' else results()
+    result=browser(args.url) if args.mode=='browser' else inputs() if args.mode=='inputs' else results(args.run)
     write_json(output,result)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 

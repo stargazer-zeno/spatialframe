@@ -4,7 +4,7 @@
 
 ## 当前状态
 
-**协议、输入图像和检查已完成；真实推理等待空闲GPU，尚无本轮准确率结果。** 本页在运行完成后补充真实结果，不能把准备工作或合成测试视作模型收益。
+**协议、输入图像和检查已完成；GPU任务已取得空闲GPU2并通过九组训练smoke、进入dev；独立CPU备用对照也在训练smoke，尚无本轮dev准确率结果。** 本页在运行完成后补充真实结果，不能把准备工作或合成测试视作模型收益。
 
 ## 要验证的问题
 
@@ -64,3 +64,11 @@ conda run --prefix /opt/conda/envs/spatialframe python -m mirrorframe.overlay_di
 ```bash
 LD_LIBRARY_PATH=/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux-gnu conda run --prefix /opt/conda/envs/spatialframe python scripts/check_overlay_diagnostic.py browser
 ```
+
+## CPU备用执行（GPU持续占用后的资源调整）
+
+先以4线程bfloat16对一条训练smoke做可行性检查，生成47.13秒；随后登记8线程CPU备用后端，权重、输入图、逐字提示、bfloat16、解码及评分预算均不变。首条备用smoke实测31.17秒。此调整不依据dev表现，不进行提示搜索。
+
+CPU注册见[后端协议](../artifacts/overlay_diagnostic_v1/cpu_protocol.json)，运行索引见[execution_cpu](../artifacts/overlay_diagnostic_v1/execution_cpu.json)。CPU和GPU各自从全套smoke运行，不拼接预测；按登记规则使用先完整完成的一套，GPU若先完整完成则终止仅本任务的CPU备用进程并保留部分记录。CPU数值计算可能与CUDA不同，因此使用该套自身A/D基线，后端差异另记，不以CPU/GPU耗时之差冒充叠图成本。
+
+CPU完整运行生成报告可沿用同一report命令；复算时必须指定真实CPU路径：`python scripts/check_overlay_diagnostic.py results --run RUN`。当前CPU仅在smoke阶段，不能据此报告dev完成。

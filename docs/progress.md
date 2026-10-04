@@ -82,3 +82,8 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - 完整单元测试48项通过（artifacts/overlay_diagnostic_v1/tests.txt），本次实现未再改源码则交付可复用该结果。文档本地链接检查通过。当前待GPU的run为artifacts/runs/20261004T055952Z_pengxingchen-91_overlay_6db2995d；06:09 UTC确认Python PID97891仍活跃，exec会话42927；续接必须再查实际状态，不凭历史PID判断。
 
 - 06:14 UTC续接：确认GPU等待PID97891仍活跃，四卡显存均>21GiB。额外在CPU/bfloat16/4线程对首条训练smoke A做资源可行性检查：加载14.66秒、生成47.13秒、合法JSON，结果见cpu_feasibility.json；未读取dev结果、未改冻结GPU协议，也未将CPU输出混入正式对照。单样本速度粗估全套约8小时，继续现存GPU等待，不启动CPU全量替代。完整probe源码/日志保留在artifacts/runs/20261004T061200Z_pengxingchen-91_overlay_cpu_probe。
+
+- 06:17 UTC为避免GPU无限排队，后续调整为独立CPU备用完整对照（前一条“不启动CPU替代”为先前决策）。cpu_protocol.json冻结8线程/bfloat16、相同九组与输入/解码预算；按整套完成先后而非准确率选择，绝不拼接后端结果。已启动CPU run artifacts/runs/20261004T061749Z_pengxingchen-91_overlay_cpu_aa08a085，PID104526、exec99421；第一条训练smoke合法JSON，31.17秒。GPU队列PID97891/exec42927继续等空闲卡；只在GPU整套完成后才可取消自己的CPU备用，保留部分记录。
+- CPU启动时git基点1d43efe，新增CPU源码尚未提交但完整source_snapshot和冻结SHA已记录；后续以快照/哈希复现，不将该git基点误称完整推理源码。CPU成本记录peak_cpu_rss_bytes，peak_gpu_bytes=null；报告与验证器已区分后端。当前阶段仍未完成。
+
+- 06:21 UTC最新：GPU2释放后，原等待进程97891自动取得该卡，九组训练smoke已全部通过，dev A已进行到28/64。GPU只占一张卡，CPU备用仍在独立smoke；等待整套GPU完成后按登记规则保留并终止自己的CPU备用。GPU加载时基点同为1d43efe，完整source_snapshot/协议哈希为实际代码依据。

@@ -75,6 +75,8 @@
 | [tests/test_overlay_report.py](../tests/test_overlay_report.py) | 检查单题/配对效应差异与错误输入/缺失记录拒绝 | unittest discovery；临时合成输出→断言 | 当前 |
 | [docs/overlay_diagnostic_v1_report.md](overlay_diagnostic_v1_report.md) | 九组提示与视觉叠图对照方法、结果状态、复算和迁移命令 | 阅读并交叉核查冻结协议/原始输出；推理结束前明确结果未完成 | 当前 |
 
+| [src/mirrorframe/overlay_cpu.py](../src/mirrorframe/overlay_cpu.py) | 同冻结九组输入、同权重/bfloat16/预算的独立CPU备用完整对照 | python -m mirrorframe.overlay_cpu；cpu_protocol与原协议→独立CPU运行及execution_cpu；不与GPU混合预测 | 当前 |
+
 ## 批量数据、生成产物与本机文件
 
 | 路径 | 作用、生成方式与使用方法 | 状态／同步方式 |
@@ -87,7 +89,7 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
-| `artifacts/overlay_diagnostic_v1/` | overlay_diagnostic生成九组冻结protocol、inputs哈希清单、execution实际状态；派生PNG存于tool_views并可通过rebuild-views按哈希重建。overlay_report生成results紧凑预测、metrics、audit、run_index、report_zh和review；check_overlay_diagnostic生成inputs/results/browser_verification；cpu_feasibility保存单条训练smoke的CPU资源可行性探测摘要，完整probe源码/日志在runs目录，非dev结果。输出使用既有辅助标签，evidence_verified=false | 当前开发对照，紧凑产物Git保留 |
+| `artifacts/overlay_diagnostic_v1/` | overlay_diagnostic生成九组冻结protocol、inputs哈希清单、execution实际状态；派生PNG存于tool_views并可通过rebuild-views按哈希重建。overlay_report生成results紧凑预测、metrics、audit、run_index、report_zh和review；check_overlay_diagnostic生成inputs/results/browser_verification；cpu_protocol冻结备用后端和按整套完成时间选择结果的规则，execution_cpu记录真实CPU运行；cpu_feasibility保存单条训练smoke的CPU资源可行性探测摘要，完整probe源码/日志在runs目录，非dev结果。输出使用既有辅助标签，evidence_verified=false | 当前开发对照，紧凑产物Git保留 |
 | `artifacts/paired_diagnostic_v3/` | v3冻结protocol、artifact_manifest交付哈希清单、smoke/execution索引、tests日志；paired_diagnostic真实运行、paired_report生成results内紧凑预测/指标/错误分析/报告/HTML。coordinate_audit按中文报告的x坐标公式生成；verification逐项复算原始输出，browser_verification由check_diagnostic_review生成；run_index为来源manifest | 当前开发诊断，紧凑产物Git保留 |
 | `artifacts/paired_diagnostic_v2/` | v2冻结protocol与失败smoke保留；data_validation/processor_check为数据/预处理检查，environment/browser_environment为实际依赖，model_manifest/readiness为下载脚本/就绪检查输出，download_transport记录官方SHA核验；v3沿用这些资源，evidence_verified=false | 本轮资源与失败证据，Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |

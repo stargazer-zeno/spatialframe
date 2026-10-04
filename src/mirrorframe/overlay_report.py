@@ -45,6 +45,12 @@ def load(run):
     config = json.loads((run/'config.json').read_text())
     if config['protocol'] != protocol or config['protocol_sha256'] != sha256(ROOT/'protocol.json'):
         raise ValueError('run does not match frozen protocol')
+    if config.get('execution_backend') == 'cpu':
+        cpu_protocol=json.loads((ROOT/'cpu_protocol.json').read_text())
+        if config['cpu_protocol'] != cpu_protocol or config['cpu_protocol_sha256'] != sha256(ROOT/'cpu_protocol.json'):
+            raise ValueError('CPU backend registration mismatch')
+        if sha256(run/'source_snapshot'/'overlay_cpu.py') != cpu_protocol['runner_sha256']:
+            raise ValueError('CPU source snapshot mismatch')
     if json.loads((run/'status.json').read_text()) != dict(status='complete', smoke_records=36, dev_records=576):
         raise ValueError('run incomplete; do not deliver partial groups')
     inputs = json.loads((ROOT/'inputs.json').read_text())['samples']
@@ -167,6 +173,7 @@ def build(run, output):
     for name,c in results['comparisons'].items():
         lines.append(f'|{name}|{c["wrong_to_right"]}|{c["right_to_wrong"]}|{c["net_accuracy_change"]:+.1%}|{c["net_change_ci95"]}|{c["pairs"]["net_accuracy_change"]:+.1%}|{c["pairs"]["net_change_ci95"]}|')
     lines.extend(['', '区间按source_group聚类bootstrap 2000次，seed=20260920；多组探索性对照未做多重比较校正。所有未知、非法格式和推理失败计错。V0→VD隔离完整视觉叠图效应，T→H隔离已有数值观察上的叠图效应，D→T隔离说明提示效应，T→R隔离画面规则提示效应。A→VD同时包含提示改变，只作为实际基线比较。', '',
+                  '本套执行后端：'+config.get('execution_backend','cuda')+'；全部组使用同一后端、bfloat16。跨CPU/GPU的历史复现差异单独记录，不混合两种后端的预测或耗时。', '',
                   '模型与解码预算沿用v3；单题单图，不训练。叠图尺寸不变，不添加左右身份、坐标数字或答案文字。完整提示、颜色、线宽和半径见../protocol.json；精确输入图像与提示哈希见../inputs.json。', '',
                   '[实际图像与输出核验页](review.html)；[完整指标与成本](metrics.json)；[坐标与历史复现审计](audit.json)。'])
     (output/'report_zh.md').write_text('\n'.join(lines)+'\n')

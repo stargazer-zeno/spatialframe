@@ -16,6 +16,23 @@ from mirrorframe.paired_diagnostic import DATA, model_input, select
 
 
 class OverlayReportTests(unittest.TestCase):
+    def test_cpu_registration_and_source_must_match(self):
+        protocol=json.loads((ROOT/'protocol.json').read_text())
+        cpu=json.loads((ROOT/'cpu_protocol.json').read_text())
+        with tempfile.TemporaryDirectory() as folder, patch('mirrorframe.overlay_report.verify'):
+            run=Path(folder)
+            config=dict(protocol=protocol,protocol_sha256=sha256(ROOT/'protocol.json'),
+                        execution_backend='cpu',cpu_protocol=cpu,cpu_protocol_sha256='wrong')
+            write_json(run/'config.json',config)
+            with self.assertRaisesRegex(ValueError,'CPU backend registration'):
+                load(run)
+            config['cpu_protocol_sha256']=sha256(ROOT/'cpu_protocol.json')
+            write_json(run/'config.json',config)
+            (run/'source_snapshot').mkdir()
+            (run/'source_snapshot'/'overlay_cpu.py').write_text('changed source')
+            with self.assertRaisesRegex(ValueError,'CPU source snapshot'):
+                load(run)
+
     def test_pair_effect_is_not_question_effect(self):
         gold=[dict(sample_id=f'{p}_{f}',pair_id=p,source_group=p,frame=f) for p in ('p','q') for f in ('body','screen')]
         before=[dict(sample_id=r['sample_id'],correct=c) for r,c in zip(gold,[1,0,0,1])]

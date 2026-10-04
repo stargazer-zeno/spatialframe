@@ -1,0 +1,11 @@
+{
+  "base_protocol_sha256": "dd18507daf2cd13f4a2c43a5b1da8efb174f6f6da549727ba759f6d190de3c3a",
+  "runner_sha256": "1c771007d74b46e81c5f51e6fdc7438266857a3a62f5808b9d32cd13e541bd07",
+  "frozen_utc": "2026-10-04T06:17:41Z",
+  "device": "cpu",
+  "dtype": "bfloat16",
+  "torch_threads": 8,
+  "reason": "All GPUs occupied; preserve exact model/prompt/image/decode controls on CPU.",
+  "selection_rule": "Use complete GPU suite if it completes first; otherwise complete CPU suite with its own A/D baselines. Never mix predictions across backends or choose backend based on accuracy. Preserve partial/failed runs.",
+  "evidence_verified": false
+}
