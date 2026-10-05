@@ -4,6 +4,11 @@ Usage: unittest discovery. Synthetic manifests test excluded pilot/near-duplicat
 sources, split/stratum quotas and deterministic reserves; pixels test flip hashes.
 """
 import unittest
+import importlib.util
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+from mirrorframe.io import write_jsonl, read_jsonl
 from PIL import Image, ImageOps
 from mirrorframe.expansion import select_candidates, dhash
 
@@ -42,6 +47,43 @@ class ExpansionTests(unittest.TestCase):
         im=Image.new('L',(9,8));im.putdata([255-x*20 for y in range(8) for x in range(9)])
         self.assertNotEqual(dhash(im),dhash(ImageOps.mirror(im)))
         self.assertEqual(dhash(im),dhash(ImageOps.mirror(ImageOps.mirror(im))))
+
+
+
+
+class SupervisionTests(unittest.TestCase):
+    def test_machine_packet_requires_all_visual_decisions_and_remains_pending(self):
+        spec=importlib.util.spec_from_file_location('supervise_expansion','scripts/annotation/supervise_expansion.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);run=root/'run';run.mkdir();images=root/'images';images.mkdir()
+            Image.new('RGB',(100,100)).save(images/'sample.png')
+            base=dict(sample_id='one',image='sample.png',question='Which hand is raised?',image_width=100,image_height=100,status='pending')
+            write_jsonl(root/'blind_packet.jsonl',[base]);write_jsonl(root/'selection.jsonl',[dict(sample_id='one',part='human_upper_limb')])
+            joints={k:dict(position=[40,40],score=.9) for k in module.JOINTS}
+            write_jsonl(run/'predictions.jsonl',[dict(sample_id='one',poses=[dict(person_candidate=3,box=[10,10,90,90],keypoints=joints)])])
+            path=root/'decisions.jsonl';write_jsonl(path,[])
+            with patch.object(module,'ROOT',root),patch.object(module,'IMAGES',images),patch.object(module,'build_ui'):
+                with self.assertRaisesRegex(ValueError,'every row'):module.packet(run,path)
+                decision=dict(index=1,owner_box=[.1,.1,.9,.9],target_box=[.2,.2,.3,.3],identity='left',
+                              pose_candidate=3,visibility='visible',owner_description='人物',target_description='举起的手')
+                write_jsonl(path,[decision]);summary=module.packet(run,path)
+                row=read_jsonl(root/'packet.jsonl')[0]
+                self.assertEqual(summary['human_reviewed'],0)
+                self.assertIsNone(row['human_review']);self.assertFalse(row['pair_verified'])
+                self.assertFalse(row['evidence_verified']);self.assertEqual(row['status'],'pending')
+                self.assertEqual(row['target_box'],[20,20,30,30])
+                self.assertNotIn('semantic_answer',row)
+
+
+class PreannotationCategoryTests(unittest.TestCase):
+    def test_wrist_and_knee_are_supported_without_filename_or_gold(self):
+        spec=importlib.util.spec_from_file_location('preannotate_expansion','scripts/annotation/preannotate_expansion.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        self.assertEqual(module.category('Which wrist wears a bracelet?'),'wrist')
+        self.assertEqual(module.category('Which knee is on the ground?'),'knee')
+        self.assertEqual(module.category('Which hand holds a racket?'),'hand')
+        with self.assertRaises(ValueError):module.category('Which ear wears a ring?')
 
 
 if __name__=='__main__':unittest.main()

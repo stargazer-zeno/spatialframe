@@ -29,6 +29,8 @@ JOINTS=['left_shoulder','right_shoulder','left_elbow','right_elbow','left_wrist'
 
 def category(question):
     q=question.lower()
+    if 'wrist' in q:return 'wrist'
+    if 'knee' in q:return 'knee'
     if 'hand' in q:return 'hand'
     if 'arm' in q:return 'arm'
     if any(x in q for x in ('foot','feet','shoe','boot','skate')):return 'foot'
