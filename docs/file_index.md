@@ -93,6 +93,7 @@
 | [scripts/check_pose_diagnostic.py](../scripts/check_pose_diagnostic.py) | 实际预处理张量、旧基线输入复现、指标复算与浏览器图像核验 | python脚本 inputs/results/browser；冻结输入或真实结果→核验JSON | 当前 |
 | [tests/test_pose_diagnostic.py](../tests/test_pose_diagnostic.py) | 无身份条件交换左右名称不变、防答案泄漏、缺失点、成对共图和相同提示测试 | unittest discovery；测试图与已接收数据→断言 | 当前 |
 | [tests/test_pose_report.py](../tests/test_pose_report.py) | 严格格式失败保留、敏感性分析不改raw、身份oracle分开排名与配对退化测试 | unittest discovery；合成输出→断言，不计为模型结果 | 当前 |
+| [docs/expansion_v1_report.md](expansion_v1_report.md) | 440条人工接收、320/80配额、抽检规则与新增dev评价 | 阅读manifest／协议／真实执行和结果，不把数据增加当模型收益 | 当前 |
 | [docs/fixed_tool_v1_report.md](fixed_tool_v1_report.md) | v2人工裁定与真实自动工具六组诊断解释、成本失败和交接 | 阅读并核对冻结协议／紧凑原始输出；辅助来源开发结果，不作独立final | 当前 |
 | [docs/pose_diagnostic_v1_report.md](pose_diagnostic_v1_report.md) | 当前关键点与骨架实验状态、实际结果和解释 | 阅读并核对协议与原始记录；不将身份oracle当自动工具收益 | 当前 |
 
@@ -103,7 +104,9 @@
 | [src/mirrorframe/expansion_accept.py](../src/mirrorframe/expansion_accept.py) | 本批440条人工提交校验及320/80冻结配额合并 | python -m mirrorframe.expansion_accept --submission JSONL；冻结packet／v2／审核→v3主集、备用、新增dev及来源审计 | 当前 |
 | [src/mirrorframe/annotation_sampling.py](../src/mirrorframe/annotation_sampling.py) | 后续扩充每20条随机抽1条及错误组升级复查 | 标注工作流调用make_plan/disposition；冻结ID／实际检查→组状态与独立的人类检查标记，不伪造未检查记录 | 当前 |
 | [src/mirrorframe/expansion_diagnostic.py](../src/mirrorframe/expansion_diagnostic.py) | 新增48对dev六组固定流程评价 | python -m mirrorframe.expansion_diagnostic preflight/prepare/verify/run；v3新增dev及旧训练smoke→独立冻结协议和真实工具／单卡回答记录，旧源码不变 | 当前 |
-| [tests/test_expansion_accept.py](../tests/test_expansion_accept.py) | 配额与抽检来源验证 | unittest discovery；合成对／抽检→冻结rank、旧记录保留、尾组、错误扩查、不伪造人工记录断言 | 当前 |
+| [src/mirrorframe/expansion_report.py](../src/mirrorframe/expansion_report.py) | 新增及合并dev真实结果核验和报告 | python -m mirrorframe.expansion_report --run RUN --out NEW；完整新增run＋旧结果哈希→新增48／合并80对指标、成本、转移、只读页面，禁止未完成run出报告 | 当前 |
+| [scripts/check_expansion_eval.py](../scripts/check_expansion_eval.py) | 扩充评价整数计数、重评分及浏览器验收 | python脚本 results/browser；紧凑结果→独立计数和合并复算／96题288图解码与筛选验证 | 当前 |
+| [tests/test_expansion_accept.py](../tests/test_expansion_accept.py) | 配额与抽检来源验证 | unittest discovery；合成对／抽检→冻结rank、旧记录保留、尾组、错误扩查、不伪造人工记录、同提示输入隔离与动态计分断言 | 当前 |
 | [tests/test_expansion.py](../tests/test_expansion.py) | 扩充抽样排除、来源去重、固定配额／备用及镜像指纹验证 | unittest discovery；合成manifest／图像→抽样与审核绑定、离线原像素嵌入断言，无模型 | 当前 |
 
 ## 批量数据、生成产物与本机文件

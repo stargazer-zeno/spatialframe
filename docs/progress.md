@@ -5,6 +5,7 @@
 ## 当前交接摘要
 
 - **本轮执行更新：人工审核已接收，数据扩充完成，新增评价正在执行。** 同主机／同NAS、main来源7b7d3a1，工作区干净接管。用户提交001_expansion_v1_6adace67fc07_4017b069eca3.jsonl的440条确认全部有效，SHA256 3fdd59af715cd2691d196c85620791de769cfa556fc03cb25a215ffdc103a564。381对有效新增；35缺锚点、18近中线、6不可判断排除。按原分层rank合并旧92对形成assisted_reviewed_v3共320 train／80 dev、800题，73对已审核备用；主集SHA 00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397。新增dev48对96题。完整manifest与修改统计在该目录，原件归档submissions/expansion_v1，不覆盖旧集。
+- 运行中检查点：正式新增评价run为artifacts/runs/20261005T154552Z_pengxingchen-91_expansion_eval_442bd476，实际推理源码3900fb4及run/source_snapshot，Conda spatialframe，工具CPU4线程。报告入口expansion_report与独立计数／浏览器检查已实现；新增源码后全套77项测试通过（artifacts/expansion_eval_v1/tests.log）。尚在实际工具定位，回答成绩尚无；完整结果和资源终态仍须核验。
 - 用户已确认后续扩充5%抽检：每20条固定种子随机1条、尾组也抽1条，发现标签／有效性错误扩大至该组全检；规则已写入AGENTS与实验协议，annotation_sampling提供分组及真实人工检查来源。不追溯改本次逐条审核，不把抽检通过伪造为逐条人工审核。
 - expansion_eval_v1沿用旧六组A/V0/VD/C0/CR/CT与固定方法。4条实际CPU工具训练预检成功，100条图像输入冻结，协议SHA 36d7a1fabb5f9c348529583c62d9d6a9dccb2304f9d23b15152f1bf215ebd34e。旧九模块及依赖与固定工具协议一致，权重stat匹配后复用既有核验。新增3项配额／抽检测试通过。15:44 UTC四卡占用，先CPU工具，回答推理最多等待空闲GPU60秒；尚无新增模型成绩，不训练、不启动9B。下方为上一交付记录，仅作来源参考。
 

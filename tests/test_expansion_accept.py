@@ -4,6 +4,7 @@ Usage: unittest discovery; synthetic pairs/checks exercise rank-based selection,
 tail sampling, error escalation and exclusion of invented human confirmation.
 """
 import unittest
+import json
 from mirrorframe.expansion_accept import choose_pairs
 from mirrorframe.annotation_sampling import make_plan, disposition
 
@@ -46,6 +47,29 @@ class AcceptTests(unittest.TestCase):
         self.assertTrue(all(int(r['pair_id'].rsplit('_',1)[1])>= (160 if r['split']=='train' else 40) for r in reserve))
         with self.assertRaises(ValueError):choose_pairs(parent,new+new[:1],sel,old)
         with self.assertRaises(ValueError):choose_pairs(parent,new[:10],sel,old)
+
+
+class EvaluationTests(unittest.TestCase):
+    def test_expansion_prompts_are_identical_to_frozen_method_and_ignore_gold(self):
+        from mirrorframe.expansion_diagnostic import prompt, GROUPS
+        from mirrorframe.fixed_tool_diagnostic import prompt as parent
+        clean=dict(question='人物的手属于其自身的左侧还是右侧？')
+        poisoned=dict(clean,semantic_answer='right',image='left.jpg',pair_answer='left',keypoints={'gold':[1,2]})
+        for g in GROUPS:self.assertEqual(prompt(poisoned,g),parent(clean,g))
+
+    def test_metrics_use_actual_denominators_and_missing_tool_is_not_success(self):
+        from mirrorframe.expansion_report import calculate
+        base=dict(pair_id='pair',source_group='source',target_box=[0,0,10,10],owner_box=[0,0,40,40],keypoints={'left_shoulder':[10,10],'right_shoulder':[20,10]})
+        gold=[dict(base,sample_id=f,frame=f,question='人物的手属于其自身的左侧还是右侧？' if f=='body' else '手中心位于双肩中点哪一侧？',semantic_answer='left') for f in ['body','screen']]
+        predictions={g:[dict(sample_id=r['sample_id'],raw=dict(text=json.dumps(dict(semantic_answer='left')),elapsed_seconds=1)) for r in gold] for g in ['A','V0','VD','C0','CR','CT']}
+        predictions['CT'][0]['raw']['text']='bad format'
+        tools={r['sample_id']:dict(status='unavailable',observations={},elapsed_seconds=1,tool_calls=1,error='no detection') for r in gold}
+        m,_=calculate(gold,predictions,tools,[('C0','CT')])
+        self.assertEqual(m['groups']['CT']['accuracy'],.5)
+        self.assertEqual(m['groups']['CT']['pair_accuracy'],0)
+        self.assertEqual(m['comparisons']['C0_CT']['right_to_wrong'],1)
+        self.assertEqual(m['calculators']['automatic_available'],0)
+        self.assertTrue(m['scope'].startswith('1 assisted'))
 
 
 if __name__=='__main__':unittest.main()
