@@ -4,14 +4,16 @@
 
 ## 当前交接摘要
 
-- **2026-10-05用户人工裁定已接收，正在推进真实自动工具固定流程。** 用户导出 `/root/nas/temp/pose_adjudication_2026-10-05T02-26-00-190Z.json` 校验packet/data/image绑定、确认状态及原几何均通过；001将长曲棍球白衣球员和打电话男子两例body从left改right，框点保持。新版本 `data/annotations/assisted_reviewed_v2` 保留原human_review并追加adjudication；仍evidence_verified=false。原始导出另存忽略的submissions，紧凑接受记录随Git。
-- 历史11组未重新推理；184题全部提示／图像几何不变检查通过。v2重评分见 `artifacts/pose_rescore_v2`：A36/64、VD39/64、C40/64，配对9/10/12；C仍为匿名主要候选。原v1数据／协议／输出／指标完整保留，提升不能归为模型学习。
-- 当前阶段 `fixed_tool_v1`：A、V0、VD、C0（C提示原图）、CR（C提示审核叠图）、CT（C提示自动叠图）；24条训练smoke＋384条dev。CT只给真实工具图，无身份标签；失败按冻结规则回退原图。另报告screen审核／自动坐标计算器，不用于body。
-- 接管main源码基点 `69c181e11166ebbcb2cd9c7ea7e2892aac3faecf`，同主机pengxingchen-91，NAS `//172.20.137.85/pengxingchen`→`/root/nas`，接管工作区干净、无旧推理任务。当前代码／协议检查点由后续Git提交记录，实际run保留完整源码snapshot。
-- 工具：Grounding DINO tiny固定revision `a2bb814dd30d776dcf7e30523b00659f4f141c71` 下载至 `/root/nas/model/grounding-dino-tiny-a2bb814d`；RTMW为RTMLib balanced的20231122 256×192 ONNX，官方URL和SHA见protocol.pose_manifest及 `/root/nas/model/rtmw_pose_manifest.json`。调用CPU真实模型，不读取原审核框点、旧机器预标注或配对题。4条训练工具预检均产生完整观察；这不证明定位正确，不在dev后调阈值。
-- 环境：沿用Conda spatialframe。旧清单onnxruntime1.30.0在当前Python索引不可安装，改为1.23.2；rtmlib0.0.16，opencv三个发行包统一4.12.0.88，最后安装headless解决libGL缺失。pip check通过；完整版本冻结在新协议。主Qwen3.5-4B固定revision与旧实验一致，未重下。工具权重首次SHA已核验，不冒充旧标注工具环境逐字复现。
-- 7项新增相关测试通过；完整测试与最终复算／浏览器验收将在阶段交付完成。当前尚无新dev结论，不把工程预检当自动工具有效性结果。GitHub fetch仍因DNS失败，网络恢复后需补推并核对SHA。
-- 下一动作：冻结配置后新run执行CPU工具与单空闲GPU回答，复算六组、screen坐标诊断、失败／覆盖率、真实工具成本及实际输入页面；完成后更新本摘要、报告及索引并提交推送。当前不扩标、不训练，不启动动态策略或final。
+- **2026-10-05：人工裁定接收及下一阶段真实自动工具固定流程已完成。** 用户001导出两例body均left→right、框点保持，接收为 `data/annotations/assisted_reviewed_v2`；原v1保留，追加裁定来源，仍evidence_verified=false。原始提交SHA `34dfcfb94d7740bb5d06b0e2b189f436f74a55c4cf164ec1b504721a025e9c07`，归档路径见v2 manifest，紧凑接受记录随Git。
+- 旧11组仅重评分，无重新推理；184题输入无变化。v2的A36/64、VD39/64、C40/64，配对9/10/12，见 `artifacts/pose_rescore_v2`。标签修正分数变化不是模型学习收益。
+- **当前结果：A/V0/VD/C0/CR/CT依次36/34/39/37/40/34题正确（各64题），配对9/7/10/9/12/10（各32对）。** 同提示自动CT低于原图C0和审核框点CR，本轮无总体增益；C0→CT纠错3、致错6。自动工具完整观察52/64，12题回退（歧义10、无检测2），可用率不能冒充定位准确率。screen审核／自动坐标计算器32/32、19/32，body不适用。详细[中文报告](fixed_tool_v1_report.md)、[只读核验页](../artifacts/fixed_tool_v1/results/review.html)。
+- 分支main，接管源码 `69c181e11166ebbcb2cd9c7ea7e2892aac3faecf`；**实际推理源码 `20d5fc3bd4bf1f8ecb5e91b8663e34a1c4da3ae6`，不是后续报告交接提交。** 主机pengxingchen-91，共享NAS `//172.20.137.85/pengxingchen`→`/root/nas`。完整run `artifacts/runs/20261005T025553Z_pengxingchen-91_fixed_tool_ff2149cc`，含snapshot、68工具记录、24smoke及384dev。协议SHA `a607e8a80639febb810fa909cc7309e9667527b3b26b7635bc9bf304496d6a6e`；更多配置／产物哈希见artifact_manifest与run_index。
+- 运行正常exit0；同主机wrapper215695、Python215725（10:55:51启动）已结束，不复用PID；GPU2已释放至1MiB／0%，无本任务推理或GPU等待残留。原有只读HTTP服务127.0.0.1:8765保留供核验（Python85695、wrapper85675），不占GPU。原始导出、完整run及PNG仅NAS／本机；源码、v2、紧凑raw、工具记录及报告随Git。
+- 模型：Qwen3.5-4B沿用 `/root/nas/model/Qwen3.5-4B`，revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`；DINO tiny `/root/nas/model/grounding-dino-tiny-a2bb814d`，revision `a2bb814dd30d776dcf7e30523b00659f4f141c71`；RTMW官方20231122 256×192 ONNX的URL、路径和SHA见protocol.pose_manifest。工具权重按固定来源可重下，完整原始run不能用新预测冒充恢复。
+- 环境Conda spatialframe；rtmlib0.0.16、onnxruntime1.23.2、opencv三个发行包4.12.0.88，headless解决缺libGL。旧清单onnxruntime1.30.0当前索引不可用，已如实记录替代，不称逐字复现。pip check通过，协议冻结实际版本。工具CPU调用178次、898.42秒；CT工具＋回答小计968.04秒，不含初始化／渲染／排队。
+- 验收：全套64项测试、冻结输入／源码／环境核验、紧凑raw哈希与独立计数、六个比较复算、Chromium64题192图及筛选通过。A/VD/CR完全复现历史原始回答，12道回退题与C0原始回答完全一致。抽查记录保留检测错误和正确坐标下模型读反案例；不对当前dev调参重跑。
+- **下一动作：继续实施计划第3阶段扩充开发数据（320 train／80 dev有效源图目标）。** 保留现有92对及历史暴露；来源去重、辅助预标注、助手监督、用户审核，新增dev先冻结方法再评价。真实工具语义筛选改进另版本在train验证，不以反复修当前dev追分。更大同系列容量对照视单卡资源确定。本轮未训练、未扩标、未运行final。
+- 本轮只提交任务文件，无已知无关修改。GitHub SSH DNS此前持续失败；当前本地提交／最终push及远端SHA核验结果以交付消息为准，网络恢复后若仍未同步需先补推main。NAS可见不等于GitHub备份完成。
 
 
 以下历史日志中的章节编号、PID、绝对路径与“下一步”描述只代表当时状态；当前接管依据本摘要及新版指南，历史命令按对应实验报告查阅。

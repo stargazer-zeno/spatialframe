@@ -1,0 +1,44 @@
+{
+  "reviewer": "assistant",
+  "evidence_verified": false,
+  "scope": "Descriptive selected-image inspection, not independent human ground truth or full localization calibration; frozen rules unchanged.",
+  "cases": [
+    {
+      "sample_id": "mq_0218020651b6cdcc0051_body",
+      "split": "smoke",
+      "observation": "Red-shirt snowshoe woman: owner selected shirt region rather than whole person; target red rectangle encloses upper torso rather than raised snowshoe. status=ok means accepted backend outputs only."
+    },
+    {
+      "sample_id": "mq_3497abc19be48249ef81_body",
+      "split": "dev",
+      "observation": "Water-polo question asks submerged hand; automatic red rectangle selects raised hand holding yellow ball. Fixed hand query omits underwater attribute; plausible high-confidence wrong target."
+    },
+    {
+      "sample_id": "mq_05206315ca35c2797159_body",
+      "split": "dev",
+      "observation": "Orange-trouser skater: automatic target rectangle visually aligns with same skate selected in reviewed overlay, with smaller owner extent; no anatomical name emitted."
+    },
+    {
+      "sample_id": "mq_67e497d7a21d4ef1c735_body",
+      "split": "dev",
+      "observation": "Phone man: automatic owner covers left man and target selects his forward shoe; this is one of two human-adjudicated body labels. Automated image comparison does not add human evidence."
+    },
+    {
+      "sample_id": "mq_8b716e0e87ca73d6833f_body",
+      "split": "dev",
+      "observation": "Question asks umbrella-holding hand; detector label is umbrella and red box encloses the umbrella/upper torso, not hand. C0 correct left, CT wrong right; CR also wrong right, so localization alone cannot explain all identity failures."
+    },
+    {
+      "sample_id": "mq_54add6f1444e6ffcd1ee_screen",
+      "split": "dev",
+      "observation": "Batter raised shoe and hip anchors appear aligned with intended parts; automatic coordinate arithmetic correctly yields left, but CT model says right whereas C0 and CR say left. Example of downstream relation-reading failure despite usable coordinates."
+    },
+    {
+      "sample_id": "mq_be8004085ef3d22b6397_screen",
+      "split": "dev",
+      "observation": "Frisbee receiver raised rear shoe selected; automatic coordinate arithmetic correctly yields right, but CT says left whereas C0 and CR say right. Do not attribute every CT error to detector failure."
+    }
+  ],
+  "page_screenshot": "artifacts/tool_views/fixed_tool_v1/review.png",
+  "page_observation": "Screenshot inspected: Chinese text legible, original/reviewed/automatic image columns and raw answer table present."
+}

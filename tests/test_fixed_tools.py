@@ -14,6 +14,7 @@ from mirrorframe.io import read_jsonl
 from mirrorframe.paired_diagnostic import DATA
 from mirrorframe.fixed_tools import queries, choose, coordinate_answer, AutomaticLocator
 from mirrorframe.fixed_tool_diagnostic import prompt
+from mirrorframe.fixed_tool_report import calculate
 
 
 class FixedToolsTests(unittest.TestCase):
@@ -60,6 +61,23 @@ class FixedToolsTests(unittest.TestCase):
         self.assertEqual(coordinate_answer(r),'left')
         r['observations']['target_box']=[10,0,20,10]
         self.assertEqual(coordinate_answer(r),'unknown')
+
+    def test_report_scores_fallback_and_screen_calculator_separately(self):
+        base=dict(pair_id='pair',source_group='source',target_box=[0,0,10,10],owner_box=[0,0,40,40],
+                  keypoints={'left_shoulder':[10,10],'right_shoulder':[20,10]})
+        gold=[dict(base,sample_id='body',frame='body',question='人物的手属于其自身的左侧还是右侧？',semantic_answer='right'),
+              dict(base,sample_id='screen',frame='screen',question='人物的手中心位于双肩中点的画面左侧还是画面右侧？',semantic_answer='left')]
+        predictions={g:[dict(sample_id=r['sample_id'],raw={'text':json.dumps({'semantic_answer':r['semantic_answer']}),'elapsed_seconds':1}) for r in gold]
+                     for g in ('A','V0','VD','C0','CR','CT')}
+        predictions['CT'][1]['raw']['text']='{"semantic_answer":"unknown"}'
+        tools={r['sample_id']:dict(status='unavailable',observations={},elapsed_seconds=2,tool_calls=1,error='no detection') for r in gold}
+        metrics,_=calculate(gold,predictions,tools,[('C0','CT')])
+        self.assertEqual(metrics['groups']['CT']['accuracy'],.5)
+        self.assertEqual(metrics['comparisons']['C0_CT']['right_to_wrong'],1)
+        self.assertEqual(metrics['calculators']['n'],1)
+        self.assertEqual(metrics['calculators']['reviewed_correct'],1)
+        self.assertEqual(metrics['calculators']['automatic_correct'],0)
+        self.assertEqual(metrics['calculators']['automatic_unknown'],1)
 
 
 class AdjudicationTests(unittest.TestCase):

@@ -1,0 +1,101 @@
+{
+  "stage": "fixed_tool_v1",
+  "status": "complete",
+  "created_utc": "2026-10-05T03:25:39.782017+00:00",
+  "branch": "main",
+  "inference_source_commit": "20d5fc3bd4bf1f8ecb5e91b8663e34a1c4da3ae6",
+  "handoff_commit": "Git commit containing this artifact, distinct from inference source",
+  "host": "pengxingchen-91",
+  "mount": "//172.20.137.85/pengxingchen -> /root/nas",
+  "run": "artifacts/runs/20261005T025553Z_pengxingchen-91_fixed_tool_ff2149cc",
+  "exit_code": 0,
+  "processes": {
+    "wrapper_pid": 215695,
+    "python_pid": 215725,
+    "start_local": "2026-10-05 10:55:51 +08:00",
+    "completed": true,
+    "checked_absent_on_owning_host": true,
+    "gpu_waiter_remaining": false,
+    "gpu_after": "index2 1MiB 0%; other users processes untouched",
+    "http_service": "existing read-only 127.0.0.1:8765 retained; PID85695 wrapper85675"
+  },
+  "checks": {
+    "unittest": {
+      "count": 64,
+      "passed": true,
+      "log": "artifacts/fixed_tool_v1/delivery_tests.log"
+    },
+    "protocol_source_environment_unchanged": true,
+    "pip_check": true,
+    "results": "artifacts/fixed_tool_v1/results_verification.json",
+    "browser": "artifacts/fixed_tool_v1/browser_verification.json",
+    "visual": "artifacts/fixed_tool_v1/visual_review.json"
+  },
+  "commands_completed": [
+    "python -m mirrorframe.adjudication --submission /root/nas/temp/pose_adjudication_2026-10-05T02-26-00-190Z.json --out data/annotations/assisted_reviewed_v2 --results artifacts/pose_rescore_v2",
+    "python -m mirrorframe.fixed_tool_diagnostic preflight",
+    "python -m mirrorframe.fixed_tool_diagnostic prepare",
+    "python -m mirrorframe.fixed_tool_diagnostic run --wait-seconds 60",
+    "python -m mirrorframe.fixed_tool_diagnostic verify",
+    "python -m unittest discover -s tests -v",
+    "python -m mirrorframe.fixed_tool_report --run artifacts/runs/20261005T025553Z_pengxingchen-91_fixed_tool_ff2149cc --out artifacts/fixed_tool_v1/results",
+    "python scripts/check_fixed_tool.py results",
+    "LD_LIBRARY_PATH=/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux-gnu python scripts/check_fixed_tool.py browser"
+  ],
+  "command_environment": "All python commands executed with conda run -n spatialframe; models pinned by protocol",
+  "resources": {
+    "git_tracked": "source/config/docs/tests, v2 accepted records, rescores, protocol/inputs and compact outputs/tools/reports",
+    "nas_transfer_required": {
+      "full_run": "artifacts/runs/20261005T025553Z_pengxingchen-91_fixed_tool_ff2149cc",
+      "submission": "data/annotations/submissions/pose_adjudication_v1/34dfcfb94d7740bb5d06b0e2b189f436f74a55c4cf164ec1b504721a025e9c07.json",
+      "status": "present on shared NAS, outside ordinary Git"
+    },
+    "downloadable_models": "Qwen and DINO under /root/nas/model; RTMW under /root/.cache/rtmlib; pinned revision/URL/SHA and actual paths embedded in protocol",
+    "regenerable": "tool_views PNG from immutable original pixels + recorded observations, check view hashes; environment from recorded packages",
+    "remote_backup": "Final push/SHA status reported separately at delivery; no self-referential commit hash loop"
+  },
+  "interrupted_work": null,
+  "missing_resources_for_current_stage": [],
+  "next_action": "Implementation plan stage3: source-deduplicated expansion toward320 train/80 dev; freeze method before evaluating added dev; preserve92 existing pairs and assisted provenance",
+  "acceptance": "Versioned source/sample counts and splits, assisted preannotation and user review; larger same-family model control only if feasible, no current-dev tuning or independent-final claim",
+  "evidence_verified": false,
+  "artifact_sha256": {
+    "artifacts/fixed_tool_v1/browser_verification.json": "3bd549ecba43825a1fd0e657ad91aaa0c425d5e84f60628c2a7dae79114e9ba9",
+    "artifacts/fixed_tool_v1/delivery_tests.log": "0ec9708490288bda548d9439bc405ae1e6c8c10012bb513f5108e7675bb33ad9",
+    "artifacts/fixed_tool_v1/execution.json": "f0601bdec01279e466df2931bcd85c4f097efa227b0fb50ccfb15a8f9e1a0875",
+    "artifacts/fixed_tool_v1/inputs.json": "d2e2c03a5eed02a6c98b8482872fe8cfb449b87ee70ea17fd114885e838348c6",
+    "artifacts/fixed_tool_v1/protocol.json": "a607e8a80639febb810fa909cc7309e9667527b3b26b7635bc9bf304496d6a6e",
+    "artifacts/fixed_tool_v1/results/audit.json": "2fefd6d16206b0f3135a18f2bb37fd2a6da1ab5581bcd95bf716a379d06d2d07",
+    "artifacts/fixed_tool_v1/results/dev_A.jsonl": "e477f4693b8a02eb2caf16057ef1307ec6130e5aa6b5fa54729200552f7f409c",
+    "artifacts/fixed_tool_v1/results/dev_C0.jsonl": "40eb2873aa4e1c2f392142e99fbb0ad1fb78425d3e630266645aa6f844e87f02",
+    "artifacts/fixed_tool_v1/results/dev_CR.jsonl": "0e4d042da98e2cb2b8075e35c9d8317db7da00bf8c08b2c195fc17199ea204c8",
+    "artifacts/fixed_tool_v1/results/dev_CT.jsonl": "35bc0c9544a77d865eaf0de004c2a55450edf01bbda81caee769c5b800a9fd08",
+    "artifacts/fixed_tool_v1/results/dev_V0.jsonl": "0000acb1cddc2a7793f4abd2d5e2d64b41b97cd4003c1f24e5aecfa16e712ed9",
+    "artifacts/fixed_tool_v1/results/dev_VD.jsonl": "613d5c1a03ca569502425ec3f3c54503416bdb4caf9891ab0a47e3846003ea5e",
+    "artifacts/fixed_tool_v1/results/metrics.json": "8894a5d63f080f93373da99df33c100592fc6983dfcc5c3820aff8e326de96c7",
+    "artifacts/fixed_tool_v1/results/report_zh.md": "721cb135c537d648c02c2dcbb199dd6b6779e66aff82fcfd014415c0ea8a1a4b",
+    "artifacts/fixed_tool_v1/results/review.html": "b4a7bd893d594ff7d27d1b5f8fc5b1314ffa34f97fb782c8161d44da52bdaa86",
+    "artifacts/fixed_tool_v1/results/run_index.json": "d3253fb651ea2b4e0c82d4121bb644216fb333fa28344f47495063e655a58a87",
+    "artifacts/fixed_tool_v1/results/smoke_A.jsonl": "46e67957f872f7edb9540f737d48f1cab0ac5b2a9b6a38a67a85c7b4662f38f3",
+    "artifacts/fixed_tool_v1/results/smoke_C0.jsonl": "54fb6221a0a571b7f4207e0f80a19975bb934bf708ac102c6b3c2b8ddb076ed0",
+    "artifacts/fixed_tool_v1/results/smoke_CR.jsonl": "3d42b57e8598e7a993932d50d4014339017a3c9c5d211d30abd83dd3c307bd55",
+    "artifacts/fixed_tool_v1/results/smoke_CT.jsonl": "35003b0204039c9156c361e7d01512d805bb129001cbd6d17f0e5c5d50275545",
+    "artifacts/fixed_tool_v1/results/smoke_V0.jsonl": "9ba31f68c13c77a66e9a93cacf98cfac90fe2468f9b83eaab51429af342728a6",
+    "artifacts/fixed_tool_v1/results/smoke_VD.jsonl": "a6d6416ef2e2d7238fa2186143c1120ca31952cd9b0abd7ad5967127e37b8364",
+    "artifacts/fixed_tool_v1/results/tools.jsonl": "44998d0114c5240813353c9a054426e87e5ca557bba03f126a7d690afdce621a",
+    "artifacts/fixed_tool_v1/results_verification.json": "8836dbc86d3590f2402ab65998c757ca04d6ba93765e154e481ad31e79a06367",
+    "artifacts/fixed_tool_v1/train_preflight.json": "3dfe10709ead3fd1a66b5ad93a7ad419e05798cd0e7b470fcc1de5a259ca1131",
+    "artifacts/fixed_tool_v1/visual_review.json": "e81ee6e78a80fc322495eed977c06d6f267678661848727da98e702a5dae038e",
+    "artifacts/pose_rescore_v2/metrics.json": "8bb1d1b9c519c80b75ba336acb29854d2fd60073057664cd6b1ac531d5bf0916",
+    "artifacts/pose_rescore_v2/rescore_index.json": "00b145642b5d8b056d3e46b0bbd2734c0e2e12d0c6f16968b2cc617206bde3be",
+    "data/annotations/assisted_reviewed_v2/accepted_adjudication.json": "34dfcfb94d7740bb5d06b0e2b189f436f74a55c4cf164ec1b504721a025e9c07",
+    "data/annotations/assisted_reviewed_v2/manifest.json": "847ca058d64880cf3fd55bc32771082ef567646a19587e96705973eff05ad2fb",
+    "data/annotations/assisted_reviewed_v2/pairs.jsonl": "bf966285bf12fe1152788682b58f4edf9f11308584a100efbcd2b49db30bac41"
+  },
+  "run_metadata_sha256": {
+    "artifacts/runs/20261005T025553Z_pengxingchen-91_fixed_tool_ff2149cc/config.json": "72a3dbde71c9becf90e69d08ad557f678728b87d5115db729dec23bb0ef889bd",
+    "artifacts/runs/20261005T025553Z_pengxingchen-91_fixed_tool_ff2149cc/status.json": "f7ee61c8de96bb5c16edaae07a2b5cf50af16e820f04382131ba194b4abf2df3",
+    "artifacts/runs/20261005T025553Z_pengxingchen-91_fixed_tool_ff2149cc/gpu.json": "69260e21d290fb2e70a59eebe115c99e0bd6ed63868f3808660e194db964cd5f",
+    "artifacts/runs/20261005T025553Z_pengxingchen-91_fixed_tool_ff2149cc/runner.log": "f48f82922e3307a57d28e591d3790c63973069235dfc44054e47b864f0dcd028"
+  }
+}

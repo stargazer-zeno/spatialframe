@@ -83,6 +83,8 @@
 | [src/mirrorframe/adjudication.py](../src/mirrorframe/adjudication.py) | 来源绑定的纯标签裁定接收及历史输出重评分 | python -m mirrorframe.adjudication --submission JSON --out NEW_DATA --results NEW_RESULTS；人工导出与v1→v2数据和指标，输入变化拒绝沿用旧预测 | 当前 |
 | [src/mirrorframe/fixed_tools.py](../src/mirrorframe/fixed_tools.py) | 真实DINO人物/目标定位及RTMW匿名锚点 | fixed_tool_diagnostic调用AutomaticLocator(PIL图像,当前问题)；固定词表/阈值→实际候选、置信度、失败与耗时，不读取审核几何 | 当前 |
 | [src/mirrorframe/fixed_tool_diagnostic.py](../src/mirrorframe/fixed_tool_diagnostic.py) | 六组真实工具固定流程开发对照 | python -m mirrorframe.fixed_tool_diagnostic preflight/prepare/verify/run；v2、固定模型→训练预检、冻结协议、无答案输入、新run及逐题失败回退 | 当前 |
+| [src/mirrorframe/fixed_tool_report.py](../src/mirrorframe/fixed_tool_report.py) | 完整固定工具run来源核验、严格重评分、转移／配对区间、screen计算器、覆盖和成本、实际输入页面 | python -m mirrorframe.fixed_tool_report --run RUN --out NEW；完整run与v2标签→紧凑报告，不修改冻结推理 | 当前 |
+| [scripts/check_fixed_tool.py](../scripts/check_fixed_tool.py) | 独立整数计数、紧凑记录哈希与真实浏览器验收 | python脚本 results/browser；完成结果→results_verification或browser_verification，不覆盖旧检查 | 当前 |
 | [tests/test_fixed_tools.py](../tests/test_fixed_tools.py) | 人工裁定来源拒绝、输入隔离、候选歧义及失败计数测试 | unittest discovery；合成候选及已接收导出→断言，无真实GPU | 当前 |
 | [src/mirrorframe/pose_diagnostic.py](../src/mirrorframe/pose_diagnostic.py) | 11组关键点密度、连线、身份oracle与图像数值融合固定对照 | python -m mirrorframe.pose_diagnostic prepare/verify/run/rebuild-views；审核数据和模型→冻结协议、实际PNG与完整run | 当前 |
 | [src/mirrorframe/pose_cpu.py](../src/mirrorframe/pose_cpu.py) | 16线程CPU独立备用运行，冻结相同11组输入及模型参数 | python -m mirrorframe.pose_cpu；cpu_protocol和主协议→独立完整或保留部分run，不混合GPU结果 | 当前 |
@@ -91,6 +93,7 @@
 | [scripts/check_pose_diagnostic.py](../scripts/check_pose_diagnostic.py) | 实际预处理张量、旧基线输入复现、指标复算与浏览器图像核验 | python脚本 inputs/results/browser；冻结输入或真实结果→核验JSON | 当前 |
 | [tests/test_pose_diagnostic.py](../tests/test_pose_diagnostic.py) | 无身份条件交换左右名称不变、防答案泄漏、缺失点、成对共图和相同提示测试 | unittest discovery；测试图与已接收数据→断言 | 当前 |
 | [tests/test_pose_report.py](../tests/test_pose_report.py) | 严格格式失败保留、敏感性分析不改raw、身份oracle分开排名与配对退化测试 | unittest discovery；合成输出→断言，不计为模型结果 | 当前 |
+| [docs/fixed_tool_v1_report.md](fixed_tool_v1_report.md) | v2人工裁定与真实自动工具六组诊断解释、成本失败和交接 | 阅读并核对冻结协议／紧凑原始输出；辅助来源开发结果，不作独立final | 当前 |
 | [docs/pose_diagnostic_v1_report.md](pose_diagnostic_v1_report.md) | 当前关键点与骨架实验状态、实际结果和解释 | 阅读并核对协议与原始记录；不将身份oracle当自动工具收益 | 当前 |
 
 ## 批量数据、生成产物与本机文件
@@ -107,8 +110,8 @@
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
 | `data/annotations/assisted_reviewed_v2/` | adjudication生成pairs、manifest和accepted_adjudication；001将两例body答案left改right，几何不变，原v1完整保留 | 当前标签版本；Git保留，原始导出另存忽略的submissions |
 | `artifacts/pose_rescore_v2/` | adjudication从v2标签与11组原始输出复算metrics及rescore_index；不重新推理，不覆盖v1指标 | 当前重评分；Git保留 |
-| `artifacts/fixed_tool_v1/` | fixed_tool_diagnostic生成train_preflight、protocol、inputs与execution；记录固定DINO/RTMW来源、环境及无答案请求；完整run在忽略的runs，派生PNG在tool_views | 当前阶段，协议／紧凑证据Git保留，权重和完整run仅NAS／本机 |
-| `artifacts/pose_adjudication_v1/` | build_pose_adjudication从两例冲突与原图生成自包含index.html和manifest；check_pose_adjudication生成browser_verification，tests.log为交付全套测试。人工裁定由浏览器下载或复制交回，不自动写入本目录或原始数据 | 当前裁定入口；HTML可离线使用，Git保留；尚未收到人工裁定 |
+| `artifacts/fixed_tool_v1/` | fixed_tool_diagnostic生成train_preflight、protocol、inputs与execution；fixed_tool_report生成results内紧凑真实输出、tools、指标、审计、报告与review页面；check_fixed_tool生成计数和浏览器核验；交付测试和manifest记录来源与校验和。完整run在忽略的runs，派生PNG在tool_views | 当前阶段，协议／紧凑证据Git保留，权重和完整run仅NAS／本机 |
+| `artifacts/pose_adjudication_v1/` | build_pose_adjudication从两例冲突与原图生成自包含index.html和manifest；check_pose_adjudication生成browser_verification，tests.log为交付全套测试。人工裁定由浏览器下载或复制交回，不自动写入本目录或原始数据 | 已完成裁定入口；HTML可离线使用，Git保留；提交已接收至v2 |
 | `artifacts/pose_review_v1/` | review_pose_results生成audit.json与review.html；visual_review.json记录助手查看全部32张源图和I叠图的非独立观察，browser_verification/tests记录验收，manifest记录哈希和交接；输入为pose_diagnostic_v1与已接收数据，输出复核证据、不产生新gold。截图位于忽略的artifacts/tool_views/pose_review_v1，由Playwright按sample_id排序、每页4例A/I实际图像渲染 | 当前复核，Git保留紧凑记录；截图仅NAS，可从原图／叠图重新渲染 |
 | `artifacts/pose_diagnostic_v1/` | pose_diagnostic生成11组protocol、inputs、execution；PNG由rebuild-views按哈希重建。pose_report生成results原始紧凑输出、metrics、audit、run_index、中文报告及review；check_pose_diagnostic生成inputs/results/browser_verification；cpu_protocol与execution_cpu登记独立CPU备用及先完成整套选择规则；pause_handoff保存用户暂停状态、两run来源/哈希和31条CPU部分smoke原始输出，未完成dev；continuation_handoff记录本次NAS接管、运行身份、检查与助手视觉核查；delivery_tests.log保存本次56项测试；测试记录与最终artifact_manifest随交付保留 | 已完成开发对照，紧凑产物Git保留；PNG/完整runs仅NAS／本机 |
 | `artifacts/overlay_diagnostic_v1/` | overlay_diagnostic生成九组冻结protocol、inputs哈希清单、execution实际状态；派生PNG存于tool_views并可通过rebuild-views按哈希重建。overlay_report生成results紧凑预测、metrics、audit、run_index、report_zh和review；check_overlay_diagnostic生成inputs/results/browser_verification及不改主指标的事后formats_verification；cpu_protocol冻结备用后端和按整套完成时间选择结果的规则，execution_cpu记录真实CPU运行；cpu_feasibility保存单条训练smoke的CPU资源可行性探测摘要，完整probe源码/日志在runs目录，非dev结果。selection及cpu_partial_index记录完整GPU先完成后停止CPU的实际选择/部分记录；browser_font_setup记录用户级CJK字体来源，before_font/initial检查为补强前记录，artifact_manifest为交付哈希。输出使用既有辅助标签，evidence_verified=false | 已完成开发对照，紧凑产物Git保留 |

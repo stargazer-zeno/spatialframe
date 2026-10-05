@@ -1,0 +1,442 @@
+{
+  "run": "artifacts/runs/20261005T025553Z_pengxingchen-91_fixed_tool_ff2149cc",
+  "config": {
+    "protocol": {
+      "protocol": "fixed_tool_v1",
+      "adapter": null,
+      "do_sample": false,
+      "enable_thinking": false,
+      "max_pixels": 262144,
+      "max_new_tokens": 64,
+      "seed": 20260920,
+      "evidence_verified": false,
+      "frozen_utc": "2026-10-05T02:52:34Z",
+      "data": "data/annotations/assisted_reviewed_v2/pairs.jsonl",
+      "data_sha256": "bf966285bf12fe1152788682b58f4edf9f11308584a100efbcd2b49db30bac41",
+      "input_sha256": "d2e2c03a5eed02a6c98b8482872fe8cfb449b87ee70ea17fd114885e838348c6",
+      "source_sha256": {
+        "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+        "fixed_tool_diagnostic.py": "8f10ee3601c1cddb4772be56215ebcdea1ab95e1bba56cde7ee8518a9625cf7f",
+        "overlay_diagnostic.py": "d8aa6c3e96fcb82a6e86835e0b1e69463f79a095d29c262d5b78cdefe95ce20c",
+        "pose_diagnostic.py": "7619a0a17271ab4efc6e64178a04756881dcc7c72624d181b949fd72edd4fe54",
+        "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+        "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+        "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+        "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+        "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb"
+      },
+      "groups": [
+        "A",
+        "V0",
+        "VD",
+        "C0",
+        "CR",
+        "CT"
+      ],
+      "rules": {
+        "detection_threshold": 0.25,
+        "text_threshold": 0.25,
+        "nms_iou": 0.7,
+        "score_margin": 0.02,
+        "joint_threshold": 0.5,
+        "crop_padding": 0.1,
+        "failure_policy": "Any missing/ambiguous component: no overlay, original image with identical C prompt",
+        "owner_selection": "Grounding score after NMS; explicit screen-left/right owner uses extreme box center",
+        "pose": "RTMW on predicted DINO owner, no reviewed matching; only two anonymous anchors exposed"
+      },
+      "model": "/root/nas/model/Qwen3.5-4B",
+      "model_download": {
+        "repo_id": "Qwen/Qwen3.5-4B",
+        "requested_revision": "main",
+        "resolved_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+        "expected_files": [
+          ".gitattributes",
+          "LICENSE",
+          "README.md",
+          "chat_template.jinja",
+          "config.json",
+          "merges.txt",
+          "model.safetensors-00001-of-00002.safetensors",
+          "model.safetensors-00002-of-00002.safetensors",
+          "model.safetensors.index.json",
+          "preprocessor_config.json",
+          "tokenizer.json",
+          "tokenizer_config.json",
+          "video_preprocessor_config.json",
+          "vocab.json"
+        ],
+        "status": "complete",
+        "files": [
+          {
+            "name": ".gitattributes",
+            "bytes": 1570,
+            "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930"
+          },
+          {
+            "name": "LICENSE",
+            "bytes": 11544,
+            "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a"
+          },
+          {
+            "name": "README.md",
+            "bytes": 77661,
+            "sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb"
+          },
+          {
+            "name": "chat_template.jinja",
+            "bytes": 7756,
+            "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+          },
+          {
+            "name": "config.json",
+            "bytes": 3161,
+            "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670"
+          },
+          {
+            "name": "merges.txt",
+            "bytes": 3353259,
+            "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d"
+          },
+          {
+            "name": "model.safetensors-00001-of-00002.safetensors",
+            "bytes": 5329398688,
+            "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61"
+          },
+          {
+            "name": "model.safetensors-00002-of-00002.safetensors",
+            "bytes": 3990429408,
+            "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188"
+          },
+          {
+            "name": "model.safetensors.index.json",
+            "bytes": 76196,
+            "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d"
+          },
+          {
+            "name": "preprocessor_config.json",
+            "bytes": 390,
+            "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+          },
+          {
+            "name": "tokenizer.json",
+            "bytes": 12807982,
+            "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42"
+          },
+          {
+            "name": "tokenizer_config.json",
+            "bytes": 16710,
+            "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+          },
+          {
+            "name": "video_preprocessor_config.json",
+            "bytes": 385,
+            "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+          },
+          {
+            "name": "vocab.json",
+            "bytes": 6722759,
+            "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+          }
+        ]
+      },
+      "grounding_path": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+      "grounding_manifest": {
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "files": [
+          {
+            "file": "config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+            "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+          },
+          {
+            "file": "preprocessor_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+            "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+          },
+          {
+            "file": "special_tokens_map.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+          },
+          {
+            "file": "tokenizer.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+            "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+          },
+          {
+            "file": "tokenizer_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+            "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+          },
+          {
+            "file": "vocab.txt",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          },
+          {
+            "file": "added_tokens.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+            "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+          },
+          {
+            "file": "model.safetensors",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+            "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+          }
+        ]
+      },
+      "pose_manifest": {
+        "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+        "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+        "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+        "package": "rtmlib==0.0.16",
+        "input_size": [
+          192,
+          256
+        ]
+      },
+      "packages": {
+        "rtmlib": "0.0.16",
+        "onnxruntime": "1.23.2",
+        "opencv-python": "4.12.0.88",
+        "opencv-contrib-python": "4.12.0.88",
+        "opencv-python-headless": "4.12.0.88",
+        "numpy": "2.2.6",
+        "torch": "2.5.1+cu121",
+        "torchvision": "0.20.1+cu121",
+        "transformers": "5.6.0.dev0",
+        "Pillow": "12.2.0"
+      },
+      "tool_weight_stats": {
+        "/root/nas/model/grounding-dino-tiny-a2bb814d/config.json": {
+          "bytes": 1644,
+          "mtime_ns": 1791167550645796800
+        },
+        "/root/nas/model/grounding-dino-tiny-a2bb814d/preprocessor_config.json": {
+          "bytes": 457,
+          "mtime_ns": 1791167550667796400
+        },
+        "/root/nas/model/grounding-dino-tiny-a2bb814d/special_tokens_map.json": {
+          "bytes": 125,
+          "mtime_ns": 1791167550650796700
+        },
+        "/root/nas/model/grounding-dino-tiny-a2bb814d/tokenizer.json": {
+          "bytes": 711396,
+          "mtime_ns": 1791167551522779800
+        },
+        "/root/nas/model/grounding-dino-tiny-a2bb814d/tokenizer_config.json": {
+          "bytes": 1237,
+          "mtime_ns": 1791167551544779400
+        },
+        "/root/nas/model/grounding-dino-tiny-a2bb814d/vocab.txt": {
+          "bytes": 231508,
+          "mtime_ns": 1791167551553779200
+        },
+        "/root/nas/model/grounding-dino-tiny-a2bb814d/added_tokens.json": {
+          "bytes": 82,
+          "mtime_ns": 1791167552425762400
+        },
+        "/root/nas/model/grounding-dino-tiny-a2bb814d/model.safetensors": {
+          "bytes": 689359096,
+          "mtime_ns": 1791167553689738000
+        },
+        "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx": {
+          "bytes": 228708578,
+          "mtime_ns": 1791168380904664940
+        }
+      },
+      "preflight_sha256": "3dfe10709ead3fd1a66b5ad93a7ad419e05798cd0e7b470fcc1de5a259ca1131",
+      "comparisons": [
+        [
+          "A",
+          "CT"
+        ],
+        [
+          "V0",
+          "VD"
+        ],
+        [
+          "VD",
+          "CR"
+        ],
+        [
+          "C0",
+          "CR"
+        ],
+        [
+          "C0",
+          "CT"
+        ],
+        [
+          "CR",
+          "CT"
+        ]
+      ],
+      "controls": "A original; V0/VD old clear prompt; C0/CR/CT identical pose-C prompt with original/reviewed/automatic images",
+      "automatic": "Only PIL pixels and current question enter AutomaticLocator; no gold/paired answers/filenames/reviewed geometry",
+      "calculator": "Screen only, separate reviewed and automatic coordinate arithmetic; body not applicable",
+      "smoke_gate": "Inference exceptions stop dev; formatting failures retained; tool unavailable uses original image",
+      "selection": "same 4 train smoke and 64 exposed dev questions; no resume; no prompt tuning after freeze",
+      "scope": "Assisted v2 data; two human-corrected labels; no independent final, training or tool-accuracy gold claim"
+    },
+    "protocol_sha256": "a607e8a80639febb810fa909cc7309e9667527b3b26b7635bc9bf304496d6a6e",
+    "source_commit": "20d5fc3bd4bf1f8ecb5e91b8663e34a1c4da3ae6",
+    "provenance": {
+      "python": "3.10.21",
+      "packages": {
+        "torch": "2.5.1+cu121",
+        "torchvision": "0.20.1+cu121",
+        "transformers": "5.6.0.dev0",
+        "Pillow": "12.2.0",
+        "peft": "0.18.1",
+        "accelerate": "1.13.0",
+        "huggingface-hub": "1.10.1",
+        "tokenizers": "0.22.2",
+        "safetensors": "0.7.0",
+        "qwen-vl-utils": "0.0.14"
+      },
+      "created_utc": "2026-10-05T02:55:53Z",
+      "cuda_visible_devices": null,
+      "model_metadata_sha256": {
+        "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+        "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+      },
+      "weight_files": [
+        {
+          "name": "model.safetensors-00001-of-00002.safetensors",
+          "bytes": 5329398688,
+          "mtime_ns": 1791087615592432500
+        },
+        {
+          "name": "model.safetensors-00002-of-00002.safetensors",
+          "bytes": 3990429408,
+          "mtime_ns": 1791087186472816900
+        }
+      ],
+      "source_sha256": {
+        "__init__.py": "90a2aeacd26de016f384e16c73cbd71c79df06a97da051799c30bcd2cd81769a",
+        "adjudication.py": "bc821a84063c8d1ff732d555f7eb0a17bfd9424dc3d940ba7cd5323f6a8a6fe6",
+        "agent.py": "14a60034a4ca69e468d1e4c32788e2da48b9f508275e9986311893f1f6cc8220",
+        "annotation_ui.py": "617d2946f30db40c6801cf52dea75410a877c1bb02a67935c0cde815a80ff8f0",
+        "annotations.py": "b8bfbc47a29bf91681793dc9d393546697650f82a1c5798579f04c563746afbd",
+        "assisted.py": "55b5a72a31bad3df9c1bea3a46b04f6857fb77c004d7ab29e94e686b08e6e682",
+        "assisted_ui.py": "a4b5378186ce0287453555fc8b153b65d474c2e98ca2394ce1a54fe6f83effe2",
+        "cli.py": "a4685493ec1168b6083016c9b85c46599019182ea64cb2f93b20738b086b6453",
+        "data.py": "262b7b6dfe34cccc3a4c5b792e0dc52921095a92679dc6b3f7e925ed48efbea4",
+        "diagnostics.py": "d3426293e170bd8c3c0a21cb12ee6d8d5bcb67ad8ef7d594430d1240698f99f9",
+        "evaluate.py": "a528b070bdb892156892caf52c2f40892edbb299d6e227412ee9115abdf18013",
+        "fixed_tool_diagnostic.py": "8f10ee3601c1cddb4772be56215ebcdea1ab95e1bba56cde7ee8518a9625cf7f",
+        "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+        "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+        "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+        "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+        "model_download.py": "b54543c3a32b35c54edd25c785bae9628bf6553a5df232ce8bc79ccd1244e14c",
+        "model_paths.py": "15dfe76a057eee17aeae5c641f263897df7431ba59c3c033788afd97a641f2ed",
+        "overlay_cpu.py": "1c771007d74b46e81c5f51e6fdc7438266857a3a62f5808b9d32cd13e541bd07",
+        "overlay_diagnostic.py": "d8aa6c3e96fcb82a6e86835e0b1e69463f79a095d29c262d5b78cdefe95ce20c",
+        "overlay_report.py": "965c3a0990d75d245092f635778d0d694ca21ead5c5121790b8f8c637abceda1",
+        "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+        "paired_report.py": "e80d353612dd9469716514d86dbeb2f88356c9e95bbf91d342699a7cb602f74e",
+        "pose_cpu.py": "2a44011a12fcb70f3f50f5373ad4d7ba912069860bc7ae9e66bcb775b0e7feab",
+        "pose_diagnostic.py": "7619a0a17271ab4efc6e64178a04756881dcc7c72624d181b949fd72edd4fe54",
+        "pose_report.py": "8d0229e40013d998b87c094850c371b8f8673b600f0170328c7fc859270b12e2",
+        "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb",
+        "readiness.py": "9be25ceada0bcfd4736b331003843327d7d0073fade8cf56ceb9df53f7b6d5c6",
+        "relations.py": "5c00abd8bae3903e01197f23fde80ff0aa446ab3db85b3ccd3d25262a9e00d1a",
+        "semantics.py": "01275bd4e020d1a73fdbd76a7080d39c2bd3c588931b8ef429d34cd1bef72495",
+        "tools.py": "a5901cf224905c1c118adee1fada1349ec5ade630d038d5d5f8f4f5bd5771903",
+        "train.py": "87770a504b2dcdfe1a387a5d873e5015280ef942615dc320f7deccfc2fb03a93"
+      },
+      "weight_content_sha256_recorded": false
+    }
+  },
+  "raw_sha256": {
+    "smoke_A.jsonl": "46e67957f872f7edb9540f737d48f1cab0ac5b2a9b6a38a67a85c7b4662f38f3",
+    "smoke_V0.jsonl": "9ba31f68c13c77a66e9a93cacf98cfac90fe2468f9b83eaab51429af342728a6",
+    "smoke_VD.jsonl": "a6d6416ef2e2d7238fa2186143c1120ca31952cd9b0abd7ad5967127e37b8364",
+    "smoke_C0.jsonl": "54fb6221a0a571b7f4207e0f80a19975bb934bf708ac102c6b3c2b8ddb076ed0",
+    "smoke_CR.jsonl": "3d42b57e8598e7a993932d50d4014339017a3c9c5d211d30abd83dd3c307bd55",
+    "smoke_CT.jsonl": "35003b0204039c9156c361e7d01512d805bb129001cbd6d17f0e5c5d50275545",
+    "dev_A.jsonl": "e477f4693b8a02eb2caf16057ef1307ec6130e5aa6b5fa54729200552f7f409c",
+    "dev_V0.jsonl": "0000acb1cddc2a7793f4abd2d5e2d64b41b97cd4003c1f24e5aecfa16e712ed9",
+    "dev_VD.jsonl": "613d5c1a03ca569502425ec3f3c54503416bdb4caf9891ab0a47e3846003ea5e",
+    "dev_C0.jsonl": "40eb2873aa4e1c2f392142e99fbb0ad1fb78425d3e630266645aa6f844e87f02",
+    "dev_CR.jsonl": "0e4d042da98e2cb2b8075e35c9d8317db7da00bf8c08b2c195fc17199ea204c8",
+    "dev_CT.jsonl": "35bc0c9544a77d865eaf0de004c2a55450edf01bbda81caee769c5b800a9fd08"
+  },
+  "tools_sha256": "44998d0114c5240813353c9a054426e87e5ca557bba03f126a7d690afdce621a",
+  "published_tool_views": {
+    "mq_0218020651b6cdcc0051_body": "artifacts/tool_views/fixed_tool_v1/mq_0218020651b6cdcc0051_body_automatic.png",
+    "mq_0218020651b6cdcc0051_screen": "artifacts/tool_views/fixed_tool_v1/mq_0218020651b6cdcc0051_screen_automatic.png",
+    "mq_08d00f4650fb7dc5106c_body": "artifacts/tool_views/fixed_tool_v1/mq_08d00f4650fb7dc5106c_body_automatic.png",
+    "mq_08d00f4650fb7dc5106c_screen": "artifacts/tool_views/fixed_tool_v1/mq_08d00f4650fb7dc5106c_screen_automatic.png",
+    "mq_05206315ca35c2797159_body": "artifacts/tool_views/fixed_tool_v1/mq_05206315ca35c2797159_body_automatic.png",
+    "mq_05206315ca35c2797159_screen": "artifacts/tool_views/fixed_tool_v1/mq_05206315ca35c2797159_screen_automatic.png",
+    "mq_0fb38e76803865796ae8_body": "artifacts/tool_views/fixed_tool_v1/mq_0fb38e76803865796ae8_body_automatic.png",
+    "mq_0fb38e76803865796ae8_screen": "artifacts/tool_views/fixed_tool_v1/mq_0fb38e76803865796ae8_screen_automatic.png",
+    "mq_1ba32801a4abd75c80a3_body": "artifacts/tool_views/fixed_tool_v1/mq_1ba32801a4abd75c80a3_body_automatic.png",
+    "mq_1ba32801a4abd75c80a3_screen": "artifacts/tool_views/fixed_tool_v1/mq_1ba32801a4abd75c80a3_screen_automatic.png",
+    "mq_1c9714c8fbc162e0642c_body": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1353.jpg",
+    "mq_1c9714c8fbc162e0642c_screen": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1353.jpg",
+    "mq_1e062ee4a76852608df4_body": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb0648.jpg",
+    "mq_1e062ee4a76852608df4_screen": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb0648.jpg",
+    "mq_26812d2fb7e63d1c1a9b_body": "artifacts/tool_views/fixed_tool_v1/mq_26812d2fb7e63d1c1a9b_body_automatic.png",
+    "mq_26812d2fb7e63d1c1a9b_screen": "artifacts/tool_views/fixed_tool_v1/mq_26812d2fb7e63d1c1a9b_screen_automatic.png",
+    "mq_2871956011a44d7dd0c0_body": "artifacts/tool_views/fixed_tool_v1/mq_2871956011a44d7dd0c0_body_automatic.png",
+    "mq_2871956011a44d7dd0c0_screen": "artifacts/tool_views/fixed_tool_v1/mq_2871956011a44d7dd0c0_screen_automatic.png",
+    "mq_2a5539bc6ce89aeeade3_body": "artifacts/tool_views/fixed_tool_v1/mq_2a5539bc6ce89aeeade3_body_automatic.png",
+    "mq_2a5539bc6ce89aeeade3_screen": "artifacts/tool_views/fixed_tool_v1/mq_2a5539bc6ce89aeeade3_screen_automatic.png",
+    "mq_3497abc19be48249ef81_body": "artifacts/tool_views/fixed_tool_v1/mq_3497abc19be48249ef81_body_automatic.png",
+    "mq_3497abc19be48249ef81_screen": "artifacts/tool_views/fixed_tool_v1/mq_3497abc19be48249ef81_screen_automatic.png",
+    "mq_4369eff61e70c9b1e561_body": "artifacts/tool_views/fixed_tool_v1/mq_4369eff61e70c9b1e561_body_automatic.png",
+    "mq_4369eff61e70c9b1e561_screen": "artifacts/tool_views/fixed_tool_v1/mq_4369eff61e70c9b1e561_screen_automatic.png",
+    "mq_4be05c627366e12ed52e_body": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_upper_limb1822.jpg",
+    "mq_4be05c627366e12ed52e_screen": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_upper_limb1822.jpg",
+    "mq_54add6f1444e6ffcd1ee_body": "artifacts/tool_views/fixed_tool_v1/mq_54add6f1444e6ffcd1ee_body_automatic.png",
+    "mq_54add6f1444e6ffcd1ee_screen": "artifacts/tool_views/fixed_tool_v1/mq_54add6f1444e6ffcd1ee_screen_automatic.png",
+    "mq_5687c614bbb8c9262663_body": "artifacts/tool_views/fixed_tool_v1/mq_5687c614bbb8c9262663_body_automatic.png",
+    "mq_5687c614bbb8c9262663_screen": "artifacts/tool_views/fixed_tool_v1/mq_5687c614bbb8c9262663_screen_automatic.png",
+    "mq_631bdbd4232fcc2c4e53_body": "artifacts/tool_views/fixed_tool_v1/mq_631bdbd4232fcc2c4e53_body_automatic.png",
+    "mq_631bdbd4232fcc2c4e53_screen": "artifacts/tool_views/fixed_tool_v1/mq_631bdbd4232fcc2c4e53_screen_automatic.png",
+    "mq_67e497d7a21d4ef1c735_body": "artifacts/tool_views/fixed_tool_v1/mq_67e497d7a21d4ef1c735_body_automatic.png",
+    "mq_67e497d7a21d4ef1c735_screen": "artifacts/tool_views/fixed_tool_v1/mq_67e497d7a21d4ef1c735_screen_automatic.png",
+    "mq_7e07c2ec16f26a0dca67_body": "artifacts/tool_views/fixed_tool_v1/mq_7e07c2ec16f26a0dca67_body_automatic.png",
+    "mq_7e07c2ec16f26a0dca67_screen": "artifacts/tool_views/fixed_tool_v1/mq_7e07c2ec16f26a0dca67_screen_automatic.png",
+    "mq_8b44ab687d0a3d214377_body": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb0958.jpg",
+    "mq_8b44ab687d0a3d214377_screen": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb0958.jpg",
+    "mq_8b716e0e87ca73d6833f_body": "artifacts/tool_views/fixed_tool_v1/mq_8b716e0e87ca73d6833f_body_automatic.png",
+    "mq_8b716e0e87ca73d6833f_screen": "artifacts/tool_views/fixed_tool_v1/mq_8b716e0e87ca73d6833f_screen_automatic.png",
+    "mq_8d958a931e61675b42ac_body": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_upper_limb1057.jpg",
+    "mq_8d958a931e61675b42ac_screen": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_upper_limb1057.jpg",
+    "mq_8f7c71e0bab338660e3a_body": "artifacts/tool_views/fixed_tool_v1/mq_8f7c71e0bab338660e3a_body_automatic.png",
+    "mq_8f7c71e0bab338660e3a_screen": "artifacts/tool_views/fixed_tool_v1/mq_8f7c71e0bab338660e3a_screen_automatic.png",
+    "mq_935b89a9d856cc42fb70_body": "artifacts/tool_views/fixed_tool_v1/mq_935b89a9d856cc42fb70_body_automatic.png",
+    "mq_935b89a9d856cc42fb70_screen": "artifacts/tool_views/fixed_tool_v1/mq_935b89a9d856cc42fb70_screen_automatic.png",
+    "mq_9e1886f3c23584dddb55_body": "artifacts/tool_views/fixed_tool_v1/mq_9e1886f3c23584dddb55_body_automatic.png",
+    "mq_9e1886f3c23584dddb55_screen": "artifacts/tool_views/fixed_tool_v1/mq_9e1886f3c23584dddb55_screen_automatic.png",
+    "mq_a97c7dd86310199f737a_body": "artifacts/tool_views/fixed_tool_v1/mq_a97c7dd86310199f737a_body_automatic.png",
+    "mq_a97c7dd86310199f737a_screen": "artifacts/tool_views/fixed_tool_v1/mq_a97c7dd86310199f737a_screen_automatic.png",
+    "mq_bd830c4783e496766c93_body": "artifacts/tool_views/fixed_tool_v1/mq_bd830c4783e496766c93_body_automatic.png",
+    "mq_bd830c4783e496766c93_screen": "artifacts/tool_views/fixed_tool_v1/mq_bd830c4783e496766c93_screen_automatic.png",
+    "mq_be8004085ef3d22b6397_body": "artifacts/tool_views/fixed_tool_v1/mq_be8004085ef3d22b6397_body_automatic.png",
+    "mq_be8004085ef3d22b6397_screen": "artifacts/tool_views/fixed_tool_v1/mq_be8004085ef3d22b6397_screen_automatic.png",
+    "mq_bedcc2cdf2732e8eb62e_body": "artifacts/tool_views/fixed_tool_v1/mq_bedcc2cdf2732e8eb62e_body_automatic.png",
+    "mq_bedcc2cdf2732e8eb62e_screen": "artifacts/tool_views/fixed_tool_v1/mq_bedcc2cdf2732e8eb62e_screen_automatic.png",
+    "mq_bf4e9bf0831737df3996_body": "artifacts/tool_views/fixed_tool_v1/mq_bf4e9bf0831737df3996_body_automatic.png",
+    "mq_bf4e9bf0831737df3996_screen": "artifacts/tool_views/fixed_tool_v1/mq_bf4e9bf0831737df3996_screen_automatic.png",
+    "mq_cd66690dbc1494a908db_body": "artifacts/tool_views/fixed_tool_v1/mq_cd66690dbc1494a908db_body_automatic.png",
+    "mq_cd66690dbc1494a908db_screen": "artifacts/tool_views/fixed_tool_v1/mq_cd66690dbc1494a908db_screen_automatic.png",
+    "mq_cfcc5675778dca1ef0f7_body": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_upper_limb1014.jpg",
+    "mq_cfcc5675778dca1ef0f7_screen": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_upper_limb1014.jpg",
+    "mq_d5bcc0ce31140582a79b_body": "artifacts/tool_views/fixed_tool_v1/mq_d5bcc0ce31140582a79b_body_automatic.png",
+    "mq_d5bcc0ce31140582a79b_screen": "artifacts/tool_views/fixed_tool_v1/mq_d5bcc0ce31140582a79b_screen_automatic.png",
+    "mq_e3c8dee2a7846f4836b5_body": "artifacts/tool_views/fixed_tool_v1/mq_e3c8dee2a7846f4836b5_body_automatic.png",
+    "mq_e3c8dee2a7846f4836b5_screen": "artifacts/tool_views/fixed_tool_v1/mq_e3c8dee2a7846f4836b5_screen_automatic.png",
+    "mq_fd854a4da185b5bf9d12_body": "artifacts/tool_views/fixed_tool_v1/mq_fd854a4da185b5bf9d12_body_automatic.png",
+    "mq_fd854a4da185b5bf9d12_screen": "artifacts/tool_views/fixed_tool_v1/mq_fd854a4da185b5bf9d12_screen_automatic.png"
+  },
+  "full_run_in_git": false,
+  "images_in_git": false
+}
