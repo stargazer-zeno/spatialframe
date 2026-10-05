@@ -1,7 +1,7 @@
 """Download a pinned official model snapshot, recording resumable provenance.
 
 Usage: called by scripts/download_model.py (see --help); no model/GPU is loaded.
-Input: Hub revision and output directory. Output: snapshot and local manifest.
+Input: Hub repository (default Qwen3.5-4B), revision and output directory. Output: snapshot and local manifest.
 """
 import json
 from pathlib import Path
@@ -19,13 +19,13 @@ def _save(path, state):
     temporary.replace(path)
 
 
-def download_model(out=DEFAULT_MODEL_DIR, revision=None, api=None, downloader=None):
+def download_model(out=DEFAULT_MODEL_DIR, revision=None, api=None, downloader=None, repo_id=REPO_ID):
     """Pin once before downloading; reruns retain that commit and reuse Hub cache."""
     root = Path(out).expanduser()
     marker = root / MARKER
     if marker.exists():
         state = json.loads(marker.read_text())
-        if state['repo_id'] != REPO_ID:
+        if state['repo_id'] != repo_id:
             raise ValueError('output belongs to another model; use a new directory')
         if revision and revision not in (state['requested_revision'], state['resolved_revision']):
             raise ValueError('revision differs from recorded snapshot; use a new directory')
@@ -35,14 +35,14 @@ def download_model(out=DEFAULT_MODEL_DIR, revision=None, api=None, downloader=No
         if api is None:
             from huggingface_hub import HfApi
             api = HfApi()
-        info = api.model_info(REPO_ID, revision=revision or 'main')
+        info = api.model_info(repo_id, revision=revision or 'main')
         expected = [f.rfilename for f in info.siblings]
         if not info.sha or not expected:
             raise ValueError('Hub returned no immutable revision or file list')
         if any(Path(name).is_absolute() or '..' in Path(name).parts for name in expected):
             raise ValueError('unsafe snapshot filename')
         root.mkdir(parents=True, exist_ok=True)
-        state = {'repo_id': REPO_ID, 'requested_revision': revision or 'main',
+        state = {'repo_id': repo_id, 'requested_revision': revision or 'main',
                  'resolved_revision': info.sha, 'expected_files': expected, 'status': 'pending', 'files': []}
         _save(marker, state)
     if state['status'] == 'complete' and state['files'] and all(
@@ -55,7 +55,7 @@ def download_model(out=DEFAULT_MODEL_DIR, revision=None, api=None, downloader=No
         if downloader is None:
             from huggingface_hub import snapshot_download
             downloader = snapshot_download
-        downloader(repo_id=REPO_ID, revision=state['resolved_revision'], local_dir=str(root))
+        downloader(repo_id=repo_id, revision=state['resolved_revision'], local_dir=str(root))
         files = []
         for name in state['expected_files']:
             p = root / name

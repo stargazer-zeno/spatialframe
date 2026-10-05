@@ -2,6 +2,7 @@
 
 Usage: unittest discovery. Synthetic manifests test excluded pilot/near-duplicate
 sources, split/stratum quotas and deterministic reserves; pixels test flip hashes.
+Synthetic supervision records also test sample binding and pending provenance.
 """
 import unittest
 import importlib.util
@@ -65,8 +66,14 @@ class SupervisionTests(unittest.TestCase):
             path=root/'decisions.jsonl';write_jsonl(path,[])
             with patch.object(module,'ROOT',root),patch.object(module,'IMAGES',images),patch.object(module,'build_ui'):
                 with self.assertRaisesRegex(ValueError,'every row'):module.packet(run,path)
-                decision=dict(index=1,owner_box=[.1,.1,.9,.9],target_box=[.2,.2,.3,.3],identity='left',
+                decision=dict(index=1,sample_id='one',owner_box=[.1,.1,.9,.9],target_box=[.2,.2,.3,.3],identity='left',
                               pose_candidate=3,visibility='visible',owner_description='人物',target_description='举起的手')
+                write_jsonl(path,[dict(decision,sample_id='another-image')])
+                with self.assertRaisesRegex(ValueError,'sample mismatch'):module.packet(run,path)
+                self.assertFalse((root/'packet.jsonl').exists())
+                write_jsonl(path,[dict(decision,clear_keypoints=['misspelled_joint'])])
+                with self.assertRaisesRegex(ValueError,'unknown joint'):module.packet(run,path)
+                self.assertFalse((root/'packet.jsonl').exists())
                 write_jsonl(path,[decision]);summary=module.packet(run,path)
                 row=read_jsonl(root/'packet.jsonl')[0]
                 self.assertEqual(summary['human_reviewed'],0)

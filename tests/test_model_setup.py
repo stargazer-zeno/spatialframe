@@ -48,6 +48,17 @@ class ModelSetupTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'revision differs'):
             download_model(self.root, revision='different')
 
+    def test_alternate_repository_is_pinned_and_cannot_replace_default(self):
+        loader = Mock(side_effect=self.write_snapshot)
+        result = download_model(self.root, api=self.api, downloader=loader, repo_id='Qwen/Qwen3.5-9B')
+        self.assertEqual(result['repo_id'], 'Qwen/Qwen3.5-9B')
+        self.api.model_info.assert_called_once_with('Qwen/Qwen3.5-9B', revision='main')
+        self.assertEqual(loader.call_args.kwargs['repo_id'], 'Qwen/Qwen3.5-9B')
+        with self.assertRaisesRegex(ValueError, 'another model'):
+            download_model(self.root, api=self.api, downloader=loader)
+        download_model(self.root, api=self.api, downloader=loader, repo_id='Qwen/Qwen3.5-9B')
+        self.assertEqual(loader.call_count, 1)
+
     def test_collection_resolution_preserves_flat_model(self):
         child = self.root / 'Qwen3.5-4B'
         child.mkdir(parents=True)

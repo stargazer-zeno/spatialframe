@@ -3,7 +3,8 @@
 Usage: python scripts/annotation/supervise_expansion.py sheets|packet --run RUN.
 Reads frozen blind candidates and real predictions; sheets are generated views.
 Packet compilation requires one explicit visual decision for every candidate,
-retains machine provenance and leaves human confirmation pending for all records.
+checks both ordinal and sample identity, retains machine provenance and leaves
+human confirmation pending for all records.
 """
 import argparse
 import copy
@@ -54,10 +55,12 @@ def packet(run,decisions_path):
     if len(indexed)!=len(decisions) or set(indexed)!=set(range(1,len(rows)+1)):raise ValueError('explicit unique visual decisions required for every row')
     out=ROOT/'packet.jsonl'
     if out.exists():raise FileExistsError(out)
-    packet_id='expansion_v1_'+sha256(decisions_path)[:12]+'_'+sha256(Path(run)/'predictions.jsonl')[:12]
+    decisions_hash=sha256(decisions_path);predictions_hash=sha256(Path(run)/'predictions.jsonl')
+    packet_id='expansion_v1_'+decisions_hash[:12]+'_'+predictions_hash[:12]
     result=[]
     for i,base in enumerate(rows,1):
         d=indexed[i];r=copy.deepcopy(base);w,h=r['image_width'],r['image_height'];p=predictions[r['sample_id']]
+        if d.get('sample_id')!=r['sample_id']:raise ValueError(f'visual decision sample mismatch at {i}')
         def normalized_box(b):
             if b is None:return None
             values=[round(float(v)*(w if j%2==0 else h),2) for j,v in enumerate(b)]
@@ -71,7 +74,9 @@ def packet(run,decisions_path):
             if owner is None or iou(owner,pose['box'])<.25:raise ValueError(f'pose belongs to different owner at {i}')
         else:pose=None
         kp={k:(pose['keypoints'][k]['position'] if pose else None) for k in JOINTS}
-        for name in d.get('clear_keypoints',[]):kp[name]=None
+        for name in d.get('clear_keypoints',[]):
+            if name not in JOINTS:raise ValueError(f'unknown joint to clear at {i}: {name}')
+            kp[name]=None
         identity=d['identity']
         if identity not in ('left','right','unknown'):raise ValueError('invalid assistant side')
         upper=selected[r['sample_id']]['part']=='human_upper_limb';anchors=['left_shoulder','right_shoulder'] if upper else ['left_hip','right_hip']
@@ -85,7 +90,7 @@ def packet(run,decisions_path):
                  evidence_verified=False,human_review=None,review_history=[],pair_verified=False,anchor_keys=anchors,
                  pair_questions=dict(body=f'{od}的{td}属于其自身的左侧还是右侧？',screen=f'{od}的{td}中心位于该人物双'+('肩' if upper else '髋')+'中点的画面左侧还是画面右侧？'))
         r['machine']=dict(origin='real_tools_and_explicit_assistant_visual_review',reviewer_kind='machine',
-            tool_run=str(run),predictions_sha256=sha256(Path(run)/'predictions.jsonl'),visual_review_sha256=sha256(decisions_path),
+            tool_run=str(run),predictions_sha256=predictions_hash,visual_review_sha256=decisions_hash,
             visual_decision=d,pose_candidate=d.get('pose_candidate'),flags=flags,independent_human_evidence=False,
             initial_fields={k:copy.deepcopy(r[k]) for k in ['target_box','owner_box','keypoints','identity','visibility','answerable','target_description','owner_description']})
         result.append(r)

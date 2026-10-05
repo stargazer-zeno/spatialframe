@@ -1,0 +1,37 @@
+{
+  "checked_at_utc": "2026-10-05T05:54:44.808600+00:00",
+  "checked_records": 276,
+  "total_candidates": 440,
+  "visual_review_sha256": "3ac7c75bf29e71f0d1349e2ca1edd253a7b7e6233ac18d80c2a314c6948257bf",
+  "predictions_sha256": "13f895486443cc33ff9193e619b50988a635b889c8462896c28123b9916d1a77",
+  "checks": [
+    "continuous_unique_ordinals",
+    "sample_id_matches_blind_packet",
+    "valid_normalized_boxes",
+    "selected_pose_exists",
+    "owner_pose_iou_at_least_0.25",
+    "known_clear_joint_names"
+  ],
+  "identity_counts": {
+    "left": 112,
+    "right": 136,
+    "unknown": 28
+  },
+  "target_missing": 13,
+  "human_accepted": 0,
+  "evidence_verified": false,
+  "note": "Structural checks only; visual proposals remain machine-assisted and pending human review.",
+  "tested_source_sha256": {
+    "scripts/annotation/supervise_expansion.py": "140bed5557cb56cd1fdd0ab7311a7f6bbc65983718a7f3e897a57dba045ed8a9",
+    "scripts/download_model.py": "a13399509147b38f58db931fabf67b139ec77541876c20847a6fcabea262d7b6",
+    "src/mirrorframe/model_download.py": "9d415e448e0cf6b99b16d74e32786bbd544bc3c7fb56583eacda64bdefd93c3a",
+    "tests/test_expansion.py": "5a30b8b8e441cc7fb136c47ad88e996424f67b10139d83b7d48be4334743cb0f",
+    "tests/test_model_setup.py": "2ca53416a22e14181858c6eecbe106beffc026c4283efdadef5588ebce96bf3f"
+  },
+  "tests": {
+    "command": "conda run -n spatialframe python -m unittest discover -s tests -v",
+    "count": 71,
+    "result": "passed",
+    "log": "artifacts/expansion_v1/tests_20261005_checkpoint_276.log"
+  }
+}

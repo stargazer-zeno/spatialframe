@@ -38,7 +38,7 @@
 | [scripts/annotation/run_pose.py](../scripts/annotation/run_pose.py) | 真实姿态预标注 | 独立RTMLib环境运行--help；盲包→版本化工具运行 | 当前 |
 | [scripts/check_diagnostic_review.py](../scripts/check_diagnostic_review.py) | Chromium检查只读诊断页、全部原图、筛选与叠图 | python脚本--url 页面 --out 新JSON；需可选playwright/Chromium，不修改标注 | 当前 |
 | [scripts/check_readiness.py](../scripts/check_readiness.py) | 本机资源与已接收数据检查 | python scripts/check_readiness.py --help；stdout或新JSON报告 | 当前 |
-| [scripts/download_model.py](../scripts/download_model.py) | 官方Qwen3.5-4B固定版本下载入口 | python scripts/download_model.py --help；输出模型/manifest | 当前 |
+| [scripts/download_model.py](../scripts/download_model.py) | 固定版本Hub下载入口（默认Qwen3.5-4B，其他repo须指定独立输出目录） | python scripts/download_model.py --help；输出模型/manifest | 当前 |
 | [scripts/near_candidates.py](../scripts/near_candidates.py) | 近重复图片候选筛查 | python scripts/near_candidates.py --help；生成候选清单 | 当前 |
 | [src/mirrorframe/__init__.py](../src/mirrorframe/__init__.py) | Python包入口 | 供import mirrorframe；无CLI | 当前 |
 | [src/mirrorframe/agent.py](../src/mirrorframe/agent.py) | 类型化Agent和工具调用循环 | 由CLI调用；问题/图像→状态、观察和回答 | 当前 |
@@ -53,7 +53,7 @@
 | [src/mirrorframe/geometry.py](../src/mirrorframe/geometry.py) | 框、IoU与画面关系计算 | 数据/工具/评分模块调用；坐标→几何结果 | 当前 |
 | [src/mirrorframe/io.py](../src/mirrorframe/io.py) | JSON/JSONL、安全图像路径、SHA256 | 各模块调用；文件读写及校验 | 当前 |
 | [src/mirrorframe/model.py](../src/mirrorframe/model.py) | 本地HF推理与语义提示 | 由CLI/Agent调用；图像+提示→原始输出/成本 | 当前 |
-| [src/mirrorframe/model_download.py](../src/mirrorframe/model_download.py) | 锁定revision、缓存复用及下载状态 | 由download_model脚本调用；Hub→快照/manifest | 当前 |
+| [src/mirrorframe/model_download.py](../src/mirrorframe/model_download.py) | 按repo锁定revision、跨模型目录保护、缓存复用及下载状态 | 由download_model脚本调用；Hub→快照/manifest | 当前 |
 | [src/mirrorframe/model_paths.py](../src/mirrorframe/model_paths.py) | 统一模型路径与下载完成筛查 | 由CLI/train/readiness调用；参数/环境→模型路径，支持含Qwen3.5-4B子目录的集合目录 | 当前 |
 | [src/mirrorframe/provenance.py](../src/mirrorframe/provenance.py) | 源码、完整模型相关依赖及权重元数据快照 | 推理/训练运行调用；输出来源记录 | 当前 |
 | [src/mirrorframe/readiness.py](../src/mirrorframe/readiness.py) | 区分历史完成和本机就绪 | 由check_readiness脚本调用；文件/GPU→检查报告 | 当前 |
@@ -98,7 +98,7 @@
 
 | [src/mirrorframe/expansion.py](../src/mirrorframe/expansion.py) | 固定开发扩充抽样、全源图核验及近重复候选隔离 | python -m mirrorframe.expansion prepare --out NEW；旧manifest／原图／v2 IDs→无答案440候选、补充队列、指纹和协议，不变更原划分 | 当前 |
 | [scripts/annotation/preannotate_expansion.py](../scripts/annotation/preannotate_expansion.py) | 新候选真实DINO检测和RTMW关节预标注 | conda run -n spatialframe python脚本 --packet BLIND --out NEW_RUN；像素和当前题部位类别→候选框／关節／置信度，不读取旧答案；单空闲GPU＋CPU姿态 | 当前 |
-| [scripts/annotation/supervise_expansion.py](../scripts/annotation/supervise_expansion.py) | 真实候选图板与逐项助手决定编译器 | python脚本 sheets/packet --run RUN；盲候选＋实际pose＋全量visual_review→图板或pending审核包／页面，禁止缺失助手记录时生成全包 | 当前 |
+| [scripts/annotation/supervise_expansion.py](../scripts/annotation/supervise_expansion.py) | 真实候选图板与逐项助手决定编译器，绑定序号和sample_id并检查关节名 | python脚本 sheets/packet --run RUN；盲候选＋实际pose＋全量visual_review→图板或pending审核包／页面，禁止缺失助手记录时生成全包 | 当前 |
 | [tests/test_expansion.py](../tests/test_expansion.py) | 扩充抽样排除、来源去重、固定配额／备用及镜像指纹验证 | unittest discovery；合成manifest／图像→断言，无模型 | 当前 |
 
 ## 批量数据、生成产物与本机文件
@@ -114,7 +114,7 @@
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
 | `data/annotations/expansion_v1/` | expansion生成selection、blind_packet、reserve_queue、image_fingerprints、near_candidates及protocol/status；360 train＋80 dev候选；visual_review记录逐图助手检查，packet须在全量记录后生成；等待用户审核，不是已接受标签 | 当前扩充批次，紧凑记录Git保留，原始人工提交仅NAS |
-| `artifacts/expansion_v1/` | 新批次工具预检／执行索引、tool_predictions真实预测及tool_revision_audit版本差异，后续审核交接与检查记录；v1/v2保留，当前无后缀记录指向v3；完整run留在runs；生成器为preannotate_expansion | 当前未完成扩充阶段，紧凑证据Git保留 |
+| `artifacts/expansion_v1/` | 新批次工具预检／执行索引、tool_predictions真实预测及tool_revision_audit版本差异，visual_checkpoint结构检查及tests检查点日志、后续审核交接与检查记录；v1/v2保留，当前无后缀记录指向v3；完整run留在runs；生成器为preannotate_expansion | 当前未完成扩充阶段，紧凑证据Git保留 |
 | `data/annotations/assisted_reviewed_v2/` | adjudication生成pairs、manifest和accepted_adjudication；001将两例body答案left改right，几何不变，原v1完整保留 | 当前标签版本；Git保留，原始导出另存忽略的submissions |
 | `artifacts/pose_rescore_v2/` | adjudication从v2标签与11组原始输出复算metrics及rescore_index；不重新推理，不覆盖v1指标 | 当前重评分；Git保留 |
 | `artifacts/fixed_tool_v1/` | fixed_tool_diagnostic生成train_preflight、protocol、inputs与execution；fixed_tool_report生成results内紧凑真实输出、tools、指标、审计、报告与review页面；check_fixed_tool生成计数和浏览器核验；交付测试和manifest记录来源与校验和。完整run在忽略的runs，派生PNG在tool_views | 当前阶段，协议／紧凑证据Git保留，权重和完整run仅NAS／本机 |
