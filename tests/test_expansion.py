@@ -83,6 +83,8 @@ class PreannotationCategoryTests(unittest.TestCase):
         self.assertEqual(module.category('Which wrist wears a bracelet?'),'wrist')
         self.assertEqual(module.category('Which knee is on the ground?'),'knee')
         self.assertEqual(module.category('Which hand holds a racket?'),'hand')
+        self.assertEqual(module.category('Which foot is raised with knee bent?'),'foot')
+        self.assertEqual(module.category('Which hand is on his knee?'),'hand')
         with self.assertRaises(ValueError):module.category('Which ear wears a ring?')
 
 

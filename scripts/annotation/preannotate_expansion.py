@@ -10,6 +10,7 @@ import argparse
 import json
 import math
 import os
+import re
 from pathlib import Path
 import socket
 import subprocess
@@ -28,14 +29,12 @@ JOINTS=['left_shoulder','right_shoulder','left_elbow','right_elbow','left_wrist'
 
 
 def category(question):
-    q=question.lower()
-    if 'wrist' in q:return 'wrist'
-    if 'knee' in q:return 'knee'
-    if 'hand' in q:return 'hand'
-    if 'arm' in q:return 'arm'
-    if any(x in q for x in ('foot','feet','shoe','boot','skate')):return 'foot'
-    if 'leg' in q:return 'leg'
-    raise ValueError('unsupported limb category')
+    match=re.search(r'\b(wrists?|knees?|hands?|arms?|foot|feet|shoes?|boots?|skates?|legs?)\b',question.lower())
+    if not match:raise ValueError('unsupported limb category')
+    word=match.group(1)
+    if word in ('foot','feet') or word.startswith(('shoe','boot','skate')):return 'foot'
+    return word.rstrip('s')
+
 
 
 def main():
