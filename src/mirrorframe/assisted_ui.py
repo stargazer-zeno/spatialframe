@@ -1,17 +1,26 @@
-"""Separate review page; never reads or overwrites the blind annotation storage."""
+"""Build a separate review page from assisted packets and original image paths.
+
+Called by annotation packet generators; writes index.html with browser-local
+progress and JSONL export/import, never overwriting blind annotation storage.
+Set embed_images=True for a portable offline page containing original image bytes.
+"""
+import base64
 import json, os
+import mimetypes
 from pathlib import Path
 from .assisted import PROTOCOL
 from .io import read_jsonl, safe_image
 
-def build_ui(packet, images, output):
+def build_ui(packet, images, output, embed_images=False):
     rows=read_jsonl(packet)
     if not rows or any(r.get('protocol')!=PROTOCOL or set(r)&{'answer','options','semantic_answer'} for r in rows):raise ValueError('invalid assisted packet')
     ids=[r['sample_id'] for r in rows]
     if len(set(ids))!=len(ids) or len({r['packet_id'] for r in rows})!=1:raise ValueError('packet IDs invalid')
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
     payload={'rows':rows,'packet_id':rows[0]['packet_id'],'protocol':PROTOCOL,'views':{r['sample_id']:os.path.relpath(safe_image(images,r['image']),output.resolve()) for r in rows}}
-    (output/'index.html').write_text(TEMPLATE.replace('__PAYLOAD__',json.dumps(payload,ensure_ascii=False).replace('<','\\u003c')))
+    if embed_images:
+        payload['views']={r['sample_id']:'data:'+(mimetypes.guess_type(r['image'])[0] or 'application/octet-stream')+';base64,'+base64.b64encode(safe_image(images,r['image']).read_bytes()).decode('ascii') for r in rows}
+    (output/'index.html').write_text(TEMPLATE.replace('120张预标注审核',f'{len(rows)}张预标注审核').replace('__PAYLOAD__',json.dumps(payload,ensure_ascii=False).replace('<','\\u003c')))
     return {'page':str(output/'index.html'),'samples':len(rows),'protocol':PROTOCOL}
 
 TEMPLATE=r'''<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

@@ -29,7 +29,7 @@
 | [docs/progress.md](../docs/progress.md) | 唯一当前交接摘要、资源依赖、产物位置与下一动作 | 会话先读顶部；阶段完成或中途暂停均更新，详细证据链接run | 当前 |
 | [pyproject.toml](../pyproject.toml) | 包定义与依赖范围 | pip install -e .；生成可导入mirrorframe | 当前 |
 | [scripts/annotation/build_packet.py](../scripts/annotation/build_packet.py) | 合并机器候选与助手复核 | python脚本--help；工具运行→待人工审核包 | 当前 |
-| [scripts/annotation/check_browser.py](../scripts/annotation/check_browser.py) | 审核页浏览器交互验证 | 启动本地页面后运行；需要Playwright和浏览器依赖 | 当前 |
+| [scripts/annotation/check_browser.py](../scripts/annotation/check_browser.py) | 审核页浏览器交互验证 | --page URL --out JSON；隔离浏览器验证确认／保存／框点编辑／导出导入及全部图片，支持HTTP和离线页 | 当前 |
 | [scripts/annotation/download_grounding.py](../scripts/annotation/download_grounding.py) | 固定版本DINO权重下载 | python脚本--help；输出独立模型目录 | 当前 |
 | [scripts/annotation/render_review.py](../scripts/annotation/render_review.py) | 生成审核叠图联系表 | python脚本--help；审核包→图片，不新增证据 | 当前 |
 | [scripts/annotation/run_grounding.py](../scripts/annotation/run_grounding.py) | Grounding DINO候选框 | python脚本--help；图像→真实候选/失败记录 | 当前 |
@@ -45,7 +45,7 @@
 | [src/mirrorframe/annotation_ui.py](../src/mirrorframe/annotation_ui.py) | 原独立盲标页面生成 | 由CLI annotation-ui调用；盲包→HTML | 当前 |
 | [src/mirrorframe/annotations.py](../src/mirrorframe/annotations.py) | 独立标注校验、裁决与配对 | 由CLI/assisted调用；标注→校验和问题对 | 当前 |
 | [src/mirrorframe/assisted.py](../src/mirrorframe/assisted.py) | 辅助审核校验及配对导出 | python -m mirrorframe.assisted --help；机器包/审核→报告/派对 | 当前 |
-| [src/mirrorframe/assisted_ui.py](../src/mirrorframe/assisted_ui.py) | 辅助审核页面生成 | 由assisted ui调用；预填包→HTML | 当前 |
+| [src/mirrorframe/assisted_ui.py](../src/mirrorframe/assisted_ui.py) | 辅助审核页面生成 | 由assisted及扩充编译器调用；预填包＋原图→动态数量HTML，embed_images=True生成可离线自包含页 | 当前 |
 | [src/mirrorframe/cli.py](../src/mirrorframe/cli.py) | 数据/旧推理/评分命令入口 | python -m mirrorframe.cli --help；旧infer需要options | 当前 |
 | [src/mirrorframe/data.py](../src/mirrorframe/data.py) | 数据审计及分层试点抽样 | 由CLI audit/pilot调用；原数据→审计/试点 | 当前 |
 | [src/mirrorframe/diagnostics.py](../src/mirrorframe/diagnostics.py) | 运行成本与证据指标汇总 | 由评分调用；真实记录→诊断统计 | 当前 |
@@ -99,7 +99,8 @@
 | [src/mirrorframe/expansion.py](../src/mirrorframe/expansion.py) | 固定开发扩充抽样、全源图核验及近重复候选隔离 | python -m mirrorframe.expansion prepare --out NEW；旧manifest／原图／v2 IDs→无答案440候选、补充队列、指纹和协议，不变更原划分 | 当前 |
 | [scripts/annotation/preannotate_expansion.py](../scripts/annotation/preannotate_expansion.py) | 新候选真实DINO检测和RTMW关节预标注 | conda run -n spatialframe python脚本 --packet BLIND --out NEW_RUN；像素和当前题部位类别→候选框／关節／置信度，不读取旧答案；单空闲GPU＋CPU姿态 | 当前 |
 | [scripts/annotation/supervise_expansion.py](../scripts/annotation/supervise_expansion.py) | 真实候选图板与逐项助手决定编译器，绑定序号和sample_id并检查关节名 | python脚本 sheets/packet --run RUN；盲候选＋实际pose＋全量visual_review→图板或pending审核包／页面，禁止缺失助手记录时生成全包 | 当前 |
-| [tests/test_expansion.py](../tests/test_expansion.py) | 扩充抽样排除、来源去重、固定配额／备用及镜像指纹验证 | unittest discovery；合成manifest／图像→断言，无模型 | 当前 |
+| [scripts/annotation/supplement_expansion_pose.py](../scripts/annotation/supplement_expansion_pose.py) | 漏检人物的真实RTMW姿态补充 | --base-run RUN --out NEW_RUN；盲图像＋助手ROI→追加真实pose、原始置信度、图板和来源哈希；CPU4线程，不覆写原预测 | 当前 |
+| [tests/test_expansion.py](../tests/test_expansion.py) | 扩充抽样排除、来源去重、固定配额／备用及镜像指纹验证 | unittest discovery；合成manifest／图像→抽样与审核绑定、离线原像素嵌入断言，无模型 | 当前 |
 
 ## 批量数据、生成产物与本机文件
 
@@ -113,8 +114,8 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
-| `data/annotations/expansion_v1/` | expansion生成selection、blind_packet、reserve_queue、image_fingerprints、near_candidates及protocol/status；360 train＋80 dev候选；visual_review记录逐图助手检查，packet须在全量记录后生成；等待用户审核，不是已接受标签 | 当前扩充批次，紧凑记录Git保留，原始人工提交仅NAS |
-| `artifacts/expansion_v1/` | 新批次工具预检／执行索引、tool_predictions真实预测及tool_revision_audit版本差异，visual_checkpoint结构检查及tests检查点日志、后续审核交接与检查记录；v1/v2保留，当前无后缀记录指向v3；完整run留在runs；生成器为preannotate_expansion | 当前未完成扩充阶段，紧凑证据Git保留 |
+| `data/annotations/expansion_v1/` | expansion生成selection、blind_packet、reserve_queue、image_fingerprints、near_candidates及protocol/status；360 train＋80 dev候选；visual_review记录逐图助手检查，packet须在全量记录后生成；等待用户审核，不是已接受标签 | 当前440条pending审核包，紧凑记录Git保留，原始人工提交仅NAS |
+| `artifacts/expansion_v1/` | 新批次工具预检／执行索引、tool_predictions真实预测及tool_revision_audit版本差异，visual_checkpoint结构检查及tests检查点日志、后续审核交接与检查记录；v1/v2保留，当前无后缀记录指向v3；roi_*记录真实补充与派生预测、portable_review记录离线页哈希，browser_verification记录交互验收；完整run留在runs；生成器为preannotate_expansion／supplement_expansion_pose／supervise_expansion | 当前未完成扩充阶段，紧凑证据Git保留 |
 | `data/annotations/assisted_reviewed_v2/` | adjudication生成pairs、manifest和accepted_adjudication；001将两例body答案left改right，几何不变，原v1完整保留 | 当前标签版本；Git保留，原始导出另存忽略的submissions |
 | `artifacts/pose_rescore_v2/` | adjudication从v2标签与11组原始输出复算metrics及rescore_index；不重新推理，不覆盖v1指标 | 当前重评分；Git保留 |
 | `artifacts/fixed_tool_v1/` | fixed_tool_diagnostic生成train_preflight、protocol、inputs与execution；fixed_tool_report生成results内紧凑真实输出、tools、指标、审计、报告与review页面；check_fixed_tool生成计数和浏览器核验；交付测试和manifest记录来源与校验和。完整run在忽略的runs，派生PNG在tool_views | 当前阶段，协议／紧凑证据Git保留，权重和完整run仅NAS／本机 |
@@ -126,6 +127,7 @@
 | `artifacts/paired_diagnostic_v2/` | v2冻结protocol与失败smoke保留；data_validation/processor_check为数据/预处理检查，environment/browser_environment为实际依赖，model_manifest/readiness为下载脚本/就绪检查输出，download_transport记录官方SHA核验；v3沿用这些资源，evidence_verified=false | 本轮资源与失败证据，Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
+| `artifacts/annotation_expansion_v1/` | supervise_expansion调用assisted_ui生成440张审核HTML；packet及原图→仓库相对图片页面。离线内嵌版本在/root/nas/temp/expansion_review_20261005，由build_ui(embed_images=True)重建，身份见artifacts/expansion_v1/portable_review.json | 当前待人工审核；仓库HTML随Git，离线大文件仅NAS |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |
 | `artifacts/environment.json`、`verification.json`、`readiness.json` | 旧环境/测试/就绪快照；复查历史，不代表当前机器 | 历史证据，Git保留 |
 | `artifacts/runs/`、`artifacts/tool_views/` | 推理/训练/工具的完整真实运行记录与视图；新ID保存，不覆盖 | 本机保存、必要时单独迁移，Git忽略 |

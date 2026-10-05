@@ -53,6 +53,20 @@ class ExpansionTests(unittest.TestCase):
 
 
 class SupervisionTests(unittest.TestCase):
+    def test_portable_review_page_contains_original_pixels_and_pending_rows(self):
+        import base64
+        from mirrorframe.assisted import PROTOCOL
+        from mirrorframe.assisted_ui import build_ui
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);Image.new('RGB',(10,10)).save(root/'sample.png')
+            packet=root/'packet.jsonl'
+            write_jsonl(packet,[dict(sample_id='one',image='sample.png',packet_id='test',protocol=PROTOCOL,human_review=None)])
+            build_ui(packet,root,root/'portable',embed_images=True)
+            html=(root/'portable/index.html').read_text()
+            self.assertIn('1张预标注审核',html)
+            self.assertIn('data:image/png;base64,'+base64.b64encode((root/'sample.png').read_bytes()).decode(),html)
+            self.assertIn('"human_review": null',html)
+
     def test_machine_packet_requires_all_visual_decisions_and_remains_pending(self):
         spec=importlib.util.spec_from_file_location('supervise_expansion','scripts/annotation/supervise_expansion.py')
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
