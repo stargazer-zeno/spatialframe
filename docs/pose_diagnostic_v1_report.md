@@ -1,6 +1,6 @@
 # 关键点、骨架与输入组合开发对照
 
-用途：记录11组固定输入实验及结论。使用：结合冻结协议、原始输出、指标和只读输入页面复核。当前已按用户要求暂停：CPU31条smoke、dev 0条，不能把输入检查当模型实验结果。
+用途：记录11组固定输入实验及结论。使用：结合冻结协议、原始输出、指标和只读输入页面复核。2026-10-05已完成44条GPU smoke和704条dev，指标复算、56项测试与浏览器核验通过。旧CPU部分输出保留。
 
 冻结协议：[protocol](../artifacts/pose_diagnostic_v1/protocol.json)；输入清单：[inputs](../artifacts/pose_diagnostic_v1/inputs.json)。本轮源自用户核查VD仅两个匿名点的发现。
 
@@ -34,9 +34,66 @@ C/P/S/F/G/I共用完全相同文字输入，N/GN也共用相同文字。P/S和F/
 
 所有新增可用点标注关节类型：S肩、E肘、W腕、H髋、K膝、A踝。C到P同时增加节点与关节类型标识，因此只能将差异归于这组新增观察表达，不能声称单独测出了点数量的因果效应。数值融合增加文本长度；视觉预算和输出上限保持相同。
 
+## 2026-10-05 完整结果与解释
+
+[完整指标与预登记比较](../artifacts/pose_diagnostic_v1/results/report_zh.md) · [实际输入核验页](../artifacts/pose_diagnostic_v1/results/review.html) · [重评分核验](../artifacts/pose_diagnostic_v1/results_verification.json) · [运行索引与原始文件哈希](../artifacts/pose_diagnostic_v1/results/run_index.json)。
+
+本次匿名组最好的组合是 **C：目标框＋人物框＋原两个匿名点，配新统一图例**。单题38/64（59.375%）、配对11/32（34.375%）；配对与P/S/F并列。旧VD为37/64、9/32。C相对VD纠错6、致错5，净+1.5625pp，95%源图bootstrap区间[−7.8125,+10.9375]pp；配对净+6.25pp，区间[0,+15.625]pp。C和VD实际图片完全相同，差异来自提示／图例，不能归给更丰富姿态。
+
+|组|单题/64|body/32|screen/32|配对/32|格式失败|
+|---|---:|---:|---:|---:|---:|
+|A|34|15|19|9|0|
+|VD|37|13|24|9|1|
+|C|38|13|25|11|1|
+|P|36|13|23|11|4|
+|S|36|13|23|11|5|
+|F|36|13|23|11|3|
+|G|34|11|23|9|7|
+|N|22|10|12|4|16|
+|GN|34|13|21|10|8|
+|I（身份oracle）|31|11|20|8|7|
+|IN（身份oracle）|38|17|21|9|6|
+
+### 增加点、连线与融合的实际效果
+
+- **更多匿名关键点没有超过C。** C→P严格纠错0、致错2，均为screen；其中滑冰者一题只是多了JSON围栏，另一题的侧别内容确实改变。P→S和P→F总体持平但各有逐题交换，不能称答案相同。全身点F再加骨架G净少对2题，body从13降到11。
+- **数值融合并非普遍有效。** 原图加匿名坐标N只有22/64，并有16条格式失败；加骨架图GN升到34/64，相对N纠错16、致错4，净+18.75pp，区间[+6.25,+31.25]pp。但GN与G单题持平，body多对2题、screen少对2题；对旧VD仍净少对3题。
+- **身份标签需单独解释。** 仅在图上加L/R的I没有改善G：31对34，body均11/32。I再加命名数值IN达到38/64，body17/32（本轮严格评分最高），但配对仅9/32。I→IN纠错13、致错6，净+10.9375pp，区间[0,+21.875]pp；body净+6题。这只表明该表示在当前审核身份条件下更易被利用，不证明自动身份工具可靠，也不能将I→IN当作纯粹“左右身份有无”的效应。
+
+### 格式敏感性与成本
+
+704条dev共有58条格式失败，均按冻结规则计错；unknown和推理失败均0。补充分析只剥除精确外层JSON围栏，不改raw或主评分：A/VD/C/P/S/F/G/N/GN/I/IN内容正确数为34/38/39/38/38/37/37/31/35/36/41。C仍是匿名组单题最高，但补充配对F为12/32、C为11/32，说明配对排名对格式规则敏感；不能只看一个排名断言全局最优。I、IN补充body分别15/32、20/32，身份加数值的观察也不全由格式解释。
+
+所有组逐题视觉token相同，中位数234；C/P/S/F/G/I的输入token逐题一致，中位数603。N/GN为965.5，IN为1050；这是总输入token（含视觉），数值会增加文字成本。模型调用耗时中位数C约0.896秒、G约0.881秒、N约0.966秒、GN约0.965秒、IN约1.003秒；不是含自动工具的端到端耗时，渲染在推理前完成。完整p95、生成token和峰值显存见metrics。
+
+### 核验与可复算性
+
+运行 `artifacts/runs/20261005T011317Z_pengxingchen-91_pose_f9f9ddec`，主机pengxingchen-91，单GPU2，源码提交 `28e54ec41f63cbf1367beeed5fd5d602fff5256e`；冻结来源和快照逐项通过。44条smoke无失败，704条dev全部保存；模型固定revision与协议不变。A/VD共128条dev原始回答逐字复现九组旧结果。
+
+本轮命令（仓库根目录，Conda spatialframe）：
+
+```bash
+conda run -n spatialframe python -m mirrorframe.pose_diagnostic verify
+conda run --no-capture-output -n spatialframe python -m mirrorframe.pose_diagnostic run --wait-seconds 60
+conda run -n spatialframe python -m mirrorframe.pose_report --run artifacts/runs/20261005T011317Z_pengxingchen-91_pose_f9f9ddec --out artifacts/pose_diagnostic_v1/results
+conda run -n spatialframe python scripts/check_pose_diagnostic.py results
+LD_LIBRARY_PATH=/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux-gnu conda run -n spatialframe python scripts/check_pose_diagnostic.py browser
+conda run -n spatialframe python -m unittest discover -s tests -v
+```
+
+这些是实际执行记录；已有输出不覆盖，复验时可直接调用check脚本的results()/browser()只读函数，report用新目录。从紧凑结果复算可调用 `pose_report.calculate(select(read_jsonl(DATA),'dev'), {g: read_jsonl(results/f'dev_{g}.jsonl') for g in GROUPS})`，不需要完整run或重新推理。metrics复算、独立整数计数、紧凑raw与原run一致均通过；56项测试通过。Chromium实际解码448个图像元素（64题×7种图），body/screen筛选与只读页面通过；助手查看截图确认中文可读。
+
+助手另查看滑冰者G和双人网球场景I实际PNG：前者关节文字在小图中有拥挤，后者左右前缀与骨架可见。滑冰者screen在VD中回答right、C中left，P中则为带围栏的left；网球场景screen为VD right→C left。核查用于解释输入展示和原始输出，未重新审核标签或创造独立证据。完整记录见[本轮接管与验收](../artifacts/pose_diagnostic_v1/continuation_handoff.json)。
+
+### 下一阶段选择
+
+建议真实自动工具固定流程以C的两点观察和统一图例为主要候选，同时保留VD及同提示无观察基线，以分离提示与工具收益。当前不优先扩大到全身密集骨架；IN只保留为身体身份使用诊断。沿用实施计划的人工核查要求后，在训练划分实现真实目标定位、人物归属和肩/髋点工具，再冻结开发比较；不在本轮追加训练、扩标或动态策略实验。
+
+以上来自同一32对已暴露开发数据、单checkpoint与辅助审核来源，所有区间为未校正探索性比较，evidence_verified=false；不能主张独立泛化或稳定最优。
+
 ## 暂停与跨服务器续接
 
-2026-10-04用户要求暂停以节省等待开销。GPU等待与CPU推理均已停止，退出143；完整状态和31条CPU原始输出见[pause_handoff.json](../artifacts/pose_diagnostic_v1/pause_handoff.json)。无dev预测，不选胜出组、不作新准确率结论。
+本节保留2026-10-04历史暂停及跨服务器恢复方法；该阶段已于2026-10-05完成，不应再次自动重跑。2026-10-04用户要求暂停以节省等待开销。GPU等待与CPU推理均已停止，退出143；完整状态和31条CPU原始输出见[pause_handoff.json](../artifacts/pose_diagnostic_v1/pause_handoff.json)。无dev预测，不选胜出组、不作新准确率结论。
 
 已完成：11组冻结协议、204张确定性叠图、实际预处理检查、旧A/VD输入哈希一致、防侧别／gold泄漏测试、评分与核验页生成器；全套56项测试通过。未完成：完整44条smoke、704条dev、真实结果复算、浏览器结果页验收、结果分析。
 

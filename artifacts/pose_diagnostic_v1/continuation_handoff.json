@@ -1,0 +1,57 @@
+{
+  "utc": "2026-10-05T01:15:38.676595+00:00",
+  "host": "pengxingchen-91",
+  "nas_source": "//172.20.137.85/pengxingchen",
+  "repository": "/root/nas/spatialframe",
+  "source_commit": "28e54ec41f63cbf1367beeed5fd5d602fff5256e",
+  "run": "artifacts/runs/20261005T011317Z_pengxingchen-91_pose_f9f9ddec",
+  "python_pid": 181840,
+  "process_start_host_time": "2026-10-05 09:13:14 +0800",
+  "command": "conda run --no-capture-output -n spatialframe python -m mirrorframe.pose_diagnostic run --wait-seconds 60",
+  "dependency_check": "pip check passed; existing unchanged Conda environment reused",
+  "input_verification": {
+    "samples": 68,
+    "distinct_images": 238,
+    "protocol_sha256": "4b0644caa2ec3c2c41678c40a27601aaa58dfddc831446d2c1429ea80ef63ad1"
+  },
+  "model_check": "unchanged same-host weights; complete manifest equals frozen protocol; prior official file SHA256 verification reused",
+  "gpu_before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 23488, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 23508, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 21876, 100\n",
+  "gpu_uuid": "GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898",
+  "prior_run_policy": "preserve stopped GPU/CPU runs and 31 CPU smoke records; no mixing or resume",
+  "git_fetch": "failed: github.com Temporary failure in name resolution",
+  "tests": "delivery_tests.log: 56 tests passed",
+  "assistant_visual_review": [
+    {
+      "sample_id": "mq_05206315ca35c2797159_body",
+      "view": "G",
+      "observation": "Orange-trouser skater: target skate red box, subject blue box, anonymous connected joints visible; small image has overlapping joint labels."
+    },
+    {
+      "sample_id": "mq_0fb38e76803865796ae8_body",
+      "view": "I",
+      "observation": "Two tennis players: boxed subject has L-/R- joint labels and limb connections; target wrist box shown. Identity labels are reviewed oracle observations."
+    }
+  ],
+  "evidence_verified": false,
+  "status": "complete",
+  "exit_code": 0,
+  "smoke_records": 44,
+  "dev_records": 704,
+  "gpu_released": true,
+  "process_finished": true,
+  "verification": {
+    "tests": 56,
+    "metrics_recomputed": true,
+    "raw_compact_equal": true,
+    "browser_decoded_image_elements": 448,
+    "browser_cards": 64,
+    "filters_verified": true,
+    "screenshot_review": "Chinese text and original/overlay figures visible",
+    "compact_only_metrics_recomputed": true
+  },
+  "git_handoff": "incomplete: repeated fetch failed with github.com DNS resolution error; preserve local delivery commit and retry push when network recovers",
+  "documentation_checks": {
+    "local_links_and_anchors": 115,
+    "git_diff_check": "passed"
+  }
+}

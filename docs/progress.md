@@ -1,16 +1,18 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-04。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-05。
 
 ## 当前交接摘要
 
-- **文档阶段：跨服务器指南修订完成；实验状态：仍为用户暂停。** 本轮只更新规则、指南与入口，不启动推理、下载、训练或等待器。新服务器收到继续指令后，按[共享NAS／仅GitHub提示词](next_stage_server_guide.md#5-两种可复用的codex启动提示词)接管，继续未完成阶段；阶段完成时才进入下一已授权阶段。
-- 分支main，本轮文档修改基点ac656adf9b5c8f285eb545f7d90e33ba5f93581d，接手时工作区干净。实验实现检查点4053d623cedc29fa7bbd1b22b5e210ddbad43a05，实际推理源码以各run snapshot和冻结SHA为准。后续交接提交及远端核验以交付消息和Git引用为准，不将文档提交冒充实验源码。
-- 上一运行主机pengxingchen-91，仓库 `/root/nas/spatialframe`；这只是旧机位置，不是共享挂载已核验的证明。新机需确认NAS源、实际挂载和单一写入方。GPU等待及CPU备用均在上次用户暂停时停止；本轮未重启。
-- 十一组协议／输入与实现已完成，56项测试为上次代码交付结果；仅有31条CPU smoke，dev为0。完整run身份、已停止进程和紧凑原始输出见[pause_handoff](../artifacts/pose_diagnostic_v1/pause_handoff.json)。四组／九组历史实验已完成，不因换机器重做。
-- Git保存代码、原图、已接收问题对、冻结协议及紧凑结果。模型、完整runs、PNG、环境和私有原件不随Git；NAS可见性待目标机确认。模型可按固定revision下载，PNG可按字体／输入哈希重建；未知或未传输产物不能当作已备份。
-- 下一任务：收到继续指令后恢复本机环境和固定模型，按[姿态实验交接](pose_diagnostic_v1_report.md#暂停与跨服务器续接)处理冻结路径／manifest迁移，空闲单GPU启动新的44条smoke＋704条dev，再复算、核验页面并比较匿名／身份oracle结果。当前无resume，不拼接31条旧CPU输出。默认GPU累计等待≤60秒，不启动长CPU备用；资源不足则完成独立工作并交接。
-- 当前文档验收：本地链接及锚点、CLI帮助与源码行为、共享NAS／GitHub × 已完成／已暂停场景和diff检查；不重跑模型或全套测试。具体结果见本页末尾本轮记录。
+- **11组关键点／骨架对照阶段已完成（2026-10-05）。** 用户授权恢复后，单GPU完整完成44条smoke＋704条dev、重评分复算、页面核验和分析。[中文报告](pose_diagnostic_v1_report.md#2026-10-05-完整结果与解释)、[核验页](../artifacts/pose_diagnostic_v1/results/review.html)、[指标](../artifacts/pose_diagnostic_v1/results/metrics.json)。未训练、未扩标、未运行final。
+- 匿名最佳C：38/64（59.375%），配对11/32（与P/S/F并列）；旧VD为37/64、9/32。C与VD共图，差异来自提示。全身骨架G为34/64；身份oracle IN为38/64、body17/32、配对9/32，单列解释。58条dev格式失败严格计错，unknown／推理失败0；A/VD的128条回答逐字复现旧结果。仍为已暴露开发样本，evidence_verified=false。
+- main，实际推理源码提交 `28e54ec41f63cbf1367beeed5fd5d602fff5256e`，接管时工作区干净；本轮只新增结果／验收记录并更新文档，未改冻结推理源码。后续交付提交与远端验证不冒充推理来源。
+- 主机pengxingchen-91；NAS源 `//172.20.137.85/pengxingchen` 挂载 `/root/nas`，仓库 `/root/nas/spatialframe`。旧交接明确停止且无冲突迹象后单一写入接管。新run `artifacts/runs/20261005T011317Z_pengxingchen-91_pose_f9f9ddec`，Python PID181840（本机09:13:14启动），运行器正常退出0；GPU2已释放至1MiB，未停止他人进程，无本任务GPU等待器。旧只读HTTP服务PID85695仍监听127.0.0.1:8765。
+- 模型 `/root/nas/model/Qwen3.5-4B`，revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`，完整manifest与冻结协议相同，复用同机未变权重的既有官方SHA核验。协议SHA `4b0644caa2ec3c2c41678c40a27601aaa58dfddc831446d2c1429ea80ef63ad1`；输入数据SHA与源码见protocol，运行配置／逐文件raw哈希见results/run_index.json。
+- 验收：pip check、68题／238图输入verify通过；56项测试通过（delivery_tests.log）；指标及19项预登记比较／2000次源图bootstrap复算一致；独立整数计数与紧凑raw核对通过；浏览器448图像元素实际解码、64题、筛选及中文截图通过。命令和身份见[continuation_handoff](../artifacts/pose_diagnostic_v1/continuation_handoff.json)。
+- 资源：紧凑raw、metrics、HTML、报告与验收记录纳入本轮Git提交；完整runs、模型、Conda、204张派生PNG与截图仅NAS／本机。PNG可按冻结清单重建；模型可按固定revision下载。旧CPU31条部分smoke和暂停记录完整保留，未混入当前结果；缺少旧私有原件不阻塞本阶段。
+- GitHub交接未完成：接管及交付fetch均因github.com DNS解析失败，push连接亦受阻。本轮结果保留在NAS并提交本地main；网络恢复后执行 `git fetch origin`、审查分支关系、`git push origin main` 并用 `git ls-remote origin refs/heads/main` 核对SHA。最终尝试结果见交付消息，缓存origin/main不代表远端已核验。
+- 下一动作：用户核查当前报告与页面，沿用原计划人工确认要求后进入真实自动工具固定流程。候选以C的两点观察＋统一图例为主并保留VD及同提示无观察基线；先在train实现真实定位／归属／肩髋点及失败回退，再冻结dev比较，报告端到端效果与工具成本。本次一个阶段已完成，不自动追加下一阶段实验。
 
 以下历史日志中的章节编号、PID、绝对路径与“下一步”描述只代表当时状态；当前接管依据本摘要及新版指南，历史命令按对应实验报告查阅。
 
@@ -24,7 +26,7 @@
 
 - **此前已完成：九组提示／数值／真实框点叠图开发对照及最终分析。** 完整叠图VD为37/64（57.8125%），原基线A为34/64（53.125%）；同提示V0→VD纠错6、致错1，全部为screen，body逐题对错状态不变；格式敏感性检查显示1道body侧别内容退化。相对原基线配对正确仍9/32，区间不支持稳定优越性主张。[最终分析](overlay_diagnostic_v1_report.md)、[实际输入核验页](../artifacts/overlay_diagnostic_v1/results/review.html)、[指标](../artifacts/overlay_diagnostic_v1/results/metrics.json)。未训练、未扩标、未运行独立final。
 
-- **当前任务已按用户要求暂停，等待后续在其他服务器继续。** 11组关键点／骨架／图像数值组合协议与输入检查完成，全套56项测试通过；GPU等待与CPU备用进程均已停止。CPU仅完成31条smoke，dev为0，尚无新组准确率结论。[暂停交接与续接步骤](pose_diagnostic_v1_report.md#暂停与跨服务器续接)、[机器可读交接及部分原始输出](../artifacts/pose_diagnostic_v1/pause_handoff.json)。Agent工具选择思路已记入[实施计划](implementation_plan.md)。未经用户后续继续指令不自动重启。
+- **历史暂停任务现已完成，以下为2026-10-04暂停快照。** 11组关键点／骨架／图像数值组合协议与输入检查完成，全套56项测试通过；GPU等待与CPU备用进程均已停止。CPU仅完成31条smoke，dev为0，尚无新组准确率结论。[暂停交接与续接步骤](pose_diagnostic_v1_report.md#暂停与跨服务器续接)、[机器可读交接及部分原始输出](../artifacts/pose_diagnostic_v1/pause_handoff.json)。Agent工具选择思路已记入[实施计划](implementation_plan.md)。未经用户后续继续指令不自动重启。
 
 ## 资源与未完成事项
 
@@ -127,7 +129,7 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - GPU等待run：`artifacts/runs/20261004T124605Z_pengxingchen-91_pose_a78721da`；初检四卡均有他人显存占用，未占用或停止他人GPU进程。CPU备用：`artifacts/runs/20261004T125001Z_pengxingchen-91_pose_cpu_de9e211e`，16线程bfloat16、同冻结输入，登记于cpu_protocol.json。按先完成整套而非准确率选后端，部分记录保留且不混合。
 - 用户Agent工具选择思路已记录在实施计划：先固定输入筛选，再真实工具封装／轨迹SFT／成本约束动态策略；本轮不训练、不扩标。当前下一动作：等待完整run，复算11组、分离匿名与审核身份、生成核验页和分析；运行未完整不得标阶段完成。
 
-### 用户要求暂停（2026-10-04，当前交接状态）
+### 用户要求暂停（2026-10-04，历史状态，已于10-05完成）
 
 - 用户明确要求避免持续等待的token开销，暂停实验并保留新服务器续接资料；任务未完成，不再等待GPU或继续CPU。
 - 本任务GPU等待PID139177与CPU推理PID142903均按命令行核验身份后TERM退出143，确认进程消失；未动其他进程。两份execution与完整run状态均标记paused_by_user。
