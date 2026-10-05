@@ -4,19 +4,14 @@
 
 ## 当前交接摘要
 
-- **人工裁定入口已就绪（2026-10-05），待用户提交。** [两例可编辑裁定表](../artifacts/pose_adjudication_v1/index.html)，服务器地址 `http://127.0.0.1:8765/artifacts/pose_adjudication_v1/index.html`，原图内嵌可离线打开。填写审核人、身体侧别、目标/关节点处理与理由，确认后导出JSON或复制完整摘要交回；可点击改点、拖动改框，未决冲突不会自动视为解决。未收到人工裁定，未改变原标签。
-- 本次入口工作基点main `d564010ea2728f4b34036dc7e063ca627838a39c`，同主机NAS，干净接管；新增生成器、浏览器验收脚本与pose_adjudication_v1产物，更新索引和报告。页面沿用既有127.0.0.1:8765服务，无新增计算/GPU等待。离线导出及坐标编辑等浏览器验收通过；全套测试见该目录tests.log。合成验收下载仅临时目录，不冒充用户提交。
-- **结果核查已完成，发现两处身份一致性冲突待人工裁定（2026-10-05）。** 助手查看全部32张dev原图及I叠图；原始计数与32道screen坐标检查通过。长曲棍球白衣球员、打电话男子两例body=left但目标框内为right_ankle，不能把I/IN当正确身份上界。[核查结论](pose_diagnostic_v1_report.md#2026-10-05-结果核查计分通过身份一致性待裁定)、[冲突置顶复核页](../artifacts/pose_review_v1/review.html)、[逐图记录](../artifacts/pose_review_v1/visual_review.json)。未修改gold或输入，human_review_completed=false。
-- **11组关键点／骨架对照阶段已完成（2026-10-05）。** 用户授权恢复后，单GPU完整完成44条smoke＋704条dev、重评分复算、页面核验和分析。[中文报告](pose_diagnostic_v1_report.md#2026-10-05-完整结果与解释)、[核验页](../artifacts/pose_diagnostic_v1/results/review.html)、[指标](../artifacts/pose_diagnostic_v1/results/metrics.json)。未训练、未扩标、未运行final。
-- 匿名最佳C：38/64（59.375%），配对11/32（与P/S/F并列）；旧VD为37/64、9/32。C与VD共图，差异来自提示。全身骨架G为34/64；身份oracle IN为38/64、body17/32、配对9/32，单列解释。58条dev格式失败严格计错，unknown／推理失败0；A/VD的128条回答逐字复现旧结果。仍为已暴露开发样本，evidence_verified=false。
-- 本轮复核来源为main `bd28cb89cf596a641fc078ed73e0028935ae16c5`，同主机／NAS，接管工作区干净。新增scripts/review_pose_results.py及pose_review_v1复核产物，更新报告／计划／索引；无推理、下载或GPU等待进程。复核脚本真实运行与只读页面128图像元素／32源图检查通过，全套56项测试通过；原pose_diagnostic_v1的39个产物SHA未变。
-- main，实际推理源码提交 `28e54ec41f63cbf1367beeed5fd5d602fff5256e`，接管时工作区干净；推理阶段只新增结果／验收记录并更新文档，本轮复核也未改冻结推理源码。后续交付提交与远端验证不冒充推理来源。
-- 主机pengxingchen-91；NAS源 `//172.20.137.85/pengxingchen` 挂载 `/root/nas`，仓库 `/root/nas/spatialframe`。旧交接明确停止且无冲突迹象后单一写入接管。新run `artifacts/runs/20261005T011317Z_pengxingchen-91_pose_f9f9ddec`，Python PID181840（本机09:13:14启动），运行器正常退出0；GPU2已释放至1MiB，未停止他人进程，无本任务GPU等待器。旧只读HTTP服务PID85695仍监听127.0.0.1:8765。
-- 模型 `/root/nas/model/Qwen3.5-4B`，revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`，完整manifest与冻结协议相同，复用同机未变权重的既有官方SHA核验。协议SHA `4b0644caa2ec3c2c41678c40a27601aaa58dfddc831446d2c1429ea80ef63ad1`；输入数据SHA与源码见protocol，运行配置／逐文件raw哈希见results/run_index.json。
-- 验收：pip check、68题／238图输入verify通过；56项测试通过（delivery_tests.log）；指标及19项预登记比较／2000次源图bootstrap复算一致；独立整数计数与紧凑raw核对通过；浏览器448图像元素实际解码、64题、筛选及中文截图通过。命令和身份见[continuation_handoff](../artifacts/pose_diagnostic_v1/continuation_handoff.json)。
-- 资源：紧凑raw、metrics、HTML、报告与验收记录纳入本轮Git提交；完整runs、模型、Conda、204张派生PNG与截图仅NAS／本机。PNG可按冻结清单重建；模型可按固定revision下载。旧CPU31条部分smoke和暂停记录完整保留，未混入当前结果；缺少旧私有原件不阻塞本阶段。
-- GitHub交接未完成：接管及交付fetch均因github.com DNS解析失败，push连接亦受阻。本轮结果保留在NAS并提交本地main；网络恢复后执行 `git fetch origin`、审查分支关系、`git push origin main` 并用 `git ls-remote origin refs/heads/main` 核对SHA。最终尝试结果见交付消息，缓存origin/main不代表远端已核验。
-- 下一动作：用户使用新裁定表提交两例body标签、踝点身份/位置或目标描述的裁定JSON（或完整复制摘要），另复核水球遮挡提示；这是实施计划原有的人工核查要求。助手观察不能自动替代用户确认。若修正，在新的审核派生版本保存，按是否改变输入决定只重评分或新协议推理，保留v1。随后进入真实工具固定流程，C仅为现有版本候选。本轮结果核查已交付，不以存在问题为由重跑实验。
+- **2026-10-05用户人工裁定已接收，正在推进真实自动工具固定流程。** 用户导出 `/root/nas/temp/pose_adjudication_2026-10-05T02-26-00-190Z.json` 校验packet/data/image绑定、确认状态及原几何均通过；001将长曲棍球白衣球员和打电话男子两例body从left改right，框点保持。新版本 `data/annotations/assisted_reviewed_v2` 保留原human_review并追加adjudication；仍evidence_verified=false。原始导出另存忽略的submissions，紧凑接受记录随Git。
+- 历史11组未重新推理；184题全部提示／图像几何不变检查通过。v2重评分见 `artifacts/pose_rescore_v2`：A36/64、VD39/64、C40/64，配对9/10/12；C仍为匿名主要候选。原v1数据／协议／输出／指标完整保留，提升不能归为模型学习。
+- 当前阶段 `fixed_tool_v1`：A、V0、VD、C0（C提示原图）、CR（C提示审核叠图）、CT（C提示自动叠图）；24条训练smoke＋384条dev。CT只给真实工具图，无身份标签；失败按冻结规则回退原图。另报告screen审核／自动坐标计算器，不用于body。
+- 接管main源码基点 `69c181e11166ebbcb2cd9c7ea7e2892aac3faecf`，同主机pengxingchen-91，NAS `//172.20.137.85/pengxingchen`→`/root/nas`，接管工作区干净、无旧推理任务。当前代码／协议检查点由后续Git提交记录，实际run保留完整源码snapshot。
+- 工具：Grounding DINO tiny固定revision `a2bb814dd30d776dcf7e30523b00659f4f141c71` 下载至 `/root/nas/model/grounding-dino-tiny-a2bb814d`；RTMW为RTMLib balanced的20231122 256×192 ONNX，官方URL和SHA见protocol.pose_manifest及 `/root/nas/model/rtmw_pose_manifest.json`。调用CPU真实模型，不读取原审核框点、旧机器预标注或配对题。4条训练工具预检均产生完整观察；这不证明定位正确，不在dev后调阈值。
+- 环境：沿用Conda spatialframe。旧清单onnxruntime1.30.0在当前Python索引不可安装，改为1.23.2；rtmlib0.0.16，opencv三个发行包统一4.12.0.88，最后安装headless解决libGL缺失。pip check通过；完整版本冻结在新协议。主Qwen3.5-4B固定revision与旧实验一致，未重下。工具权重首次SHA已核验，不冒充旧标注工具环境逐字复现。
+- 7项新增相关测试通过；完整测试与最终复算／浏览器验收将在阶段交付完成。当前尚无新dev结论，不把工程预检当自动工具有效性结果。GitHub fetch仍因DNS失败，网络恢复后需补推并核对SHA。
+- 下一动作：冻结配置后新run执行CPU工具与单空闲GPU回答，复算六组、screen坐标诊断、失败／覆盖率、真实工具成本及实际输入页面；完成后更新本摘要、报告及索引并提交推送。当前不扩标、不训练，不启动动态策略或final。
 
 
 以下历史日志中的章节编号、PID、绝对路径与“下一步”描述只代表当时状态；当前接管依据本摘要及新版指南，历史命令按对应实验报告查阅。

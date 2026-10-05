@@ -11,6 +11,7 @@
 | [README.md](../README.md) | 项目入口和两种跨服务器续接提示词导航 | 人工/Codex先接管，再按当前进度恢复环境和执行 | 当前 |
 | [configs/annotation-tools-tested.txt](../configs/annotation-tools-tested.txt) | RTMLib标注工具依赖快照 | 仅重跑标注工具时用于隔离环境 | 当前 |
 | [configs/conda-environment.yml](../configs/conda-environment.yml) | Python 3.10 Conda基础环境 | conda env create -f；输出spatialframe环境 | 当前 |
+| [configs/fixed-tool-environment.txt](../configs/fixed-tool-environment.txt) | 当前真实工具CPU依赖版本 | Conda spatialframe内按记录安装，headless最后安装；完整实际版本见fixed_tool_v1协议 | 当前 |
 | [configs/environment-tested.txt](../configs/environment-tested.txt) | 模型依赖版本快照（含处理器所需torchvision） | 先装CUDA PyTorch再pip -r；供环境复现 | 当前 |
 | [configs/protocol_v1.json](../configs/protocol_v1.json) | 实验种子、预算与研究门槛 | 实验配置参考；当前诊断不等待未来门槛 | 当前 |
 | [docs/annotation_protocol.md](../docs/annotation_protocol.md) | 独立标注与辅助审核规范 | 标注/审核及来源判断时使用 | 当前 |
@@ -79,6 +80,10 @@
 
 | [src/mirrorframe/overlay_cpu.py](../src/mirrorframe/overlay_cpu.py) | 同冻结九组输入、同权重/bfloat16/预算的独立CPU备用完整对照 | python -m mirrorframe.overlay_cpu；cpu_protocol与原协议→独立CPU运行及execution_cpu；不与GPU混合预测 | 当前 |
 
+| [src/mirrorframe/adjudication.py](../src/mirrorframe/adjudication.py) | 来源绑定的纯标签裁定接收及历史输出重评分 | python -m mirrorframe.adjudication --submission JSON --out NEW_DATA --results NEW_RESULTS；人工导出与v1→v2数据和指标，输入变化拒绝沿用旧预测 | 当前 |
+| [src/mirrorframe/fixed_tools.py](../src/mirrorframe/fixed_tools.py) | 真实DINO人物/目标定位及RTMW匿名锚点 | fixed_tool_diagnostic调用AutomaticLocator(PIL图像,当前问题)；固定词表/阈值→实际候选、置信度、失败与耗时，不读取审核几何 | 当前 |
+| [src/mirrorframe/fixed_tool_diagnostic.py](../src/mirrorframe/fixed_tool_diagnostic.py) | 六组真实工具固定流程开发对照 | python -m mirrorframe.fixed_tool_diagnostic preflight/prepare/verify/run；v2、固定模型→训练预检、冻结协议、无答案输入、新run及逐题失败回退 | 当前 |
+| [tests/test_fixed_tools.py](../tests/test_fixed_tools.py) | 人工裁定来源拒绝、输入隔离、候选歧义及失败计数测试 | unittest discovery；合成候选及已接收导出→断言，无真实GPU | 当前 |
 | [src/mirrorframe/pose_diagnostic.py](../src/mirrorframe/pose_diagnostic.py) | 11组关键点密度、连线、身份oracle与图像数值融合固定对照 | python -m mirrorframe.pose_diagnostic prepare/verify/run/rebuild-views；审核数据和模型→冻结协议、实际PNG与完整run | 当前 |
 | [src/mirrorframe/pose_cpu.py](../src/mirrorframe/pose_cpu.py) | 16线程CPU独立备用运行，冻结相同11组输入及模型参数 | python -m mirrorframe.pose_cpu；cpu_protocol和主协议→独立完整或保留部分run，不混合GPU结果 | 当前 |
 | [src/mirrorframe/pose_report.py](../src/mirrorframe/pose_report.py) | 输入/源码核验、严格重评分、单题配对转移、格式敏感性与实际图像核验页 | python -m mirrorframe.pose_report --run RUN --out NEW；完整run和独立读取gold→紧凑输出、指标、报告、HTML | 当前 |
@@ -100,6 +105,9 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
+| `data/annotations/assisted_reviewed_v2/` | adjudication生成pairs、manifest和accepted_adjudication；001将两例body答案left改right，几何不变，原v1完整保留 | 当前标签版本；Git保留，原始导出另存忽略的submissions |
+| `artifacts/pose_rescore_v2/` | adjudication从v2标签与11组原始输出复算metrics及rescore_index；不重新推理，不覆盖v1指标 | 当前重评分；Git保留 |
+| `artifacts/fixed_tool_v1/` | fixed_tool_diagnostic生成train_preflight、protocol、inputs与execution；记录固定DINO/RTMW来源、环境及无答案请求；完整run在忽略的runs，派生PNG在tool_views | 当前阶段，协议／紧凑证据Git保留，权重和完整run仅NAS／本机 |
 | `artifacts/pose_adjudication_v1/` | build_pose_adjudication从两例冲突与原图生成自包含index.html和manifest；check_pose_adjudication生成browser_verification，tests.log为交付全套测试。人工裁定由浏览器下载或复制交回，不自动写入本目录或原始数据 | 当前裁定入口；HTML可离线使用，Git保留；尚未收到人工裁定 |
 | `artifacts/pose_review_v1/` | review_pose_results生成audit.json与review.html；visual_review.json记录助手查看全部32张源图和I叠图的非独立观察，browser_verification/tests记录验收，manifest记录哈希和交接；输入为pose_diagnostic_v1与已接收数据，输出复核证据、不产生新gold。截图位于忽略的artifacts/tool_views/pose_review_v1，由Playwright按sample_id排序、每页4例A/I实际图像渲染 | 当前复核，Git保留紧凑记录；截图仅NAS，可从原图／叠图重新渲染 |
 | `artifacts/pose_diagnostic_v1/` | pose_diagnostic生成11组protocol、inputs、execution；PNG由rebuild-views按哈希重建。pose_report生成results原始紧凑输出、metrics、audit、run_index、中文报告及review；check_pose_diagnostic生成inputs/results/browser_verification；cpu_protocol与execution_cpu登记独立CPU备用及先完成整套选择规则；pause_handoff保存用户暂停状态、两run来源/哈希和31条CPU部分smoke原始输出，未完成dev；continuation_handoff记录本次NAS接管、运行身份、检查与助手视觉核查；delivery_tests.log保存本次56项测试；测试记录与最终artifact_manifest随交付保留 | 已完成开发对照，紧凑产物Git保留；PNG/完整runs仅NAS／本机 |
