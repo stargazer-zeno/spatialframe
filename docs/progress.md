@@ -4,6 +4,10 @@
 
 ## 当前交接摘要
 
+- **2026-10-05第3阶段正在执行，尚未完成：** 同机同NAS、main干净接管 `71988328a8f24e808aee85d35774f88d1234a57d`，git fetch成功。已核验全部5470张源图SHA／尺寸，dHash≤8（含镜像）得到27条候选边，44端点仅从新增抽样隔离；不宣称是真重复、不改旧数据。`data/annotations/expansion_v1`固定360 train＋80 dev候选和补充队列，排除全部旧120张试点及来源组；目标仍有效320/80，既有92对保留。4项抽样测试通过，4条训练预检真实DINO＋RTMW完成，待全批预标注、助手监督、用户审核及最终扩充评估。
+- 本批 `artifacts/expansion_v1/preflight.json`记录预检来源和实际模型环境；自动工具用既有DINO/RTMW固定权重，DINO单GPU、RTMW CPU。当前新增接受标签为0，不得将候选当已审核数据；尚无新增dev评价。以下为上一阶段已完成记录。
+
+
 - **2026-10-05：人工裁定接收及下一阶段真实自动工具固定流程已完成。** 用户001导出两例body均left→right、框点保持，接收为 `data/annotations/assisted_reviewed_v2`；原v1保留，追加裁定来源，仍evidence_verified=false。原始提交SHA `34dfcfb94d7740bb5d06b0e2b189f436f74a55c4cf164ec1b504721a025e9c07`，归档路径见v2 manifest，紧凑接受记录随Git。
 - 旧11组仅重评分，无重新推理；184题输入无变化。v2的A36/64、VD39/64、C40/64，配对9/10/12，见 `artifacts/pose_rescore_v2`。标签修正分数变化不是模型学习收益。
 - **当前结果：A/V0/VD/C0/CR/CT依次36/34/39/37/40/34题正确（各64题），配对9/7/10/9/12/10（各32对）。** 同提示自动CT低于原图C0和审核框点CR，本轮无总体增益；C0→CT纠错3、致错6。自动工具完整观察52/64，12题回退（歧义10、无检测2），可用率不能冒充定位准确率。screen审核／自动坐标计算器32/32、19/32，body不适用。详细[中文报告](fixed_tool_v1_report.md)、[只读核验页](../artifacts/fixed_tool_v1/results/review.html)。

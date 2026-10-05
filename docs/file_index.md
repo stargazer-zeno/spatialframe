@@ -96,6 +96,10 @@
 | [docs/fixed_tool_v1_report.md](fixed_tool_v1_report.md) | v2人工裁定与真实自动工具六组诊断解释、成本失败和交接 | 阅读并核对冻结协议／紧凑原始输出；辅助来源开发结果，不作独立final | 当前 |
 | [docs/pose_diagnostic_v1_report.md](pose_diagnostic_v1_report.md) | 当前关键点与骨架实验状态、实际结果和解释 | 阅读并核对协议与原始记录；不将身份oracle当自动工具收益 | 当前 |
 
+| [src/mirrorframe/expansion.py](../src/mirrorframe/expansion.py) | 固定开发扩充抽样、全源图核验及近重复候选隔离 | python -m mirrorframe.expansion prepare --out NEW；旧manifest／原图／v2 IDs→无答案440候选、补充队列、指纹和协议，不变更原划分 | 当前 |
+| [scripts/annotation/preannotate_expansion.py](../scripts/annotation/preannotate_expansion.py) | 新候选真实DINO检测和RTMW关节预标注 | conda run -n spatialframe python脚本 --packet BLIND --out NEW_RUN；像素和当前题部位类别→候选框／关節／置信度，不读取旧答案；单空闲GPU＋CPU姿态 | 当前 |
+| [tests/test_expansion.py](../tests/test_expansion.py) | 扩充抽样排除、来源去重、固定配额／备用及镜像指纹验证 | unittest discovery；合成manifest／图像→断言，无模型 | 当前 |
+
 ## 批量数据、生成产物与本机文件
 
 | 路径 | 作用、生成方式与使用方法 | 状态／同步方式 |
@@ -108,6 +112,8 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
+| `data/annotations/expansion_v1/` | expansion生成selection、blind_packet、reserve_queue、image_fingerprints、near_candidates及protocol/status；360 train＋80 dev候选；等待自动预标注、助手监督和用户审核，不是已接受标签 | 当前扩充批次，紧凑记录Git保留，原始人工提交仅NAS |
+| `artifacts/expansion_v1/` | 新批次工具预检／执行索引、后续审核交接与检查记录；完整run留在runs；预检源为preannotate_expansion | 当前未完成扩充阶段，紧凑证据Git保留 |
 | `data/annotations/assisted_reviewed_v2/` | adjudication生成pairs、manifest和accepted_adjudication；001将两例body答案left改right，几何不变，原v1完整保留 | 当前标签版本；Git保留，原始导出另存忽略的submissions |
 | `artifacts/pose_rescore_v2/` | adjudication从v2标签与11组原始输出复算metrics及rescore_index；不重新推理，不覆盖v1指标 | 当前重评分；Git保留 |
 | `artifacts/fixed_tool_v1/` | fixed_tool_diagnostic生成train_preflight、protocol、inputs与execution；fixed_tool_report生成results内紧凑真实输出、tools、指标、审计、报告与review页面；check_fixed_tool生成计数和浏览器核验；交付测试和manifest记录来源与校验和。完整run在忽略的runs，派生PNG在tool_views | 当前阶段，协议／紧凑证据Git保留，权重和完整run仅NAS／本机 |

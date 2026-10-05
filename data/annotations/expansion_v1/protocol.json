@@ -1,0 +1,46 @@
+{
+  "stage": "development_expansion_v1",
+  "seed": 20261005,
+  "source_manifest": "artifacts/audit/manifest.jsonl",
+  "source_manifest_sha256": "5d925645b976f6564465cf2340991eea4f09bcbeb58b167a44809c9a8c40a9cc",
+  "accepted_parent": "data/annotations/assisted_reviewed_v2/pairs.jsonl",
+  "accepted_parent_sha256": "bf966285bf12fe1152788682b58f4edf9f11308584a100efbcd2b49db30bac41",
+  "pilot_selection_sha256": "f215dcac73a8de6f436e565b3372ae69caa005923a61f48c07ba13933eb5f794",
+  "question_source_sha256": "c13355727d5599fc5a90f755d87cb535e6c4dc14ffaaa6f6fb4cb1e6f4c201cc",
+  "target_valid_sources": {
+    "train": 320,
+    "dev": 80
+  },
+  "existing_valid_sources": {
+    "train": 60,
+    "dev": 32
+  },
+  "candidate_sources": {
+    "train": 360,
+    "dev": 80
+  },
+  "reserve_sources": {
+    "train": 1623,
+    "dev": 171
+  },
+  "candidate_policy": "180 train and40 dev per upper/lower stratum, random without replacement; extra candidates allow human exclusions; never select by answer or evaluation outcome",
+  "final_quota_policy": "After human review, retain all accepted records; take earliest valid stratum ranks to reach160 upper+160 lower train and40+40 dev including existing accepted pairs; excess reviewed records remain versioned reserve",
+  "quarantine_policy": "all endpoints of dHash<=8 direct/mirrored candidate edges withheld from new selection; original data unchanged, no claimed true duplicate labels",
+  "image_count_verified": 5470,
+  "near_candidate_edges": 27,
+  "quarantined_ids": 44,
+  "source_group_cross_split": false,
+  "prior_pilot_ids_excluded": 120,
+  "unknown_upstream_sources": 440,
+  "method_freeze": "Existing fixed_tool_v1 six groups/model/prompts/tool rules remain baseline for added dev; any new tool method must be versioned and frozen before new dev evaluation; no evaluation before human acceptance",
+  "human_gate": "Automatic preannotation, assistant supervision, explicit user review. Pending candidates are not accepted labels.",
+  "scope": "Existing corpus development expansion, not newly sourced independent final; dhash is non-exhaustive and sequence provenance can be unknown",
+  "evidence_verified": false,
+  "artifact_sha256": {
+    "image_fingerprints.jsonl": "8273f5a954df515aa16bed3ff63c35ad70438fb81165d00f32865e827d3bd705",
+    "near_candidates.jsonl": "f342fb9505c34a634ca682e375231f0fa37e4f433a07777a765cb4e6837151cc",
+    "selection.jsonl": "79d199df8a1da9349ad23af343f110b5aa1fb3d5a95d29c2a989cd7999b58c88",
+    "reserve_queue.jsonl": "448f6dae5709a4d30112bbfda3f9fba1114f8496620c6a88b32e93dc7070ad88",
+    "blind_packet.jsonl": "c258118d4c826eb940f47058f17a565bd7630d59279c8cef47761ab60e8be917"
+  }
+}
