@@ -1,0 +1,602 @@
+{
+  "path": "artifacts/runs/20261005T154218Z_pengxingchen-91_expansion_train_e0732ff3",
+  "records": [
+    {
+      "status": "ok",
+      "observations": {
+        "target_box": [
+          455.0074665546417,
+          146.0,
+          593.97998046875,
+          289.94313049316406
+        ],
+        "subject_box": [
+          467.4936218261719,
+          158.33799743652344,
+          588.7803955078125,
+          277.661376953125
+        ],
+        "anonymous_anchors": [
+          [
+            473.6527158021927,
+            245.63664734363556
+          ],
+          [
+            500.50004851818085,
+            267.74621546268463
+          ]
+        ]
+      },
+      "calls": [
+        {
+          "tool": "locate_owner",
+          "status": "ok",
+          "query": "woman wearing red shirt on the right.",
+          "seconds": 7.567782372236252,
+          "candidates": [
+            {
+              "box": [
+                368.4000244140625,
+                123.59239959716797,
+                593.3977661132812,
+                376.8204040527344
+              ],
+              "score": 0.6604830622673035,
+              "label": "woman"
+            },
+            {
+              "box": [
+                467.4936218261719,
+                158.33799743652344,
+                588.7803955078125,
+                277.661376953125
+              ],
+              "score": 0.3927994668483734,
+              "label": "shirt"
+            }
+          ]
+        },
+        {
+          "tool": "locate_target",
+          "status": "ok",
+          "query": "raised foot.",
+          "crop_box": [
+            455,
+            146,
+            601,
+            290
+          ],
+          "seconds": 5.661134091205895,
+          "candidates": [
+            {
+              "box": [
+                0.007466554641723633,
+                0.0,
+                138.97998046875,
+                143.94313049316406
+              ],
+              "score": 0.25181862711906433,
+              "label": "raised"
+            }
+          ]
+        },
+        {
+          "tool": "pose_anchors",
+          "status": "ok",
+          "family": "hip",
+          "seconds": 0.1402955800294876,
+          "anchors": [
+            {
+              "position": [
+                473.6527158021927,
+                245.63664734363556
+              ],
+              "score": 0.7349117994308472
+            },
+            {
+              "position": [
+                500.50004851818085,
+                267.74621546268463
+              ],
+              "score": 0.6815435886383057
+            }
+          ]
+        }
+      ],
+      "is_gold": false,
+      "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+      "queries": {
+        "owner_text": "最右侧红衣女子",
+        "target_text": "抬起的雪鞋",
+        "owner_query": "woman wearing red shirt on the right.",
+        "target_query": "raised foot.",
+        "direction": "right",
+        "anchor_family": "hip"
+      },
+      "selected_owner": {
+        "box": [
+          467.4936218261719,
+          158.33799743652344,
+          588.7803955078125,
+          277.661376953125
+        ],
+        "score": 0.3927994668483734,
+        "label": "shirt"
+      },
+      "selected_target": {
+        "box": [
+          455.0074665546417,
+          146.0,
+          593.97998046875,
+          289.94313049316406
+        ],
+        "score": 0.25181862711906433,
+        "label": "raised"
+      },
+      "elapsed_seconds": 13.369929477572441,
+      "tool_calls": 3,
+      "sample_id": "mq_0218020651b6cdcc0051_body",
+      "question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+      "image_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03"
+    },
+    {
+      "status": "ok",
+      "observations": {
+        "target_box": [
+          455.0074665546417,
+          146.0,
+          593.97998046875,
+          289.94313049316406
+        ],
+        "subject_box": [
+          467.4936218261719,
+          158.33799743652344,
+          588.7803955078125,
+          277.661376953125
+        ],
+        "anonymous_anchors": [
+          [
+            473.6527158021927,
+            245.63664734363556
+          ],
+          [
+            500.50004851818085,
+            267.74621546268463
+          ]
+        ]
+      },
+      "calls": [
+        {
+          "tool": "locate_owner",
+          "status": "ok",
+          "query": "woman wearing red shirt on the right.",
+          "seconds": 7.813759048469365,
+          "candidates": [
+            {
+              "box": [
+                368.4000244140625,
+                123.59239959716797,
+                593.3977661132812,
+                376.8204040527344
+              ],
+              "score": 0.6604830622673035,
+              "label": "woman"
+            },
+            {
+              "box": [
+                467.4936218261719,
+                158.33799743652344,
+                588.7803955078125,
+                277.661376953125
+              ],
+              "score": 0.3927994668483734,
+              "label": "shirt"
+            }
+          ]
+        },
+        {
+          "tool": "locate_target",
+          "status": "ok",
+          "query": "raised foot.",
+          "crop_box": [
+            455,
+            146,
+            601,
+            290
+          ],
+          "seconds": 5.3395348293706775,
+          "candidates": [
+            {
+              "box": [
+                0.007466554641723633,
+                0.0,
+                138.97998046875,
+                143.94313049316406
+              ],
+              "score": 0.25181862711906433,
+              "label": "raised"
+            }
+          ]
+        },
+        {
+          "tool": "pose_anchors",
+          "status": "ok",
+          "family": "hip",
+          "seconds": 0.06988156959414482,
+          "anchors": [
+            {
+              "position": [
+                473.6527158021927,
+                245.63664734363556
+              ],
+              "score": 0.7349117994308472
+            },
+            {
+              "position": [
+                500.50004851818085,
+                267.74621546268463
+              ],
+              "score": 0.6815435886383057
+            }
+          ]
+        }
+      ],
+      "is_gold": false,
+      "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+      "queries": {
+        "owner_text": "最右侧红衣女子",
+        "target_text": "抬起的雪鞋",
+        "owner_query": "woman wearing red shirt on the right.",
+        "target_query": "raised foot.",
+        "direction": "right",
+        "anchor_family": "hip"
+      },
+      "selected_owner": {
+        "box": [
+          467.4936218261719,
+          158.33799743652344,
+          588.7803955078125,
+          277.661376953125
+        ],
+        "score": 0.3927994668483734,
+        "label": "shirt"
+      },
+      "selected_target": {
+        "box": [
+          455.0074665546417,
+          146.0,
+          593.97998046875,
+          289.94313049316406
+        ],
+        "score": 0.25181862711906433,
+        "label": "raised"
+      },
+      "elapsed_seconds": 13.223474400117993,
+      "tool_calls": 3,
+      "sample_id": "mq_0218020651b6cdcc0051_screen",
+      "question": "最右侧红衣女子的抬起的雪鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+      "image_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03"
+    },
+    {
+      "status": "ok",
+      "observations": {
+        "target_box": [
+          273.9636039733887,
+          266.1807174682617,
+          286.13288497924805,
+          274.68614959716797
+        ],
+        "subject_box": [
+          245.67030334472656,
+          220.7736053466797,
+          295.1865234375,
+          357.29364013671875
+        ],
+        "anonymous_anchors": [
+          [
+            262.76249346882105,
+            246.70441273599863
+          ],
+          [
+            273.76142205297947,
+            248.37091706693172
+          ]
+        ]
+      },
+      "calls": [
+        {
+          "tool": "locate_owner",
+          "status": "ok",
+          "query": "person.",
+          "seconds": 7.247680967673659,
+          "candidates": [
+            {
+              "box": [
+                245.67030334472656,
+                220.7736053466797,
+                295.1865234375,
+                357.29364013671875
+              ],
+              "score": 0.9000385999679565,
+              "label": "person"
+            }
+          ]
+        },
+        {
+          "tool": "locate_target",
+          "status": "ok",
+          "query": "hand holding a frisbee.",
+          "crop_box": [
+            240,
+            207,
+            301,
+            371
+          ],
+          "seconds": 5.434720219112933,
+          "candidates": [
+            {
+              "box": [
+                33.96360397338867,
+                59.18071746826172,
+                46.13288497924805,
+                67.68614959716797
+              ],
+              "score": 0.4929024875164032,
+              "label": "hand"
+            },
+            {
+              "box": [
+                42.387489318847656,
+                60.49068832397461,
+                60.986083984375,
+                83.67147827148438
+              ],
+              "score": 0.46838444471359253,
+              "label": "frisbee"
+            },
+            {
+              "box": [
+                34.73028564453125,
+                58.40842819213867,
+                60.937599182128906,
+                84.02283477783203
+              ],
+              "score": 0.2581033408641815,
+              "label": "hand"
+            }
+          ]
+        },
+        {
+          "tool": "pose_anchors",
+          "status": "ok",
+          "family": "shoulder",
+          "seconds": 0.06769141741096973,
+          "anchors": [
+            {
+              "position": [
+                262.76249346882105,
+                246.70441273599863
+              ],
+              "score": 0.8228391408920288
+            },
+            {
+              "position": [
+                273.76142205297947,
+                248.37091706693172
+              ],
+              "score": 0.7239227294921875
+            }
+          ]
+        }
+      ],
+      "is_gold": false,
+      "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+      "queries": {
+        "owner_text": "草地中央人物",
+        "target_text": "持飞盘的手",
+        "owner_query": "person.",
+        "target_query": "hand holding a frisbee.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "selected_owner": {
+        "box": [
+          245.67030334472656,
+          220.7736053466797,
+          295.1865234375,
+          357.29364013671875
+        ],
+        "score": 0.9000385999679565,
+        "label": "person"
+      },
+      "selected_target": {
+        "box": [
+          273.9636039733887,
+          266.1807174682617,
+          286.13288497924805,
+          274.68614959716797
+        ],
+        "score": 0.4929024875164032,
+        "label": "hand"
+      },
+      "elapsed_seconds": 12.750721815042198,
+      "tool_calls": 3,
+      "sample_id": "mq_08d00f4650fb7dc5106c_body",
+      "question": "草地中央人物的持飞盘的手属于其自身的左侧还是右侧？",
+      "image_sha256": "08d00f4650fb7dc5106c21046243c752793f1864bd7045af0f16f61c4cca7382"
+    },
+    {
+      "status": "ok",
+      "observations": {
+        "target_box": [
+          273.9636039733887,
+          266.1807174682617,
+          286.13288497924805,
+          274.68614959716797
+        ],
+        "subject_box": [
+          245.67030334472656,
+          220.7736053466797,
+          295.1865234375,
+          357.29364013671875
+        ],
+        "anonymous_anchors": [
+          [
+            262.76249346882105,
+            246.70441273599863
+          ],
+          [
+            273.76142205297947,
+            248.37091706693172
+          ]
+        ]
+      },
+      "calls": [
+        {
+          "tool": "locate_owner",
+          "status": "ok",
+          "query": "person.",
+          "seconds": 7.1140274135395885,
+          "candidates": [
+            {
+              "box": [
+                245.67030334472656,
+                220.7736053466797,
+                295.1865234375,
+                357.29364013671875
+              ],
+              "score": 0.9000385999679565,
+              "label": "person"
+            }
+          ]
+        },
+        {
+          "tool": "locate_target",
+          "status": "ok",
+          "query": "hand holding a frisbee.",
+          "crop_box": [
+            240,
+            207,
+            301,
+            371
+          ],
+          "seconds": 5.582383365370333,
+          "candidates": [
+            {
+              "box": [
+                33.96360397338867,
+                59.18071746826172,
+                46.13288497924805,
+                67.68614959716797
+              ],
+              "score": 0.4929024875164032,
+              "label": "hand"
+            },
+            {
+              "box": [
+                42.387489318847656,
+                60.49068832397461,
+                60.986083984375,
+                83.67147827148438
+              ],
+              "score": 0.46838444471359253,
+              "label": "frisbee"
+            },
+            {
+              "box": [
+                34.73028564453125,
+                58.40842819213867,
+                60.937599182128906,
+                84.02283477783203
+              ],
+              "score": 0.2581033408641815,
+              "label": "hand"
+            }
+          ]
+        },
+        {
+          "tool": "pose_anchors",
+          "status": "ok",
+          "family": "shoulder",
+          "seconds": 0.08273588679730892,
+          "anchors": [
+            {
+              "position": [
+                262.76249346882105,
+                246.70441273599863
+              ],
+              "score": 0.8228391408920288
+            },
+            {
+              "position": [
+                273.76142205297947,
+                248.37091706693172
+              ],
+              "score": 0.7239227294921875
+            }
+          ]
+        }
+      ],
+      "is_gold": false,
+      "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+      "queries": {
+        "owner_text": "草地中央人物",
+        "target_text": "持飞盘的手",
+        "owner_query": "person.",
+        "target_query": "hand holding a frisbee.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "selected_owner": {
+        "box": [
+          245.67030334472656,
+          220.7736053466797,
+          295.1865234375,
+          357.29364013671875
+        ],
+        "score": 0.9000385999679565,
+        "label": "person"
+      },
+      "selected_target": {
+        "box": [
+          273.9636039733887,
+          266.1807174682617,
+          286.13288497924805,
+          274.68614959716797
+        ],
+        "score": 0.4929024875164032,
+        "label": "hand"
+      },
+      "elapsed_seconds": 12.779397944919765,
+      "tool_calls": 3,
+      "sample_id": "mq_08d00f4650fb7dc5106c_screen",
+      "question": "草地中央人物的持飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+      "image_sha256": "08d00f4650fb7dc5106c21046243c752793f1864bd7045af0f16f61c4cca7382"
+    }
+  ],
+  "packages": {
+    "rtmlib": "0.0.16",
+    "onnxruntime": "1.23.2",
+    "opencv-python": "4.12.0.88",
+    "opencv-contrib-python": "4.12.0.88",
+    "opencv-python-headless": "4.12.0.88",
+    "numpy": "2.2.6",
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "transformers": "5.6.0.dev0",
+    "Pillow": "12.2.0"
+  },
+  "source_sha256": {
+    "expansion_diagnostic.py": "e08d5f08976e5b59fa59884cc01b73d3a19a8fc237d5cc6622696eddbd8831f0",
+    "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+    "fixed_tool_diagnostic.py": "8f10ee3601c1cddb4772be56215ebcdea1ab95e1bba56cde7ee8518a9625cf7f",
+    "overlay_diagnostic.py": "d8aa6c3e96fcb82a6e86835e0b1e69463f79a095d29c262d5b78cdefe95ce20c",
+    "pose_diagnostic.py": "7619a0a17271ab4efc6e64178a04756881dcc7c72624d181b949fd72edd4fe54",
+    "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+    "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+    "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+    "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+    "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb"
+  },
+  "scope": "Four train questions only; no tuning on dev"
+}

@@ -4,6 +4,10 @@
 
 ## 当前交接摘要
 
+- **本轮执行更新：人工审核已接收，数据扩充完成，新增评价正在执行。** 同主机／同NAS、main来源7b7d3a1，工作区干净接管。用户提交001_expansion_v1_6adace67fc07_4017b069eca3.jsonl的440条确认全部有效，SHA256 3fdd59af715cd2691d196c85620791de769cfa556fc03cb25a215ffdc103a564。381对有效新增；35缺锚点、18近中线、6不可判断排除。按原分层rank合并旧92对形成assisted_reviewed_v3共320 train／80 dev、800题，73对已审核备用；主集SHA 00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397。新增dev48对96题。完整manifest与修改统计在该目录，原件归档submissions/expansion_v1，不覆盖旧集。
+- 用户已确认后续扩充5%抽检：每20条固定种子随机1条、尾组也抽1条，发现标签／有效性错误扩大至该组全检；规则已写入AGENTS与实验协议，annotation_sampling提供分组及真实人工检查来源。不追溯改本次逐条审核，不把抽检通过伪造为逐条人工审核。
+- expansion_eval_v1沿用旧六组A/V0/VD/C0/CR/CT与固定方法。4条实际CPU工具训练预检成功，100条图像输入冻结，协议SHA 36d7a1fabb5f9c348529583c62d9d6a9dccb2304f9d23b15152f1bf215ebd34e。旧九模块及依赖与固定工具协议一致，权重stat匹配后复用既有核验。新增3项配额／抽检测试通过。15:44 UTC四卡占用，先CPU工具，回答推理最多等待空闲GPU60秒；尚无新增模型成绩，不训练、不启动9B。下方为上一交付记录，仅作来源参考。
+
 - **2026-10-05第3阶段：候选预标注与助手监督已完成，等待用户审核；扩充接受及评价尚未完成。** 同机pengxingchen-91、同NAS（//172.20.137.85/pengxingchen→/root/nas）、main接续来源909bc349b7ec22cebd9129e564ab27eba2232b96；保留中断留下的277–372号记录，本轮继续373–440并复核登记的特殊案例。`data/annotations/expansion_v1/visual_review.jsonl`现440条，195 left／197 right／48 unknown，22条目标框缺失；均为助手建议，新增人工接受仍0。固定360 train＋80 dev候选、备用队列及全部5470源图的既有SHA／尺寸／近重复检查复用，旧92对保留；有效320 train／80 dev的最终目标尚未达到。
 - **人工审核入口已生成：** [仓库页面](../artifacts/annotation_expansion_v1/index.html)，HTTP `http://127.0.0.1:8765/artifacts/annotation_expansion_v1/index.html`。可直接下载到本地浏览器打开的自包含文件为 `/root/nas/temp/expansion_review_20261005/index.html`，原图已内嵌；与仓库页使用相同packet，建议固定一种入口，迁移时用导出／导入备份。先填写审核编号并载入，逐项核对目标／人物／侧别／关节及同目标问题对后确认；无法判断填写原因。最后导出JSONL交回。审核要求来自AGENTS既定“自动预标注→助手监督→用户审核”，不能把本轮机器记录直接接收入库。
 - **在线访问故障修复（2026-10-05）：** 用户直连172.18.1.106:8766超时；服务本机返回200，已确认容器环境，该地址不能当作客户端可路由入口。专用只读审核服务改为 `python -m http.server 8766 --bind 0.0.0.0 --directory /tmp/spatialframe-online-review`（本机PID267130），仅提供审核HTML及440张图片链接，原8765服务保留。127.0.0.1:8766页面和图片均200，sshd允许TCP转发；客户端应通过现有SSH连接转发8766后访问本地地址，客户端端到端访问尚待用户验证。不声称已证实是防火墙阻断或VPN零流量。临时目录可从冻结packet用assisted_ui生成，并把图片相对路径改为images/文件名、链接对应原图重建；无标注改动，无推理或GPU占用。

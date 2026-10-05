@@ -100,6 +100,10 @@
 | [scripts/annotation/preannotate_expansion.py](../scripts/annotation/preannotate_expansion.py) | 新候选真实DINO检测和RTMW关节预标注 | conda run -n spatialframe python脚本 --packet BLIND --out NEW_RUN；像素和当前题部位类别→候选框／关節／置信度，不读取旧答案；单空闲GPU＋CPU姿态 | 当前 |
 | [scripts/annotation/supervise_expansion.py](../scripts/annotation/supervise_expansion.py) | 真实候选图板与逐项助手决定编译器，绑定序号和sample_id并检查关节名 | python脚本 sheets/packet --run RUN；盲候选＋实际pose＋全量visual_review→图板或pending审核包／页面，禁止缺失助手记录时生成全包 | 当前 |
 | [scripts/annotation/supplement_expansion_pose.py](../scripts/annotation/supplement_expansion_pose.py) | 漏检人物的真实RTMW姿态补充 | --base-run RUN --out NEW_RUN；盲图像＋助手ROI→追加真实pose、原始置信度、图板和来源哈希；CPU4线程，不覆写原预测 | 当前 |
+| [src/mirrorframe/expansion_accept.py](../src/mirrorframe/expansion_accept.py) | 本批440条人工提交校验及320/80冻结配额合并 | python -m mirrorframe.expansion_accept --submission JSONL；冻结packet／v2／审核→v3主集、备用、新增dev及来源审计 | 当前 |
+| [src/mirrorframe/annotation_sampling.py](../src/mirrorframe/annotation_sampling.py) | 后续扩充每20条随机抽1条及错误组升级复查 | 标注工作流调用make_plan/disposition；冻结ID／实际检查→组状态与独立的人类检查标记，不伪造未检查记录 | 当前 |
+| [src/mirrorframe/expansion_diagnostic.py](../src/mirrorframe/expansion_diagnostic.py) | 新增48对dev六组固定流程评价 | python -m mirrorframe.expansion_diagnostic preflight/prepare/verify/run；v3新增dev及旧训练smoke→独立冻结协议和真实工具／单卡回答记录，旧源码不变 | 当前 |
+| [tests/test_expansion_accept.py](../tests/test_expansion_accept.py) | 配额与抽检来源验证 | unittest discovery；合成对／抽检→冻结rank、旧记录保留、尾组、错误扩查、不伪造人工记录断言 | 当前 |
 | [tests/test_expansion.py](../tests/test_expansion.py) | 扩充抽样排除、来源去重、固定配额／备用及镜像指纹验证 | unittest discovery；合成manifest／图像→抽样与审核绑定、离线原像素嵌入断言，无模型 | 当前 |
 
 ## 批量数据、生成产物与本机文件
@@ -127,6 +131,8 @@
 | `artifacts/paired_diagnostic_v2/` | v2冻结protocol与失败smoke保留；data_validation/processor_check为数据/预处理检查，environment/browser_environment为实际依赖，model_manifest/readiness为下载脚本/就绪检查输出，download_transport记录官方SHA核验；v3沿用这些资源，evidence_verified=false | 本轮资源与失败证据，Git保留 |
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
+| `data/annotations/assisted_reviewed_v3/` | expansion_accept生成400对主集、73对备用、381对有效新增、440条接受审核、48对新增dev＋训练smoke、审计与manifest | 当前机器辅助人工审核数据，Git保留；原件在submissions忽略目录 |
+| `artifacts/expansion_eval_v1/` | expansion_diagnostic生成预检、冻结协议／无答案输入／execution；后续报告及原始紧凑记录也在此；完整run在runs，PNG在tool_views | 当前扩充评价，紧凑证据Git保留 |
 | `artifacts/annotation_expansion_v1/` | supervise_expansion调用assisted_ui生成440张审核HTML；packet及原图→仓库相对图片页面。离线内嵌版本在/root/nas/temp/expansion_review_20261005，由build_ui(embed_images=True)重建，身份见artifacts/expansion_v1/portable_review.json | 当前待人工审核；仓库HTML随Git，离线大文件仅NAS |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |
 | `artifacts/environment.json`、`verification.json`、`readiness.json` | 旧环境/测试/就绪快照；复查历史，不代表当前机器 | 历史证据，Git保留 |
