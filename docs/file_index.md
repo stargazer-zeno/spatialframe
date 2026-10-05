@@ -32,6 +32,8 @@
 | [scripts/annotation/download_grounding.py](../scripts/annotation/download_grounding.py) | 固定版本DINO权重下载 | python脚本--help；输出独立模型目录 | 当前 |
 | [scripts/annotation/render_review.py](../scripts/annotation/render_review.py) | 生成审核叠图联系表 | python脚本--help；审核包→图片，不新增证据 | 当前 |
 | [scripts/annotation/run_grounding.py](../scripts/annotation/run_grounding.py) | Grounding DINO候选框 | python脚本--help；图像→真实候选/失败记录 | 当前 |
+| [scripts/annotation/build_pose_adjudication.py](../scripts/annotation/build_pose_adjudication.py) | 两例身份冲突的离线人工裁定表生成器 | conda run -n spatialframe python脚本 --out NEW_DIR；既有审核数据、冲突记录和原图→内嵌图像HTML与manifest，支持框点编辑和浏览器JSON导出，不写回原数据 | 当前 |
+| [scripts/annotation/check_pose_adjudication.py](../scripts/annotation/check_pose_adjudication.py) | 裁定表浏览器验收 | python脚本 --page HTML --out NEW_JSON；临时合成输入验证导出、未决冲突、坐标映射及确认失效；输出验收记录，不保存人工提交 | 当前 |
 | [scripts/annotation/run_pose.py](../scripts/annotation/run_pose.py) | 真实姿态预标注 | 独立RTMLib环境运行--help；盲包→版本化工具运行 | 当前 |
 | [scripts/check_diagnostic_review.py](../scripts/check_diagnostic_review.py) | Chromium检查只读诊断页、全部原图、筛选与叠图 | python脚本--url 页面 --out 新JSON；需可选playwright/Chromium，不修改标注 | 当前 |
 | [scripts/check_readiness.py](../scripts/check_readiness.py) | 本机资源与已接收数据检查 | python scripts/check_readiness.py --help；stdout或新JSON报告 | 当前 |
@@ -98,6 +100,7 @@
 | `data/annotations/**/submissions/` | 原始人工提交；仅完整复验时需要，不能用机器结果代替 | 私有本机归档，Git忽略 |
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
+| `artifacts/pose_adjudication_v1/` | build_pose_adjudication从两例冲突与原图生成自包含index.html和manifest；check_pose_adjudication生成browser_verification，tests.log为交付全套测试。人工裁定由浏览器下载或复制交回，不自动写入本目录或原始数据 | 当前裁定入口；HTML可离线使用，Git保留；尚未收到人工裁定 |
 | `artifacts/pose_review_v1/` | review_pose_results生成audit.json与review.html；visual_review.json记录助手查看全部32张源图和I叠图的非独立观察，browser_verification/tests记录验收，manifest记录哈希和交接；输入为pose_diagnostic_v1与已接收数据，输出复核证据、不产生新gold。截图位于忽略的artifacts/tool_views/pose_review_v1，由Playwright按sample_id排序、每页4例A/I实际图像渲染 | 当前复核，Git保留紧凑记录；截图仅NAS，可从原图／叠图重新渲染 |
 | `artifacts/pose_diagnostic_v1/` | pose_diagnostic生成11组protocol、inputs、execution；PNG由rebuild-views按哈希重建。pose_report生成results原始紧凑输出、metrics、audit、run_index、中文报告及review；check_pose_diagnostic生成inputs/results/browser_verification；cpu_protocol与execution_cpu登记独立CPU备用及先完成整套选择规则；pause_handoff保存用户暂停状态、两run来源/哈希和31条CPU部分smoke原始输出，未完成dev；continuation_handoff记录本次NAS接管、运行身份、检查与助手视觉核查；delivery_tests.log保存本次56项测试；测试记录与最终artifact_manifest随交付保留 | 已完成开发对照，紧凑产物Git保留；PNG/完整runs仅NAS／本机 |
 | `artifacts/overlay_diagnostic_v1/` | overlay_diagnostic生成九组冻结protocol、inputs哈希清单、execution实际状态；派生PNG存于tool_views并可通过rebuild-views按哈希重建。overlay_report生成results紧凑预测、metrics、audit、run_index、report_zh和review；check_overlay_diagnostic生成inputs/results/browser_verification及不改主指标的事后formats_verification；cpu_protocol冻结备用后端和按整套完成时间选择结果的规则，execution_cpu记录真实CPU运行；cpu_feasibility保存单条训练smoke的CPU资源可行性探测摘要，完整probe源码/日志在runs目录，非dev结果。selection及cpu_partial_index记录完整GPU先完成后停止CPU的实际选择/部分记录；browser_font_setup记录用户级CJK字体来源，before_font/initial检查为补强前记录，artifact_manifest为交付哈希。输出使用既有辅助标签，evidence_verified=false | 已完成开发对照，紧凑产物Git保留 |

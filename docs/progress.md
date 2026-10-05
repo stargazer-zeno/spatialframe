@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **人工裁定入口已就绪（2026-10-05），待用户提交。** [两例可编辑裁定表](../artifacts/pose_adjudication_v1/index.html)，服务器地址 `http://127.0.0.1:8765/artifacts/pose_adjudication_v1/index.html`，原图内嵌可离线打开。填写审核人、身体侧别、目标/关节点处理与理由，确认后导出JSON或复制完整摘要交回；可点击改点、拖动改框，未决冲突不会自动视为解决。未收到人工裁定，未改变原标签。
+- 本次入口工作基点main `d564010ea2728f4b34036dc7e063ca627838a39c`，同主机NAS，干净接管；新增生成器、浏览器验收脚本与pose_adjudication_v1产物，更新索引和报告。页面沿用既有127.0.0.1:8765服务，无新增计算/GPU等待。离线导出及坐标编辑等浏览器验收通过；全套测试见该目录tests.log。合成验收下载仅临时目录，不冒充用户提交。
 - **结果核查已完成，发现两处身份一致性冲突待人工裁定（2026-10-05）。** 助手查看全部32张dev原图及I叠图；原始计数与32道screen坐标检查通过。长曲棍球白衣球员、打电话男子两例body=left但目标框内为right_ankle，不能把I/IN当正确身份上界。[核查结论](pose_diagnostic_v1_report.md#2026-10-05-结果核查计分通过身份一致性待裁定)、[冲突置顶复核页](../artifacts/pose_review_v1/review.html)、[逐图记录](../artifacts/pose_review_v1/visual_review.json)。未修改gold或输入，human_review_completed=false。
 - **11组关键点／骨架对照阶段已完成（2026-10-05）。** 用户授权恢复后，单GPU完整完成44条smoke＋704条dev、重评分复算、页面核验和分析。[中文报告](pose_diagnostic_v1_report.md#2026-10-05-完整结果与解释)、[核验页](../artifacts/pose_diagnostic_v1/results/review.html)、[指标](../artifacts/pose_diagnostic_v1/results/metrics.json)。未训练、未扩标、未运行final。
 - 匿名最佳C：38/64（59.375%），配对11/32（与P/S/F并列）；旧VD为37/64、9/32。C与VD共图，差异来自提示。全身骨架G为34/64；身份oracle IN为38/64、body17/32、配对9/32，单列解释。58条dev格式失败严格计错，unknown／推理失败0；A/VD的128条回答逐字复现旧结果。仍为已暴露开发样本，evidence_verified=false。
@@ -14,7 +16,7 @@
 - 验收：pip check、68题／238图输入verify通过；56项测试通过（delivery_tests.log）；指标及19项预登记比较／2000次源图bootstrap复算一致；独立整数计数与紧凑raw核对通过；浏览器448图像元素实际解码、64题、筛选及中文截图通过。命令和身份见[continuation_handoff](../artifacts/pose_diagnostic_v1/continuation_handoff.json)。
 - 资源：紧凑raw、metrics、HTML、报告与验收记录纳入本轮Git提交；完整runs、模型、Conda、204张派生PNG与截图仅NAS／本机。PNG可按冻结清单重建；模型可按固定revision下载。旧CPU31条部分smoke和暂停记录完整保留，未混入当前结果；缺少旧私有原件不阻塞本阶段。
 - GitHub交接未完成：接管及交付fetch均因github.com DNS解析失败，push连接亦受阻。本轮结果保留在NAS并提交本地main；网络恢复后执行 `git fetch origin`、审查分支关系、`git push origin main` 并用 `git ls-remote origin refs/heads/main` 核对SHA。最终尝试结果见交付消息，缓存origin/main不代表远端已核验。
-- 下一动作：用户对复核页置顶两例裁定body标签、踝点身份/位置或目标描述哪项需改，另复核水球遮挡提示；这是实施计划原有的人工核查要求。助手观察不能自动替代用户确认。若修正，在新的审核派生版本保存，按是否改变输入决定只重评分或新协议推理，保留v1。随后进入真实工具固定流程，C仅为现有版本候选。本轮结果核查已交付，不以存在问题为由重跑实验。
+- 下一动作：用户使用新裁定表提交两例body标签、踝点身份/位置或目标描述的裁定JSON（或完整复制摘要），另复核水球遮挡提示；这是实施计划原有的人工核查要求。助手观察不能自动替代用户确认。若修正，在新的审核派生版本保存，按是否改变输入决定只重评分或新协议推理，保留v1。随后进入真实工具固定流程，C仅为现有版本候选。本轮结果核查已交付，不以存在问题为由重跑实验。
 
 
 以下历史日志中的章节编号、PID、绝对路径与“下一步”描述只代表当时状态；当前接管依据本摘要及新版指南，历史命令按对应实验报告查阅。
