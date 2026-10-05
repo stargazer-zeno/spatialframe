@@ -64,7 +64,7 @@
 | [tests/test_annotations.py](../tests/test_annotations.py) | 独立标注和页面测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_assisted.py](../tests/test_assisted.py) | 辅助审核来源和导出测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_core.py](../tests/test_core.py) | 核心语义、工具、评分与训练门槛测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
-| [tests/test_model_setup.py](../tests/test_model_setup.py) | 固定版本下载重试及模型路径测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
+| [tests/test_model_setup.py](../tests/test_model_setup.py) | 固定版本下载重试、跨模型目录拒绝及模型路径测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [tests/test_readiness.py](../tests/test_readiness.py) | 迁移资源/数据状态测试 | python -m unittest discover -s tests -v；临时输入→断言 | 当前 |
 | [src/mirrorframe/paired_diagnostic.py](../src/mirrorframe/paired_diagnostic.py) | v3冻结配对感知诊断，当前题选匿名锚点、防泄漏输入、smoke门槛及真实推理 | python -m mirrorframe.paired_diagnostic --help；已接收数据/模型→新完整runs | 当前 |
 | [src/mirrorframe/paired_report.py](../src/mirrorframe/paired_report.py) | 四组原始输出重评分、聚类bootstrap、中文报告及只读叠图核验页 | python -m mirrorframe.paired_report --runs A B C D --out 新目录；gold和完整runs→紧凑核验包 | 当前 |
@@ -114,7 +114,7 @@
 | `data/manifests/new_sources.template.csv` | 新源采集登记模板，列定义本身为格式说明 | 未来采集入口，Git保留 |
 | `data/final_private/` | 未来独立final；当前开发不读取 | 私有，Git忽略 |
 | `data/annotations/expansion_v1/` | expansion生成selection、blind_packet、reserve_queue、image_fingerprints、near_candidates及protocol/status；360 train＋80 dev候选；visual_review记录逐图助手检查，packet须在全量记录后生成；等待用户审核，不是已接受标签 | 当前扩充批次，紧凑记录Git保留，原始人工提交仅NAS |
-| `artifacts/expansion_v1/` | 新批次工具预检／执行索引、后续审核交接与检查记录；完整run留在runs；预检源为preannotate_expansion | 当前未完成扩充阶段，紧凑证据Git保留 |
+| `artifacts/expansion_v1/` | 新批次工具预检／执行索引、tool_predictions真实预测及tool_revision_audit版本差异，后续审核交接与检查记录；v1/v2保留，当前无后缀记录指向v3；完整run留在runs；生成器为preannotate_expansion | 当前未完成扩充阶段，紧凑证据Git保留 |
 | `data/annotations/assisted_reviewed_v2/` | adjudication生成pairs、manifest和accepted_adjudication；001将两例body答案left改right，几何不变，原v1完整保留 | 当前标签版本；Git保留，原始导出另存忽略的submissions |
 | `artifacts/pose_rescore_v2/` | adjudication从v2标签与11组原始输出复算metrics及rescore_index；不重新推理，不覆盖v1指标 | 当前重评分；Git保留 |
 | `artifacts/fixed_tool_v1/` | fixed_tool_diagnostic生成train_preflight、protocol、inputs与execution；fixed_tool_report生成results内紧凑真实输出、tools、指标、审计、报告与review页面；check_fixed_tool生成计数和浏览器核验；交付测试和manifest记录来源与校验和。完整run在忽略的runs，派生PNG在tool_views | 当前阶段，协议／紧凑证据Git保留，权重和完整run仅NAS／本机 |
