@@ -1,0 +1,35 @@
+{
+  "purpose": "Result-review delivery index; preserves original gold, pose protocol and inference records.",
+  "host": "pengxingchen-91",
+  "nas_source": "//172.20.137.85/pengxingchen",
+  "source_commit": "bd28cb89cf596a641fc078ed73e0028935ae16c5",
+  "script": "scripts/review_pose_results.py",
+  "script_sha256": "56c95a7abf47c18681d1b6e1a30e169bf79ce8b356da9727a0d34a7426c8b4ad",
+  "command": "conda run -n spatialframe python scripts/review_pose_results.py --out artifacts/pose_review_v1",
+  "status": "assistant_review_complete_human_adjudication_pending",
+  "compute_started": false,
+  "evidence_verified": false,
+  "human_review_completed": false,
+  "tests_passed": 56,
+  "links_checked": 124,
+  "git_handoff": "incomplete: github.com DNS failure persists; local review commit to be preserved and pushed when network recovers",
+  "files": {
+    "audit.json": "8faa1d9f7a997f71c2f7a838674f5dd65f5e40a6ada610fe57cfd95e55e9e9be",
+    "browser_verification.json": "039a3126a17ad2d095200d2f81f6e72af277183e29047685747868b3dd9a0b1a",
+    "review.html": "d9ccb0a6cbec7c5f6d89b47126940d4dbfd9a59ebcae2ed9793bfb2dc30db86c",
+    "tests.log": "dd24c7d78ff53685bf8411b3bce7ae9876a7ccd519c9e93a0e45813812cd980a",
+    "visual_review.json": "837c87b8f372e7b64e3651b6d31c25c590548805306f70f0027321984e37fea0"
+  },
+  "ignored_browser_screenshots": {
+    "artifacts/tool_views/pose_review_v1/batch_0.png": "48cd6782c6cfead78ef229146978d8ff91818a55d04e42ad2696b731cad3585a",
+    "artifacts/tool_views/pose_review_v1/batch_1.png": "516c82166c20692e10801490280971030c48152fb19274caa1d44d61e65b2190",
+    "artifacts/tool_views/pose_review_v1/batch_2.png": "397c8cbd16b25e3f57f83cad66a30374947931d3c2d010e99b8a0ec4b0d90bb9",
+    "artifacts/tool_views/pose_review_v1/batch_3.png": "d3b07764d7d9b6aa93115ea1a67f3d9a8949a4d23891e9c93abc7b465890414a",
+    "artifacts/tool_views/pose_review_v1/batch_4.png": "3f03dae9dc2826130afee00940e1583a9596eb3f36e3fa2691aa92aed08d9f73",
+    "artifacts/tool_views/pose_review_v1/batch_5.png": "a24264347b3c31032062e77d8a14806477ba1f9072625c3fef3b8daeb60cf42d",
+    "artifacts/tool_views/pose_review_v1/batch_6.png": "d1121594272e2f27673e6d36828de4667c7a0f00164a6f30ca3264677757745e",
+    "artifacts/tool_views/pose_review_v1/batch_7.png": "26ff946ca9b11625ec7feef39094c5ab520a628b6a7fbec2efa2840a674371ec",
+    "artifacts/tool_views/pose_review_v1/review.png": "187ed24c9712085fcfd98eee373a59135b1e720cf934446cb0a695e596ec92fb"
+  },
+  "remaining_action": "Human adjudication of two named-ankle/body-label conflicts; version corrections before dependent tool evaluation."
+}
