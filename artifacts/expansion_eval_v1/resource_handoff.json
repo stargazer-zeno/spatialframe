@@ -1,0 +1,35 @@
+{
+  "status": "blocked_no_free_gpu",
+  "stage_complete": false,
+  "data_expansion_complete": true,
+  "evaluation_complete": false,
+  "host": "pengxingchen-91",
+  "recorded_utc": "2026-10-05T16:10:48.685053+00:00",
+  "run": "artifacts/runs/20261005T154552Z_pengxingchen-91_expansion_eval_442bd476",
+  "inference_source_commit": "3900fb4e0107540e0cd988978df5fbaec26b32b5",
+  "protocol_sha256": "36d7a1fabb5f9c348529583c62d9d6a9dccb2304f9d23b15152f1bf215ebd34e",
+  "process_exit_code": 1,
+  "verified_task_processes_finished": true,
+  "no_gpu_waiter": true,
+  "tool_records": 100,
+  "smoke_answer_records": 0,
+  "dev_answer_records": 0,
+  "gpu_snapshot": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 23488 MiB, 100 %\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 23508 MiB, 0 %\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 20992 MiB, 100 %\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 21846 MiB, 100 %\n",
+  "next_command": "conda run --no-capture-output -n spatialframe python -m mirrorframe.expansion_diagnostic run --wait-seconds 60",
+  "resume_supported": false,
+  "next_action": "When a single GPU is free, start a NEW complete run under the unchanged frozen protocol; preserve this attempt, do not splice partial runs. Then expansion_report and check_expansion_eval results/browser.",
+  "run_status": {
+    "status": "failed",
+    "error": "RuntimeError('GPU wait timeout; preserve tool records; no background waiter')",
+    "last_state": {
+      "status": "running_tools",
+      "records": 100,
+      "last_sample": "mq_fdd5ebc31ec0a498c032_screen"
+    }
+  },
+  "transfer": {
+    "tracked": "accepted v3, protocol/inputs, compact 100 tool records, run_config/status and log",
+    "nas_only": "full run/source snapshot and generated PNGs; pinned model weights",
+    "regenerable": "review/tool PNGs from recorded geometry and original images"
+  }
+}

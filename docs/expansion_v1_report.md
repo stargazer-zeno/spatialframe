@@ -25,3 +25,9 @@
 报告入口已实现但只有完整run才能生成：`python -m mirrorframe.expansion_report --run RUN --out artifacts/expansion_eval_v1/results`，随后 `python scripts/check_expansion_eval.py results` 与browser。未生成完整结果前，不报告新增或合并成绩。自动工具可用率与其框点准确率分开；screen坐标计算器单列，body不套用画面横坐标。置信区间按source_group做2000次bootstrap，不作独立final或训练收益主张。
 
 9B容量对照暂缓；本阶段不训练SFT。后续阶段仅在本阶段真实完成后启动。
+
+## 本轮执行终态（2026-10-06）
+
+数据扩充已完成，评价尚未完成。正式run `20261005T154552Z_pengxingchen-91_expansion_eval_442bd476` 完成100条真实CPU工具定位；新增dev96题中72条工具可用、24条回退原图（20歧义、2无检测、2锚点缺失／低置信度）。图像与回退哈希均通过核验，见[工具核验](../artifacts/expansion_eval_v1/tool_verification.json)。
+
+随后等待空闲GPU60秒超时，进程exit1、无等待残留，模型回答0条。四张卡均占用，不停止其他用户任务。没有新增或合并模型指标；77项工程测试通过不能替代真实评价。续接资源与完整命令见[resource_handoff](../artifacts/expansion_eval_v1/resource_handoff.json)。保留失败run，空卡后按同协议新建完整run；不重新接收人工数据，不冒充断点恢复。

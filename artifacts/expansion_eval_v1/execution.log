@@ -1,0 +1,116 @@
+Loading weights:   0%|          | 0/990 [00:00<?, ?it/s]Loading weights:  11%|█▏        | 112/990 [00:00<00:00, 1118.39it/s]Loading weights:  23%|██▎       | 224/990 [00:00<00:00, 1067.46it/s]Loading weights:  33%|███▎      | 331/990 [00:00<00:00, 1047.99it/s]Loading weights:  44%|████▍     | 436/990 [00:00<00:00, 695.30it/s] Loading weights:  52%|█████▏    | 518/990 [00:00<00:00, 526.96it/s]Loading weights:  59%|█████▉    | 583/990 [00:00<00:00, 481.19it/s]Loading weights:  74%|███████▍  | 732/990 [00:01<00:00, 694.43it/s]Loading weights: 100%|██████████| 990/990 [00:01<00:00, 906.05it/s]
+[0;93m2026-10-05 23:45:59.133737311 [W:onnxruntime:, graph.cc:4885 CleanUnusedInitializersAndNodeArgs] Removing initializer '1701'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-10-05 23:45:59.133781529 [W:onnxruntime:, graph.cc:4885 CleanUnusedInitializersAndNodeArgs] Removing initializer '1706'. It is not used by any node and should be removed from the model.[m
+[0;93m2026-10-05 23:45:59.133812926 [W:onnxruntime:, graph.cc:4885 CleanUnusedInitializersAndNodeArgs] Removing initializer '1709'. It is not used by any node and should be removed from the model.[m
+load /root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx with onnxruntime backend
+TOOL 1 ok
+TOOL 2 ok
+TOOL 3 ok
+TOOL 4 ok
+TOOL 5 ok
+TOOL 6 ok
+TOOL 7 ok
+TOOL 8 ok
+TOOL 9 unavailable
+TOOL 10 unavailable
+TOOL 11 ok
+TOOL 12 ok
+TOOL 13 ok
+TOOL 14 ok
+TOOL 15 ok
+TOOL 16 ok
+TOOL 17 unavailable
+TOOL 18 unavailable
+TOOL 19 ok
+TOOL 20 ok
+TOOL 21 ok
+TOOL 22 ok
+TOOL 23 ok
+TOOL 24 ok
+TOOL 25 ok
+TOOL 26 ok
+TOOL 27 ok
+TOOL 28 ok
+TOOL 29 ok
+TOOL 30 ok
+TOOL 31 ok
+TOOL 32 ok
+TOOL 33 ok
+TOOL 34 ok
+TOOL 35 ok
+TOOL 36 ok
+TOOL 37 ok
+TOOL 38 ok
+TOOL 39 ok
+TOOL 40 ok
+TOOL 41 ok
+TOOL 42 ok
+TOOL 43 unavailable
+TOOL 44 unavailable
+TOOL 45 unavailable
+TOOL 46 unavailable
+TOOL 47 ok
+TOOL 48 ok
+TOOL 49 ok
+TOOL 50 ok
+TOOL 51 ok
+TOOL 52 ok
+TOOL 53 ok
+TOOL 54 ok
+TOOL 55 unavailable
+TOOL 56 unavailable
+TOOL 57 unavailable
+TOOL 58 unavailable
+TOOL 59 ok
+TOOL 60 ok
+TOOL 61 ok
+TOOL 62 ok
+TOOL 63 ok
+TOOL 64 ok
+TOOL 65 unavailable
+TOOL 66 unavailable
+TOOL 67 ok
+TOOL 68 ok
+TOOL 69 ok
+TOOL 70 ok
+TOOL 71 unavailable
+TOOL 72 unavailable
+TOOL 73 unavailable
+TOOL 74 unavailable
+TOOL 75 ok
+TOOL 76 ok
+TOOL 77 ok
+TOOL 78 ok
+TOOL 79 ok
+TOOL 80 ok
+TOOL 81 ok
+TOOL 82 ok
+TOOL 83 unavailable
+TOOL 84 unavailable
+TOOL 85 ok
+TOOL 86 ok
+TOOL 87 ok
+TOOL 88 ok
+TOOL 89 unavailable
+TOOL 90 unavailable
+TOOL 91 ok
+TOOL 92 ok
+TOOL 93 unavailable
+TOOL 94 unavailable
+TOOL 95 ok
+TOOL 96 ok
+TOOL 97 ok
+TOOL 98 ok
+TOOL 99 ok
+TOOL 100 ok
+Traceback (most recent call last):
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/nas/spatialframe/src/mirrorframe/expansion_diagnostic.py", line 232, in <module>
+    else:run(args.wait_seconds)
+  File "/root/nas/spatialframe/src/mirrorframe/expansion_diagnostic.py", line 186, in run
+    raise RuntimeError('GPU wait timeout; preserve tool records; no background waiter')
+RuntimeError: GPU wait timeout; preserve tool records; no background waiter
+ERROR conda.cli.main_run:execute(127): `conda run python -m mirrorframe.expansion_diagnostic run --wait-seconds 60` failed. (See above for error)

@@ -135,7 +135,7 @@
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
 | `data/annotations/assisted_reviewed_v3/` | expansion_accept生成400对主集、73对备用、381对有效新增、440条接受审核、48对新增dev＋训练smoke、审计与manifest | 当前机器辅助人工审核数据，Git保留；原件在submissions忽略目录 |
-| `artifacts/expansion_eval_v1/` | expansion_diagnostic生成预检、冻结协议／无答案输入／execution；后续报告及原始紧凑记录也在此；完整run在runs，PNG在tool_views | 当前扩充评价，紧凑证据Git保留 |
+| `artifacts/expansion_eval_v1/` | expansion_diagnostic生成预检、冻结协议／无答案输入／execution；expansion_report／check_expansion_eval负责后续结果；tool_records、tool_verification、run_config/status、execution.log及resource_handoff保留本次GPU超时前完整工具证据；完整run在runs，PNG在tool_views | 当前扩充评价，紧凑证据Git保留 |
 | `artifacts/annotation_expansion_v1/` | supervise_expansion调用assisted_ui生成440张审核HTML；packet及原图→仓库相对图片页面。离线内嵌版本在/root/nas/temp/expansion_review_20261005，由build_ui(embed_images=True)重建，身份见artifacts/expansion_v1/portable_review.json | 当前待人工审核；仓库HTML随Git，离线大文件仅NAS |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |
 | `artifacts/environment.json`、`verification.json`、`readiness.json` | 旧环境/测试/就绪快照；复查历史，不代表当前机器 | 历史证据，Git保留 |

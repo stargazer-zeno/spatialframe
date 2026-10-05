@@ -1,13 +1,17 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-05。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-06。
 
 ## 当前交接摘要
 
-- **本轮执行更新：人工审核已接收，数据扩充完成，新增评价正在执行。** 同主机／同NAS、main来源7b7d3a1，工作区干净接管。用户提交001_expansion_v1_6adace67fc07_4017b069eca3.jsonl的440条确认全部有效，SHA256 3fdd59af715cd2691d196c85620791de769cfa556fc03cb25a215ffdc103a564。381对有效新增；35缺锚点、18近中线、6不可判断排除。按原分层rank合并旧92对形成assisted_reviewed_v3共320 train／80 dev、800题，73对已审核备用；主集SHA 00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397。新增dev48对96题。完整manifest与修改统计在该目录，原件归档submissions/expansion_v1，不覆盖旧集。
-- 运行中检查点：正式新增评价run为artifacts/runs/20261005T154552Z_pengxingchen-91_expansion_eval_442bd476，实际推理源码3900fb4及run/source_snapshot，Conda spatialframe，工具CPU4线程。报告入口expansion_report与独立计数／浏览器检查已实现；新增源码后全套77项测试通过（artifacts/expansion_eval_v1/tests.log）。尚在实际工具定位，回答成绩尚无；完整结果和资源终态仍须核验。
+- **2026-10-06交接：人工数据扩充已完成；新增评价因无空闲GPU未完成。** 主机pengxingchen-91、同NAS、main；本轮接管7b7d3a1，正式run推理源码3900fb4，后续报告交接提交不是推理源码。用户440条确认全部有效，原始SHA256 3fdd59af715cd2691d196c85620791de769cfa556fc03cb25a215ffdc103a564；381对有效新增，35缺锚点／18近中线／6不可判断排除。旧92对原样保留，按冻结分层rank合并为assisted_reviewed_v3共320 train／80 dev、400对800题，73对已审核备用；主集SHA 00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397。新增dev48对96题。manifest／修改统计在该目录，原件归档submissions/expansion_v1。数据配额、400唯一来源组和旧记录保持验收通过。
+- **实际运行终态：** artifacts/runs/20261005T154552Z_pengxingchen-91_expansion_eval_442bd476完成100条CPU工具定位（4 train＋96 dev），dev72可用／24回退，失败原因20候选歧义、2无有效检测、2锚点缺失／低置信度。工具可用不是定位或模型准确率。其后GPU等待60秒超时，进程exit1，模型smoke和dev回答均0；四卡显存分别23488／23508／20992／21846MiB。原wrapper284502／Python284515已退出，无本任务GPU等待或推理进程，不停止他人任务、不启用CPU回答替代。完整工具图像及回退SHA已核验，100条原始记录SHA 781c744da6e2afccafe881aae8c168ad372a9371256e9b880ec660e774544437。
+- 紧凑工具证据tool_records.jsonl、tool_verification、run_config/run_status、execution.log及resource_handoff在artifacts/expansion_eval_v1并随Git；完整run／source_snapshot和PNG仅NAS，图像可从原图＋记录重建。报告入口与独立指标／浏览器核验已实现但没有新增模型结果，不生成或声称模型成绩。全套77项测试通过（最终日志tests.log）；数据及抽检细节见[本轮中文报告](expansion_v1_report.md)。
+- **下一动作与验收：** 单卡空闲后，执行 `conda run --no-capture-output -n spatialframe python -m mirrorframe.expansion_diagnostic run --wait-seconds 60`。runner不支持resume，必须保留旧失败run并开启新完整run，不拼接部分运行。冻结协议SHA 36d7a1fabb5f9c348529583c62d9d6a9dccb2304f9d23b15152f1bf215ebd34e保持；完成24条smoke、576条dev回答，再运行expansion_report与check_expansion_eval results/browser，复用旧32对得到新增48／合并80对指标及报告，届时才算第3阶段完成。无需重接收标注或重扩充数据。9B暂缓；SFT和final尚未启动。只读HTTP审核服务保留，不占GPU。最终远端SHA以交付消息为准。
 - 用户已确认后续扩充5%抽检：每20条固定种子随机1条、尾组也抽1条，发现标签／有效性错误扩大至该组全检；规则已写入AGENTS与实验协议，annotation_sampling提供分组及真实人工检查来源。不追溯改本次逐条审核，不把抽检通过伪造为逐条人工审核。
-- expansion_eval_v1沿用旧六组A/V0/VD/C0/CR/CT与固定方法。4条实际CPU工具训练预检成功，100条图像输入冻结，协议SHA 36d7a1fabb5f9c348529583c62d9d6a9dccb2304f9d23b15152f1bf215ebd34e。旧九模块及依赖与固定工具协议一致，权重stat匹配后复用既有核验。新增3项配额／抽检测试通过。15:44 UTC四卡占用，先CPU工具，回答推理最多等待空闲GPU60秒；尚无新增模型成绩，不训练、不启动9B。下方为上一交付记录，仅作来源参考。
+
+
+以下为上一轮审核入口交付记录；当前状态以本页上方2026-10-06交接为准。
 
 - **2026-10-05第3阶段：候选预标注与助手监督已完成，等待用户审核；扩充接受及评价尚未完成。** 同机pengxingchen-91、同NAS（//172.20.137.85/pengxingchen→/root/nas）、main接续来源909bc349b7ec22cebd9129e564ab27eba2232b96；保留中断留下的277–372号记录，本轮继续373–440并复核登记的特殊案例。`data/annotations/expansion_v1/visual_review.jsonl`现440条，195 left／197 right／48 unknown，22条目标框缺失；均为助手建议，新增人工接受仍0。固定360 train＋80 dev候选、备用队列及全部5470源图的既有SHA／尺寸／近重复检查复用，旧92对保留；有效320 train／80 dev的最终目标尚未达到。
 - **人工审核入口已生成：** [仓库页面](../artifacts/annotation_expansion_v1/index.html)，HTTP `http://127.0.0.1:8765/artifacts/annotation_expansion_v1/index.html`。可直接下载到本地浏览器打开的自包含文件为 `/root/nas/temp/expansion_review_20261005/index.html`，原图已内嵌；与仓库页使用相同packet，建议固定一种入口，迁移时用导出／导入备份。先填写审核编号并载入，逐项核对目标／人物／侧别／关节及同目标问题对后确认；无法判断填写原因。最后导出JSONL交回。审核要求来自AGENTS既定“自动预标注→助手监督→用户审核”，不能把本轮机器记录直接接收入库。
