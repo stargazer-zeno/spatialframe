@@ -4,12 +4,14 @@
 
 ## 当前交接摘要
 
-- **2026-10-06交接：人工数据扩充已完成；新增评价因无空闲GPU未完成。** 主机pengxingchen-91、同NAS、main；本轮接管7b7d3a1，正式run推理源码3900fb4，后续报告交接提交不是推理源码。用户440条确认全部有效，原始SHA256 3fdd59af715cd2691d196c85620791de769cfa556fc03cb25a215ffdc103a564；381对有效新增，35缺锚点／18近中线／6不可判断排除。旧92对原样保留，按冻结分层rank合并为assisted_reviewed_v3共320 train／80 dev、400对800题，73对已审核备用；主集SHA 00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397。新增dev48对96题。manifest／修改统计在该目录，原件归档submissions/expansion_v1。数据配额、400唯一来源组和旧记录保持验收通过。
-- **实际运行终态：** artifacts/runs/20261005T154552Z_pengxingchen-91_expansion_eval_442bd476完成100条CPU工具定位（4 train＋96 dev），dev72可用／24回退，失败原因20候选歧义、2无有效检测、2锚点缺失／低置信度。工具可用不是定位或模型准确率。其后GPU等待60秒超时，进程exit1，模型smoke和dev回答均0；四卡显存分别23488／23508／20992／21846MiB。原wrapper284502／Python284515已退出，无本任务GPU等待或推理进程，不停止他人任务、不启用CPU回答替代。完整工具图像及回退SHA已核验，100条原始记录SHA 781c744da6e2afccafe881aae8c168ad372a9371256e9b880ec660e774544437。
-- 紧凑工具证据tool_records.jsonl、tool_verification、run_config/run_status、execution.log及resource_handoff在artifacts/expansion_eval_v1并随Git；完整run／source_snapshot和PNG仅NAS，图像可从原图＋记录重建。报告入口与独立指标／浏览器核验已实现但没有新增模型结果，不生成或声称模型成绩。全套77项测试通过（最终日志tests.log）；数据及抽检细节见[本轮中文报告](expansion_v1_report.md)。
-- **下一动作与验收：** 单卡空闲后，执行 `conda run --no-capture-output -n spatialframe python -m mirrorframe.expansion_diagnostic run --wait-seconds 60`。runner不支持resume，必须保留旧失败run并开启新完整run，不拼接部分运行。冻结协议SHA 36d7a1fabb5f9c348529583c62d9d6a9dccb2304f9d23b15152f1bf215ebd34e保持；完成24条smoke、576条dev回答，再运行expansion_report与check_expansion_eval results/browser，复用旧32对得到新增48／合并80对指标及报告，届时才算第3阶段完成。无需重接收标注或重扩充数据。9B暂缓；SFT和final尚未启动。只读HTTP审核服务保留，不占GPU。最终远端SHA以交付消息为准。
-- 用户已确认后续扩充5%抽检：每20条固定种子随机1条、尾组也抽1条，发现标签／有效性错误扩大至该组全检；规则已写入AGENTS与实验协议，annotation_sampling提供分组及真实人工检查来源。不追溯改本次逐条审核，不把抽检通过伪造为逐条人工审核。
-
+- **2026-10-06第3阶段完成：400对开发数据及扩充评价已交付。** 分支main，同主机pengxingchen-91、同NAS（//172.20.137.85/pengxingchen→/root/nas）；接管干净源码3ab03b5ebcb0601b2575f54912da2beb4f82ae11，fetch确认同步后执行。实际推理源码为该提交及run/source_snapshot，后续交接提交不是推理源码。
+- 用户440条逐条审核已接收，381对有效新增，主集保留旧92对并按冻结rank补入308对，最终320 train／80 dev、400对800题；73对有效备用。主集SHA256 `00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397`，提交原件SHA `3fdd59af715cd2691d196c85620791de769cfa556fc03cb25a215ffdc103a564`。清单见data/annotations/assisted_reviewed_v3，仍evidence_verified=false。
+- **完整run：** `artifacts/runs/20261006T054933Z_pengxingchen-91_expansion_eval_2372bec0`，100条工具、24条smoke、576条新增dev回答，exit0；旧32对经过哈希和实验条件检查后复用。冻结协议SHA `36d7a1fabb5f9c348529583c62d9d6a9dccb2304f9d23b15152f1bf215ebd34e`，run配置SHA `62b7da468006ab3c387853b3ff5977b698bd4f1207042140dd19b4edb4a5fe72`。Qwen3.5-4B及DINO/RTMW身份沿用协议与results/run_index，不重复下载。工具观察、状态及图像SHA与旧CPU尝试一致，见tool_repeatability.json。
+- **结果：** 合并160题A/V0/VD/C0/CR/CT分别88/74/88/83/95/81题正确。公平对照V0→VD净+8.75pp、C0→CR净+7.50pp，收益集中screen，body净收益0；C0→CT净−1.25pp，区间跨0，仍无总体增益。新增96题分别52/40/49/46/55/47；不根据当前dev改提示或重跑追分。详见[中文报告](expansion_v1_report.md)及artifacts/expansion_eval_v1/results。
+- **资源终态与检查：** wrapper316256／Python316279已结束，无本任务推理或等卡进程；GPU3（GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004）结束时释放后1MiB／0%；最终复查该卡已再次被占用，本任务进程仍已退出，未停止他人进程。Conda spatialframe，冻结输入／环境verify、报告生成、独立results复算、浏览器96题288图及筛选通过；全套77测试通过（tests_delivery.log）。两例助手视觉诊断不构成新人工证据。
+- **在线只读核验：** 沿用SSH转发8766，访问 `http://127.0.0.1:8766/results/index.html`，按需加载图片。服务PID317264绑定0.0.0.0:8766、根目录/tmp/spatialframe-online-review；仓库回环8765服务PID317263。下次先核实服务身份，不凭旧PID操作；临时结果页由scripts/publish_expansion_review.py重建，发布及浏览器记录随Git。容器172.18.1.106不能直接作为客户端入口。
+- **保存范围：** 源码、数据manifest、紧凑raw、工具输出、metrics、核验页HTML及校验记录随Git；原始提交、完整runs/source_snapshot、模型/环境、PNG在NAS，图片可按原图和紧凑记录重建，Git推送不备份大文件。原失败run `20261005T154552Z_pengxingchen-91_expansion_eval_442bd476` 完整保留；根目录旧tool_records、run_config/status、execution.log、resource_handoff只代表前次GPU超时，当前完成证据以execution、completion和results/run_index为准。当前任务改动提交后远端核验以交付消息为准。
+- **下一阶段：** 按[实施计划](implementation_plan.md)第4阶段实现辅助标签SFT分支，保留正式证据trainer门槛和evidence_verified=false；仅用train训练，冻结同预算原图／审核VD／自动工具对照，验收body、screen、配对及成本。9B容量对照因既有下载失败暂缓，不阻塞SFT；本轮未训练或运行final。未来扩充每20条固定种子随机抽1条、尾组也抽，发现标签／有效性错误扩大至该组全检；本批原逐条审核来源不改。
 
 以下为上一轮审核入口交付记录；当前状态以本页上方2026-10-06交接为准。
 

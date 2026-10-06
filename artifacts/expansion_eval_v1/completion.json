@@ -1,0 +1,61 @@
+{
+  "status": "complete",
+  "stage": 3,
+  "utc": "2026-10-06T06:27:29.279829+00:00",
+  "branch": "main",
+  "host": "pengxingchen-91",
+  "source_commit": "3ab03b5ebcb0601b2575f54912da2beb4f82ae11",
+  "execution": {
+    "path": "artifacts/runs/20261006T054933Z_pengxingchen-91_expansion_eval_2372bec0",
+    "status": "complete",
+    "config_sha256": "62b7da468006ab3c387853b3ff5977b698bd4f1207042140dd19b4edb4a5fe72"
+  },
+  "exit_code": 0,
+  "tool_records": 100,
+  "smoke_records": 24,
+  "dev_records": 576,
+  "new_dev_pairs": 48,
+  "combined_dev_pairs": 80,
+  "evidence_verified": false,
+  "processes": {
+    "wrapper": 316256,
+    "python": 316279,
+    "finished": true,
+    "gpu_waiter": false
+  },
+  "gpu": {
+    "index": 3,
+    "uuid": "GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004",
+    "released_after_run": true,
+    "post_run_memory_mib": 1,
+    "final_check": "GPU now occupied again; this task processes remain exited. No other process touched."
+  },
+  "checks": [
+    "frozen protocol/input/environment verify",
+    "report generation and raw hash verification",
+    "independent results recomputation",
+    "96 cards and 288 images browser verification with filters",
+    "published 8766 page HTTP200 and all 288 images decoded",
+    "77 unittest tests passed"
+  ],
+  "historical_failed_run": "artifacts/runs/20261005T154552Z_pengxingchen-91_expansion_eval_442bd476",
+  "next_stage": "Auxiliary-label SFT under implementation plan stage4; no training or final started",
+  "storage": {
+    "git": "compact records, metrics, indexes, HTML, verification logs",
+    "nas": "models, environments, raw user submissions, full runs/source_snapshot and rendered PNGs"
+  },
+  "services": [
+    {
+      "pid": 317263,
+      "port": 8765,
+      "root": "/root/nas/spatialframe",
+      "bind": "127.0.0.1"
+    },
+    {
+      "pid": 317264,
+      "port": 8766,
+      "root": "/tmp/spatialframe-online-review",
+      "bind": "0.0.0.0"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "purpose": "Assistant inspection of actual reviewed and automatic images; no label edits or independent human evidence",
+  "evidence_verified": false,
+  "cases": [
+    {
+      "sample_id": "mq_448b469f7bedb67f54fa_screen",
+      "gold": "right",
+      "C0": "right",
+      "CR": "right",
+      "CT": "left",
+      "tool_status": "ok",
+      "target_iou": 0.0,
+      "reviewed_calculator": "right",
+      "automatic_calculator": "left",
+      "finding": "Correct owner, but automatic target is racket-holding hand instead of requested non-racket hand."
+    },
+    {
+      "sample_id": "mq_bc26b6d82fcb6300ee3d_screen",
+      "gold": "left",
+      "C0": "left",
+      "CR": "left",
+      "CT": "right",
+      "tool_status": "ok",
+      "target_iou": 0.54571665,
+      "reviewed_calculator": "left",
+      "automatic_calculator": "left",
+      "finding": "Both target boxes locate the hand reaching toward horse and lie screen-left of shoulders. CT still gives right; exact mechanism unresolved."
+    }
+  ]
+}

@@ -105,6 +105,7 @@
 | [src/mirrorframe/annotation_sampling.py](../src/mirrorframe/annotation_sampling.py) | 后续扩充每20条随机抽1条及错误组升级复查 | 标注工作流调用make_plan/disposition；冻结ID／实际检查→组状态与独立的人类检查标记，不伪造未检查记录 | 当前 |
 | [src/mirrorframe/expansion_diagnostic.py](../src/mirrorframe/expansion_diagnostic.py) | 新增48对dev六组固定流程评价 | python -m mirrorframe.expansion_diagnostic preflight/prepare/verify/run；v3新增dev及旧训练smoke→独立冻结协议和真实工具／单卡回答记录，旧源码不变 | 当前 |
 | [src/mirrorframe/expansion_report.py](../src/mirrorframe/expansion_report.py) | 新增及合并dev真实结果核验和报告 | python -m mirrorframe.expansion_report --run RUN --out NEW；完整新增run＋旧结果哈希→新增48／合并80对指标、成本、转移、只读页面，禁止未完成run出报告 | 当前 |
+| [scripts/publish_expansion_review.py](../scripts/publish_expansion_review.py) | 通过既有8766服务发布已核验只读结果 | --out 临时目录；验证后的review.html及引用图片→轻量HTML／仅所需图片链接及online_review哈希清单，沿用SSH转发 | 当前 |
 | [scripts/check_expansion_eval.py](../scripts/check_expansion_eval.py) | 扩充评价整数计数、重评分及浏览器验收 | python脚本 results/browser；紧凑结果→独立计数和合并复算／96题288图解码与筛选验证 | 当前 |
 | [tests/test_expansion_accept.py](../tests/test_expansion_accept.py) | 配额与抽检来源验证 | unittest discovery；合成对／抽检→冻结rank、旧记录保留、尾组、错误扩查、不伪造人工记录、同提示输入隔离与动态计分断言 | 当前 |
 | [tests/test_expansion.py](../tests/test_expansion.py) | 扩充抽样排除、来源去重、固定配额／备用及镜像指纹验证 | unittest discovery；合成manifest／图像→抽样与审核绑定、离线原像素嵌入断言，无模型 | 当前 |
@@ -135,7 +136,7 @@
 | `artifacts/audit/` | 原数据审计manifest/摘要、近重复候选；data.audit及near_candidates生成 | 历史审计证据，Git保留 |
 | `artifacts/annotation/` | 原盲标HTML；annotation_ui生成；保持原相对路径 | 保留入口，Git保留 |
 | `data/annotations/assisted_reviewed_v3/` | expansion_accept生成400对主集、73对备用、381对有效新增、440条接受审核、48对新增dev＋训练smoke、审计与manifest | 当前机器辅助人工审核数据，Git保留；原件在submissions忽略目录 |
-| `artifacts/expansion_eval_v1/` | expansion_diagnostic生成预检、冻结协议／无答案输入／execution；expansion_report／check_expansion_eval负责后续结果；tool_records、tool_verification、run_config/status、execution.log及resource_handoff保留本次GPU超时前完整工具证据；完整run在runs，PNG在tool_views | 当前扩充评价，紧凑证据Git保留 |
+| `artifacts/expansion_eval_v1/` | expansion_diagnostic生成冻结协议／输入／execution；expansion_report生成results中的新raw、指标、旧批复用索引及只读HTML，check_expansion_eval生成复算／浏览器验收；completion、artifact_manifest记录完成身份及哈希，tool_repeatability记录跨运行一致性，case_audit为助手案例诊断，online_review／online_browser_verification由发布工具与浏览器生成；根目录tool_records、run_config/status、execution.log及resource_handoff为旧GPU超时尝试，completed_execution.log为当前成功日志；完整run在runs，PNG在tool_views | 当前扩充评价，紧凑证据Git保留 |
 | `artifacts/annotation_expansion_v1/` | supervise_expansion调用assisted_ui生成440张审核HTML；packet及原图→仓库相对图片页面。离线内嵌版本在/root/nas/temp/expansion_review_20261005，由build_ui(embed_images=True)重建，身份见artifacts/expansion_v1/portable_review.json | 当前待人工审核；仓库HTML随Git，离线大文件仅NAS |
 | `artifacts/annotation_assisted_v1/` | 辅助审核HTML和浏览器验证摘要；assisted_ui/check_browser生成 | 当前审核入口，Git保留 |
 | `artifacts/environment.json`、`verification.json`、`readiness.json` | 旧环境/测试/就绪快照；复查历史，不代表当前机器 | 历史证据，Git保留 |
