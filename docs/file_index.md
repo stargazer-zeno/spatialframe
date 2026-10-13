@@ -10,7 +10,8 @@
 | [AGENTS.md](../AGENTS.md) | 执行、文件说明、NAS单一写入方及GitHub恢复／交接规则 | 会话启动读取；按存储场景接管，一个阶段交付，完成或暂停均记录 | 当前 |
 | [README.md](../README.md) | 项目入口和两种跨服务器续接提示词导航 | 人工/Codex先接管，再按当前进度恢复环境和执行 | 当前 |
 | [reports/导师汇报_20261014.md](../reports/导师汇报_20261014.md) | 导师汇报用图文进展、六组提示说明、结果、案例与下一步计划 | 阅读；截至2026-10-06的实验报告和真实输入图片→2026-10-14口语化汇报材料 | 汇报快照 |
-| [reports/assets/20261014/](../reports/assets/20261014/) | 汇报引用的7张实际输入图及来源manifest | 按manifest.json的source复制到file并校验sha256；原图／审核图／自动图／关键点／骨架→未修改的展示副本 | 汇报素材，随Git保存 |
+| [reports/导师汇报_20261014.docx](../reports/导师汇报_20261014.docx) | 同名Markdown汇报的Word导出版，嵌入7图并保留5张表格 | Word打开／发送；Pandoc转换与python-docx排版，输入／输出SHA、版本和版式见assets/20261014/word_export.json | 生成的汇报文件，随Git保存 |
+| [reports/assets/20261014/](../reports/assets/20261014/) | 汇报引用的7张实际输入图、来源manifest及Word导出记录 | 按manifest.json的source复制到file并校验sha256；原图／审核图／自动图／关键点／骨架→未修改的展示副本；word_export.json记录Word生成与核验 | 汇报素材，随Git保存 |
 | [configs/annotation-tools-tested.txt](../configs/annotation-tools-tested.txt) | RTMLib标注工具依赖快照 | 仅重跑标注工具时用于隔离环境 | 当前 |
 | [configs/conda-environment.yml](../configs/conda-environment.yml) | Python 3.10 Conda基础环境 | conda env create -f；输出spatialframe环境 | 当前 |
 | [configs/fixed-tool-environment.txt](../configs/fixed-tool-environment.txt) | 当前真实工具CPU依赖版本 | Conda spatialframe内按记录安装，headless最后安装；完整实际版本见fixed_tool_v1协议 | 当前 |
