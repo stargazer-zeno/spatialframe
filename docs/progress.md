@@ -4,6 +4,7 @@
 
 ## 当前交接摘要
 
+- **2026-10-13汇报文档交付（仅文档）：** 同主机pengxingchen-91、同NAS，main基点8974ef05316762d3fc70acd9fb66fe01fec112a5，接管时工作区干净，原任务已有完成交接，本机未发现相关训练／推理／等卡进程，fetch成功。新增[2026-10-14导师汇报](../reports/导师汇报_20261014.md)，基于下述已完成实验及case_audit／results_verification整理；同步文件索引，检查文档链接、结果计数和git diff。不启动实验、不改数据／模型／配置，无新增run或中断工作；本轮仅提交这三份文档，远端SHA核验以交付消息为准。第3阶段完成状态及下一步第4阶段辅助状态SFT保持不变；当前材料无新增资源依赖，9B既有缺项仍暂缓。
 - **2026-10-06第3阶段完成：400对开发数据及扩充评价已交付。** 分支main，同主机pengxingchen-91、同NAS（//172.20.137.85/pengxingchen→/root/nas）；接管干净源码3ab03b5ebcb0601b2575f54912da2beb4f82ae11，fetch确认同步后执行。实际推理源码为该提交及run/source_snapshot，后续交接提交不是推理源码。
 - 用户440条逐条审核已接收，381对有效新增，主集保留旧92对并按冻结rank补入308对，最终320 train／80 dev、400对800题；73对有效备用。主集SHA256 `00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397`，提交原件SHA `3fdd59af715cd2691d196c85620791de769cfa556fc03cb25a215ffdc103a564`。清单见data/annotations/assisted_reviewed_v3，仍evidence_verified=false。
 - **完整run：** `artifacts/runs/20261006T054933Z_pengxingchen-91_expansion_eval_2372bec0`，100条工具、24条smoke、576条新增dev回答，exit0；旧32对经过哈希和实验条件检查后复用。冻结协议SHA `36d7a1fabb5f9c348529583c62d9d6a9dccb2304f9d23b15152f1bf215ebd34e`，run配置SHA `62b7da468006ab3c387853b3ff5977b698bd4f1207042140dd19b4edb4a5fe72`。Qwen3.5-4B及DINO/RTMW身份沿用协议与results/run_index，不重复下载。工具观察、状态及图像SHA与旧CPU尝试一致，见tool_repeatability.json。

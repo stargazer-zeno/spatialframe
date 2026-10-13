@@ -9,6 +9,7 @@
 | [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs不随push上传 | 当前 |
 | [AGENTS.md](../AGENTS.md) | 执行、文件说明、NAS单一写入方及GitHub恢复／交接规则 | 会话启动读取；按存储场景接管，一个阶段交付，完成或暂停均记录 | 当前 |
 | [README.md](../README.md) | 项目入口和两种跨服务器续接提示词导航 | 人工/Codex先接管，再按当前进度恢复环境和执行 | 当前 |
+| [reports/导师汇报_20261014.md](../reports/导师汇报_20261014.md) | 导师汇报用精简进展、结果、案例与下一步计划 | 阅读；截至2026-10-06的实验报告和核验记录→2026-10-14汇报材料，不替代当前进度 | 汇报快照 |
 | [configs/annotation-tools-tested.txt](../configs/annotation-tools-tested.txt) | RTMLib标注工具依赖快照 | 仅重跑标注工具时用于隔离环境 | 当前 |
 | [configs/conda-environment.yml](../configs/conda-environment.yml) | Python 3.10 Conda基础环境 | conda env create -f；输出spatialframe环境 | 当前 |
 | [configs/fixed-tool-environment.txt](../configs/fixed-tool-environment.txt) | 当前真实工具CPU依赖版本 | Conda spatialframe内按记录安装，headless最后安装；完整实际版本见fixed_tool_v1协议 | 当前 |
