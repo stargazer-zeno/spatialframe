@@ -4,6 +4,10 @@
 
 ## 当前交接摘要
 
+- **2026-10-14新授权目标：连续执行两阶段，均尚未完成。** 用户明确授权助手核查第一阶段后继续后续阶段，最后统一人工检查；本次覆盖默认单阶段续接限制，不改变标注人工来源要求。第一阶段检查类别退化并有限搜索输入／提示；第二阶段按实施计划推进真实工具轨迹与动态策略，不自动开启GRPO。
+- **第一阶段准备已完成：** main接管308513e，工作区初始干净；同主机pengxingchen-91、同NAS，前次训练／评价已终止，fetch后与origin一致。新入口input_search及input_variants固定14条件，使用未参与SFT的53对train备用校准，原80对dev＋20对未评价dev备用在选择冻结后分开报告。原320/80数据和备用split不改，不根据dev挑提示；“最佳”仅限预登记候选，左右召回下降>5pp的候选不进入相应选择。详见[实施计划](implementation_plan.md)与[第一阶段报告](input_search_v1_report.md)。
+- 冻结协议及无答案inputs在artifacts/input_search_v1；最终adapter复用20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter，不重新训练。新真实工具需补跑146题，旧dev160题工具复用；随后106题×14条件校准、select冻结，再运行所选条件的200题dev。prepare与7项针对性测试已通过；当前还没有本轮工具或模型运行结果。实际run及进程将在执行索引记录；不得把准备完成当作两阶段完成。下一步tools→calibration→select→dev→助手结果核查，再继续第二阶段。
+
 - **2026-10-14辅助标签SFT固定输入对照已完成。** 同主机pengxingchen-91／同NAS，main；本轮接管5fc4395，训练／核验检查点04546d3、ff23e87、2061098均已推送。最终交付提交及远端SHA以交付消息为准。第4阶段中的辅助SFT子阶段完成，轨迹SFT、动态策略、GRPO及独立final尚未启动。
 - **训练完成：** `artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391`，160优化步、1280条任务（640答案＋640状态）、640道train题，监督token68342，训练2734.23秒（不含初始化），可训练参数3637248。实际源码基点5fc4395加protocol冻结模块哈希及run/source_snapshot；完整快照已核验。训练执行exit0，顺序／覆盖／有限loss／参数更新及权重哈希通过独立检查。
 - **评价完成：** `artifacts/runs/20261014T152024Z_pengxingchen-91_assisted_sft_eval_9ac571b1`，实际评价源码ff23e87及run/source_snapshot，C0/CR/CT各160题，480条预测，exit0。旧80对基线原样复用，训练前后图像／提示SHA和实际输入／视觉token一致，不重复运行定位器，不改dev调参或挑checkpoint。原数据仍320 train／80 dev，evidence_verified=false。

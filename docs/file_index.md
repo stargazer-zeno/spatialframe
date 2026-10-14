@@ -168,3 +168,14 @@
 |[scripts/publish_assisted_sft_review.py](../scripts/publish_assisted_sft_review.py)|完成独立结果核验后，raw／固定图像→只读前后对照HTML和专用图片链接；默认发布至8766服务根目录sft子目录|当前|
 |[scripts/analyze_assisted_sft.py](../scripts/analyze_assisted_sft.py)|核验raw与dev标签→类别混淆矩阵、平均召回、格式敏感性、回退与历史工具成本分析；不改主评分|当前|
 |[tests/test_assisted_sft_analysis.py](../tests/test_assisted_sft_analysis.py)|unittest验证多数类别常量答案和无效输出下的类别平均召回计算|当前|
+
+## 输入校准与连续两阶段任务
+
+|路径|用途及输入输出／使用|状态|
+|---|---|---|
+|[src/mirrorframe/input_variants.py](../src/mirrorframe/input_variants.py)|input_search调用；当前题与声明观察→14候选请求、匿名叠图／上下文裁剪和严格解析，不读取答案或身体身份|当前|
+|[src/mirrorframe/input_search.py](../src/mirrorframe/input_search.py)|python -m mirrorframe.input_search prepare/tools/calibration/select/dev；main/reserve、最终adapter及真实工具→冻结输入、不可变运行及受逐类召回门槛约束的选择|当前|
+|[tests/test_input_search.py](../tests/test_input_search.py)|unittest验证输入隔离、真实工具失败回退、裁剪、状态schema和类别退化门槛|当前|
+|[docs/input_search_v1_report.md](input_search_v1_report.md)|第一阶段方法、命令、范围和结果；与progress配合阅读|当前|
+|`artifacts/input_search_v1/`|input_search生成protocol、无答案inputs、工具／校准／dev运行索引与selection；记录有限搜索和备用数据用途，不重写人工标注|当前，生成|
+|`artifacts/tool_views/input_search_v1/`|input_variants.render_views从原图与声明审核几何生成叠图／人物上下文crop；PNG可重建，仅NAS|当前，生成|
