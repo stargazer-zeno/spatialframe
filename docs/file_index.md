@@ -159,7 +159,7 @@
 |[src/mirrorframe/assisted_sft.py](../src/mirrorframe/assisted_sft.py)|独立辅助标签多任务训练；python -m mirrorframe.assisted_sft prepare/verify/train，v3和旧评价输入→冻结协议／train-only监督／单卡LoRA run|当前，训练评价尚未交付|
 |[tests/test_assisted_sft.py](../tests/test_assisted_sft.py)|unittest检查来源、split、监督分离、确认快照、膝点识别及正式trainer门槛|当前|
 |[docs/assisted_sft_v1_report.md](assisted_sft_v1_report.md)|本阶段方案、命令、归因限制及结果说明；配合progress读取|当前|
-|`artifacts/assisted_sft_v1/`|assisted_sft生成protocol、train.jsonl、eval_inputs及execution；prepare snapshot仅NAS，源码原件和运行哈希用于复验；training_live_audit／smoke_verification记录实际运行核验，紧凑记录随Git|当前，生成|
+|`artifacts/assisted_sft_v1/`|assisted_sft生成protocol、train.jsonl、eval_inputs及execution；prepare snapshot仅NAS，源码原件和运行哈希用于复验；training_live_audit／smoke_verification记录运行核验，training/保留最终训练配置、日志与权重索引，training_verification核验完整覆盖及权重，紧凑记录随Git|当前，生成|
 |`artifacts/tool_views/assisted_sft_v1/`|assisted_sft.prepare从train原图与审核几何生成PNG，可重建；不随Git|当前，生成|
 |`artifacts/runs/20261014_assisted_sft_prepare_partial_pengxingchen-91/`|首次膝盖识别失败的日志、部分配置和PNG；无训练输出，不混入成功run|归档，仅NAS|
 |[src/mirrorframe/assisted_sft_eval.py](../src/mirrorframe/assisted_sft_eval.py)|python -m mirrorframe.assisted_sft_eval run/report --run RUN；最终adapter与固定输入→480条预测、前后指标及复用哈希|当前|

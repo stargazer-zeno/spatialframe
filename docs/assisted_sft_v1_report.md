@@ -12,6 +12,6 @@
 
 这是混合答案／状态监督与混合视图的整体SFT试验。没有答案单任务训练消融时，不能把改善单独归因于辅助状态；只跑一个种子，不作独立final或动态策略结论。后续轨迹SFT与条件性GRPO不包含在本次固定输入SFT交付内。
 
-当前尚未完成训练及训练后评价；实际run与状态见progress和execution。前次预处理因旧锚点识别不含膝盖而失败，仅生成部分可重建PNG，日志与部分产物保存在artifacts/runs/20261014_assisted_sft_prepare_partial_pengxingchen-91，没有模型训练或dev输出。
+训练现已完成：正式run `20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391` 正常exit0，160优化步／1280条任务（640答案＋640状态）、监督token68342，训练2734.23秒（不含模型初始化），平均样本loss0.4672，可训练参数3637248，峰值allocated GPU显存11197894656字节。独立训练核验全部通过，56个LoRA B矩阵非零，adapter有限且哈希一致。训练loss不等同dev准确率。最终adapter仅NAS保存，紧凑训练记录在artifacts/assisted_sft_v1/training，文件SHA在training.json；没有断点恢复支持。训练后评价正在进行；实际run与状态见progress和execution。前次预处理因旧锚点识别不含膝盖而失败，仅生成部分可重建PNG，日志与部分产物保存在artifacts/runs/20261014_assisted_sft_prepare_partial_pengxingchen-91，没有模型训练或dev输出。
 
 运行顺序：训练完成后，`python scripts/check_assisted_sft.py training --run TRAIN_RUN`；`python -m mirrorframe.assisted_sft_eval run --run TRAIN_RUN`；`python -m mirrorframe.assisted_sft_eval report --run EVAL_RUN`；`python scripts/check_assisted_sft.py results`。训练验收检查1280条顺序、覆盖、监督token、有限loss和adapter非零更新；结果验收从raw独立计数单题、参考系、配对与纠错／致错。区间沿用既有source-group bootstrap，不宣称独立双实现复算。
