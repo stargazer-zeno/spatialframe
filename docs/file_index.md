@@ -6,7 +6,7 @@
 
 | 路径 | 作用 | 使用方式／输入输出 | 状态 |
 |---|---|---|---|
-| [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs不随push上传 | 当前 |
+| [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs及SFT准备源码副本不随push上传 | 当前 |
 | [AGENTS.md](../AGENTS.md) | 执行、文件说明、NAS单一写入方及GitHub恢复／交接规则 | 会话启动读取；按存储场景接管，一个阶段交付，完成或暂停均记录 | 当前 |
 | [README.md](../README.md) | 项目入口和两种跨服务器续接提示词导航 | 人工/Codex先接管，再按当前进度恢复环境和执行 | 当前 |
 | [reports/导师汇报_20261014.md](../reports/导师汇报_20261014.md) | 导师汇报用图文进展、六组提示说明、结果、案例与下一步计划 | 阅读；截至2026-10-06的实验报告和真实输入图片→2026-10-14口语化汇报材料 | 汇报快照 |
@@ -151,3 +151,18 @@
 | `__pycache__/`、`*.pyc`、`*.egg-info/`、`build/` | Python或打包自动生成；必要时可重建；不删除在用环境 | 缓存，Git忽略 |
 
 严格JSON/JSONL/CSV和二进制文件不加入注释行；说明维护在本表、manifest或生成器文件头。新增批次在本表登记目录和来源，不逐条列出记录。
+
+## 辅助标签SFT阶段（2026-10-14）
+
+|路径|用途及使用／输入输出|状态|
+|---|---|---|
+|[src/mirrorframe/assisted_sft.py](../src/mirrorframe/assisted_sft.py)|独立辅助标签多任务训练；python -m mirrorframe.assisted_sft prepare/verify/train，v3和旧评价输入→冻结协议／train-only监督／单卡LoRA run|当前，训练评价尚未交付|
+|[tests/test_assisted_sft.py](../tests/test_assisted_sft.py)|unittest检查来源、split、监督分离、确认快照、膝点识别及正式trainer门槛|当前|
+|[docs/assisted_sft_v1_report.md](assisted_sft_v1_report.md)|本阶段方案、命令、归因限制及结果说明；配合progress读取|当前|
+|`artifacts/assisted_sft_v1/`|assisted_sft生成protocol、train.jsonl、eval_inputs及execution；prepare snapshot仅NAS，源码原件和运行哈希用于复验；紧凑记录随Git|当前，生成|
+|`artifacts/tool_views/assisted_sft_v1/`|assisted_sft.prepare从train原图与审核几何生成PNG，可重建；不随Git|当前，生成|
+|`artifacts/runs/20261014_assisted_sft_prepare_partial_pengxingchen-91/`|首次膝盖识别失败的日志、部分配置和PNG；无训练输出，不混入成功run|归档，仅NAS|
+|[src/mirrorframe/assisted_sft_eval.py](../src/mirrorframe/assisted_sft_eval.py)|python -m mirrorframe.assisted_sft_eval run/report --run RUN；最终adapter与固定输入→480条预测、前后指标及复用哈希|当前|
+|[tests/test_assisted_sft_eval.py](../tests/test_assisted_sft_eval.py)|unittest以临时adapter检查拒绝smoke、不完整训练、协议更换及权重篡改|当前|
+|[scripts/check_assisted_sft.py](../scripts/check_assisted_sft.py)|python scripts/check_assisted_sft.py training --run RUN 或 results；冻结顺序／实际loss／adapter与raw→独立整数、配对、转移及训练校验记录|当前|
+|[scripts/publish_assisted_sft_review.py](../scripts/publish_assisted_sft_review.py)|完成独立结果核验后，raw／固定图像→只读前后对照HTML和专用图片链接；默认发布至8766服务根目录sft子目录|当前|

@@ -1,3 +1,5 @@
+# Purpose: exclude local environments, private submissions and regenerable large outputs.
+# Git reads these patterns automatically; compact experiment evidence stays tracked.
 __pycache__/
 *.py[cod]
 .venv/
@@ -14,3 +16,6 @@ artifacts/model_cache/
 
 # Local user backups and screenshots; reviewed derivatives are versioned separately.
 temp/
+
+# Preparation source copy is retained on NAS; canonical source and hashes are tracked.
+artifacts/assisted_sft_v1/preparation/

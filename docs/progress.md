@@ -1,8 +1,12 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-06。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-14。
 
 ## 当前交接摘要
+
+- **2026-10-14第4阶段执行中，未完成：** 同主机pengxingchen-91／同NAS，main接管5fc4395（干净、fetch同步），旧任务完成交接且无本任务计算残留。新增独立assisted_sft入口与冻结协议，320对train→1280条答案／状态任务，80对dev固定C0/CR/CT输入；正式证据trainer不变，evidence_verified=false。模型沿用Qwen3.5-4B，Conda spatialframe pip check通过。
+- 训练smoke `artifacts/runs/20261014T143133Z_pengxingchen-91_assisted_sft_smoke_448169aa` 正常exit0，8条／1优化步，模型保存通过；83项测试通过。旧训练前C0/CR/CT各160条原始输出及输入身份通过核验。首次预处理膝盖词识别失败已保留部分产物和日志，修复仅在新训练渲染，不改旧dev代码；详见[本阶段说明](assisted_sft_v1_report.md)。
+- 正式训练/评价的实际run和终态以artifacts/assisted_sft_v1/execution.json、evaluation_execution.json及run/status.json为准；正式run为artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391，wrapper534129／Python534155、工具会话13502，单卡训练中，非完成交付。训练一轮160优化步，仅最终checkpoint，无dev调参，不支持resume；中断须保存所有部分记录，不声称恢复。推理、指标、独立复算和完整验收仍待完成。原始来源5fc4395加新模块snapshot为实际训练代码，后续提交不是基模型推理源码。
 
 - **2026-10-13 Word汇报交付（文档转换）：** main基点97e7924f1025cd0b9bd7f4152a77f438e91882a7，同主机pengxingchen-91／同NAS接续文档任务，初始工作区干净，fetch成功。新增[Word汇报](../reports/导师汇报_20261014.docx)，原Markdown不变；使用/tmp隔离安装的Pandoc与python-docx转换并设置A4、中文字体、表格宽度和分页。7图直接嵌入且与来源SHA一致，5表、11个固定源码版本的GitHub证据链接、章节及关键数字、DOCX ZIP结构检查通过；未安装Word／LibreOffice，未作实际页面渲染验收。输入／输出SHA、生成器版本及检查记录见reports/assets/20261014/word_export.json；本次只改文档索引／进度并新增DOCX与导出记录，无实验、训练、GPU等待或资源阻塞。下一实验仍为第4阶段辅助状态SFT，远端SHA核验以交付消息为准。
 - **2026-10-13汇报配图修订（仅文档与图片副本）：** main基点9cd34da37562b52e69ff6f911495d552eb16e94c，同主机／NAS，接续上次文档交付，初始工作区干净，fetch成功。按用户要求将导师汇报改为口语化表述，补齐六组提示对照、完整六组结果表及7张实际实验输入图；图片无改绘，来源与逐图SHA见reports/assets/20261014/manifest.json。图片逐张目视检查，并检查解码、来源哈希、相对链接、结果表及git diff；未运行模型、训练或等卡，无新增run和资源依赖。改动范围仅汇报、配图清单／副本、索引与本进度；提交推送及远端核验以交付消息为准，下一实验仍为第4阶段辅助状态SFT。
