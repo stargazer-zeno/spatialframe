@@ -1,15 +1,36 @@
 {
-  "status": "training_complete_evaluation_running",
-  "stage_complete": false,
+  "status": "complete",
+  "stage": "auxiliary-label SFT fixed-input comparison",
+  "stage_complete": true,
   "evidence_verified": false,
+  "training_source_base": "5fc43954c28e68f4f3b698eee6913a79e17fefd3",
+  "evaluation_source_commit": "ff23e872aa516373a4e8b8475854e93c7c1ea738",
   "files": {
+    "artifacts/assisted_sft_v1/analysis.json": "155a9a7469823261ccdec538216b668543a5073fcc8c141690ca9bc11b2c7a71",
+    "artifacts/assisted_sft_v1/browser_verification.json": "55b20ca20320ec8443aa86c6af1921e256d35327799eeb21c45874aad5c75514",
+    "artifacts/assisted_sft_v1/case_audit.json": "f3c17141e80c5aef3c3371f69fdb353cbd127a9760cf4021cb245c4fdfc67913",
+    "artifacts/assisted_sft_v1/completion.json": "8d6be02d9056366bd86237a7384a0e8e184e2a5e596fadae6408bc63680d4e35",
     "artifacts/assisted_sft_v1/eval_inputs.json": "ba6c779ccdf7c15cbcdf4942c709b584b01472bc58186cc4ab29f39fd69ff9e7",
-    "artifacts/assisted_sft_v1/evaluation_execution.json": "aba4016fed7a1971847635444b2a4640cd85144d97db79a6f67ae55655189c56",
+    "artifacts/assisted_sft_v1/evaluation.log": "63a74326d074274341f02aac5d820e0ec45b2b6b22d8d1da6b2122f86709efba",
+    "artifacts/assisted_sft_v1/evaluation_execution.json": "d599595bfc3441067064f85ac0f990615e83b9a0912d5589bb445756ec22efce",
+    "artifacts/assisted_sft_v1/evaluation_gpu.json": "842249c1833f4439e5ccf0b09e90aece0e151fef96282f88f014292bd79d222a",
     "artifacts/assisted_sft_v1/execution.json": "415189c99b3e51f217b994b9e787fc74238770e74d1055a9fa434b061edf5113",
+    "artifacts/assisted_sft_v1/online_review.json": "93c7bc510ffe856edde4093315965553b9251b4cc4541a20f3be008cdb08aad0",
     "artifacts/assisted_sft_v1/protocol.json": "b649e19588b91ef9f4c5eaeddc300cdd3726db9b32eeedafa2d33809b08af493",
+    "artifacts/assisted_sft_v1/results/base_C0.jsonl": "9222d56a7a0c853d81e9d90e1837897487f53ccab57788b07cc15a45f9e063a8",
+    "artifacts/assisted_sft_v1/results/base_CR.jsonl": "1d4dbe76e0d132e4f8a2f409e71cb2dbfb5fc9e50950e55552000f7fc84022c9",
+    "artifacts/assisted_sft_v1/results/base_CT.jsonl": "dd80eb1787d9132347ff1310c583e936af03313e61a313eb23863701c97bcda2",
+    "artifacts/assisted_sft_v1/results/metrics.json": "55d479eaa84632621ca32201b689781e81ce2e100f8a19f715e46e99d29abf4f",
+    "artifacts/assisted_sft_v1/results/review.html": "fe5fe71ef38df8d72a229eea54ed93b4b5ebcdd1c80e3db91bc69c9db0b56815",
+    "artifacts/assisted_sft_v1/results/run_index.json": "0c8c3f46c454e7e3cb394652ec6a132ccac917bfb6b0ac33e315daa65cfb6bd1",
+    "artifacts/assisted_sft_v1/results/sft_C0.jsonl": "4bab704621365e5f4fe62e5e95f014d2cc1d621562d4f21f38180e440b52eef1",
+    "artifacts/assisted_sft_v1/results/sft_CR.jsonl": "52b328f1b756c6b98639c5a46661af903d556b13682de8c1af49bd9c329e544d",
+    "artifacts/assisted_sft_v1/results/sft_CT.jsonl": "f46147f6cba5a4a7a2a9202fa2bc8378e414b42d7edf4bdfe276c840955b2a53",
+    "artifacts/assisted_sft_v1/results_verification.json": "f2392c225086f4f9402973a514ae8730fd56495756698d501e430f701a5a413e",
     "artifacts/assisted_sft_v1/smoke_execution.json": "fedb94d6e418c0112a1ae3804410cf898445572bad7fdf9aaecffab206068a5f",
     "artifacts/assisted_sft_v1/smoke_verification.json": "abaeb5b7d4301cb4b5f22078e31a0d9281aeb1899018da8551c2863ba22de029",
     "artifacts/assisted_sft_v1/tests.log": "4ba46078fa84f4461a23e6bdb704ad524a745128487dc16dc0f423b218d290e3",
+    "artifacts/assisted_sft_v1/tests_delivery.log": "a5fa272af009e3ec41a0c1e2c36aa9fa8025834d25b2f30d9233604cbb85bb7b",
     "artifacts/assisted_sft_v1/train.jsonl": "58834856de1deea1f0e2aa4621791b3b8f0af8d518d4f3ac8e4a92b82070b79f",
     "artifacts/assisted_sft_v1/training/config.json": "f0ae369ea3aae556c7db35803acbe3cabc366c2b43d3c337a612b8322a6aeeee",
     "artifacts/assisted_sft_v1/training/execution.log": "b528e17d6452553b59506b9654c155c4213f415387728c104f064d62126ea859",
@@ -20,8 +41,19 @@
     "artifacts/assisted_sft_v1/training_live_audit.json": "85022e4959d04041bc5be2506b450451f4a1669427494a208d50de5aeae59025",
     "artifacts/assisted_sft_v1/training_verification.json": "0c46061f0be58a17bc2e3417a11bc87f9a7741368ef91ea3cdf03cd7b2a5644d"
   },
-  "source_commit": "5fc43954c28e68f4f3b698eee6913a79e17fefd3",
-  "source_identity": "Uncommitted added modules captured by protocol hashes and immutable run/source_snapshot; later commits do not replace actual training source.",
-  "full_runs": "NAS only",
-  "adapter_transfer_status": "Final adapter present only on shared NAS at artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter; all file hashes in training/training.json. Not in Git; no lossless training resume supported."
+  "full_runs": "Shared NAS only; source snapshots verified, compact metadata tracked",
+  "adapter_transfer_status": {
+    "git": "compact supervision, raw outputs, configs, logs, metrics and verification/index records",
+    "nas_only": "final adapter, full runs/source_snapshot, base weights/environments, original submissions and rendered images",
+    "adapter_transfer_path": "artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter",
+    "adapter_transfer_status": "present on shared NAS, hash verified; not backed up by Git",
+    "lossless_training_resume_supported": false
+  },
+  "future_not_completed": [
+    "trajectory SFT",
+    "dynamic policy",
+    "conditional GRPO",
+    "optional9B capacity comparison",
+    "independent final"
+  ]
 }

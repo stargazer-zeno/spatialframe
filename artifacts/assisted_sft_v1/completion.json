@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "stage": "auxiliary-label SFT fixed-input comparison",
+  "stage_complete": true,
+  "utc": "2026-10-14T15:35:09.869168+00:00",
+  "host": "pengxingchen-91",
+  "mount": "//172.20.137.85/pengxingchen -> /root/nas",
+  "branch": "main",
+  "training": {
+    "run": "artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391",
+    "exit_code": 0,
+    "source_base": "5fc43954c28e68f4f3b698eee6913a79e17fefd3",
+    "actual_source": "protocol hashes plus immutable run/source_snapshot include added modules",
+    "protocol_sha256": "b649e19588b91ef9f4c5eaeddc300cdd3726db9b32eeedafa2d33809b08af493",
+    "config_sha256": "f0ae369ea3aae556c7db35803acbe3cabc366c2b43d3c337a612b8322a6aeeee",
+    "training_sha256": "fb33f43ad05a4846b2fc267d07806aaa7afc71d98ace373e1e9614b7b49b0a26",
+    "adapter_sha256": {
+      "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+      "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+      "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+      "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+      "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    }
+  },
+  "evaluation": {
+    "run": "artifacts/runs/20261014T152024Z_pengxingchen-91_assisted_sft_eval_9ac571b1",
+    "exit_code": 0,
+    "source_commit": "ff23e872aa516373a4e8b8475854e93c7c1ea738",
+    "config_sha256": "94d53c7269d1e466b9750e8fd63f86cdcb8d9b5e68c7a22c2fadaefa61622978",
+    "source_snapshot_verified": true,
+    "records": 480,
+    "baseline_records": 480,
+    "dev_pairs": 80
+  },
+  "process_status": {
+    "training_wrapper": 534129,
+    "training_python": 534155,
+    "evaluation_wrapper": 547442,
+    "evaluation_python": 547456,
+    "all_exited": true,
+    "gpu_waiter": false
+  },
+  "gpu": {
+    "index": 3,
+    "uuid": "GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004",
+    "released": true,
+    "final_memory_mib": 1,
+    "final_utilization_percent": 0
+  },
+  "validation": {
+    "unit_tests": 85,
+    "training_complete_order_and_updates": true,
+    "independent_integer_frame_pair_transition_scores": true,
+    "input_image_prompt_and_token_equality": true,
+    "browser_cards": 160,
+    "browser_decoded_images": 480,
+    "filters_verified": true,
+    "source_snapshots_verified": true,
+    "classes_and_regressions_reported": true
+  },
+  "evidence_verified": false,
+  "limitations": [
+    "One seed and historically exposed development corpus",
+    "Combined answer/state and mixed-view SFT; auxiliary-only gain not isolated",
+    "Body right recall decreases21–24pp despite higher balanced accuracy",
+    "Automatic CT remains below C0; no positive overall automatic-tool gain",
+    "No independent final or dynamic policy claim"
+  ],
+  "storage": {
+    "git": "compact supervision, raw outputs, configs, logs, metrics and verification/index records",
+    "nas_only": "final adapter, full runs/source_snapshot, base weights/environments, original submissions and rendered images",
+    "adapter_transfer_path": "artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter",
+    "adapter_transfer_status": "present on shared NAS, hash verified; not backed up by Git",
+    "lossless_training_resume_supported": false
+  },
+  "services": [
+    {
+      "pid": 317263,
+      "port": 8765,
+      "bind": "127.0.0.1"
+    },
+    {
+      "pid": 317264,
+      "port": 8766,
+      "bind": "0.0.0.0",
+      "root": "/tmp/spatialframe-online-review",
+      "url": "http://127.0.0.1:8766/sft/index.html",
+      "requires_ssh_forward": true
+    }
+  ],
+  "next_action": "Inspect right-class regression and task/view mixture on train, then freeze real tool-trajectory SFT/dynamic-policy development under implementation plan. No dev retuning; preserve final adapter.",
+  "not_completed_future": [
+    "trajectory SFT",
+    "dynamic policy",
+    "conditional GRPO",
+    "optional9B capacity comparison",
+    "independent final"
+  ]
+}

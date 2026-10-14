@@ -1,0 +1,58 @@
+{
+  "cases": [
+    {
+      "sample_id": "mq_05ef2eb284050a0135a6_body",
+      "gold": "left",
+      "base_C0": "right",
+      "sft_C0": "left",
+      "sft_CR": "left",
+      "sft_CT": "left",
+      "observation": "Reviewed target box encloses raised skate. The before/after C0 answer changes right to left; this is a case-level correction, not proof of the learned mechanism.",
+      "viewed_files": [
+        {
+          "path": "artifacts/tool_views/expansion_eval_v1/mq_05ef2eb284050a0135a6_body_review.png",
+          "sha256": "a898327c19c1e7a9ea554122ec5afcf4391a2f2994c3b731e4996614555f5415"
+        }
+      ]
+    },
+    {
+      "sample_id": "mq_1ba32801a4abd75c80a3_body",
+      "gold": "right",
+      "base_C0": "right",
+      "sft_C0": "left",
+      "sft_CR": "left",
+      "sft_CT": "left",
+      "observation": "Front-facing infant grips remote with the arm on image-left, consistent with accepted anatomical right. All SFT conditions answer left. This illustrates the observed right-class recall regression without changing labels.",
+      "viewed_files": [
+        {
+          "path": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_upper_limb0911.jpg",
+          "sha256": "1ba32801a4abd75c80a37404503e766e3b8278fd9c6613231055cf6947e19daf"
+        }
+      ]
+    },
+    {
+      "sample_id": "mq_099ad38d64c3089f9e19_body",
+      "gold": "left",
+      "base_C0": "right",
+      "sft_C0": "left",
+      "sft_CR": "left",
+      "sft_CT": "right",
+      "changed_render_pixels": 988,
+      "observation": "Both reviewed and automatic boxes visibly select the front foot near the board tip and same owner; renderings differ slightly. SFT CR answers left but CT right. Exact cause is not established by this example.",
+      "viewed_files": [
+        {
+          "path": "artifacts/tool_views/expansion_eval_v1/mq_099ad38d64c3089f9e19_body_review.png",
+          "sha256": "771b8a71cb51bdd31f0acaddc070010678b5fc3edc8e0fe8579ccfeb316754ff"
+        },
+        {
+          "path": "artifacts/runs/20261006T054933Z_pengxingchen-91_expansion_eval_2372bec0/mq_099ad38d64c3089f9e19_body_tool.png",
+          "sha256": "27c264d0bfcb70fed121d8479aaaf9fff5b5d2cf33ea9b3a2402b7877ed571a8"
+        }
+      ]
+    }
+  ],
+  "reviewer": "assistant visual inspection",
+  "new_human_evidence": false,
+  "evidence_verified": false,
+  "label_changes": false
+}
