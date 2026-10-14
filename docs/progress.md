@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **2026-10-14训练中复验：** main检查点04546d3已推送并核对；同主机PID534155及会话13502仍在运行，已观察到272条／34优化步，无重启。training_live_audit核验前156条顺序、任务覆盖、有限loss及完整训练源码快照；smoke_verification核验smoke adapter哈希、所有权重有限，56个LoRA B矩阵已更新。以上仅为运行健康证据，不是dev收益。在线8765/8766服务仍HTTP200，PID317263/317264，未改网页或审核数据。下一动作仍为等待同一正式run完成，再按本阶段报告命令核验训练、执行480条同输入评价和独立计数；不能把当前checkpoint当最终模型。
+
 - **2026-10-14第4阶段执行中，未完成：** 同主机pengxingchen-91／同NAS，main接管5fc4395（干净、fetch同步），旧任务完成交接且无本任务计算残留。新增独立assisted_sft入口与冻结协议，320对train→1280条答案／状态任务，80对dev固定C0/CR/CT输入；正式证据trainer不变，evidence_verified=false。模型沿用Qwen3.5-4B，Conda spatialframe pip check通过。
 - 训练smoke `artifacts/runs/20261014T143133Z_pengxingchen-91_assisted_sft_smoke_448169aa` 正常exit0，8条／1优化步，模型保存通过；83项测试通过。旧训练前C0/CR/CT各160条原始输出及输入身份通过核验。首次预处理膝盖词识别失败已保留部分产物和日志，修复仅在新训练渲染，不改旧dev代码；详见[本阶段说明](assisted_sft_v1_report.md)。
 - 正式训练/评价的实际run和终态以artifacts/assisted_sft_v1/execution.json、evaluation_execution.json及run/status.json为准；正式run为artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391，wrapper534129／Python534155、工具会话13502，单卡训练中，非完成交付。训练一轮160优化步，仅最终checkpoint，无dev调参，不支持resume；中断须保存所有部分记录，不声称恢复。推理、指标、独立复算和完整验收仍待完成。原始来源5fc4395加新模块snapshot为实际训练代码，后续提交不是基模型推理源码。
