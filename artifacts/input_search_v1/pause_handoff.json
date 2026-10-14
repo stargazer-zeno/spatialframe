@@ -1,0 +1,31 @@
+{
+  "status": "paused_by_user",
+  "recorded_utc": "2026-10-14T16:06:14.746955+00:00",
+  "host": "pengxingchen-91",
+  "branch": "main",
+  "source_commit": "b9669dea42ffdce766b9c807b47f6ac616ac22c5",
+  "run_path": "artifacts/runs/20261014T155630Z_pengxingchen-91_input_search_tools_4f37ace1",
+  "stopped_processes": [
+    557594,
+    557595,
+    557603
+  ],
+  "stop_method": "Verified Python command and cwd on owning host, SIGTERM; all three PIDs absent afterward; Conda log reports Terminated.",
+  "records": 80,
+  "new_tool_questions": 36,
+  "reused_questions": 44,
+  "model_predictions": 0,
+  "resume_supported": false,
+  "next_action": "Preserve partial run; verify frozen inputs/environment and launch a new complete tools run, then calibration -> select -> dev -> assistant review -> authorized trajectory SFT/dynamic-policy stage. Do not combine partial runs or restart completed annotation/SFT.",
+  "artifacts": {
+    "artifacts/input_search_v1/paused_tools/config.json": "b90590f226f876a56cf9efbd43425370274ab3627e5e3766025d8b3f1fd37692",
+    "artifacts/input_search_v1/paused_tools/execution.log": "636ecd732ce4bae1c74dadaf6dc684a7513eca66eeb056b14dc541c133bc1924",
+    "artifacts/input_search_v1/paused_tools/tools.jsonl": "c484b5192f54c24f87aa34087bb67931e7127de1cb5e3fa10e93efe4a24e5c5d"
+  },
+  "tests": "95 passed in 12.437 seconds; artifacts/input_search_v1/tests.log",
+  "storage": "Compact partial records/config/log and pause metadata in Git; full run, model, final adapter and PNGs on NAS only.",
+  "preview_services_retained": [
+    317263,
+    317264
+  ]
+}

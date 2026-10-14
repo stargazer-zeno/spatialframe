@@ -13,3 +13,11 @@
 原80对dev工具输出复用前次已核验记录。53对train备用及20对dev备用共146道题补跑同版本DINO＋RTMW，保存完整失败、原始观察、图像与来源哈希；新的渲染不产生新证据。完整运行在artifacts/runs，新图像在artifacts/tool_views/input_search_v1，紧凑协议与索引在artifacts/input_search_v1。
 
 运行顺序：`python -m mirrorframe.input_search prepare` → `tools` → `calibration` → `select` → `dev`。每次运行新ID，无推理resume；最多一张空闲GPU、等待最多60秒。两阶段授权与下一阶段要求见[实施计划](implementation_plan.md)。
+
+结果生成入口：`python -m mirrorframe.input_search_report calibration` 或 `dev`。它核对输入／提示／源码／raw身份和选择规则，输出分开校准、旧dev、新dev及合并指标；状态schema先验证，再将声明答案仅在内存投影给既有评分器，磁盘raw不改、状态不修正答案。当前工具run和进程身份见progress；模型校准尚未启动。
+
+独立核验命令：`python scripts/check_input_search.py calibration` 或 `dev`，复算整数、类别召回、配对、转移及同图视觉token一致性，dev阶段同时重算冻结选择。
+
+## 2026-10-15暂停
+
+用户要求暂停，已核实并终止本任务CPU工具进程。80条记录（36条新调用、44条复用）完整保留；尚无校准或dev答案，不产生准确率结论。95项测试通过。运行器不支持resume，下次保留此run并新建完整工具run，随后继续冻结校准／评价流程；状态、哈希和恢复顺序以[progress](progress.md)及[暂停清单](../artifacts/input_search_v1/pause_handoff.json)为准。

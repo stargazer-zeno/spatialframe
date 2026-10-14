@@ -177,5 +177,8 @@
 |[src/mirrorframe/input_search.py](../src/mirrorframe/input_search.py)|python -m mirrorframe.input_search prepare/tools/calibration/select/dev；main/reserve、最终adapter及真实工具→冻结输入、不可变运行及受逐类召回门槛约束的选择|当前|
 |[tests/test_input_search.py](../tests/test_input_search.py)|unittest验证输入隔离、真实工具失败回退、裁剪、状态schema和类别退化门槛|当前|
 |[docs/input_search_v1_report.md](input_search_v1_report.md)|第一阶段方法、命令、范围和结果；与progress配合阅读|当前|
-|`artifacts/input_search_v1/`|input_search生成protocol、无答案inputs、工具／校准／dev运行索引与selection；记录有限搜索和备用数据用途，不重写人工标注|当前，生成|
+|`artifacts/input_search_v1/`|input_search生成protocol、无答案inputs、工具／校准／dev运行索引与selection、calibration_results/dev_results及独立verification；另含pause_handoff暂停身份／SHA和paused_tools部分raw／配置／日志；记录有限搜索和备用数据用途，不重写人工标注|当前，生成|
 |`artifacts/tool_views/input_search_v1/`|input_variants.render_views从原图与声明审核几何生成叠图／人物上下文crop；PNG可重建，仅NAS|当前，生成|
+|[src/mirrorframe/input_search_report.py](../src/mirrorframe/input_search_report.py)|python -m mirrorframe.input_search_report calibration/dev；核对完整raw与输入／源码哈希，按schema在内存投影评分，输出分开校准／旧dev／新dev指标，原始文件不改|当前|
+|[tests/test_input_search_report.py](../tests/test_input_search_report.py)|unittest检查状态不修正声明答案、raw不变、错误schema不挽救及缓存篡改拒绝|当前|
+|[scripts/check_input_search.py](../scripts/check_input_search.py)|python scripts/check_input_search.py calibration/dev；compact raw→独立整数、左右召回、转移、同图视觉token及选择复算记录|当前|

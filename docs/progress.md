@@ -1,12 +1,14 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-14。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-15。
 
 ## 当前交接摘要
 
 - **2026-10-14新授权目标：连续执行两阶段，均尚未完成。** 用户明确授权助手核查第一阶段后继续后续阶段，最后统一人工检查；本次覆盖默认单阶段续接限制，不改变标注人工来源要求。第一阶段检查类别退化并有限搜索输入／提示；第二阶段按实施计划推进真实工具轨迹与动态策略，不自动开启GRPO。
 - **第一阶段准备已完成：** main接管308513e，工作区初始干净；同主机pengxingchen-91、同NAS，前次训练／评价已终止，fetch后与origin一致。新入口input_search及input_variants固定14条件，使用未参与SFT的53对train备用校准，原80对dev＋20对未评价dev备用在选择冻结后分开报告。原320/80数据和备用split不改，不根据dev挑提示；“最佳”仅限预登记候选，左右召回下降>5pp的候选不进入相应选择。详见[实施计划](implementation_plan.md)与[第一阶段报告](input_search_v1_report.md)。
-- 冻结协议及无答案inputs在artifacts/input_search_v1；最终adapter复用20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter，不重新训练。新真实工具需补跑146题，旧dev160题工具复用；随后106题×14条件校准、select冻结，再运行所选条件的200题dev。prepare与7项针对性测试已通过；当前还没有本轮工具或模型运行结果。实际run及进程将在执行索引记录；不得把准备完成当作两阶段完成。下一步tools→calibration→select→dev→助手结果核查，再继续第二阶段。
+- **2026-10-15用户要求暂停，已停止本任务计算。** 同主机pengxingchen-91／同NAS，main，实际运行源码b9669de及run/source_snapshot；run `artifacts/runs/20261014T155630Z_pengxingchen-91_input_search_tools_4f37ace1`。核实Python557603的命令和cwd后发送SIGTERM，Conda日志确认Terminated；wrapper557594、shell557595、Python557603均已退出。无本任务GPU计算或等卡进程；只读HTTP服务317263／317264保留。已落盘80条工具记录（36条新调用、44条旧记录复用），尚无本轮模型回答、校准选择或dev结果；两阶段均未完成。
+- **暂停保存：** 协议及无答案inputs保持冻结；95项完整测试通过（artifacts/input_search_v1/tests.log）。未完成源码（报告器、独立核验器及测试）、文档、紧凑部分记录／配置／日志与SHA清单一并提交；详见[暂停清单](../artifacts/input_search_v1/pause_handoff.json)。完整run、PNG、基础模型和最终adapter仍仅NAS；Git不备份权重。最终adapter复用下述已完成SFT产物，不重新训练。推送及远端核验结果以交付消息为准。
+- **恢复动作：** 当前工具运行器不支持resume，保留此次部分run；核验冻结输入、环境及路径后建立新完整tools run（146题新工具＋160题旧工具复用），不能拼接此80条作为完整结果。然后106题×14条件calibration→select冻结→所选条件200题dev→助手核查；按既有明确授权继续第二阶段真实工具轨迹SFT与动态策略，最后统一人工检查。最多一张空闲GPU、等待不超过60秒；不重做已完成标注／SFT。未经用户续接指令不重启。
 
 - **2026-10-14辅助标签SFT固定输入对照已完成。** 同主机pengxingchen-91／同NAS，main；本轮接管5fc4395，训练／核验检查点04546d3、ff23e87、2061098均已推送。最终交付提交及远端SHA以交付消息为准。第4阶段中的辅助SFT子阶段完成，轨迹SFT、动态策略、GRPO及独立final尚未启动。
 - **训练完成：** `artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391`，160优化步、1280条任务（640答案＋640状态）、640道train题，监督token68342，训练2734.23秒（不含初始化），可训练参数3637248。实际源码基点5fc4395加protocol冻结模块哈希及run/source_snapshot；完整快照已核验。训练执行exit0，顺序／覆盖／有限loss／参数更新及权重哈希通过独立检查。
