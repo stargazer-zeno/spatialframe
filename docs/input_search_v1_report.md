@@ -63,4 +63,4 @@
 
 ### dev执行中的基线复现核查
 
-本轮完整C0输出中的原160题，与上一轮SFT后C0的图像／提示哈希、实际输入／视觉token及原始回答逐字一致。尽管GPU3换为GPU0、输出上限64改为256，该原图基线没有出现输出变化。新20对和其他条件尚待完整评价，不将这项复现检查视为独立证据。详见[baseline_repeatability](../artifacts/input_search_v1/baseline_repeatability.json)。
+本轮完整C0／CR／CT输出中的各原160题（共480条），与上一轮SFT后对应条件的图像／提示哈希、实际输入／视觉token及原始回答逐字一致。尽管GPU3换为GPU0、输出上限64改为256，这三组固定输入基线没有出现输出变化。新20对和其他条件尚待完整评价，不将这项复现检查视为独立证据。详见[baseline_repeatability](../artifacts/input_search_v1/baseline_repeatability.json)。

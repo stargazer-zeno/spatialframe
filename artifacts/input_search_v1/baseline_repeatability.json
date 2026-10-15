@@ -13,6 +13,30 @@
   "new_output_limit": 256,
   "old_gpu": "GPU3",
   "new_gpu": "GPU0",
-  "scope": "Historical old-dev original-image baseline reproducibility only; not new independent evidence or a reason to change frozen selection.",
-  "evidence_verified": false
+  "scope": "Historical old-dev original/reviewed/automatic fixed-input baseline reproducibility only; not new independent evidence or a reason to change frozen selection.",
+  "evidence_verified": false,
+  "additional_groups": {
+    "CR": {
+      "old_file": "artifacts/assisted_sft_v1/results/sft_CR.jsonl",
+      "new_file": "artifacts/runs/20261015T025246Z_pengxingchen-91_input_search_dev_4fa17936/CR.jsonl",
+      "old_sha256": "52b328f1b756c6b98639c5a46661af903d556b13682de8c1af49bd9c329e544d",
+      "new_sha256": "dcf56fdbb9ba93b372328cb257f9d34b21330a676e1baad92489311c8887a956",
+      "old_dev_questions": 160,
+      "new_run_questions": 200,
+      "pixels_prompt_input_visual_tokens_equal": true,
+      "raw_text_differences": [],
+      "semantic_differences": []
+    },
+    "CT": {
+      "old_file": "artifacts/assisted_sft_v1/results/sft_CT.jsonl",
+      "new_file": "artifacts/runs/20261015T025246Z_pengxingchen-91_input_search_dev_4fa17936/CT.jsonl",
+      "old_sha256": "f46147f6cba5a4a7a2a9202fa2bc8378e414b42d7edf4bdfe276c840955b2a53",
+      "new_sha256": "e296a1e2eb7a8b46644af5c4bf95a648561985dc039305171f6e9364a00e55ba",
+      "old_dev_questions": 160,
+      "new_run_questions": 200,
+      "pixels_prompt_input_visual_tokens_equal": true,
+      "raw_text_differences": [],
+      "semantic_differences": []
+    }
+  }
 }
