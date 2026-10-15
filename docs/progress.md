@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **训练验收脚本与真实token边界检查完成：** check_trajectory_training可在训练前独立重建640题的动作／状态目标、固定顺序与来源，在smoke／正式训练后核对全部步骤、监督token、有限loss、实际adapter张量更新和源码快照；只保存紧凑日志，权重仍NAS。真实processor五种对话／目标的逐token边界核查通过（mask_full_target_check.json；早期三种结果mask_token_check.json保留），全套118测试通过（training_audit_tests.log，11.333秒）。此为验收工具验证，尚无新训练权重。initial_calibration_format_review.json保存文本核查：FIXED26格式失败中20顶层schema／4状态schema／2JSON语法，不修复输出，不作解剖或几何正确性断言。当前initial dev同run626793仍运行（最近FIXED89/200），CPU工具同run615439为197/640（147 ok／50 unavailable）。下一动作不变，待现存作业完成后依次核验，不重跑或混用部分结果。
+
 - **initial dev已启动：** initial校准审计与ST选择提交e1d641b后启动，实际推理源码e1d641b及run/source_snapshot，run `artifacts/runs/20261015T050745Z_pengxingchen-91_trajectory_eval_initial_dev_eb014bcc`；主机pengxingchen-91，Python626793／Conda626674，会话99655，日志/tmp/spatialframe-trajectory-initial-dev.log，完整身份见initial_dev_launch.json。复用原200题C0/ST，新增200题FIXED与200题DYNAMIC，按冻结协议独立推理；不把当前初始化状态记成完成。CPU tools同run615439继续（最近155/640、112 ok／43 unavailable）；仅一个GPU任务。后续先完成initial dev核验，CPU工具完成后核验并运行ST train teacher，再冻结监督集与执行policy/control smoke及正式训练。
 
 - **initial校准完成并冻结ST，准备dev：** run 20261015T045204Z_pengxingchen-91_trajectory_eval_initial_calibration_5fcbab1a已exit0、Python622105退出；424条（原C0/ST各106条完整复用，FIXED/DYNAMIC各106条新推理）。逐条历史／图像／raw／调度成本及全源码快照核验通过，独立计数一致，见results_initial_calibration/verification.json、audit.json。C0/ST/FIXED/DYNAMIC分别75/76/54/69题正确，29/29/16/27对，格式失败0/0/26/1；DYNAMIC调用4次定位器／11次底层工具。body左召回.6061/.6970/.3939/.4848，右.6/.6/.5/.6，FIXED未过ST锚点5pp门槛，唯一合格固定候选为ST；selection_initial.json于2026-10-15T05:06:32Z冻结，未据结果改提示／评分／训练方案。工具CPU采集仍存活，训练尚未开始。

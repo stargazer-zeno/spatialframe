@@ -1,0 +1,60 @@
+{
+  "groups": {
+    "FIXED": {
+      "raw_sha256": "ff7b28a6b5cae092149f3d6d8a9bc510b03064404bab2aa454fb0f3e818998a8",
+      "failures": 26,
+      "reasons": {
+        "invalid_response: Expecting ',' delimiter: line 1 column 22 (char 21)": 1,
+        "invalid_response: expected state and semantic_answer": 20,
+        "invalid_response: Expecting ',' delimiter: line 1 column 13 (char 12)": 1,
+        "invalid_response: state schema mismatch": 4
+      },
+      "frames": {
+        "screen": 14,
+        "body": 12
+      },
+      "cases": [
+        {
+          "sample_id": "mq_13adc5e53fd4b2e26106_screen",
+          "reason": "invalid_response: Expecting ',' delimiter: line 1 column 22 (char 21)",
+          "tool_status": "ok",
+          "raw_turns": [
+            "{\"state\":\"target_box\":[201.85516357421875,313.15789794921875,245.59849548339844,359.5218505859375],\"owner_box\":[17.892160415649414,5.223503112792969,244.9553680419922,635.1134033203125],\"body_identity\":\"left\",\"semantic_answer\":\"left\"}\n"
+          ]
+        },
+        {
+          "sample_id": "mq_2b939475a3b00ed0e33c_body",
+          "reason": "invalid_response: expected state and semantic_answer",
+          "tool_status": "unavailable",
+          "raw_turns": [
+            "{\"status\":\"unavailable\",\"observations\":{},\"target_box\":[192.32,224.64,288,320],\"owner_box\":[128,32.64,320,384],\"body_identity\":\"left\",\"semantic_answer\":\"left\"}\n"
+          ]
+        }
+      ]
+    },
+    "DYNAMIC": {
+      "raw_sha256": "72a55c9b5606ae7fd477e3421ab2bae2338df8e7bd6a6704f377b91051aeea26",
+      "failures": 1,
+      "reasons": {
+        "invalid_response: expected state and semantic_answer": 1
+      },
+      "frames": {
+        "screen": 1
+      },
+      "cases": [
+        {
+          "sample_id": "mq_2bfaa6c278ece184c74a_screen",
+          "reason": "invalid_response: expected state and semantic_answer",
+          "tool_status": "unavailable",
+          "raw_turns": [
+            "{\"action\": \"locate\"}\n",
+            "{\"action\": \"answer\", \"semantic_answer\": \"left\"}\n"
+          ]
+        }
+      ]
+    }
+  },
+  "review": "Assistant text-only inspection of actual raw JSON failures; no image/geometry or anatomical correctness claim, no human annotation.",
+  "interpretation": "FIXED has20wrong top-level schemas,4state schema failures and2JSON syntax failures. Failures remain wrong under frozen scoring; no parser or training-plan change.",
+  "evidence_verified": false
+}

@@ -43,8 +43,10 @@
 | [tests/test_trajectory_dialogue.py](../tests/test_trajectory_dialogue.py) | 动作标签来源、严格解析、工具失败和白名单测试 | unittest；合成train/dev／工具输出→防泄漏及严格动作验证 | 当前 |
 | [scripts/publish_trajectory_review.py](../scripts/publish_trajectory_review.py) | 两阶段导航与三检查点200题在线只读核验页 | --out 新目录；全部已独立核验dev包→HTML、懒加载图片与仅展开才请求的raw JSON、发布manifest；未齐全不发布 | 当前 |
 | [scripts/check_trajectory_review.py](../scripts/check_trajectory_review.py) | 真实Chromium检查在线轨迹页及按需加载 | --url --out；实际发布页→全部图像解码、各筛选、三检查点展开记录、前序页面链接与截图；不代表客户端SSH验收 | 当前 |
+| [scripts/check_trajectory_training.py](../scripts/check_trajectory_training.py) | 监督集与真实SFT权重的独立训练验收 | --variant policy/control [--prepared-only或--smoke]；固定gold／teacher／监督集／步骤／adapter→目标顺序、token、真实参数更新核验与紧凑日志，权重不复制入Git | 当前 |
+| [tests/test_trajectory_training_audit.py](../tests/test_trajectory_training_audit.py) | 训练核验对错误顺序、更新步、token与非有限loss的拒绝测试 | unittest；字符tokenizer仅作记账测试，真实token边界另由check_trajectory_mask验证 | 当前 |
 | [scripts/check_trajectory_teacher.py](../scripts/check_trajectory_teacher.py) | 完整train teacher的独立raw／输入／源码快照核验和紧凑归档 | C0或ST；完整run→teacher组目录及verification.json，不调用模型或改答案 | 当前 |
-| [scripts/check_trajectory_mask.py](../scripts/check_trajectory_mask.py) | 真实处理器的多轮loss掩码检查 | --out NEW_JSON；本地processor和合成工具消息→逐token监督与图像数量核验，不运行模型 | 当前 |
+| [scripts/check_trajectory_mask.py](../scripts/check_trajectory_mask.py) | 真实处理器的多轮loss掩码检查 | --out NEW_JSON；本地processor和合成工具消息→逐token监督、独立目标token边界与图像数量核验，含直接回答及完整状态，不运行模型 | 当前 |
 | [src/mirrorframe/trajectory_tools.py](../src/mirrorframe/trajectory_tools.py) | 主训练集真实工具轨迹准备，防止校准／dev混入 | python -m mirrorframe.trajectory_tools prepare/run/verify；640道train图像和当前问题→冻结输入、真实CPU工具记录及叠图 | 当前 |
 | [tests/test_trajectory_tools.py](../tests/test_trajectory_tools.py) | 轨迹准备划分与来源隔离测试 | unittest；合成污染输入→排除备用／dev并拒绝重复ID和跨集来源 | 当前 |
 | [artifacts/trajectory_sft_v1/](../artifacts/trajectory_sft_v1/) | 第二阶段准备／teacher／评价协议、无答案输入、紧凑raw与执行／核验索引 | trajectory_tools生成；完整工具run及图片在NAS artifacts/runs，紧凑协议／索引随Git；训练协议另行冻结 | 生成中，非完成阶段 |
