@@ -31,6 +31,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存用户
 | [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
 | [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | NAS／GitHub接管、固定模型迁移限制、资源策略与统一交接指南 | 先选存储场景；两种可复用提示词→继续一个已授权阶段、检查并同步 | 当前 |
 | [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |
+| [src/mirrorframe/trajectory_comparison.py](../src/mirrorframe/trajectory_comparison.py) | 三检查点之间的严格逐题／配对／类别变化及成本对照 | python -m mirrorframe.trajectory_comparison；全部审计通过的dev和校准固定选择→comparison.json，不据dev另选模型／提示 | 当前，待policy/control完成 |
+| [tests/test_trajectory_comparison.py](../tests/test_trajectory_comparison.py) | 跨检查点转移计数、完整配对与原始答案保护测试 | unittest；合成配对数据→验证比较逻辑，非实验结果 | 当前 |
 | [src/mirrorframe/trajectory_report.py](../src/mirrorframe/trajectory_report.py) | 已完成轨迹评价的逐条输入／调度／成本核验与分类配对报告 | calibration或dev --variant；完整raw、真实工具和gold→不修改raw的紧凑包、类别／转移／bootstrap与成本指标 | 当前 |
 | [scripts/check_trajectory_tools.py](../scripts/check_trajectory_tools.py) | 完整main train真实工具数据验收与紧凑归档 | 完整tools_execution、冻结输入／源码、真实调用与渲染→tools_verified目录；检查覆盖顺序、失败回退、几何、哈希与耗时，不认定语义正确 | 当前，待完整640条后执行 |
 | [tests/test_trajectory_tool_audit.py](../tests/test_trajectory_tool_audit.py) | 工具证据被改写／失败处理／计费／几何门槛测试 | unittest；合成临时记录验证拒绝逻辑，不作为实验数据 | 当前 |

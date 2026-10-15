@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **跨检查点比较已实现、待真实训练结果：** trajectory_comparison只接受initial/policy/control三组审计绑定的完整dev与校准固定选择，输出三检查点同条件，以及policy动态对control原图／固定／动态的逐题、配对、body/screen、左右类别转移及模型／工具成本；全部比较预先列举，不按dev挑胜者，不修改冻结训练／推理代码。3项计数／完整配对／原始答案保护测试通过；全套结果见comparison_tests.log。当前无真实comparison.json，必须待两个新adapter的校准／dev完成后执行 `python -m mirrorframe.trajectory_comparison` 并纳入最终核验报告。CPU同run615439仍活跃，最近349/640（244 ok／105 unavailable）；GPU驻留635485未释放。下一步仍为完整工具验收→ST teacher→训练与评价，不重启采集或以部分数据训练。
+
 - **训练工具验收入口已补齐：** scripts/check_trajectory_tools.py在完整640条后核对实际顺序／覆盖、原图和两种渲染哈希、失败原图回退、调用顺序与计数／时间、观察和真实记录一致性、框点几何及完整源码快照，输出tools_verified紧凑包，不把自动几何认定成人工证据。5项篡改／错误处理测试通过，全套126项通过（tool_audit_tests.log，11.079秒）。已对采集中的331条完整记录做只读前缀核验并通过，未产生全量通过声明；当前同主机同PID615439仍采集，最近333/640（237 ok／96 unavailable），无重启。GPU驻留635485仍保持，原冻结运行代码未改。下一动作在该run完整结束后执行 `conda run -n spatialframe python scripts/check_trajectory_tools.py`，然后确认同GPU0并启动ST teacher；后续训练／评价顺序不变，阶段未完成。
 
 - **initial dev核验与真实按需集成已完成（2026-10-15 05:42 UTC）：** 800条raw及完整源码／历史／图像／调用成本核验通过，独立计数见results_initial_dev/audit.json。C0/ST/FIXED/DYNAMIC各200题，正确141/136/115/138，完整正确题对53/49/35/49；FIXED格式失败30，其余0，DYNAMIC实际调度6次／18底层调用。旧160题分别113/105/89/112正确，新40题28/31/26/26；body左右召回及转移见metrics.json，不据dev改已冻结方案。预声明的两条initial live检查在同GPU0以新进程完成（源码2247c7382f70ef70cef19635e9d9deaab5308215），locate真实执行3次底层调用，answer零调用；两例全部raw文本与重放一致，locate观察／置信度／调用结果（除计时）／两种渲染哈希一致。证据live_initial_verification.json及live_initial_{locate,answer}/；两次run/source_snapshot在NAS，命令与路径见对应launch.json。仅证明这两条功能与复现检查，不增加dev分数或人工证据。当前无模型推理进程；GPU驻留635485继续，CPU工具615439同run仍运行，最近319/640（227 ok／92 unavailable）。下一动作：完整640工具结束后核验并启动ST teacher，再prepare训练集、独立训练前检查、policy/control smoke与正式训练；各检查点校准选择后dev核验，最终统一在线交付。第二阶段尚未完成，不能将initial结果当作新策略结果。
