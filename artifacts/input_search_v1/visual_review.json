@@ -1,0 +1,79 @@
+{
+  "scope": "Assistant visual diagnostic on calibration input; not independent human evidence, no label edit or frozen prompt/tool change, no model outcome yet.",
+  "evidence_verified": false,
+  "checked_utc": "2026-10-15T01:55:29.438096+00:00",
+  "cases": [
+    {
+      "sample_id": "mq_13adc5e53fd4b2e26106_body",
+      "split": "calibration",
+      "question": "穿深色制服外套和裙装的人的拎黑色包的手属于其自身的左侧还是右侧？",
+      "run_tools": "artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a/tools.jsonl",
+      "tool_record_sha256": "d5ee3040040811ca1ad369e0b9ef408864bd7be952315a6559c10d093d25863a",
+      "images_inspected": [
+        {
+          "path": "artifacts/tool_views/input_search_v1/mq_13adc5e53fd4b2e26106_body_review.png",
+          "sha256": "b1dd4fba01bcf5b57cd421784e2cd1c64854737a21e89eb56e48ad4496b01c62"
+        },
+        {
+          "path": "artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a/mq_13adc5e53fd4b2e26106_body_tool.png",
+          "sha256": "182127a92773a4e970df46fc79ee8906525229aed5301f7a02c944160ac76574"
+        }
+      ],
+      "finding": "Reviewed target encloses the screen-left hand holding the black bag; automatic target encloses the other, screen-right hand. Owner box and shoulder anchors appear nearly coincident.",
+      "log_evidence": {
+        "queries": {
+          "owner_text": "穿深色制服外套和裙装",
+          "target_text": "人的拎黑色包的手",
+          "owner_query": "person.",
+          "target_query": "hand.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "selected_target": {
+          "box": [
+            201.85516357421875,
+            313.15789794921875,
+            245.59849548339844,
+            359.5218505859375
+          ],
+          "score": 0.496838241815567,
+          "label": "hand"
+        },
+        "target_candidates": [
+          {
+            "box": [
+              201.85516357421875,
+              313.15789794921875,
+              245.59849548339844,
+              359.5218505859375
+            ],
+            "score": 0.496838241815567,
+            "label": "hand"
+          },
+          {
+            "box": [
+              17.789154052734375,
+              330.8612365722656,
+              47.05697250366211,
+              379.923828125
+            ],
+            "score": 0.39726147055625916,
+            "label": "hand"
+          },
+          {
+            "box": [
+              17.62782859802246,
+              314.517578125,
+              47.82655334472656,
+              379.98828125
+            ],
+            "score": 0.309006929397583,
+            "label": "hand"
+          }
+        ]
+      },
+      "interpretation": "The target query hand. drops the carrying-black-bag relation. Higher detector confidence selected the other hand; status ok is availability, not semantic correctness. This is one observed case, not a population error rate.",
+      "model_effect": "Pending calibration outputs; no claim that this caused an answer regression yet."
+    }
+  ]
+}
