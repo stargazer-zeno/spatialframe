@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **control dev已启动：** 完整校准验收与ST冻结提交99a5aa2后，运行四组各200题（旧160／新40，共800回答），实际推理源码99a5aa2及run/source_snapshot；run 20261015T104634Z_pengxingchen-91_trajectory_eval_control_dev_ccd328f6，主机pengxingchen-91，Python720067／会话22349，命令与日志见control_dev_launch.json。启动前GPU0仅驻留520 MiB、UUID一致，655778／75789继续保留。当前启动／加载中，核对实际gpu.json与进程，不重复启动；完整exit0后trajectory_report dev --variant control及check_trajectory_results.py --variant control --split dev，然后trajectory_comparison跨检查点比较、三条预声明policy/control实际功能检查、退化案例核查、两阶段在线发布与最终全套测试。第二阶段仍未完成。
+
 - **control校准完整验收并冻结ST：** run 20261015T102517Z_pengxingchen-91_trajectory_eval_control_calibration_fb7e2670，实际源码7ef907a及完整快照；Python714999退出、会话56603 exit0，424条历史／图像／raw／调度成本核验及独立评分复算通过，见results_control_calibration/verification.json、audit.json。C0/ST/FIXED/DYNAMIC各106题正确78/71/55/70，53题对完整正确32/26/19/25，格式失败0/0/27/1；动态实际1次工具调用／3底层调用，其余105题未调用（其中1条动作格式失败）。body左召回.666667/.545455/.333333/.484848，右.65/.7/.5/.65；FIXED未通过ST锚点5pp门槛，selection_control.json冻结ST为唯一合格固定候选。live_control_cases.json在dev前按校准成功解析动作的首个sample_id预声明locate和answer功能样例，不按gold／正确性选择，格式失败另计、不修复。GPU0驻留655778／75789继续。下一动作：control四组dev各200题，报告与独立复算，然后跨检查点比较、三条已声明policy/control真实功能检查、退化案例审查、在线发布和最终全套测试；第二阶段未完成，不据结果调参。
 
 - **control校准已启动：** policy dev完整验收提交7ef907a后，运行同预算追加SFT对照的四组各106题（424回答），实际推理源码7ef907a及run/source_snapshot；run 20261015T102517Z_pengxingchen-91_trajectory_eval_control_calibration_fb7e2670，主机pengxingchen-91，Python714999／会话56603，完整命令与日志见control_calibration_launch.json。启动前GPU0仅驻留520 MiB，UUID一致；655778／75789持续保留。当前启动／加载中，核对实际gpu.json与进程，不重复启动。完整exit0后trajectory_report calibration --variant control及check_trajectory_results.py --variant control --split calibration，再冻结选择并dev；随后跨检查点比较、预声明真实功能检查、案例核查、在线交付和最终全套测试。第二阶段未完成。
