@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **第二阶段真实工具采集运行中：** 冻结准备协议与无答案640题输入在artifacts/trajectory_sft_v1；启动源码6779c0a及run完整source_snapshot，run `artifacts/runs/20261015T043401Z_pengxingchen-91_trajectory_tools_e8186fea`。主机pengxingchen-91，Python615439／wrapper615431，命令 `conda run --no-capture-output -n spatialframe python -m mirrorframe.trajectory_tools run`，会话96483，日志/tmp/spatialframe-trajectory-tools.log；已核实进程存活且首条真实工具结果ok，CPU执行，无GPU等待。准备阶段全套100项测试通过（preparation_tests.log，11.692秒）；数据／图片／后端依赖和工具权重元数据核查通过。不可重复启动或把running当完成；下次先查本run进程和status。此准备协议不冻结尚未实现的训练／推理模块。下一步构造仅train的真实反事实动作标签、assistant-only多轮loss并warm-start已有adapter，再做同预算对照；训练及dev评价仍未执行。
+
 - **2026-10-15恢复第二阶段：** 用户重新激活两阶段目标，同主机pengxingchen-91／同NAS，从干净main提交8727595接续，暂停交接已确认没有本任务计算或等待进程。现开发主训练集真实工具轨迹准备，640题仅图像和当前问题进入定位器；53对校准备用及所有dev不参与优化器或动作标签。第一阶段继续复用；第二阶段训练、动态策略及比较尚未完成。
 
 - **2026-10-15用户主动暂停：** 暂停前阶段交付提交 `335c48c8d067ebe961469b572b3f677777e90e62`，分支main，主机pengxingchen-91，同NAS，接管时工作区干净。已在本机核查进程命令，无本任务训练、推理或等卡进程，无需终止计算；仅保留只读HTTP服务317263／317264供查看结果。第一阶段已完成，第二阶段未启动，无第二阶段部分输出；已有输入、模型、配置、run身份与校验记录见下列条目，不重复实验或重训。此次仅更新暂停交接文档并检查diff，无代码／数据变更；远端同步结果以本次回复为准。恢复时从下述“下一动作与验收”的真实工具轨迹SFT和动态策略继续，不自动开展GRPO。
