@@ -4,9 +4,10 @@
 
 ## 当前交接摘要
 
-- **2026-10-15用户解除暂停，任务恢复执行。** 同主机pengxingchen-91、同NAS；main接管b065333，工作区干净，fetch后与origin一致；旧计算进程已按上次暂停记录退出。本轮冻结输入／环境检查通过，新完整工具run为 `artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a`，实际源码b065333及run/source_snapshot，wrapper575601／Python575610，会话29212，日志 `/tmp/spatialframe-input-search-tools-resumed.log`。正在CPU4线程运行；旧80条部分run保持原样，不拼接。尚无本轮模型回答，后续tools→calibration→select→dev→助手核查→已授权第二阶段；下列暂停段为历史记录。
+- **2026-10-15恢复后真实工具已完成，进入校准。** 同主机pengxingchen-91、同NAS；main接管b065333并确认干净同步。工具run `artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a`，实际源码b065333及run/source_snapshot；wrapper575601／Python575610正常退出（会话29212 exit0）。完整306题覆盖、输入／叠图／裁剪哈希及160条旧记录来源通过核验：146条新调用、160条复用；224条ok、82条unavailable，后者空观察回退。校准106题可用68／不可用38，原dev160题124／36，新增dev40题32／8；可用率不是定位准确率。紧凑raw／配置／日志及SHA在artifacts/input_search_v1/tools和tools_verification.json。
+- **模型校准已启动：** `conda run --no-capture-output -n spatialframe python -m mirrorframe.input_search calibration`，wrapper585580／Python585594，会话87658，日志 `/tmp/spatialframe-input-search-calibration.log`；实际来源c0f3a9f及新run/source_snapshot，run为 `artifacts/runs/20261015T021424Z_pengxingchen-91_input_search_calibration_7c65839b`，GPU0（GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2）；运行前该卡1MiB／0%。同一最终SFT adapter、106题×14条件、256输出token，最多一张空闲GPU、等待上限60秒。当前尚无完整校准结果／冻结选择／dev评价，不能报告新准确率。后续校准report/check→select→dev→助手核查→已授权第二阶段。下列暂停记录保留为历史，不再代表当前任务状态。
 
-- **恢复后的报告实现检查：** 新增只读在线对照发布器；逐条件成本统计计入全部真实工具尝试（含失败及历史复用），独立核验器复算。源码未改变冻结推理条件；96项完整测试通过（tests.log），工具run仍运行中。恢复run前80条与暂停run的状态、观察、归属及图像哈希一致（含36条重跑调用），见tool_repeatability.json；这是复现核查，不是准确率结论，也不复用部分run。助手实际查看1道校准题的审核／自动图，确认自动流程将拎包手误选为另一只手（查询hand.丢失目标关系），见visual_review.json；尚无模型输出，不推断答案影响。页面须待完整dev核验后生成，不把组件耗时和人工审核条件当成端到端部署成本。
+- **恢复后的报告实现检查：** 新增只读在线对照发布器；逐条件成本统计计入全部真实工具尝试（含失败及历史复用），独立核验器复算。源码未改变冻结推理条件；96项完整测试通过（tests.log），工具run已完成。恢复run前80条与暂停run的状态、观察、归属及图像哈希一致（含36条重跑调用），见tool_repeatability.json；这是复现核查，不是准确率结论，也不复用部分run。助手实际查看1道校准题的审核／自动图，确认自动流程将拎包手误选为另一只手（查询hand.丢失目标关系），见visual_review.json；尚无模型输出，不推断答案影响。页面须待完整dev核验后生成，不把组件耗时和人工审核条件当成端到端部署成本。
 
 - **2026-10-14新授权目标：连续执行两阶段，均尚未完成。** 用户明确授权助手核查第一阶段后继续后续阶段，最后统一人工检查；本次覆盖默认单阶段续接限制，不改变标注人工来源要求。第一阶段检查类别退化并有限搜索输入／提示；第二阶段按实施计划推进真实工具轨迹与动态策略，不自动开启GRPO。
 - **第一阶段准备已完成：** main接管308513e，工作区初始干净；同主机pengxingchen-91、同NAS，前次训练／评价已终止，fetch后与origin一致。新入口input_search及input_variants固定14条件，使用未参与SFT的53对train备用校准，原80对dev＋20对未评价dev备用在选择冻结后分开报告。原320/80数据和备用split不改，不根据dev挑提示；“最佳”仅限预登记候选，左右召回下降>5pp的候选不进入相应选择。详见[实施计划](implementation_plan.md)与[第一阶段报告](input_search_v1_report.md)。
