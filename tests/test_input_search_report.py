@@ -8,7 +8,7 @@ misrepresented as a measured automatic pipeline.
 import copy
 import json
 import unittest
-from mirrorframe.input_search_report import project, pipeline_cost
+from mirrorframe.input_search_report import project, pipeline_cost, geometry_agreement
 from mirrorframe.input_variants import parse
 
 
@@ -49,6 +49,20 @@ class InputReportTests(unittest.TestCase):
             self.assertEqual(result['tool_plus_answer_seconds'],5)
             self.assertEqual(result['tool_calls'],0)
             self.assertFalse(result['reviewed_geometry_cost_included'])
+
+    def test_missing_geometry_is_not_zero_overlap_or_review_fallback(self):
+        gold=[dict(sample_id=s,target_box=[0,0,2,2],owner_box=[0,0,10,10])
+              for s in ('missing','wrong_target')]
+        tools={'missing':dict(status='unavailable',observations={}),
+               'wrong_target':dict(status='ok',observations=dict(
+                   target_box=[8,8,10,10],subject_box=[0,0,10,10]))}
+        rows=geometry_agreement(gold,tools)
+        self.assertIsNone(rows[0]['target_iou'])
+        self.assertIsNone(rows[0]['owner_iou'])
+        self.assertEqual(rows[1]['target_iou'],0)
+        self.assertEqual(rows[1]['owner_iou'],1)
+        tools['missing']['observations']=tools['wrong_target']['observations']
+        with self.assertRaises(ValueError):geometry_agreement(gold,tools)
 
 
 if __name__=='__main__':unittest.main()

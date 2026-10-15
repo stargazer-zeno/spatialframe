@@ -17,6 +17,7 @@ from .input_variants import GROUPS,request,parse
 from .io import read_jsonl,write_json,sha256
 from .paired_report import score,transitions
 from .overlay_report import pair_transition
+from .geometry import iou
 
 
 def project(records):
@@ -44,6 +45,21 @@ def pipeline_cost(group, records, tools):
         interpretation='Sum of recorded component timings, including failed tool attempts; '
             'reused historical tools are charged at recorded cost. Not an online end-to-end '
             'latency benchmark; human review/annotation cost excluded for R conditions.')
+
+
+def geometry_agreement(gold, tools):
+    """Describe box agreement without assigning a score to missing observations."""
+    result = []
+    for row in gold:
+        tool = tools[row['sample_id']]
+        observation = tool['observations']
+        if tool['status'] != 'ok' and observation:
+            raise ValueError('unavailable tool contains observations')
+        available = tool['status'] == 'ok'
+        result.append(dict(sample_id=row['sample_id'], status=tool['status'],
+            target_iou=iou(row['target_box'], observation['target_box']) if available else None,
+            owner_iou=iou(row['owner_box'], observation['subject_box']) if available else None))
+    return result
 
 
 def load(split):
@@ -97,6 +113,10 @@ def analyze(gold,predictions,tools):
             pairs=pair_transition(gold,details[before],details[after]),
             frames={f:transitions([r for r in gold if r['frame']==f],details[before],details[after]) for f in ('body','screen')})
     return dict(groups=metrics,classes=classes,comparisons=comparisons,
+        agreement_with_assisted_geometry=geometry_agreement(gold,tools),
+        geometry_scope='Per-question descriptive box overlap with assisted human-reviewed '
+            'labels, not independent detector accuracy; unavailable observations remain '
+            'null, not zero or substituted reviewed geometry. Not a selection criterion.',
         tool_status_counts=dict(Counter(tools[sid]['status'] for sid in wanted)),
         historical_or_actual_tool_seconds=sum(tools[sid]['elapsed_seconds'] for sid in wanted),
         evidence_verified=False,scope='Exploratory same-corpus assisted diagnostic; actual image and output token counts reported; not independent final',
