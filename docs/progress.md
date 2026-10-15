@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **control校准已启动：** policy dev完整验收提交7ef907a后，运行同预算追加SFT对照的四组各106题（424回答），实际推理源码7ef907a及run/source_snapshot；run 20261015T102517Z_pengxingchen-91_trajectory_eval_control_calibration_fb7e2670，主机pengxingchen-91，Python714999／会话56603，完整命令与日志见control_calibration_launch.json。启动前GPU0仅驻留520 MiB，UUID一致；655778／75789持续保留。当前启动／加载中，核对实际gpu.json与进程，不重复启动。完整exit0后trajectory_report calibration --variant control及check_trajectory_results.py --variant control --split calibration，再冻结选择并dev；随后跨检查点比较、预声明真实功能检查、案例核查、在线交付和最终全套测试。第二阶段未完成。
+
 - **policy dev完整验收通过：** run 20261015T095022Z_pengxingchen-91_trajectory_eval_policy_dev_097690d2，实际源码c40890f及完整快照，主机pengxingchen-91；Python710591退出、会话74668 exit0，800回答完整历史／图像／raw／调度成本和独立评分复算通过，见results_policy_dev/verification.json、audit.json。C0/ST/FIXED/DYNAMIC各200题正确145/135/144/142，100题对完整正确54/47/52/54，格式失败均0；旧160题正确117/108/115/115、80题对45/39/42/45；新40题正确28/27/29/27、20题对9/8/10/9。动态全部200次直接回答、0工具调用；固定组各200次／546底层调用。body左召回.5/.557692/.519231/.403846，右.833333/.604167/.75/.8125；动态相对同模型C0的body左下降9.615pp，不能声称学到有效工具调用。全dev body正确66/58/63/60，screen79/77/81/82；记录组件时间162.8118/3552.1703/3493.3094/171.1031秒，历史工具重放非在线延迟。GPU0驻留655778／75789持续。下一动作：control校准四组各106题、报告与独立复算、冻结选择再dev；跨检查点比较、预声明真实功能检查、退化案例核查及两阶段在线交付仍未完成。不得据dev调参或重训。
 
 - **policy dev已启动：** 完整校准验收与FIXED冻结提交c40890f后，运行四组各200题（旧160／新40，总800回答）；实际推理源码c40890f及run/source_snapshot，run 20261015T095022Z_pengxingchen-91_trajectory_eval_policy_dev_097690d2，主机pengxingchen-91，Python710591／会话74668，完整命令与日志见policy_dev_launch.json。启动前GPU0仅驻留520 MiB、UUID核对一致，655778／75789仍存活。当前启动中，核对实际gpu.json与同进程，不重复启动；完整exit0后trajectory_report dev --variant policy和check_trajectory_results.py --variant policy --split dev，再control校准／dev、跨检查点比较、预声明功能检查及在线交付。第二阶段仍未完成。
