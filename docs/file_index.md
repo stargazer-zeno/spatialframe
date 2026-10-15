@@ -9,6 +9,12 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存用户
 | 路径 | 作用 | 使用方式／输入输出 | 状态 |
 |---|---|---|---|
 | [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs及SFT准备源码副本不随push上传 | 当前 |
+| [scripts/audit_tool_opportunities.py](../scripts/audit_tool_opportunities.py) | 冻结训练记录的查询语义候选问题、工具机会与成本审计 | Conda运行 --out 新目录；640题输入／工具／教师／动作→哈希汇总、逐题记录、40图盲查材料；不推理或改旧标签 | 当前 |
+| [scripts/check_query_opportunity_audit.py](../scripts/check_query_opportunity_audit.py) | 独立教师整数计数与实际Chromium盲查页验证 | --out新JSON；冻结raw／gold／manifest与8765页面→计数、40图解码、叠图和合成导出检查；不产生人工审核 | 当前 |
+| [tests/test_query_opportunity_audit.py](../tests/test_query_opportunity_audit.py) | 审计覆盖、来源、raw一致性、四格统计及盲查信息隔离测试 | unittest；合成记录→拒绝错误与检查抽样确定性，不作科研证据 | 当前 |
+| [configs/query_repair_v1_protocol.json](../configs/query_repair_v1_protocol.json) | 实验2最小查询修复与接口隔离设计 | 阅读；继承checkpoint／工具、80新源配额、9组与门槛→执行前需补数据／源码锁；不含运行结果 | 设计冻结，执行待就绪 |
+| [docs/query_opportunity_audit_v1_report.md](query_opportunity_audit_v1_report.md) | 第一阶段训练审计结果、盲查入口和证据边界 | 阅读；summary／queries／manifest→中文结果及待人工审查说明 | 当前报告 |
+| [artifacts/query_opportunity_audit_v1/](../artifacts/query_opportunity_audit_v1/) | 查询审计紧凑产物和40图盲查材料 | audit_tool_opportunities.py生成；manifest绑定输入／输出，summary/queries为诊断，blind_review与sampling保留种子／待人工来源；verification及delivery检查单列 | 生成产物，随Git；人工盲查待完成 |
 | [AGENTS.md](../AGENTS.md) | 执行、文件说明、NAS单一写入方及GitHub恢复／交接规则 | 会话启动读取；按存储场景接管，一个阶段交付，完成或暂停均记录 | 当前 |
 | [docs/trajectory_sft_v1_report.md](trajectory_sft_v1_report.md) | 两阶段最终中文结果、退化类别与案例、成本和后续边界 | 阅读；三检查点审计报告与真实功能／浏览器证据→汇总结论和在线入口 | 当前报告 |
 | [README.md](../README.md) | 项目入口和两种跨服务器续接提示词导航 | 人工/Codex先接管，再按当前进度恢复环境和执行 | 当前 |

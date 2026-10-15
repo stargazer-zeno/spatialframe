@@ -1,0 +1,1093 @@
+<!doctype html><meta charset="utf-8"><title>40源图盲查</title>
+<style>body{max-width:900px;margin:auto;font:18px sans-serif}article{border-top:1px solid #aaa;padding:20px}img{max-width:100%;max-height:500px}svg{max-height:500px;width:100%}pre{white-space:pre-wrap}textarea{width:100%}</style>
+<h1>训练来源40图人工盲查</h1><p>仅显示原图、当前问题与实际工具记录；不显示gold、模型答案、抽样分类或纠错结果。仅有坐标不易判断时请记录未知，不推测。历史工具缺失保持不可用。未填写不算人工检查；本页不自动保存，离开前请导出。</p>
+<label>审核人 <input id="reviewer"></label><button onclick="save()">导出填写记录</button><article data-id="R01"><h2>R01</h2><p>逆光岩壁上的攀岩者的悬空下垂的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1315.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;逆光岩壁上&quot;,
+    &quot;target_text&quot;: &quot;攀岩者的悬空下垂的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      169.81510543823242,
+      104.00887513160706,
+      220.97173309326172,
+      158.30304336547852
+    ],
+    &quot;subject_box&quot;: [
+      123.04413604736328,
+      112.84185028076172,
+      211.45150756835938,
+      195.0799102783203
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        154.00973883271217,
+        152.23417380452156
+      ],
+      [
+        162.64327120780945,
+        148.78076085448265
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 224 224"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1315.jpg" width="224" height="224"/><rect x="123.04413604736328" y="112.84185028076172" width="88.4073715209961" height="82.2380599975586" fill="none" stroke="blue" stroke-width="2"/><rect x="169.81510543823242" y="104.00887513160706" width="51.1566276550293" height="54.29416823387146" fill="none" stroke="red" stroke-width="2"/><circle cx="154.00973883271217" cy="152.23417380452156" r="2" fill="yellow"/><circle cx="162.64327120780945" cy="148.78076085448265" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R02"><h2>R02</h2><p>黑衣投掷运动员的抬起的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1194.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;黑衣投掷运动员&quot;,
+    &quot;target_text&quot;: &quot;抬起的脚&quot;,
+    &quot;owner_query&quot;: &quot;person wearing black shirt.&quot;,
+    &quot;target_query&quot;: &quot;raised foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      52.09201145172119,
+      167.69468688964844,
+      69.68343544006348,
+      188.3826904296875
+    ],
+    &quot;subject_box&quot;: [
+      53.56654739379883,
+      7.644954681396484,
+      166.8213348388672,
+      216.45895385742188
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        101.01754466816783,
+        102.36575801856816
+      ],
+      [
+        119.88013736717403,
+        112.56175407208502
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 224 224"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1194.jpg" width="224" height="224"/><rect x="53.56654739379883" y="7.644954681396484" width="113.25478744506836" height="208.8139991760254" fill="none" stroke="blue" stroke-width="2"/><rect x="52.09201145172119" y="167.69468688964844" width="17.591423988342285" height="20.688003540039062" fill="none" stroke="red" stroke-width="2"/><circle cx="101.01754466816783" cy="102.36575801856816" r="2" fill="yellow"/><circle cx="119.88013736717403" cy="112.56175407208502" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R03"><h2>R03</h2><p>黑衣人物的拿甜甜圈的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0923.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;黑衣人物&quot;,
+    &quot;target_text&quot;: &quot;拿甜甜圈的手&quot;,
+    &quot;owner_query&quot;: &quot;person wearing black shirt.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a donut.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      197.6611328125,
+      213.74612426757812,
+      405.97259521484375,
+      373.123046875
+    ],
+    &quot;subject_box&quot;: [
+      2.827718734741211,
+      1.5633926391601562,
+      450.5751647949219,
+      372.31884765625
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        38.682494688779116,
+        300.62699512392277
+      ],
+      [
+        373.91007474685716,
+        275.8493044239779
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 500 375"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0923.jpg" width="500" height="375"/><rect x="2.827718734741211" y="1.5633926391601562" width="447.74744606018066" height="370.75545501708984" fill="none" stroke="blue" stroke-width="2"/><rect x="197.6611328125" y="213.74612426757812" width="208.31146240234375" height="159.37692260742188" fill="none" stroke="red" stroke-width="2"/><circle cx="38.682494688779116" cy="300.62699512392277" r="2" fill="yellow"/><circle cx="373.91007474685716" cy="275.8493044239779" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R04"><h2>R04</h2><p>戴彩色头巾的长者的握雨伞柄的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1127.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;戴彩色头巾&quot;,
+    &quot;target_text&quot;: &quot;长者的握雨伞柄的手&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a umbrella.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      87.49620056152344,
+      574.1642456054688,
+      183.77557373046875,
+      638.328125
+    ],
+    &quot;subject_box&quot;: [
+      0.6210136413574219,
+      72.693115234375,
+      468.402587890625,
+      638.9844970703125
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        94.42096472779912,
+        413.7024123420318
+      ],
+      [
+        389.82990159094334,
+        427.4069506501158
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 480 640"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1127.jpg" width="480" height="640"/><rect x="0.6210136413574219" y="72.693115234375" width="467.7815742492676" height="566.2913818359375" fill="none" stroke="blue" stroke-width="2"/><rect x="87.49620056152344" y="574.1642456054688" width="96.27937316894531" height="64.16387939453125" fill="none" stroke="red" stroke-width="2"/><circle cx="94.42096472779912" cy="413.7024123420318" r="2" fill="yellow"/><circle cx="389.82990159094334" cy="427.4069506501158" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R05"><h2>R05</h2><p>站着牵引绳、戴头盔的孩子的抬起向前迈出的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0037.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;站着牵引绳、戴头盔&quot;,
+    &quot;target_text&quot;: &quot;孩子的抬起向前迈出的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;raised foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      131.21002197265625,
+      337.957763671875,
+      175.85054779052734,
+      356.1872863769531
+    ],
+    &quot;subject_box&quot;: [
+      65.32479858398438,
+      79.5596694946289,
+      200.9744415283203,
+      363.736328125
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        111.6421092711389,
+        225.81074283272028
+      ],
+      [
+        123.43655066937208,
+        225.11695216223598
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 403"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0037.jpg" width="640" height="403"/><rect x="65.32479858398438" y="79.5596694946289" width="135.64964294433594" height="284.1766586303711" fill="none" stroke="blue" stroke-width="2"/><rect x="131.21002197265625" y="337.957763671875" width="44.640525817871094" height="18.229522705078125" fill="none" stroke="red" stroke-width="2"/><circle cx="111.6421092711389" cy="225.81074283272028" r="2" fill="yellow"/><circle cx="123.43655066937208" cy="225.11695216223598" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R06"><h2>R06</h2><p>后景投球者的向后抬起的鞋属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0154.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;后景投球者&quot;,
+    &quot;target_text&quot;: &quot;向后抬起的鞋&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;raised foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R07"><h2>R07</h2><p>抱雪板的黑衣女子的向前迈出的靴子属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0130.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;抱雪板的黑衣女子&quot;,
+    &quot;target_text&quot;: &quot;向前迈出的靴子&quot;,
+    &quot;owner_query&quot;: &quot;woman wearing black shirt.&quot;,
+    &quot;target_query&quot;: &quot;foot stepping forward.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      338.6644287109375,
+      413.8328857421875,
+      386.06996154785156,
+      447.398193359375
+    ],
+    &quot;subject_box&quot;: [
+      222.84622192382812,
+      12.993149757385254,
+      388.2514953613281,
+      449.6333923339844
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        277.83243699464947,
+        238.775384566281
+      ],
+      [
+        326.86918298713863,
+        239.84140078350902
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 480"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0130.jpg" width="640" height="480"/><rect x="222.84622192382812" y="12.993149757385254" width="165.4052734375" height="436.6402425765991" fill="none" stroke="blue" stroke-width="2"/><rect x="338.6644287109375" y="413.8328857421875" width="47.40553283691406" height="33.5653076171875" fill="none" stroke="red" stroke-width="2"/><circle cx="277.83243699464947" cy="238.775384566281" r="2" fill="yellow"/><circle cx="326.86918298713863" cy="239.84140078350902" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R08"><h2>R08</h2><p>前景2号深色排球服运动员的未高举并弯在身旁的手臂属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1896.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;前景2号深色排球服运动员&quot;,
+    &quot;target_text&quot;: &quot;未高举并弯在身旁的手臂&quot;,
+    &quot;owner_query&quot;: &quot;person in the foreground.&quot;,
+    &quot;target_query&quot;: &quot;arm.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      92.04118728637695,
+      62.45694351196289,
+      114.50102233886719,
+      150.52799224853516
+    ],
+    &quot;subject_box&quot;: [
+      68.37147521972656,
+      42.834590911865234,
+      157.2484130859375,
+      210.82896423339844
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        104.19695137999952,
+        134.6244853194803
+      ],
+      [
+        146.44163021817803,
+        157.18232353404164
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 224 224"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1896.jpg" width="224" height="224"/><rect x="68.37147521972656" y="42.834590911865234" width="88.87693786621094" height="167.9943733215332" fill="none" stroke="blue" stroke-width="2"/><rect x="92.04118728637695" y="62.45694351196289" width="22.459835052490234" height="88.07104873657227" fill="none" stroke="red" stroke-width="2"/><circle cx="104.19695137999952" cy="134.6244853194803" r="2" fill="yellow"/><circle cx="146.44163021817803" cy="157.18232353404164" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R09"><h2>R09</h2><p>穿黑色比赛服转弯的速滑运动员的题目所指位于板后的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1157.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿黑色比赛服转弯的速滑运动员&quot;,
+    &quot;target_text&quot;: &quot;题目所指位于板后的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R10"><h2>R10</h2><p>最左侧黑衣男子的握长柄铲的戴手套的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1366.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;最左侧黑衣男子&quot;,
+    &quot;target_text&quot;: &quot;握长柄铲的戴手套的手&quot;,
+    &quot;owner_query&quot;: &quot;man wearing black shirt on the left.&quot;,
+    &quot;target_query&quot;: &quot;hand.&quot;,
+    &quot;direction&quot;: &quot;left&quot;,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      30.74164390563965,
+      296.3918762207031,
+      153.93588256835938,
+      367.2787780761719
+    ],
+    &quot;subject_box&quot;: [
+      1.2511920928955078,
+      33.593017578125,
+      175.50350952148438,
+      424.44439697265625
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        46.39136278629303,
+        205.16303226351738
+      ],
+      [
+        96.01116681098938,
+        187.0327192544937
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 427"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1366.jpg" width="640" height="427"/><rect x="1.2511920928955078" y="33.593017578125" width="174.25231742858887" height="390.85137939453125" fill="none" stroke="blue" stroke-width="2"/><rect x="30.74164390563965" y="296.3918762207031" width="123.19423866271973" height="70.88690185546875" fill="none" stroke="red" stroke-width="2"/><circle cx="46.39136278629303" cy="205.16303226351738" r="2" fill="yellow"/><circle cx="96.01116681098938" cy="187.0327192544937" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R11"><h2>R11</h2><p>蓝色短袖女子的横在身前握白色遥控器的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0739.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;蓝色短袖女子&quot;,
+    &quot;target_text&quot;: &quot;横在身前握白色遥控器的手&quot;,
+    &quot;owner_query&quot;: &quot;woman.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a remote control.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      311.2593688964844,
+      326.5867614746094,
+      408.33270263671875,
+      446.28045654296875
+    ],
+    &quot;subject_box&quot;: [
+      35.16816711425781,
+      27.984294891357422,
+      406.8333435058594,
+      638.54248046875
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        94.29800683818758,
+        285.5635294318199
+      ],
+      [
+        286.58806040138006,
+        270.65732372924685
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 440 640"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0739.jpg" width="440" height="640"/><rect x="35.16816711425781" y="27.984294891357422" width="371.66517639160156" height="610.5581855773926" fill="none" stroke="blue" stroke-width="2"/><rect x="311.2593688964844" y="326.5867614746094" width="97.07333374023438" height="119.69369506835938" fill="none" stroke="red" stroke-width="2"/><circle cx="94.29800683818758" cy="285.5635294318199" r="2" fill="yellow"/><circle cx="286.58806040138006" cy="270.65732372924685" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R12"><h2>R12</h2><p>红衣运动员的握乒乓球拍的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0470.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;红衣运动员&quot;,
+    &quot;target_text&quot;: &quot;握乒乓球拍的手&quot;,
+    &quot;owner_query&quot;: &quot;person wearing red shirt.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a ball.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R13"><h2>R13</h2><p>坐轮椅穿白色球衣的运动员的接触篮球的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1666.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;坐轮椅穿白色球衣的运动员&quot;,
+    &quot;target_text&quot;: &quot;接触篮球的手&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a ball.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      48.253165662288666,
+      100.2209701538086,
+      72.70616149902344,
+      145.7403564453125
+    ],
+    &quot;subject_box&quot;: [
+      57.974586486816406,
+      5.429997444152832,
+      149.70462036132812,
+      217.17916870117188
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        96.08511717198417,
+        68.91339156124741
+      ],
+      [
+        130.2048566811718,
+        58.05711080832407
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 224 224"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1666.jpg" width="224" height="224"/><rect x="57.974586486816406" y="5.429997444152832" width="91.73003387451172" height="211.74917125701904" fill="none" stroke="blue" stroke-width="2"/><rect x="48.253165662288666" y="100.2209701538086" width="24.45299583673477" height="45.519386291503906" fill="none" stroke="red" stroke-width="2"/><circle cx="96.08511717198417" cy="68.91339156124741" r="2" fill="yellow"/><circle cx="130.2048566811718" cy="58.05711080832407" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R14"><h2>R14</h2><p>灰西装男子的托着蛋糕盘的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0448.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;灰西装男子&quot;,
+    &quot;target_text&quot;: &quot;托着蛋糕盘的手&quot;,
+    &quot;owner_query&quot;: &quot;man.&quot;,
+    &quot;target_query&quot;: &quot;hand.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      349.9386444091797,
+      284.451904296875,
+      418.97508239746094,
+      335.9797058105469
+    ],
+    &quot;subject_box&quot;: [
+      274.95416259765625,
+      24.969545364379883,
+      560.1290283203125,
+      425.3543395996094
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        345.20645196922123,
+        187.03936685901135
+      ],
+      [
+        508.4492757907137,
+        192.90437849331647
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 427"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0448.jpg" width="640" height="427"/><rect x="274.95416259765625" y="24.969545364379883" width="285.17486572265625" height="400.3847942352295" fill="none" stroke="blue" stroke-width="2"/><rect x="349.9386444091797" y="284.451904296875" width="69.03643798828125" height="51.527801513671875" fill="none" stroke="red" stroke-width="2"/><circle cx="345.20645196922123" cy="187.03936685901135" r="2" fill="yellow"/><circle cx="508.4492757907137" cy="192.90437849331647" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R15"><h2>R15</h2><p>穿深蓝YALE球衣的长曲棍球运动员的位于身后的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1430.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿深蓝YALE球衣的长曲棍球运动员&quot;,
+    &quot;target_text&quot;: &quot;位于身后的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R16"><h2>R16</h2><p>白球衣男子的放在嘴边的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1207.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;白球衣男子&quot;,
+    &quot;target_text&quot;: &quot;放在嘴边的手&quot;,
+    &quot;owner_query&quot;: &quot;man.&quot;,
+    &quot;target_query&quot;: &quot;hand.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      31.93398666381836,
+      77.65015411376953,
+      44.16973876953125,
+      89.75501251220703
+    ],
+    &quot;subject_box&quot;: [
+      6.99558687210083,
+      9.883021354675293,
+      67.27122497558594,
+      161.1259002685547
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        12.763215473853052,
+        40.45653301011771
+      ],
+      [
+        35.28717937460169,
+        37.87181584117934
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 68 170"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1207.jpg" width="68" height="170"/><rect x="6.99558687210083" y="9.883021354675293" width="60.27563810348511" height="151.2428789138794" fill="none" stroke="blue" stroke-width="2"/><rect x="31.93398666381836" y="77.65015411376953" width="12.23575210571289" height="12.1048583984375" fill="none" stroke="red" stroke-width="2"/><circle cx="12.763215473853052" cy="40.45653301011771" r="2" fill="yellow"/><circle cx="35.28717937460169" cy="37.87181584117934" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R17"><h2>R17</h2><p>穿白色球衣挥棒的击球手的伸到身体前方的腿属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0194.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿白色球衣挥棒&quot;,
+    &quot;target_text&quot;: &quot;击球手的伸到身体前方的腿&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a ball.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R18"><h2>R18</h2><p>绿色围巾黑衣女子的拉行李箱拉链的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1494.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;绿色围巾黑衣女子&quot;,
+    &quot;target_text&quot;: &quot;拉行李箱拉链的手&quot;,
+    &quot;owner_query&quot;: &quot;woman wearing black shirt.&quot;,
+    &quot;target_query&quot;: &quot;hand.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      317.5848388671875,
+      191.93568420410156,
+      339.67152404785156,
+      230.95571899414062
+    ],
+    &quot;subject_box&quot;: [
+      213.16941833496094,
+      21.596376419067383,
+      339.9143371582031,
+      230.28700256347656
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        237.8199842236936,
+        100.97625814098865
+      ],
+      [
+        290.8078385181725,
+        76.5203253896907
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 500 375"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1494.jpg" width="500" height="375"/><rect x="213.16941833496094" y="21.596376419067383" width="126.74491882324219" height="208.69062614440918" fill="none" stroke="blue" stroke-width="2"/><rect x="317.5848388671875" y="191.93568420410156" width="22.086685180664062" height="39.02003479003906" fill="none" stroke="red" stroke-width="2"/><circle cx="237.8199842236936" cy="100.97625814098865" r="2" fill="yellow"/><circle cx="290.8078385181725" cy="76.5203253896907" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R19"><h2>R19</h2><p>穿黑白速滑服的运动员的向后抬起的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1120.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿黑白速滑服的运动员&quot;,
+    &quot;target_text&quot;: &quot;向后抬起的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;raised foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      44.02705478668213,
+      180.64974975585938,
+      64.69779968261719,
+      211.29742431640625
+    ],
+    &quot;subject_box&quot;: [
+      43.914878845214844,
+      22.768024444580078,
+      150.7217254638672,
+      212.62493896484375
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        92.21960571967065,
+        85.25023166462779
+      ],
+      [
+        114.46846289001405,
+        94.52058881893754
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 224 224"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1120.jpg" width="224" height="224"/><rect x="43.914878845214844" y="22.768024444580078" width="106.80684661865234" height="189.85691452026367" fill="none" stroke="blue" stroke-width="2"/><rect x="44.02705478668213" y="180.64974975585938" width="20.67074489593506" height="30.647674560546875" fill="none" stroke="red" stroke-width="2"/><circle cx="92.21960571967065" cy="85.25023166462779" r="2" fill="yellow"/><circle cx="114.46846289001405" cy="94.52058881893754" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R20"><h2>R20</h2><p>穿黑色运动服的网球运动员的接触球场地面的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0205.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿黑色运动服的网球运动员&quot;,
+    &quot;target_text&quot;: &quot;接触球场地面的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;foot holding a ball.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R21"><h2>R21</h2><p>穿浅色表演裙双臂上举的花滑运动员的抬起靠近支撑腿的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1737.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿浅色表演裙双臂上举的花滑运动员&quot;,
+    &quot;target_text&quot;: &quot;抬起靠近支撑腿的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;raised leg.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R22"><h2>R22</h2><p>背向镜头穿橙色上衣的人的位于身后尚未迈出的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0212.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;背向镜头穿橙色上衣&quot;,
+    &quot;target_text&quot;: &quot;人的位于身后尚未迈出的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      236.62157440185547,
+      300.682861328125,
+      264.8878707885742,
+      318.35174560546875
+    ],
+    &quot;subject_box&quot;: [
+      181.82650756835938,
+      9.096331596374512,
+      298.61785888671875,
+      318.6076965332031
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        221.33110870746896,
+        161.5850851223804
+      ],
+      [
+        253.82375688198954,
+        160.0737991607748
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 361"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0212.jpg" width="640" height="361"/><rect x="181.82650756835938" y="9.096331596374512" width="116.79135131835938" height="309.5113649368286" fill="none" stroke="blue" stroke-width="2"/><rect x="236.62157440185547" y="300.682861328125" width="28.26629638671875" height="17.66888427734375" fill="none" stroke="red" stroke-width="2"/><circle cx="221.33110870746896" cy="161.5850851223804" r="2" fill="yellow"/><circle cx="253.82375688198954" cy="160.0737991607748" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R23"><h2>R23</h2><p>跃起的红衣接飞盘者的伸向飞盘的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0219.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;跃起的红衣接飞盘者&quot;,
+    &quot;target_text&quot;: &quot;伸向飞盘的手&quot;,
+    &quot;owner_query&quot;: &quot;person wearing red shirt.&quot;,
+    &quot;target_query&quot;: &quot;hand reaching toward a frisbee.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      310.0371551513672,
+      36.500946044921875,
+      324.8101501464844,
+      55.00702667236328
+    ],
+    &quot;subject_box&quot;: [
+      126.42755889892578,
+      36.477142333984375,
+      324.26116943359375,
+      241.58203125
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        233.07223957777023,
+        104.89813705782095
+      ],
+      [
+        270.4236374000708,
+        106.18611629307267
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 500 332"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0219.jpg" width="500" height="332"/><rect x="126.42755889892578" y="36.477142333984375" width="197.83361053466797" height="205.10488891601562" fill="none" stroke="blue" stroke-width="2"/><rect x="310.0371551513672" y="36.500946044921875" width="14.772994995117188" height="18.506080627441406" fill="none" stroke="red" stroke-width="2"/><circle cx="233.07223957777023" cy="104.89813705782095" r="2" fill="yellow"/><circle cx="270.4236374000708" cy="106.18611629307267" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R24"><h2>R24</h2><p>白背心运动员的向前迈出的鞋属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1494.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;白背心运动员&quot;,
+    &quot;target_text&quot;: &quot;向前迈出的鞋&quot;,
+    &quot;owner_query&quot;: &quot;person wearing white tank top.&quot;,
+    &quot;target_query&quot;: &quot;foot stepping forward.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R25"><h2>R25</h2><p>前景戴眼镜的白衣女子的举起并握网球拍的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1947.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;前景戴眼镜的白衣女子&quot;,
+    &quot;target_text&quot;: &quot;举起并握网球拍的手&quot;,
+    &quot;owner_query&quot;: &quot;woman wearing white shirt wearing glasses in the foreground.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a tennis racket.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      76.36579132080078,
+      98.10371398925781,
+      89.9106502532959,
+      114.14079284667969
+    ],
+    &quot;subject_box&quot;: [
+      75.4249267578125,
+      83.66259002685547,
+      198.70347595214844,
+      223.88125610351562
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        107.76949402689934,
+        133.30575767159462
+      ],
+      [
+        141.07717496156693,
+        128.49018934369087
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 224 224"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1947.jpg" width="224" height="224"/><rect x="75.4249267578125" y="83.66259002685547" width="123.27854919433594" height="140.21866607666016" fill="none" stroke="blue" stroke-width="2"/><rect x="76.36579132080078" y="98.10371398925781" width="13.544858932495117" height="16.037078857421875" fill="none" stroke="red" stroke-width="2"/><circle cx="107.76949402689934" cy="133.30575767159462" r="2" fill="yellow"/><circle cx="141.07717496156693" cy="128.49018934369087" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R26"><h2>R26</h2><p>左侧白衣男子的拿着夹馅食物的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0442.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;左侧白衣男子&quot;,
+    &quot;target_text&quot;: &quot;拿着夹馅食物的手&quot;,
+    &quot;owner_query&quot;: &quot;man wearing white shirt on the left.&quot;,
+    &quot;target_query&quot;: &quot;hand.&quot;,
+    &quot;direction&quot;: &quot;left&quot;,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R27"><h2>R27</h2><p>浪中蹲在冲浪板上的人的靠近板头且朝行进方向的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1054.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;浪中蹲在冲浪板上&quot;,
+    &quot;target_text&quot;: &quot;人的靠近板头且朝行进方向的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R28"><h2>R28</h2><p>穿白色短袖深色短裤的足球运动员的迈向前方足球的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0096.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿白色短袖深色短裤的足球运动员&quot;,
+    &quot;target_text&quot;: &quot;迈向前方足球的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;foot stepping forward.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      514.9122161865234,
+      249.19834899902344,
+      539.7033233642578,
+      285.76829528808594
+    ],
+    &quot;subject_box&quot;: [
+      335.74847412109375,
+      57.85110092163086,
+      539.3062744140625,
+      285.5177001953125
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        434.21425902843475,
+        175.66013884544373
+      ],
+      [
+        454.092950463295,
+        173.00964665412903
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 427"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0096.jpg" width="640" height="427"/><rect x="335.74847412109375" y="57.85110092163086" width="203.55780029296875" height="227.66659927368164" fill="none" stroke="blue" stroke-width="2"/><rect x="514.9122161865234" y="249.19834899902344" width="24.791107177734375" height="36.5699462890625" fill="none" stroke="red" stroke-width="2"/><circle cx="434.21425902843475" cy="175.66013884544373" r="2" fill="yellow"/><circle cx="454.092950463295" cy="173.00964665412903" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R29"><h2>R29</h2><p>前景男孩的向前迈出的鞋属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0163.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;前景男孩&quot;,
+    &quot;target_text&quot;: &quot;向前迈出的鞋&quot;,
+    &quot;owner_query&quot;: &quot;boy in the foreground.&quot;,
+    &quot;target_query&quot;: &quot;foot stepping forward.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R30"><h2>R30</h2><p>穿白色球衣挥棒的击球手的身体前方的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0008.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿白色球衣挥棒&quot;,
+    &quot;target_text&quot;: &quot;击球手的身体前方的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a ball.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {},
+  &quot;status&quot;: &quot;unavailable&quot;
+}</pre><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R31"><h2>R31</h2><p>坐着的白衣男子的握剪刀的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1437.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;坐着的白衣男子&quot;,
+    &quot;target_text&quot;: &quot;握剪刀的手&quot;,
+    &quot;owner_query&quot;: &quot;man wearing white shirt.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a scissors.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      387.8882751464844,
+      192.01715087890625,
+      430.694091796875,
+      268.7030944824219
+    ],
+    &quot;subject_box&quot;: [
+      89.30351257324219,
+      1.6162869930267334,
+      637.3505249023438,
+      424.8111877441406
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        129.62207532922423,
+        129.3653988937537
+      ],
+      [
+        240.23052182793617,
+        125.79738449056941
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 428"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1437.jpg" width="640" height="428"/><rect x="89.30351257324219" y="1.6162869930267334" width="548.0470123291016" height="423.1949007511139" fill="none" stroke="blue" stroke-width="2"/><rect x="387.8882751464844" y="192.01715087890625" width="42.805816650390625" height="76.68594360351562" fill="none" stroke="red" stroke-width="2"/><circle cx="129.62207532922423" cy="129.3653988937537" r="2" fill="yellow"/><circle cx="240.23052182793617" cy="125.79738449056941" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R32"><h2>R32</h2><p>镜中赤膊男子的插在裤袋里的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0744.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;镜中赤膊男子&quot;,
+    &quot;target_text&quot;: &quot;插在裤袋里的手&quot;,
+    &quot;owner_query&quot;: &quot;man.&quot;,
+    &quot;target_query&quot;: &quot;hand.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      271.786376953125,
+      319.8763885498047,
+      318.1918182373047,
+      375.6296691894531
+    ],
+    &quot;subject_box&quot;: [
+      141.7583770751953,
+      173.95718383789062,
+      338.35540771484375,
+      559.6123046875
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        178.85673893988132,
+        289.5783968269825
+      ],
+      [
+        298.4324233829975,
+        304.64304998517036
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 479 640"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0744.jpg" width="479" height="640"/><rect x="141.7583770751953" y="173.95718383789062" width="196.59703063964844" height="385.6551208496094" fill="none" stroke="blue" stroke-width="2"/><rect x="271.786376953125" y="319.8763885498047" width="46.40544128417969" height="55.75328063964844" fill="none" stroke="red" stroke-width="2"/><circle cx="178.85673893988132" cy="289.5783968269825" r="2" fill="yellow"/><circle cx="298.4324233829975" cy="304.64304998517036" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R33"><h2>R33</h2><p>前景穿橙色训练背心的足球运动员的向后屈曲抬起的腿属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0930.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;前景穿橙色训练背心的足球运动员&quot;,
+    &quot;target_text&quot;: &quot;向后屈曲抬起的腿&quot;,
+    &quot;owner_query&quot;: &quot;person in the foreground.&quot;,
+    &quot;target_query&quot;: &quot;raised leg.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      348.17845153808594,
+      344.7139892578125,
+      555.1356201171875,
+      442.836181640625
+    ],
+    &quot;subject_box&quot;: [
+      201.822998046875,
+      211.33615112304688,
+      553.3814086914062,
+      581.6936645507812
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        332.9707645177841,
+        370.1938028732936
+      ],
+      [
+        367.3026405572891,
+        363.3274276653926
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 558 640"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0930.jpg" width="558" height="640"/><rect x="201.822998046875" y="211.33615112304688" width="351.55841064453125" height="370.3575134277344" fill="none" stroke="blue" stroke-width="2"/><rect x="348.17845153808594" y="344.7139892578125" width="206.95716857910156" height="98.1221923828125" fill="none" stroke="red" stroke-width="2"/><circle cx="332.9707645177841" cy="370.1938028732936" r="2" fill="yellow"/><circle cx="367.3026405572891" cy="363.3274276653926" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R34"><h2>R34</h2><p>撑红色雨伞穿彩色裙子的孩子的准备迈出的抬起脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0079.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;撑红色雨伞穿彩色裙子&quot;,
+    &quot;target_text&quot;: &quot;孩子的准备迈出的抬起脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;raised foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      126.1652479171753,
+      435.0695495605469,
+      177.02090454101562,
+      503.9152526855469
+    ],
+    &quot;subject_box&quot;: [
+      126.90347290039062,
+      196.67813110351562,
+      266.47088623046875,
+      518.0582275390625
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        196.6871795654297,
+        384.04523810744286
+      ],
+      [
+        225.71809647977352,
+        381.6913799792528
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 480 640"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0079.jpg" width="480" height="640"/><rect x="126.90347290039062" y="196.67813110351562" width="139.56741333007812" height="321.3800964355469" fill="none" stroke="blue" stroke-width="2"/><rect x="126.1652479171753" y="435.0695495605469" width="50.85565662384033" height="68.845703125" fill="none" stroke="red" stroke-width="2"/><circle cx="196.6871795654297" cy="384.04523810744286" r="2" fill="yellow"/><circle cx="225.71809647977352" cy="381.6913799792528" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R35"><h2>R35</h2><p>卷发黑外套男子的提着椅子的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0927.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;卷发黑外套男子&quot;,
+    &quot;target_text&quot;: &quot;提着椅子的手&quot;,
+    &quot;owner_query&quot;: &quot;man wearing black jacket.&quot;,
+    &quot;target_query&quot;: &quot;hand.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      95.35801887512207,
+      382.49224853515625,
+      121.5473861694336,
+      417.2231140136719
+    ],
+    &quot;subject_box&quot;: [
+      93.88163757324219,
+      134.16226196289062,
+      281.9316101074219,
+      601.4880981445312
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        134.28280963003635,
+        238.89983950555325
+      ],
+      [
+        206.16153931617737,
+        213.7993307262659
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 425 640"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0927.jpg" width="425" height="640"/><rect x="93.88163757324219" y="134.16226196289062" width="188.0499725341797" height="467.3258361816406" fill="none" stroke="blue" stroke-width="2"/><rect x="95.35801887512207" y="382.49224853515625" width="26.189367294311523" height="34.730865478515625" fill="none" stroke="red" stroke-width="2"/><circle cx="134.28280963003635" cy="238.89983950555325" r="2" fill="yellow"/><circle cx="206.16153931617737" cy="213.7993307262659" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R36"><h2>R36</h2><p>穿白色球衣挥棒的击球手的迈到身体前方的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0515.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿白色球衣挥棒&quot;,
+    &quot;target_text&quot;: &quot;击球手的迈到身体前方的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;hand holding a ball.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      405.39252281188965,
+      204.36328411102295,
+      496.12145233154297,
+      317.2692184448242
+    ],
+    &quot;subject_box&quot;: [
+      406.0933837890625,
+      214.35581970214844,
+      495.3580322265625,
+      316.34014892578125
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        457.11835861206055,
+        238.9056568145752
+      ],
+      [
+        474.26228523254395,
+        225.24863052368164
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 427"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0515.jpg" width="640" height="427"/><rect x="406.0933837890625" y="214.35581970214844" width="89.2646484375" height="101.98432922363281" fill="none" stroke="blue" stroke-width="2"/><rect x="405.39252281188965" y="204.36328411102295" width="90.72892951965332" height="112.90593433380127" fill="none" stroke="red" stroke-width="2"/><circle cx="457.11835861206055" cy="238.9056568145752" r="2" fill="yellow"/><circle cx="474.26228523254395" cy="225.24863052368164" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R37"><h2>R37</h2><p>后方穿蓝色球衣投球的人的向后抬起的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0221.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;后方穿蓝色球衣投球&quot;,
+    &quot;target_text&quot;: &quot;人的向后抬起的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;raised foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      184.78432750701904,
+      47.615692138671875,
+      379.8270568847656,
+      359.3905334472656
+    ],
+    &quot;subject_box&quot;: [
+      200.5612030029297,
+      46.358741760253906,
+      380.56353759765625,
+      359.7325439453125
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        233.9469861164689,
+        257.36580875888467
+      ],
+      [
+        262.25467820838094,
+        257.36580875888467
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 480 360"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0221.jpg" width="480" height="360"/><rect x="200.5612030029297" y="46.358741760253906" width="180.00233459472656" height="313.3738021850586" fill="none" stroke="blue" stroke-width="2"/><rect x="184.78432750701904" y="47.615692138671875" width="195.04272937774658" height="311.77484130859375" fill="none" stroke="red" stroke-width="2"/><circle cx="233.9469861164689" cy="257.36580875888467" r="2" fill="yellow"/><circle cx="262.25467820838094" cy="257.36580875888467" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R38"><h2>R38</h2><p>穿橙黑色速滑服的运动员的抬起的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1146.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿橙黑色速滑服的运动员&quot;,
+    &quot;target_text&quot;: &quot;抬起的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;raised foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      42.2384238243103,
+      82.86565685272217,
+      120.31224060058594,
+      184.92215728759766
+    ],
+    &quot;subject_box&quot;: [
+      45.96076965332031,
+      82.82914733886719,
+      120.3050537109375,
+      183.90628051757812
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        85.84738547354937,
+        111.40515325218439
+      ],
+      [
+        100.6536061540246,
+        114.85993807762861
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 224 224"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1146.jpg" width="224" height="224"/><rect x="45.96076965332031" y="82.82914733886719" width="74.34428405761719" height="101.07713317871094" fill="none" stroke="blue" stroke-width="2"/><rect x="42.2384238243103" y="82.86565685272217" width="78.07381677627563" height="102.05650043487549" fill="none" stroke="red" stroke-width="2"/><circle cx="85.84738547354937" cy="111.40515325218439" r="2" fill="yellow"/><circle cx="100.6536061540246" cy="114.85993807762861" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R39"><h2>R39</h2><p>右侧浅蓝衬衫男子的握餐叉的手属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1414.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;右侧浅蓝衬衫男子&quot;,
+    &quot;target_text&quot;: &quot;握餐叉的手&quot;,
+    &quot;owner_query&quot;: &quot;man on the right.&quot;,
+    &quot;target_query&quot;: &quot;hand.&quot;,
+    &quot;direction&quot;: &quot;right&quot;,
+    &quot;anchor_family&quot;: &quot;shoulder&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      565.6551513671875,
+      338.1617126464844,
+      621.461181640625,
+      387.7814636230469
+    ],
+    &quot;subject_box&quot;: [
+      96.94223022460938,
+      59.41545486450195,
+      621.430908203125,
+      392.69390869140625
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        307.96697175502777,
+        197.0302432179451
+      ],
+      [
+        465.0404039621353,
+        197.0302432179451
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 427"><image href="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1414.jpg" width="640" height="427"/><rect x="96.94223022460938" y="59.41545486450195" width="524.4886779785156" height="333.2784538269043" fill="none" stroke="blue" stroke-width="2"/><rect x="565.6551513671875" y="338.1617126464844" width="55.8060302734375" height="49.6197509765625" fill="none" stroke="red" stroke-width="2"/><circle cx="307.96697175502777" cy="197.0302432179451" r="2" fill="yellow"/><circle cx="465.0404039621353" cy="197.0302432179451" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><article data-id="R40"><h2>R40</h2><p>穿蓝白条纹裙拿黄色伞的人的抬起的脚属于其自身的左侧还是右侧？</p><img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0151.jpg"><pre>{
+  &quot;queries&quot;: {
+    &quot;owner_text&quot;: &quot;穿蓝白条纹裙拿黄色伞&quot;,
+    &quot;target_text&quot;: &quot;人的抬起的脚&quot;,
+    &quot;owner_query&quot;: &quot;person.&quot;,
+    &quot;target_query&quot;: &quot;raised foot.&quot;,
+    &quot;direction&quot;: null,
+    &quot;anchor_family&quot;: &quot;hip&quot;
+  },
+  &quot;observations&quot;: {
+    &quot;target_box&quot;: [
+      296.3306121826172,
+      406.8017272949219,
+      325.5684509277344,
+      427.0
+    ],
+    &quot;subject_box&quot;: [
+      196.25851440429688,
+      137.6678009033203,
+      422.3853759765625,
+      426.4561462402344
+    ],
+    &quot;anonymous_anchors&quot;: [
+      [
+        313.0023954113325,
+        276.9093432625135
+      ],
+      [
+        351.27907770872116,
+        271.7567129532496
+      ]
+    ]
+  },
+  &quot;status&quot;: &quot;ok&quot;
+}</pre><details><summary>显示实际工具坐标：红目标 / 蓝主体 / 黄锚点</summary><svg viewBox="0 0 640 427"><image href="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0151.jpg" width="640" height="427"/><rect x="196.25851440429688" y="137.6678009033203" width="226.12686157226562" height="288.78834533691406" fill="none" stroke="blue" stroke-width="2"/><rect x="296.3306121826172" y="406.8017272949219" width="29.237838745117188" height="20.198272705078125" fill="none" stroke="red" stroke-width="2"/><circle cx="313.0023954113325" cy="276.9093432625135" r="2" fill="yellow"/><circle cx="351.27907770872116" cy="271.7567129532496" r="2" fill="yellow"/></svg></details><label>查询是否保留题意 / 目标是否正确 / 主体是否正确 / 几何是否合理 / 歧义原因（未知可留空）<br><textarea rows="5"></textarea></label></article><script>
+function save(){const reviewer=document.getElementById('reviewer').value.trim();if(!reviewer){alert('请填写审核人');return;}
+const records=[...document.querySelectorAll('article')].map(a=>({review_id:a.dataset.id,notes:a.querySelector('textarea').value.trim()||null}));
+const blob=new Blob([JSON.stringify({reviewer,reviewed_at:new Date().toISOString(),records},null,2)],{type:'application/json'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='query-audit-human-review.json';a.click();URL.revokeObjectURL(a.href);}
+</script>

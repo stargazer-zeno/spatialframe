@@ -4,6 +4,12 @@
 
 ## 当前交接摘要
 
+- **2026-10-15 查询语义／工具机会审计计算交付：** 用户已授权实施研究调整计划，本轮按一个阶段完成640条main train／320源图的查询复算、严格raw重解析、四格机会统计、历史动作核对和源图哈希检查；生成固定种子40源图盲查页，实际人工检查仍0/40，实验1尚有人工部分未完成。[中文审计报告](query_opportunity_audit_v1_report.md)，紧凑证据artifacts/query_opportunity_audit_v1/；实验2仅设计冻结，80新来源数据清单／实现运行锁未就绪，不启动模型实验，不拿旧dev替代。
+- **新事实：** 训练C0/ST正确480/456，纠错56／致错80；工具ok时45纠错／63致错，unavailable时11／17。45正动作中body28、screen17；语义缺陷不等于已证明修复收益。否定丢失7源图、球拍映射ball 13源图；词法标记可重叠、未作独立人工错误率。目标框与辅助审核框IoU≥.5为152/464，仅一致性非独立定位准确率。
+- **验收与资源：** 136项全套测试通过（10.908秒），独立raw四格计数与输入／输出哈希检查通过；真实Chromium解码40图、28可用工具叠图及合成表单导出通过，合成导出已丢弃，人工状态不变。首次浏览器缺libnspr4，复用既有依赖目录后通过，无依赖安装。沿用仓库8765服务：[盲查入口](http://127.0.0.1:8765/artifacts/query_opportunity_audit_v1/blind_review.html)，不代表用户SSH转发已验证。未创建模型、工具或等卡进程；本次CPU审计／浏览器／测试均退出，未动旧服务及GPU驻留。
+- **Git／身份／保存：** 同主机pengxingchen-91、原CIFS NAS、main接管，起始5c7429a与origin/main一致、原工作区干净且历史任务已完成。审计ID20261015T141302Z_pengxingchen-91_query_audit；实际新生成器／输入／产物哈希见manifest，最终交付文件哈希见delivery.json。模型／adapter身份继承trajectory训练协议，没有新模型推理源提交；本阶段代码、报告、协议、原始紧凑审计及盲查页均随Git，原图复用仓库文件，没有新增transfer-required权重。交付提交及远程核实SHA在交付消息报告，不自引用回写。
+- **下一动作与验收：** 完成40图实际人工盲查并保存提交，未检查保持null；可以独立继续实验2新来源库存／许可／去重准备及新版本查询适配器实现。后续模型运行前按configs/query_repair_v1_protocol.json冻结新来源清单与源码/输入/工具/模型身份，测试否定/物体/失败回退/无gold隔离，通过全套测试再执行9组。GRPO／动物扩展／大模型扫描暂缓。以下为历史交接，不再代表当前待办。
+
 - **2026-10-15 两阶段已完成，等待用户查看结果：** 第一阶段14候选输入／提示搜索、第二阶段真实轨迹SFT和等步数追加SFT对照，三检查点完整校准／dev、独立raw与指标审计、助手退化案例审查、实际按需接口及在线页均已交付。最终中文报告：[trajectory_sft_v1_report.md](trajectory_sft_v1_report.md)，第一阶段：[input_search_v1_report.md](input_search_v1_report.md)。最终要求映射及证据哈希见artifacts/trajectory_sft_v1/completion_audit.json（15项通过），四例助手审查见assistant_review.json；129项全套测试通过，无后续代码变更。
 - **当前结论与边界：** 审核CR 157/200，原initial C0 141/200，自动ST 136/200。新policy C0/FIXED/DYNAMIC为145/144/142，control C0/ST/DYNAMIC为142/141/130；policy动态在校准和dev均零调用，身体左召回40.4%，没有证明有效的动态工具增益。全部负结果和格式失败保留；不据dev再选提示／调参／重训。单种子、同语料历史暴露和机器辅助来源不构成独立final；本次未启动GRPO。
 - **在线入口与现存进程：** http://127.0.0.1:8766/input-search/index.html 和 http://127.0.0.1:8766/trajectory/index.html，沿用已有SSH8766转发，浏览器检查通过，图片懒加载／原始记录点击才加载。主机pengxingchen-91，服务PID317264，目录/tmp/spatialframe-online-review。所有本任务训练／teacher／评价／live进程均已退出；仅按用户授权继续保留GPU0驻留PID655778／会话75789，UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2，身份gpu_hold.json，非独占锁。跨主机接管仍须核对实际NAS、进程身份与持卡状态，不按历史PID停止进程。

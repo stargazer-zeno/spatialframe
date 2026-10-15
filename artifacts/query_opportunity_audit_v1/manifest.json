@@ -1,0 +1,38 @@
+{
+  "name": "query_opportunity_audit_v1",
+  "created_utc": "2026-10-15T14:13:02Z",
+  "run_id": "20261015T141302Z_pengxingchen-91_query_audit",
+  "host": "pengxingchen-91",
+  "source_commit": "5c7429a88d63b492a01cae6d56209f5bc1ee01ea",
+  "generator_sha256": "55edf9773c56fdfc44d6fafe9695a99d1d3b7b696c10391a0f36e87cf3a6a320",
+  "query_source_sha256": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+  "inputs": {
+    "data/annotations/assisted_reviewed_v3/pairs.jsonl": "00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397",
+    "data/annotations/assisted_reviewed_v3/reserve_pairs.jsonl": "f05b30224128283bc07bdef9d7153f4fd1cae7d5b132db9c99595ad30332a5fb",
+    "artifacts/trajectory_sft_v1/train_inputs.json": "0d7e016e4ba78d4fb1fb627924b0c2dfc96db6735454e79c4045965ce9e6dc3e",
+    "artifacts/trajectory_sft_v1/tools_verified/tools.jsonl": "426573db043d831ac031993e9f958d22474632f17ea76ec1b18857506527dd2c",
+    "artifacts/trajectory_sft_v1/teacher_C0/raw.jsonl": "0a07d4b86e28a3a43f589215cfd13685b6b6808de5d48a2013b692564f042fc2",
+    "artifacts/trajectory_sft_v1/teacher_ST/raw.jsonl": "897606810a6cf7b1ccf1a74bbe95bc306b224c7389e75cd7f3756f40670a724b",
+    "artifacts/trajectory_sft_v1/train_policy.jsonl": "88d8e785a53042e5294f819e64e34802a100452df88bdb8cdf8fc3b0a87534c0"
+  },
+  "model": "/root/nas/model/Qwen3.5-4B",
+  "initial_adapter_sha256": {
+    "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+    "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+    "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+    "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+    "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+  },
+  "outputs": {
+    "blind_review.html": "b3a6dadd0c65f2166d577601bb12aeafc8ffcd17c67976b9e1cc0d5cc434a52f",
+    "blind_review.json": "cc7ce4d76cde672e2142e01e66ccf05de0d12e156add2de5c952cff296329cb5",
+    "queries.jsonl": "c7e1d39d2e3f148bbc8880cf42a7548501b72ff5f84a02056f4137f2e9a22e0f",
+    "sampling.json": "244e9bc42a125dc90274618f625bfce796e06a1bf01eae89fd9e4a18fd0ab66c",
+    "summary.json": "1777d67ad7f271c51e8bfd3a75683333ac6957f3a48c3516f15baec027b1d433"
+  },
+  "evidence_verified": false,
+  "status": "computational_audit_complete_human_review_pending",
+  "new_inference": false
+}

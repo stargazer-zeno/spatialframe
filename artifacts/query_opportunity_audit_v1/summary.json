@@ -1,0 +1,363 @@
+{
+  "all": {
+    "n": 640,
+    "sources": 320,
+    "outcomes": {
+      "harm": 80,
+      "both_wrong": 104,
+      "both_correct": 400,
+      "correction": 56
+    },
+    "C0_correct": 480,
+    "ST_correct": 456,
+    "net_correct": -24,
+    "hindsight_union_correct": 536,
+    "eligible_locate": 45,
+    "status": {
+      "ok": 464,
+      "unavailable": 176
+    },
+    "flags": {
+      "jersey_number_omitted": 36,
+      "owner_color_not_encoded": 350,
+      "query_parse_failure": 6,
+      "racket_mapped_to_ball": 26,
+      "target_negation_not_encoded": 14,
+      "action_reduced_to_part": 154
+    },
+    "tool_calls": 1690,
+    "historical_tool_seconds": 8237.024300356396,
+    "target_iou_ge_05": 152,
+    "owner_iou_ge_05": 436,
+    "iou_denominator": 464
+  },
+  "by_frame": {
+    "body": {
+      "n": 320,
+      "sources": 320,
+      "outcomes": {
+        "harm": 47,
+        "both_correct": 161,
+        "both_wrong": 76,
+        "correction": 36
+      },
+      "C0_correct": 208,
+      "ST_correct": 197,
+      "net_correct": -11,
+      "hindsight_union_correct": 244,
+      "eligible_locate": 28,
+      "status": {
+        "ok": 232,
+        "unavailable": 88
+      },
+      "flags": {
+        "jersey_number_omitted": 18,
+        "owner_color_not_encoded": 175,
+        "query_parse_failure": 3,
+        "racket_mapped_to_ball": 13,
+        "target_negation_not_encoded": 7,
+        "action_reduced_to_part": 77
+      },
+      "tool_calls": 845,
+      "historical_tool_seconds": 4123.778770243749,
+      "target_iou_ge_05": 76,
+      "owner_iou_ge_05": 218,
+      "iou_denominator": 232
+    },
+    "screen": {
+      "n": 320,
+      "sources": 320,
+      "outcomes": {
+        "both_wrong": 28,
+        "both_correct": 239,
+        "harm": 33,
+        "correction": 20
+      },
+      "C0_correct": 272,
+      "ST_correct": 259,
+      "net_correct": -13,
+      "hindsight_union_correct": 292,
+      "eligible_locate": 17,
+      "status": {
+        "ok": 232,
+        "unavailable": 88
+      },
+      "flags": {
+        "jersey_number_omitted": 18,
+        "owner_color_not_encoded": 175,
+        "query_parse_failure": 3,
+        "racket_mapped_to_ball": 13,
+        "target_negation_not_encoded": 7,
+        "action_reduced_to_part": 77
+      },
+      "tool_calls": 845,
+      "historical_tool_seconds": 4113.2455301126465,
+      "target_iou_ge_05": 76,
+      "owner_iou_ge_05": 218,
+      "iou_denominator": 232
+    }
+  },
+  "by_flag": {
+    "action_reduced_to_part": {
+      "n": 154,
+      "sources": 77,
+      "outcomes": {
+        "both_correct": 101,
+        "harm": 22,
+        "correction": 11,
+        "both_wrong": 20
+      },
+      "C0_correct": 123,
+      "ST_correct": 112,
+      "net_correct": -11,
+      "hindsight_union_correct": 134,
+      "eligible_locate": 10,
+      "status": {
+        "ok": 128,
+        "unavailable": 26
+      },
+      "flags": {
+        "action_reduced_to_part": 154,
+        "owner_color_not_encoded": 72,
+        "jersey_number_omitted": 8,
+        "target_negation_not_encoded": 6
+      },
+      "tool_calls": 436,
+      "historical_tool_seconds": 2140.6061057737097,
+      "target_iou_ge_05": 50,
+      "owner_iou_ge_05": 126,
+      "iou_denominator": 128
+    },
+    "jersey_number_omitted": {
+      "n": 36,
+      "sources": 18,
+      "outcomes": {
+        "harm": 5,
+        "both_wrong": 5,
+        "both_correct": 21,
+        "correction": 5
+      },
+      "C0_correct": 26,
+      "ST_correct": 26,
+      "net_correct": 0,
+      "hindsight_union_correct": 31,
+      "eligible_locate": 4,
+      "status": {
+        "ok": 24,
+        "unavailable": 12
+      },
+      "flags": {
+        "jersey_number_omitted": 36,
+        "owner_color_not_encoded": 28,
+        "action_reduced_to_part": 8,
+        "target_negation_not_encoded": 2
+      },
+      "tool_calls": 86,
+      "historical_tool_seconds": 427.36416669003665,
+      "target_iou_ge_05": 6,
+      "owner_iou_ge_05": 24,
+      "iou_denominator": 24
+    },
+    "owner_color_not_encoded": {
+      "n": 350,
+      "sources": 175,
+      "outcomes": {
+        "harm": 48,
+        "both_wrong": 64,
+        "both_correct": 207,
+        "correction": 31
+      },
+      "C0_correct": 255,
+      "ST_correct": 238,
+      "net_correct": -17,
+      "hindsight_union_correct": 286,
+      "eligible_locate": 24,
+      "status": {
+        "ok": 240,
+        "unavailable": 110
+      },
+      "flags": {
+        "jersey_number_omitted": 28,
+        "owner_color_not_encoded": 350,
+        "action_reduced_to_part": 72,
+        "racket_mapped_to_ball": 10,
+        "target_negation_not_encoded": 6
+      },
+      "tool_calls": 902,
+      "historical_tool_seconds": 4394.5315744197,
+      "target_iou_ge_05": 92,
+      "owner_iou_ge_05": 228,
+      "iou_denominator": 240
+    },
+    "query_parse_failure": {
+      "n": 6,
+      "sources": 3,
+      "outcomes": {
+        "both_wrong": 2,
+        "both_correct": 4
+      },
+      "C0_correct": 4,
+      "ST_correct": 4,
+      "net_correct": 0,
+      "hindsight_union_correct": 4,
+      "eligible_locate": 0,
+      "status": {
+        "unavailable": 6
+      },
+      "flags": {
+        "query_parse_failure": 6
+      },
+      "tool_calls": 0,
+      "historical_tool_seconds": 0.00019483081996440887,
+      "target_iou_ge_05": 0,
+      "owner_iou_ge_05": 0,
+      "iou_denominator": 0
+    },
+    "racket_mapped_to_ball": {
+      "n": 26,
+      "sources": 13,
+      "outcomes": {
+        "both_correct": 18,
+        "harm": 3,
+        "correction": 4,
+        "both_wrong": 1
+      },
+      "C0_correct": 21,
+      "ST_correct": 22,
+      "net_correct": 1,
+      "hindsight_union_correct": 25,
+      "eligible_locate": 4,
+      "status": {
+        "ok": 20,
+        "unavailable": 6
+      },
+      "flags": {
+        "racket_mapped_to_ball": 26,
+        "target_negation_not_encoded": 4,
+        "owner_color_not_encoded": 10
+      },
+      "tool_calls": 70,
+      "historical_tool_seconds": 351.82062168139964,
+      "target_iou_ge_05": 2,
+      "owner_iou_ge_05": 18,
+      "iou_denominator": 20
+    },
+    "target_negation_not_encoded": {
+      "n": 14,
+      "sources": 7,
+      "outcomes": {
+        "both_correct": 10,
+        "harm": 1,
+        "both_wrong": 2,
+        "correction": 1
+      },
+      "C0_correct": 11,
+      "ST_correct": 11,
+      "net_correct": 0,
+      "hindsight_union_correct": 12,
+      "eligible_locate": 1,
+      "status": {
+        "ok": 14
+      },
+      "flags": {
+        "racket_mapped_to_ball": 4,
+        "target_negation_not_encoded": 14,
+        "owner_color_not_encoded": 6,
+        "action_reduced_to_part": 6,
+        "jersey_number_omitted": 2
+      },
+      "tool_calls": 42,
+      "historical_tool_seconds": 180.62474027834833,
+      "target_iou_ge_05": 0,
+      "owner_iou_ge_05": 14,
+      "iou_denominator": 14
+    }
+  },
+  "by_status": {
+    "ok": {
+      "n": 464,
+      "sources": 232,
+      "outcomes": {
+        "harm": 63,
+        "both_wrong": 76,
+        "both_correct": 280,
+        "correction": 45
+      },
+      "C0_correct": 343,
+      "ST_correct": 325,
+      "net_correct": -18,
+      "hindsight_union_correct": 388,
+      "eligible_locate": 45,
+      "status": {
+        "ok": 464
+      },
+      "flags": {
+        "jersey_number_omitted": 24,
+        "owner_color_not_encoded": 240,
+        "racket_mapped_to_ball": 20,
+        "target_negation_not_encoded": 14,
+        "action_reduced_to_part": 128
+      },
+      "tool_calls": 1392,
+      "historical_tool_seconds": 6313.984896749258,
+      "target_iou_ge_05": 152,
+      "owner_iou_ge_05": 436,
+      "iou_denominator": 464
+    },
+    "unavailable": {
+      "n": 176,
+      "sources": 88,
+      "outcomes": {
+        "both_wrong": 28,
+        "both_correct": 120,
+        "harm": 17,
+        "correction": 11
+      },
+      "C0_correct": 137,
+      "ST_correct": 131,
+      "net_correct": -6,
+      "hindsight_union_correct": 148,
+      "eligible_locate": 0,
+      "status": {
+        "unavailable": 176
+      },
+      "flags": {
+        "query_parse_failure": 6,
+        "jersey_number_omitted": 12,
+        "owner_color_not_encoded": 110,
+        "action_reduced_to_part": 26,
+        "racket_mapped_to_ball": 6
+      },
+      "tool_calls": 298,
+      "historical_tool_seconds": 1923.0394036071375,
+      "target_iou_ge_05": 0,
+      "owner_iou_ge_05": 0,
+      "iou_denominator": 0
+    }
+  },
+  "limitations": [
+    "train-only teacher diagnostics; teacher previously fitted on these sources",
+    "lexical flags are overlapping candidate losses, not human-verified semantic error rate",
+    "IoU is agreement with assisted labels, not independent locator accuracy",
+    "hindsight union uses gold, is not deployable, and ST differs from actual FIXED interface"
+  ],
+  "human_review_status": "pending",
+  "human_review_completed": 0,
+  "seed": 20261015,
+  "teacher_cost": {
+    "C0": {
+      "generated_tokens": 6400,
+      "historical_answer_seconds": 521.6889536892995
+    },
+    "ST": {
+      "generated_tokens": 53576,
+      "historical_answer_seconds": 3078.8438163632527
+    }
+  },
+  "pairs": {
+    "n": 320,
+    "C0": 185,
+    "ST": 162,
+    "hindsight_union": 223
+  }
+}

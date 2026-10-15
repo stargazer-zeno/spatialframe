@@ -1,0 +1,112 @@
+{
+  "name": "query_repair_v1_design",
+  "status": "design_frozen_execution_manifest_pending",
+  "created_date": "2026-10-15",
+  "purpose": "Experiment 2: isolate minimal query repair from prompt and tool-history effects after train-only audit",
+  "parent_protocol": "artifacts/input_search_v1/protocol.json",
+  "parent_sha256": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+  "checkpoint": {
+    "role": "initial assisted SFT before trajectory training",
+    "adapter_sha256": {
+      "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+      "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+      "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+      "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+      "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    },
+    "model": "/root/nas/model/Qwen3.5-4B"
+  },
+  "data": {
+    "role": "new-source development calibration; not final",
+    "target_sources": 80,
+    "questions_per_source": 2,
+    "seed": 20261015,
+    "strata": {
+      "upper_same": 20,
+      "upper_opposite": 20,
+      "lower_same": 20,
+      "lower_opposite": 20
+    },
+    "selection": "Freeze source inventory and hash before inference; rank by SHA256(seed + source identifier) within strata; no selection by predictions; report shortages, never fill from old dev.",
+    "split": "All source/video/near-duplicate-connected variants stay together; exclude connections to all historical train, reserve and dev.",
+    "annotation": "Existing assisted_group_spotcheck_v1 process; freeze order, one per consecutive 20 plus tail, errors expand whole group; human_review stays null where not actually checked; unresolved geometry/identity excluded.",
+    "manifest": null,
+    "source_inventory": null,
+    "evidence_verified": false
+  },
+  "allowed_changes": [
+    "New versioned query adapter; preserve old frozen fixed_tools.py and all historical outputs.",
+    "Longest explicit object match including generic racket; retain recorded target actions, owner colors and jersey identifiers when representable.",
+    "Negation or relational constraints unsupported by backend return unavailable with explicit reason, never positive holding query.",
+    "Keep detector/pose weights, thresholds, owner/target selection, renderer and decoder unchanged; no per-ID lookup or gold input."
+  ],
+  "groups": [
+    "C0",
+    "OLD_CT",
+    "NEW_CT",
+    "OLD_ST",
+    "NEW_ST",
+    "OLD_FIXED",
+    "NEW_FIXED",
+    "EMPTY_ST",
+    "EMPTY_FIXED"
+  ],
+  "empty_control": "Empty observations/unavailable using original pixels and corresponding ST or FIXED history/schema; no invented geometry. Forced FIXED call is recorded separately from backend calls.",
+  "budget": {
+    "max_pixels_per_image": 262144,
+    "max_output_tokens": 256,
+    "greedy": true,
+    "seed": 20260920,
+    "max_high_level_calls": 1,
+    "max_backend_calls": 3,
+    "max_distinct_views": 2
+  },
+  "primary_comparisons": [
+    "NEW_CT minus C0",
+    "NEW_CT minus OLD_CT"
+  ],
+  "secondary_comparisons": [
+    "OLD_ST/NEW_ST minus EMPTY_ST",
+    "OLD_FIXED/NEW_FIXED minus EMPTY_FIXED",
+    "NEW_ST minus OLD_ST",
+    "NEW_FIXED minus OLD_FIXED"
+  ],
+  "metrics": [
+    "source-pair accuracy",
+    "question accuracy",
+    "body/screen macro recall",
+    "body left/right recall",
+    "correction/harm",
+    "format failures",
+    "unavailable coverage",
+    "assisted target/owner IoU agreement",
+    "actual calls and input/visual/output tokens",
+    "historical component time separately from online latency"
+  ],
+  "analysis": {
+    "bootstrap": "2000 paired source-group resamples, seed 20260920; development intervals, no confirmatory multiple-comparison claim",
+    "go": "NEW_CT must improve over OLD_CT and C0 in both paired and question point estimates with no body-side recall drop over 5pp vs C0 to justify full-population dynamic pilot; intervals and sample size limitations reported.",
+    "subgroup_route": "If full-population gate fails, do not mine this calibration for winning subsets; any proposed subgroup requires a separately frozen prospective protocol and fresh evaluation.",
+    "no_go": "Otherwise retain C0 and diagnose remaining errors; do not start GRPO or tune on old dev."
+  },
+  "execution_dependencies": [
+    "40-source human blind audit pending, separate from prior accepted annotations",
+    "new-source inventory, licenses, dedup and accepted pair manifest with hashes",
+    "versioned implementation, CPU semantic/failure/gold-isolation tests and complete suite",
+    "lock code/config/tool/model/input hashes before first new calibration inference"
+  ],
+  "resources": {
+    "gpus": 1,
+    "wait_seconds": 60,
+    "cpu_model_fallback": false,
+    "new_training": false
+  },
+  "not_authorized_by_this_protocol": [
+    "GRPO",
+    "animal expansion",
+    "large-model sweep",
+    "relabeling old final/dev as independent evaluation"
+  ]
+}
