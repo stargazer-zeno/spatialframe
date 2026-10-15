@@ -4,7 +4,7 @@
 
 ## 当前交接摘要
 
-- **本次同步状态：** control正式训练验收与policy校准启动已分别保存在本地0ea6865、c76db96。两次30秒Git push均超时（exit124）；最后已核实的origin/main仍为a9eb00b，GitHub交接暂未完成，本地提交及NAS产物完整保留。policy校准704361／58882仍运行，已进入ST组；GPU0驻留655778持续存活。后续继续评测核验，并重试推送及核对远程SHA，不回滚或重跑训练。
+- **远程同步已恢复：** control正式训练验收0ea6865、policy校准启动c76db96及历史超时记录4507edd均已推送，origin/main已实际核实为4507edd0c22fbba2fca78b6dd85fec31b1c1dfb3。先前两次超时不代表产物丢失。policy校准704361／58882仍在原run执行，已完成C0并进入ST；GPU0驻留655778持续存活。继续完整校准、独立验收、冻结选择及dev，不重跑训练。
 
 - **policy校准评测已启动：** 两组正式训练独立验收提交0ea6865后，按冻结协议启动全部四组各106题（424回答）；实际推理源码0ea6865及run/source_snapshot，run 20261015T092950Z_pengxingchen-91_trajectory_eval_policy_calibration_70d69552，主机pengxingchen-91，Python704361／会话58882，命令与日志见policy_calibration_launch.json。GPU0启动前仅驻留520 MiB，655778／75789保留，须核对实际gpu.json。当前启动中，不重复启动或使用部分结果；完整exit0后运行trajectory_report calibration --variant policy、check_trajectory_results.py --variant policy --split calibration，再冻结选择并执行dev；control校准／dev、跨检查点比较及在线交付仍待完成。
 
