@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **正式policy训练完成并通过独立核验：** run 20261015T075344Z_pengxingchen-91_trajectory_sft_policy_c8d8f9ed，实际源码e923144及完整快照，Python676335退出、会话17285 exit0。1280微批次／160更新，59797监督tokens、799259输入tokens、312142视觉tokens，训练记录时间2986.7256秒；实际参数L1变化1552.760778427124，适配器SHA b4c54be1c5975a6d13ba0518ea7f0a327fa203c1b13a4976f700e7d0c66c01b9。完整监督／顺序／token边界／损失／权重与源码独立核验通过，紧凑记录training_policy/，完整权重在run/adapter（NAS，不入Git）。GPU0驻留655778／75789继续。下一步control正式160步训练并核验，再分别校准固定选择、dev评价、比较及在线交付；训练成功不代表准确率提升，评价尚未执行。
+
 - **正式policy训练已启动：** 实际源码e923144及run/source_snapshot；run 20261015T075344Z_pengxingchen-91_trajectory_sft_policy_c8d8f9ed，主机pengxingchen-91，Python676335／会话17285，命令与日志见policy_train_launch.json。两组smoke已独立验收，从原始adapter开始正式1280回合／160步训练，不使用smoke权重。GPU0启动前仅驻留520 MiB、UUID核对一致，655778驻留继续。当前启动中，不重复启动；检查实际gpu.json、status与同进程，完整结束后运行check_trajectory_training.py --variant policy，再进行control正式训练及两组校准／dev／在线交付。第二阶段尚未完成。
 
 - **control冒烟训练独立核验完成：** run 20261015T075207Z_pengxingchen-91_trajectory_sft_control_smoke_e4f18b78，实际源码6ba7349及完整快照，主机pengxingchen-91，Python675398已退出、会话13171 exit0；GPU0 UUID不变、驻留655778继续。8 micro steps／1 optimizer step、313监督tokens，实际参数L1变化22.6948515586555；独立监督／token／权重／源码核验通过，见training_control_smoke/audit.json，启动身份control_smoke_launch.json。两组smoke均通过，下一步各从原始已验收adapter执行正式160步训练，再独立验收和校准／dev评价。前次远程同步已恢复并确认6ba7349，旧超时记录为历史状态。
