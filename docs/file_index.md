@@ -29,6 +29,9 @@
 | [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
 | [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | NAS／GitHub接管、固定模型迁移限制、资源策略与统一交接指南 | 先选存储场景；两种可复用提示词→继续一个已授权阶段、检查并同步 | 当前 |
 | [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |
+| [src/mirrorframe/trajectory_report.py](../src/mirrorframe/trajectory_report.py) | 已完成轨迹评价的逐条输入／调度／成本核验与分类配对报告 | calibration或dev --variant；完整raw、真实工具和gold→不修改raw的紧凑包、类别／转移／bootstrap与成本指标 | 当前 |
+| [scripts/check_trajectory_results.py](../scripts/check_trajectory_results.py) | 独立JSON解析与整数／左右召回／配对转移／成本复算 | --variant --split；紧凑raw与gold→audit.json，不引用运行器或报告评分函数，不独立复算CI | 当前 |
+| [tests/test_trajectory_report.py](../tests/test_trajectory_report.py) | 报告原始输出保护、输入篡改、失败成本与独立复算测试 | unittest；临时图像字节及合成轨迹仅作软件验证，非实验结果 | 当前 |
 | [src/mirrorframe/trajectory_evaluation.py](../src/mirrorframe/trajectory_evaluation.py) | 三检查点四组的冻结校准／dev运行、原C0/ST复用及固定模式选择 | prepare/calibration/select/dev --variant initial/policy/control；53对备用train选择，200道dev仅评价；真实工具延迟重放并单报成本 | 当前 |
 | [tests/test_trajectory_evaluation.py](../tests/test_trajectory_evaluation.py) | 固定选择类别召回门槛、平局和raw重解析测试 | unittest；合成指标和动作→拒绝dev式答案修复／虚假调用及超预算 | 当前 |
 | [src/mirrorframe/trajectory_policy.py](../src/mirrorframe/trajectory_policy.py) | 一次真实工具调用上限的学习决策执行及固定对照 | 评价器传入当前题和延迟工具提供器；输出原始分轮回答、动作与总生成／视觉／工具成本；不接收gold | 当前，真实动态评价未执行 |

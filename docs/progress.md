@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **第二阶段结果报告与独立复算已实现：** trajectory_report仅接受完整run，逐条重建实际对话／图像哈希，核对动作触发、工具失败、所有回合token与时间；按body/screen、左右类别、配对、纠错／致错和source_group bootstrap生成报告，原始raw不修复。独立check_trajectory_results使用单独JSON解析与整数／类别／配对转移／成本计算，拒绝改写答案及伪造调用；明确不独立复算CI。全套115项测试通过（report_implementation_tests.log，11.674秒），含完整合成报告与独立复算联测和篡改拒绝。此为报告软件验收，不冒充真实结果验收。校准仍为同run622105，最新FIXED 61/106；CPU工具同run615439最新114/640（84 ok／30 unavailable）。未改冻结推理／训练源码，未重启作业，训练尚未开始；完成后先report与独立audit，再select并进入initial dev。
+
 - **训练前校准运行中：** C0 teacher结束后已启动initial校准，实际源码4c98352及完整run/source_snapshot，run `artifacts/runs/20261015T045204Z_pengxingchen-91_trajectory_eval_initial_calibration_5fcbab1a`，主机pengxingchen-91，Python622105／Conda622014，会话97761；命令、日志、源码完整SHA见initial_calibration_launch.json。仅占一张运行前确认空闲卡，C0/ST校准原始结果复用不重跑；新跑FIXED/DYNAMIC。CPU工具同run615439继续（最近86/640、68 ok／18 unavailable）；不可重启任何现存run。待校准完成后独立核验并冻结initial固定模式，再运行该检查点dev；ST teacher仍需完整640工具结果，训练尚未开始。
 
 - **训练集C0完整采集及评价协议冻结：** C0 run 20261015T043948Z_pengxingchen-91_trajectory_teacher_C0_5e1f2e43已exit0、Python617925退出，640条／0格式失败；raw SHA 0a07d4b86e28a3a43f589215cfd13685b6b6808de5d48a2013b692564f042fc2。独立覆盖／原始解析／提示／图像及全源码快照核验通过，紧凑证据见teacher_C0/与teacher_C0_verification.json。CPU tools仍在同run采集，不重启。新增evaluation_protocol.json冻结initial／policy／control三检查点的C0/ST/FIXED/DYNAMIC四组；每个检查点只在53对备用train按配对、单题、宏召回、token、既定顺序选ST或FIXED，body每侧召回不得比ST低超过5pp，dev四组全部报告不回头选。initial C0/ST直接复用第一阶段同条件原始结果，FIXED/DYNAMIC新推理。冻结范围含训练实现，后续不据dev调训练方案；一次调用、最多两种图／三次图像编码、总256输出token，真实工具重放成本单列。全套111项测试通过（evaluation_implementation_tests.log，10.938秒）；训练前校准尚待启动，训练和动态dev仍未完成。
