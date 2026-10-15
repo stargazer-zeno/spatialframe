@@ -1,0 +1,253 @@
+{
+  "status": "reviewed",
+  "reviewer": "Codex assistant",
+  "evidence_verified": false,
+  "selection": "Illustrative, non-random: first body harm and first body correction by sample_id for policy C0→DYNAMIC, and first two body harms for policy C0→FIXED. Existing labels retained, no relabeling.",
+  "scope": "Assistant inspection of four original images, three available tool overlays and exact raw responses; not human adjudication, causal proof or localization accuracy estimate.",
+  "cases": [
+    {
+      "sample_id": "mq_05ef2eb284050a0135a6_body",
+      "question": "戴头盔穿黑粉比赛服的轮滑运动员的抬起的脚属于其自身的左侧还是右侧？",
+      "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1283.jpg",
+      "image_sha256": "05ef2eb284050a0135a60e246855cdfed10adc669aa384a04f362160ca83271d",
+      "view": "artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a/mq_05ef2eb284050a0135a6_body_tool.png",
+      "view_sha256": "692647309d7e40ddfe2f39d723341ccbc3b86b23284cff228b807a48d449bd7a",
+      "existing_assisted_answer": "left",
+      "tool_status": "ok",
+      "tool_observations": {
+        "target_box": [
+          110.41349029541016,
+          148.85450744628906,
+          142.33950805664062,
+          197.20233154296875
+        ],
+        "subject_box": [
+          52.43608856201172,
+          48.800296783447266,
+          164.6636505126953,
+          198.01710510253906
+        ],
+        "anonymous_anchors": [
+          [
+            107.81922134757042,
+            100.75860705971718
+          ],
+          [
+            131.56528751552105,
+            103.31587572395802
+          ]
+        ]
+      },
+      "predictions": {
+        "C0": {
+          "answer": "left",
+          "tool_invocations": 0,
+          "raw": [
+            "{\"semantic_answer\": \"left\"}\n"
+          ]
+        },
+        "FIXED": {
+          "answer": "left",
+          "tool_invocations": 1,
+          "raw": [
+            "{\"state\":{\"frame\":\"body\",\"target_box\":[110.4,148.8,142.4,197.1],\"owner_box\":[52.48,48.8,164.67,198.02],\"body_identity\":\"left\"},\"semantic_answer\":\"left\"}\n"
+          ]
+        },
+        "DYNAMIC": {
+          "answer": "right",
+          "tool_invocations": 0,
+          "raw": [
+            "{\"action\":\"answer\",\"semantic_answer\":\"right\"}\n"
+          ]
+        }
+      },
+      "assistant_visual_observation": "原图中抬起的轮滑鞋可辨认，叠图目标框落在该鞋附近。C0和FIXED均与既有left标签一致；DYNAMIC未调用工具就改答right。该退化发生在直接决策接口，不能归咎于本题工具误定位，也不能仅凭此例确定内部推理原因。"
+    },
+    {
+      "sample_id": "mq_0fb38e76803865796ae8_body",
+      "question": "右侧红衣运动员的握网球拍的手属于其自身的左侧还是右侧？",
+      "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_upper_limb0276.jpg",
+      "image_sha256": "0fb38e76803865796ae8b61f7e259f2d0389e1997d70311367cc7b702179f6c8",
+      "view": "artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a/mq_0fb38e76803865796ae8_body_tool.png",
+      "view_sha256": "3b5f825b363929c853b0e67d77cc000b90213e5a553c2a2c62c430d0f67b8605",
+      "existing_assisted_answer": "left",
+      "tool_status": "ok",
+      "tool_observations": {
+        "target_box": [
+          421.69377040863037,
+          455.7854919433594,
+          500.16771697998047,
+          513.3261108398438
+        ],
+        "subject_box": [
+          430.7181396484375,
+          173.3494415283203,
+          615.1602172851562,
+          494.4254150390625
+        ],
+        "anonymous_anchors": [
+          [
+            475.90656515955925,
+            222.57691012322903
+          ],
+          [
+            541.7522237896919,
+            223.360787011683
+          ]
+        ]
+      },
+      "predictions": {
+        "C0": {
+          "answer": "right",
+          "tool_invocations": 0,
+          "raw": [
+            "{\"semantic_answer\": \"right\"}\n"
+          ]
+        },
+        "FIXED": {
+          "answer": "left",
+          "tool_invocations": 1,
+          "raw": [
+            "{\"state\":{\"frame\":\"body\",\"target_box\":[422.4,456.32,501.76,513.28],\"owner_box\":[430.72,173.34,615.17,494.43],\"body_identity\":\"left\"},\"semantic_answer\":\"left\"}\n"
+          ]
+        },
+        "DYNAMIC": {
+          "answer": "left",
+          "tool_invocations": 0,
+          "raw": [
+            "{\"action\":\"answer\",\"semantic_answer\":\"left\"}\n"
+          ]
+        }
+      },
+      "assistant_visual_observation": "红衣球员握拍的手与握手的手在图中可区分，叠图框覆盖握拍手附近。FIXED和零调用DYNAMIC均将C0的right改为既有left答案；因此本例改善并不证明工具是必要原因。"
+    },
+    {
+      "sample_id": "mq_0c61b6d113eb15d75106_body",
+      "question": "穿绿色球衣抱球的运动员的向前迈出的腿属于其自身的左侧还是右侧？",
+      "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1636.jpg",
+      "image_sha256": "0c61b6d113eb15d75106127e7ee55cb1f9798c947739dddb6de438a6865c8b96",
+      "view": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1636.jpg",
+      "view_sha256": "0c61b6d113eb15d75106127e7ee55cb1f9798c947739dddb6de438a6865c8b96",
+      "existing_assisted_answer": "left",
+      "tool_status": "unavailable",
+      "tool_observations": {},
+      "predictions": {
+        "C0": {
+          "answer": "left",
+          "tool_invocations": 0,
+          "raw": [
+            "{\"semantic_answer\": \"left\"}\n"
+          ]
+        },
+        "FIXED": {
+          "answer": "right",
+          "tool_invocations": 1,
+          "raw": [
+            "{\"state\":{\"frame\":\"body\",\"target_box\":[10.24,160.64,61.44,201.6],\"owner_box\":[10.24,33.6,122.88,201.6],\"body_identity\":\"right\"},\"semantic_answer\":\"right\"}\n"
+          ]
+        },
+        "DYNAMIC": {
+          "answer": "left",
+          "tool_invocations": 0,
+          "raw": [
+            "{\"action\":\"answer\",\"semantic_answer\":\"left\"}\n"
+          ]
+        }
+      },
+      "assistant_visual_observation": "原图显示绿衣持球运动员跨步。工具记录unavailable、空观察，FIXED仍输出数值目标框及人物框和right身份，C0与DYNAMIC为既有left答案。生成state坐标不是实际工具证据；本例符合失败回退后接口导致的回答变化，不能据此声称获取了新定位信息。"
+    },
+    {
+      "sample_id": "mq_1ba32801a4abd75c80a3_body",
+      "question": "前景婴儿的握遥控器的手属于其自身的左侧还是右侧？",
+      "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_upper_limb0911.jpg",
+      "image_sha256": "1ba32801a4abd75c80a37404503e766e3b8278fd9c6613231055cf6947e19daf",
+      "view": "artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a/mq_1ba32801a4abd75c80a3_body_tool.png",
+      "view_sha256": "e1fd7a1825b96fe5801654f9ebec0b9b98890b0391ef5df5c48287437590494f",
+      "existing_assisted_answer": "right",
+      "tool_status": "ok",
+      "tool_observations": {
+        "target_box": [
+          255.2696075439453,
+          184.66668701171875,
+          445.916748046875,
+          375.77947998046875
+        ],
+        "subject_box": [
+          169.27554321289062,
+          15.360803604125977,
+          450.377685546875,
+          342.67840576171875
+        ],
+        "anonymous_anchors": [
+          [
+            259.4990823864937,
+            219.28163027763367
+          ],
+          [
+            415.05690854787827,
+            227.51704460382462
+          ]
+        ]
+      },
+      "predictions": {
+        "C0": {
+          "answer": "right",
+          "tool_invocations": 0,
+          "raw": [
+            "{\"semantic_answer\": \"right\"}\n"
+          ]
+        },
+        "FIXED": {
+          "answer": "left",
+          "tool_invocations": 1,
+          "raw": [
+            "{\"state\":{\"frame\":\"body\",\"target_box\":[169.6,184,256,272],\"owner_box\":[169.6,15.68,448,343],\"body_identity\":\"left\"},\"semantic_answer\":\"left\"}\n"
+          ]
+        },
+        "DYNAMIC": {
+          "answer": "right",
+          "tool_invocations": 0,
+          "raw": [
+            "{\"action\":\"answer\",\"semantic_answer\":\"right\"}\n"
+          ]
+        }
+      },
+      "assistant_visual_observation": "婴儿抓握遥控器的手可见；自动红框较大，覆盖遥控器、婴儿手和成人手的一部分，缺乏目标专一性。C0与零调用DYNAMIC符合既有right，FIXED改为left；模型生成的target_box也不等于实际工具框。图像支持定位范围不够精确，但无法单例证明它是退化的唯一原因。"
+    }
+  ],
+  "format_failure_reasons": {
+    "initial": {
+      "C0": {},
+      "ST": {},
+      "FIXED": {
+        "invalid_response: expected state and semantic_answer": 16,
+        "invalid_response: Expecting ',' delimiter: line 1 column 22 (char 21)": 9,
+        "invalid_response: state schema mismatch": 3,
+        "invalid_response: Expecting ',' delimiter: line 2 column 1 (char 155)": 1,
+        "invalid_response: Extra data: line 1 column 46 (char 45)": 1
+      },
+      "DYNAMIC": {}
+    },
+    "policy": {
+      "C0": {},
+      "ST": {},
+      "FIXED": {},
+      "DYNAMIC": {}
+    },
+    "control": {
+      "C0": {},
+      "ST": {},
+      "FIXED": {
+        "invalid_response: expected state and semantic_answer": 22
+      },
+      "DYNAMIC": {
+        "invalid_action: invalid action schema": 1
+      }
+    }
+  },
+  "input_metrics_sha256": {
+    "initial": "31ecc6f56b1b8afb98db5d388e9a2f000650f2fb38c554a5b3bebb9d4c4bcaf5",
+    "policy": "dd8bb7bdaf80b7a5b5ca5fff67ca08640fdf0e3cf11421d927eb7c5764fe3760",
+    "control": "a97c91866d746685fe199e50ac7dc647f3a86676529a36c596b1b5ccebd28a6c"
+  }
+}

@@ -1,6 +1,6 @@
 # 类别退化与输入方式校准
 
-用途：报告连续两阶段任务的第一阶段方法、完整结果与核验。使用方式：当前接续状态见[progress](progress.md)，准确提示／预算／门槛见artifacts/input_search_v1/protocol.json。第一阶段已完成；第二阶段尚待推进。
+用途：报告连续两阶段任务的第一阶段方法、完整结果与核验。使用方式：当前接续状态见[progress](progress.md)，准确提示／预算／门槛见artifacts/input_search_v1/protocol.json。第一阶段已完成；第二阶段结果见[两阶段交付报告](trajectory_sft_v1_report.md)。
 
 ## 结论与范围
 

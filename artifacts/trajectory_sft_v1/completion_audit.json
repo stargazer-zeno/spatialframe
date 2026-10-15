@@ -1,0 +1,178 @@
+{
+  "status": "passed",
+  "created_utc": "2026-10-15T11:34:52.475012+00:00",
+  "scope": "User-authorized two development stages; negative gains are valid outcomes. Independent final and GRPO are outside this delivery.",
+  "source_commit_before_documentation": "7b74c45ac32e87a08bb0f6165ce05006a1c3d745",
+  "checks": [
+    {
+      "requirement": "Stage 1 calibration",
+      "outcome": "verified",
+      "detail": "Frozen 14-candidate selection and subsequent old/new dev, source and raw checks; results interpreted in first-stage report.",
+      "evidence_sha256": {
+        "artifacts/input_search_v1/calibration_audit.json": "fcd9e4a316d84f985ee501052ce453dfe6a868220ff1b983ac3fa5c7062cf824",
+        "artifacts/input_search_v1/calibration_verification.json": "1bbcacbf0dc288912d19c7a73975da5fff408223d8a736c2eae9f7d015c74f5f",
+        "artifacts/input_search_v1/protocol.json": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+        "artifacts/input_search_v1/selection.json": "6566c119eaacb393b5596f5d73cf79a341a4fb67ead0e39853fae283b3b49b74"
+      }
+    },
+    {
+      "requirement": "Stage 1 dev",
+      "outcome": "verified",
+      "detail": "Frozen 14-candidate selection and subsequent old/new dev, source and raw checks; results interpreted in first-stage report.",
+      "evidence_sha256": {
+        "artifacts/input_search_v1/dev_audit.json": "dd969d19209c2a714e5441ba23c9db9c24f947d30127f48dbd5d2eeaf7cf3d9d",
+        "artifacts/input_search_v1/dev_verification.json": "fa3a83eed8e7afa9c6c5c27389328414a2d689d398c952f3f8e669bfb971aaaa",
+        "artifacts/input_search_v1/protocol.json": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+        "artifacts/input_search_v1/selection.json": "6566c119eaacb393b5596f5d73cf79a341a4fb67ead0e39853fae283b3b49b74"
+      }
+    },
+    {
+      "requirement": "Actual policy SFT",
+      "outcome": "verified",
+      "detail": "Train-only 640 questions, exact supervision masking, 160 updates and actual saved LoRA changes. Weights remain NAS, no independent-human claim.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/training_policy/audit.json": "ce95f3d3658e24d8685c1e5aa1b5a19edbcacf9b0b2e288828d26f4a33d22ed4",
+        "artifacts/trajectory_sft_v1/training_policy/training.json": "5761679ad94c3c5490b9a206455772e877f4118d767e3784cc62fd1baee99eeb",
+        "artifacts/trajectory_sft_v1/supervision_policy_audit.json": "012c9a02cfb9ead2b91e94f99706e0023a147447429a037bb1a0a914f49bd054",
+        "artifacts/trajectory_sft_v1/training_protocol.json": "2561996dd381582a21e012ea7b946b98b36e08f780535bce10891dd2247326ab",
+        "artifacts/trajectory_sft_v1/mask_full_target_check.json": "9657310ecec0cee1276274450ec1a51e55099601ed12052f49c3210e8c166075"
+      }
+    },
+    {
+      "requirement": "Actual control SFT",
+      "outcome": "verified",
+      "detail": "Train-only 640 questions, exact supervision masking, 160 updates and actual saved LoRA changes. Weights remain NAS, no independent-human claim.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/training_control/audit.json": "6aaa085949093c437633cb49a593bb2caa142cf5be659c36685405604bc54d0b",
+        "artifacts/trajectory_sft_v1/training_control/training.json": "2f8e08bb90c821047597f68bbca5b259218f7b1745be319a86e2b5fda015e736",
+        "artifacts/trajectory_sft_v1/supervision_control_audit.json": "8a8802d8fec9c646c2879d1edb6d2131b4906cc3f2c02dfc7c351bd1a654d930",
+        "artifacts/trajectory_sft_v1/training_protocol.json": "2561996dd381582a21e012ea7b946b98b36e08f780535bce10891dd2247326ab",
+        "artifacts/trajectory_sft_v1/mask_full_target_check.json": "9657310ecec0cee1276274450ec1a51e55099601ed12052f49c3210e8c166075"
+      }
+    },
+    {
+      "requirement": "initial calibration full matched-budget comparison",
+      "outcome": "verified",
+      "detail": "Complete C0/ST/FIXED/DYNAMIC, strict failures retained; category/pair/transitions/cost audited. Fixed selection frozen before dev; no dev tuning.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/results_initial_calibration/audit.json": "223847b7dc13b1b510d2f5998fa35a507b9054a1d16f2109aea0c6fa384f5c62",
+        "artifacts/trajectory_sft_v1/results_initial_calibration/verification.json": "bde52c660b5266e172554c6ef7b6244700a9cd1e03e72f0e69d5c0300fd6d981",
+        "artifacts/trajectory_sft_v1/results_initial_calibration/metrics.json": "6bb7b2865b078c80a2b665a431c85911bcc02203304f3bcdfa5a5a1a508b36ce",
+        "artifacts/trajectory_sft_v1/selection_initial.json": "2eca58c584c4cbfad04a792041ac6045c8e56a93a906fd26c4a2481023ccfba1"
+      }
+    },
+    {
+      "requirement": "initial dev full matched-budget comparison",
+      "outcome": "verified",
+      "detail": "Complete C0/ST/FIXED/DYNAMIC, strict failures retained; category/pair/transitions/cost audited. Fixed selection frozen before dev; no dev tuning.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/results_initial_dev/audit.json": "595b84f6117c3bf845216464141b2741826cb616f847f5a9a05896a1a920485b",
+        "artifacts/trajectory_sft_v1/results_initial_dev/verification.json": "43ab85267f00f57b9a788340dffbf34d032dc3fdf3d092f9abd2fb15ce704419",
+        "artifacts/trajectory_sft_v1/results_initial_dev/metrics.json": "31ecc6f56b1b8afb98db5d388e9a2f000650f2fb38c554a5b3bebb9d4c4bcaf5",
+        "artifacts/trajectory_sft_v1/selection_initial.json": "2eca58c584c4cbfad04a792041ac6045c8e56a93a906fd26c4a2481023ccfba1"
+      }
+    },
+    {
+      "requirement": "policy calibration full matched-budget comparison",
+      "outcome": "verified",
+      "detail": "Complete C0/ST/FIXED/DYNAMIC, strict failures retained; category/pair/transitions/cost audited. Fixed selection frozen before dev; no dev tuning.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/results_policy_calibration/audit.json": "306fe136183b7706faa7d694ac83aed2a1f6b54ff657baedaec4283e9fa2edc2",
+        "artifacts/trajectory_sft_v1/results_policy_calibration/verification.json": "f683ff728eab0b69618f8af8892831d68140a2d367ef2dcd39554b4977bd40a4",
+        "artifacts/trajectory_sft_v1/results_policy_calibration/metrics.json": "074b4cd597d4a127b2e927a4d625b6ff0368e216577c09d23ae7a95efc1dd4cb",
+        "artifacts/trajectory_sft_v1/selection_policy.json": "97faf2765922f99114d5ff30ca942c29d8312f6f0a55c8f79c5e54919b4d2d5f"
+      }
+    },
+    {
+      "requirement": "policy dev full matched-budget comparison",
+      "outcome": "verified",
+      "detail": "Complete C0/ST/FIXED/DYNAMIC, strict failures retained; category/pair/transitions/cost audited. Fixed selection frozen before dev; no dev tuning.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/results_policy_dev/audit.json": "3982b7d9d8dd65e8818b05c62ed44f1cb7f17a221e015fe2a7010359c9aaa193",
+        "artifacts/trajectory_sft_v1/results_policy_dev/verification.json": "3c77d200c3afd7dcbfadfed81e6aae7076ef7775dc0cd7bc181f572e9ed83d51",
+        "artifacts/trajectory_sft_v1/results_policy_dev/metrics.json": "dd8bb7bdaf80b7a5b5ca5fff67ca08640fdf0e3cf11421d927eb7c5764fe3760",
+        "artifacts/trajectory_sft_v1/selection_policy.json": "97faf2765922f99114d5ff30ca942c29d8312f6f0a55c8f79c5e54919b4d2d5f"
+      }
+    },
+    {
+      "requirement": "control calibration full matched-budget comparison",
+      "outcome": "verified",
+      "detail": "Complete C0/ST/FIXED/DYNAMIC, strict failures retained; category/pair/transitions/cost audited. Fixed selection frozen before dev; no dev tuning.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/results_control_calibration/audit.json": "d3e7a68d34c0d260543eb4af9ec8c46f7fcbdd36a35228c30c87d86e61380a33",
+        "artifacts/trajectory_sft_v1/results_control_calibration/verification.json": "f3ca8efb8272c7e8c6698f22070e7ceb1e18acbd2c17b009e5314ec442c908fb",
+        "artifacts/trajectory_sft_v1/results_control_calibration/metrics.json": "513a1c6eda3cdeac646d0f7619f749394017a8f1621f346abeb6eee0b677c071",
+        "artifacts/trajectory_sft_v1/selection_control.json": "4038199195efb388355ae804bfd31468040183d742db2a2f8894b4e63f8c3b4d"
+      }
+    },
+    {
+      "requirement": "control dev full matched-budget comparison",
+      "outcome": "verified",
+      "detail": "Complete C0/ST/FIXED/DYNAMIC, strict failures retained; category/pair/transitions/cost audited. Fixed selection frozen before dev; no dev tuning.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/results_control_dev/audit.json": "148f3c69ca1887a8f4277ca98cad4592db40a23c1fa4e2a202461f2c1ba926bb",
+        "artifacts/trajectory_sft_v1/results_control_dev/verification.json": "ff112234b8bbb807e95caf13198a878ea24239fd3bcb6402b7d74e7affaf338f",
+        "artifacts/trajectory_sft_v1/results_control_dev/metrics.json": "a97c91866d746685fe199e50ac7dc647f3a86676529a36c596b1b5ccebd28a6c",
+        "artifacts/trajectory_sft_v1/selection_control.json": "4038199195efb388355ae804bfd31468040183d742db2a2f8894b4e63f8c3b4d"
+      }
+    },
+    {
+      "requirement": "Actual tools, runtime and failure handling",
+      "outcome": "verified",
+      "detail": "Real tool trajectories, original-only initial decision, actual on-demand checks; learned policy zero calls explicitly reported, no forced locate success.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/tools_verified/audit.json": "a6910d2af8abcf482c6cf341b228effaa019a0e16731a9c2383b8f63ac72e0b7",
+        "artifacts/trajectory_sft_v1/evaluation_protocol.json": "34ccfc2778e5344b9825896866a9f72bf6d30db578831442b6392df5390eb07e",
+        "artifacts/trajectory_sft_v1/live_initial_verification.json": "7d226558700b2b77bee3db560a76744f80881ca38bab9d4a0fc41e1db2390a83",
+        "artifacts/trajectory_sft_v1/live_trained_verification.json": "3462f791719ea791a2c867571a9150b974682c4229c4aa44ee8f8a64847b8030"
+      }
+    },
+    {
+      "requirement": "Category regressions and cross-checkpoint comparison",
+      "outcome": "verified",
+      "detail": "All predeclared comparisons; four new illustrative assistant visual cases and raw/schema review, not independent human evidence or causal proof.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/comparison.json": "e824b036a5c4b525b763b9e2941231d9c26762486e5be6be19ff60a095542171",
+        "artifacts/trajectory_sft_v1/assistant_review.json": "7a18648c573ce63e607dedaf0e227dff6c2c24115b97ca99f01ce2737b316e4e",
+        "artifacts/input_search_v1/dev_visual_review.json": "2ebc260e929c993a082377e9ebf5acfd606f9cebd1eb4ca4353202dbf55428e0",
+        "docs/input_search_v1_report.md": "892f30aa6972ac74a762c45a97eb20d342140421a70ca37283c4ac81c12d2848",
+        "docs/trajectory_sft_v1_report.md": "9387c757ff82f460b3c809b02714f7b226e5784f12f4ece478a1f2ef42d36dc5"
+      }
+    },
+    {
+      "requirement": "Both online review stages",
+      "outcome": "verified",
+      "detail": "Both local HTTP URLs 200; real Chromium images/filters/lazy details passed; client SSH end-to-end not claimed.",
+      "evidence_sha256": {
+        "artifacts/input_search_v1/browser_verification.json": "fd221bccbcdc55e20f7964ff295be3e523cbb38c8af0c4c747ed68b648724003",
+        "artifacts/trajectory_sft_v1/browser_verification.json": "43f00e70fa2d07e4b2a48f046b61250922f7f5f44577df5d341e7e84f71e256b",
+        "artifacts/trajectory_sft_v1/online_review.json": "2f6fd614a982efe444bdc0d6bc439c15bf341604bb663940421a90db61e17227"
+      }
+    },
+    {
+      "requirement": "Required tests",
+      "outcome": "verified",
+      "detail": "129 tests passed; subsequent edits are documentation and assistant review artifacts, no code/training/scoring change.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/delivery_tests.log": "202e4cdce3c88e4ba0485fd2ab149c874a2574b94acd213062eb05186642d5fa"
+      }
+    },
+    {
+      "requirement": "Storage, compute and user retention",
+      "outcome": "verified",
+      "detail": "No model jobs remain; GPU holder PID655778 verified on owning host. Full runs/weights remain NAS, compact evidence Git; no release or new stage launched.",
+      "evidence_sha256": {
+        "artifacts/trajectory_sft_v1/gpu_hold.json": "4844e8a4e6bacd6af3657255392d47f2900f8e4c546269d7bb376fafa280e7e9",
+        "docs/next_stage_server_guide.md": "e4a3d114355d841ce921035420b650cfd6d2e5b5aa5ab11cf911abfa380938ac"
+      }
+    }
+  ],
+  "remaining_required_work": [],
+  "limitations": [
+    "Historical same-corpus exposure and machine-assisted labels; evidence_verified=false",
+    "Single training seed; bootstrap intervals not independently recalculated",
+    "Learned policy uses zero tool calls; no effective learned tool-use claim",
+    "Client SSH connection not directly verified"
+  ],
+  "remote_sync": "Final commit push and remote SHA must be verified after documentation commit."
+}
