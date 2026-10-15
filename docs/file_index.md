@@ -29,6 +29,10 @@
 | [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
 | [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | NAS／GitHub接管、固定模型迁移限制、资源策略与统一交接指南 | 先选存储场景；两种可复用提示词→继续一个已授权阶段、检查并同步 | 当前 |
 | [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |
+| [src/mirrorframe/trajectory_policy.py](../src/mirrorframe/trajectory_policy.py) | 一次真实工具调用上限的学习决策执行及固定对照 | 评价器传入当前题和延迟工具提供器；输出原始分轮回答、动作与总生成／视觉／工具成本；不接收gold | 当前，真实动态评价未执行 |
+| [src/mirrorframe/trajectory_training.py](../src/mirrorframe/trajectory_training.py) | 已有adapter上的轨迹SFT及同优化步数追加SFT对照 | prepare/verify/train --variant policy或control --smoke；完整main train工具与C0/ST raw→冻结监督集／协议、独立adapter；不支持resume | 当前，待采集完成后冻结并运行 |
+| [tests/test_trajectory_policy.py](../tests/test_trajectory_policy.py) | 决策前不可读工具、失败计费、预算和固定对照测试 | unittest；脚本式合成回答仅测试调度，不构成实验预测 | 当前 |
+| [tests/test_trajectory_training.py](../tests/test_trajectory_training.py) | 训练前完整性和覆盖率门槛测试 | unittest；临时raw与索引→拒绝running、改写、重复或额外ID | 当前 |
 | [src/mirrorframe/trajectory_dialogue.py](../src/mirrorframe/trajectory_dialogue.py) | 学习动作的严格JSON、工具观察白名单和assistant-only多轮loss | 由后续训练／推理调用；当前题与真实观察→对话，train-only反事实→监督目标；PIL像素代替文件路径 | 当前，训练未执行 |
 | [src/mirrorframe/trajectory_teacher.py](../src/mirrorframe/trajectory_teacher.py) | 主训练集C0／ST反事实回答采集 | python -m mirrorframe.trajectory_teacher prepare/C0/ST；已有SFT adapter和640题→独立完整raw run；ST需完整真实工具结果 | 当前 |
 | [tests/test_trajectory_dialogue.py](../tests/test_trajectory_dialogue.py) | 动作标签来源、严格解析、工具失败和白名单测试 | unittest；合成train/dev／工具输出→防泄漏及严格动作验证 | 当前 |
