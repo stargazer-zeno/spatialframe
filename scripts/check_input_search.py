@@ -10,7 +10,7 @@ import json
 import math
 from pathlib import Path
 
-from mirrorframe.input_search import ROOT,gold_rows,verify
+from mirrorframe.input_search import ROOT,gold_rows,verify,tool_records
 from mirrorframe.input_variants import parse
 from mirrorframe.input_search_report import verify_selection
 from mirrorframe.io import read_jsonl,write_json,sha256
@@ -21,7 +21,7 @@ def check(split):
     all_rows={g:read_jsonl(root/(g+'.jsonl')) for g in index['raw_sha256']}
     for group,digest in index['raw_sha256'].items():
         if sha256(root/(group+'.jsonl'))!=digest:raise ValueError('raw hash changed')
-    result={};visual_by_hash=defaultdict(set)
+    result={};visual_by_hash=defaultdict(set);tools=tool_records()
     for part,scores in metrics.items():
         gold={r['sample_id']:r for r in gold_rows(part)};part_result={};correctness={}
         for group,raw_rows in all_rows.items():
@@ -37,6 +37,15 @@ def check(split):
                 visual_by_hash[row['image_sha256']].add(row['raw']['visual_tokens'])
             total=sum(correct.values());pair_correct=sum(len(v)==2 and all(v) for v in pairs.values());m=scores['groups'][group]
             if m['n']!=len(gold) or not math.isclose(m['accuracy'],total/len(gold)) or not math.isclose(m['pair_accuracy'],pair_correct/len(pairs)):raise ValueError('main score mismatch')
+            automatic=group.endswith('T');cost=m['pipeline_cost']
+            answer_seconds=sum(row['raw']['elapsed_seconds'] for row in rows)
+            tool_seconds=sum(tools[s]['elapsed_seconds'] for s in gold) if automatic else 0
+            calls=sum(tools[s]['tool_calls'] for s in gold) if automatic else 0
+            failed=sum(tools[s]['status']!='ok' for s in gold) if automatic else 0
+            reused=sum(bool(tools[s].get('reused_from')) for s in gold) if automatic else 0
+            if (cost['tool_calls'],cost['unavailable_questions'],cost['reused_tool_questions'])!=(calls,failed,reused):raise ValueError('tool accounting mismatch')
+            for key,expected in [('answer_seconds',answer_seconds),('tool_seconds',tool_seconds),('tool_plus_answer_seconds',answer_seconds+tool_seconds)]:
+                if not math.isclose(cost[key],expected):raise ValueError('pipeline timing mismatch')
             for frame in ('body','screen'):
                 n=sum(r['frame']==frame for r in gold.values())
                 if not math.isclose(m['frames'][frame]['accuracy'],frames[frame]/n):raise ValueError('frame score mismatch')

@@ -30,6 +30,22 @@ def project(records):
     return result
 
 
+def pipeline_cost(group, records, tools):
+    """Charge attempted automatic calls even when they return no observation."""
+    used = [tools[row['sample_id']] for row in records] if group.endswith('T') else []
+    answer_seconds = sum(row['raw']['elapsed_seconds'] for row in records)
+    tool_seconds = sum(row['elapsed_seconds'] for row in used)
+    return dict(answer_seconds=answer_seconds, tool_seconds=tool_seconds,
+        tool_calls=sum(row['tool_calls'] for row in used),
+        unavailable_questions=sum(row['status'] != 'ok' for row in used),
+        reused_tool_questions=sum(bool(row.get('reused_from')) for row in used),
+        tool_plus_answer_seconds=answer_seconds + tool_seconds,
+        reviewed_geometry_cost_included=False,
+        interpretation='Sum of recorded component timings, including failed tool attempts; '
+            'reused historical tools are charged at recorded cost. Not an online end-to-end '
+            'latency benchmark; human review/annotation cost excluded for R conditions.')
+
+
 def load(split):
     protocol=verify();items=json.loads((ROOT/'inputs.json').read_text());tools=tool_records()
     index=json.loads((ROOT/(split+'_execution.json')).read_text());run=Path(index['path'])
@@ -65,6 +81,7 @@ def analyze(gold,predictions,tools):
     for group,all_rows in predictions.items():
         rows=[r for r in all_rows if r['sample_id'] in wanted]
         metrics[group],details[group]=score(gold,project(rows))
+        metrics[group]['pipeline_cost']=pipeline_cost(group,rows,tools)
         indexed={r['sample_id']:r for r in rows};classes[group]={}
         for frame in ('body','screen'):
             truth=[r for r in gold if r['frame']==frame];matrix=Counter((r['semantic_answer'],parse(indexed[r['sample_id']]['raw']['text'],group)[0]) for r in truth)
