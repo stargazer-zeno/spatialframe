@@ -182,3 +182,5 @@
 |[src/mirrorframe/input_search_report.py](../src/mirrorframe/input_search_report.py)|python -m mirrorframe.input_search_report calibration/dev；核对完整raw与输入／源码哈希，按schema在内存投影评分，输出分开校准／旧dev／新dev指标，原始文件不改|当前|
 |[tests/test_input_search_report.py](../tests/test_input_search_report.py)|unittest检查状态不修正声明答案、raw不变、错误schema不挽救及缓存篡改拒绝|当前|
 |[scripts/check_input_search.py](../scripts/check_input_search.py)|python scripts/check_input_search.py calibration/dev；compact raw→独立整数、左右召回、转移、同图视觉token及选择复算记录|当前|
+
+|[scripts/publish_input_search_review.py](../scripts/publish_input_search_review.py)|python scripts/publish_input_search_review.py --out NEW_DIRECTORY；冻结选择、已核验dev raw和图像→只读逐题在线对照、延迟加载图片链接及哈希manifest；供8766审核服务使用|当前|
