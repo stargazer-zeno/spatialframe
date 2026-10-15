@@ -2,7 +2,7 @@
 
 用途：人工快速定位文件及其作用。使用方式：按路径查表；每次新增、移动、删除或改变文件职责时同一提交更新。手写代码/配置/文档逐项登记，数据与自动产物按目录分组，避免逐图维护。历史文件头按后续修改逐步补齐。
 
-GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存用户授权的当前主机／进程／GPU UUID及脚本校验值（Git跟踪）；`artifacts/runs/20261015_gpu0_hold_pengxingchen-91/` 包含一次性驻留脚本与实时状态（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
+GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存用户授权的当前主机／进程／GPU UUID及脚本校验值（Git跟踪）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 ## 手写文件
 
