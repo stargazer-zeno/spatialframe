@@ -1,0 +1,104 @@
+{
+  "status": "passed",
+  "results": {
+    "all": {
+      "C0": {
+        "correct": 142,
+        "pair_correct": 52,
+        "tool_invocations": 0,
+        "backend_calls": 0,
+        "format_failures": 0
+      },
+      "ST": {
+        "correct": 141,
+        "pair_correct": 52,
+        "tool_invocations": 200,
+        "backend_calls": 546,
+        "format_failures": 0
+      },
+      "FIXED": {
+        "correct": 134,
+        "pair_correct": 48,
+        "tool_invocations": 200,
+        "backend_calls": 546,
+        "format_failures": 22
+      },
+      "DYNAMIC": {
+        "correct": 130,
+        "pair_correct": 48,
+        "tool_invocations": 5,
+        "backend_calls": 13,
+        "format_failures": 1
+      }
+    },
+    "dev_old": {
+      "C0": {
+        "correct": 115,
+        "pair_correct": 44,
+        "tool_invocations": 0,
+        "backend_calls": 0,
+        "format_failures": 0
+      },
+      "ST": {
+        "correct": 112,
+        "pair_correct": 42,
+        "tool_invocations": 160,
+        "backend_calls": 438,
+        "format_failures": 0
+      },
+      "FIXED": {
+        "correct": 107,
+        "pair_correct": 37,
+        "tool_invocations": 160,
+        "backend_calls": 438,
+        "format_failures": 17
+      },
+      "DYNAMIC": {
+        "correct": 102,
+        "pair_correct": 38,
+        "tool_invocations": 5,
+        "backend_calls": 13,
+        "format_failures": 1
+      }
+    },
+    "dev_new": {
+      "C0": {
+        "correct": 27,
+        "pair_correct": 8,
+        "tool_invocations": 0,
+        "backend_calls": 0,
+        "format_failures": 0
+      },
+      "ST": {
+        "correct": 29,
+        "pair_correct": 10,
+        "tool_invocations": 40,
+        "backend_calls": 108,
+        "format_failures": 0
+      },
+      "FIXED": {
+        "correct": 27,
+        "pair_correct": 11,
+        "tool_invocations": 40,
+        "backend_calls": 108,
+        "format_failures": 5
+      },
+      "DYNAMIC": {
+        "correct": 28,
+        "pair_correct": 10,
+        "tool_invocations": 0,
+        "backend_calls": 0,
+        "format_failures": 0
+      }
+    }
+  },
+  "script_sha256": "fba568a8190fc73108ddece260abeb0bc3c811f72b550410d1105a6328ecf2c2",
+  "metrics_sha256": "a97c91866d746685fe199e50ac7dc647f3a86676529a36c596b1b5ccebd28a6c",
+  "raw_sha256": {
+    "C0": "5c5d6fd9698c46e81a65d1e2804ce42adc9632467e7739a7c89708db023dea1c",
+    "ST": "1a63bdb35802528a6816481f8e311da9614d8385610606f96d838e24fbbba4df",
+    "FIXED": "156a536ec7e01ffff2cac2b1a37d3551f7b03dd418e62405d6a2df563a58cfed",
+    "DYNAMIC": "349b5a28ae17395ba478d7b873c8f897623795fe8bc5d6c881ad7ab7c5b0ea31"
+  },
+  "scope": "Independent raw JSON parsing and integer/class/pair accuracy, transitions and component/token costs. Does not independently recompute bootstrap intervals."
+}
