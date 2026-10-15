@@ -32,6 +32,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存用户
 | [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | NAS／GitHub接管、固定模型迁移限制、资源策略与统一交接指南 | 先选存储场景；两种可复用提示词→继续一个已授权阶段、检查并同步 | 当前 |
 | [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |
 | [src/mirrorframe/trajectory_report.py](../src/mirrorframe/trajectory_report.py) | 已完成轨迹评价的逐条输入／调度／成本核验与分类配对报告 | calibration或dev --variant；完整raw、真实工具和gold→不修改raw的紧凑包、类别／转移／bootstrap与成本指标 | 当前 |
+| [scripts/check_trajectory_tools.py](../scripts/check_trajectory_tools.py) | 完整main train真实工具数据验收与紧凑归档 | 完整tools_execution、冻结输入／源码、真实调用与渲染→tools_verified目录；检查覆盖顺序、失败回退、几何、哈希与耗时，不认定语义正确 | 当前，待完整640条后执行 |
+| [tests/test_trajectory_tool_audit.py](../tests/test_trajectory_tool_audit.py) | 工具证据被改写／失败处理／计费／几何门槛测试 | unittest；合成临时记录验证拒绝逻辑，不作为实验数据 | 当前 |
 | [scripts/check_trajectory_results.py](../scripts/check_trajectory_results.py) | 独立JSON解析与整数／左右召回／配对转移／成本复算 | --variant --split；紧凑raw与gold→audit.json，不引用运行器或报告评分函数，不独立复算CI | 当前 |
 | [tests/test_trajectory_report.py](../tests/test_trajectory_report.py) | 报告原始输出保护、输入篡改、失败成本与独立复算测试 | unittest；临时图像字节及合成轨迹仅作软件验证，非实验结果 | 当前 |
 | [src/mirrorframe/trajectory_evaluation.py](../src/mirrorframe/trajectory_evaluation.py) | 三检查点四组的冻结校准／dev运行、原C0/ST复用及固定模式选择 | prepare/calibration/select/dev --variant initial/policy/control；53对备用train选择，200道dev仅评价；真实工具延迟重放并单报成本 | 当前 |
