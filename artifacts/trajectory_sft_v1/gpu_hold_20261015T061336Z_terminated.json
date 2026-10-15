@@ -1,0 +1,22 @@
+{
+  "status": "terminated",
+  "host": "pengxingchen-91",
+  "pid": 646648,
+  "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+  "allocated_bytes": 268435456,
+  "started_utc": "2026-10-15T06:13:36Z",
+  "purpose": "User requested retention between subsequent jobs; not exclusive reservation",
+  "run_path": "artifacts/runs/20261015T061329Z_pengxingchen-91_gpu0_hold",
+  "command": "/opt/conda/envs/spatialframe/bin/python artifacts/runs/20261015T061329Z_pengxingchen-91_gpu0_hold/hold.py",
+  "exec_session": 62454,
+  "source_commit": "9f11c87c4c852ef3ce4931a18d4a63974bdb442e",
+  "script_sha256": "bfb57cbf179823f18fbf8c81605b602d21a767b534904ac027d7a07911d86ad3",
+  "observed_nvidia_smi_pid": 480722,
+  "observed_gpu_memory_mib": 512,
+  "proc_start_ticks": "699618156",
+  "previous_identity": "gpu_hold_20261015T053828Z_terminated.json",
+  "handoff": "Keep resident during same-GPU job; verify actual UUID and process identity. Lightweight allocation is below frozen free_gpus threshold. Not an exclusive reservation.",
+  "observed_exit_code": 137,
+  "cause": "Unknown; process missing and session62454 terminal137. Current cgroup memory.events reports oom=0/oom_kill=0; kernel log inaccessible.",
+  "observed_utc": "2026-10-15T06:45:56.047855+00:00"
+}

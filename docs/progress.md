@@ -4,6 +4,10 @@
 
 ## 当前交接摘要
 
+- **主训练集真实工具采集完整通过验收：** run 20261015T043401Z_pengxingchen-91_trajectory_tools_e8186fea的640条全部结束，Python615439退出、会话96483 exit0；464 ok／176 unavailable，1690次实际底层调用，总记录工具时间8237.0243秒。完整输入顺序／覆盖、失败原图回退、实际调用与观察一致性、所有原图／叠图／裁剪哈希及完整源码快照核验通过，紧凑原始记录与audit在tools_verified/。tools.jsonl SHA426573db043d831ac031993e9f958d22474632f17ea76ec1b18857506527dd2c；实际采集源码6779c0a及run/source_snapshot。全部失败记录保留，不把自动几何验证标为人工证据。下一步同GPU0运行完整640题ST teacher并独立核验，再冻结训练监督与执行policy/control smoke和正式训练；GPU驻留当前655778／会话75789，训练尚未开始。
+
+- **GPU驻留身份更新（2026-10-15 06:46 UTC）：** 第二次驻留646648／会话62454再次实际终止、退出137，当前cgroup oom与oom_kill均0，内核日志无权限读取，原因仍未知。原记录保留gpu_hold_20261015T061336Z_terminated.json；同卡确认空闲后新驻留PID655778／会话75789，主机pengxingchen-91、UUID不变，nvidia-smi PID545299／512 MiB。以gpu_hold.json和新launch为当前身份，不能按旧status判断存活；长作业期间同时核对驻留会话。CPU采集615439同run持续运行，最近613/640（443 ok／170 unavailable）；尚未训练。
+
 - **GPU驻留异常退出后已恢复（2026-10-15 06:13 UTC）：** 原驻留635485／会话22584实际消失，终止退出码137；旧status仍为holding，不能据此判断存活，原因未知，不推断OOM或他人操作。确认同GPU0空闲后按用户保留显卡要求启动新驻留，主机pengxingchen-91、PID646648、会话62454，nvidia-smi命名空间显示480722／512 MiB；UUID仍GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2。当前身份以gpu_hold.json为准，旧身份保存在gpu_hold_20261015T053828Z_terminated.json，启动记录gpu_hold_restart_launch.json，旧运行目录未改。CPU工具615439仍为原run，最新463/640（337 ok／126 unavailable），继续等待完整输出；无新训练，后续验收与训练顺序不变。
 
 - **跨检查点比较已实现、待真实训练结果：** trajectory_comparison只接受initial/policy/control三组审计绑定的完整dev与校准固定选择，输出三检查点同条件，以及policy动态对control原图／固定／动态的逐题、配对、body/screen、左右类别转移及模型／工具成本；全部比较预先列举，不按dev挑胜者，不修改冻结训练／推理代码。3项计数／完整配对／原始答案保护测试通过；全套结果见comparison_tests.log。当前无真实comparison.json，必须待两个新adapter的校准／dev完成后执行 `python -m mirrorframe.trajectory_comparison` 并纳入最终核验报告。CPU同run615439仍活跃，最近349/640（244 ok／105 unavailable）；GPU驻留635485未释放。下一步仍为完整工具验收→ST teacher→训练与评价，不重启采集或以部分数据训练。
