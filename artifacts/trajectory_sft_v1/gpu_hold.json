@@ -1,0 +1,18 @@
+{
+  "status": "holding",
+  "host": "pengxingchen-91",
+  "pid": 635485,
+  "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+  "allocated_bytes": 268435456,
+  "started_utc": "2026-10-15T05:38:28Z",
+  "purpose": "User requested retention between subsequent jobs; not exclusive reservation",
+  "run_path": "artifacts/runs/20261015_gpu0_hold_pengxingchen-91",
+  "command": "/opt/conda/envs/spatialframe/bin/python artifacts/runs/20261015_gpu0_hold_pengxingchen-91/hold.py",
+  "exec_session": 22584,
+  "source_commit": "83edf27707ae62fcc4fb553105dd7ccb6d4a777e",
+  "script_sha256": "bfb57cbf179823f18fbf8c81605b602d21a767b534904ac027d7a07911d86ad3",
+  "observed_nvidia_smi_pid": 401600,
+  "observed_gpu_memory_mib": 512,
+  "proc_start_ticks": "699407389",
+  "handoff": "Keep resident during next same-GPU job; verify GPU UUID before launch. Current 512 MiB is below frozen free_gpus 1000 MiB threshold. No exclusive lock; never kill by historical PID or nvidia-smi PID without identity verification."
+}

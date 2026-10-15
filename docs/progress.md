@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **用户要求保留 GPU（2026-10-15）：** initial dev 已完成800条，完整结果核验待执行；GPU0（UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2）现由轻量驻留进程持续保留，主机pengxingchen-91、本命名空间PID635485、会话22584，nvidia-smi显示PID401600／512 MiB；不执行空算，也不是系统独占锁。身份、源码SHA与命令见artifacts/trajectory_sft_v1/gpu_hold.json，脚本与实时状态在artifacts/runs/20261015_gpu0_hold_pengxingchen-91/。后续作业先核对UUID并继续同卡；驻留低于冻结选择器1000 MiB阈值，可保持驻留与模型共存，不必先释放。不要仅按历史PID停止进程。用户明确授权该驻留例外，跨主机接管须确认现有持卡进程。CPU工具同run仍运行，最近300/640（214 ok／86 unavailable）；未暂停训练计划，训练尚未开始。下一步仍为initial dev报告／独立核验、预定真实按需检查，之后等待完整工具数据再执行ST teacher及训练。
+
 - **无缓存的按需运行接口已实现：** trajectory_live只接受当前图像／问题与检查点，不读取gold、历史评价图像或工具缓存；模型先决策，locate时才校验并初始化实际DINO/RTMW，返回真实工具记录与叠图。直接回答不初始化工具，初始化失败显式unavailable／空观察，最多一次调用。保存实际墙钟、模型／工具加载和底层计算时间，功能检查不作为额外dev分数或延迟基准。运行元数据／权重检查通过，全套121测试通过（live_implementation_tests.log，11.067秒）；真实按需运行尚未执行。live_initial_cases.json预先固定initial校准中按sample_id首个locate和首个answer样本，仅按预测动作选择，不读gold或dev结果；待initial dev结束后依次新进程运行这两个无评分检查，核对实际触发与原缓存观察／回答一致性，不强制动作或修复输出。当前initial dev仍同run626793、CPU工具仍同run615439；尚无新策略训练权重。
 
 - **训练验收脚本与真实token边界检查完成：** check_trajectory_training可在训练前独立重建640题的动作／状态目标、固定顺序与来源，在smoke／正式训练后核对全部步骤、监督token、有限loss、实际adapter张量更新和源码快照；只保存紧凑日志，权重仍NAS。真实processor五种对话／目标的逐token边界核查通过（mask_full_target_check.json；早期三种结果mask_token_check.json保留），全套118测试通过（training_audit_tests.log，11.333秒）。此为验收工具验证，尚无新训练权重。initial_calibration_format_review.json保存文本核查：FIXED26格式失败中20顶层schema／4状态schema／2JSON语法，不修复输出，不作解剖或几何正确性断言。当前initial dev同run626793仍运行（最近FIXED89/200），CPU工具同run615439为197/640（147 ok／50 unavailable）。下一动作不变，待现存作业完成后依次核验，不重跑或混用部分结果。
