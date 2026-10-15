@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **policy校准评测已启动：** 两组正式训练独立验收提交0ea6865后，按冻结协议启动全部四组各106题（424回答）；实际推理源码0ea6865及run/source_snapshot，run 20261015T092950Z_pengxingchen-91_trajectory_eval_policy_calibration_70d69552，主机pengxingchen-91，Python704361／会话58882，命令与日志见policy_calibration_launch.json。GPU0启动前仅驻留520 MiB，655778／75789保留，须核对实际gpu.json。当前启动中，不重复启动或使用部分结果；完整exit0后运行trajectory_report calibration --variant policy、check_trajectory_results.py --variant policy --split calibration，再冻结选择并执行dev；control校准／dev、跨检查点比较及在线交付仍待完成。
+
 - **正式control训练完成并独立验收：** run 20261015T084452Z_pengxingchen-91_trajectory_sft_control_2cf35f6e，实际源码17a6d3d及run/source_snapshot，主机pengxingchen-91；Python691656已退出，会话83555 exit0。1280微批次／160更新，57462监督tokens、603218输入tokens、227800视觉tokens，训练记录2599.6974秒；实际参数L1变化1654.5160241127014，适配器SHA 0dc8bcedf65a4e17cf2f0b6fe9a42a740911a3888054c817c997be80424d13d4。check_trajectory_training.py --variant control exit0，监督／顺序／token边界／成本／实际权重与源码核验通过，紧凑记录training_control/，完整权重NAS run/adapter。两组正式训练均完成，但新检查点评价尚未执行、不能推断增益。GPU0驻留655778／75789持续存活，按用户要求作业结束后保留。下一步policy校准完整424条→报告与独立复算→冻结固定选择→dev；随后control同流程、跨检查点比较及在线交付，第二阶段未完成。
 
 - **正式control训练已启动：** policy完整验收提交17a6d3d后，从相同原始adapter启动control，实际源码17a6d3d及run/source_snapshot；run 20261015T084452Z_pengxingchen-91_trajectory_sft_control_2cf35f6e，主机pengxingchen-91，Python691656／会话83555，命令／日志见control_train_launch.json。启动前GPU0仅驻留520 MiB、UUID核对一致，655778／75789驻留继续。当前启动中，不重复启动；待1280微批次／160更新完整结束并exit0，运行check_trajectory_training.py --variant control。之后policy/control各自calibration→报告及独立复算→冻结固定选择→dev→报告及独立复算，再跨检查点比较和在线交付。第二阶段尚未完成。
