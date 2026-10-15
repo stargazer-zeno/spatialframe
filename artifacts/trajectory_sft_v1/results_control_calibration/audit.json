@@ -1,0 +1,44 @@
+{
+  "status": "passed",
+  "results": {
+    "all": {
+      "C0": {
+        "correct": 78,
+        "pair_correct": 32,
+        "tool_invocations": 0,
+        "backend_calls": 0,
+        "format_failures": 0
+      },
+      "ST": {
+        "correct": 71,
+        "pair_correct": 26,
+        "tool_invocations": 106,
+        "backend_calls": 276,
+        "format_failures": 0
+      },
+      "FIXED": {
+        "correct": 55,
+        "pair_correct": 19,
+        "tool_invocations": 106,
+        "backend_calls": 276,
+        "format_failures": 27
+      },
+      "DYNAMIC": {
+        "correct": 70,
+        "pair_correct": 25,
+        "tool_invocations": 1,
+        "backend_calls": 3,
+        "format_failures": 1
+      }
+    }
+  },
+  "script_sha256": "fba568a8190fc73108ddece260abeb0bc3c811f72b550410d1105a6328ecf2c2",
+  "metrics_sha256": "513a1c6eda3cdeac646d0f7619f749394017a8f1621f346abeb6eee0b677c071",
+  "raw_sha256": {
+    "C0": "d662843f8846c9509c7cc43e2426ca2676f1bcb81a5709a8e611013328da6f37",
+    "ST": "a89e1e0e364eb12d4b1071c3bf0385b4e68b1b2d00e63f3d625cec0c5a55be96",
+    "FIXED": "b88256b743f07bf367d68f150c0520019c2df50694fc4fbd8a8a7e7c979916dc",
+    "DYNAMIC": "865306b9a1fb10c322ba874b1c63db3725d6a25a9bba026de67660e302776f48"
+  },
+  "scope": "Independent raw JSON parsing and integer/class/pair accuracy, transitions and component/token costs. Does not independently recompute bootstrap intervals."
+}

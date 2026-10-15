@@ -1,0 +1,176 @@
+{
+  "variant": "control",
+  "created_utc": "2026-10-15T10:45:52Z",
+  "selection": "First sample_id in each successfully parsed predicted action class on completed calibration; no gold, correctness or dev outcome used.",
+  "source_raw_sha256": "865306b9a1fb10c322ba874b1c63db3725d6a25a9bba026de67660e302776f48",
+  "runtime_source_sha256": "544072014d246ec2b560fee49a55e2c5a29b3deb8e38dfce47bf89455ce2cf9f",
+  "cases": [
+    {
+      "sample_id": "mq_9c44189db2676c29c303_screen",
+      "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1654.jpg",
+      "image_sha256": "9c44189db2676c29c30392d06ecc293a60b0641bc6494ae07b8440409eebfc77",
+      "question": "穿浅紫色表演裙的花滑运动员的向上抬起的腿中心位于该人物双髋中点的画面左侧还是画面右侧？",
+      "expected_action": "locate",
+      "replay_row": {
+        "sample_id": "mq_9c44189db2676c29c303_screen",
+        "split": "calibration",
+        "group": "DYNAMIC",
+        "semantic_answer": "left",
+        "reason": null,
+        "action": {
+          "action": "locate"
+        },
+        "turns": [
+          {
+            "kind": "decision",
+            "history": [
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "image",
+                    "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1654.jpg"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Answer the current question using the image, or request the automatic locator. The locator detects a target and its owner and anonymous shoulder/hip anchors; it can fail or select the wrong target and does not determine anatomical side. Use it only when useful. You may call it at most once. Return only JSON: {\"action\":\"locate\"} or {\"action\":\"answer\",\"semantic_answer\":\"left\"} (semantic_answer may be left, right or unknown). Do not use Markdown. Body side means anatomical identity, not screen position.\nQuestion: 穿浅紫色表演裙的花滑运动员的向上抬起的腿中心位于该人物双髋中点的画面左侧还是画面右侧？"
+                  }
+                ]
+              }
+            ],
+            "raw": {
+              "text": "{\"action\":\"locate\"}\n",
+              "input_tokens": 216,
+              "generated_tokens": 8,
+              "elapsed_seconds": 0.8064463976770639,
+              "generation_seconds": 0.7974197156727314,
+              "peak_gpu_bytes": 9195557376,
+              "visual_tokens": 64
+            }
+          },
+          {
+            "kind": "tool_answer",
+            "history": [
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "image",
+                    "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1654.jpg"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Answer the current question using the image, or request the automatic locator. The locator detects a target and its owner and anonymous shoulder/hip anchors; it can fail or select the wrong target and does not determine anatomical side. Use it only when useful. You may call it at most once. Return only JSON: {\"action\":\"locate\"} or {\"action\":\"answer\",\"semantic_answer\":\"left\"} (semantic_answer may be left, right or unknown). Do not use Markdown. Body side means anatomical identity, not screen position.\nQuestion: 穿浅紫色表演裙的花滑运动员的向上抬起的腿中心位于该人物双髋中点的画面左侧还是画面右侧？"
+                  }
+                ]
+              },
+              {
+                "role": "assistant",
+                "content": "{\"action\":\"locate\"}\n"
+              },
+              {
+                "role": "tool",
+                "content": [
+                  {
+                    "type": "image",
+                    "image": "artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a/mq_9c44189db2676c29c303_screen_tool.png"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Actual locator response; coordinates refer to original pixels. Treat observations as fallible; verify the requested target against the original.\n{\"status\":\"ok\",\"observations\":{\"target_box\":[63.603981018066406,108.71590423583984,110.42031860351562,214.42333984375],\"subject_box\":[24.121788024902344,9.026227951049805,216.97528076171875,214.007568359375],\"anonymous_anchors\":[[77.23183192312717,101.4724454085032],[96.0651808232069,114.65578963855901]]},\"scores\":{\"selected_owner\":0.7828304767608643,\"selected_target\":0.41808679699897766}}\nNo more tool calls. Inspect the current image and question. Return only JSON with state containing frame (body or screen), target_box and owner_box ([xmin,ymin,xmax,ymax] in original image pixels), and body_identity (the target limb anatomical left or right). Also return semantic_answer (left, right or unknown) for the current question. Do not equate anatomical identity with screen side. Do not use Markdown.\nQuestion: 穿浅紫色表演裙的花滑运动员的向上抬起的腿中心位于该人物双髋中点的画面左侧还是画面右侧？"
+                  }
+                ]
+              }
+            ],
+            "raw": {
+              "text": "{\"state\":{\"frame\":\"screen\",\"target_box\":[24.12,108.72,110.42,214.42],\"owner_box\":[24.12,9.03,216.98,214.01],\"body_identity\":\"left\"},\"semantic_answer\":\"left\"}\n",
+              "input_tokens": 736,
+              "generated_tokens": 78,
+              "elapsed_seconds": 5.540873114019632,
+              "generation_seconds": 5.523191559128463,
+              "peak_gpu_bytes": 9323291648,
+              "visual_tokens": 128
+            }
+          }
+        ],
+        "tool_invocations": 1,
+        "tool_status": "ok",
+        "tool_calls": 3,
+        "tool_seconds": 10.185023186728358,
+        "generated_tokens": 86,
+        "input_tokens": 952,
+        "visual_tokens": 192,
+        "answer_seconds": 6.347319511696696,
+        "image_sha256": {
+          "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1654.jpg": "9c44189db2676c29c30392d06ecc293a60b0641bc6494ae07b8440409eebfc77",
+          "artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a/mq_9c44189db2676c29c303_screen_tool.png": "815a678f650083d0c1db8295f7b0c0a46fac764c28af00732f16bdcc9b2e8b8f"
+        },
+        "reused_from": null,
+        "reused_sha256": null
+      }
+    },
+    {
+      "sample_id": "mq_005e03f64e60453a1678_body",
+      "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1195.jpg",
+      "image_sha256": "005e03f64e60453a167810f56ff8918fa8532613fa710464ea4b80c5b8e9ec75",
+      "question": "穿黄黑比赛服向前俯身的运动员的向后抬起的腿属于其自身的左侧还是右侧？",
+      "expected_action": "answer",
+      "replay_row": {
+        "sample_id": "mq_005e03f64e60453a1678_body",
+        "split": "calibration",
+        "group": "DYNAMIC",
+        "semantic_answer": "right",
+        "reason": null,
+        "action": {
+          "action": "answer",
+          "semantic_answer": "right"
+        },
+        "turns": [
+          {
+            "kind": "decision",
+            "history": [
+              {
+                "role": "user",
+                "content": [
+                  {
+                    "type": "image",
+                    "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1195.jpg"
+                  },
+                  {
+                    "type": "text",
+                    "text": "Answer the current question using the image, or request the automatic locator. The locator detects a target and its owner and anonymous shoulder/hip anchors; it can fail or select the wrong target and does not determine anatomical side. Use it only when useful. You may call it at most once. Return only JSON: {\"action\":\"locate\"} or {\"action\":\"answer\",\"semantic_answer\":\"left\"} (semantic_answer may be left, right or unknown). Do not use Markdown. Body side means anatomical identity, not screen position.\nQuestion: 穿黄黑比赛服向前俯身的运动员的向后抬起的腿属于其自身的左侧还是右侧？"
+                  }
+                ]
+              }
+            ],
+            "raw": {
+              "text": "{\"action\":\"answer\",\"semantic_answer\":\"right\"}\n",
+              "input_tokens": 209,
+              "generated_tokens": 13,
+              "elapsed_seconds": 1.2289161700755358,
+              "generation_seconds": 1.1963930996134877,
+              "peak_gpu_bytes": 9196608512,
+              "visual_tokens": 64
+            }
+          }
+        ],
+        "tool_invocations": 0,
+        "tool_status": "not_called",
+        "tool_calls": 0,
+        "tool_seconds": 0,
+        "generated_tokens": 13,
+        "input_tokens": 209,
+        "visual_tokens": 64,
+        "answer_seconds": 1.2289161700755358,
+        "image_sha256": {
+          "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1195.jpg": "005e03f64e60453a167810f56ff8918fa8532613fa710464ea4b80c5b8e9ec75"
+        },
+        "reused_from": null,
+        "reused_sha256": null
+      }
+    }
+  ],
+  "missing_action_classes": [],
+  "unparsed_action_count": 1,
+  "scope": "Unscored functional integration and repeatability checks; actual actions are never forced. Missing predicted actions are reported, not synthesized."
+}
