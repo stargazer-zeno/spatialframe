@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **交付前全套测试通过：** 在732cc20源码运行conda run --no-capture-output -n spatialframe python -m unittest discover -s tests -v，129项全部通过（10.854秒，delivery_tests.log），无后续代码修改时复用该检查。在线页与真实运行证据已推送并实际核实远程732cc20。模型计算均结束，GPU0驻留655778／75789继续保留。剩余退化案例助手审查、最终中文报告和完整交付审计；不把测试通过或页面可用当作两阶段目标已完成。
+
 - **三条真实功能检查与在线页浏览器验收完成：** 真实运行源码39973aa及各run/source_snapshot，policy answer run 20261015T112315Z_pengxingchen-91_trajectory_live_policy_answer；control locate run 20261015T112429Z_pengxingchen-91_trajectory_live_control_locate；control answer run 20261015T112520Z_pengxingchen-91_trajectory_live_control_answer，均主机pengxingchen-91、GPU0、exit0且Python已退出。初次顺序启动器84581在policy成功后因GPU利用率读数100%／显存520 MiB停止于control启动前；确认读数归零后仅启动未运行的两例（会话61190 exit0），没有重跑已完成样例。三例原始回答与校准重放逐字一致，control locate实际执行3次底层调用，观察／置信度／调用结果（除计时）／两种渲染哈希一致，详见live_trained_verification.json与live_{policy_answer,control_locate,control_answer}/；实际墙钟分别1.5507/19.6761/1.5306秒，仅功能检查非基准。policy校准无locate样例，不能声称已展示新策略主动调用。在线页http://127.0.0.1:8766/trajectory/index.html（仍需已有SSH8766转发）已生成并通过真实Chromium：200卡片、12汇总行、178图片全部解码、检查点／对照／分类筛选、3次展开才加载raw、前阶段链接通过；browser_verification.json/png与online_review.json保存证据，仅服务器本地检查，不代表客户端转发已核验。服务317264未替换，第一阶段入口保留。GPU0驻留655778／75789继续保留，目前无本任务模型推理。剩余退化案例助手审查、最终中文报告、最终全套测试和交付审计；第二阶段尚未最终交付。
 
 - **跨检查点比较已生成：** comparison.json绑定三检查点已审计raw／metrics／selection，覆盖预定17项比较及全体／旧／新、body/screen、左右类别、完整题对与组件成本。policy C0相对initial C0为141→145/200（+2pp，95%配对source bootstrap区间[-3,7]pp），相对control C0为142→145（+1.5pp，[-3,6]pp）；policy DYNAMIC相对control DYNAMIC为130→142（+6pp，[1.5,11]pp），旧dev102→115，新dev28→27。policy DYNAMIC相对其校准选定FIXED为144→142（-1pp，[-6.5,4.5]pp），且policy在校准和dev均零工具调用，不能将收益归为工具使用。该比较使用已独立审计的严格答案；bootstrap区间为报告器计算，不宣称另有独立重算。剩余三条预声明真实运行、案例核查、在线发布、中文报告与最终测试，第二阶段未完成。
