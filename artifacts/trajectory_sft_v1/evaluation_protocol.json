@@ -1,0 +1,78 @@
+{
+  "name": "trajectory_sft_v1_evaluation",
+  "created_utc": "2026-10-15T04:50:37Z",
+  "source_commit": "152bbad861c2717d0b8e8d0098bbabe2254c065d",
+  "source_sha256": {
+    "trajectory_evaluation": "4596a88e5864d7940826f4aa1aebcf5d6c70ce8ad1da3c52e1a1c933805b4568",
+    "trajectory_policy": "5a4e2e32f59d297424f035f4abd255e7e3b641a6a0c2846728e927e81238848a",
+    "trajectory_dialogue": "65d5b656b8e482fc3980c61e2b9a611a48eab5c47d489a5c763156bad37e2da9",
+    "trajectory_training": "5dabeb7342961924f17298b74579e5d4b50618a6b2c9ecc1f599067742c7c057",
+    "input_variants": "cb14c69bb7f4525953d81a343e2103836a8d5e26ade17addbcd8945e1951c80c",
+    "model": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+    "io": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+    "provenance": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb"
+  },
+  "inputs_sha256": "6dc2ea8184e20e3474ff0e7e4ebfe799b0bf9fd0943ea2720a498b50317f0018",
+  "parent_protocol_sha256": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+  "tools_index_sha256": "3c497ac7ede7c82da9fc75f705067e5b2a69fbc57543b33349f9987e70a0169f",
+  "initial_reused_sha256": {
+    "artifacts/input_search_v1/calibration_results/C0.jsonl": "981230360680489c61c4da2ef0e236fd9cf410c208bef41993d6a6a2774329cd",
+    "artifacts/input_search_v1/calibration_results/ST.jsonl": "051dde76ac6de29a102c8d8c90f7098c30d8488e36c7a386ba3bd74967fde718",
+    "artifacts/input_search_v1/dev_results/C0.jsonl": "8e954e578cf389e71a5c17fcc32fcbd9d6f401d319d949e54628f18f792cf88e",
+    "artifacts/input_search_v1/dev_results/ST.jsonl": "516832bd1986eb96caf6919a381dad2fa8eb4ea31056b6591ddd99f59cc51306"
+  },
+  "model": "/root/nas/model/Qwen3.5-4B",
+  "initial_adapter": "artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter",
+  "initial_adapter_sha256": {
+    "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+    "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+    "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+    "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+    "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+  },
+  "seed": 20260920,
+  "variants": [
+    "initial",
+    "policy",
+    "control"
+  ],
+  "groups": [
+    "C0",
+    "ST",
+    "FIXED",
+    "DYNAMIC"
+  ],
+  "max_pixels_per_image": 262144,
+  "max_distinct_images": 2,
+  "max_image_encodings_per_question": 3,
+  "max_output_tokens_total": 256,
+  "max_decision_tokens": 32,
+  "max_locator_invocations": 1,
+  "max_backend_calls": 3,
+  "do_sample": false,
+  "enable_thinking": false,
+  "fixed_selection": {
+    "candidates": [
+      "ST",
+      "FIXED"
+    ],
+    "anchor": "ST",
+    "body_recall_tolerance": 0.05,
+    "rank": [
+      "pair_correct",
+      "total_correct",
+      "macro_recall",
+      "negative_generated_tokens",
+      "earlier_candidate_order"
+    ]
+  },
+  "calibration": "53reserve train pairs, never optimizer inputs. Choose fixed mode separately per checkpoint; no dynamic threshold/prompt tuning.",
+  "dev": "80old+20new same-corpus pairs; report separately and combined. All4groups reported, no dev selection.",
+  "budgets": "Identical upper bounds, not identical actual cost. FIXED uses original+actual overlay; DYNAMIC adds a learned first turn and re-encodes original. ST remains the previous frozen one-image automatic baseline. C0 is no-tool. Count repeated image encodings, all generated tokens and failed backend calls.",
+  "tool_mode": "Lazy replay of immutable real tool results; charge recorded failed/successful calls and seconds. Answer time plus tool time is a component sum, not measured online latency.",
+  "scope": "Single-seed assisted development study, not independent final; trained control is optimizer-step-matched, not claimed token/GPU-time matched.",
+  "evidence_verified": false,
+  "resume_supported": false
+}

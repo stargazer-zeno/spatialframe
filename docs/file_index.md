@@ -29,6 +29,8 @@
 | [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
 | [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | NAS／GitHub接管、固定模型迁移限制、资源策略与统一交接指南 | 先选存储场景；两种可复用提示词→继续一个已授权阶段、检查并同步 | 当前 |
 | [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |
+| [src/mirrorframe/trajectory_evaluation.py](../src/mirrorframe/trajectory_evaluation.py) | 三检查点四组的冻结校准／dev运行、原C0/ST复用及固定模式选择 | prepare/calibration/select/dev --variant initial/policy/control；53对备用train选择，200道dev仅评价；真实工具延迟重放并单报成本 | 当前 |
+| [tests/test_trajectory_evaluation.py](../tests/test_trajectory_evaluation.py) | 固定选择类别召回门槛、平局和raw重解析测试 | unittest；合成指标和动作→拒绝dev式答案修复／虚假调用及超预算 | 当前 |
 | [src/mirrorframe/trajectory_policy.py](../src/mirrorframe/trajectory_policy.py) | 一次真实工具调用上限的学习决策执行及固定对照 | 评价器传入当前题和延迟工具提供器；输出原始分轮回答、动作与总生成／视觉／工具成本；不接收gold | 当前，真实动态评价未执行 |
 | [src/mirrorframe/trajectory_training.py](../src/mirrorframe/trajectory_training.py) | 已有adapter上的轨迹SFT及同优化步数追加SFT对照 | prepare/verify/train --variant policy或control --smoke；完整main train工具与C0/ST raw→冻结监督集／协议、独立adapter；不支持resume | 当前，待采集完成后冻结并运行 |
 | [tests/test_trajectory_policy.py](../tests/test_trajectory_policy.py) | 决策前不可读工具、失败计费、预算和固定对照测试 | unittest；脚本式合成回答仅测试调度，不构成实验预测 | 当前 |
@@ -36,10 +38,11 @@
 | [src/mirrorframe/trajectory_dialogue.py](../src/mirrorframe/trajectory_dialogue.py) | 学习动作的严格JSON、工具观察白名单和assistant-only多轮loss | 由后续训练／推理调用；当前题与真实观察→对话，train-only反事实→监督目标；PIL像素代替文件路径 | 当前，训练未执行 |
 | [src/mirrorframe/trajectory_teacher.py](../src/mirrorframe/trajectory_teacher.py) | 主训练集C0／ST反事实回答采集 | python -m mirrorframe.trajectory_teacher prepare/C0/ST；已有SFT adapter和640题→独立完整raw run；ST需完整真实工具结果 | 当前 |
 | [tests/test_trajectory_dialogue.py](../tests/test_trajectory_dialogue.py) | 动作标签来源、严格解析、工具失败和白名单测试 | unittest；合成train/dev／工具输出→防泄漏及严格动作验证 | 当前 |
+| [scripts/check_trajectory_teacher.py](../scripts/check_trajectory_teacher.py) | 完整train teacher的独立raw／输入／源码快照核验和紧凑归档 | C0或ST；完整run→teacher组目录及verification.json，不调用模型或改答案 | 当前 |
 | [scripts/check_trajectory_mask.py](../scripts/check_trajectory_mask.py) | 真实处理器的多轮loss掩码检查 | --out NEW_JSON；本地processor和合成工具消息→逐token监督与图像数量核验，不运行模型 | 当前 |
 | [src/mirrorframe/trajectory_tools.py](../src/mirrorframe/trajectory_tools.py) | 主训练集真实工具轨迹准备，防止校准／dev混入 | python -m mirrorframe.trajectory_tools prepare/run/verify；640道train图像和当前问题→冻结输入、真实CPU工具记录及叠图 | 当前 |
 | [tests/test_trajectory_tools.py](../tests/test_trajectory_tools.py) | 轨迹准备划分与来源隔离测试 | unittest；合成污染输入→排除备用／dev并拒绝重复ID和跨集来源 | 当前 |
-| [artifacts/trajectory_sft_v1/](../artifacts/trajectory_sft_v1/) | 第二阶段准备协议、无答案train输入与执行索引 | trajectory_tools生成；完整工具run及图片在NAS artifacts/runs，紧凑协议／索引随Git；训练协议另行冻结 | 生成中，非完成阶段 |
+| [artifacts/trajectory_sft_v1/](../artifacts/trajectory_sft_v1/) | 第二阶段准备／teacher／评价协议、无答案输入、紧凑raw与执行／核验索引 | trajectory_tools生成；完整工具run及图片在NAS artifacts/runs，紧凑协议／索引随Git；训练协议另行冻结 | 生成中，非完成阶段 |
 | [docs/progress.md](../docs/progress.md) | 唯一当前交接摘要、资源依赖、产物位置与下一动作 | 会话先读顶部；阶段完成或中途暂停均更新，详细证据链接run | 当前 |
 | [pyproject.toml](../pyproject.toml) | 包定义与依赖范围 | pip install -e .；生成可导入mirrorframe | 当前 |
 | [scripts/annotation/build_packet.py](../scripts/annotation/build_packet.py) | 合并机器候选与助手复核 | python脚本--help；工具运行→待人工审核包 | 当前 |
