@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **initial dev已启动：** initial校准审计与ST选择提交e1d641b后启动，实际推理源码e1d641b及run/source_snapshot，run `artifacts/runs/20261015T050745Z_pengxingchen-91_trajectory_eval_initial_dev_eb014bcc`；主机pengxingchen-91，Python626793／Conda626674，会话99655，日志/tmp/spatialframe-trajectory-initial-dev.log，完整身份见initial_dev_launch.json。复用原200题C0/ST，新增200题FIXED与200题DYNAMIC，按冻结协议独立推理；不把当前初始化状态记成完成。CPU tools同run615439继续（最近155/640、112 ok／43 unavailable）；仅一个GPU任务。后续先完成initial dev核验，CPU工具完成后核验并运行ST train teacher，再冻结监督集与执行policy/control smoke及正式训练。
+
 - **initial校准完成并冻结ST，准备dev：** run 20261015T045204Z_pengxingchen-91_trajectory_eval_initial_calibration_5fcbab1a已exit0、Python622105退出；424条（原C0/ST各106条完整复用，FIXED/DYNAMIC各106条新推理）。逐条历史／图像／raw／调度成本及全源码快照核验通过，独立计数一致，见results_initial_calibration/verification.json、audit.json。C0/ST/FIXED/DYNAMIC分别75/76/54/69题正确，29/29/16/27对，格式失败0/0/26/1；DYNAMIC调用4次定位器／11次底层工具。body左召回.6061/.6970/.3939/.4848，右.6/.6/.5/.6，FIXED未过ST锚点5pp门槛，唯一合格固定候选为ST；selection_initial.json于2026-10-15T05:06:32Z冻结，未据结果改提示／评分／训练方案。工具CPU采集仍存活，训练尚未开始。
 
 - **在线交付生成器已就绪、尚未发布：** publish_trajectory_review须三检查点dev独立核验全部完成后才生成200题页，链接第一阶段与前序SFT；图片懒加载，2400份原始详情仅展开时请求，支持检查点、类别、变化与调用筛选。check_trajectory_review检查所有图像、筛选、按需加载和链接；两入口--help通过，全套115测试通过（review_implementation_tests.log，11.283秒）。实际页面与浏览器验收仍待真实dev齐全，不把代码验收当作结果交付。
