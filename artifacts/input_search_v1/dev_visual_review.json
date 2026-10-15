@@ -1,0 +1,115 @@
+{
+  "cases": [
+    {
+      "sample_id": "mq_31e299558b0fe6f4505c_body",
+      "split": "dev_old",
+      "question": "穿黑色速滑服的运动员的落在后方的脚属于其自身的左侧还是右侧？",
+      "accepted_answer": "right",
+      "tool_status": "unavailable",
+      "answers": {
+        "C0": "right",
+        "CR": "left",
+        "SR": "left",
+        "CT": "right",
+        "ST": "left"
+      },
+      "images_inspected": [
+        {
+          "path": "artifacts/tool_views/input_search_v1/mq_31e299558b0fe6f4505c_body_review.png",
+          "sha256": "6a1bf6e221f9a3e539cd7c65baaf9cd6ba4cedea39782ed62a0cf67368cfc057"
+        },
+        {
+          "path": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1132.jpg",
+          "sha256": "31e299558b0fe6f4505c3c1c88015dca5519e2e02f527cc6861092e2c7e22a4a"
+        }
+      ],
+      "finding": "Reviewed overlay marks the rear skate. Automatic tool is unavailable and shows the original image. C0/CT answer right correctly; ST answers left. Same pixels with different prompt/output schema demonstrates prompt sensitivity on a right-class harm, not a wrong automatic box."
+    },
+    {
+      "sample_id": "mq_2c296cd0b2d2f5ae191f_body",
+      "split": "dev_new",
+      "question": "打伞穿粉色上衣长裙的女子的向前迈出的脚属于其自身的左侧还是右侧？",
+      "accepted_answer": "left",
+      "tool_status": "unavailable",
+      "answers": {
+        "C0": "left",
+        "CR": "right",
+        "SR": "right",
+        "CT": "left",
+        "ST": "right"
+      },
+      "images_inspected": [
+        {
+          "path": "artifacts/tool_views/input_search_v1/mq_2c296cd0b2d2f5ae191f_body_review.png",
+          "sha256": "76e2c696fceeffc0fc2a3900a14527e536cd2e03af74ea7e7806580b1b48713e"
+        },
+        {
+          "path": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb0550.jpg",
+          "sha256": "2c296cd0b2d2f5ae191fba105120e0a691a867f5d96547432bbfd3b918f62514"
+        }
+      ],
+      "finding": "Original and reviewed overlay show the pink-shirt woman and forward foot. Automatic tool is unavailable. C0/CT answer left correctly; ST answers right. Thus tool failure plus state prompt changes can hurt even without any supplied tool geometry."
+    },
+    {
+      "sample_id": "mq_2795194eb4fbfbb9c531_body",
+      "split": "dev_new",
+      "question": "背对镜头穿灰色上衣白色短裤的男子的举过头顶的手属于其自身的左侧还是右侧？",
+      "accepted_answer": "left",
+      "tool_status": "ok",
+      "answers": {
+        "C0": "right",
+        "CR": "right",
+        "SR": "right",
+        "CT": "right",
+        "ST": "left"
+      },
+      "images_inspected": [
+        {
+          "path": "artifacts/tool_views/input_search_v1/mq_2795194eb4fbfbb9c531_body_review.png",
+          "sha256": "76f12ae85d5cc9b86591ba5d02cf517cc531644bb9772afcc78f10dac1956d2b"
+        },
+        {
+          "path": "artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a/mq_2795194eb4fbfbb9c531_body_tool.png",
+          "sha256": "b4c87719c6d4363b6c604ece0b1e8ea26e7323a4e5905f84f28467c2acc80de3"
+        }
+      ],
+      "finding": "Reviewed box marks raised hand at screen left of the back-facing man; automatic red box instead marks his lowered hand at screen right. ST answers accepted left while C0/CR/SR/CT answer right. Correct ST answer does not validate the tool target or generated geometry, and the mechanism is not identified."
+    },
+    {
+      "sample_id": "mq_8eaf7ebca6ea0035c512_screen",
+      "split": "dev_new",
+      "question": "戴棒球帽穿黑色外套的男孩的放在桌上的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+      "accepted_answer": "left",
+      "tool_status": "ok",
+      "answers": {
+        "C0": "right",
+        "CR": "right",
+        "SR": "right",
+        "CT": "right",
+        "ST": "left"
+      },
+      "images_inspected": [
+        {
+          "path": "artifacts/tool_views/input_search_v1/mq_8eaf7ebca6ea0035c512_screen_review.png",
+          "sha256": "78e542d01aaa6dc48e5b9326874904e68711b15ea4c8cb48b88a6798e80c2217"
+        },
+        {
+          "path": "artifacts/runs/20261015T014002Z_pengxingchen-91_input_search_tools_88bcde1a/mq_8eaf7ebca6ea0035c512_screen_tool.png",
+          "sha256": "4b80445066234ead3159843a6dfcf17216bd0e90c1ba86b43fe05a90790595a0"
+        }
+      ],
+      "finding": "Reviewed target is the cap-wearing boy hand on the table; automatic target is his pizza-holding hand near his mouth. Both are screen-left of the shoulder midpoint. ST answers left correctly while other groups answer right. This correction cannot establish correct tool grounding."
+    }
+  ],
+  "raw_sha256": {
+    "C0": "8e954e578cf389e71a5c17fcc32fcbd9d6f401d319d949e54628f18f792cf88e",
+    "CR": "dcf56fdbb9ba93b372328cb257f9d34b21330a676e1baad92489311c8887a956",
+    "SR": "fb6ebf2fbef8f4bd72ab122ebe8cc0bfc06632fee0d8381f32a0255a79b16589",
+    "CT": "e296a1e2eb7a8b46644af5c4bf95a648561985dc039305171f6e9364a00e55ba",
+    "ST": "516832bd1986eb96caf6919a381dad2fa8eb4ea31056b6591ddd99f59cc51306"
+  },
+  "reviewer": "assistant visual inspection",
+  "evidence_verified": false,
+  "annotations_modified": false,
+  "scope": "Selected diagnostic cases, not representative error rates or new human evidence. No repair of answers using state or labels."
+}
