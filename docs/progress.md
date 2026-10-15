@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **训练前校准运行中：** C0 teacher结束后已启动initial校准，实际源码4c98352及完整run/source_snapshot，run `artifacts/runs/20261015T045204Z_pengxingchen-91_trajectory_eval_initial_calibration_5fcbab1a`，主机pengxingchen-91，Python622105／Conda622014，会话97761；命令、日志、源码完整SHA见initial_calibration_launch.json。仅占一张运行前确认空闲卡，C0/ST校准原始结果复用不重跑；新跑FIXED/DYNAMIC。CPU工具同run615439继续（最近86/640、68 ok／18 unavailable）；不可重启任何现存run。待校准完成后独立核验并冻结initial固定模式，再运行该检查点dev；ST teacher仍需完整640工具结果，训练尚未开始。
+
 - **训练集C0完整采集及评价协议冻结：** C0 run 20261015T043948Z_pengxingchen-91_trajectory_teacher_C0_5e1f2e43已exit0、Python617925退出，640条／0格式失败；raw SHA 0a07d4b86e28a3a43f589215cfd13685b6b6808de5d48a2013b692564f042fc2。独立覆盖／原始解析／提示／图像及全源码快照核验通过，紧凑证据见teacher_C0/与teacher_C0_verification.json。CPU tools仍在同run采集，不重启。新增evaluation_protocol.json冻结initial／policy／control三检查点的C0/ST/FIXED/DYNAMIC四组；每个检查点只在53对备用train按配对、单题、宏召回、token、既定顺序选ST或FIXED，body每侧召回不得比ST低超过5pp，dev四组全部报告不回头选。initial C0/ST直接复用第一阶段同条件原始结果，FIXED/DYNAMIC新推理。冻结范围含训练实现，后续不据dev调训练方案；一次调用、最多两种图／三次图像编码、总256输出token，真实工具重放成本单列。全套111项测试通过（evaluation_implementation_tests.log，10.938秒）；训练前校准尚待启动，训练和动态dev仍未完成。
 
 - **第二阶段训练与动态执行代码已实现、未训练：** trajectory_policy的DYNAMIC先看原图生成动作，只有locate才调用延迟工具提供器，最多一次；固定FIXED复用相同工具后对话，保留C0／ST，生成总上限256（决策最多32，余量留给最终回答），最多两种图像，各262144像素，重复处理的原图视觉tokens也计费。trajectory_training待完整tools及C0/ST后构建监督并冻结；policy与control均warm-start最终adapter，1280个assistant监督回合／160步、LR5e-5、相同优化器与图像上限；control为原图答案／状态追加SFT，只称优化步数匹配，实际token／耗时单报。smoke权重丢弃且不接续正式训练，检查参数确实更新。严格动作、延迟工具访问、失败成本、完整raw覆盖和篡改检查在全套108测试中通过（training_implementation_tests.log，10.893秒）；当前代码入口尚未实测GPU训练，不认定训练完成。当前C0采集425/640，工具57/640（45 ok／12 unavailable），继续同两个进程，无新增GPU作业。下一步实现并冻结校准／dev评价和选择协议，训练前后以及control都对照C0/ST/FIXED/DYNAMIC；选择只用53对备用train，全部实际资源上限和重放工具成本清楚标注，随后在线交付与独立核验。
