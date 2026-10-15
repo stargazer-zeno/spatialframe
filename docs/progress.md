@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **policy dev已启动：** 完整校准验收与FIXED冻结提交c40890f后，运行四组各200题（旧160／新40，总800回答）；实际推理源码c40890f及run/source_snapshot，run 20261015T095022Z_pengxingchen-91_trajectory_eval_policy_dev_097690d2，主机pengxingchen-91，Python710591／会话74668，完整命令与日志见policy_dev_launch.json。启动前GPU0仅驻留520 MiB、UUID核对一致，655778／75789仍存活。当前启动中，核对实际gpu.json与同进程，不重复启动；完整exit0后trajectory_report dev --variant policy和check_trajectory_results.py --variant policy --split dev，再control校准／dev、跨检查点比较、预声明功能检查及在线交付。第二阶段仍未完成。
+
 - **policy校准完整验收并冻结FIXED：** run 20261015T092950Z_pengxingchen-91_trajectory_eval_policy_calibration_70d69552，实际源码0ea6865及完整快照；Python704361退出、会话58882 exit0。424回答完整历史／图像／raw／调度成本核验及独立评分复算通过，见results_policy_calibration/verification.json、audit.json。C0/ST/FIXED/DYNAMIC各106题正确76/74/76/73，53题对完整正确30/28/29/28，格式失败均0；DYNAMIC全部106次直接回答，0工具调用，不能声称学到了有效调用策略。body left召回分别.484848/.606061/.575758/.424242，right .8/.65/.75/.8；FIXED通过ST锚点5pp门槛且题对优于ST，selection_policy.json按冻结规则选择FIXED（dev尚未运行）。live_policy_cases.json按已完成校准预测动作预声明首条answer功能样例，没有locate预测，明确缺失、不强制构造。GPU0驻留655778／75789继续。下一动作：policy四组dev各200题，报告与独立复算；随后control校准与dev、跨检查点比较、真实功能检查及两阶段在线交付。当前仍未完成第二阶段，不按校准结果重调训练。
 
 - **远程同步已恢复：** control正式训练验收0ea6865、policy校准启动c76db96及历史超时记录4507edd均已推送，origin/main已实际核实为4507edd0c22fbba2fca78b6dd85fec31b1c1dfb3。先前两次超时不代表产物丢失。policy校准704361／58882仍在原run执行，已完成C0并进入ST；GPU0驻留655778持续存活。继续完整校准、独立验收、冻结选择及dev，不重跑训练。
