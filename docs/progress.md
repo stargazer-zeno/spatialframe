@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **ST主训练集回答采集已启动：** 完整工具验收提交e51b37e后，实际推理源码e51b37e6d086dba222b44ead8ef767b5c7b1d9b7及run/source_snapshot；run 20261015T065405Z_pengxingchen-91_trajectory_teacher_ST_226a95a4，主机pengxingchen-91，Python657878／Conda657869，会话99948，日志/tmp/spatialframe-trajectory-teacher-ST.log，命令／输入SHA／GPU见teacher_ST_launch.json。运行前核查GPU0并确认实际配置UUID仍GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2；驻留655778／会话75789继续共存，未主动释放。当前ST处于启动／加载，不能认定完成或重启。下一步待640回答完整结束后执行check_trajectory_teacher.py ST，随后trajectory_training prepare、policy/control训练前独立核验、smoke及正式训练；不使用部分ST回答，第二阶段仍未完成。
+
 - **主训练集真实工具采集完整通过验收：** run 20261015T043401Z_pengxingchen-91_trajectory_tools_e8186fea的640条全部结束，Python615439退出、会话96483 exit0；464 ok／176 unavailable，1690次实际底层调用，总记录工具时间8237.0243秒。完整输入顺序／覆盖、失败原图回退、实际调用与观察一致性、所有原图／叠图／裁剪哈希及完整源码快照核验通过，紧凑原始记录与audit在tools_verified/。tools.jsonl SHA426573db043d831ac031993e9f958d22474632f17ea76ec1b18857506527dd2c；实际采集源码6779c0a及run/source_snapshot。全部失败记录保留，不把自动几何验证标为人工证据。下一步同GPU0运行完整640题ST teacher并独立核验，再冻结训练监督与执行policy/control smoke和正式训练；GPU驻留当前655778／会话75789，训练尚未开始。
 
 - **GPU驻留身份更新（2026-10-15 06:46 UTC）：** 第二次驻留646648／会话62454再次实际终止、退出137，当前cgroup oom与oom_kill均0，内核日志无权限读取，原因仍未知。原记录保留gpu_hold_20261015T061336Z_terminated.json；同卡确认空闲后新驻留PID655778／会话75789，主机pengxingchen-91、UUID不变，nvidia-smi PID545299／512 MiB。以gpu_hold.json和新launch为当前身份，不能按旧status判断存活；长作业期间同时核对驻留会话。CPU采集615439同run持续运行，最近613/640（443 ok／170 unavailable）；尚未训练。
