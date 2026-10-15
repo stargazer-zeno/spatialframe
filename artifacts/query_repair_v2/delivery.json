@@ -1,0 +1,51 @@
+{
+  "created_utc": "2026-10-15T15:21:31.490453+00:00",
+  "host": "pengxingchen-91",
+  "branch": "main",
+  "base_commit": "3a3d2ab11988e10bc6cade9e96fe8143b96fe6d4",
+  "status": "diagnostic_and_minimal_repair_delivered_evaluation_not_run",
+  "checks": {
+    "legacy_fixed_tools_sha_unchanged": true,
+    "legacy_audit_outputs_unchanged": true,
+    "legacy_protocol_unchanged": true,
+    "cpu_input_code_and_output_hashes": true,
+    "review_frozen": true,
+    "fixed_sampling_and_provenance": true,
+    "actual_observation_hashes": true,
+    "markdown_local_links_exist": true,
+    "full_tests_145_passed": true,
+    "640_traces_recomputed_exactly": true,
+    "backend_flow_ast_identical_except_query_preflight": true,
+    "captured_output_format": "Conda-added trailing empty lines trimmed from CLI output and test log; test content unchanged"
+  },
+  "tests": {
+    "command": "conda run -n spatialframe python -m unittest discover -s tests -v",
+    "passed": 145,
+    "seconds": 13.894
+  },
+  "processes": "CPU audit, render, source inventory and unittest processes exited; no inference/GPU waiter started",
+  "files": {
+    "docs/progress.md": "bee1a10ebe44a66de5827d00405efec8975588b00c4258978886edfbfa4c5c94",
+    "docs/implementation_plan.md": "7e9b514043bf60fc97ca7e0b561ac0d85e025ee890720e1053967e192860e484",
+    "docs/experiment_protocol.md": "0d95405c398ad83bb47551c9919c01963a64b405adc4bf9f04b2cd006fdad0a7",
+    "docs/file_index.md": "0153e516d22c30e80fb3fa6f0d053c48588a1c3cc8bd4d9720ddbff32333bc16",
+    "docs/query_repair_v2_report.md": "351eccc8f0d129bbf295393c7994b07b65a70522d080866f91a5c2219c31e389",
+    "configs/query_repair_v2_protocol.json": "8fde797c43e2a83c253434377977e8b456aa6d3ed36a979e5b2063b3d6c965d3",
+    "src/mirrorframe/query_repair_v2.py": "fbc023a279e3c0cd0822b2c3f8e5287f31383bb4221f772b0f3f8d7d68a16ced",
+    "scripts/audit_query_repair_v2.py": "56db3973901f57b166cf66d4f24bc75abaa3443cd6652b0029c5d60e962cccfd",
+    "scripts/prepare_query_repair_sources.py": "772a4b54782389d4ec5ef1cc488cecdfbaf3caefdc5fd22350d6c43ae1876205",
+    "scripts/render_query_review_v2.py": "04c4af29aead363f38b12698b7a25f195cf6345ee30e774eeee241fc757f3fc3",
+    "tests/test_query_repair_v2.py": "293de59d73f8111788d14c965da24e5fe17357172434fac09e2cdb0e5b324e2c",
+    "artifacts/query_repair_v2/first_pass.json": "96980e10fad451a49ccd7f8f392902350ab8a313cc82ef68d1efb7a363e707ee",
+    "artifacts/query_repair_v2/first_pass_freeze.json": "16ddc0c546ca2522599085365aef26ce85ed5fe5657f75cb88b376a443d04555",
+    "artifacts/query_repair_v2/viewed_sheets.json": "3bdf94cf86486be6125bc5f5b21c0e9b8e2ab2ae0bf66b068882dbef23b4d1ff",
+    "artifacts/query_repair_v2/tests_delivery.log": "512aaeb4640826adc318d4070f811f1c16c4a265743b3cc2e708442cf6b69562",
+    "artifacts/query_repair_v2/cli_check.json": "b69d62551eae24738808e3453330366f07a00d03e1dfc897367fc41532f99a2e",
+    "artifacts/query_repair_v2/cpu/train_changes.jsonl": "08bf45f9d03a89a223362bb4d7dec6da80101eeb953106b3980f1891e1c8f7c5",
+    "artifacts/query_repair_v2/cpu/train_summary.json": "746a343584f93c1be04c8d33b9d7714cae54b8e72fc992f47cf6c748ce5d2c47",
+    "artifacts/query_repair_v2/cpu/associations.json": "58cf6d9952e4aba211c7750e94bae924f638cc1181480c7f5dcb790e554f11db",
+    "artifacts/query_repair_v2/cpu/cpu_manifest.json": "1af4cc7400d5abe477c45bcd9e6da9ee557c2e812c316acd48e1957fd3c532c1",
+    "artifacts/query_repair_v2/sources/inventory.json": "ff69d73dee2c84752b91aa17474f5ab9d71299c9bd33a24a35c7908ec0333cff",
+    "artifacts/query_repair_v2/sources/visual_triage.json": "6ba0e41962652615ad96ffc9c3501a64e6626a87b32be75bdab20c648a55f39a"
+  }
+}

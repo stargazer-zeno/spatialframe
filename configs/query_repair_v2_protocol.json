@@ -1,0 +1,144 @@
+{
+  "name": "query_repair_v2_preparation",
+  "status": "preparation_delivered_not_execution_ready",
+  "created_date": "2026-10-15",
+  "purpose": "Experiment 2: isolate minimal query repair from prompt and tool-history effects after train-only audit",
+  "parent_protocol": "artifacts/input_search_v1/protocol.json",
+  "parent_sha256": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+  "checkpoint": {
+    "role": "initial assisted SFT before trajectory training",
+    "adapter_sha256": {
+      "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+      "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+      "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+      "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+      "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    },
+    "model": "/root/nas/model/Qwen3.5-4B"
+  },
+  "data": {
+    "role": "new-source development calibration; not final",
+    "target_sources": 80,
+    "questions_per_source": 2,
+    "seed": 20261015,
+    "strata": {
+      "upper_same": 20,
+      "upper_opposite": 20,
+      "lower_same": 20,
+      "lower_opposite": 20
+    },
+    "selection": "Freeze source inventory and hash before inference; rank by SHA256(seed + source identifier) within strata; no selection by predictions; report shortages, never fill from old dev.",
+    "split": "All source/video/near-duplicate-connected variants stay together; exclude connections to all historical train, reserve and dev.",
+    "annotation": "Existing assisted_group_spotcheck_v1 process; freeze order, one per consecutive 20 plus tail, errors expand whole group; human_review stays null where not actually checked; unresolved geometry/identity excluded.",
+    "manifest": null,
+    "source_inventory": "artifacts/query_repair_v2/sources/inventory.json",
+    "evidence_verified": false,
+    "accepted_sources": 0
+  },
+  "allowed_changes": [
+    "New versioned query adapter; preserve old frozen fixed_tools.py and all historical outputs.",
+    "Longest explicit object match including generic racket; retain recorded target actions, owner colors and jersey identifiers when representable.",
+    "Negation or relational constraints unsupported by backend return unavailable with explicit reason, never positive holding query.",
+    "Keep detector/pose weights, thresholds, owner/target selection, renderer and decoder unchanged; no per-ID lookup or gold input."
+  ],
+  "groups": [
+    "C0",
+    "OLD_CT",
+    "NEW_CT",
+    "OLD_ST",
+    "NEW_ST",
+    "OLD_FIXED",
+    "NEW_FIXED",
+    "EMPTY_ST",
+    "EMPTY_FIXED"
+  ],
+  "empty_control": "Empty observations/unavailable using original pixels and corresponding ST or FIXED history/schema; no invented geometry. Forced FIXED call is recorded separately from backend calls.",
+  "budget": {
+    "max_pixels_per_image": 262144,
+    "max_output_tokens": 256,
+    "greedy": true,
+    "seed": 20260920,
+    "max_high_level_calls": 1,
+    "max_backend_calls": 3,
+    "max_distinct_views": 2
+  },
+  "primary_comparisons": [
+    "NEW_CT minus C0",
+    "NEW_CT minus OLD_CT"
+  ],
+  "secondary_comparisons": [
+    "OLD_ST/NEW_ST minus EMPTY_ST",
+    "OLD_FIXED/NEW_FIXED minus EMPTY_FIXED",
+    "NEW_ST minus OLD_ST",
+    "NEW_FIXED minus OLD_FIXED"
+  ],
+  "metrics": [
+    "source-pair accuracy",
+    "question accuracy",
+    "body/screen macro recall",
+    "body left/right recall",
+    "correction/harm",
+    "format failures",
+    "unavailable coverage",
+    "assisted target/owner IoU agreement",
+    "actual calls and input/visual/output tokens",
+    "historical component time separately from online latency"
+  ],
+  "analysis": {
+    "bootstrap": "2000 paired source-group resamples, seed 20260920; development intervals, no confirmatory multiple-comparison claim",
+    "go": "NEW_CT must improve over OLD_CT and C0 in both paired and question point estimates with no body-side recall drop over 5pp vs C0 to justify full-population dynamic pilot; intervals and sample size limitations reported.",
+    "subgroup_route": "If full-population gate fails, do not mine this calibration for winning subsets; any proposed subgroup requires a separately frozen prospective protocol and fresh evaluation.",
+    "no_go": "Otherwise retain C0 and diagnose remaining errors; do not start GRPO or tune on old dev."
+  },
+  "execution_dependencies": [
+    "80 accepted new-source images/160 questions; 20 images per frozen stratum, currently zero accepted",
+    "Resolve original source/event/video identities against historical train/reserve/dev; image hash screening alone insufficient",
+    "Download failures W03/W05/W07/W08 (HTTP429), validate licensing/attribution records and visibility; video W04 not acquired",
+    "Complete boxes, anonymous anchors, body identity, answerability and paired questions; exclude unresolved cases; freeze order/seed and perform actual human group spotchecks",
+    "Integrate nine groups with identical inputs/checkpoint/budgets/rendering and empty controls; minimal locator entry exists, nine-group execution runner not yet delivered",
+    "Freeze accepted manifest, source snapshot, queries, prompts, renderer and model/tool/config hashes; smoke-test actual detector failure handling before formal evaluation",
+    "Validate local environment and checkpoint availability; one free GPU checked immediately before run, maximum wait 60 seconds"
+  ],
+  "resources": {
+    "gpus": 1,
+    "wait_seconds": 60,
+    "cpu_model_fallback": false,
+    "new_training": false
+  },
+  "not_authorized_by_this_protocol": [
+    "GRPO",
+    "animal expansion",
+    "large-model sweep",
+    "relabeling old final/dev as independent evaluation"
+  ],
+  "supersedes": "configs/query_repair_v1_protocol.json",
+  "supersedes_sha256": "586e7c61964248faa9a3f37e4f22b7bc2375240218279e35bf6c2c210f994007",
+  "authorization_change": {
+    "date": "2026-10-15",
+    "authority": "user instruction: 查询语义审查与最小工具修复",
+    "scope": "only fixed 40-source diagnostic review changed from human blind review to assistant visual review; avoid waiting for user per-image confirmation",
+    "review_type": "assistant_visual_review",
+    "human_review": null,
+    "evidence_verified": false,
+    "preserve_prior_protocol": true,
+    "future_group_human_spotcheck_unchanged": true,
+    "independent_final_unchanged": true
+  },
+  "implementation": {
+    "module": "mirrorframe.query_repair_v2",
+    "callable": "AutomaticLocatorV2(image, question)",
+    "cpu": "adapt(question)",
+    "trace": "status/reasons/original/draft/queries; queries null on unavailable; draft never executable",
+    "unsupported": "negation, jersey identifiers, unrecognized modifiers and unsupported relations explicitly unavailable",
+    "backend": "inherited original loader/detect; copied original flow with query preflight only; same choose/RULES",
+    "train_cpu_status": {
+      "total": 640,
+      "ok": 40,
+      "unavailable": 600
+    },
+    "limitation": "6.25% translation coverage; no backend accuracy or answer improvement claim"
+  },
+  "execution_authorization": "This stage prepares only; no nine-group formal evaluation started or automatically launched."
+}
