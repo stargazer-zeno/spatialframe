@@ -158,6 +158,7 @@ def main():
     if args.split=='dev':
         for split in ('dev_old','dev_new'):results[split]=check_subset(splits[split],records,report[split],tools)
     write_json(out/'audit.json',dict(status='passed',results=results,script_sha256=sha256(__file__),
+        metrics_sha256=sha256(out/'metrics.json'),raw_sha256=verification['raw_sha256'],
         scope='Independent raw JSON parsing and integer/class/pair accuracy, transitions and component/token costs. Does not independently recompute bootstrap intervals.'))
     print(json.dumps(results,ensure_ascii=False))
 

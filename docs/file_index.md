@@ -41,6 +41,8 @@
 | [src/mirrorframe/trajectory_dialogue.py](../src/mirrorframe/trajectory_dialogue.py) | 学习动作的严格JSON、工具观察白名单和assistant-only多轮loss | 由后续训练／推理调用；当前题与真实观察→对话，train-only反事实→监督目标；PIL像素代替文件路径 | 当前，训练未执行 |
 | [src/mirrorframe/trajectory_teacher.py](../src/mirrorframe/trajectory_teacher.py) | 主训练集C0／ST反事实回答采集 | python -m mirrorframe.trajectory_teacher prepare/C0/ST；已有SFT adapter和640题→独立完整raw run；ST需完整真实工具结果 | 当前 |
 | [tests/test_trajectory_dialogue.py](../tests/test_trajectory_dialogue.py) | 动作标签来源、严格解析、工具失败和白名单测试 | unittest；合成train/dev／工具输出→防泄漏及严格动作验证 | 当前 |
+| [scripts/publish_trajectory_review.py](../scripts/publish_trajectory_review.py) | 两阶段导航与三检查点200题在线只读核验页 | --out 新目录；全部已独立核验dev包→HTML、懒加载图片与仅展开才请求的raw JSON、发布manifest；未齐全不发布 | 当前 |
+| [scripts/check_trajectory_review.py](../scripts/check_trajectory_review.py) | 真实Chromium检查在线轨迹页及按需加载 | --url --out；实际发布页→全部图像解码、各筛选、三检查点展开记录、前序页面链接与截图；不代表客户端SSH验收 | 当前 |
 | [scripts/check_trajectory_teacher.py](../scripts/check_trajectory_teacher.py) | 完整train teacher的独立raw／输入／源码快照核验和紧凑归档 | C0或ST；完整run→teacher组目录及verification.json，不调用模型或改答案 | 当前 |
 | [scripts/check_trajectory_mask.py](../scripts/check_trajectory_mask.py) | 真实处理器的多轮loss掩码检查 | --out NEW_JSON；本地processor和合成工具消息→逐token监督与图像数量核验，不运行模型 | 当前 |
 | [src/mirrorframe/trajectory_tools.py](../src/mirrorframe/trajectory_tools.py) | 主训练集真实工具轨迹准备，防止校准／dev混入 | python -m mirrorframe.trajectory_tools prepare/run/verify；640道train图像和当前问题→冻结输入、真实CPU工具记录及叠图 | 当前 |

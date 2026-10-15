@@ -4,6 +4,10 @@
 
 ## 当前交接摘要
 
+- **initial校准完成并冻结ST，准备dev：** run 20261015T045204Z_pengxingchen-91_trajectory_eval_initial_calibration_5fcbab1a已exit0、Python622105退出；424条（原C0/ST各106条完整复用，FIXED/DYNAMIC各106条新推理）。逐条历史／图像／raw／调度成本及全源码快照核验通过，独立计数一致，见results_initial_calibration/verification.json、audit.json。C0/ST/FIXED/DYNAMIC分别75/76/54/69题正确，29/29/16/27对，格式失败0/0/26/1；DYNAMIC调用4次定位器／11次底层工具。body左召回.6061/.6970/.3939/.4848，右.6/.6/.5/.6，FIXED未过ST锚点5pp门槛，唯一合格固定候选为ST；selection_initial.json于2026-10-15T05:06:32Z冻结，未据结果改提示／评分／训练方案。工具CPU采集仍存活，训练尚未开始。
+
+- **在线交付生成器已就绪、尚未发布：** publish_trajectory_review须三检查点dev独立核验全部完成后才生成200题页，链接第一阶段与前序SFT；图片懒加载，2400份原始详情仅展开时请求，支持检查点、类别、变化与调用筛选。check_trajectory_review检查所有图像、筛选、按需加载和链接；两入口--help通过，全套115测试通过（review_implementation_tests.log，11.283秒）。实际页面与浏览器验收仍待真实dev齐全，不把代码验收当作结果交付。
+
 - **第二阶段结果报告与独立复算已实现：** trajectory_report仅接受完整run，逐条重建实际对话／图像哈希，核对动作触发、工具失败、所有回合token与时间；按body/screen、左右类别、配对、纠错／致错和source_group bootstrap生成报告，原始raw不修复。独立check_trajectory_results使用单独JSON解析与整数／类别／配对转移／成本计算，拒绝改写答案及伪造调用；明确不独立复算CI。全套115项测试通过（report_implementation_tests.log，11.674秒），含完整合成报告与独立复算联测和篡改拒绝。此为报告软件验收，不冒充真实结果验收。校准仍为同run622105，最新FIXED 61/106；CPU工具同run615439最新114/640（84 ok／30 unavailable）。未改冻结推理／训练源码，未重启作业，训练尚未开始；完成后先report与独立audit，再select并进入initial dev。
 
 - **训练前校准运行中：** C0 teacher结束后已启动initial校准，实际源码4c98352及完整run/source_snapshot，run `artifacts/runs/20261015T045204Z_pengxingchen-91_trajectory_eval_initial_calibration_5fcbab1a`，主机pengxingchen-91，Python622105／Conda622014，会话97761；命令、日志、源码完整SHA见initial_calibration_launch.json。仅占一张运行前确认空闲卡，C0/ST校准原始结果复用不重跑；新跑FIXED/DYNAMIC。CPU工具同run615439继续（最近86/640、68 ok／18 unavailable）；不可重启任何现存run。待校准完成后独立核验并冻结initial固定模式，再运行该检查点dev；ST teacher仍需完整640工具结果，训练尚未开始。
