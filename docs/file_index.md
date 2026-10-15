@@ -36,7 +36,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存用户
 | [tests/test_trajectory_report.py](../tests/test_trajectory_report.py) | 报告原始输出保护、输入篡改、失败成本与独立复算测试 | unittest；临时图像字节及合成轨迹仅作软件验证，非实验结果 | 当前 |
 | [src/mirrorframe/trajectory_evaluation.py](../src/mirrorframe/trajectory_evaluation.py) | 三检查点四组的冻结校准／dev运行、原C0/ST复用及固定模式选择 | prepare/calibration/select/dev --variant initial/policy/control；53对备用train选择，200道dev仅评价；真实工具延迟重放并单报成本 | 当前 |
 | [tests/test_trajectory_evaluation.py](../tests/test_trajectory_evaluation.py) | 固定选择类别召回门槛、平局和raw重解析测试 | unittest；合成指标和动作→拒绝dev式答案修复／虚假调用及超预算 | 当前 |
-| [src/mirrorframe/trajectory_live.py](../src/mirrorframe/trajectory_live.py) | 独立当前题的真实按需工具运行接口，无历史缓存／gold输入 | --variant --image --question [--out新目录]；模型动作触发实际CPU定位器和叠图，直接回答不初始化工具；保存真实分轮记录／调用／加载与墙钟时间 | 当前，真实集成检查待现有GPU作业完成 |
+| [src/mirrorframe/trajectory_live.py](../src/mirrorframe/trajectory_live.py) | 独立当前题的真实按需工具运行接口，无历史缓存／gold输入 | --variant --image --question [--out新目录]；模型动作触发实际CPU定位器和叠图，直接回答不初始化工具；保存真实分轮记录／调用／加载与墙钟时间 | 当前，initial两条预声明真实集成已核验 |
 | [tests/test_trajectory_live.py](../tests/test_trajectory_live.py) | 按需初始化、输入隔离、一次调用上限及显式不可用测试 | unittest；临时图像与注入假后端只测调度，不作实验结果 | 当前 |
 | [src/mirrorframe/trajectory_policy.py](../src/mirrorframe/trajectory_policy.py) | 一次真实工具调用上限的学习决策执行及固定对照 | 评价器传入当前题和延迟工具提供器；输出原始分轮回答、动作与总生成／视觉／工具成本；不接收gold | 当前，真实动态评价未执行 |
 | [src/mirrorframe/trajectory_training.py](../src/mirrorframe/trajectory_training.py) | 已有adapter上的轨迹SFT及同优化步数追加SFT对照 | prepare/verify/train --variant policy或control --smoke；完整main train工具与C0/ST raw→冻结监督集／协议、独立adapter；不支持resume | 当前，待采集完成后冻结并运行 |
@@ -53,7 +53,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存用户
 | [scripts/check_trajectory_mask.py](../scripts/check_trajectory_mask.py) | 真实处理器的多轮loss掩码检查 | --out NEW_JSON；本地processor和合成工具消息→逐token监督、独立目标token边界与图像数量核验，含直接回答及完整状态，不运行模型 | 当前 |
 | [src/mirrorframe/trajectory_tools.py](../src/mirrorframe/trajectory_tools.py) | 主训练集真实工具轨迹准备，防止校准／dev混入 | python -m mirrorframe.trajectory_tools prepare/run/verify；640道train图像和当前问题→冻结输入、真实CPU工具记录及叠图 | 当前 |
 | [tests/test_trajectory_tools.py](../tests/test_trajectory_tools.py) | 轨迹准备划分与来源隔离测试 | unittest；合成污染输入→排除备用／dev并拒绝重复ID和跨集来源 | 当前 |
-| [artifacts/trajectory_sft_v1/](../artifacts/trajectory_sft_v1/) | 第二阶段准备／teacher／评价协议、无答案输入、紧凑raw与执行／核验索引 | trajectory_tools生成；完整工具run及图片在NAS artifacts/runs，紧凑协议／索引随Git；训练协议另行冻结 | 生成中，非完成阶段 |
+| [artifacts/trajectory_sft_v1/](../artifacts/trajectory_sft_v1/) | 第二阶段准备／teacher／评价协议、无答案输入、紧凑raw与执行／核验索引 | trajectory_tools生成；完整工具run及图片在NAS artifacts/runs，紧凑协议／索引随Git；results_initial_dev含四组200题raw、指标与独立审计，live_initial_*含两条预声明真实调用／直接回答原始证据、启动身份与哈希核验；训练协议另行冻结 | 生成中，非完成阶段 |
 | [docs/progress.md](../docs/progress.md) | 唯一当前交接摘要、资源依赖、产物位置与下一动作 | 会话先读顶部；阶段完成或中途暂停均更新，详细证据链接run | 当前 |
 | [pyproject.toml](../pyproject.toml) | 包定义与依赖范围 | pip install -e .；生成可导入mirrorframe | 当前 |
 | [scripts/annotation/build_packet.py](../scripts/annotation/build_packet.py) | 合并机器候选与助手复核 | python脚本--help；工具运行→待人工审核包 | 当前 |

@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "scope": "Two predeclared unscored functional integration cases; no independent human evidence and no general accuracy or latency claim.",
+  "plan_sha256": "2ce0ab69839981743ae13c696e9fc2bc03c30b4d975c6d50fb2950c9920064e9",
+  "cached_tools_sha256": "5239f858fb7a350b23f1a4d726e2510c3d469ef09d234a55737d83ecd20ea01e",
+  "cases": [
+    {
+      "sample_id": "mq_1e052c4195866bb7f5b2_screen",
+      "run": "artifacts/runs/20261015T053958Z_pengxingchen-91_trajectory_live_initial_locate",
+      "source_commit": "2247c7382f70ef70cef19635e9d9deaab5308215",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "comparisons": {
+        "action_matches_predeclared": true,
+        "raw_turn_texts_match_replay": true,
+        "status_matches_replay": true,
+        "observations_matches_replay": true,
+        "queries_matches_replay": true,
+        "selected_owner_matches_replay": true,
+        "selected_target_matches_replay": true,
+        "view_sha256_matches_replay": true,
+        "crop_sha256_matches_replay": true,
+        "backend_calls_without_timing_match_replay": true
+      },
+      "artifact_sha256": {
+        "status.json": "8f89bf19145f064480df2a11cf0fa6725b923a3b2dac373e414a9afa70aa448b",
+        "result.json": "acca796efbc39d1b4303cfeb031ee6fdb46333ec816e5227f0537f47717357ee",
+        "config.json": "3b588a3d42fbbc11022cd994676986510be0d03583616de3913ab56b38207f95",
+        "gpu.json": "d066b820a857141f2eeb7f86f1fbe99bab58e227ded5aab99d5cd8b4deac0e3f",
+        "actual_tool.json": "4cc60b5d4529ccc3cdbedc5434f8b809bfc21311df2aefa5e234199af710ab49"
+      },
+      "actual_wall_seconds": 24.55381616577506,
+      "model_load_seconds": 25.18998280260712
+    },
+    {
+      "sample_id": "mq_005e03f64e60453a1678_body",
+      "run": "artifacts/runs/20261015T054108Z_pengxingchen-91_trajectory_live_initial_answer",
+      "source_commit": "2247c7382f70ef70cef19635e9d9deaab5308215",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "comparisons": {
+        "action_matches_predeclared": true,
+        "raw_turn_texts_match_replay": true
+      },
+      "artifact_sha256": {
+        "status.json": "6dd1a55eeacae4250edf57a30bfa0e1fe5195cb06b302b99804525b945743104",
+        "result.json": "82967f3925d614893682c353a1890efb5064672f031e33ea67d864510fb65b3f",
+        "config.json": "670088380f33e5f58bd372c8d9b59c05d200137fadee9f0d74c6f66527eebe93",
+        "gpu.json": "d066b820a857141f2eeb7f86f1fbe99bab58e227ded5aab99d5cd8b4deac0e3f"
+      },
+      "actual_wall_seconds": 1.7396036051213741,
+      "model_load_seconds": 19.73005765583366
+    }
+  ]
+}

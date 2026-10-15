@@ -1,0 +1,144 @@
+{
+  "status": "ok",
+  "observations": {
+    "target_box": [
+      130.54105615615845,
+      111.91366195678711,
+      134.96727848052979,
+      119.06767272949219
+    ],
+    "subject_box": [
+      130.35308837890625,
+      60.94065856933594,
+      170.113525390625,
+      132.04432678222656
+    ],
+    "anonymous_anchors": [
+      [
+        136.5194646269083,
+        93.71500563621521
+      ],
+      [
+        141.03288106620312,
+        93.19422681629658
+      ]
+    ]
+  },
+  "calls": [
+    {
+      "tool": "locate_owner",
+      "status": "ok",
+      "query": "person.",
+      "seconds": 5.402842538431287,
+      "candidates": [
+        {
+          "box": [
+            130.35308837890625,
+            60.94065856933594,
+            170.113525390625,
+            132.04432678222656
+          ],
+          "score": 0.806596040725708,
+          "label": "person"
+        }
+      ]
+    },
+    {
+      "tool": "locate_target",
+      "status": "ok",
+      "query": "foot.",
+      "crop_box": [
+        126,
+        53,
+        175,
+        140
+      ],
+      "seconds": 8.440743552520871,
+      "candidates": [
+        {
+          "box": [
+            4.541056156158447,
+            58.91366195678711,
+            8.967278480529785,
+            66.06767272949219
+          ],
+          "score": 0.2609682083129883,
+          "label": "foot"
+        }
+      ]
+    },
+    {
+      "tool": "pose_anchors",
+      "status": "ok",
+      "family": "hip",
+      "seconds": 0.07259056624025106,
+      "anchors": [
+        {
+          "position": [
+            136.5194646269083,
+            93.71500563621521
+          ],
+          "score": 0.7246472835540771
+        },
+        {
+          "position": [
+            141.03288106620312,
+            93.19422681629658
+          ],
+          "score": 0.7448611259460449
+        }
+      ]
+    }
+  ],
+  "is_gold": false,
+  "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+  "queries": {
+    "owner_text": "在大浪上滑行",
+    "target_text": "冲浪者的靠近板头的脚",
+    "owner_query": "person.",
+    "target_query": "foot.",
+    "direction": null,
+    "anchor_family": "hip"
+  },
+  "selected_owner": {
+    "box": [
+      130.35308837890625,
+      60.94065856933594,
+      170.113525390625,
+      132.04432678222656
+    ],
+    "score": 0.806596040725708,
+    "label": "person"
+  },
+  "selected_target": {
+    "box": [
+      130.54105615615845,
+      111.91366195678711,
+      134.96727848052979,
+      119.06767272949219
+    ],
+    "score": 0.2609682083129883,
+    "label": "foot"
+  },
+  "elapsed_seconds": 13.916866154409945,
+  "tool_calls": 3,
+  "image_sha256": "1e052c4195866bb7f5b2d8fef2f95ea596e347d83c40b36d1965d4f6bbd25dbc",
+  "evidence_verified": false,
+  "execution_mode": "actual_on_demand",
+  "view_path": "artifacts/runs/20261015T053958Z_pengxingchen-91_trajectory_live_initial_locate/tool.png",
+  "view_sha256": "633d808171c32916947223469dd852defbf774c64230474a84c92af39ad16352",
+  "crop_path": "artifacts/runs/20261015T053958Z_pengxingchen-91_trajectory_live_initial_locate/crop.png",
+  "crop_sha256": "c36a2d7e469b510b6f710934117178f9af1909ef2366c67f569694e917b02d1e",
+  "crop_metadata": {
+    "crop_box_original": [
+      124,
+      50,
+      177,
+      143
+    ],
+    "coordinate_space": "crop pixels; original-image numeric fields not supplied to crop variant"
+  },
+  "backend_load_seconds": 1.8748306883499026,
+  "render_seconds": 0.03236012440174818,
+  "dispatch_wall_seconds": 15.833408321253955
+}
