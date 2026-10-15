@@ -1,5 +1,5 @@
 {
-  "status": "holding",
+  "status": "terminated",
   "host": "pengxingchen-91",
   "pid": 655778,
   "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
@@ -15,5 +15,18 @@
   "observed_gpu_memory_mib": 512,
   "proc_start_ticks": "699813326",
   "previous_identity": "gpu_hold_20261015T061336Z_terminated.json",
-  "handoff": "Keep resident during same-GPU job; verify actual UUID and process identity. Poll residency session during long computation to verify its lifetime. Not an exclusive reservation."
+  "handoff": "GPU retention cancelled by user. Do not restart holder. Old run status is stale; actual process and session termination verified.",
+  "exit_code": 137,
+  "termination_time_utc": null,
+  "termination_cause": "unknown",
+  "verified_utc": "2026-10-15T15:05:42Z",
+  "retention_requested": false,
+  "release_request": "User requested release; process already absent, no signal sent.",
+  "verification": {
+    "host": "pengxingchen-91",
+    "pid_absent": true,
+    "exec_session_exit_code": 137,
+    "recorded_nvidia_smi_pid_absent": true,
+    "other_gpu_processes_untouched": true
+  }
 }
