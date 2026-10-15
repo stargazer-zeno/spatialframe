@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **训练集C0反事实采集已启动：** 主机pengxingchen-91，源码56819e8及run/source_snapshot，run `artifacts/runs/20261015T043948Z_pengxingchen-91_trajectory_teacher_C0_5e1f2e43`，Python617925／Conda617849，会话2933，日志/tmp/spatialframe-trajectory-teacher-C0.log；运行前GPU核查后仅使用GPU0（UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2）。CPU工具run继续存活，已完成29/640题（23 ok／6 unavailable），详见各run/status.json；两个作业均无resume，不重复启动。此时teacher处于模型初始化，未声称已有完整C0结果。下一次续接先核查这两个实际进程与记录，再开发训练／对照入口；ST需要工具完整输出。
+
 - **第二阶段轨迹接口与反事实协议已实现：** trajectory_dialogue提供严格动作解析、仅真实观察白名单、train-only动作teacher及多轮assistant-only loss；每题监督决策和工具后最终状态／答案两条，后者历史中的强制调用不计loss。工具可用且ST纠正C0错误才标locate，其余标接受的直接答案；这是机器辅助train动作，不是人工动作证据。真实processor三种对话掩码检查通过（mask_check.json），首次字符串消息兼容问题已修复；全套103测试通过（dialogue_tests.log）。teacher_protocol.json冻结640道main train的C0／ST回答采集，复用已保存adapter、同原输入提示和256输出上限；ST等待工具完整完成，C0可独立启动。尚未训练策略或进行新dev评价。
 
 - **第二阶段真实工具采集运行中：** 冻结准备协议与无答案640题输入在artifacts/trajectory_sft_v1；启动源码6779c0a及run完整source_snapshot，run `artifacts/runs/20261015T043401Z_pengxingchen-91_trajectory_tools_e8186fea`。主机pengxingchen-91，Python615439／wrapper615431，命令 `conda run --no-capture-output -n spatialframe python -m mirrorframe.trajectory_tools run`，会话96483，日志/tmp/spatialframe-trajectory-tools.log；已核实进程存活且首条真实工具结果ok，CPU执行，无GPU等待。准备阶段全套100项测试通过（preparation_tests.log，11.692秒）；数据／图片／后端依赖和工具权重元数据核查通过。不可重复启动或把running当完成；下次先查本run进程和status。此准备协议不冻结尚未实现的训练／推理模块。下一步构造仅train的真实反事实动作标签、assistant-only多轮loss并warm-start已有adapter，再做同预算对照；训练及dev评价仍未执行。
