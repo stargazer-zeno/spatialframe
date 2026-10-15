@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **ST teacher完成、训练监督已冻结并通过独立核验：** run 20261015T065405Z_pengxingchen-91_trajectory_teacher_ST_226a95a4共640条、0格式失败，会话99948 exit0，Python657878已退出；raw SHA897606810a6cf7b1ccf1a74bbe95bc306b224c7389e75cd7f3756f40670a724b，实际源码e51b37e及完整快照／提示／图像核验通过。training_protocol.json在59a55b4源码下冻结；policy和control各1280监督回合、640道main train题，独立检查顺序／目标／train-only通过；policy决策45 locate／595 answer，机器辅助证据仍为false。GPU0驻留655778／75789继续存活。下一步policy/control smoke及独立权重更新核验，然后各自从原adapter正式训练；训练、后续校准／dev、在线交付均未完成。
+
 - **ST主训练集回答采集已启动：** 完整工具验收提交e51b37e后，实际推理源码e51b37e6d086dba222b44ead8ef767b5c7b1d9b7及run/source_snapshot；run 20261015T065405Z_pengxingchen-91_trajectory_teacher_ST_226a95a4，主机pengxingchen-91，Python657878／Conda657869，会话99948，日志/tmp/spatialframe-trajectory-teacher-ST.log，命令／输入SHA／GPU见teacher_ST_launch.json。运行前核查GPU0并确认实际配置UUID仍GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2；驻留655778／会话75789继续共存，未主动释放。当前ST处于启动／加载，不能认定完成或重启。下一步待640回答完整结束后执行check_trajectory_teacher.py ST，随后trajectory_training prepare、policy/control训练前独立核验、smoke及正式训练；不使用部分ST回答，第二阶段仍未完成。
 
 - **主训练集真实工具采集完整通过验收：** run 20261015T043401Z_pengxingchen-91_trajectory_tools_e8186fea的640条全部结束，Python615439退出、会话96483 exit0；464 ok／176 unavailable，1690次实际底层调用，总记录工具时间8237.0243秒。完整输入顺序／覆盖、失败原图回退、实际调用与观察一致性、所有原图／叠图／裁剪哈希及完整源码快照核验通过，紧凑原始记录与audit在tools_verified/。tools.jsonl SHA426573db043d831ac031993e9f958d22474632f17ea76ec1b18857506527dd2c；实际采集源码6779c0a及run/source_snapshot。全部失败记录保留，不把自动几何验证标为人工证据。下一步同GPU0运行完整640题ST teacher并独立核验，再冻结训练监督与执行policy/control smoke和正式训练；GPU驻留当前655778／会话75789，训练尚未开始。

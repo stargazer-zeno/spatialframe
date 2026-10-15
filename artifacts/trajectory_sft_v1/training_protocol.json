@@ -1,0 +1,72 @@
+{
+  "name": "trajectory_sft_v1_training",
+  "created_utc": "2026-10-15T07:47:08Z",
+  "source_commit": "59a55b410a5a37f8336b2c74adb910ef38c72356",
+  "source_sha256": {
+    "trajectory_training": "5dabeb7342961924f17298b74579e5d4b50618a6b2c9ecc1f599067742c7c057",
+    "trajectory_dialogue": "65d5b656b8e482fc3980c61e2b9a611a48eab5c47d489a5c763156bad37e2da9",
+    "trajectory_policy": "5a4e2e32f59d297424f035f4abd255e7e3b641a6a0c2846728e927e81238848a",
+    "assisted_sft": "731a62cf23bf80afb2e1f4f8bb6b2330bbae5fc944a2f953486a85f8709ed0ab",
+    "input_variants": "cb14c69bb7f4525953d81a343e2103836a8d5e26ade17addbcd8945e1951c80c",
+    "model": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+    "io": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+    "provenance": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb"
+  },
+  "train_sha256": {
+    "artifacts/trajectory_sft_v1/train_policy.jsonl": "88d8e785a53042e5294f819e64e34802a100452df88bdb8cdf8fc3b0a87534c0",
+    "artifacts/trajectory_sft_v1/train_control.jsonl": "a89409e15c00a14594230949399a7f42300dcef3976fed2544a966449aea9feb"
+  },
+  "tools": {
+    "path": "artifacts/runs/20261015T043401Z_pengxingchen-91_trajectory_tools_e8186fea/tools.jsonl",
+    "sha256": "426573db043d831ac031993e9f958d22474632f17ea76ec1b18857506527dd2c"
+  },
+  "teachers": {
+    "C0": {
+      "path": "artifacts/runs/20261015T043948Z_pengxingchen-91_trajectory_teacher_C0_5e1f2e43/raw.jsonl",
+      "sha256": "0a07d4b86e28a3a43f589215cfd13685b6b6808de5d48a2013b692564f042fc2"
+    },
+    "ST": {
+      "path": "artifacts/runs/20261015T065405Z_pengxingchen-91_trajectory_teacher_ST_226a95a4/raw.jsonl",
+      "sha256": "897606810a6cf7b1ccf1a74bbe95bc306b224c7389e75cd7f3756f40670a724b"
+    }
+  },
+  "actions": {
+    "answer": 595,
+    "locate": 45
+  },
+  "teacher_protocol_sha256": "2c7b63dd132995c134a36800a19e609c3746d1bace0972c71e35fd8ee1c6ccc8",
+  "model": "/root/nas/model/Qwen3.5-4B",
+  "initial_adapter": "artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter",
+  "initial_adapter_sha256": {
+    "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+    "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+    "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+    "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+    "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+  },
+  "parent_protocol_sha256": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+  "seed": 20260920,
+  "epochs": 1,
+  "micro_batch": 1,
+  "gradient_accumulation": 8,
+  "optimizer_steps": 160,
+  "learning_rate": 5e-05,
+  "warmup_steps": 8,
+  "weight_decay": 0.01,
+  "clip_norm": 1.0,
+  "max_pixels_per_image": 262144,
+  "max_images_per_example": 2,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "vision_frozen": true,
+  "variants": [
+    "policy",
+    "control"
+  ],
+  "evidence_verified": false,
+  "resume_supported": false,
+  "control": "Same initial adapter,640train questions,1280 assistant turns,160optimizer steps,optimizer/hyperparameters and image upper bounds; control repeats original-image answer/state SFT. Actual supervised/input/visual tokens and GPU time differ and must be reported.",
+  "smoke": "First8shuffled turns,1optimizer step,disposable adapter. Full variants always warm-start original saved adapter, never smoke."
+}
