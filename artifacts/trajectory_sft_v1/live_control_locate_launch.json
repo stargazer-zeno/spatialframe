@@ -1,0 +1,31 @@
+{
+  "variant": "control",
+  "action": "locate",
+  "sample_id": "mq_9c44189db2676c29c303_screen",
+  "run": "artifacts/runs/20261015T112429Z_pengxingchen-91_trajectory_live_control_locate",
+  "host": "pengxingchen-91",
+  "launcher_pid": 728846,
+  "command": [
+    "conda",
+    "run",
+    "--no-capture-output",
+    "-n",
+    "spatialframe",
+    "python",
+    "-m",
+    "mirrorframe.trajectory_live",
+    "--variant",
+    "control",
+    "--image",
+    "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1654.jpg",
+    "--question",
+    "穿浅紫色表演裙的花滑运动员的向上抬起的腿中心位于该人物双髋中点的画面左侧还是画面右侧？",
+    "--out",
+    "artifacts/runs/20261015T112429Z_pengxingchen-91_trajectory_live_control_locate"
+  ],
+  "log": "/tmp/spatialframe-trajectory-live-control-locate.log",
+  "source_commit": "39973aa0c0658a7bbc0dd31362a65060ff7935e5",
+  "expected_gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+  "status": "complete",
+  "exit_code": 0
+}

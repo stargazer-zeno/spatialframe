@@ -1,0 +1,31 @@
+{
+  "variant": "policy",
+  "action": "answer",
+  "sample_id": "mq_005e03f64e60453a1678_body",
+  "run": "artifacts/runs/20261015T112315Z_pengxingchen-91_trajectory_live_policy_answer",
+  "host": "pengxingchen-91",
+  "launcher_pid": 728241,
+  "command": [
+    "conda",
+    "run",
+    "--no-capture-output",
+    "-n",
+    "spatialframe",
+    "python",
+    "-m",
+    "mirrorframe.trajectory_live",
+    "--variant",
+    "policy",
+    "--image",
+    "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1195.jpg",
+    "--question",
+    "穿黄黑比赛服向前俯身的运动员的向后抬起的腿属于其自身的左侧还是右侧？",
+    "--out",
+    "artifacts/runs/20261015T112315Z_pengxingchen-91_trajectory_live_policy_answer"
+  ],
+  "log": "/tmp/spatialframe-trajectory-live-policy-answer.log",
+  "source_commit": "39973aa0c0658a7bbc0dd31362a65060ff7935e5",
+  "expected_gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+  "status": "complete",
+  "exit_code": 0
+}

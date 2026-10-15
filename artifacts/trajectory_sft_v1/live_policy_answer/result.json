@@ -1,0 +1,50 @@
+{
+  "semantic_answer": "right",
+  "reason": null,
+  "action": {
+    "action": "answer",
+    "semantic_answer": "right"
+  },
+  "turns": [
+    {
+      "kind": "decision",
+      "history": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "image",
+              "image": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb1195.jpg"
+            },
+            {
+              "type": "text",
+              "text": "Answer the current question using the image, or request the automatic locator. The locator detects a target and its owner and anonymous shoulder/hip anchors; it can fail or select the wrong target and does not determine anatomical side. Use it only when useful. You may call it at most once. Return only JSON: {\"action\":\"locate\"} or {\"action\":\"answer\",\"semantic_answer\":\"left\"} (semantic_answer may be left, right or unknown). Do not use Markdown. Body side means anatomical identity, not screen position.\nQuestion: 穿黄黑比赛服向前俯身的运动员的向后抬起的腿属于其自身的左侧还是右侧？"
+            }
+          ]
+        }
+      ],
+      "raw": {
+        "text": "{\"action\":\"answer\",\"semantic_answer\":\"right\"}\n",
+        "input_tokens": 209,
+        "generated_tokens": 13,
+        "elapsed_seconds": 1.5500282850116491,
+        "generation_seconds": 1.4621954569593072,
+        "peak_gpu_bytes": 9194724352,
+        "visual_tokens": 64
+      }
+    }
+  ],
+  "tool_invocations": 0,
+  "tool_status": "not_called",
+  "tool_calls": 0,
+  "tool_seconds": 0,
+  "generated_tokens": 13,
+  "input_tokens": 209,
+  "visual_tokens": 64,
+  "answer_seconds": 1.5500282850116491,
+  "actual_wall_seconds": 1.5506568849086761,
+  "model_load_seconds": 25.241104352287948,
+  "actual_locator_invocations": 0,
+  "execution_mode": "actual_on_demand",
+  "evidence_verified": false
+}

@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "scope": "Three predeclared unscored integration cases. No independent human evidence, no general accuracy/latency claim; policy had no calibration locate cases, so learned policy locate path is not demonstrated.",
+  "cached_tools_sha256": "5239f858fb7a350b23f1a4d726e2510c3d469ef09d234a55737d83ecd20ea01e",
+  "cases": [
+    {
+      "variant": "policy",
+      "sample_id": "mq_005e03f64e60453a1678_body",
+      "run": "artifacts/runs/20261015T112315Z_pengxingchen-91_trajectory_live_policy_answer",
+      "source_commit": "39973aa0c0658a7bbc0dd31362a65060ff7935e5",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "plan_sha256": "8b2aeb3bcb15b9782f4fcf0c0ac6a0224d19be8e0e94c1309a8fc90ee74ea872",
+      "comparisons": {
+        "action_matches_predeclared": true,
+        "raw_turn_texts_match_replay": true,
+        "strict_answer_matches_replay": true,
+        "source_snapshot_verified": true,
+        "input_identity_verified": true
+      },
+      "artifact_sha256": {
+        "status.json": "b50ce28e9ff357c9357e2c0553809e828c8b41de47419319ca70eb948d11f309",
+        "result.json": "ee267a847f35ea63b5be1926e33339a743f920a2c025da7b2e0de434b1f96e80",
+        "config.json": "d0c77bcc5af8b8d9990eb9f7c98335b0b6e5a5896f59e1fda6fb9d95e2a4f463",
+        "gpu.json": "f760711d683bda6919561c9f8227fca2cf561e0e4394caffd5a4e25dfce7bf09"
+      },
+      "actual_wall_seconds": 1.5506568849086761,
+      "model_load_seconds": 25.241104352287948
+    },
+    {
+      "variant": "control",
+      "sample_id": "mq_9c44189db2676c29c303_screen",
+      "run": "artifacts/runs/20261015T112429Z_pengxingchen-91_trajectory_live_control_locate",
+      "source_commit": "39973aa0c0658a7bbc0dd31362a65060ff7935e5",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "plan_sha256": "29f6999d612b558380352e083d6ca96b1bd64de482fe42043a00822bcfdf7bc6",
+      "comparisons": {
+        "action_matches_predeclared": true,
+        "raw_turn_texts_match_replay": true,
+        "strict_answer_matches_replay": true,
+        "source_snapshot_verified": true,
+        "input_identity_verified": true,
+        "actual_tool_observations_and_calls_match_replay": true,
+        "actual_render_hashes_match_replay": true
+      },
+      "artifact_sha256": {
+        "status.json": "8137016b76cf593361e5b147e241bc83ec700ecccaf58528e5463da17293e19e",
+        "result.json": "e3589c19d8c12ac70691c8f3b88138ebbc8dd282b1b25ebbb427027c50801939",
+        "config.json": "890f62b85c07ab62dec5503a6dd93fbe32e2edd53b427d103ba7f098148d24d1",
+        "gpu.json": "3077860b1e5f9caf6ba4c841a2f463e2d50b5a60468cba7da62cb65a621945c0",
+        "actual_tool.json": "c1e36f39a3dfa23f3cca940cc1737d29b1cf09423985ed79000bd1be4d266b27"
+      },
+      "actual_wall_seconds": 19.676063206978142,
+      "model_load_seconds": 19.53589689079672
+    },
+    {
+      "variant": "control",
+      "sample_id": "mq_005e03f64e60453a1678_body",
+      "run": "artifacts/runs/20261015T112520Z_pengxingchen-91_trajectory_live_control_answer",
+      "source_commit": "39973aa0c0658a7bbc0dd31362a65060ff7935e5",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "plan_sha256": "29f6999d612b558380352e083d6ca96b1bd64de482fe42043a00822bcfdf7bc6",
+      "comparisons": {
+        "action_matches_predeclared": true,
+        "raw_turn_texts_match_replay": true,
+        "strict_answer_matches_replay": true,
+        "source_snapshot_verified": true,
+        "input_identity_verified": true
+      },
+      "artifact_sha256": {
+        "status.json": "56e0d2732e3c32fd4cccd18ae1dae86fe80ab2a0a94f32254cd615d3857b55c9",
+        "result.json": "8259b7c21a936bc3ef0d8cf54a28c3f18fe820d3178683443c96a192e53c5d6d",
+        "config.json": "f3d703cd98210634ec5840026f5afe639bac2623a7f7620e7696ac0afbdeb8ed",
+        "gpu.json": "91cadbe488bf7589642eda6b2268d9beb9d7aea0526c58b16f462fa571d9b488"
+      },
+      "actual_wall_seconds": 1.5306251011788845,
+      "model_load_seconds": 18.287132772617042
+    }
+  ],
+  "evidence_verified": false
+}

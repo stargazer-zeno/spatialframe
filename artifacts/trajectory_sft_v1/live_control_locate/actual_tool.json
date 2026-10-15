@@ -1,0 +1,194 @@
+{
+  "status": "ok",
+  "observations": {
+    "target_box": [
+      63.603981018066406,
+      108.71590423583984,
+      110.42031860351562,
+      214.42333984375
+    ],
+    "subject_box": [
+      24.121788024902344,
+      9.026227951049805,
+      216.97528076171875,
+      214.007568359375
+    ],
+    "anonymous_anchors": [
+      [
+        77.23183192312717,
+        101.4724454085032
+      ],
+      [
+        96.0651808232069,
+        114.65578963855901
+      ]
+    ]
+  },
+  "calls": [
+    {
+      "tool": "locate_owner",
+      "status": "ok",
+      "query": "person.",
+      "seconds": 4.862840410321951,
+      "candidates": [
+        {
+          "box": [
+            24.121788024902344,
+            9.026227951049805,
+            216.97528076171875,
+            214.007568359375
+          ],
+          "score": 0.7828304767608643,
+          "label": "person"
+        }
+      ]
+    },
+    {
+      "tool": "locate_target",
+      "status": "ok",
+      "query": "raised leg.",
+      "crop_box": [
+        4,
+        0,
+        224,
+        224
+      ],
+      "seconds": 5.026124792173505,
+      "candidates": [
+        {
+          "box": [
+            59.603981018066406,
+            108.71590423583984,
+            106.42031860351562,
+            214.42333984375
+          ],
+          "score": 0.41808679699897766,
+          "label": "leg"
+        },
+        {
+          "box": [
+            23.735551834106445,
+            28.78912353515625,
+            78.11917877197266,
+            116.06489562988281
+          ],
+          "score": 0.3426629602909088,
+          "label": "leg"
+        },
+        {
+          "box": [
+            19.046401977539062,
+            9.286380767822266,
+            78.09815979003906,
+            116.11754608154297
+          ],
+          "score": 0.32103604078292847,
+          "label": "leg"
+        },
+        {
+          "box": [
+            134.0513458251953,
+            36.267799377441406,
+            212.815673828125,
+            63.39019012451172
+          ],
+          "score": 0.31729933619499207,
+          "label": "leg"
+        },
+        {
+          "box": [
+            19.04745101928711,
+            9.21824836730957,
+            212.47341918945312,
+            215.1803436279297
+          ],
+          "score": 0.2567536532878876,
+          "label": "leg"
+        },
+        {
+          "box": [
+            31.935165405273438,
+            41.071189880371094,
+            77.66239929199219,
+            115.85023498535156
+          ],
+          "score": 0.2671400308609009,
+          "label": "leg"
+        }
+      ]
+    },
+    {
+      "tool": "pose_anchors",
+      "status": "ok",
+      "family": "hip",
+      "seconds": 0.09693348780274391,
+      "anchors": [
+        {
+          "position": [
+            77.23183192312717,
+            101.4724454085032
+          ],
+          "score": 0.8421236276626587
+        },
+        {
+          "position": [
+            96.0651808232069,
+            114.65578963855901
+          ],
+          "score": 0.8611749410629272
+        }
+      ]
+    }
+  ],
+  "is_gold": false,
+  "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+  "queries": {
+    "owner_text": "穿浅紫色表演裙的花滑运动员",
+    "target_text": "向上抬起的腿",
+    "owner_query": "person.",
+    "target_query": "raised leg.",
+    "direction": null,
+    "anchor_family": "hip"
+  },
+  "selected_owner": {
+    "box": [
+      24.121788024902344,
+      9.026227951049805,
+      216.97528076171875,
+      214.007568359375
+    ],
+    "score": 0.7828304767608643,
+    "label": "person"
+  },
+  "selected_target": {
+    "box": [
+      63.603981018066406,
+      108.71590423583984,
+      110.42031860351562,
+      214.42333984375
+    ],
+    "score": 0.41808679699897766,
+    "label": "leg"
+  },
+  "elapsed_seconds": 9.986603908240795,
+  "tool_calls": 3,
+  "image_sha256": "9c44189db2676c29c30392d06ecc293a60b0641bc6494ae07b8440409eebfc77",
+  "evidence_verified": false,
+  "execution_mode": "actual_on_demand",
+  "view_path": "artifacts/runs/20261015T112429Z_pengxingchen-91_trajectory_live_control_locate/tool.png",
+  "view_sha256": "815a678f650083d0c1db8295f7b0c0a46fac764c28af00732f16bdcc9b2e8b8f",
+  "crop_path": "artifacts/runs/20261015T112429Z_pengxingchen-91_trajectory_live_control_locate/crop.png",
+  "crop_sha256": "815a678f650083d0c1db8295f7b0c0a46fac764c28af00732f16bdcc9b2e8b8f",
+  "crop_metadata": {
+    "crop_box_original": [
+      0,
+      0,
+      224,
+      224
+    ],
+    "coordinate_space": "crop pixels; original-image numeric fields not supplied to crop variant"
+  },
+  "backend_load_seconds": 4.012602327391505,
+  "render_seconds": 0.052529764361679554,
+  "dispatch_wall_seconds": 14.062543163076043
+}
