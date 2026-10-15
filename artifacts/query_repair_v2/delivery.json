@@ -16,7 +16,8 @@
     "full_tests_145_passed": true,
     "640_traces_recomputed_exactly": true,
     "backend_flow_ast_identical_except_query_preflight": true,
-    "captured_output_format": "Conda-added trailing empty lines trimmed from CLI output and test log; test content unchanged"
+    "captured_output_format": "Conda-added trailing empty lines trimmed from CLI output and test log; test content unchanged",
+    "intervening_gpu_handoff_preserved": true
   },
   "tests": {
     "command": "conda run -n spatialframe python -m unittest discover -s tests -v",
@@ -25,7 +26,7 @@
   },
   "processes": "CPU audit, render, source inventory and unittest processes exited; no inference/GPU waiter started",
   "files": {
-    "docs/progress.md": "bee1a10ebe44a66de5827d00405efec8975588b00c4258978886edfbfa4c5c94",
+    "docs/progress.md": "50b452142db145439779cc84ac518a3f5960da8dc085f570db4b82e8f20d890c",
     "docs/implementation_plan.md": "7e9b514043bf60fc97ca7e0b561ac0d85e025ee890720e1053967e192860e484",
     "docs/experiment_protocol.md": "0d95405c398ad83bb47551c9919c01963a64b405adc4bf9f04b2cd006fdad0a7",
     "docs/file_index.md": "0153e516d22c30e80fb3fa6f0d053c48588a1c3cc8bd4d9720ddbff32333bc16",
@@ -47,5 +48,12 @@
     "artifacts/query_repair_v2/cpu/cpu_manifest.json": "1af4cc7400d5abe477c45bcd9e6da9ee557c2e812c316acd48e1957fd3c532c1",
     "artifacts/query_repair_v2/sources/inventory.json": "ff69d73dee2c84752b91aa17474f5ab9d71299c9bd33a24a35c7908ec0333cff",
     "artifacts/query_repair_v2/sources/visual_triage.json": "6ba0e41962652615ad96ffc9c3501a64e6626a87b32be75bdab20c648a55f39a"
+  },
+  "intervening_commit": {
+    "sha": "bdca9de3ce5bf092348bd0623be5879cd4ea8c00",
+    "subject": "Record GPU holder exit and cancel retention at user request",
+    "relationship": "actual parent of implementation delivery; initial inspected code baseline remains 3a3d2ab",
+    "preservation": "all changes retained; gpu_hold.json unchanged by this stage; progress/file_index additions retained",
+    "scope": "GPU holder metadata and documentation only; no model input/tool source change"
   }
 }
