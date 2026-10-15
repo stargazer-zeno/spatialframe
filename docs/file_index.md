@@ -29,6 +29,10 @@
 | [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
 | [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | NAS／GitHub接管、固定模型迁移限制、资源策略与统一交接指南 | 先选存储场景；两种可复用提示词→继续一个已授权阶段、检查并同步 | 当前 |
 | [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |
+| [src/mirrorframe/trajectory_dialogue.py](../src/mirrorframe/trajectory_dialogue.py) | 学习动作的严格JSON、工具观察白名单和assistant-only多轮loss | 由后续训练／推理调用；当前题与真实观察→对话，train-only反事实→监督目标；PIL像素代替文件路径 | 当前，训练未执行 |
+| [src/mirrorframe/trajectory_teacher.py](../src/mirrorframe/trajectory_teacher.py) | 主训练集C0／ST反事实回答采集 | python -m mirrorframe.trajectory_teacher prepare/C0/ST；已有SFT adapter和640题→独立完整raw run；ST需完整真实工具结果 | 当前 |
+| [tests/test_trajectory_dialogue.py](../tests/test_trajectory_dialogue.py) | 动作标签来源、严格解析、工具失败和白名单测试 | unittest；合成train/dev／工具输出→防泄漏及严格动作验证 | 当前 |
+| [scripts/check_trajectory_mask.py](../scripts/check_trajectory_mask.py) | 真实处理器的多轮loss掩码检查 | --out NEW_JSON；本地processor和合成工具消息→逐token监督与图像数量核验，不运行模型 | 当前 |
 | [src/mirrorframe/trajectory_tools.py](../src/mirrorframe/trajectory_tools.py) | 主训练集真实工具轨迹准备，防止校准／dev混入 | python -m mirrorframe.trajectory_tools prepare/run/verify；640道train图像和当前问题→冻结输入、真实CPU工具记录及叠图 | 当前 |
 | [tests/test_trajectory_tools.py](../tests/test_trajectory_tools.py) | 轨迹准备划分与来源隔离测试 | unittest；合成污染输入→排除备用／dev并拒绝重复ID和跨集来源 | 当前 |
 | [artifacts/trajectory_sft_v1/](../artifacts/trajectory_sft_v1/) | 第二阶段准备协议、无答案train输入与执行索引 | trajectory_tools生成；完整工具run及图片在NAS artifacts/runs，紧凑协议／索引随Git；训练协议另行冻结 | 生成中，非完成阶段 |

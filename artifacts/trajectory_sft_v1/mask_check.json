@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "synthetic_processor_test_only": true,
+  "cases": [
+    {
+      "case": "decision",
+      "prefix_tokens": 211,
+      "supervised_tokens": 7,
+      "images": 1,
+      "decoded_target": "{\"action\":\"locate\"}",
+      "total_tokens": 218,
+      "visual_tokens": 64
+    },
+    {
+      "case": "tool_success",
+      "prefix_tokens": 503,
+      "supervised_tokens": 8,
+      "images": 2,
+      "decoded_target": "{\"semantic_answer\":\"left\"}",
+      "total_tokens": 511,
+      "visual_tokens": 128
+    },
+    {
+      "case": "tool_failure",
+      "prefix_tokens": 386,
+      "supervised_tokens": 8,
+      "images": 1,
+      "decoded_target": "{\"semantic_answer\":\"unknown\"}",
+      "total_tokens": 394,
+      "visual_tokens": 64
+    }
+  ],
+  "template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+  "dialogue_source_sha256": "65d5b656b8e482fc3980c61e2b9a611a48eab5c47d489a5c763156bad37e2da9"
+}

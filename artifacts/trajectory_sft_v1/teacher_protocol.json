@@ -1,0 +1,32 @@
+{
+  "name": "trajectory_sft_v1_counterfactual_teacher",
+  "created_utc": "2026-10-15T04:39:10Z",
+  "source_commit": "b73de0074bbd057163135e1c0683b42780429dc8",
+  "runner_sha256": "c00e0b89bc539d1681117e555490d6748e58bfaf2face681e91bbc7fdb463095",
+  "parent_protocol_sha256": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+  "input_sha256": "0d7e016e4ba78d4fb1fb627924b0c2dfc96db6735454e79c4045965ce9e6dc3e",
+  "tool_protocol_sha256": "077ae31db1bc8b9de9ae12bf3a14ef714fb08c8626b9da9753e231dbd2e88e6b",
+  "model": "/root/nas/model/Qwen3.5-4B",
+  "adapter": "artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter",
+  "adapter_sha256": {
+    "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+    "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+    "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+    "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+    "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+  },
+  "seed": 20260920,
+  "max_pixels": 262144,
+  "max_new_tokens": 256,
+  "groups": [
+    "C0",
+    "ST"
+  ],
+  "questions": 640,
+  "resume_supported": false,
+  "evidence_verified": false,
+  "action_rule": "Main train only: locate iff actual tool status ok AND ST strictly correct AND C0 incorrect; otherwise answer accepted train target. No dev/reserve action labels.",
+  "supervision": "640 decision turns plus640 observed-tool final state/answer turns. Earlier forced call in final-turn history is masked; natural failures retained. Machine-assisted counterfactual labels, not human action evidence."
+}
