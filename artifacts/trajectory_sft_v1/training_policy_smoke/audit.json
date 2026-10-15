@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "supervision": {
+    "examples": 1280,
+    "unique_questions": 640,
+    "tasks": {
+      "tool_answer": 640,
+      "decision": 640
+    },
+    "actions": {
+      "answer": 595,
+      "locate": 45
+    },
+    "order_and_targets_verified": true,
+    "train_only_verified": true
+  },
+  "micro_steps": 8,
+  "optimizer_steps": 1,
+  "supervised_tokens": 328,
+  "actual_parameter_l1_change": 22.68607521057129,
+  "actual_adapter_changed": true,
+  "source_snapshot_verified": true,
+  "adapter_sha256": {
+    "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+    "adapter/adapter_config.json": "8f22a39db940ba21f75f67b61958cdff31be8bc32aa158391336e935e715cb78",
+    "adapter/adapter_model.safetensors": "10edf1ceabfbad8381b79dc3f63c1d1c4b930ce03aab7c8319663363e493179e",
+    "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+    "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+  },
+  "steps_sha256": "20cf75c2a23aca2f16650a70f58e5c6e9e9def510e7fdd56785b776237273a24",
+  "checker_sha256": "76b97196899cefe66a97da247d63592f76d8a8052ae186a3b1a637ba4ce0f290",
+  "evidence_verified": false,
+  "scope": "Train-target/order/token/weight audit; no claim of evaluation accuracy."
+}

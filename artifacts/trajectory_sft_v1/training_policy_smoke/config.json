@@ -1,0 +1,169 @@
+{
+  "path": "artifacts/runs/20261015T074844Z_pengxingchen-91_trajectory_sft_policy_smoke_9cda8282",
+  "pid": 673942,
+  "variant": "policy",
+  "smoke": true,
+  "protocol_sha256": "2561996dd381582a21e012ea7b946b98b36e08f780535bce10891dd2247326ab",
+  "protocol": {
+    "name": "trajectory_sft_v1_training",
+    "created_utc": "2026-10-15T07:47:08Z",
+    "source_commit": "59a55b410a5a37f8336b2c74adb910ef38c72356",
+    "source_sha256": {
+      "trajectory_training": "5dabeb7342961924f17298b74579e5d4b50618a6b2c9ecc1f599067742c7c057",
+      "trajectory_dialogue": "65d5b656b8e482fc3980c61e2b9a611a48eab5c47d489a5c763156bad37e2da9",
+      "trajectory_policy": "5a4e2e32f59d297424f035f4abd255e7e3b641a6a0c2846728e927e81238848a",
+      "assisted_sft": "731a62cf23bf80afb2e1f4f8bb6b2330bbae5fc944a2f953486a85f8709ed0ab",
+      "input_variants": "cb14c69bb7f4525953d81a343e2103836a8d5e26ade17addbcd8945e1951c80c",
+      "model": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+      "io": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+      "provenance": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb"
+    },
+    "train_sha256": {
+      "artifacts/trajectory_sft_v1/train_policy.jsonl": "88d8e785a53042e5294f819e64e34802a100452df88bdb8cdf8fc3b0a87534c0",
+      "artifacts/trajectory_sft_v1/train_control.jsonl": "a89409e15c00a14594230949399a7f42300dcef3976fed2544a966449aea9feb"
+    },
+    "tools": {
+      "path": "artifacts/runs/20261015T043401Z_pengxingchen-91_trajectory_tools_e8186fea/tools.jsonl",
+      "sha256": "426573db043d831ac031993e9f958d22474632f17ea76ec1b18857506527dd2c"
+    },
+    "teachers": {
+      "C0": {
+        "path": "artifacts/runs/20261015T043948Z_pengxingchen-91_trajectory_teacher_C0_5e1f2e43/raw.jsonl",
+        "sha256": "0a07d4b86e28a3a43f589215cfd13685b6b6808de5d48a2013b692564f042fc2"
+      },
+      "ST": {
+        "path": "artifacts/runs/20261015T065405Z_pengxingchen-91_trajectory_teacher_ST_226a95a4/raw.jsonl",
+        "sha256": "897606810a6cf7b1ccf1a74bbe95bc306b224c7389e75cd7f3756f40670a724b"
+      }
+    },
+    "actions": {
+      "answer": 595,
+      "locate": 45
+    },
+    "teacher_protocol_sha256": "2c7b63dd132995c134a36800a19e609c3746d1bace0972c71e35fd8ee1c6ccc8",
+    "model": "/root/nas/model/Qwen3.5-4B",
+    "initial_adapter": "artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter",
+    "initial_adapter_sha256": {
+      "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+      "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+      "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+      "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+      "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    },
+    "parent_protocol_sha256": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+    "seed": 20260920,
+    "epochs": 1,
+    "micro_batch": 1,
+    "gradient_accumulation": 8,
+    "optimizer_steps": 160,
+    "learning_rate": 5e-05,
+    "warmup_steps": 8,
+    "weight_decay": 0.01,
+    "clip_norm": 1.0,
+    "max_pixels_per_image": 262144,
+    "max_images_per_example": 2,
+    "lora_rank": 8,
+    "lora_alpha": 16,
+    "vision_frozen": true,
+    "variants": [
+      "policy",
+      "control"
+    ],
+    "evidence_verified": false,
+    "resume_supported": false,
+    "control": "Same initial adapter,640train questions,1280 assistant turns,160optimizer steps,optimizer/hyperparameters and image upper bounds; control repeats original-image answer/state SFT. Actual supervised/input/visual tokens and GPU time differ and must be reported.",
+    "smoke": "First8shuffled turns,1optimizer step,disposable adapter. Full variants always warm-start original saved adapter, never smoke."
+  },
+  "provenance": {
+    "python": "3.10.21",
+    "packages": {
+      "torch": "2.5.1+cu121",
+      "torchvision": "0.20.1+cu121",
+      "transformers": "5.6.0.dev0",
+      "Pillow": "12.2.0",
+      "peft": "0.18.1",
+      "accelerate": "1.13.0",
+      "huggingface-hub": "1.10.1",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.7.0",
+      "qwen-vl-utils": "0.0.14"
+    },
+    "created_utc": "2026-10-15T07:48:44Z",
+    "cuda_visible_devices": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+    "model_metadata_sha256": {
+      "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+    },
+    "weight_files": [
+      {
+        "name": "model.safetensors-00001-of-00002.safetensors",
+        "bytes": 5329398688,
+        "mtime_ns": 1791087615592432500
+      },
+      {
+        "name": "model.safetensors-00002-of-00002.safetensors",
+        "bytes": 3990429408,
+        "mtime_ns": 1791087186472816900
+      }
+    ],
+    "source_sha256": {
+      "__init__.py": "90a2aeacd26de016f384e16c73cbd71c79df06a97da051799c30bcd2cd81769a",
+      "adjudication.py": "bc821a84063c8d1ff732d555f7eb0a17bfd9424dc3d940ba7cd5323f6a8a6fe6",
+      "agent.py": "14a60034a4ca69e468d1e4c32788e2da48b9f508275e9986311893f1f6cc8220",
+      "annotation_sampling.py": "ca0be9facc4c3253949fea5a8880369cb276eb3aecd691206f9a39814e2f118d",
+      "annotation_ui.py": "617d2946f30db40c6801cf52dea75410a877c1bb02a67935c0cde815a80ff8f0",
+      "annotations.py": "b8bfbc47a29bf91681793dc9d393546697650f82a1c5798579f04c563746afbd",
+      "assisted.py": "55b5a72a31bad3df9c1bea3a46b04f6857fb77c004d7ab29e94e686b08e6e682",
+      "assisted_sft.py": "731a62cf23bf80afb2e1f4f8bb6b2330bbae5fc944a2f953486a85f8709ed0ab",
+      "assisted_sft_eval.py": "650c6d48ba45ff30ffaac8617cbc8faecf30e6f4329fabe531754a825e5305ab",
+      "assisted_ui.py": "1f2620df0f6b0096f9781c041489052588569f034d4a4db66bcc91efd019930e",
+      "cli.py": "a4685493ec1168b6083016c9b85c46599019182ea64cb2f93b20738b086b6453",
+      "data.py": "262b7b6dfe34cccc3a4c5b792e0dc52921095a92679dc6b3f7e925ed48efbea4",
+      "diagnostics.py": "d3426293e170bd8c3c0a21cb12ee6d8d5bcb67ad8ef7d594430d1240698f99f9",
+      "evaluate.py": "a528b070bdb892156892caf52c2f40892edbb299d6e227412ee9115abdf18013",
+      "expansion.py": "0b7a918855205a2b2d14b4b688afc142dc5dc821cceb717793a0f153af2be783",
+      "expansion_accept.py": "b9671fa4309dd02c019c6b57c6ad8504a0e51c3ed96dc6c2f548901e56af8765",
+      "expansion_diagnostic.py": "e08d5f08976e5b59fa59884cc01b73d3a19a8fc237d5cc6622696eddbd8831f0",
+      "expansion_report.py": "ac0e282ca17483057080d27d3a318c69811a7444d083f95a1ac46e31f95d6df9",
+      "fixed_tool_diagnostic.py": "8f10ee3601c1cddb4772be56215ebcdea1ab95e1bba56cde7ee8518a9625cf7f",
+      "fixed_tool_report.py": "dc9d57c0bb7a9091ebf75b6cd3f2d77497b0d26e1128cb1736403974ce873cba",
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+      "input_search.py": "bed0cef60fb7b14de6b67daee3ad039e2b1cc57de9a01b7f4517ad528d0385bd",
+      "input_search_report.py": "d64b6675ca8d465c2297d8d46b11fd5e95289c4377e141056f64f93198b06e53",
+      "input_variants.py": "cb14c69bb7f4525953d81a343e2103836a8d5e26ade17addbcd8945e1951c80c",
+      "io.py": "9f7681d85aa4209cc8ff7a2cfab4eba418cc38b997202429f7f81f492f1983d2",
+      "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+      "model_download.py": "9d415e448e0cf6b99b16d74e32786bbd544bc3c7fb56583eacda64bdefd93c3a",
+      "model_paths.py": "15dfe76a057eee17aeae5c641f263897df7431ba59c3c033788afd97a641f2ed",
+      "overlay_cpu.py": "1c771007d74b46e81c5f51e6fdc7438266857a3a62f5808b9d32cd13e541bd07",
+      "overlay_diagnostic.py": "d8aa6c3e96fcb82a6e86835e0b1e69463f79a095d29c262d5b78cdefe95ce20c",
+      "overlay_report.py": "965c3a0990d75d245092f635778d0d694ca21ead5c5121790b8f8c637abceda1",
+      "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+      "paired_report.py": "e80d353612dd9469716514d86dbeb2f88356c9e95bbf91d342699a7cb602f74e",
+      "pose_cpu.py": "2a44011a12fcb70f3f50f5373ad4d7ba912069860bc7ae9e66bcb775b0e7feab",
+      "pose_diagnostic.py": "7619a0a17271ab4efc6e64178a04756881dcc7c72624d181b949fd72edd4fe54",
+      "pose_report.py": "8d0229e40013d998b87c094850c371b8f8673b600f0170328c7fc859270b12e2",
+      "provenance.py": "ce64b2e3223543d4d092f27647a5fa21f1cd52f0d12f79171e4354b043f731cb",
+      "readiness.py": "9be25ceada0bcfd4736b331003843327d7d0073fade8cf56ceb9df53f7b6d5c6",
+      "relations.py": "5c00abd8bae3903e01197f23fde80ff0aa446ab3db85b3ccd3d25262a9e00d1a",
+      "semantics.py": "01275bd4e020d1a73fdbd76a7080d39c2bd3c588931b8ef429d34cd1bef72495",
+      "tools.py": "a5901cf224905c1c118adee1fada1349ec5ade630d038d5d5f8f4f5bd5771903",
+      "train.py": "87770a504b2dcdfe1a387a5d873e5015280ef942615dc320f7deccfc2fb03a93",
+      "trajectory_comparison.py": "a744760998e5a08ed61aef1bb5c224fbd549bcb148abe96f2eecfc183efbfb8b",
+      "trajectory_dialogue.py": "65d5b656b8e482fc3980c61e2b9a611a48eab5c47d489a5c763156bad37e2da9",
+      "trajectory_evaluation.py": "4596a88e5864d7940826f4aa1aebcf5d6c70ce8ad1da3c52e1a1c933805b4568",
+      "trajectory_live.py": "544072014d246ec2b560fee49a55e2c5a29b3deb8e38dfce47bf89455ce2cf9f",
+      "trajectory_policy.py": "5a4e2e32f59d297424f035f4abd255e7e3b641a6a0c2846728e927e81238848a",
+      "trajectory_report.py": "b2bbb88aa0bcce27799fe94af98f33b8f4dc504e07892d8faefd3ea4ec3ca0ae",
+      "trajectory_teacher.py": "c00e0b89bc539d1681117e555490d6748e58bfaf2face681e91bbc7fdb463095",
+      "trajectory_tools.py": "ef72f8b32b55acaa52e7c5a891dcd8e708cae9bf5998930d66835a2a96ee153a",
+      "trajectory_training.py": "5dabeb7342961924f17298b74579e5d4b50618a6b2c9ecc1f599067742c7c057"
+    },
+    "weight_content_sha256_recorded": false
+  }
+}

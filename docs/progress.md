@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **policy冒烟训练及独立权重核验完成：** 同run 20261015T074844Z_pengxingchen-91_trajectory_sft_policy_smoke_9cda8282，会话34792 exit0；实际GPU UUID与预期GPU0一致，8 micro steps／1 optimizer step、328监督tokens，实际参数L1变化22.68607521057129，完整源码／监督／token边界／权重SHA核验通过，见training_policy_smoke/audit.json。GPU驻留继续保留。下一步control smoke及独立核验，然后policy/control分别从原始adapter正式训练。当前Git push两次30秒超时，远程SHA未确认，GitHub交接未完成；本地提交和NAS原始产物均保留。
+
 - **policy冒烟训练已启动：** 全套129测试通过（12.862秒，prepared_tests.log）；准备完成提交5a083a0，实际训练源码同提交及run/source_snapshot。run 20261015T074844Z_pengxingchen-91_trajectory_sft_policy_smoke_9cda8282，主机pengxingchen-91，Python673942、会话34792；命令／日志／身份见policy_smoke_launch.json。启动前GPU0仅驻留520 MiB，UUID核对不变，655778驻留继续。当前启动中，须核查实际gpu.json与进程并等待终态；完成后执行check_trajectory_training.py --variant policy --smoke，随后control smoke及正式训练。不得将冒烟权重作为正式训练起点。
 
 - **ST teacher完成、训练监督已冻结并通过独立核验：** run 20261015T065405Z_pengxingchen-91_trajectory_teacher_ST_226a95a4共640条、0格式失败，会话99948 exit0，Python657878已退出；raw SHA897606810a6cf7b1ccf1a74bbe95bc306b224c7389e75cd7f3756f40670a724b，实际源码e51b37e及完整快照／提示／图像核验通过。training_protocol.json在59a55b4源码下冻结；policy和control各1280监督回合、640道main train题，独立检查顺序／目标／train-only通过；policy决策45 locate／595 answer，机器辅助证据仍为false。GPU0驻留655778／75789继续存活。下一步policy/control smoke及独立权重更新核验，然后各自从原adapter正式训练；训练、后续校准／dev、在线交付均未完成。
