@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **无缓存的按需运行接口已实现：** trajectory_live只接受当前图像／问题与检查点，不读取gold、历史评价图像或工具缓存；模型先决策，locate时才校验并初始化实际DINO/RTMW，返回真实工具记录与叠图。直接回答不初始化工具，初始化失败显式unavailable／空观察，最多一次调用。保存实际墙钟、模型／工具加载和底层计算时间，功能检查不作为额外dev分数或延迟基准。运行元数据／权重检查通过，全套121测试通过（live_implementation_tests.log，11.067秒）；真实按需运行尚未执行。live_initial_cases.json预先固定initial校准中按sample_id首个locate和首个answer样本，仅按预测动作选择，不读gold或dev结果；待initial dev结束后依次新进程运行这两个无评分检查，核对实际触发与原缓存观察／回答一致性，不强制动作或修复输出。当前initial dev仍同run626793、CPU工具仍同run615439；尚无新策略训练权重。
+
 - **训练验收脚本与真实token边界检查完成：** check_trajectory_training可在训练前独立重建640题的动作／状态目标、固定顺序与来源，在smoke／正式训练后核对全部步骤、监督token、有限loss、实际adapter张量更新和源码快照；只保存紧凑日志，权重仍NAS。真实processor五种对话／目标的逐token边界核查通过（mask_full_target_check.json；早期三种结果mask_token_check.json保留），全套118测试通过（training_audit_tests.log，11.333秒）。此为验收工具验证，尚无新训练权重。initial_calibration_format_review.json保存文本核查：FIXED26格式失败中20顶层schema／4状态schema／2JSON语法，不修复输出，不作解剖或几何正确性断言。当前initial dev同run626793仍运行（最近FIXED89/200），CPU工具同run615439为197/640（147 ok／50 unavailable）。下一动作不变，待现存作业完成后依次核验，不重跑或混用部分结果。
 
 - **initial dev已启动：** initial校准审计与ST选择提交e1d641b后启动，实际推理源码e1d641b及run/source_snapshot，run `artifacts/runs/20261015T050745Z_pengxingchen-91_trajectory_eval_initial_dev_eb014bcc`；主机pengxingchen-91，Python626793／Conda626674，会话99655，日志/tmp/spatialframe-trajectory-initial-dev.log，完整身份见initial_dev_launch.json。复用原200题C0/ST，新增200题FIXED与200题DYNAMIC，按冻结协议独立推理；不把当前初始化状态记成完成。CPU tools同run615439继续（最近155/640、112 ok／43 unavailable）；仅一个GPU任务。后续先完成initial dev核验，CPU工具完成后核验并运行ST train teacher，再冻结监督集与执行policy/control smoke及正式训练。

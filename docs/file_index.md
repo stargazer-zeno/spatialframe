@@ -34,6 +34,8 @@
 | [tests/test_trajectory_report.py](../tests/test_trajectory_report.py) | 报告原始输出保护、输入篡改、失败成本与独立复算测试 | unittest；临时图像字节及合成轨迹仅作软件验证，非实验结果 | 当前 |
 | [src/mirrorframe/trajectory_evaluation.py](../src/mirrorframe/trajectory_evaluation.py) | 三检查点四组的冻结校准／dev运行、原C0/ST复用及固定模式选择 | prepare/calibration/select/dev --variant initial/policy/control；53对备用train选择，200道dev仅评价；真实工具延迟重放并单报成本 | 当前 |
 | [tests/test_trajectory_evaluation.py](../tests/test_trajectory_evaluation.py) | 固定选择类别召回门槛、平局和raw重解析测试 | unittest；合成指标和动作→拒绝dev式答案修复／虚假调用及超预算 | 当前 |
+| [src/mirrorframe/trajectory_live.py](../src/mirrorframe/trajectory_live.py) | 独立当前题的真实按需工具运行接口，无历史缓存／gold输入 | --variant --image --question [--out新目录]；模型动作触发实际CPU定位器和叠图，直接回答不初始化工具；保存真实分轮记录／调用／加载与墙钟时间 | 当前，真实集成检查待现有GPU作业完成 |
+| [tests/test_trajectory_live.py](../tests/test_trajectory_live.py) | 按需初始化、输入隔离、一次调用上限及显式不可用测试 | unittest；临时图像与注入假后端只测调度，不作实验结果 | 当前 |
 | [src/mirrorframe/trajectory_policy.py](../src/mirrorframe/trajectory_policy.py) | 一次真实工具调用上限的学习决策执行及固定对照 | 评价器传入当前题和延迟工具提供器；输出原始分轮回答、动作与总生成／视觉／工具成本；不接收gold | 当前，真实动态评价未执行 |
 | [src/mirrorframe/trajectory_training.py](../src/mirrorframe/trajectory_training.py) | 已有adapter上的轨迹SFT及同优化步数追加SFT对照 | prepare/verify/train --variant policy或control --smoke；完整main train工具与C0/ST raw→冻结监督集／协议、独立adapter；不支持resume | 当前，待采集完成后冻结并运行 |
 | [tests/test_trajectory_policy.py](../tests/test_trajectory_policy.py) | 决策前不可读工具、失败计费、预算和固定对照测试 | unittest；脚本式合成回答仅测试调度，不构成实验预测 | 当前 |
