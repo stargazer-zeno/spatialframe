@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/nas/spatialframe_tasks/identity-match/src/mirrorframe/identity_match.py", line 363, in <module>
+    elif args.action=='train':train(args.group,args.smoke)
+  File "/root/nas/spatialframe_tasks/identity-match/src/mirrorframe/identity_match.py", line 255, in train
+    gpu=claim_gpu();write_json(output/'gpu.json',gpu)
+  File "/root/nas/spatialframe_tasks/identity-match/src/mirrorframe/identity_match.py", line 171, in claim_gpu
+    if time.monotonic()-start>=60: raise RuntimeError('assigned GPU unavailable; no waiter')
+RuntimeError: assigned GPU unavailable; no waiter

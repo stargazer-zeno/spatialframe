@@ -1,18 +1,18 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-16。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-16。
 
 ## 当前交接摘要
 
-- **本轮计算及父独立审计完成，集成交付待收尾：** M_ID/M_REP各1280微步/160更新、各306题评价完整结束，前者2596.35秒、后者2855.77秒，匹配token预算一致。父独立审计612raw/12子集/训练及权重身份/侧别转移/成组bootstrap全部通过，见`artifacts/identity_match_integration_v1/independent_audit.json`。dev M_REP142题/51对，M_ID145题/53对，配对+2pp区间[-3,+7]pp；body61→66、screen81→79，未证明稳定总体收益。综合报告已准备，等待子任务最终分支交付后正常合并、统一浏览器核验和最终完整unittest，不重跑模型。
+- **匹配监督及CPU诊断已完成，最终集成验收中。** 用户授权子会话自主执行，继续使用原数据/权重，无新数据或人工审批前置要求。匹配分支`074649c9579841c01f486440b0911c9b54b4454c`、CPU诊断分支`a99c0d86990254cc2cc4c4751be2bda8e68f3d56`均干净并已远程核实。父集成目录`/root/nas/spatialframe_tasks/identity-match-integration`，分支`research/identity-match-integration-20261016`；原checkout保留只读旧快照。
+- **真实结果与判断：** dev M_REP142/200题、51/100对；M_ID145/200题、53/100对。主差+2pp，source_group配对bootstrap 2000次、seed20260920区间[-3,+7]pp；body61→66、screen81→79。尚不能确认稳定总体收益，不作结构绑定或独立泛化声明。见[综合报告](identity_match_integration_v1_report.md)、[主实验报告](identity_match_v1_report.md)、[CPU诊断](identity_diagnosis_v1_report.md)。辅助来源及evidence_verified=false保留。
+- **训练及评价身份：** 两组分别从同一基础模型独立初始化；各1280微步、160名义更新（159非零LR）、监督68982/前缀544476/视觉227800token。206条状态目标不同，输入/提示/结构/长度匹配。训练分别2596.35/2855.77秒，各306题评价，共612raw完整。正式协议SHA0977521d05d39b04931e3920527034ed5aa0b23b63b33cfa929aaa5d486c6dea；实际推理源由protocol和run/source_snapshot固定，交接提交不是推理源提交。
+- **独立核验：** 父审计612raw、12子集、真实步数/顺序/初始化/权重/输入及侧别/转移/成组区间全部通过。CPU诊断另严格重算1224raw和12子集。子分支最终测试分别161项、163项通过；父6项审计测试通过。集成后的完整测试和统一浏览器核验待本次收尾，不冒称完成。审计证据在`artifacts/identity_match_integration_v1/`，统一页面`index.html`已链接两项逐题页。
+- **进程与资源：** 主机pengxingchen-91、NAS源//172.20.137.85/pengxingchen。正式两组使用GPU0 UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2，初期GPU1被占的加载前失败及旧协议保留，版本化资源适配未改数据或训练条件。任务顺序运行器和训练/评价PID795921/795923/796175/799633/802701/803200均退出，tmux identity-match会话消失，sequence_exit_code=0；无本任务GPU驻留或等待器，未动他人进程。
+- **存储与Git：** 精确权重路径/SHA见主实验run_index和training索引，完整run/权重在identity-match/artifacts/runs，仅NAS保存，不进入普通Git。紧凑raw/steps/报告/页面/协议/独立审计随Git。父clone历史损坏pack已用一致原blob恢复、重打包并fsck通过，坏pack保留在.git/recovery，原checkout未修改。SSH偶发超时的推送已正常重试，不force-push。当前待完成文档冲突解决、统一浏览器/全套测试、最终交付清单，再正常合入最新main并推送核实。
+- **下一步边界：** 本阶段不再启动计算。唯一后续建议为同图双参照系对比监督与等量答案重复的公平对照，详见实施计划；仅建议，未自动启动，不新增下载、多种子或GRPO。
 
-- **集成验收准备补充：** 统一静态入口已建立，显式标记主实验未完成；完成的CPU诊断链接可用，匹配结果链接待真实评价生成。独立审计补充12子集侧别召回/预测分布及逐题/配对纠错致错与报告逐项比对；6项监督隔离/成组bootstrap单测和语法/diff检查通过；独立成组总数复算还重现历史G/I准确率及配对差异区间，最终raw审计、浏览器及完整unittest仍待实验结束。Git SSH重试恢复记录已保存，未触碰训练进程。
-
-- **2026-10-16 本轮匹配监督与CPU诊断执行中：** 用户授权由子会话自动完成，继续使用现有数据/权重，不新增来源或人工审批前置条件。主会话在独立`identity-match-integration`分支审查并集成，原checkout和旧integration只读。CPU任务已完成；两组正式训练和评价仍在运行，不能记为全部完成。
-- **主实验真实进度：** M_ID正式训练已正常exit0，1280微步/160更新、2596.35秒，监督68982/前缀544476/视觉227800token；父独立核对真实顺序、token、初始化、权重变化与保存哈希通过（`M_ID_training_audit.json`），但该证据不代表整项实验完成。M_REP已由同一tmux顺序启动，PID799633、run `20261016T072653Z_pengxingchen-91_identity_match_M_REP_train_4d5d6612`，从原始base独立初始化，初始LoRA哈希与M_ID相同；以任务目录实时记录和进程身份为准，不凭旧PID重启。后续两组各306题评价待执行。
-- **资源适配：** 主机pengxingchen-91，NAS源未变。初始GPU1完成M_ID smoke后被他人占用，M_REP smoke及一次正式尝试在加载前等待60秒失败，无训练权重或steps。06:42 UTC父会话确认GPU0空闲后重新分配UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2`；旧protocol/source/失败run保留，版本化新协议引用旧SHA，监督/数据/模板/预算哈希不变，两组正式均用GPU0。旧有效M_ID smoke复用，M_REP smoke补做通过，不据成绩重训。
-- **CPU诊断完成并审查：** 分支提交a99c0d86990254cc2cc4c4751be2bda8e68f3d56已远程核实，本集成正常合并。[中文诊断](identity_diagnosis_v1_report.md)报告dev same36/opposite64对，A−BASE配对分别+2/+27，I−G两组均0；共同失败48题。163项完整测试及200图卡/9筛选浏览器检查通过。父会话另严格复算1224raw、12子集、分母、侧别和纠错/致错并核交付文件哈希，16项集成相关测试通过（最终完整测试待主实验合并后执行），见`artifacts/identity_match_integration_v1/diagnosis_independent_audit.json`。不读取新训练结果调方案，evidence_verified=false。
-- **Git完整性与待办：** 新clone发现历史lion09.jpg packed blob损坏，本地原文件243586字节的Git blob SHA1仍正确。各子clone补正确loose对象；本集成重打包、新pack verify和完整fsck均exit0，坏pack原样保留在本clone`.git/recovery`，旧checkout未修改，无新数据下载。接下来完成正式两组与612条评价、训练/权重/raw独立核验、综合报告/统一页面及最终完整测试；正常合入最新main并推送，不自动开展下一实验。
+## 历史交接记录（不覆盖当前状态）
 
 - **2026-10-16 两主干实验与集成交付完成：** A工具分支0e8084ce71d1cb9e2b5caf8874b88bf11103af41、B身份分支5e706995f6df9dd3189397d607d05dac5becda96均已推送核实，正常merge进入research/integration-20261016（合并基点eeaeb83）；[中文综合报告](parallel_main_v1_report.md)、[工具原报告](tool_main_v1_report.md)、[身份原报告](identity_ablation_v1_report.md)及全部raw保留。工具dev C0/OLD_CT/NEW_CT正确141/134/143、配对53/49/54；身份BASE/A/G/I正确103/142/144/144、配对26/55/53/53。新工具相对原图配对+1pp区间[-6,+8]pp；I−G配对0pp区间[-5,+5]pp。两任务起点/视图不同，禁止跨任务分数因果归因，evidence_verified=false。
 - **验收：** 根执行方独立严格重算2142条raw整数、配对、侧别和转移，B同初始化/实际顺序/1280步与160名义更新（159非零LR）/token/adapter核验通过；A108回退逐字等同C0。合并raw/协议/冻结源码哈希一致；最终157项unittest通过12.106秒。统一Chromium检查612题、1224图、两页筛选/raw展开和入口链接通过，476张A缩略图复制后逐图SHA一致。详见artifacts/parallel_main_v1/delivery.json及审计/浏览器记录；未重跑模型或改raw。

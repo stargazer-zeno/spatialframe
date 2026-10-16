@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "records": 1280,
+  "different_token_count_distribution": {
+    "1": 206,
+    "0": 1074
+  },
+  "scope": "Supplementary target serialization audit; full multimodal template and masking already checked in matching.json",
+  "train_sha256": {
+    "M_ID": "28f4622458d90011a6c90d7b7ceec1db3942da82bbcf4e7ad985cc97e17a3308",
+    "M_REP": "1d14e2e9737bed2b494fb2a3c3b6ec2273b8bcb2d3565036da5df013d3e59a25"
+  },
+  "protocol_sha256": "0977521d05d39b04931e3920527034ed5aa0b23b63b33cfa929aaa5d486c6dea",
+  "generator": "CPU AutoTokenizer.from_pretrained(protocol.model, local_files_only=True); encode json.dumps(row.target, ensure_ascii=False) with add_special_tokens=False for aligned M_ID/M_REP train records; assert equal lengths and Hamming differences == (target_ID != target_REP)."
+}
