@@ -4,9 +4,11 @@
 
 ## 当前交接摘要
 
-- **2026-10-16 两主干完成、集成中：** A分支0e8084c、B分支5e70699均已推送核实；原实验全部结束，无重跑或中断恢复。A dev正确141/134/143、配对53/49/54；B BASE/A/G/I正确103/142/144/144、配对26/55/53/53。两任务起点/视图不同，不跨任务作因果归因；evidence_verified=false。
-- **当前动作：** 正常合并两分支，冲突仅公共文档和忽略规则；保留全部原报告/raw与文件索引条目。完成综合报告、统一入口和157项预计最终测试后，按已有授权合入main推送。原main仍未改，不启动下一轮。
-- **资源：** pengxingchen-91同NAS；A/B训练、推理与等待均退出。保留8770 PID776940、8771 PID786831只读页面及旧8765/8766服务。完整run/权重留任务checkout的artifacts/runs，紧凑记录随Git；精确身份见两个任务delivery/run_index。断线提示/脚本及NAS日志保留为交接历史。
+- **2026-10-16 两主干实验与集成交付完成：** A工具分支0e8084ce71d1cb9e2b5caf8874b88bf11103af41、B身份分支5e706995f6df9dd3189397d607d05dac5becda96均已推送核实，正常merge进入research/integration-20261016（合并基点eeaeb83）；[中文综合报告](parallel_main_v1_report.md)、[工具原报告](tool_main_v1_report.md)、[身份原报告](identity_ablation_v1_report.md)及全部raw保留。工具dev C0/OLD_CT/NEW_CT正确141/134/143、配对53/49/54；身份BASE/A/G/I正确103/142/144/144、配对26/55/53/53。新工具相对原图配对+1pp区间[-6,+8]pp；I−G配对0pp区间[-5,+5]pp。两任务起点/视图不同，禁止跨任务分数因果归因，evidence_verified=false。
+- **验收：** 根执行方独立严格重算2142条raw整数、配对、侧别和转移，B同初始化/实际顺序/1280步与160名义更新（159非零LR）/token/adapter核验通过；A108回退逐字等同C0。合并raw/协议/冻结源码哈希一致；最终157项unittest通过12.106秒。统一Chromium检查612题、1224图、两页筛选/raw展开和入口链接通过，476张A缩略图复制后逐图SHA一致。详见artifacts/parallel_main_v1/delivery.json及审计/浏览器记录；未重跑模型或改raw。
+- **运行身份／资源：** pengxingchen-91、同NAS //172.20.137.85/pengxingchen。断线接管起点0d698c7，B原七阶段全部exit0，无中断恢复、无重复启动。A/B所有工具/训练/推理/等卡均已退出，无GPU驻留；只读HTTP8770恢复后PID789348（原776940自行消失，原因未知，未发kill）、8771 PID786831、统一8772 PID788090，均回环绑定；旧8765/8766未动。入口http://127.0.0.1:8772/parallel_main_v1/index.html；本机检查通过，不声称客户端转发已验证。
+- **源码／存储／Git：** 本地集成源为eeaeb83加delivery列明的最终脚本SHA；推理仍以两任务protocol源码SHA与run/source_snapshot为准，后续交接提交不是推理源提交。权重/完整run仅在tool-main和identity-main各自artifacts/runs，精确路径/哈希见原报告及run_index；模型只读复用。紧凑raw/steps/报告/审计/身份自含HTML随Git，A缩略图为已核验的可再生NAS忽略文件。正常把含最新main的integration HEAD推送至origin/main和任务分支，最终远程SHA在交付消息核实，不自引用回写；原/root/nas/spatialframe checkout保留01a3306只读快照，不强行更新其本地main。直接SSH临时不通后仅本任务Git改走既有7897代理，未改共享代理。
+- **后续边界：** 本轮已结束，无未运行组、部分run、缺失依赖或后台等待。下一唯一建议是新来源冻结评价上的身份内容vs等长重复答案监督匹配对照；仅建议，未获本轮启动授权，不自动采集新数据/多种子/九组/GRPO/调参。断线提示与脚本保留为历史接管入口，当前状态以本页为准；最终答复及执行日志在/root/nas/spatialframe_tasks/disconnect_handoff_20261016/，final.txt由启动脚本保存。
 
 - **2026-10-15 查询语义审查与最小工具修复准备交付：** 按用户本轮授权完成40/40原图及28可用自动叠图的助手视觉审查，第一遍先冻结后关联历史统计；新增独立v2适配器/最小定位入口与640训练题CPU逐项比较。新来源仅库存准备，接受0/80图，正式9组未运行。[中文报告](query_repair_v2_report.md)，[更新协议](../configs/query_repair_v2_protocol.json)，紧凑证据artifacts/query_repair_v2/。
 - **授权与发现：** 本次诊断用assistant_visual_review替代待人工逐图确认，原因是继续语义诊断而不等待人工逐例输入；human_review=null、evidence_verified=false，历史接收与未来抽检/独立final要求不变。40图中助手判断29遗漏限定、7误译、4基本保留；36查询问题/2查询基本保留但后端失败/3几何看似合理但下游错/21至少一项不确定，标签可重叠且非因果。第一遍已见progress整体统计但未看逐例答案/审核框，限制已写入冻结记录。

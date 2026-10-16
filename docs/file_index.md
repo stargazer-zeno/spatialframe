@@ -252,3 +252,12 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `docs/identity_ablation_v1_report.md`：active；阅读入口；完整raw/指标/审计→中文结论、类别偏置与成本解释、NAS/Git交接。
 - `artifacts/identity_ablation_v1/results/`：generated/active；identity_ablation_report生成，独立审计和Chromium核验补充；1224条raw、3840条训练steps、指标/run索引/报告、自含缩略图页面与验收记录随Git；权重和完整run仅任务NAS。
+
+## 2026-10-16 两主干集成交付
+
+|路径|用途、使用及输入输出|状态|
+|---|---|---|
+|[docs/parallel_main_v1_report.md](parallel_main_v1_report.md)|两份完整报告/冻结raw→中文综合结论、偏置与重复监督限制、唯一后续建议；不启动实验|active|
+|[scripts/check_parallel_main.py](../scripts/check_parallel_main.py)|--tool-root PATH --identity-root PATH --out NEW_JSON；读取两任务gold/raw/协议及NAS权重，独立严格解析与整数/转移/训练身份核验，不加载模型|active|
+|[scripts/check_parallel_review.py](../scripts/check_parallel_review.py)|--url http://127.0.0.1:8772 --out NEW_JSON；统一静态入口和两份指标→Chromium图像/过滤/raw展开检查及截图|active|
+|artifacts/parallel_main_v1/|本次集成生成；手写index.html统一链接两页，check_parallel_main/check_parallel_review生成审计及浏览器记录，thumbnail_copy记录冻结复制，supervision_distribution由冻结train_I逐条统计；delivery索引最终测试/源码/产物SHA；紧凑产物随Git|generated/active|

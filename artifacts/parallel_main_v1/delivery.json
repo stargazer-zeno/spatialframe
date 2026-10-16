@@ -1,0 +1,67 @@
+{
+  "status": "completed_local_integration",
+  "created_utc": "2026-10-16T04:56:34.057250+00:00",
+  "host": "pengxingchen-91",
+  "branch": "research/integration-20261016",
+  "takeover_commit": "0d698c7",
+  "merge_source_commit": "eeaeb832b70f85965cd90a4de8af8014e5ec8564",
+  "task_branches": {
+    "tool": "0e8084ce71d1cb9e2b5caf8874b88bf11103af41",
+    "identity": "5e706995f6df9dd3189397d607d05dac5becda96"
+  },
+  "tests": {
+    "count": 157,
+    "seconds": 12.106,
+    "command": "PYTHONPATH=$PWD/src conda run --no-capture-output -n spatialframe python -m unittest discover -s tests -v",
+    "passed": true
+  },
+  "raw_records_independently_recounted": 2142,
+  "training_sequences_complete": true,
+  "reruns": 0,
+  "compute_and_gpu_wait_processes_exited": true,
+  "http_services": [
+    {
+      "port": 8770,
+      "pid": 789348
+    },
+    {
+      "port": 8771,
+      "pid": 786831
+    },
+    {
+      "port": 8772,
+      "pid": 788090
+    }
+  ],
+  "http_bind": "127.0.0.1",
+  "old_8770_service": "PID776940 disappeared without this agent sending a signal; reason unknown; restored only after free-port check",
+  "full_runs_weights_in_git": false,
+  "full_runs_weights_locations": [
+    "/root/nas/spatialframe_tasks/tool-main/artifacts/runs",
+    "/root/nas/spatialframe_tasks/identity-main/artifacts/runs"
+  ],
+  "original_checkout": "read-only at 01a3306; push integration HEAD containing latest main to origin/main",
+  "remaining_experiments": [],
+  "next_action": "No new experiment; proposed follow-up only in report",
+  "git_remote_verification": "Final SHA verified in delivery message after ordinary push; no self-reference commit loop",
+  "raw_logs_preserved_verbatim": "Loading progress carriage returns/trailing spaces intentionally preserved; diff whitespace check excludes *.log",
+  "evidence_verified": false,
+  "files_sha256": {
+    "artifacts/parallel_main_v1/thumbnail_copy.json": "f2653490923c08c0e1a7ba11352555c433a6c3349af55ad010dc51e12d199472",
+    "artifacts/parallel_main_v1/independent_audit.json": "d08977ddb4d79978db162a3d5615faaa6a5d6553c7cfbe578b8039ac49e72f1f",
+    "artifacts/parallel_main_v1/supervision_distribution.json": "1f57c0e0effac84505bbcb0460e3bc28c2741bdefd6f3956a4f98c27829a80d0",
+    "artifacts/parallel_main_v1/index.html": "915ef4159189ed468b5622fd9b2b93da7943c1b9cbf2629c04ba782cd7b1320d",
+    "artifacts/parallel_main_v1/tests_delivery.log": "8bd30703f30038274aa3ae4eea8941ff3b20fc45437660afed811962f8a5ad5e",
+    "artifacts/parallel_main_v1/browser.png": "c32f81ca10236825e1d60ef573670986a3de1f987aabffb27146c82a0b67ece1",
+    "artifacts/parallel_main_v1/browser.json": "b08e22896ea1367ea6b258622c9b6842c676e57942ce3b74535dadda3e286939",
+    "artifacts/parallel_main_v1/integration_verification.json": "dbacbc88935e4e600d5e7a87f1dc7e5411461022bb3523f730aed8905a857b42",
+    "scripts/check_parallel_main.py": "33ce9f4a35a3ac45f5a2068a5a80ad547777c2f62bb50d4812a118bf83a15b75",
+    "scripts/check_parallel_review.py": "8b3c23f89ca7b4ece6e9b217b9aa351f6748cc5eee7736687bcaf5d340efe263",
+    "docs/parallel_main_v1_report.md": "0d743cfbaa50624183b2da6e3020a4ba188838a34741735f958024ea8c8e0248",
+    "docs/identity_ablation_v1_report.md": "b5b58c1af4e4190df90229d0a214887f45c95b930abf996baa5d63b232488f54",
+    "docs/tool_main_v1_report.md": "8f1e61a2f3dfa38f2d0696597f5fb2f6bee01f1086d88a44da79a12c5ad2ddb2",
+    "docs/progress.md": "4d70b52eb5d4d48cdd0e8d32d1641f0e41af7455cc6abaa76b4546cbf088b37c",
+    "docs/implementation_plan.md": "24b32f7ef4e91da2d6e3ae20523bf90b2038cec6e8cf4ee671fd7c2bdcb4ce52",
+    "docs/file_index.md": "e1e2242af980ad4ca337a4c88c563bd9460c153c270439213ceba4bbd07139c4"
+  }
+}
