@@ -4,10 +4,8 @@
 
 ## 当前交接摘要
 
-- **2026-10-16 断网接管：** 用户本地SSH即将断开；任务A已完整完成并推送0e8084c（独立tool-main checkout），任务B的A/G训练完成、I训练与之后四组评价仍在独立后台序列运行。B精确状态看`/root/nas/spatialframe_tasks/identity-main/docs/progress.md`及其run索引；不得重启已运行序列。当前integration分支尚未合并A/B，原main未改。
-- **接管入口：** [单一执行提示](disconnect_continue_prompt.md)与[scripts/continue_disconnected.sh](../scripts/continue_disconnected.sh)，拟在远程tmux会话`spatialframe-auto`运行；实际启动/连接核验以交付消息和`/root/nas/spatialframe_tasks/disconnect_handoff_20261016/`日志为准。旧root/B代理停止代码写入后由此CLI独占后续报告与集成。普通SSH断线不直接终止现有无TTY、stdin空、输出文件的实验；不保证旧app-server主动清理情况下不中断。未暂停训练。
-- **资源和后续：** Conda spatialframe、NAS既有数据模型，无下载。模型/完整run仅NAS，A/G完成权重已核对；I中断时无中途checkpoint恢复能力，必须如实保留部分产物，不能称无损续训。下一步完成B已启动序列、报告测试推送，然后按用户既有授权审查合并到main，不再启动新实验。以下为本clone继承的历史记录，最新实验以任务checkout交接为准。
-
+- **2026-10-16 集成中：** 已接管且完成B原有全部七阶段，原计算均exit0并退出；B报告/150测试/独立raw核验完成，最终分支5e70699已推送核实。A最终分支0e8084c已完成；当前正常合并A，接着合并B、综合报告与最终测试。原main未改，不启动新实验。
+- **断线交接资料：** [单一执行提示](disconnect_continue_prompt.md)、[启动脚本](../scripts/continue_disconnected.sh)和NAS `/root/nas/spatialframe_tasks/disconnect_handoff_20261016/`日志保留；不把交接时的运行快照当当前状态。
 
 - **2026-10-15 查询语义审查与最小工具修复准备交付：** 按用户本轮授权完成40/40原图及28可用自动叠图的助手视觉审查，第一遍先冻结后关联历史统计；新增独立v2适配器/最小定位入口与640训练题CPU逐项比较。新来源仅库存准备，接受0/80图，正式9组未运行。[中文报告](query_repair_v2_report.md)，[更新协议](../configs/query_repair_v2_protocol.json)，紧凑证据artifacts/query_repair_v2/。
 - **授权与发现：** 本次诊断用assistant_visual_review替代待人工逐图确认，原因是继续语义诊断而不等待人工逐例输入；human_review=null、evidence_verified=false，历史接收与未来抽检/独立final要求不变。40图中助手判断29遗漏限定、7误译、4基本保留；36查询问题/2查询基本保留但后端失败/3几何看似合理但下游错/21至少一项不确定，标签可重叠且非因果。第一遍已见progress整体统计但未看逐例答案/审核框，限制已写入冻结记录。

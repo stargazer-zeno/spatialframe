@@ -1,0 +1,335 @@
+{
+  "gpu_before": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\nGPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\nGPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\nGPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n",
+  "records": [
+    {
+      "status": "ok",
+      "observations": {
+        "target_box": [
+          69.27901077270508,
+          142.08606719970703,
+          87.8878002166748,
+          160.84038543701172
+        ],
+        "subject_box": [
+          69.0084457397461,
+          47.995079040527344,
+          182.4933624267578,
+          161.57086181640625
+        ],
+        "anonymous_anchors": [
+          [
+            128.33682340880233,
+            111.0630602190892
+          ],
+          [
+            148.65476096669835,
+            109.21597498655318
+          ]
+        ]
+      },
+      "calls": [
+        {
+          "tool": "locate_owner",
+          "status": "ok",
+          "query": "lacrosse player.",
+          "seconds": 5.163954810239375,
+          "candidates": [
+            {
+              "box": [
+                69.0084457397461,
+                47.995079040527344,
+                182.4933624267578,
+                161.57086181640625
+              ],
+              "score": 0.8891658186912537,
+              "label": "lacrosse player"
+            }
+          ]
+        },
+        {
+          "tool": "locate_target",
+          "status": "ok",
+          "query": "foot stepping forward.",
+          "crop_box": [
+            57,
+            36,
+            194,
+            173
+          ],
+          "seconds": 5.345234504900873,
+          "candidates": [
+            {
+              "box": [
+                12.279010772705078,
+                106.08606719970703,
+                30.887800216674805,
+                124.84038543701172
+              ],
+              "score": 0.4152846038341522,
+              "label": "foot"
+            },
+            {
+              "box": [
+                95.01453399658203,
+                108.18798828125,
+                123.99014282226562,
+                121.08660125732422
+              ],
+              "score": 0.33798325061798096,
+              "label": "foot"
+            },
+            {
+              "box": [
+                12.364480972290039,
+                12.860983848571777,
+                124.84156036376953,
+                125.17256927490234
+              ],
+              "score": 0.2836081087589264,
+              "label": "foot"
+            }
+          ]
+        },
+        {
+          "tool": "pose_anchors",
+          "status": "ok",
+          "family": "hip",
+          "seconds": 0.06710741203278303,
+          "anchors": [
+            {
+              "position": [
+                128.33682340880233,
+                111.0630602190892
+              ],
+              "score": 0.7845782041549683
+            },
+            {
+              "position": [
+                148.65476096669835,
+                109.21597498655318
+              ],
+              "score": 0.8498935103416443
+            }
+          ]
+        }
+      ],
+      "is_gold": false,
+      "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_jersey_identity",
+          "unsupported_owner_modifier:绿色9号球衣"
+        ],
+        "original": {
+          "owner_text": "穿绿色9号球衣的长曲棍球运动员",
+          "target_text": "向前迈出的脚",
+          "owner_query": "person.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "穿绿色9号球衣的长曲棍球运动员",
+          "target_text": "向前迈出的脚",
+          "owner_query": "lacrosse player.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "穿绿色9号球衣的长曲棍球运动员",
+          "target_text": "向前迈出的脚",
+          "owner_query": "lacrosse player.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "queries": {
+        "owner_text": "穿绿色9号球衣的长曲棍球运动员",
+        "target_text": "向前迈出的脚",
+        "owner_query": "lacrosse player.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "selected_owner": {
+        "box": [
+          69.0084457397461,
+          47.995079040527344,
+          182.4933624267578,
+          161.57086181640625
+        ],
+        "score": 0.8891658186912537,
+        "label": "lacrosse player"
+      },
+      "selected_target": {
+        "box": [
+          69.27901077270508,
+          142.08606719970703,
+          87.8878002166748,
+          160.84038543701172
+        ],
+        "score": 0.4152846038341522,
+        "label": "foot"
+      },
+      "elapsed_seconds": 10.57663726247847,
+      "tool_calls": 3,
+      "sample_id": "mq_01011f12b91f3ca2d582_body",
+      "image_sha256": "01011f12b91f3ca2d58212292d7c0656b86bd56f798c98f203593eb7f78bc0d8",
+      "view_path": "/root/nas/spatialframe_tasks/tool-main/artifacts/tool_main_v1/smoke_views/mq_01011f12b91f3ca2d582_body.png",
+      "view_sha256": "cf6c4fe5c9a735147ed30fb335f8aa1e3408ea81ea74c427ff2bae31947647a0",
+      "crop_path": "/root/nas/spatialframe_tasks/tool-main/artifacts/tool_main_v1/smoke_views/mq_01011f12b91f3ca2d582_body_crop.png",
+      "crop_sha256": "b2da9f58e86f7ea20f99b432933fd17b2c1a7bb8204dd3e9c95ad1125844808c",
+      "crop_metadata": {
+        "crop_box_original": [
+          51,
+          30,
+          200,
+          179
+        ],
+        "coordinate_space": "crop pixels; original-image numeric fields not supplied to crop variant"
+      },
+      "smoke_raw": {
+        "text": "{\"semantic_answer\": \"right\"}\n",
+        "input_tokens": 438,
+        "generated_tokens": 10,
+        "elapsed_seconds": 1.599202824756503,
+        "generation_seconds": 1.3877685870975256,
+        "peak_gpu_bytes": 9244228096,
+        "visual_tokens": 64
+      },
+      "parsed": [
+        "right",
+        null
+      ]
+    },
+    {
+      "status": "unavailable",
+      "observations": {},
+      "calls": [
+        {
+          "tool": "locate_owner",
+          "status": "ok",
+          "query": "woman wearing red shirt on the right.",
+          "seconds": 6.617988293990493,
+          "candidates": [
+            {
+              "box": [
+                368.4000244140625,
+                123.59239959716797,
+                593.3977661132812,
+                376.8204040527344
+              ],
+              "score": 0.6604830622673035,
+              "label": "woman"
+            },
+            {
+              "box": [
+                467.4936218261719,
+                158.33799743652344,
+                588.7803955078125,
+                277.661376953125
+              ],
+              "score": 0.3927994668483734,
+              "label": "shirt"
+            }
+          ]
+        },
+        {
+          "tool": "locate_target",
+          "status": "ok",
+          "query": "foot raised.",
+          "crop_box": [
+            455,
+            146,
+            601,
+            290
+          ],
+          "seconds": 5.162736110389233,
+          "candidates": []
+        }
+      ],
+      "is_gold": false,
+      "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_target_modifier:雪"
+        ],
+        "original": {
+          "owner_text": "最右侧红衣女子",
+          "target_text": "抬起的雪鞋",
+          "owner_query": "woman wearing red shirt on the right.",
+          "target_query": "raised foot.",
+          "direction": "right",
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "最右侧红衣女子",
+          "target_text": "抬起的雪鞋",
+          "owner_query": "woman wearing red shirt on the right.",
+          "target_query": "foot raised.",
+          "direction": "right",
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "最右侧红衣女子",
+          "target_text": "抬起的雪鞋",
+          "owner_query": "woman wearing red shirt on the right.",
+          "target_query": "foot raised.",
+          "direction": "right",
+          "anchor_family": "hip"
+        }
+      },
+      "queries": {
+        "owner_text": "最右侧红衣女子",
+        "target_text": "抬起的雪鞋",
+        "owner_query": "woman wearing red shirt on the right.",
+        "target_query": "foot raised.",
+        "direction": "right",
+        "anchor_family": "hip"
+      },
+      "selected_owner": {
+        "box": [
+          467.4936218261719,
+          158.33799743652344,
+          588.7803955078125,
+          277.661376953125
+        ],
+        "score": 0.3927994668483734,
+        "label": "shirt"
+      },
+      "error": "ValueError: no valid detection",
+      "elapsed_seconds": 11.780997154302895,
+      "tool_calls": 2,
+      "sample_id": "mq_0218020651b6cdcc0051_body",
+      "image_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03",
+      "view_path": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb0790.jpg",
+      "view_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03",
+      "crop_path": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images/human_lower_limb0790.jpg",
+      "crop_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03",
+      "crop_metadata": null,
+      "smoke_raw": {
+        "text": "{\"semantic_answer\": \"right\"}\n",
+        "input_tokens": 599,
+        "generated_tokens": 10,
+        "elapsed_seconds": 1.0141225857660174,
+        "generation_seconds": 0.7738996269181371,
+        "peak_gpu_bytes": 9297008640,
+        "visual_tokens": 234
+      },
+      "parsed": [
+        "right",
+        null
+      ]
+    }
+  ],
+  "status": "complete",
+  "fallback_exact": true
+}

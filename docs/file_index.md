@@ -11,6 +11,14 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 | [docs/disconnect_continue_prompt.md](disconnect_continue_prompt.md) | SSH断线后的单一执行接管指令 | 读取各checkout progress/run；完成既有实验、报告和集成，不重复启动 | active |
 | [scripts/continue_disconnected.sh](../scripts/continue_disconnected.sh) | 远程tmux内运行接管Codex | 提示文件→NAS专属日志/final/exit code，不依赖本地SSH | active |
 | /root/nas/spatialframe_tasks/disconnect_handoff_20261016/ | 断线续接运行日志与最终回复 | 上述脚本生成；实际Codex JSONL/错误/结果/退出码，不随Git | generated |
+| [docs/tool_main_v1_report.md](tool_main_v1_report.md) | 查询修复三组主干对照中文交付 | 读取协议/raw/指标，说明收益、回退、成本、限制与复核 | active |
+| [scripts/check_tool_main.py](../scripts/check_tool_main.py) | 独立复算工具主干成绩及页面验收 | raw/labels/metrics→independent_audit；可选browser-url→截图/浏览器检查 | active |
+| [src/mirrorframe/query_repair_v3.py](../src/mirrorframe/query_repair_v3.py) | 实用查询转换与独立固定工具v3 | adapt(question)/AutomaticLocatorV3(image,question)；输出查询、警告、真实观察 | active |
+| [src/mirrorframe/tool_main.py](../src/mirrorframe/tool_main.py) | 既有数据三组工具对照 | python -m mirrorframe.tool_main prepare/smoke/tools/infer/report；历史只读输入→本任务运行 | active |
+| [src/mirrorframe/tool_main_report.py](../src/mirrorframe/tool_main_report.py) | 工具对照计分、源图bootstrap与逐题页 | 由tool_main report调用；raw+接受标签→metrics/HTML | active |
+| [tests/test_query_repair_v3.py](../tests/test_query_repair_v3.py) | v3语义、隔离、回退及后端一致性测试 | unittest discovery；合成输入→断言 | active |
+| artifacts/tool_main_v1/ | 本轮协议、640题查询、复用记录、工具及模型raw、指标和页面 | tool_main生成，query_change_summary由training_queries逐项统计并由check_tool_main核验；protocol/reuse/execution/report_audit索引；review_images与smoke_views留NAS可重建，review_images_manifest逐图绑定原图/观察及缩略图SHA | generated / Git紧凑产物 |
+| artifacts/runs/*tool_main*/ | 独立工具/推理运行和源码快照 | tool_main tools/infer生成；实际视图、进程身份、日志、状态 | generated / NAS |
 | [src/mirrorframe/query_repair_v2.py](../src/mirrorframe/query_repair_v2.py) | 独立保守查询转换与最小真实定位入口 | adapt(question)或AutomaticLocatorV2(image,question)；当前问题→状态/原因/旧转换/查询，真实模型入口复用旧后端；无gold/ID输入 | 当前；旧实现未改 |
 | [tests/test_query_repair_v2.py](../tests/test_query_repair_v2.py) | 语义、隔离、旧行为与助手来源契约 | unittest discovery；合成输入/后端、旧源码及审查冻结SHA→9项检查 | 当前 |
 | [scripts/audit_query_repair_v2.py](../scripts/audit_query_repair_v2.py) | 640训练查询CPU比较与冻结后关联 | --out新目录；冻结训练问题及助手记录→逐题变化、分类、关联、哈希manifest；不推理 | 当前 |
@@ -21,7 +29,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 | [artifacts/query_repair_v2/](../artifacts/query_repair_v2/) | 本阶段助手审查、CPU比较、来源库存和验收记录 | first_pass人工编写的助手视觉记录先冻结；cpu由audit_query_repair_v2.py生成；sources由prepare_query_repair_sources.py生成并单存visual_triage；delivery绑定最终文件SHA | 当前紧凑产物，随Git；human_review=null |
 | artifacts/tool_views/query_review_v2/ | 40图助手实际查看的8张并排图 | render_query_review_v2.py重建，SHA见viewed_sheets.json；只画真实自动观察 | 生成/可重建，Git忽略 |
 | artifacts/runs/20261015T151255Z_pengxingchen-91_source_inventory/ | 4张真实下载公开候选原图 | 来源库存中的URL/远端SHA1/本地SHA256可重取；输入公开图片，输出缓存 | 生成/可下载，Git忽略，0接受 |
-| [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs及SFT准备源码副本不随push上传 | 当前 |
+| [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs、SFT准备源码副本及tool-main可再生视图不随push上传 | 当前 |
 | [scripts/audit_tool_opportunities.py](../scripts/audit_tool_opportunities.py) | 冻结训练记录的查询语义候选问题、工具机会与成本审计 | Conda运行 --out 新目录；640题输入／工具／教师／动作→哈希汇总、逐题记录、40图盲查材料；不推理或改旧标签 | 当前 |
 | [scripts/check_query_opportunity_audit.py](../scripts/check_query_opportunity_audit.py) | 独立教师整数计数与实际Chromium盲查页验证 | --out新JSON；冻结raw／gold／manifest与8765页面→计数、40图解码、叠图和合成导出检查；不产生人工审核 | 当前 |
 | [tests/test_query_opportunity_audit.py](../tests/test_query_opportunity_audit.py) | 审计覆盖、来源、raw一致性、四格统计及盲查信息隔离测试 | unittest；合成记录→拒绝错误与检查抽样确定性，不作科研证据 | 当前 |

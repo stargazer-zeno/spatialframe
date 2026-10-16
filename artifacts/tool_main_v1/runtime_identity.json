@@ -1,0 +1,56 @@
+{
+  "recorded_utc": "2026-10-16T02:42:41Z",
+  "host": "pengxingchen-91",
+  "checkout": "/root/nas/spatialframe_tasks/tool-main",
+  "branch": "research/tool-main-20261016",
+  "implementation_commit": "7137559c2401e64537243c36e2bc48237eb8c321",
+  "module": "/root/nas/spatialframe_tasks/tool-main/src/mirrorframe/__init__.py",
+  "tools": {
+    "pid": 774918,
+    "command": "python -m mirrorframe.tool_main tools",
+    "run": "/root/nas/spatialframe_tasks/tool-main/artifacts/runs/20261016T021556Z_pengxingchen-91_tool_main_tools",
+    "process_observation": "    PID                  STARTED COMMAND\n 774918 Fri Oct 16 10:15:55 2026 /opt/conda/envs/spatialframe/bin/python -m mirrorframe.tool_main tools\n",
+    "exit_code": 0,
+    "status": "complete"
+  },
+  "smoke": {
+    "exec_session": 53201,
+    "exit_code": 0
+  },
+  "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+  "environment_changed": false,
+  "original_checkout_read_only": true,
+  "inference": {
+    "pid": 776539,
+    "wrapper_pid": 776529,
+    "exec_session": 34688,
+    "command": "conda run --no-capture-output -n spatialframe python -m mirrorframe.tool_main infer",
+    "process_observation": "    PID                  STARTED COMMAND\n 776539 Fri Oct 16 10:45:33 2026 python -m mirrorframe.tool_main infer\n",
+    "source_commit": "7137559c2401e64537243c36e2bc48237eb8c321",
+    "source_sha256": {
+      "tool_main.py": "0109b9a3531d26fa989cc00aa9804cb89b1f725a94bb2852c3833865ef38c477",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "query_repair_v2.py": "fbc023a279e3c0cd0822b2c3f8e5287f31383bb4221f772b0f3f8d7d68a16ced",
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "input_variants.py": "cb14c69bb7f4525953d81a343e2103836a8d5e26ade17addbcd8945e1951c80c",
+      "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+      "expansion_diagnostic.py": "e08d5f08976e5b59fa59884cc01b73d3a19a8fc237d5cc6622696eddbd8831f0",
+      "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+      "overlay_diagnostic.py": "d8aa6c3e96fcb82a6e86835e0b1e69463f79a095d29c262d5b78cdefe95ce20c"
+    },
+    "status": "complete",
+    "exit_code": 0,
+    "run": "/root/nas/spatialframe_tasks/tool-main/artifacts/runs/20261016T024559Z_pengxingchen-91_tool_main_infer"
+  },
+  "gpu_after": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1 MiB, 0 %\n",
+  "http": {
+    "pid": 776940,
+    "exec_session": 88155,
+    "url": "http://127.0.0.1:8770/",
+    "bind": "127.0.0.1",
+    "directory": "/root/nas/spatialframe_tasks/tool-main/artifacts/tool_main_v1",
+    "compute": false
+  },
+  "completed_utc": "2026-10-16T02:54:26Z",
+  "all_task_compute_finished": true
+}
