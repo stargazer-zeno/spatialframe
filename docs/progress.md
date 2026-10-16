@@ -4,6 +4,10 @@
 
 ## 当前交接摘要
 
+- **2026-10-16 身份监督主干消融执行中：** 用户授权两个独立checkout各一GPU；本分支research/identity-main-20261016在/root/nas/spatialframe_tasks/identity-main独占写入，原仓库01a3306只读。现有320对train、53对calibration、100对dev；取消新来源前置，不改变辅助标签来源。BASE/A/G/I原图同提示评价；A答案两次、G答案+几何状态、I再加身份字段，从相同原始Qwen基础模型独立初始化LoRA，1280 microsteps/160名义更新。继承旧调度最后一步LR=0，实际非零学习率159步。input_tokens记录用户前缀长度，full processed tokens可由input+supervised相加。
+- **资源与当前状态：** 仅GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95；现有Conda不改依赖，PYTHONPATH指向本checkout。runner/protocol/数据已冻结，I组8步smoke开始，正式训练和评价尚未完成。实际源码由protocol SHA和run/source_snapshot标识，基点提交不冒称包含新增实现。权重和完整run在本任务NAS，原始数据模型只读复用；不下载数据、不追加GRPO、不自动按dev调参。
+
+
 - **2026-10-15 查询语义审查与最小工具修复准备交付：** 按用户本轮授权完成40/40原图及28可用自动叠图的助手视觉审查，第一遍先冻结后关联历史统计；新增独立v2适配器/最小定位入口与640训练题CPU逐项比较。新来源仅库存准备，接受0/80图，正式9组未运行。[中文报告](query_repair_v2_report.md)，[更新协议](../configs/query_repair_v2_protocol.json)，紧凑证据artifacts/query_repair_v2/。
 - **授权与发现：** 本次诊断用assistant_visual_review替代待人工逐图确认，原因是继续语义诊断而不等待人工逐例输入；human_review=null、evidence_verified=false，历史接收与未来抽检/独立final要求不变。40图中助手判断29遗漏限定、7误译、4基本保留；36查询问题/2查询基本保留但后端失败/3几何看似合理但下游错/21至少一项不确定，标签可重叠且非因果。第一遍已见progress整体统计但未看逐例答案/审核框，限制已写入冻结记录。
 - **实现与局限：** fixed_tools.py哈希不变；v2最长物体匹配、末尾部位解析、可表达的动作/服饰/人物限定与显式失败，保留原转换和拒绝原因。640题仅40可表达、600明确unavailable（6.25%查询覆盖，非检测准确率）；14否定题全部拒绝。没有新工具/模型推理，不证明修复收益、不按旧dev调参。
