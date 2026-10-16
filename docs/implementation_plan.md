@@ -2,11 +2,11 @@
 
 用途：确定接下来做什么及何时交付。使用方式：按当前任务推进；研究要求见[实验协议](experiment_protocol.md)，环境命令见[迁移指南](next_stage_server_guide.md)，旧路线见[历史计划](archive/implementation_plan_through_20261003.md)。
 
-## 当前执行顺序（2026-10-16主干实验集成）
+## 当前执行顺序（2026-10-16匹配监督与CPU诊断）
 
-1. 工具修复与身份消融均已完成，见[工具报告](tool_main_v1_report.md)和[身份报告](identity_ablation_v1_report.md)。新工具相对原图配对+1pp，I−G配对0pp；均未形成主方法优势证据。
-2. 两分支审查合并、[综合报告](parallel_main_v1_report.md)、统一静态入口、独立核验与最终157项测试均已完成；按用户已有授权正常合入main推送，不重跑模型。
-3. 集成后只建议一次匹配重复答案监督的身份内容对照，在新来源冻结评价以区分身份字段、格式和重复监督；不在本轮启动。九组、GRPO、多种子、下载新数据和额外调参不在本轮范围。
+1. 既有BASE/A/G/I错误结构CPU诊断已完成，见[诊断报告](identity_diagnosis_v1_report.md)：I−G在same/opposite子集配对均无增益；完整raw核验、分组指标与逐题页已交付。
+2. 独立identity-match任务按用户授权使用现有320对train、53对校准、100对dev执行匹配监督对照；本任务不读取其运行结果、不调整其冻结方案。新来源独立验证留待以后，不是本轮前置条件。
+3. 两任务完成后由父会话在第三checkout审查并正常集成；保留原始报告、失败和负结果，复用有效检查，不重跑已完成模型实验。根据全量主指标、same/opposite与类别权衡给出下一步，不自动启动GRPO、多种子或追分实验。
 
 当前实际状态见[progress](progress.md)；研究限制见[实验协议](experiment_protocol.md)。以下保留历史路线，不能覆盖上述本轮边界。
 

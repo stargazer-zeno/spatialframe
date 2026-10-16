@@ -8,6 +8,11 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 | 路径 | 作用 | 使用方式／输入输出 | 状态 |
 |---|---|---|---|
+| [src/mirrorframe/identity_diagnosis.py](../src/mirrorframe/identity_diagnosis.py) | 旧BASE/A/G/I错误结构CPU诊断 | python -m mirrorframe.identity_diagnosis --out新目录；标签/旧raw→冻结分组、指标、静态页、哈希 | active |
+| [tests/test_identity_diagnosis.py](../tests/test_identity_diagnosis.py) | 严格解析、标签分组、配对迁移与source bootstrap测试 | unittest discovery；合成不完整/双错/类别输入→断言 | active |
+| [docs/identity_diagnosis_v1_report.md](identity_diagnosis_v1_report.md) | 旧身份监督诊断中文结果与证据边界 | 读取既有raw统计和标签；指导匹配监督解释，不改新训练方案 | active |
+| artifacts/identity_diagnosis_v1/ | 标签预定义groups、全子集metrics、200题cases、自含HTML、manifest及验收日志 | identity_diagnosis生成；图像只读核SHA，继承来源/evidence_verified=false，无新模型 | generated / Git紧凑产物 |
+
 | [docs/disconnect_continue_prompt.md](disconnect_continue_prompt.md) | SSH断线后的单一执行接管指令 | 读取各checkout progress/run；完成既有实验、报告和集成，不重复启动 | active |
 | [scripts/continue_disconnected.sh](../scripts/continue_disconnected.sh) | 远程tmux内运行接管Codex | 提示文件→NAS专属日志/final/exit code，不依赖本地SSH | active |
 | /root/nas/spatialframe_tasks/disconnect_handoff_20261016/ | 断线续接运行日志与最终回复 | 上述脚本生成；实际Codex JSONL/错误/结果/退出码，不随Git | generated |

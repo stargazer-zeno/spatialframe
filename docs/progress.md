@@ -4,6 +4,12 @@
 
 ## 当前交接摘要
 
+
+- **2026-10-16 既有身份结果CPU诊断完成：** 本分支research/identity-diagnosis-v1-20261016从4d894a5独立建立，仅本checkout写入。用户已授权现有数据后续实验，取消当前阶段新来源前置条件；本任务不训练、不推理、不占GPU、不下载、不等待人工审查。见[诊断报告](identity_diagnosis_v1_report.md)及artifacts/identity_diagnosis_v1/。
+- **实际发现：** 严格重解析1224条BASE/A/G/I raw，dev单题103/142/144/144、配对26/55/53/53一致。标签预定义same36对、opposite64对；A−BASE配对增益分别+2、+27，I−G两子集配对均0。I/G改变8题，A/G/I共同失败48题。未读取并行匹配新实验结果，不能据事后分组声称机制因果；辅助来源和evidence_verified=false不变。
+- **产物／核验／资源：** pengxingchen-91同NAS，groups在读取raw前冻结；输入/输出哈希与所有子集整数、纠错致错独立核验通过；Chromium解码200图卡、9个筛选及raw展开通过。无常驻页面服务，无计算或等卡待接管。最终完整unittest 163项通过（11.903秒），见tests_delivery.log；最终远程SHA在交付消息核实。源码身份是基点加manifest.generator_sha256；旧推理仍为历史protocol身份。没有新权重、部分run或缺失资源，页面自含缩略图，新增紧凑产物随Git。
+- **Git与下一动作：** clone发现历史lion09.jpg packed blob损坏，仅本对象库由原只读工作文件补写SHA1一致的loose对象（2f4eed3daa43c6624b96341f8694db0ac89d52b1），非本轮人体输入；未改原数据或源对象库。自己的分支提交推送并核实SHA，不合main；父集成会话负责合并CPU诊断与匹配实验。当前任务已完成，不等待另一个实验，不自动启动后续训练。
+
 - **2026-10-16 两主干实验与集成交付完成：** A工具分支0e8084ce71d1cb9e2b5caf8874b88bf11103af41、B身份分支5e706995f6df9dd3189397d607d05dac5becda96均已推送核实，正常merge进入research/integration-20261016（合并基点eeaeb83）；[中文综合报告](parallel_main_v1_report.md)、[工具原报告](tool_main_v1_report.md)、[身份原报告](identity_ablation_v1_report.md)及全部raw保留。工具dev C0/OLD_CT/NEW_CT正确141/134/143、配对53/49/54；身份BASE/A/G/I正确103/142/144/144、配对26/55/53/53。新工具相对原图配对+1pp区间[-6,+8]pp；I−G配对0pp区间[-5,+5]pp。两任务起点/视图不同，禁止跨任务分数因果归因，evidence_verified=false。
 - **验收：** 根执行方独立严格重算2142条raw整数、配对、侧别和转移，B同初始化/实际顺序/1280步与160名义更新（159非零LR）/token/adapter核验通过；A108回退逐字等同C0。合并raw/协议/冻结源码哈希一致；最终157项unittest通过12.106秒。统一Chromium检查612题、1224图、两页筛选/raw展开和入口链接通过，476张A缩略图复制后逐图SHA一致。详见artifacts/parallel_main_v1/delivery.json及审计/浏览器记录；未重跑模型或改raw。
 - **运行身份／资源：** pengxingchen-91、同NAS //172.20.137.85/pengxingchen。断线接管起点0d698c7，B原七阶段全部exit0，无中断恢复、无重复启动。A/B所有工具/训练/推理/等卡均已退出，无GPU驻留；只读HTTP8770恢复后PID789348（原776940自行消失，原因未知，未发kill）、8771 PID786831、统一8772 PID788090，均回环绑定；旧8765/8766未动。入口http://127.0.0.1:8772/parallel_main_v1/index.html；本机检查通过，不声称客户端转发已验证。
