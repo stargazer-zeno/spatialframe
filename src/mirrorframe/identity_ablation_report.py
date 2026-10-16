@@ -65,9 +65,25 @@ def report():
             rows=[pred[g][r['sample_id']] for r in gold]
             m,d=score(gold,rows);details[g]=d
             m['correct']=sum(r['correct'] for r in d);m['pair_correct']=round(m['pair_accuracy']*m['pair_n'])
-            m['body_recall']={side:dict(n=sum(r['frame']=='body' and r['semantic_answer']==side for r in gold),
-                correct=sum(r['frame']=='body' and r['semantic_answer']==side and pred[g][r['sample_id']]['semantic_answer']==side for r in gold)) for side in ('left','right')}
-            for v in m['body_recall'].values():v['recall']=v['correct']/v['n'] if v['n'] else None
+            independent={}
+            independent_pairs={}
+            for truth in gold:
+                try:
+                    decoded=json.loads(pred[g][truth['sample_id']]['raw']['text'],object_pairs_hook=lambda pairs:pairs)
+                    valid=isinstance(decoded,list) and len(decoded)==1 and decoded[0][0]=='semantic_answer' and decoded[0][1] in ('left','right','unknown')
+                    answer=decoded[0][1] if valid else None
+                except (ValueError,TypeError,IndexError,KeyError):
+                    answer=None
+                ok=int(answer==truth['semantic_answer']);independent[truth['sample_id']]=ok
+                independent_pairs.setdefault(truth['pair_id'],[]).append(ok)
+            if sum(independent.values())!=m['correct'] or sum(all(v) for v in independent_pairs.values())!=m['pair_correct']:
+                raise ValueError('independent raw integer rescore differs')
+            m['side_recall']={frame:{side:dict(n=sum(r['frame']==frame and r['semantic_answer']==side for r in gold),
+                correct=sum(r['frame']==frame and r['semantic_answer']==side and pred[g][r['sample_id']]['semantic_answer']==side for r in gold)) for side in ('left','right')} for frame in ('body','screen')}
+            for sides in m['side_recall'].values():
+                for v in sides.values():v['recall']=v['correct']/v['n'] if v['n'] else None
+            m['body_recall']=m['side_recall']['body']
+            m['prediction_distribution']={frame:dict(Counter(str(pred[g][r['sample_id']]['semantic_answer']) for r in gold if r['frame']==frame)) for frame in ('body','screen')}
             metrics[split][g]=m;counts[split][g]=dict(correct=m['correct'],pairs=m['pair_correct'],n=len(gold))
         for a,b in [('BASE','A'),('A','G'),('G','I')]:
             comparisons[split][a+'__'+b]=dict(**transitions(gold,details[a],details[b]),pairs=pair_transition(gold,details[a],details[b]),
@@ -89,6 +105,29 @@ def report():
         cards.append(f'<article data-change="{change}" data-split="{item["split"]}"><h3>{html.escape(sid)} · {item["split"]}</h3><p>{html.escape(row["question"])}；标签：{row["semantic_answer"]}</p><img loading="lazy" src="data:{mime};base64,{encoded}"><table><tr>{cells}</tr></table></article>')
     page='''<!doctype html><meta charset="utf-8"><title>身份监督消融</title><style>body{font:16px sans-serif;max-width:1100px;margin:24px auto}img{max-width:420px;max-height:340px}article{border-top:1px solid #ccc;padding:12px}td{vertical-align:top;width:25%;padding:8px}pre{white-space:pre-wrap}button{margin:6px}</style><h1>原图身份监督消融</h1><p>现有语料单种子开发结果；辅助标签，evidence_verified=false。筛选指 G→I 变化。</p><button onclick="filter('all')">全部</button><button onclick="filter('improve')">改善</button><button onclick="filter('harm')">退化</button><button onclick="filter('same')">不变</button>'''+''.join(cards)+'''<script>function filter(v){document.querySelectorAll('article').forEach(e=>e.hidden=v!=='all'&&e.dataset.change!==v)}</script>'''
     (out/'review.html').write_text(page)
+    lines=['# 原图身份字段监督消融', '',
+        '用途：记录现有数据单种子BASE/A/G/I实验。使用：与metrics.json、verification.json、run_index.json及review.html交叉核对。输入为冻结训练与真实预测，输出为开发结论。', '',
+        '三组均从原始Qwen3.5-4B独立初始化同配置LoRA，只使用320对训练原图；A答案两次，G答案与几何状态，I在G上增加body_identity。53对备用train作校准，100对dev作方案确定后的开发评价；历史暴露与辅助来源保留，evidence_verified=false。', '',
+        '|划分|组|正确/题数|两题均正确/对数|body|screen|身体左召回|身体右召回|', '|---|---|---|---|---|---|---|---|']
+    for split in ('calibration','dev_old','dev_new','dev'):
+        for group,m in metrics[split].items():
+            lines.append(f"|{split}|{group}|{m['correct']}/{m['n']}|{m['pair_correct']}/{m['pair_n']}|{m['frames']['body']['accuracy']:.1%}|{m['frames']['screen']['accuracy']:.1%}|{m['body_recall']['left']['recall']:.1%}|{m['body_recall']['right']['recall']:.1%}|")
+    lines.extend(['', '|dev组|类别|召回正确/总数|召回率|', '|---|---|---|---|'])
+    for group,m in metrics['dev'].items():
+        for frame,sides in m['side_recall'].items():
+            for side,v in sides.items():
+                lines.append(f"|{group}|{frame}/{side}|{v['correct']}/{v['n']}|{v['recall']:.1%}|")
+    lines.extend(['', '|dev比较|纠错|致错|单题净变化/95%区间|配对净变化/95%区间|', '|---|---|---|---|---|'])
+    for name,c in comparisons['dev'].items():
+        lines.append(f"|{name}|{c['wrong_to_right']}|{c['right_to_wrong']}|{c['net_accuracy_change']:.1%} / {c['net_change_ci95']}|{c['pairs']['net_accuracy_change']:.1%} / {c['pairs']['net_change_ci95']}|")
+    lines.extend(['', '区间按source_group配对bootstrap 2000次、seed20260920；为探索性开发区间，不能消除历史暴露或单种子限制。unknown/格式失败仍计错。', '',
+        '|训练组|单GPU训练壁钟秒|显存峰值GB|监督token|用户前缀token|视觉token|', '|---|---|---|---|---|---|'])
+    for group,t in training.items():
+        lines.append(f"|{group}|{t['seconds']:.1f}|{t['peak_gpu_bytes']/1e9:.2f}|{t['supervised_tokens']}|{t['input_tokens']}|{t['visual_tokens']}|")
+    lines.extend(['', '同样本顺序与160次名义optimizer更新；继承原调度最后一步LR=0，159次非零学习率更新。input_tokens指用户前缀，完整处理序列token=前缀+监督；视觉token包含在前缀内。等步数/等样本暴露不等于等计算。训练秒数含CPU输入准备与checkpoint保存，是单GPU训练壁钟时间，并非CUDA kernel事件时间或在线延迟。训练初始化哈希一致且最终权重均变化，旧adapter和smoke权重均未用于正式初始化。', '',
+        '解释边界：I-G只隔离加入身份字段监督的增量。body题的身份字段与最终答案冗余，因此即使有增益也不能单凭此结果声称身体结构绑定。训练任务同时改变输出字段长度；本轮不区分身份概念收益与重复监督/格式效应。没有根据dev修改规则、选checkpoint或追加训练。', '',
+        '完整权重、run/source_snapshot与steps保留独立任务NAS，紧凑raw和指标随Git；review.html内嵌原图缩略图，仅供核验，实际模型原图哈希见逐题记录。'])
+    (out/'report.md').write_text('\n'.join(lines)+'\n')
     write_json(out/'artifact_manifest.json',dict(files={str(p):sha256(p) for p in sorted(out.glob('*')) if p.is_file()},
         regeneration='python -m mirrorframe.identity_ablation_report; original raw and adapters preserved in task NAS runs'))
     print(json.dumps(counts,ensure_ascii=False))

@@ -4,6 +4,11 @@
 
 ## 当前交接摘要
 
+- **2026-10-16 本地断网前运行交接（未暂停）：** 用户本地即将断网；服务器上的B序列继续运行。A与G均完成1280 microsteps/160名义更新，用时2601.70/2584.25秒；I正在训练，BASE/A/G/I评价尚未完成。身份消融不依赖用户网络，训练使用NAS本地输入/权重。详见artifacts/identity_ablation_v1/disconnect_handoff.json快照（不是实时状态）。
+- **存活与续接：** 主机pengxingchen-91；sequence父conda PID774584、runner774594、当前I PID780072；PGID/SID774584，无控制TTY，stdin=/dev/null，输出到常规日志；因此SSH终端断开本身不应向此会话发送HUP，但不能保证上游app-server主动清理时仍存活。不要重启或复制训练。回连先查进程身份、sequence.json和各run/status，再处理真实状态。无授权停止任何本任务训练。
+- **剩余步骤：** 原自动序列运行完I和四组评价后，执行report、独立核验、浏览器检查、最终全套测试、中文报告及提交推送；然后由root集成。不能把本断网交接当实验交付。若run真的中断，保留partial并新run完整重做该组，不能拼接或从旧PID猜测。
+
+
 - **2026-10-16 身份监督主干消融执行中：** 用户授权两个独立checkout各一GPU；本分支research/identity-main-20261016在/root/nas/spatialframe_tasks/identity-main独占写入，原仓库01a3306只读。现有320对train、53对calibration、100对dev；取消新来源前置，不改变辅助标签来源。BASE/A/G/I原图同提示评价；A答案两次、G答案+几何状态、I再加身份字段，从相同原始Qwen基础模型独立初始化LoRA，1280 microsteps/160名义更新。继承旧调度最后一步LR=0，实际非零学习率159步。input_tokens记录用户前缀长度，full processed tokens可由input+supervised相加。
 - **资源与当前状态：** 仅GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95；现有Conda不改依赖，PYTHONPATH指向本checkout。runner/protocol/数据已冻结，I组8步smoke开始，正式训练和评价尚未完成。实际源码由protocol SHA和run/source_snapshot标识，基点提交不冒称包含新增实现。权重和完整run在本任务NAS，原始数据模型只读复用；不下载数据、不追加GRPO、不自动按dev调参。
 
