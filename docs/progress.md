@@ -4,6 +4,10 @@
 
 ## 当前交接摘要
 
+- **2026-10-16 匹配监督后续实验正在执行：** 用户授权由两个子会话自动完成，现有数据和权重继续复用，无新数据前置条件。`identity-match`分支负责M_ID/M_REP共同输入和中性辅助字段对照，最终正式训练分配GPU UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2`（GPU0）。初始GPU0被占，改分配GPU1完成M_ID smoke后又被其他任务占用；父会话06:42 UTC确认GPU0空闲并授权版本化资源适配，数据/模板/预算不变，旧协议和失败run保留；`identity-diagnosis`分支只做旧BASE/A/G/I的CPU诊断。主会话仅写本独立integration checkout，负责独立审计、综合报告和正常合并推送。完整1280序列输入/token匹配已通过独立审计；M_ID smoke通过、M_REP在模型加载前因GPU占用失败，资源适配后将在tmux中继续缺失smoke及正式两组。CPU诊断已完整交付，163项测试通过，远程分支SHA为a99c0d86990254cc2cc4c4751be2bda8e68f3d56，等待本会话最终审查集成。正式训练尚未完成，不能把准备或CPU分析记为实验完成。
+- **接管与完整性：** 主机pengxingchen-91、NAS源未变，旧集成干净且远程main基点为4d894a5c590c27161d9eeb39b00f9cfc6bb89fef。本轮clone发现历史pack中的lion09.jpg对象损坏；原有工作文件Git blob SHA1仍为2f4eed3daa43c6624b96341f8694db0ac89d52b1（243586字节），各新clone从该已核验本地文件补loose对象。旧checkout及数据未改，不下载新图片；本集成新pack已通过verify-pack，损坏旧pack原样隔离保存于本clone的.git/recovery，完整fsck核验状态见恢复记录。该动物图片不参与本轮人体实验。
+- **待完成：** 主实验1280例完整模板核验、真实smoke、两组训练与612条评价、各分支测试/推送、独立raw审计、统一页面和集成验收。详细实际运行状态以两个子任务run索引为准；下一步先完成当前阶段，不启动额外实验。
+
 - **2026-10-16 两主干实验与集成交付完成：** A工具分支0e8084ce71d1cb9e2b5caf8874b88bf11103af41、B身份分支5e706995f6df9dd3189397d607d05dac5becda96均已推送核实，正常merge进入research/integration-20261016（合并基点eeaeb83）；[中文综合报告](parallel_main_v1_report.md)、[工具原报告](tool_main_v1_report.md)、[身份原报告](identity_ablation_v1_report.md)及全部raw保留。工具dev C0/OLD_CT/NEW_CT正确141/134/143、配对53/49/54；身份BASE/A/G/I正确103/142/144/144、配对26/55/53/53。新工具相对原图配对+1pp区间[-6,+8]pp；I−G配对0pp区间[-5,+5]pp。两任务起点/视图不同，禁止跨任务分数因果归因，evidence_verified=false。
 - **验收：** 根执行方独立严格重算2142条raw整数、配对、侧别和转移，B同初始化/实际顺序/1280步与160名义更新（159非零LR）/token/adapter核验通过；A108回退逐字等同C0。合并raw/协议/冻结源码哈希一致；最终157项unittest通过12.106秒。统一Chromium检查612题、1224图、两页筛选/raw展开和入口链接通过，476张A缩略图复制后逐图SHA一致。详见artifacts/parallel_main_v1/delivery.json及审计/浏览器记录；未重跑模型或改raw。
 - **运行身份／资源：** pengxingchen-91、同NAS //172.20.137.85/pengxingchen。断线接管起点0d698c7，B原七阶段全部exit0，无中断恢复、无重复启动。A/B所有工具/训练/推理/等卡均已退出，无GPU驻留；只读HTTP8770恢复后PID789348（原776940自行消失，原因未知，未发kill）、8771 PID786831、统一8772 PID788090，均回环绑定；旧8765/8766未动。入口http://127.0.0.1:8772/parallel_main_v1/index.html；本机检查通过，不声称客户端转发已验证。

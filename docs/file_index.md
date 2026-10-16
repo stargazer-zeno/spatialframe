@@ -261,3 +261,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |[scripts/check_parallel_main.py](../scripts/check_parallel_main.py)|--tool-root PATH --identity-root PATH --out NEW_JSON；读取两任务gold/raw/协议及NAS权重，独立严格解析与整数/转移/训练身份核验，不加载模型|active|
 |[scripts/check_parallel_review.py](../scripts/check_parallel_review.py)|--url http://127.0.0.1:8772 --out NEW_JSON；统一静态入口和两份指标→Chromium图像/过滤/raw展开检查及截图|active|
 |artifacts/parallel_main_v1/|本次集成生成；手写index.html统一链接两页，check_parallel_main/check_parallel_review生成审计及浏览器记录，thumbnail_copy记录冻结复制，supervision_distribution由冻结train_I逐条统计；delivery索引最终测试/源码/产物SHA；紧凑产物随Git|generated/active|
+
+
+## 匹配监督集成独立核验（2026-10-16）
+
+- `scripts/check_identity_match.py`：active，独立核验两组训练目标、输入、实际更新及raw；`--root CHECKOUT --out NEW_JSON`运行，`--prepared-only`仅审查准备状态，输出不可冒充完整实验完成。
+- `tests/test_identity_match_audit.py`：active，unittest；合成反例检验组提示泄漏、重复slot、错误辅助值和新增目标字段会被独立审计拒绝，不构成实验数据。
+- `artifacts/identity_match_integration_v1/`：generated/active，`check_identity_match.py`生成准备/最终独立审计，git_recovery记录仅本新clone的对象库恢复；后续交付清单索引测试、页面与报告，不包含模型权重。
