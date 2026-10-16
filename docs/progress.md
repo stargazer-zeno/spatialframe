@@ -4,6 +4,9 @@
 
 ## 当前交接摘要
 
+- **资源适配：** GPU1在M_ID smoke成功后被外部任务占用，M_REP smoke及M_ID正式尝试均在claim_gpu阶段60秒超时，未加载模型/未训练，旧顺序进程和tmux已自然退出。父执行方明确重新分配唯一GPU0（GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2，同RTX3090）；旧协议、失败索引/日志/sequence均以_resource_gpu1保留，新protocol引用旧SHA，仅GPU常量/源码与来源记录适配。原1280例模板检查及成功M_ID smoke复用；M_REP重新smoke、两组正式均从base在GPU0新run，不是断点恢复。
+
+
 - **2026-10-16 匹配监督新阶段执行中：** 用户授权由子会话自动完成M_ID/M_REP两组匹配训练与评价，复用现有320/53/100对，不下载数据，不以人工审批或正向成绩为门槛。独立checkout identity-match、分支research/identity-match-v1-20261016，基点4d894a5；GPU仅GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95。协议与完整模板检查在artifacts/identity_match_v1，训练/评价由scripts/run_identity_match.py顺序执行并保存PID、日志、退出码。正式运行状态以该目录sequence/active_stage及run status为准，准备完成不等于实验完成。
 - **资源与修复：** pengxingchen-91、原NAS，只读复用原仓库图像/权重。独立clone发现历史pack的lion09.jpg blob损坏，但原工作文件Git OID一致；仅在本clone用原工作文件写正确loose对象2f4eed3daa43c6624b96341f8694db0ac89d52b1恢复，不修改源仓库、没有下载图像。该狮子图不参与本轮人体实验。源runner保持冻结，新模块identity_match独立。
 - **证据边界：** 同提示/结构/token长度，唯一辅助目标内容差异；body任务辅助值相同，部分screen任务不同。单种子、历史暴露开发评价、辅助来源与evidence_verified=false不变。旧BASE/A/G/I仅背景参照，不把跨模板差异视作因果。下一步先完整模板核验、两组smoke，再各自从base正式训练与C0评价，最后审计报告/完整测试/推送；不自动扩组。

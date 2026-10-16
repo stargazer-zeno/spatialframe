@@ -23,7 +23,7 @@ ROOT = Path('artifacts/identity_match_v1')
 ORIGINAL = Path('/root/nas/spatialframe')
 MAIN = Path('data/annotations/assisted_reviewed_v3/pairs.jsonl')
 RESERVE = MAIN.with_name('reserve_pairs.jsonl')
-GPU = 'GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95'
+GPU = 'GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2'
 SEED = 20260920
 STATE_PREFIX = ('Inspect the current image and question. Return only JSON with state containing '
     'frame (body or screen), target_box and owner_box ([xmin,ymin,xmax,ymax] in original '

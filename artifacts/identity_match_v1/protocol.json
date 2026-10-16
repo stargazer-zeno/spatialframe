@@ -1,9 +1,9 @@
 {
   "name": "identity_match_v1",
   "frozen_utc": "2026-10-16T06:36:57Z",
-  "source_commit": "4d894a5c590c27161d9eeb39b00f9cfc6bb89fef",
+  "source_commit": "776c7c8e293d9b6a00291512d30616468508e503",
   "source_sha256": {
-    "identity_match.py": "6022c037c09c55cc299dc5f2f36ac55e2702aa320a0fb1ea72fe7069d9eacf57",
+    "identity_match.py": "a385659e455963e904f0d895ac955c239918b7a0720f53c496a42d7a1d47ae5f",
     "assisted_sft.py": "731a62cf23bf80afb2e1f4f8bb6b2330bbae5fc944a2f953486a85f8709ed0ab",
     "expansion_diagnostic.py": "e08d5f08976e5b59fa59884cc01b73d3a19a8fc237d5cc6622696eddbd8831f0",
     "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
@@ -129,7 +129,7 @@
       "safetensors": "0.7.0",
       "qwen-vl-utils": "0.0.14"
     },
-    "created_utc": "2026-10-16T06:36:57Z",
+    "created_utc": "2026-10-16T06:42:19Z",
     "cuda_visible_devices": null,
     "model_metadata_sha256": {
       "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
@@ -174,8 +174,8 @@
       "geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
       "identity_ablation.py": "b0f17a5c5fc8e9bf9b51f2c0349a756b65a8e87cb50531f6d4b8d652fc7e5d25",
       "identity_ablation_report.py": "96feededabaef0d24f1cebadc7c662445ec1d2d0ee2135c8ed1fe495b015b0b4",
-      "identity_match.py": "6022c037c09c55cc299dc5f2f36ac55e2702aa320a0fb1ea72fe7069d9eacf57",
-      "identity_match_report.py": "0f7a96011cc567b200372d5cc7c2d8558fb6e35d7892c9e285f1169f817493e6",
+      "identity_match.py": "a385659e455963e904f0d895ac955c239918b7a0720f53c496a42d7a1d47ae5f",
+      "identity_match_report.py": "664adab1894c8871b60cb4344909c52dd0dbe2ff60c84f6cc3301da1b308d7d0",
       "input_search.py": "bed0cef60fb7b14de6b67daee3ad039e2b1cc57de9a01b7f4517ad528d0385bd",
       "input_search_report.py": "d64b6675ca8d465c2297d8d46b11fd5e95289c4377e141056f64f93198b06e53",
       "input_variants.py": "cb14c69bb7f4525953d81a343e2103836a8d5e26ade17addbcd8945e1951c80c",
@@ -215,7 +215,7 @@
   },
   "original_image_root": "/root/nas/spatialframe/data/mirrorqa_dedup_v1/images",
   "original_checkout": "/root/nas/spatialframe",
-  "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+  "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
   "seed": 20260920,
   "epochs": 1,
   "micro_batch": 1,
@@ -255,5 +255,19 @@
   "evidence_verified": false,
   "matching_sha256": "599638818ef31c68e821d0ef0cad026721902a1b90a07f1e168b7c0b21510d07",
   "primary_comparison": "M_ID - M_REP paired correctness",
-  "subsets": "frozen same/opposite identity vs screen answer; old/new dev; body/screen left/right"
+  "subsets": "frozen same/opposite identity vs screen answer; old/new dev; body/screen left/right",
+  "parent_protocol_sha256": "65cbaf2250d487dc83814009493445391540a69218d0ad1617260b7b0f39ab79",
+  "parent_protocol_path": "artifacts/identity_match_v1/protocol_resource_gpu1.json",
+  "resource_adaptation": {
+    "utc": "2026-10-16T06:42:18Z",
+    "reason": "GPU1 claimed by another task after successful M_ID smoke; explicit parent reassignment to idle same-model GPU0",
+    "changes": [
+      "GPU UUID and source hash only; data/targets/templates/config unchanged"
+    ],
+    "prior_compute_exited": true,
+    "prior_failed_stages_no_model_loaded": true,
+    "reused_smoke": "smoke_M_ID.json",
+    "old_smoke_gpu": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+    "formal_gpu": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+  }
 }
