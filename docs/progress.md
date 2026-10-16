@@ -4,7 +4,10 @@
 
 ## 当前交接摘要
 
-- **2026-10-16 工具主干阶段执行中：** 用户授权现有数据、独立checkout/分支/GPU并行任务；取消新来源与人工审查前置。本分支research/tool-main-20261016只执行A，身份消融由另一独立分支执行。v3训练CPU查询576/640允许，64拒绝；这是查询覆盖，不是定位准确率。协议artifacts/tool_main_v1/protocol.json；7项相关测试通过，真实smoke/工具/回答尚待完成，未声明实验完成。原仓库只读，原main基点01a3306，pengxingchen-91/NAS；固定GPU UUID 72f3be6a尾卡，实际资源路径见协议。
+- **2026-10-16 工具主干阶段已完成：** 用户授权既有数据、两个独立checkout/GPU并行，取消新来源和人工检查前置。本分支A完成独立v3、640训练题审计、真实smoke、306题新工具/新回答及612旧C0/CT身份核验复用；[中文报告](tool_main_v1_report.md)，artifacts/tool_main_v1/。v3训练查询允许576/640，实际校准+dev工具198/306可用，不能混称定位准确率。
+- **实际结果／决策：** dev C0/OLD_CT/NEW_CT正确141/134/143，配对53/49/54；新对旧11纠错2致错，新对原图14纠错12致错。相对原图配对+1pp的95%源图区间[-6,+8]pp，body成绩/左右召回不变，净增2题来自screen。保留工程修复，不宣称已证明自动工具优于原图；下一动作只与并行身份消融共同审查集成，不追加调参/GRPO/下载。
+- **验收／来源：** 最终152项测试通过13.104秒；独立raw整数/配对/转移、全部源码快照/图片核验通过，108回退与C0图像/提示/raw完全相同。既有40图诊断原SHA已验证，未重做，不改human_review=null/evidence_verified=false；现有语料结果仍属开发证据。Chromium306题/918图、筛选及截图已核验，在线http://127.0.0.1:8770/（仅本机验证）。
+- **Git／运行／资源：** research/tool-main-20261016；原仓库01a3306只读，实施提交7137559；冻结基点+实际source_snapshot/SHA为推理身份，最终交付提交在消息核实。host pengxingchen-91/NAS；工具run20261016T021556Z_pengxingchen-91_tool_main_tools、推理run20261016T024559Z_pengxingchen-91_tool_main_infer，在/root/nas/spatialframe_tasks/tool-main/artifacts/runs。工具PID774918、推理PID776539均已正常退出，无等卡或驻留；GPU0 UUID72f3be6a…已1MiB/0%，不动任务B。仅保留本任务只读HTTP PID776940/8770。完整runs/视图留NAS，紧凑证据和源码随Git，缩略图可重建；未增加权重/不可替代传输资源，无未运行组或中断计算。最终远程SHA不自引用回写。
 
 - **2026-10-15 查询语义审查与最小工具修复准备交付：** 按用户本轮授权完成40/40原图及28可用自动叠图的助手视觉审查，第一遍先冻结后关联历史统计；新增独立v2适配器/最小定位入口与640训练题CPU逐项比较。新来源仅库存准备，接受0/80图，正式9组未运行。[中文报告](query_repair_v2_report.md)，[更新协议](../configs/query_repair_v2_protocol.json)，紧凑证据artifacts/query_repair_v2/。
 - **授权与发现：** 本次诊断用assistant_visual_review替代待人工逐图确认，原因是继续语义诊断而不等待人工逐例输入；human_review=null、evidence_verified=false，历史接收与未来抽检/独立final要求不变。40图中助手判断29遗漏限定、7误译、4基本保留；36查询问题/2查询基本保留但后端失败/3几何看似合理但下游错/21至少一项不确定，标签可重叠且非因果。第一遍已见progress整体统计但未看逐例答案/审核框，限制已写入冻结记录。
