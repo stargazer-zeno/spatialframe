@@ -1,0 +1,103 @@
+{
+  "status": "passed",
+  "checks": [
+    "complete raw coverage",
+    "strict reparse",
+    "same input/prompt/tokens",
+    "fresh same-seed identical initial LoRA hashes",
+    "1280 microsteps/160 updates",
+    "same sample-slot order",
+    "weight update and final adapter hashes",
+    "independent integer counts"
+  ],
+  "counts": {
+    "calibration": {
+      "BASE": {
+        "correct": 50,
+        "pairs": 10,
+        "n": 106
+      },
+      "A": {
+        "correct": 76,
+        "pairs": 30,
+        "n": 106
+      },
+      "G": {
+        "correct": 74,
+        "pairs": 27,
+        "n": 106
+      },
+      "I": {
+        "correct": 78,
+        "pairs": 31,
+        "n": 106
+      }
+    },
+    "dev_old": {
+      "BASE": {
+        "correct": 83,
+        "pairs": 19,
+        "n": 160
+      },
+      "A": {
+        "correct": 113,
+        "pairs": 44,
+        "n": 160
+      },
+      "G": {
+        "correct": 115,
+        "pairs": 43,
+        "n": 160
+      },
+      "I": {
+        "correct": 115,
+        "pairs": 43,
+        "n": 160
+      }
+    },
+    "dev_new": {
+      "BASE": {
+        "correct": 20,
+        "pairs": 7,
+        "n": 40
+      },
+      "A": {
+        "correct": 29,
+        "pairs": 11,
+        "n": 40
+      },
+      "G": {
+        "correct": 29,
+        "pairs": 10,
+        "n": 40
+      },
+      "I": {
+        "correct": 29,
+        "pairs": 10,
+        "n": 40
+      }
+    },
+    "dev": {
+      "BASE": {
+        "correct": 103,
+        "pairs": 26,
+        "n": 200
+      },
+      "A": {
+        "correct": 142,
+        "pairs": 55,
+        "n": 200
+      },
+      "G": {
+        "correct": 144,
+        "pairs": 53,
+        "n": 200
+      },
+      "I": {
+        "correct": 144,
+        "pairs": 53,
+        "n": 200
+      }
+    }
+  }
+}
