@@ -1,5 +1,7 @@
 # 当前实施计划
 
+当前授权阶段：匹配监督M_ID/M_REP，使用现有数据（新来源不作为当前前置）。顺序为完整模板与输入隔离验证→两组小型smoke→各自base初始化正式训练→统一C0校准/dev→raw与token/权重审计→中文报告、页面和完整unittest→提交推送任务分支。主比较M_ID−M_REP配对正确率；固定same/opposite和左右类别分析，负结果同样完成交付。不根据并行CPU诊断或dev追加调参，不启动GRPO。详细冻结条件见artifacts/identity_match_v1/protocol.json，当前状态见progress；下列原集成计划作为历史背景。
+
 用途：确定接下来做什么及何时交付。使用方式：按当前任务推进；研究要求见[实验协议](experiment_protocol.md)，环境命令见[迁移指南](next_stage_server_guide.md)，旧路线见[历史计划](archive/implementation_plan_through_20261003.md)。
 
 ## 当前执行顺序（2026-10-16主干实验集成）

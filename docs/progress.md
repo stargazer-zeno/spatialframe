@@ -4,6 +4,11 @@
 
 ## 当前交接摘要
 
+- **2026-10-16 匹配监督新阶段执行中：** 用户授权由子会话自动完成M_ID/M_REP两组匹配训练与评价，复用现有320/53/100对，不下载数据，不以人工审批或正向成绩为门槛。独立checkout identity-match、分支research/identity-match-v1-20261016，基点4d894a5；GPU仅GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95。协议与完整模板检查在artifacts/identity_match_v1，训练/评价由scripts/run_identity_match.py顺序执行并保存PID、日志、退出码。正式运行状态以该目录sequence/active_stage及run status为准，准备完成不等于实验完成。
+- **资源与修复：** pengxingchen-91、原NAS，只读复用原仓库图像/权重。独立clone发现历史pack的lion09.jpg blob损坏，但原工作文件Git OID一致；仅在本clone用原工作文件写正确loose对象2f4eed3daa43c6624b96341f8694db0ac89d52b1恢复，不修改源仓库、没有下载图像。该狮子图不参与本轮人体实验。源runner保持冻结，新模块identity_match独立。
+- **证据边界：** 同提示/结构/token长度，唯一辅助目标内容差异；body任务辅助值相同，部分screen任务不同。单种子、历史暴露开发评价、辅助来源与evidence_verified=false不变。旧BASE/A/G/I仅背景参照，不把跨模板差异视作因果。下一步先完整模板核验、两组smoke，再各自从base正式训练与C0评价，最后审计报告/完整测试/推送；不自动扩组。
+
+
 - **2026-10-16 两主干实验与集成交付完成：** A工具分支0e8084ce71d1cb9e2b5caf8874b88bf11103af41、B身份分支5e706995f6df9dd3189397d607d05dac5becda96均已推送核实，正常merge进入research/integration-20261016（合并基点eeaeb83）；[中文综合报告](parallel_main_v1_report.md)、[工具原报告](tool_main_v1_report.md)、[身份原报告](identity_ablation_v1_report.md)及全部raw保留。工具dev C0/OLD_CT/NEW_CT正确141/134/143、配对53/49/54；身份BASE/A/G/I正确103/142/144/144、配对26/55/53/53。新工具相对原图配对+1pp区间[-6,+8]pp；I−G配对0pp区间[-5,+5]pp。两任务起点/视图不同，禁止跨任务分数因果归因，evidence_verified=false。
 - **验收：** 根执行方独立严格重算2142条raw整数、配对、侧别和转移，B同初始化/实际顺序/1280步与160名义更新（159非零LR）/token/adapter核验通过；A108回退逐字等同C0。合并raw/协议/冻结源码哈希一致；最终157项unittest通过12.106秒。统一Chromium检查612题、1224图、两页筛选/raw展开和入口链接通过，476张A缩略图复制后逐图SHA一致。详见artifacts/parallel_main_v1/delivery.json及审计/浏览器记录；未重跑模型或改raw。
 - **运行身份／资源：** pengxingchen-91、同NAS //172.20.137.85/pengxingchen。断线接管起点0d698c7，B原七阶段全部exit0，无中断恢复、无重复启动。A/B所有工具/训练/推理/等卡均已退出，无GPU驻留；只读HTTP8770恢复后PID789348（原776940自行消失，原因未知，未发kill）、8771 PID786831、统一8772 PID788090，均回环绑定；旧8765/8766未动。入口http://127.0.0.1:8772/parallel_main_v1/index.html；本机检查通过，不声称客户端转发已验证。
