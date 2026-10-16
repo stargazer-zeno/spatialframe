@@ -238,3 +238,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_identity_ablation.py`：active；unittest；接收训练fixture→字段增量、提示隔离、任务等价和来源划分检查。
 - `artifacts/identity_ablation_v1/`：generated/active；由上述模块生成；协议、train/eval输入、紧凑记录、报告与核验页随Git；`preparation/`源快照和完整`artifacts/runs/`权重保留任务NAS，不进入普通Git。
 - `scripts/run_identity_ablation.py`：active；成功I smoke后顺序独立运行A/G/I训练和BASE/A/G/I评价；输入冻结协议，输出每阶段log与sequence状态；失败不阻断无依赖组。
+
+- `docs/identity_ablation_v1_report.md`：active；阅读入口；完整raw/指标/审计→中文结论、类别偏置与成本解释、NAS/Git交接。
+- `artifacts/identity_ablation_v1/results/`：generated/active；identity_ablation_report生成，独立审计和Chromium核验补充；1224条raw、3840条训练steps、指标/run索引/报告、自含缩略图页面与验收记录随Git；权重和完整run仅任务NAS。

@@ -1,17 +1,13 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-15。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。使用方式：会话开始先读本文；旧日志按需查阅[历史台账](archive/progress_through_20261003.md)。更新日期：2026-10-16。
 
 ## 当前交接摘要
 
-- **2026-10-16 本地断网前运行交接（未暂停）：** 用户本地即将断网；服务器上的B序列继续运行。A与G均完成1280 microsteps/160名义更新，用时2601.70/2584.25秒；I正在训练，BASE/A/G/I评价尚未完成。身份消融不依赖用户网络，训练使用NAS本地输入/权重。详见artifacts/identity_ablation_v1/disconnect_handoff.json快照（不是实时状态）。
-- **存活与续接：** 主机pengxingchen-91；sequence父conda PID774584、runner774594、当前I PID780072；PGID/SID774584，无控制TTY，stdin=/dev/null，输出到常规日志；因此SSH终端断开本身不应向此会话发送HUP，但不能保证上游app-server主动清理时仍存活。不要重启或复制训练。回连先查进程身份、sequence.json和各run/status，再处理真实状态。无授权停止任何本任务训练。
-- **剩余步骤：** 原自动序列运行完I和四组评价后，执行report、独立核验、浏览器检查、最终全套测试、中文报告及提交推送；然后由root集成。不能把本断网交接当实验交付。若run真的中断，保留partial并新run完整重做该组，不能拼接或从旧PID猜测。
-
-
-- **2026-10-16 身份监督主干消融执行中：** 用户授权两个独立checkout各一GPU；本分支research/identity-main-20261016在/root/nas/spatialframe_tasks/identity-main独占写入，原仓库01a3306只读。现有320对train、53对calibration、100对dev；取消新来源前置，不改变辅助标签来源。BASE/A/G/I原图同提示评价；A答案两次、G答案+几何状态、I再加身份字段，从相同原始Qwen基础模型独立初始化LoRA，1280 microsteps/160名义更新。继承旧调度最后一步LR=0，实际非零学习率159步。input_tokens记录用户前缀长度，full processed tokens可由input+supervised相加。
-- **资源与当前状态：** 仅GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95；现有Conda不改依赖，PYTHONPATH指向本checkout。runner/protocol/数据已冻结，I组8步smoke开始，正式训练和评价尚未完成。实际源码由protocol SHA和run/source_snapshot标识，基点提交不冒称包含新增实现。权重和完整run在本任务NAS，原始数据模型只读复用；不下载数据、不追加GRPO、不自动按dev调参。
-
+- **2026-10-16 身份消融已完整完成：** 原七阶段序列全部exit0，断线接管后未重复启动。BASE/A/G/I各306条评价；dev正确103/142/144/144，配对26/55/53/53。I−G四纠错四致错，配对0pp、95%区间[-5,+5]pp，没有达到+5pp候选门槛。见[完整中文报告](identity_ablation_v1_report.md)。历史暴露、辅助来源及evidence_verified=false保持不变。
+- **真实训练与验收：** A/G/I各1280条、160名义更新（159非零LR），初始LoRA SHA一致、最终adapter不同、顺序/token/权重哈希已独立核对。训练组件秒2601.696/2584.247/2539.298，监督token11520/63862/68342。150项最终测试通过33.883秒；1224 raw独立重算、306图及过滤/raw展开浏览器检查通过。完整run/source_snapshot和权重仅NAS，紧凑raw/steps/report/HTML随Git，精确身份见results/run_index.json和independent_audit.json。
+- **交接身份与进程：** host pengxingchen-91、共享NAS //172.20.137.85/pengxingchen；branch research/identity-main-20261016，接管源码c982531，冻结基点01a3306+protocol SHA及run快照为实际推理源码。三训练四评价及原runner774594均已退出；原GPU UUID d1dfbcd1…无本任务计算、等待或驻留。仅保留127.0.0.1:8771只读页面PID786831；旧服务不变。未中断、无缺失资源，后续提交与远程SHA在交付消息核实。
+- **下一动作：** 唯一写入方在integration审查合并A/B、形成综合报告/统一入口、完整测试后按已有授权正常合入main并推送。不启动下一轮实验。body_identity与body答案320/320重复，不能把字段监督称为已证明结构绑定。
 
 - **2026-10-15 查询语义审查与最小工具修复准备交付：** 按用户本轮授权完成40/40原图及28可用自动叠图的助手视觉审查，第一遍先冻结后关联历史统计；新增独立v2适配器/最小定位入口与640训练题CPU逐项比较。新来源仅库存准备，接受0/80图，正式9组未运行。[中文报告](query_repair_v2_report.md)，[更新协议](../configs/query_repair_v2_protocol.json)，紧凑证据artifacts/query_repair_v2/。
 - **授权与发现：** 本次诊断用assistant_visual_review替代待人工逐图确认，原因是继续语义诊断而不等待人工逐例输入；human_review=null、evidence_verified=false，历史接收与未来抽检/独立final要求不变。40图中助手判断29遗漏限定、7误译、4基本保留；36查询问题/2查询基本保留但后端失败/3几何看似合理但下游错/21至少一项不确定，标签可重叠且非因果。第一遍已见progress整体统计但未看逐例答案/审核框，限制已写入冻结记录。
