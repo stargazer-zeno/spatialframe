@@ -4,16 +4,10 @@
 
 ## 当前交接摘要
 
-- **正式训练进度（2026-10-16 07:28Z）：** M_ID已完成1280微步、160次实际更新（159非零LR），训练组件2596.35秒、监督68982/前缀544476/视觉227800 token；权重从8ca6…更新为aaccf822…，run为artifacts/runs/20261016T064311Z_pengxingchen-91_identity_match_M_ID_train_354fabea。M_REP正在同GPU0从base独立训练，PID799633，run为artifacts/runs/20261016T072653Z_pengxingchen-91_identity_match_M_REP_train_4d5d6612，tmux spatialframe-identity-match-v1顺序托管，随后自动两组各306题C0评价。当前尚无新评价成绩，不宣称本轮完成；实际最新状态以active_stage/sequence及run/status为准。
-
-
-- **资源适配：** GPU1在M_ID smoke成功后被外部任务占用，M_REP smoke及M_ID正式尝试均在claim_gpu阶段60秒超时，未加载模型/未训练，旧顺序进程和tmux已自然退出。父执行方明确重新分配唯一GPU0（GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2，同RTX3090）；旧协议、失败索引/日志/sequence均以_resource_gpu1保留，新protocol引用旧SHA，仅GPU常量/源码与来源记录适配。原1280例模板检查及成功M_ID smoke复用；M_REP重新smoke、两组正式均从base在GPU0新run，不是断点恢复。
-
-
-- **2026-10-16 匹配监督新阶段执行中：** 用户授权由子会话自动完成M_ID/M_REP两组匹配训练与评价，复用现有320/53/100对，不下载数据，不以人工审批或正向成绩为门槛。独立checkout identity-match、分支research/identity-match-v1-20261016，基点4d894a5；GPU仅GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95。协议与完整模板检查在artifacts/identity_match_v1，训练/评价由scripts/run_identity_match.py顺序执行并保存PID、日志、退出码。正式运行状态以该目录sequence/active_stage及run status为准，准备完成不等于实验完成。
-- **资源与修复：** pengxingchen-91、原NAS，只读复用原仓库图像/权重。独立clone发现历史pack的lion09.jpg blob损坏，但原工作文件Git OID一致；仅在本clone用原工作文件写正确loose对象2f4eed3daa43c6624b96341f8694db0ac89d52b1恢复，不修改源仓库、没有下载图像。该狮子图不参与本轮人体实验。源runner保持冻结，新模块identity_match独立。
-- **证据边界：** 同提示/结构/token长度，唯一辅助目标内容差异；body任务辅助值相同，部分screen任务不同。单种子、历史暴露开发评价、辅助来源与evidence_verified=false不变。旧BASE/A/G/I仅背景参照，不把跨模板差异视作因果。下一步先完整模板核验、两组smoke，再各自从base正式训练与C0评价，最后审计报告/完整测试/推送；不自动扩组。
-
+- **2026-10-16 匹配身份监督完整交付：** M_REP/M_ID各完成1280微步、160更新（159非零LR）以及106校准+200dev真实评价，无未运行组。[中文报告](identity_match_v1_report.md)。dev正确142→145/200，配对51→53/100；主差+2pp，source_group 2000次bootstrap区间[-3,+7]pp；body61→66，screen81→79，纠错7/致错4。当前不足以证明身份内容稳定优于重复答案，不声称身体结构绑定。
+- **实现与证据：** 两组同base独立初始化、同中性提示/目标结构/token长度；仅206/640状态任务辅助值不同，全部1280顺序及实际token审计通过。监督68982、前缀544476、视觉227800各组一致；正式训练壁钟2596.35/2855.77秒。完整161项unittest通过33.852秒，612条raw严格复算通过。协议/source_snapshot为运行身份，最终交接提交不替代；详见artifacts/identity_match_v1/results/verification.json与run_index.json。
+- **运行与资源：** pengxingchen-91同NAS，独立identity-match分支research/identity-match-v1-20261016，基点4d894a5；正式GPU0 UUID72f3be6a…；GPU1旧claim失败/协议完整保留，新协议资源适配经明确授权，非恢复。tmux顺序退出码0，所有训练/评价/等待已退出，没有占卡进程。未新增页面服务器，results/review.html为自含逐题入口，统一服务交由集成方。独立clone历史lion09.jpg对象恢复来源见报告，未改原仓库。
+- **交接与下一步：** 紧凑raw、步骤、结果、协议、日志随Git；两组adapter/完整run及准备快照仅在本checkout NAS，精确路径/SHA见报告和训练索引。完成本分支提交推送后交由父任务审计、与CPU诊断集成；不自动扩组或追加训练。用户授权现有320/53/100对，无新数据/人工门槛；单种子、历史暴露开发边界、辅助标签来源和evidence_verified=false保留。此前“新来源必须先收集”不阻挡本轮；以下已完成历史计划不覆盖本轮状态。
 
 - **2026-10-16 两主干实验与集成交付完成：** A工具分支0e8084ce71d1cb9e2b5caf8874b88bf11103af41、B身份分支5e706995f6df9dd3189397d607d05dac5becda96均已推送核实，正常merge进入research/integration-20261016（合并基点eeaeb83）；[中文综合报告](parallel_main_v1_report.md)、[工具原报告](tool_main_v1_report.md)、[身份原报告](identity_ablation_v1_report.md)及全部raw保留。工具dev C0/OLD_CT/NEW_CT正确141/134/143、配对53/49/54；身份BASE/A/G/I正确103/142/144/144、配对26/55/53/53。新工具相对原图配对+1pp区间[-6,+8]pp；I−G配对0pp区间[-5,+5]pp。两任务起点/视图不同，禁止跨任务分数因果归因，evidence_verified=false。
 - **验收：** 根执行方独立严格重算2142条raw整数、配对、侧别和转移，B同初始化/实际顺序/1280步与160名义更新（159非零LR）/token/adapter核验通过；A108回退逐字等同C0。合并raw/协议/冻结源码哈希一致；最终157项unittest通过12.106秒。统一Chromium检查612题、1224图、两页筛选/raw展开和入口链接通过，476张A缩略图复制后逐图SHA一致。详见artifacts/parallel_main_v1/delivery.json及审计/浏览器记录；未重跑模型或改raw。

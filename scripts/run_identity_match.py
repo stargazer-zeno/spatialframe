@@ -2,8 +2,8 @@
 """Run two independent smoke/train/evaluation sequences with persistent exit status.
 
 Usage: PYTHONPATH=src python scripts/run_identity_match.py. Reads a frozen matching
-protocol; writes per-stage logs/sequence records. Completed stages are verified and
-skipped, interrupted stages are preserved and require explicit recovery inspection.
+protocol; writes per-stage logs/sequence records. Completed status indexes are skipped; the report independently audits their
+artifacts. Interrupted stages are preserved and require recovery inspection.
 """
 import json
 from pathlib import Path
