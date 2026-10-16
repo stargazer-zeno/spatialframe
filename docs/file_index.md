@@ -8,6 +8,12 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 | 路径 | 作用 | 使用方式／输入输出 | 状态 |
 |---|---|---|---|
+| [src/mirrorframe/query_repair_v3.py](../src/mirrorframe/query_repair_v3.py) | 实用查询转换与独立固定工具v3 | adapt(question)/AutomaticLocatorV3(image,question)；输出查询、警告、真实观察 | active |
+| [src/mirrorframe/tool_main.py](../src/mirrorframe/tool_main.py) | 既有数据三组工具对照 | python -m mirrorframe.tool_main prepare/smoke/tools/infer/report；历史只读输入→本任务运行 | active |
+| [src/mirrorframe/tool_main_report.py](../src/mirrorframe/tool_main_report.py) | 工具对照计分、源图bootstrap与逐题页 | 由tool_main report调用；raw+接受标签→metrics/HTML | active |
+| [tests/test_query_repair_v3.py](../tests/test_query_repair_v3.py) | v3语义、隔离、回退及后端一致性测试 | unittest discovery；合成输入→断言 | active |
+| artifacts/tool_main_v1/ | 本轮协议、640题查询、复用记录、工具及模型raw、指标和页面 | tool_main生成；protocol/reuse/execution/report_audit索引，原始来源保留 | generated / Git紧凑产物 |
+| artifacts/runs/*tool_main*/ | 独立工具/推理运行和源码快照 | tool_main tools/infer生成；实际视图、进程身份、日志、状态 | generated / NAS |
 | [src/mirrorframe/query_repair_v2.py](../src/mirrorframe/query_repair_v2.py) | 独立保守查询转换与最小真实定位入口 | adapt(question)或AutomaticLocatorV2(image,question)；当前问题→状态/原因/旧转换/查询，真实模型入口复用旧后端；无gold/ID输入 | 当前；旧实现未改 |
 | [tests/test_query_repair_v2.py](../tests/test_query_repair_v2.py) | 语义、隔离、旧行为与助手来源契约 | unittest discovery；合成输入/后端、旧源码及审查冻结SHA→9项检查 | 当前 |
 | [scripts/audit_query_repair_v2.py](../scripts/audit_query_repair_v2.py) | 640训练查询CPU比较与冻结后关联 | --out新目录；冻结训练问题及助手记录→逐题变化、分类、关联、哈希manifest；不推理 | 当前 |

@@ -1,0 +1,53 @@
+{
+  "name": "tool_main_v1",
+  "created_utc": "2026-10-16T02:12:28Z",
+  "host": "pengxingchen-91",
+  "source_checkout": "/root/nas/spatialframe_tasks/tool-main",
+  "source_commit": "01a330607f1614fa4cdc8871717850172645ef6d",
+  "source_sha256": {
+    "tool_main.py": "0109b9a3531d26fa989cc00aa9804cb89b1f725a94bb2852c3833865ef38c477",
+    "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+    "query_repair_v2.py": "fbc023a279e3c0cd0822b2c3f8e5287f31383bb4221f772b0f3f8d7d68a16ced",
+    "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+    "input_variants.py": "cb14c69bb7f4525953d81a343e2103836a8d5e26ade17addbcd8945e1951c80c",
+    "model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+    "expansion_diagnostic.py": "e08d5f08976e5b59fa59884cc01b73d3a19a8fc237d5cc6622696eddbd8831f0",
+    "paired_diagnostic.py": "2c143026831b3be2c2d5a65596741c25ac187bca74d94c926c1f1e48f53ac268",
+    "overlay_diagnostic.py": "d8aa6c3e96fcb82a6e86835e0b1e69463f79a095d29c262d5b78cdefe95ce20c"
+  },
+  "inputs_sha256": "5f6e2834cbdc953d8d53f0e793e966975f80868edbcbae5276d0c2b6c300f2bd",
+  "parent_protocol_sha256": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+  "model": "/root/nas/model/Qwen3.5-4B",
+  "training_run": "/root/nas/spatialframe/artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391",
+  "adapter_sha256": {
+    "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+    "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+    "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+    "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+    "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+  },
+  "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+  "pose": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+  "seed": 20260920,
+  "max_pixels": 262144,
+  "max_new_tokens": 256,
+  "do_sample": false,
+  "groups": [
+    "C0",
+    "OLD_CT",
+    "NEW_CT"
+  ],
+  "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+  "calibration_pairs": 53,
+  "dev_old_pairs": 80,
+  "dev_new_pairs": 20,
+  "bootstrap": 2000,
+  "scope": "Historically exposed same-corpus development; no independent final; no dev-driven adjustment.",
+  "evidence_verified": false,
+  "resource_mapping": "relative legacy paths resolve against /root/nas/spatialframe",
+  "tool_pair_cache": "Same image SHA256 and identical parsed query trace reused across frames; actual CPU calls counted once, per-question replay cost also reported",
+  "authorization": "2026-10-16 user explicitly authorizes old data, no new downloads/manual review prerequisite, two independent tasks",
+  "registration_note": "Pre-smoke implementation audit fixes before any tool/model execution; original preparation retained."
+}
