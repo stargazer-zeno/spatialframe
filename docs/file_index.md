@@ -270,7 +270,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 ## 匹配监督集成独立核验（2026-10-16）
 
-- `scripts/check_identity_match.py`：active，独立核验两组训练目标、输入、12个预定子集、实际GPU/源码快照、更新及raw，逐项核对侧别召回、预测分布及题目/配对纠错致错；`--root CHECKOUT --out NEW_JSON`运行，`--prepared-only`仅审查准备状态，输出不可冒充完整实验完成。
+- `scripts/check_identity_match.py`：active，独立核验两组训练目标、输入、12个预定子集、实际GPU/源码快照、更新及raw，逐项核对侧别召回、预测分布、题目/配对纠错致错及source-group配对bootstrap区间；`--root CHECKOUT --out NEW_JSON`运行，`--prepared-only`仅审查准备状态，输出不可冒充完整实验完成。
 - `tests/test_identity_match_audit.py`：active，unittest；合成反例检验组提示泄漏、重复slot、错误辅助值和新增目标字段会被独立审计拒绝，不构成实验数据。
 - `artifacts/identity_match_integration_v1/`：generated/active，`check_identity_match.py`生成准备/最终独立审计，git_recovery记录仅本新clone的对象库恢复；后续交付清单索引测试、页面与报告，不包含模型权重。
 

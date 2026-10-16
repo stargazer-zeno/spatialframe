@@ -7,6 +7,7 @@ inference; writes explicit preparation-only or completed-experiment evidence.
 """
 import argparse
 import json
+import random
 import socket
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,6 +15,27 @@ from pathlib import Path
 from check_parallel_main import digest, read, rows, unique, score, transition
 
 GROUPS = ('M_ID', 'M_REP')
+
+
+def cluster_interval(items):
+    """Resample source totals and sizes, retaining within-source dependence."""
+    clusters = {}
+    for source, value in items:
+        total, size = clusters.get(source, (0, 0))
+        clusters[source] = (total + value, size + 1)
+    values = list(clusters.values())
+    assert values, 'empty bootstrap population'
+    rng = random.Random(20260920)
+    estimates = []
+    for _ in range(2000):
+        total = size = 0
+        for _ in values:
+            value, count = values[rng.randrange(len(values))]
+            total += value
+            size += count
+        estimates.append(total / size)
+    estimates.sort()
+    return [estimates[50], estimates[1950]]
 
 
 def check_targets(gold, left, right):
@@ -170,6 +192,9 @@ def audit(root, prepared_only=False):
             assert scored['pair_correct'] == reference['pair_correct']
             assert scored['denominators']['all'] == reference['n']
             assert scored['pairs'] == reference['pair_n']
+            assert reference['bootstrap_unit'] == 'source_group'
+            assert reference['bootstrap_iterations'] == 2000 and reference['bootstrap_seed'] == 20260920
+            assert cluster_interval((row['source_group'],int(correct[sid])) for sid,row in gold.items()) == reference['accuracy_ci95']
             assert scored['prediction_distribution'] == reference['prediction_distribution']
             for frame in ('body', 'screen'):
                 assert scored['denominators'][frame] == reference['frames'][frame]['n']
@@ -186,6 +211,9 @@ def audit(root, prepared_only=False):
             ref = comparison if frame == 'all' else comparison['frames'][frame]
             assert counts['corrections'] == ref['wrong_to_right']
             assert counts['harms'] == ref['right_to_wrong']
+            items = [(row['source_group'],int(outcomes['M_ID'][sid])-int(outcomes['M_REP'][sid]))
+                     for sid,row in gold.items() if frame == 'all' or row['frame'] == frame]
+            assert cluster_interval(items) == ref['net_change_ci95']
         pairs = {}
         for sid, truth in gold.items():
             pairs.setdefault(truth['pair_id'], []).append(sid)
@@ -193,6 +221,11 @@ def audit(root, prepared_only=False):
         after = {pid:all(outcomes['M_ID'][sid] for sid in ids) for pid,ids in pairs.items()}
         assert sum(not before[p] and after[p] for p in pairs) == comparison['pairs']['wrong_to_right']
         assert sum(before[p] and not after[p] for p in pairs) == comparison['pairs']['right_to_wrong']
+        assert cluster_interval((gold[ids[0]]['source_group'],int(after[pid])-int(before[pid]))
+                                for pid,ids in pairs.items()) == comparison['pairs']['net_change_ci95']
+        for group, values in [('M_REP', before), ('M_ID', after)]:
+            assert cluster_interval((gold[ids[0]]['source_group'],int(values[pid]))
+                                    for pid,ids in pairs.items()) == saved['groups'][split][group]['pair_ci95']
         scores[split]['M_REP__M_ID'] = changes
     result.update(status='completed_experiment_verified', completed_experiment=True,
                   scores=scores, training=training, raw_sha256=raw_hashes, raw_records=612)

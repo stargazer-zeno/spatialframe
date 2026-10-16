@@ -4,10 +4,10 @@
 
 ## 当前交接摘要
 
-- **集成验收准备补充：** 统一静态入口已建立，显式标记主实验未完成；完成的CPU诊断链接可用，匹配结果链接待真实评价生成。独立审计补充12子集侧别召回/预测分布及逐题/配对纠错致错与报告逐项比对；5项监督隔离相关单测和语法/diff检查通过，最终raw审计、浏览器及完整unittest仍待实验结束。Git SSH重试恢复记录已保存，未触碰训练进程。
+- **集成验收准备补充：** 统一静态入口已建立，显式标记主实验未完成；完成的CPU诊断链接可用，匹配结果链接待真实评价生成。独立审计补充12子集侧别召回/预测分布及逐题/配对纠错致错与报告逐项比对；6项监督隔离/成组bootstrap单测和语法/diff检查通过；独立成组总数复算还重现历史G/I准确率及配对差异区间，最终raw审计、浏览器及完整unittest仍待实验结束。Git SSH重试恢复记录已保存，未触碰训练进程。
 
 - **2026-10-16 本轮匹配监督与CPU诊断执行中：** 用户授权由子会话自动完成，继续使用现有数据/权重，不新增来源或人工审批前置条件。主会话在独立`identity-match-integration`分支审查并集成，原checkout和旧integration只读。CPU任务已完成；两组正式训练和评价仍在运行，不能记为全部完成。
-- **主实验真实进度：** `identity-match`分支共同输入、中性auxiliary_side，仅身体身份/重复答案目标不同；1280例完整模板检查及父独立审计通过（206条目标差异、每组监督68982token、前缀544476token）。两组smoke通过，M_ID正式训练PID796175、tmux `spatialframe-identity-match-v1`，run `artifacts/runs/20261016T064311Z_pengxingchen-91_identity_match_M_ID_train_354fabea`已写真实optimizer更新；后续M_REP和两组各306条评价由顺序runner继续。实际状态读取任务目录`active_stage.json`、`sequence.json`及run/status，勿凭旧PID重启或停止。
+- **主实验真实进度：** M_ID正式训练已正常exit0，1280微步/160更新、2596.35秒，监督68982/前缀544476/视觉227800token；父独立核对真实顺序、token、初始化、权重变化与保存哈希通过（`M_ID_training_audit.json`），但该证据不代表整项实验完成。M_REP已由同一tmux顺序启动，PID799633、run `20261016T072653Z_pengxingchen-91_identity_match_M_REP_train_4d5d6612`，从原始base独立初始化，初始LoRA哈希与M_ID相同；以任务目录实时记录和进程身份为准，不凭旧PID重启。后续两组各306题评价待执行。
 - **资源适配：** 主机pengxingchen-91，NAS源未变。初始GPU1完成M_ID smoke后被他人占用，M_REP smoke及一次正式尝试在加载前等待60秒失败，无训练权重或steps。06:42 UTC父会话确认GPU0空闲后重新分配UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2`；旧protocol/source/失败run保留，版本化新协议引用旧SHA，监督/数据/模板/预算哈希不变，两组正式均用GPU0。旧有效M_ID smoke复用，M_REP smoke补做通过，不据成绩重训。
 - **CPU诊断完成并审查：** 分支提交a99c0d86990254cc2cc4c4751be2bda8e68f3d56已远程核实，本集成正常合并。[中文诊断](identity_diagnosis_v1_report.md)报告dev same36/opposite64对，A−BASE配对分别+2/+27，I−G两组均0；共同失败48题。163项完整测试及200图卡/9筛选浏览器检查通过。父会话另严格复算1224raw、12子集、分母、侧别和纠错/致错并核交付文件哈希，16项集成相关测试通过（最终完整测试待主实验合并后执行），见`artifacts/identity_match_integration_v1/diagnosis_independent_audit.json`。不读取新训练结果调方案，evidence_verified=false。
 - **Git完整性与待办：** 新clone发现历史lion09.jpg packed blob损坏，本地原文件243586字节的Git blob SHA1仍正确。各子clone补正确loose对象；本集成重打包、新pack verify和完整fsck均exit0，坏pack原样保留在本clone`.git/recovery`，旧checkout未修改，无新数据下载。接下来完成正式两组与612条评价、训练/权重/raw独立核验、综合报告/统一页面及最终完整测试；正常合入最新main并推送，不自动开展下一实验。

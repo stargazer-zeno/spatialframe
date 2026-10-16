@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'scripts'))
-from check_identity_match import check_targets
+from check_identity_match import check_targets, cluster_interval
 
 
 class MatchedAuditTests(unittest.TestCase):
@@ -53,3 +53,11 @@ class MatchedAuditTests(unittest.TestCase):
             group[1]['target']['state']['gold_hint'] = 'right'
         with self.assertRaisesRegex(AssertionError,'incorrect or additional'):
             check_targets(self.gold,self.left,self.right)
+
+    def test_bootstrap_preserves_within_source_dependence(self):
+        correlated = [('a', 0)] * 100 + [('b', 1)] * 100
+        independent = [(str(i), int(i >= 100)) for i in range(200)]
+        self.assertEqual(cluster_interval(correlated), [0.0, 1.0])
+        low, high = cluster_interval(independent)
+        self.assertGreater(low, 0.0)
+        self.assertLess(high, 1.0)
