@@ -4,13 +4,13 @@
 
 ## 当前交接摘要
 
-- **匹配监督及CPU诊断已完成，最终集成验收中。** 用户授权子会话自主执行，继续使用原数据/权重，无新数据或人工审批前置要求。匹配分支`074649c9579841c01f486440b0911c9b54b4454c`、CPU诊断分支`a99c0d86990254cc2cc4c4751be2bda8e68f3d56`均干净并已远程核实。父集成目录`/root/nas/spatialframe_tasks/identity-match-integration`，分支`research/identity-match-integration-20261016`；原checkout保留只读旧快照。
+- **匹配监督、CPU诊断及最终集成验收已完成。** 用户授权子会话自主执行，继续使用原数据/权重，无新数据或人工审批前置要求。匹配分支`074649c9579841c01f486440b0911c9b54b4454c`、CPU诊断分支`a99c0d86990254cc2cc4c4751be2bda8e68f3d56`均干净并已远程核实。父集成目录`/root/nas/spatialframe_tasks/identity-match-integration`，分支`research/identity-match-integration-20261016`；原checkout保留只读旧快照。
 - **真实结果与判断：** dev M_REP142/200题、51/100对；M_ID145/200题、53/100对。主差+2pp，source_group配对bootstrap 2000次、seed20260920区间[-3,+7]pp；body61→66、screen81→79。尚不能确认稳定总体收益，不作结构绑定或独立泛化声明。见[综合报告](identity_match_integration_v1_report.md)、[主实验报告](identity_match_v1_report.md)、[CPU诊断](identity_diagnosis_v1_report.md)。辅助来源及evidence_verified=false保留。
 - **训练及评价身份：** 两组分别从同一基础模型独立初始化；各1280微步、160名义更新（159非零LR）、监督68982/前缀544476/视觉227800token。206条状态目标不同，输入/提示/结构/长度匹配。训练分别2596.35/2855.77秒，各306题评价，共612raw完整。正式协议SHA0977521d05d39b04931e3920527034ed5aa0b23b63b33cfa929aaa5d486c6dea；实际推理源由protocol和run/source_snapshot固定，交接提交不是推理源提交。
-- **独立核验：** 父审计612raw、12子集、真实步数/顺序/初始化/权重/输入及侧别/转移/成组区间全部通过。CPU诊断另严格重算1224raw和12子集。子分支最终测试分别161项、163项通过；父6项审计测试通过。集成后的完整测试和统一浏览器核验待本次收尾，不冒称完成。审计证据在`artifacts/identity_match_integration_v1/`，统一页面`index.html`已链接两项逐题页。
+- **独立核验：** 父审计612raw、12子集、真实步数/顺序/初始化/权重/输入及侧别/转移/成组区间全部通过。CPU诊断另严格重算1224raw和12子集。子分支最终测试分别161项、163项通过；父6项审计测试通过。集成最终173项完整unittest通过（12.758秒），统一Chromium核验506图卡/图片、21项筛选和raw展开通过；无页面错误。审计证据在`artifacts/identity_match_integration_v1/`，统一页面`index.html`已链接两项逐题页。
 - **进程与资源：** 主机pengxingchen-91、NAS源//172.20.137.85/pengxingchen。正式两组使用GPU0 UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2，初期GPU1被占的加载前失败及旧协议保留，版本化资源适配未改数据或训练条件。任务顺序运行器和训练/评价PID795921/795923/796175/799633/802701/803200均退出，tmux identity-match会话消失，sequence_exit_code=0；无本任务GPU驻留或等待器，未动他人进程。
-- **存储与Git：** 精确权重路径/SHA见主实验run_index和training索引，完整run/权重在identity-match/artifacts/runs，仅NAS保存，不进入普通Git。紧凑raw/steps/报告/页面/协议/独立审计随Git。父clone历史损坏pack已用一致原blob恢复、重打包并fsck通过，坏pack保留在.git/recovery，原checkout未修改。SSH偶发超时的推送已正常重试，不force-push。当前待完成文档冲突解决、统一浏览器/全套测试、最终交付清单，再正常合入最新main并推送核实。
-- **下一步边界：** 本阶段不再启动计算。唯一后续建议为同图双参照系对比监督与等量答案重复的公平对照，详见实施计划；仅建议，未自动启动，不新增下载、多种子或GRPO。
+- **存储与Git：** 精确权重路径/SHA见主实验run_index和training索引，完整run/权重在identity-match/artifacts/runs，仅NAS保存，不进入普通Git。紧凑raw/steps/报告/页面/协议/独立审计随Git。父clone历史损坏pack已用一致原blob恢复、重打包并fsck通过，坏pack保留在.git/recovery，原checkout未修改。SSH偶发超时的推送已正常重试，不force-push。公共文档冲突已按最终事实解决，合并后的产物/冻结源/数据/协议哈希再次核对通过。最终提交正常合入最新main并推送，远程SHA核实在交付消息记录，不做自引用提交。
+- **下一步边界：** 统一查看入口 http://127.0.0.1:8773/identity_match_integration_v1/index.html ，只读服务PID804357仅绑定回环；服务器浏览器验收通过，客户端SSH转发尚未核验。本阶段不再启动计算。唯一后续建议为同图双参照系对比监督与等量答案重复的公平对照，详见实施计划；仅建议，未自动启动，不新增下载、多种子或GRPO。
 
 ## 历史交接记录（不覆盖当前状态）
 

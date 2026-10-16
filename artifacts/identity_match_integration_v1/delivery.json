@@ -1,0 +1,85 @@
+{
+  "status": "local_delivery_verified",
+  "created_utc": "2026-10-16T08:35:01.174863+00:00",
+  "host": "pengxingchen-91",
+  "branch": "research/identity-match-integration-20261016",
+  "integrated_source_commit": "f9cea2712bdd7bffc5289d78e2360252afb8c0ce",
+  "task_commits": {
+    "matched": "074649c9579841c01f486440b0911c9b54b4454c",
+    "diagnosis": "a99c0d86990254cc2cc4c4751be2bda8e68f3d56"
+  },
+  "evidence_verified": false,
+  "tests": {
+    "command": "PYTHONPATH=$PWD/src conda run --no-capture-output -n spatialframe python -m unittest discover -s tests -v",
+    "count": 173,
+    "seconds": 12.758,
+    "exit_code": 0
+  },
+  "requirements": {
+    "existing_data_only": true,
+    "matched_independent_initialization": true,
+    "two_complete_trainings": true,
+    "two_complete_306_question_evaluations": true,
+    "strict_raw_independent_counts": true,
+    "twelve_subsets_and_paired_intervals": true,
+    "historical_cpu_diagnosis": true,
+    "merged_artifact_and_protocol_hashes": true,
+    "all_failures_preserved": true,
+    "Chinese_reports": true,
+    "browser_506_cards_and_images": true,
+    "full_integrated_unittest": true,
+    "compute_and_waiters_exited": true
+  },
+  "ended_task_pids": [
+    795921,
+    795923,
+    796175,
+    799633,
+    802701,
+    803200
+  ],
+  "review_service": {
+    "pid": 804357,
+    "host": "pengxingchen-91",
+    "port": 8773,
+    "bind": "127.0.0.1",
+    "directory": "/root/nas/spatialframe_tasks/identity-match-integration/artifacts",
+    "url": "http://127.0.0.1:8773/identity_match_integration_v1/index.html",
+    "client_ssh_forwarding_verified": false
+  },
+  "weights_storage": "NAS only: /root/nas/spatialframe_tasks/identity-match/artifacts/runs; exact adapter hashes in training indexes",
+  "next_experiment_started": false,
+  "remaining_actions": [
+    "commit final documentation/evidence",
+    "normal push integrated branch and main",
+    "verify remote SHAs in final response"
+  ],
+  "files_sha256": {
+    "artifacts/identity_match_integration_v1/preparation_audit.json": "e50283a289d69e21ea9f0b45f3e866aaf9c1c6a982f0e1acf9ad20c104dc8bdc",
+    "artifacts/identity_match_integration_v1/git_recovery.json": "e74f21666fc850a8b1feeecef0760c47248ff89d4f757d5c9654585aca0f5ae9",
+    "artifacts/identity_match_integration_v1/preparation_gpu0_audit.json": "18c7d72e1852c188b967b6590dc6c80c2b9a0c578824b05416af4ebd027c10b8",
+    "artifacts/identity_match_integration_v1/diagnosis_independent_audit.json": "31ec2ac5860b7a0142d6bde58d46a029c869cbd81f014c435d249c256b15441e",
+    "artifacts/identity_match_integration_v1/tests_partial_integration.log": "23e255a6a199f35021f9bc56ffa7e8f4b50a9bb68915c44fb22cd038be36571a",
+    "artifacts/identity_match_integration_v1/preparation_full_subsets_audit.json": "e889e5247d102c436e339cd3aeef7ad1d5fdc0362fd5c2ff900f02c8d4b23519",
+    "artifacts/identity_match_integration_v1/git_transport_recovery.json": "9a74c66f6361569a0c3edbe7d0190e024477a92e8001970de45c3ad6d64e33b6",
+    "artifacts/identity_match_integration_v1/index.html": "15b5a2e4cff5157297ebca5b0b66a2e92159705866cd205e5354890e4ff2acf1",
+    "artifacts/identity_match_integration_v1/M_ID_training_audit.json": "4baa8cbd4774b8279110aa959d285898e51d590a0234b20ca674bcc0e8595ec7",
+    "artifacts/identity_match_integration_v1/M_REP_training_audit.json": "8cc6c8869c9126a27a6138968473f2d1884f37aaa316142cd4e4291c7d25da7f",
+    "artifacts/identity_match_integration_v1/independent_audit.json": "7d4b03a4763e66ced6a81c7f6c918b5b18a1528956f1989e16c41b5c1a848918",
+    "artifacts/identity_match_integration_v1/tests_delivery.log": "e0858c2911056b6713939853f69df1425414ab252331546e8eb422d3d7269fd3",
+    "artifacts/identity_match_integration_v1/review_service.json": "9ddfa82d8bbfcce42934ff7aacae58705ea02c70939000866cbd0ef618937942",
+    "artifacts/identity_match_integration_v1/browser.png": "78372dddaeff0bb9052e8ea9f126900b5c2dea0563d41ce64a8509c4f68827bf",
+    "artifacts/identity_match_integration_v1/browser.json": "d1f1ab57b6ec46887f93ff2cfe1c2e174361c0a4334e36d2d209425f87fb9df1",
+    "docs/progress.md": "5b9bfe46a0a14c4ea9a4b577a87679217561663eb44074380d5abd9c73192cdc",
+    "docs/implementation_plan.md": "aa65146247ed2d28d316840c97aa18043fa91edffc29430b1cd2cb4bd01890f4",
+    "docs/file_index.md": "feabe6802bd9f394ada65b9e967474b6bd90d240edb138a992b74fe11b6a3fec",
+    "docs/identity_match_integration_v1_report.md": "009643ca1f73b38931612fe3a610defd5e7d30b438cc3c3421dcdfb18909a7cd",
+    "docs/identity_match_v1_report.md": "c8b18242c690bf745c72686fd737e0b88bdd8d6179f36f564fbfe2601f95555d",
+    "docs/identity_diagnosis_v1_report.md": "d39921cd1f92f6af26be028e494752098231cf5c2fd19dab228351857ae45d65",
+    "scripts/check_identity_match.py": "069810223601855fda93915b4c7e2a919ad7c622fea662fdd18a2c7eaa9a4a0d",
+    "scripts/check_identity_match_review.py": "393ffb62f5953907fd7b8375d782572b58788533422fd22d87a0bfe15ad7fb27",
+    "tests/test_identity_match_audit.py": "efec482a56fa97182def6361387481fd744555b201e46ab80fb9377d863d4a78",
+    "artifacts/identity_match_v1/results/artifact_manifest.json": "5ab164298c8aa0ff45e46718c8bacc5d5a1e2179f1c2a861f4c9d95e116ad3ca",
+    "artifacts/identity_diagnosis_v1/delivery.json": "9f781c9202b46e3aecf01fc1a203740c5b4796d34f2578aedcaacf42e7f9c2e5"
+  }
+}

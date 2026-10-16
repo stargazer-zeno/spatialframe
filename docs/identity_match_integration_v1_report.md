@@ -63,6 +63,6 @@
 ## 证据与资源
 
 - [完整独立审计](../artifacts/identity_match_integration_v1/independent_audit.json)：真实步数/顺序/权重、612条raw、12子集整数、侧别/转移和独立source_group区间复算。
-- [统一逐题入口](../artifacts/identity_match_integration_v1/index.html)：匹配实验306题与历史诊断200题；实际浏览器验收在最终交付记录中。
+- [统一逐题入口](../artifacts/identity_match_integration_v1/index.html)：匹配实验306题与历史诊断200题；Chromium实际核验506张题卡/图片、21项筛选及raw展开通过。
 - 主实验权重和完整run保留 `/root/nas/spatialframe_tasks/identity-match/artifacts/runs/`；精确路径、SHA见 `artifacts/identity_match_v1/results/run_index.json` 及 `training_M_ID.json` / `training_M_REP.json`。完整权重不在普通Git内。
-- 本轮保留辅助标签来源、`evidence_verified=false`、单种子和历史开发暴露限制。测试、浏览器、进程退出及Git同步最终状态以progress和交付清单为准；本报告不将尚待核验项记为完成。
+- 本轮保留辅助标签来源、`evidence_verified=false`、单种子和历史开发暴露限制。集成最终173项完整unittest通过（12.758秒），全部任务计算/等卡进程退出，仅保留回环8773只读查看服务。Git最终远程SHA见交付答复；紧凑证据与源码正常提交，权重仍在NAS。
