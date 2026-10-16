@@ -76,7 +76,7 @@ def report():
             matching=read_jsonl(ROOT/'matched_tokens.jsonl')
             for step,expected in zip(steps,matching):
                 if any(step[k]!=expected[k] for k in ('sample_id','slot','supervised_tokens','input_tokens','auxiliary_tokens')):raise ValueError('full training differs from matched tokens')
-            training[group]=tr
+            training[group]=dict(tr,auxiliary_tokens=sum(r['auxiliary_tokens'] for r in steps))
             write_jsonl(out/f'training_steps_{group}.jsonl',steps)
     if len(initial)!=1:raise ValueError('initializations differ')
     for sid in inputs:
@@ -108,7 +108,11 @@ def report():
         for a,b in [('M_REP','M_ID')]:
             comparisons[split][a+'__'+b]=dict(**transitions(gold,details[a],details[b]),pairs=pair_transition(gold,details[a],details[b]),
                 frames={f:transitions([r for r in gold if r['frame']==f],details[a],details[b]) for f in ('body','screen')})
-    result=dict(groups=metrics,comparisons=comparisons,training=training,evidence_verified=False,scope=protocol['scope'])
+    evaluation_cost={g:dict(records=len(pred[g]),input_tokens=sum(r['raw']['input_tokens'] for r in pred[g].values()),
+        visual_tokens=sum(r['raw']['visual_tokens'] for r in pred[g].values()),generated_tokens=sum(r['raw']['generated_tokens'] for r in pred[g].values()),
+        component_seconds=sum(r['raw']['elapsed_seconds'] for r in pred[g].values()),generation_seconds=sum(r['raw']['generation_seconds'] for r in pred[g].values()),
+        peak_gpu_bytes=max(r['raw']['peak_gpu_bytes'] for r in pred[g].values())) for g in groups}
+    result=dict(groups=metrics,comparisons=comparisons,training=training,evaluation_cost=evaluation_cost,evidence_verified=False,scope=protocol['scope'])
     write_json(out/'metrics.json',result)
     write_json(out/'verification.json',dict(status='passed',checks=['complete raw coverage','strict reparse','same input/prompt/tokens',
         'fresh same-seed identical initial LoRA hashes','1280 microsteps/160 updates','same sample-slot order','weight update and final adapter hashes','independent integer counts'],counts=counts))
@@ -156,16 +160,25 @@ def report():
         for frame,sides in m['side_recall'].items():
             for side,v in sides.items():
                 lines.append(f"|{group}|{frame}/{side}|{v['correct']}/{v['n']}|{v['recall']:.1%}|")
+    lines.extend(['', '|划分|组|格式失败|unknown|body预测left/right|screen预测left/right|', '|---|---|---|---|---|---|'])
+    for split in ('calibration','dev'):
+        for group,m in metrics[split].items():
+            d=m['prediction_distribution'];status=m['status_counts']
+            lines.append(f"|{split}|{group}|{status.get('format_failure',0)}|{status.get('unknown',0)}|{d['body'].get('left',0)}/{d['body'].get('right',0)}|{d['screen'].get('left',0)}/{d['screen'].get('right',0)}|")
     lines.extend(['', '|dev比较|纠错|致错|单题净变化/95%区间|配对净变化/95%区间|', '|---|---|---|---|---|'])
     for name,c in comparisons['dev'].items():
         lines.append(f"|{name}|{c['wrong_to_right']}|{c['right_to_wrong']}|{c['net_accuracy_change']:.1%} / {c['net_change_ci95']}|{c['pairs']['net_accuracy_change']:.1%} / {c['pairs']['net_change_ci95']}|")
     lines.extend(['', '区间按source_group配对bootstrap 2000次、seed20260920；为探索性开发区间，不能消除历史暴露或单种子限制。unknown/格式失败仍计错。', '',
-        '|训练组|单GPU训练壁钟秒|显存峰值GB|监督token|用户前缀token|视觉token|', '|---|---|---|---|---|---|'])
+        '|训练组|单GPU训练壁钟秒|显存峰值GB|监督token|用户前缀token|视觉token|辅助值token|', '|---|---|---|---|---|---|---|'])
     for group,t in training.items():
-        lines.append(f"|{group}|{t['seconds']:.1f}|{t['peak_gpu_bytes']/1e9:.2f}|{t['supervised_tokens']}|{t['input_tokens']}|{t['visual_tokens']}|")
+        lines.append(f"|{group}|{t['seconds']:.1f}|{t['peak_gpu_bytes']/1e9:.2f}|{t['supervised_tokens']}|{t['input_tokens']}|{t['visual_tokens']}|{t['auxiliary_tokens']}|")
     lines.extend(['', '同样本顺序与160次名义optimizer更新；继承原调度最后一步LR=0，159次非零学习率更新。input_tokens指用户前缀，完整处理序列token=前缀+监督；视觉token包含在前缀内。本轮逐例完整模板长度相同、token权重相同，但不据此宣称实际计算耗时相同。训练秒数含CPU输入准备与checkpoint保存，是单GPU训练壁钟时间，并非CUDA kernel事件时间或在线延迟。训练初始化哈希一致且最终权重均变化，旧adapter和smoke权重均未用于正式初始化。', '',
         '解释边界：M_ID−M_REP隔离共同中性辅助字段的身份信息与重复当前答案内容。body题辅助值相同，训练差异仅来自部分screen题。即使阳性也不能单凭本实验声称学会身体结构绑定，阴性也不否定其他身份建模方法。相同/相反子集按冻结标签预定，属于探索性辅助解释。旧I/G训练模板不同，不作跨模板因果归因。没有根据dev修改规则、选checkpoint或追加训练。', '',
         '完整权重、run/source_snapshot与steps保留独立任务NAS，紧凑raw和指标随Git；review.html内嵌原图缩略图，仅供核验，实际模型原图哈希见逐题记录。'])
+    lines.extend(['', '|评价组：校准＋dev共306题|生成token|输入token|视觉token|组件总秒|生成组件秒|峰值GB|', '|---|---|---|---|---|---|---|'])
+    for group,c in evaluation_cost.items():
+        lines.append(f"|{group}|{c['generated_tokens']}|{c['input_tokens']}|{c['visual_tokens']}|{c['component_seconds']:.2f}|{c['generation_seconds']:.2f}|{c['peak_gpu_bytes']/1e9:.2f}|")
+    lines.extend(['', '评价时间为逐题组件累计，不含模型初始化，不称在线端到端延迟。训练实际辅助值监督均为640 token；206/640状态任务（32.2%）、206/1280序列（16.1%）不同，序列化目标恰好206个token不同，占68982监督token约0.30%。这些仅描述干预范围，不认定为结果原因，也不据此追加训练或调权。'])
     (out/'report.md').write_text('\n'.join(lines)+'\n')
     write_json(out/'artifact_manifest.json',dict(files={str(p):sha256(p) for p in sorted(out.glob('*')) if p.is_file()},
         regeneration='python -m mirrorframe.identity_match_report; original raw and adapters preserved in task NAS runs'))

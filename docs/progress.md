@@ -4,6 +4,9 @@
 
 ## 当前交接摘要
 
+- **正式训练进度（2026-10-16 07:28Z）：** M_ID已完成1280微步、160次实际更新（159非零LR），训练组件2596.35秒、监督68982/前缀544476/视觉227800 token；权重从8ca6…更新为aaccf822…，run为artifacts/runs/20261016T064311Z_pengxingchen-91_identity_match_M_ID_train_354fabea。M_REP正在同GPU0从base独立训练，PID799633，run为artifacts/runs/20261016T072653Z_pengxingchen-91_identity_match_M_REP_train_4d5d6612，tmux spatialframe-identity-match-v1顺序托管，随后自动两组各306题C0评价。当前尚无新评价成绩，不宣称本轮完成；实际最新状态以active_stage/sequence及run/status为准。
+
+
 - **资源适配：** GPU1在M_ID smoke成功后被外部任务占用，M_REP smoke及M_ID正式尝试均在claim_gpu阶段60秒超时，未加载模型/未训练，旧顺序进程和tmux已自然退出。父执行方明确重新分配唯一GPU0（GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2，同RTX3090）；旧协议、失败索引/日志/sequence均以_resource_gpu1保留，新protocol引用旧SHA，仅GPU常量/源码与来源记录适配。原1280例模板检查及成功M_ID smoke复用；M_REP重新smoke、两组正式均从base在GPU0新run，不是断点恢复。
 
 
