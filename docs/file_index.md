@@ -8,6 +8,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 | 路径 | 作用 | 使用方式／输入输出 | 状态 |
 |---|---|---|---|
+| [docs/disconnect_continue_prompt.md](disconnect_continue_prompt.md) | SSH断线后的单一执行接管指令 | 读取各checkout progress/run；完成既有实验、报告和集成，不重复启动 | active |
+| [scripts/continue_disconnected.sh](../scripts/continue_disconnected.sh) | 远程tmux内运行接管Codex | 提示文件→NAS专属日志/final/exit code，不依赖本地SSH | active |
+| /root/nas/spatialframe_tasks/disconnect_handoff_20261016/ | 断线续接运行日志与最终回复 | 上述脚本生成；实际Codex JSONL/错误/结果/退出码，不随Git | generated |
 | [src/mirrorframe/query_repair_v2.py](../src/mirrorframe/query_repair_v2.py) | 独立保守查询转换与最小真实定位入口 | adapt(question)或AutomaticLocatorV2(image,question)；当前问题→状态/原因/旧转换/查询，真实模型入口复用旧后端；无gold/ID输入 | 当前；旧实现未改 |
 | [tests/test_query_repair_v2.py](../tests/test_query_repair_v2.py) | 语义、隔离、旧行为与助手来源契约 | unittest discovery；合成输入/后端、旧源码及审查冻结SHA→9项检查 | 当前 |
 | [scripts/audit_query_repair_v2.py](../scripts/audit_query_repair_v2.py) | 640训练查询CPU比较与冻结后关联 | --out新目录；冻结训练问题及助手记录→逐题变化、分类、关联、哈希manifest；不推理 | 当前 |
