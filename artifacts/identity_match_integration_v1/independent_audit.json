@@ -1,0 +1,1167 @@
+{
+  "created_utc": "2026-10-16T08:26:46.101633+00:00",
+  "host": "pengxingchen-91",
+  "evidence_verified": false,
+  "protocol_sha256": "0977521d05d39b04931e3920527034ed5aa0b23b63b33cfa929aaa5d486c6dea",
+  "targets": {
+    "records": 1280,
+    "different_targets": 206,
+    "expected_different_targets": 206
+  },
+  "matching": {
+    "status": "passed",
+    "records": 1280,
+    "state_records": 640,
+    "different_targets": 206,
+    "same_inputs": true,
+    "same_target_structure": true,
+    "same_token_lengths": true,
+    "assistant_end_supervised": true,
+    "supervised_tokens": 68982,
+    "input_tokens": 544476,
+    "auxiliary_tokens": 640,
+    "matched_tokens_sha256": "890bb48372b03ba6ff68f5eb34ab99122f5b00e1c43d82508c13c32ea0cd8dab",
+    "subsets_sha256": "da855989e8ef0937f72590eb8b96a0acca81314bb584c1e6b1a65b8320c81473"
+  },
+  "completed_experiment": true,
+  "status": "completed_experiment_verified",
+  "scores": {
+    "calibration": {
+      "M_ID": {
+        "correct": {
+          "all": 74,
+          "body": 32,
+          "body_right": 14,
+          "screen": 42,
+          "screen_left": 23,
+          "body_left": 18,
+          "screen_right": 19
+        },
+        "denominators": {
+          "all": 106,
+          "body": 53,
+          "body_right": 20,
+          "screen": 53,
+          "screen_left": 26,
+          "body_left": 33,
+          "screen_right": 27
+        },
+        "pair_correct": 29,
+        "pairs": 53,
+        "prediction_distribution": {
+          "body": {
+            "right": 29,
+            "left": 24
+          },
+          "screen": {
+            "left": 31,
+            "right": 22
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 75,
+          "body": 32,
+          "body_right": 15,
+          "screen": 43,
+          "screen_left": 25,
+          "body_left": 17,
+          "screen_right": 18
+        },
+        "denominators": {
+          "all": 106,
+          "body": 53,
+          "body_right": 20,
+          "screen": 53,
+          "screen_left": 26,
+          "body_left": 33,
+          "screen_right": 27
+        },
+        "pair_correct": 28,
+        "pairs": 53,
+        "prediction_distribution": {
+          "body": {
+            "right": 31,
+            "left": 22
+          },
+          "screen": {
+            "left": 34,
+            "right": 19
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 5,
+          "harms": 6
+        },
+        "body": {
+          "corrections": 3,
+          "harms": 3
+        },
+        "screen": {
+          "corrections": 2,
+          "harms": 3
+        }
+      }
+    },
+    "dev": {
+      "M_ID": {
+        "correct": {
+          "all": 145,
+          "body": 66,
+          "body_left": 29,
+          "screen": 79,
+          "screen_right": 30,
+          "screen_left": 49,
+          "body_right": 37
+        },
+        "denominators": {
+          "all": 200,
+          "body": 100,
+          "body_left": 52,
+          "screen": 100,
+          "screen_right": 44,
+          "screen_left": 56,
+          "body_right": 48
+        },
+        "pair_correct": 53,
+        "pairs": 100,
+        "prediction_distribution": {
+          "body": {
+            "right": 60,
+            "left": 40
+          },
+          "screen": {
+            "right": 37,
+            "left": 63
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 142,
+          "body": 61,
+          "body_left": 25,
+          "screen": 81,
+          "screen_right": 30,
+          "screen_left": 51,
+          "body_right": 36
+        },
+        "denominators": {
+          "all": 200,
+          "body": 100,
+          "body_left": 52,
+          "screen": 100,
+          "screen_right": 44,
+          "screen_left": 56,
+          "body_right": 48
+        },
+        "pair_correct": 51,
+        "pairs": 100,
+        "prediction_distribution": {
+          "body": {
+            "right": 63,
+            "left": 37
+          },
+          "screen": {
+            "right": 35,
+            "left": 65
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 7,
+          "harms": 4
+        },
+        "body": {
+          "corrections": 7,
+          "harms": 2
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 2
+        }
+      }
+    },
+    "dev_old": {
+      "M_ID": {
+        "correct": {
+          "all": 117,
+          "body": 53,
+          "body_left": 21,
+          "screen": 64,
+          "screen_right": 24,
+          "screen_left": 40,
+          "body_right": 32
+        },
+        "denominators": {
+          "all": 160,
+          "body": 80,
+          "body_left": 42,
+          "screen": 80,
+          "screen_right": 36,
+          "screen_left": 44,
+          "body_right": 38
+        },
+        "pair_correct": 44,
+        "pairs": 80,
+        "prediction_distribution": {
+          "body": {
+            "right": 53,
+            "left": 27
+          },
+          "screen": {
+            "right": 28,
+            "left": 52
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 114,
+          "body": 48,
+          "body_left": 18,
+          "screen": 66,
+          "screen_right": 24,
+          "screen_left": 42,
+          "body_right": 30
+        },
+        "denominators": {
+          "all": 160,
+          "body": 80,
+          "body_left": 42,
+          "screen": 80,
+          "screen_right": 36,
+          "screen_left": 44,
+          "body_right": 38
+        },
+        "pair_correct": 42,
+        "pairs": 80,
+        "prediction_distribution": {
+          "body": {
+            "right": 54,
+            "left": 26
+          },
+          "screen": {
+            "right": 26,
+            "left": 54
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 6,
+          "harms": 3
+        },
+        "body": {
+          "corrections": 6,
+          "harms": 1
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 2
+        }
+      }
+    },
+    "dev_new": {
+      "M_ID": {
+        "correct": {
+          "all": 28,
+          "body": 13,
+          "body_left": 8,
+          "screen": 15,
+          "screen_right": 6,
+          "body_right": 5,
+          "screen_left": 9
+        },
+        "denominators": {
+          "all": 40,
+          "body": 20,
+          "body_left": 10,
+          "screen": 20,
+          "screen_right": 8,
+          "body_right": 10,
+          "screen_left": 12
+        },
+        "pair_correct": 9,
+        "pairs": 20,
+        "prediction_distribution": {
+          "body": {
+            "left": 13,
+            "right": 7
+          },
+          "screen": {
+            "right": 9,
+            "left": 11
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 28,
+          "body": 13,
+          "body_left": 7,
+          "screen": 15,
+          "screen_right": 6,
+          "body_right": 6,
+          "screen_left": 9
+        },
+        "denominators": {
+          "all": 40,
+          "body": 20,
+          "body_left": 10,
+          "screen": 20,
+          "screen_right": 8,
+          "body_right": 10,
+          "screen_left": 12
+        },
+        "pair_correct": 9,
+        "pairs": 20,
+        "prediction_distribution": {
+          "body": {
+            "left": 11,
+            "right": 9
+          },
+          "screen": {
+            "right": 9,
+            "left": 11
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 1,
+          "harms": 1
+        },
+        "body": {
+          "corrections": 1,
+          "harms": 1
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 0
+        }
+      }
+    },
+    "calibration_same": {
+      "M_ID": {
+        "correct": {
+          "all": 16,
+          "body": 6,
+          "body_left": 5,
+          "screen": 10,
+          "screen_left": 8,
+          "body_right": 1,
+          "screen_right": 2
+        },
+        "denominators": {
+          "all": 28,
+          "body": 14,
+          "body_left": 10,
+          "screen": 14,
+          "screen_left": 10,
+          "body_right": 4,
+          "screen_right": 4
+        },
+        "pair_correct": 5,
+        "pairs": 14,
+        "prediction_distribution": {
+          "body": {
+            "right": 6,
+            "left": 8
+          },
+          "screen": {
+            "left": 10,
+            "right": 4
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 16,
+          "body": 5,
+          "body_left": 4,
+          "screen": 11,
+          "screen_left": 9,
+          "body_right": 1,
+          "screen_right": 2
+        },
+        "denominators": {
+          "all": 28,
+          "body": 14,
+          "body_left": 10,
+          "screen": 14,
+          "screen_left": 10,
+          "body_right": 4,
+          "screen_right": 4
+        },
+        "pair_correct": 4,
+        "pairs": 14,
+        "prediction_distribution": {
+          "body": {
+            "right": 7,
+            "left": 7
+          },
+          "screen": {
+            "left": 11,
+            "right": 3
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 2,
+          "harms": 2
+        },
+        "body": {
+          "corrections": 2,
+          "harms": 1
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 1
+        }
+      }
+    },
+    "calibration_opposite": {
+      "M_ID": {
+        "correct": {
+          "all": 58,
+          "body": 26,
+          "body_right": 13,
+          "screen": 32,
+          "screen_left": 15,
+          "body_left": 13,
+          "screen_right": 17
+        },
+        "denominators": {
+          "all": 78,
+          "body": 39,
+          "body_right": 16,
+          "screen": 39,
+          "screen_left": 16,
+          "body_left": 23,
+          "screen_right": 23
+        },
+        "pair_correct": 24,
+        "pairs": 39,
+        "prediction_distribution": {
+          "body": {
+            "right": 23,
+            "left": 16
+          },
+          "screen": {
+            "left": 21,
+            "right": 18
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 59,
+          "body": 27,
+          "body_right": 14,
+          "screen": 32,
+          "screen_left": 16,
+          "body_left": 13,
+          "screen_right": 16
+        },
+        "denominators": {
+          "all": 78,
+          "body": 39,
+          "body_right": 16,
+          "screen": 39,
+          "screen_left": 16,
+          "body_left": 23,
+          "screen_right": 23
+        },
+        "pair_correct": 24,
+        "pairs": 39,
+        "prediction_distribution": {
+          "body": {
+            "right": 24,
+            "left": 15
+          },
+          "screen": {
+            "left": 23,
+            "right": 16
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 3,
+          "harms": 4
+        },
+        "body": {
+          "corrections": 1,
+          "harms": 2
+        },
+        "screen": {
+          "corrections": 2,
+          "harms": 2
+        }
+      }
+    },
+    "dev_same": {
+      "M_ID": {
+        "correct": {
+          "all": 44,
+          "body": 18,
+          "body_left": 10,
+          "screen": 26,
+          "screen_left": 18,
+          "body_right": 8,
+          "screen_right": 8
+        },
+        "denominators": {
+          "all": 72,
+          "body": 36,
+          "body_left": 22,
+          "screen": 36,
+          "screen_left": 22,
+          "body_right": 14,
+          "screen_right": 14
+        },
+        "pair_correct": 11,
+        "pairs": 36,
+        "prediction_distribution": {
+          "body": {
+            "right": 20,
+            "left": 16
+          },
+          "screen": {
+            "left": 24,
+            "right": 12
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 44,
+          "body": 17,
+          "body_left": 9,
+          "screen": 27,
+          "screen_left": 19,
+          "body_right": 8,
+          "screen_right": 8
+        },
+        "denominators": {
+          "all": 72,
+          "body": 36,
+          "body_left": 22,
+          "screen": 36,
+          "screen_left": 22,
+          "body_right": 14,
+          "screen_right": 14
+        },
+        "pair_correct": 10,
+        "pairs": 36,
+        "prediction_distribution": {
+          "body": {
+            "right": 21,
+            "left": 15
+          },
+          "screen": {
+            "left": 25,
+            "right": 11
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 1,
+          "harms": 1
+        },
+        "body": {
+          "corrections": 1,
+          "harms": 0
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 1
+        }
+      }
+    },
+    "dev_opposite": {
+      "M_ID": {
+        "correct": {
+          "all": 101,
+          "body": 48,
+          "body_left": 19,
+          "screen": 53,
+          "screen_right": 22,
+          "body_right": 29,
+          "screen_left": 31
+        },
+        "denominators": {
+          "all": 128,
+          "body": 64,
+          "body_left": 30,
+          "screen": 64,
+          "screen_right": 30,
+          "body_right": 34,
+          "screen_left": 34
+        },
+        "pair_correct": 42,
+        "pairs": 64,
+        "prediction_distribution": {
+          "body": {
+            "right": 40,
+            "left": 24
+          },
+          "screen": {
+            "right": 25,
+            "left": 39
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 98,
+          "body": 44,
+          "body_left": 16,
+          "screen": 54,
+          "screen_right": 22,
+          "body_right": 28,
+          "screen_left": 32
+        },
+        "denominators": {
+          "all": 128,
+          "body": 64,
+          "body_left": 30,
+          "screen": 64,
+          "screen_right": 30,
+          "body_right": 34,
+          "screen_left": 34
+        },
+        "pair_correct": 41,
+        "pairs": 64,
+        "prediction_distribution": {
+          "body": {
+            "right": 42,
+            "left": 22
+          },
+          "screen": {
+            "right": 24,
+            "left": 40
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 6,
+          "harms": 3
+        },
+        "body": {
+          "corrections": 6,
+          "harms": 2
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 1
+        }
+      }
+    },
+    "dev_old_same": {
+      "M_ID": {
+        "correct": {
+          "all": 36,
+          "body": 15,
+          "body_left": 7,
+          "screen": 21,
+          "screen_left": 15,
+          "body_right": 8,
+          "screen_right": 6
+        },
+        "denominators": {
+          "all": 56,
+          "body": 28,
+          "body_left": 17,
+          "screen": 28,
+          "screen_left": 17,
+          "body_right": 11,
+          "screen_right": 11
+        },
+        "pair_correct": 10,
+        "pairs": 28,
+        "prediction_distribution": {
+          "body": {
+            "right": 18,
+            "left": 10
+          },
+          "screen": {
+            "left": 20,
+            "right": 8
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 36,
+          "body": 14,
+          "body_left": 6,
+          "screen": 22,
+          "screen_left": 16,
+          "body_right": 8,
+          "screen_right": 6
+        },
+        "denominators": {
+          "all": 56,
+          "body": 28,
+          "body_left": 17,
+          "screen": 28,
+          "screen_left": 17,
+          "body_right": 11,
+          "screen_right": 11
+        },
+        "pair_correct": 9,
+        "pairs": 28,
+        "prediction_distribution": {
+          "body": {
+            "right": 19,
+            "left": 9
+          },
+          "screen": {
+            "left": 21,
+            "right": 7
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 1,
+          "harms": 1
+        },
+        "body": {
+          "corrections": 1,
+          "harms": 0
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 1
+        }
+      }
+    },
+    "dev_old_opposite": {
+      "M_ID": {
+        "correct": {
+          "all": 81,
+          "body": 38,
+          "body_left": 14,
+          "screen": 43,
+          "screen_right": 18,
+          "body_right": 24,
+          "screen_left": 25
+        },
+        "denominators": {
+          "all": 104,
+          "body": 52,
+          "body_left": 25,
+          "screen": 52,
+          "screen_right": 25,
+          "body_right": 27,
+          "screen_left": 27
+        },
+        "pair_correct": 34,
+        "pairs": 52,
+        "prediction_distribution": {
+          "body": {
+            "right": 35,
+            "left": 17
+          },
+          "screen": {
+            "right": 20,
+            "left": 32
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 78,
+          "body": 34,
+          "body_left": 12,
+          "screen": 44,
+          "screen_right": 18,
+          "body_right": 22,
+          "screen_left": 26
+        },
+        "denominators": {
+          "all": 104,
+          "body": 52,
+          "body_left": 25,
+          "screen": 52,
+          "screen_right": 25,
+          "body_right": 27,
+          "screen_left": 27
+        },
+        "pair_correct": 33,
+        "pairs": 52,
+        "prediction_distribution": {
+          "body": {
+            "right": 35,
+            "left": 17
+          },
+          "screen": {
+            "right": 19,
+            "left": 33
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 5,
+          "harms": 2
+        },
+        "body": {
+          "corrections": 5,
+          "harms": 1
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 1
+        }
+      }
+    },
+    "dev_new_same": {
+      "M_ID": {
+        "correct": {
+          "all": 8,
+          "body": 3,
+          "body_left": 3,
+          "screen": 5,
+          "screen_left": 3,
+          "body_right": 0,
+          "screen_right": 2
+        },
+        "denominators": {
+          "all": 16,
+          "body": 8,
+          "body_left": 5,
+          "screen": 8,
+          "screen_left": 5,
+          "body_right": 3,
+          "screen_right": 3
+        },
+        "pair_correct": 1,
+        "pairs": 8,
+        "prediction_distribution": {
+          "body": {
+            "left": 6,
+            "right": 2
+          },
+          "screen": {
+            "right": 4,
+            "left": 4
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 8,
+          "body": 3,
+          "body_left": 3,
+          "screen": 5,
+          "screen_left": 3,
+          "body_right": 0,
+          "screen_right": 2
+        },
+        "denominators": {
+          "all": 16,
+          "body": 8,
+          "body_left": 5,
+          "screen": 8,
+          "screen_left": 5,
+          "body_right": 3,
+          "screen_right": 3
+        },
+        "pair_correct": 1,
+        "pairs": 8,
+        "prediction_distribution": {
+          "body": {
+            "left": 6,
+            "right": 2
+          },
+          "screen": {
+            "right": 4,
+            "left": 4
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 0,
+          "harms": 0
+        },
+        "body": {
+          "corrections": 0,
+          "harms": 0
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 0
+        }
+      }
+    },
+    "dev_new_opposite": {
+      "M_ID": {
+        "correct": {
+          "all": 20,
+          "body": 10,
+          "body_left": 5,
+          "screen": 10,
+          "screen_right": 4,
+          "body_right": 5,
+          "screen_left": 6
+        },
+        "denominators": {
+          "all": 24,
+          "body": 12,
+          "body_left": 5,
+          "screen": 12,
+          "screen_right": 5,
+          "body_right": 7,
+          "screen_left": 7
+        },
+        "pair_correct": 8,
+        "pairs": 12,
+        "prediction_distribution": {
+          "body": {
+            "left": 7,
+            "right": 5
+          },
+          "screen": {
+            "right": 5,
+            "left": 7
+          }
+        }
+      },
+      "M_REP": {
+        "correct": {
+          "all": 20,
+          "body": 10,
+          "body_left": 4,
+          "screen": 10,
+          "screen_right": 4,
+          "body_right": 6,
+          "screen_left": 6
+        },
+        "denominators": {
+          "all": 24,
+          "body": 12,
+          "body_left": 5,
+          "screen": 12,
+          "screen_right": 5,
+          "body_right": 7,
+          "screen_left": 7
+        },
+        "pair_correct": 8,
+        "pairs": 12,
+        "prediction_distribution": {
+          "body": {
+            "left": 5,
+            "right": 7
+          },
+          "screen": {
+            "right": 5,
+            "left": 7
+          }
+        }
+      },
+      "M_REP__M_ID": {
+        "all": {
+          "corrections": 1,
+          "harms": 1
+        },
+        "body": {
+          "corrections": 1,
+          "harms": 1
+        },
+        "screen": {
+          "corrections": 0,
+          "harms": 0
+        }
+      }
+    }
+  },
+  "training": {
+    "M_ID": {
+      "path": "artifacts/runs/20261016T064311Z_pengxingchen-91_identity_match_M_ID_train_354fabea",
+      "status": "training_complete",
+      "group": "M_ID",
+      "micro_steps": 1280,
+      "optimizer_steps": 160,
+      "supervised_tokens": 68982,
+      "input_tokens": 544476,
+      "visual_tokens": 227800,
+      "seconds": 2596.3503889106214,
+      "mean_loss": 0.468304788227033,
+      "peak_gpu_bytes": 11197904896,
+      "trainable_parameters": 3637248,
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "final_trainable_sha256": "aaccf822530f5b4693e57e0efdce3a575eb844a44f2c68a97f50fe6f37a146b1",
+      "lora_targets": [
+        "model.language_model.layers.0.linear_attn.in_proj_qkv",
+        "model.language_model.layers.1.linear_attn.in_proj_qkv",
+        "model.language_model.layers.2.linear_attn.in_proj_qkv",
+        "model.language_model.layers.3.self_attn.q_proj",
+        "model.language_model.layers.3.self_attn.k_proj",
+        "model.language_model.layers.3.self_attn.v_proj",
+        "model.language_model.layers.3.self_attn.o_proj",
+        "model.language_model.layers.4.linear_attn.in_proj_qkv",
+        "model.language_model.layers.5.linear_attn.in_proj_qkv",
+        "model.language_model.layers.6.linear_attn.in_proj_qkv",
+        "model.language_model.layers.7.self_attn.q_proj",
+        "model.language_model.layers.7.self_attn.k_proj",
+        "model.language_model.layers.7.self_attn.v_proj",
+        "model.language_model.layers.7.self_attn.o_proj",
+        "model.language_model.layers.8.linear_attn.in_proj_qkv",
+        "model.language_model.layers.9.linear_attn.in_proj_qkv",
+        "model.language_model.layers.10.linear_attn.in_proj_qkv",
+        "model.language_model.layers.11.self_attn.q_proj",
+        "model.language_model.layers.11.self_attn.k_proj",
+        "model.language_model.layers.11.self_attn.v_proj",
+        "model.language_model.layers.11.self_attn.o_proj",
+        "model.language_model.layers.12.linear_attn.in_proj_qkv",
+        "model.language_model.layers.13.linear_attn.in_proj_qkv",
+        "model.language_model.layers.14.linear_attn.in_proj_qkv",
+        "model.language_model.layers.15.self_attn.q_proj",
+        "model.language_model.layers.15.self_attn.k_proj",
+        "model.language_model.layers.15.self_attn.v_proj",
+        "model.language_model.layers.15.self_attn.o_proj",
+        "model.language_model.layers.16.linear_attn.in_proj_qkv",
+        "model.language_model.layers.17.linear_attn.in_proj_qkv",
+        "model.language_model.layers.18.linear_attn.in_proj_qkv",
+        "model.language_model.layers.19.self_attn.q_proj",
+        "model.language_model.layers.19.self_attn.k_proj",
+        "model.language_model.layers.19.self_attn.v_proj",
+        "model.language_model.layers.19.self_attn.o_proj",
+        "model.language_model.layers.20.linear_attn.in_proj_qkv",
+        "model.language_model.layers.21.linear_attn.in_proj_qkv",
+        "model.language_model.layers.22.linear_attn.in_proj_qkv",
+        "model.language_model.layers.23.self_attn.q_proj",
+        "model.language_model.layers.23.self_attn.k_proj",
+        "model.language_model.layers.23.self_attn.v_proj",
+        "model.language_model.layers.23.self_attn.o_proj",
+        "model.language_model.layers.24.linear_attn.in_proj_qkv",
+        "model.language_model.layers.25.linear_attn.in_proj_qkv",
+        "model.language_model.layers.26.linear_attn.in_proj_qkv",
+        "model.language_model.layers.27.self_attn.q_proj",
+        "model.language_model.layers.27.self_attn.k_proj",
+        "model.language_model.layers.27.self_attn.v_proj",
+        "model.language_model.layers.27.self_attn.o_proj",
+        "model.language_model.layers.28.linear_attn.in_proj_qkv",
+        "model.language_model.layers.29.linear_attn.in_proj_qkv",
+        "model.language_model.layers.30.linear_attn.in_proj_qkv",
+        "model.language_model.layers.31.self_attn.q_proj",
+        "model.language_model.layers.31.self_attn.k_proj",
+        "model.language_model.layers.31.self_attn.v_proj",
+        "model.language_model.layers.31.self_attn.o_proj"
+      ],
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "856f8d350926eac30e7a3bd1040c402099963e968b9b3325ac571fee9f04e6ba",
+        "adapter/adapter_model.safetensors": "9f2c551bf4f69ee12cf184208cb3e8f7364c31e9318521f5a3dc263d09b236d7",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "evidence_verified": false,
+      "actual_nonzero_lr_updates": 159
+    },
+    "M_REP": {
+      "path": "artifacts/runs/20261016T072653Z_pengxingchen-91_identity_match_M_REP_train_4d5d6612",
+      "status": "training_complete",
+      "group": "M_REP",
+      "micro_steps": 1280,
+      "optimizer_steps": 160,
+      "supervised_tokens": 68982,
+      "input_tokens": 544476,
+      "visual_tokens": 227800,
+      "seconds": 2855.7726675746962,
+      "mean_loss": 0.46503878275356103,
+      "peak_gpu_bytes": 11197904896,
+      "trainable_parameters": 3637248,
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "final_trainable_sha256": "84e01bd77f8874ac0ff9101aa46ef72b70f087936aa05ff0f8f20716f41dcb99",
+      "lora_targets": [
+        "model.language_model.layers.0.linear_attn.in_proj_qkv",
+        "model.language_model.layers.1.linear_attn.in_proj_qkv",
+        "model.language_model.layers.2.linear_attn.in_proj_qkv",
+        "model.language_model.layers.3.self_attn.q_proj",
+        "model.language_model.layers.3.self_attn.k_proj",
+        "model.language_model.layers.3.self_attn.v_proj",
+        "model.language_model.layers.3.self_attn.o_proj",
+        "model.language_model.layers.4.linear_attn.in_proj_qkv",
+        "model.language_model.layers.5.linear_attn.in_proj_qkv",
+        "model.language_model.layers.6.linear_attn.in_proj_qkv",
+        "model.language_model.layers.7.self_attn.q_proj",
+        "model.language_model.layers.7.self_attn.k_proj",
+        "model.language_model.layers.7.self_attn.v_proj",
+        "model.language_model.layers.7.self_attn.o_proj",
+        "model.language_model.layers.8.linear_attn.in_proj_qkv",
+        "model.language_model.layers.9.linear_attn.in_proj_qkv",
+        "model.language_model.layers.10.linear_attn.in_proj_qkv",
+        "model.language_model.layers.11.self_attn.q_proj",
+        "model.language_model.layers.11.self_attn.k_proj",
+        "model.language_model.layers.11.self_attn.v_proj",
+        "model.language_model.layers.11.self_attn.o_proj",
+        "model.language_model.layers.12.linear_attn.in_proj_qkv",
+        "model.language_model.layers.13.linear_attn.in_proj_qkv",
+        "model.language_model.layers.14.linear_attn.in_proj_qkv",
+        "model.language_model.layers.15.self_attn.q_proj",
+        "model.language_model.layers.15.self_attn.k_proj",
+        "model.language_model.layers.15.self_attn.v_proj",
+        "model.language_model.layers.15.self_attn.o_proj",
+        "model.language_model.layers.16.linear_attn.in_proj_qkv",
+        "model.language_model.layers.17.linear_attn.in_proj_qkv",
+        "model.language_model.layers.18.linear_attn.in_proj_qkv",
+        "model.language_model.layers.19.self_attn.q_proj",
+        "model.language_model.layers.19.self_attn.k_proj",
+        "model.language_model.layers.19.self_attn.v_proj",
+        "model.language_model.layers.19.self_attn.o_proj",
+        "model.language_model.layers.20.linear_attn.in_proj_qkv",
+        "model.language_model.layers.21.linear_attn.in_proj_qkv",
+        "model.language_model.layers.22.linear_attn.in_proj_qkv",
+        "model.language_model.layers.23.self_attn.q_proj",
+        "model.language_model.layers.23.self_attn.k_proj",
+        "model.language_model.layers.23.self_attn.v_proj",
+        "model.language_model.layers.23.self_attn.o_proj",
+        "model.language_model.layers.24.linear_attn.in_proj_qkv",
+        "model.language_model.layers.25.linear_attn.in_proj_qkv",
+        "model.language_model.layers.26.linear_attn.in_proj_qkv",
+        "model.language_model.layers.27.self_attn.q_proj",
+        "model.language_model.layers.27.self_attn.k_proj",
+        "model.language_model.layers.27.self_attn.v_proj",
+        "model.language_model.layers.27.self_attn.o_proj",
+        "model.language_model.layers.28.linear_attn.in_proj_qkv",
+        "model.language_model.layers.29.linear_attn.in_proj_qkv",
+        "model.language_model.layers.30.linear_attn.in_proj_qkv",
+        "model.language_model.layers.31.self_attn.q_proj",
+        "model.language_model.layers.31.self_attn.k_proj",
+        "model.language_model.layers.31.self_attn.v_proj",
+        "model.language_model.layers.31.self_attn.o_proj"
+      ],
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "b23f5119764764dd3bdbedd3cbc4bde90cf69d62520b39ec29c6325a354c297b",
+        "adapter/adapter_model.safetensors": "f9ff3640c421132bf88565c15089af669892a53c902d3c9ca8a8eb17da2a4dcc",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "evidence_verified": false,
+      "actual_nonzero_lr_updates": 159
+    }
+  },
+  "raw_sha256": {
+    "/root/nas/spatialframe_tasks/identity-match/artifacts/identity_match_v1/results/predictions_M_ID.jsonl": "3ad8506e6f74a2d3925d3b94ec80fb792ef828eeb9413778097218a468a13162",
+    "/root/nas/spatialframe_tasks/identity-match/artifacts/identity_match_v1/results/predictions_M_REP.jsonl": "fb8a709f6f574db54fb7a38c599134451ea7b4d9645cbabb6e6e2e2a21c9af67"
+  },
+  "raw_records": 612
+}

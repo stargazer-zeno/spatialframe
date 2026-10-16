@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-10-16T08:16:27.580534+00:00",
+  "status": "M_REP_training_verified",
+  "completed_experiment": false,
+  "run": "/root/nas/spatialframe_tasks/identity-match/artifacts/runs/20261016T072653Z_pengxingchen-91_identity_match_M_REP_train_4d5d6612",
+  "micro_steps": 1280,
+  "optimizer_steps": 160,
+  "seconds": 2855.7726675746962,
+  "supervised_tokens": 68982,
+  "input_tokens": 544476,
+  "visual_tokens": 227800,
+  "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+  "final_trainable_sha256": "84e01bd77f8874ac0ff9101aa46ef72b70f087936aa05ff0f8f20716f41dcb99",
+  "adapter_sha256": {
+    "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+    "adapter/adapter_config.json": "b23f5119764764dd3bdbedd3cbc4bde90cf69d62520b39ec29c6325a354c297b",
+    "adapter/adapter_model.safetensors": "f9ff3640c421132bf88565c15089af669892a53c902d3c9ca8a8eb17da2a4dcc",
+    "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+    "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+  },
+  "checks": [
+    "fresh base initialization matches M_ID",
+    "1280 ordered actual steps",
+    "matched token counts equal M_ID",
+    "distinct actual final weights",
+    "saved adapter hashes",
+    "assigned GPU",
+    "completed process exited"
+  ],
+  "remaining": [
+    "both evaluations",
+    "full independent audit",
+    "integration delivery"
+  ]
+}

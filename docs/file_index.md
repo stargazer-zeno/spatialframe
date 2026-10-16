@@ -277,3 +277,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/check_identity_match_review.py`：active，集成后执行`--url http://127.0.0.1:PORT --out NEW_JSON`；读取两任务页面和实际指标，Chromium核验506图卡/图像、相同相反与改善退化组合筛选、raw展开，输出浏览器记录及截图，不启动模型。
 
 - `artifacts/identity_match_integration_v1/index.html`：active，手写统一浏览入口；链接两任务生成的逐题页，准备期明确标记主实验未完成，最终交付以实际结果更新状态。
+
+- `docs/identity_match_integration_v1_report.md`：active，阅读入口；匹配实验真实raw/独立审计及CPU诊断→中文综合结果、证据边界与唯一后续实验建议，本轮不启动新实验。
