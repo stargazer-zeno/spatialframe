@@ -57,6 +57,14 @@ def audit(root, prepared_only=False):
     assert len(train_gold) == 640 and [len(v) for v in partitions.values()] == [106, 200]
     source_sets = [{r['source_group'] for r in data.values()} for data in [train_gold, *partitions.values()]]
     assert all(not a & b for i,a in enumerate(source_sets) for b in source_sets[i+1:])
+    partitions['dev_old'] = unique([r for r in main if r['split'] == 'dev'])
+    partitions['dev_new'] = unique([r for r in reserve if r['split'] == 'dev'])
+    screens = {r['pair_id']:r for r in main+reserve if r['frame'] == 'screen'}
+    relation = {r['sample_id']:('same' if r['body_identity'] == screens[r['pair_id']]['semantic_answer']
+                              else 'opposite') for r in main+reserve}
+    for split, subset in list(partitions.items()):
+        for kind in ('same','opposite'):
+            partitions[split+'_'+kind] = {sid:r for sid,r in subset.items() if relation[sid] == kind}
     for filename, sha in protocol['source_sha256'].items():
         assert digest(root/'src/mirrorframe'/filename) == sha, filename
     for filename, sha in protocol['data_sha256'].items():
@@ -68,6 +76,9 @@ def audit(root, prepared_only=False):
     matching = read(base/'matching.json')
     for name in ('matched_tokens', 'subsets'):
         assert digest(base/f'{name}.jsonl') == matching[f'{name}_sha256']
+    subset_rows = unique(rows(base/'subsets.jsonl'))
+    assert set(subset_rows) == set(relation)
+    assert all(subset_rows[sid]['relation'] == value for sid,value in relation.items())
     train = {g: rows(base/f'train_{g}.jsonl') for g in GROUPS}
     targets = check_targets(train_gold, train['M_ID'], train['M_REP'])
     assert targets['different_targets'] == targets['expected_different_targets'] == matching['different_targets']
@@ -121,11 +132,17 @@ def audit(root, prepared_only=False):
         for filename, sha in tr['adapter_sha256'].items(): assert digest(run/filename) == sha
         config = read(run/'config.json')
         assert config['protocol_sha256'] == digest(base/'protocol.json') and config['smoke'] is False
+        assert read(run/'gpu.json')['uuid'] == protocol['gpu_uuid']
+        for filename, sha in config['provenance']['source_sha256'].items():
+            assert digest(run/'source_snapshot'/filename) == sha
         evaluation = read(base/f'evaluation_{group}.json')
         assert evaluation['status'] == 'complete' and evaluation['records'] == 306
         eval_run = root/evaluation['path']
         cfg = read(eval_run/'config.json')
         assert cfg['training'] == tr and cfg['protocol_sha256'] == digest(base/'protocol.json')
+        assert read(eval_run/'gpu.json')['uuid'] == protocol['gpu_uuid']
+        for filename, sha in cfg['provenance']['source_sha256'].items():
+            assert digest(eval_run/'source_snapshot'/filename) == sha
         rawpath = base/f'results/predictions_{group}.jsonl'
         assert digest(rawpath) == evaluation['raw_sha256'] == digest(eval_run/'predictions.jsonl')
         predictions[group] = unique(rows(rawpath))
@@ -134,11 +151,15 @@ def audit(root, prepared_only=False):
             item = inputs[sid]
             assert pred['model_input'] == dict(question=item['question'],observations={})
             for key in ('image_sha256','prompt_sha256'): assert pred[key] == item[key]
+            assert 0 <= pred['raw']['generated_tokens'] <= protocol['max_new_tokens']
         training[group] = {**tr, 'actual_nonzero_lr_updates': sum(v > 0 for v in updates)}
         raw_hashes[str(rawpath)] = digest(rawpath)
     assert len(initial) == 1 and len({v['final_trainable_sha256'] for v in training.values()}) == 2
     for key in ('supervised_tokens','input_tokens','visual_tokens'):
         assert training['M_ID'][key] == training['M_REP'][key]
+    for sid in inputs:
+        for key in ('input_tokens','visual_tokens'):
+            assert predictions['M_ID'][sid]['raw'][key] == predictions['M_REP'][sid]['raw'][key]
     scores = {}
     for split,gold in partitions.items():
         scores[split] = {}; outcomes = {}
