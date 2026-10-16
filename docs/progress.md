@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **集成验收准备补充：** 统一静态入口已建立，显式标记主实验未完成；完成的CPU诊断链接可用，匹配结果链接待真实评价生成。独立审计补充12子集侧别召回/预测分布及逐题/配对纠错致错与报告逐项比对；5项监督隔离相关单测和语法/diff检查通过，最终raw审计、浏览器及完整unittest仍待实验结束。Git SSH重试恢复记录已保存，未触碰训练进程。
+
 - **2026-10-16 本轮匹配监督与CPU诊断执行中：** 用户授权由子会话自动完成，继续使用现有数据/权重，不新增来源或人工审批前置条件。主会话在独立`identity-match-integration`分支审查并集成，原checkout和旧integration只读。CPU任务已完成；两组正式训练和评价仍在运行，不能记为全部完成。
 - **主实验真实进度：** `identity-match`分支共同输入、中性auxiliary_side，仅身体身份/重复答案目标不同；1280例完整模板检查及父独立审计通过（206条目标差异、每组监督68982token、前缀544476token）。两组smoke通过，M_ID正式训练PID796175、tmux `spatialframe-identity-match-v1`，run `artifacts/runs/20261016T064311Z_pengxingchen-91_identity_match_M_ID_train_354fabea`已写真实optimizer更新；后续M_REP和两组各306条评价由顺序runner继续。实际状态读取任务目录`active_stage.json`、`sequence.json`及run/status，勿凭旧PID重启或停止。
 - **资源适配：** 主机pengxingchen-91，NAS源未变。初始GPU1完成M_ID smoke后被他人占用，M_REP smoke及一次正式尝试在加载前等待60秒失败，无训练权重或steps。06:42 UTC父会话确认GPU0空闲后重新分配UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2`；旧protocol/source/失败run保留，版本化新协议引用旧SHA，监督/数据/模板/预算哈希不变，两组正式均用GPU0。旧有效M_ID smoke复用，M_REP smoke补做通过，不据成绩重训。

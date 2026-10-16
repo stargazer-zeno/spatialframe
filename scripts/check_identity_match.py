@@ -168,8 +168,32 @@ def audit(root, prepared_only=False):
             reference = saved['groups'][split][group]
             assert scored['correct']['all'] == reference['correct']
             assert scored['pair_correct'] == reference['pair_correct']
+            assert scored['denominators']['all'] == reference['n']
+            assert scored['pairs'] == reference['pair_n']
+            assert scored['prediction_distribution'] == reference['prediction_distribution']
+            for frame in ('body', 'screen'):
+                assert scored['denominators'][frame] == reference['frames'][frame]['n']
+                assert scored['correct'][frame] / scored['denominators'][frame] == reference['frames'][frame]['accuracy']
+                for side in ('left', 'right'):
+                    key = frame + '_' + side
+                    n = scored['denominators'].get(key, 0)
+                    k = scored['correct'].get(key, 0)
+                    assert reference['side_recall'][frame][side] == dict(n=n, correct=k, recall=k/n if n else None)
             scores[split][group] = scored; outcomes[group] = correct
-        scores[split]['M_REP__M_ID'] = transition(gold,outcomes['M_REP'],outcomes['M_ID'])
+        changes = transition(gold,outcomes['M_REP'],outcomes['M_ID'])
+        comparison = saved['comparisons'][split]['M_REP__M_ID']
+        for frame, counts in changes.items():
+            ref = comparison if frame == 'all' else comparison['frames'][frame]
+            assert counts['corrections'] == ref['wrong_to_right']
+            assert counts['harms'] == ref['right_to_wrong']
+        pairs = {}
+        for sid, truth in gold.items():
+            pairs.setdefault(truth['pair_id'], []).append(sid)
+        before = {pid:all(outcomes['M_REP'][sid] for sid in ids) for pid,ids in pairs.items()}
+        after = {pid:all(outcomes['M_ID'][sid] for sid in ids) for pid,ids in pairs.items()}
+        assert sum(not before[p] and after[p] for p in pairs) == comparison['pairs']['wrong_to_right']
+        assert sum(before[p] and not after[p] for p in pairs) == comparison['pairs']['right_to_wrong']
+        scores[split]['M_REP__M_ID'] = changes
     result.update(status='completed_experiment_verified', completed_experiment=True,
                   scores=scores, training=training, raw_sha256=raw_hashes, raw_records=612)
     return result
