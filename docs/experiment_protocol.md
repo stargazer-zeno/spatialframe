@@ -61,3 +61,7 @@ P1结束登记阈值，P5锁定代码、配置、模型、提示、工具权重�
 用户明确将固定抽样40图的待人工盲查调整为Codex逐图视觉审查，理由是继续查询语义诊断而不等待逐张人工确认。该记录只能标记assistant_visual_review、human_review=null、evidence_verified=false；第一遍避开逐例gold/答案/审核框并冻结后再关联，不能修改历史接收标签或冒充独立真值。实际方法与启动时已见整体统计的限制见[本轮报告](query_repair_v2_report.md)。
 
 该授权仅覆盖本次诊断；未来新来源批次仍执行上述每20条人工抽检和错误扩审，最终独立评价要求不变。[v2实验准备协议](../configs/query_repair_v2_protocol.json)保留v1原文件及父SHA；本阶段不启动九组正式评价、SFT、GRPO或大模型扫描。
+
+## 2026-10-17同图双参照系联合答案监督开发对照
+
+用户继续指令授权frame_pair_v1使用现有320对train与53对calibration/100对dev。仅训练辅助任务允许在user中同时给两道原问题或同题重复，不包含gold答案/标签/文件名语义；assistant输出真实对应答案。评价仍只给单题C0，禁止配对题与配对答案。每源图四序列、每原问题答案暴露三次、位置边际与目标结构/输出预算匹配；双题prefix内容与长度按实际记录。标准teacher forcing下第二目标可见第一gold答案，因此PAIR对REPEAT检验整体联合上下文训练作用，不能单独隔离结构绑定、问题多样性或非复制目标。仅一次同配置独立base初始化对照，所有子集预先按标签冻结，保留开发暴露和evidence_verified=false。

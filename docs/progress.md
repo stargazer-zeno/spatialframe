@@ -1,8 +1,10 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-16。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-17。
 
 ## 当前交接摘要
+
+- **2026-10-17新阶段启动：同图双参照系联合答案监督。** 用户要求继续下一阶段，现授权实施既有数据PAIR/REPEAT两组对照。旧任务全部完成，原checkout/旧集成只读；新主任务frame-pair-main与父frame-pair-integration各独立clone/分支，基点4a7fcdc，主机pengxingchen-91、同NAS。320train配对完整性和每题3次标签/输出位置暴露设计已独立核对；当前仅CPU实现准备，不能标为训练或评价完成。GPU0随后被他人占用，冻结前指定空闲GPU1 UUID GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95，正式两组同卡顺序，加载前复查。新产物分别保存在任务独立目录。
 
 - **匹配监督、CPU诊断及最终集成验收已完成。** 用户授权子会话自主执行，继续使用原数据/权重，无新数据或人工审批前置要求。匹配分支`074649c9579841c01f486440b0911c9b54b4454c`、CPU诊断分支`a99c0d86990254cc2cc4c4751be2bda8e68f3d56`均干净并已远程核实。父集成目录`/root/nas/spatialframe_tasks/identity-match-integration`，分支`research/identity-match-integration-20261016`；原checkout保留只读旧快照。
 - **真实结果与判断：** dev M_REP142/200题、51/100对；M_ID145/200题、53/100对。主差+2pp，source_group配对bootstrap 2000次、seed20260920区间[-3,+7]pp；body61→66、screen81→79。尚不能确认稳定总体收益，不作结构绑定或独立泛化声明。见[综合报告](identity_match_integration_v1_report.md)、[主实验报告](identity_match_v1_report.md)、[CPU诊断](identity_diagnosis_v1_report.md)。辅助来源及evidence_verified=false保留。

@@ -291,3 +291,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `docs/identity_match_v1_report.md`: active中文匹配监督交付报告；读取冻结协议、完整训练与612条真实raw，解释整数结果、成本、失败历史、边界和NAS权重交接；与生成results/report.md交叉核验。
 
 - `artifacts/identity_match_integration_v1/`最终交付补充：独立审计与两组训练审计、browser.json/png、tests_delivery.log、review_service.json、delivery.json随Git；运行中HTTP访问日志review_service.log为本机忽略的可再生服务日志，非实验raw。
+
+## 2026-10-17双参照系集成审查
+
+- `artifacts/frame_pair_integration_v1/`：generated/active；父独立设计/最终审计及浏览器和交付记录目录；设计阶段design_audit.json核对已接收320对与计划的标签/位置暴露，明确completed_experiment=false；不含新训练权重。

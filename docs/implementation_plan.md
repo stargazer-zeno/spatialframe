@@ -2,12 +2,14 @@
 
 用途：确定接下来做什么及何时交付。使用方式：结合[当前进度](progress.md)和[实验协议](experiment_protocol.md)执行；历史阶段保留在下方。
 
-## 当前执行顺序（2026-10-16匹配实验已完成）
+## 当前执行顺序（2026-10-17双参照系联合监督）
 
-1. 已完成M_ID/M_REP两组真实训练、612题统一评价与独立审计；已完成历史CPU诊断。结果及限制见[综合报告](identity_match_integration_v1_report.md)，不重跑模型。
-2. 本次集成公共文档整理、统一逐题页面浏览器核验及173项完整unittest已通过；交付清单记录证据，最终正常main合并/推送，不覆盖后续已有工作。
-3. 唯一下一实验建议：同图双参照系对比监督 vs 等量答案重复，使用既有train，匹配标签暴露和输出预算，独立单题评价；主指标仍为完整题对，关注body收益及screen退化。该建议尚未自动启动；不追加同一身份字段方案调参、多种子、GRPO或新数据采集。
-4. 所有结论保持单种子、辅助标签和历史开发暴露边界。以后论文独立泛化主张仍需独立来源评价，不作为当前交付的前置阻塞。
+1. 新增独立frame_pair_v1：PAIR与REPEAT各320源图×4slot=1280序列。每图两条相同单题；辅助PAIR为body/screen与screen/body，REPEAT为body/body与screen/screen。共同双题提示和answer_1/answer_2输出，每个原问题答案暴露3次、位置边际匹配。
+2. 冻结前核对同图/同目标/来源、label暴露、顺序、assistant-only loss与真实完整模板目标token预算；前缀内容不同为干预，不伪称相同实际计算。两组从同base独立初始化，沿用160步配置，小smoke确认更新后各训练一轮、仅最终checkpoint。
+3. 各306题原图C0评价，严格独立单题输入，不给配对问题或答案。主报PAIR−REPEAT配对均正确率、body/screen及左右召回、old/new、预定same/opposite子集、纠错致错、2000次source_group bootstrap与真实成本。无论正负结果均完成，不按dev调参。
+4. 子分支交付后父独立复算训练/权重/raw/指标，合并、生成统一逐题入口，执行真实浏览器和最终完整unittest，正常合入最新main并推送核实。交付一个阶段，不自动启动后续实验。
+
+训练teacher forcing中第二个assistant答案能看到第一个gold答案；REPEAT可复制，PAIR的206个相反题对不能。这是联合双问题训练相对重复问题的整体干预，不能单独证明身体绑定或称为contrastive loss。继续复用数据/权重，不下载、不新增人工门槛，保留历史暴露和evidence_verified=false。
 
 以下为历史路线，不覆盖本轮授权与当前状态。
 
