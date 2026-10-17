@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "base_url": "http://127.0.0.1:8774",
+  "client_ssh_forwarding_verified": false,
+  "matched": {
+    "url": "http://127.0.0.1:8774/frame_pair_v1/results/review.html",
+    "cards": 306,
+    "decoded_images": 306,
+    "filter_counts": {
+      "all/全部": 306,
+      "all/改善": 16,
+      "all/退化": 8,
+      "all/不变": 282,
+      "same/全部": 100,
+      "same/改善": 4,
+      "same/退化": 5,
+      "same/不变": 91,
+      "opposite/全部": 206,
+      "opposite/改善": 12,
+      "opposite/退化": 3,
+      "opposite/不变": 191
+    }
+  },
+  "diagnosis": {
+    "url": "http://127.0.0.1:8774/identity_diagnosis_v1/index.html",
+    "cards": 200,
+    "decoded_images": 200,
+    "filter_counts": {
+      "all": 200,
+      "i_g_changed": 8,
+      "common_failure": 48,
+      "same": 72,
+      "opposite": 128,
+      "body": 100,
+      "screen": 100,
+      "dev_old": 160,
+      "dev_new": 40
+    }
+  },
+  "page_errors": []
+}

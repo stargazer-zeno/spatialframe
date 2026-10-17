@@ -4,9 +4,18 @@
 
 ## 当前交接摘要
 
-- **真实执行进度：** 两组smoke均通过，PAIR正式训练已在tmux `spatialframe-frame-pair-v1`启动，PID835158，run `20261017T081934Z_pengxingchen-91_frame_pair_PAIR_train_680d841e`，GPU1；加载/实际步数以任务目录实时记录为准。父完整准备审计通过，1280实际记录映射/图像/标签暴露/token/旧C0输入身份均核对；6项独立反例测试通过。子实现177项完整unittest通过15.149秒，最终父集成完整测试及真实结果审计仍待实验结束。每组监督17280、前缀539614、视觉227800、答案值1920token；单序列prefix可不同，总和恰好相同，不称等实际耗时。
+- **2026-10-17 同图双参照系实验完成：** PAIR/REPEAT两组真实smoke、独立base正式训练各1280微步/160更新（159非零LR）、各306题统一C0评价均完成，无未运行组。[中文报告](frame_pair_v1_report.md)。dev REPEAT142/200题、53/100对；PAIR144/200题、54/100对；主差+1pp，source_group配对2000次bootstrap区间[-6,+7]pp，seed20260920。纠错9/致错7，body62→62、screen80→82；身体左27/52→30/52，右35/48→32/48。尚不能确认稳定收益或结构绑定。
+- **分层与解释：** 校准配对28→32/53、旧dev42→45/80、新dev11→9/20；same14→12/36、opposite39→42/64。每原题监督3次/每输出位置1次，实际assistant目标长度相同；逐例prefix可不同但总和相同，各组监督17280/前缀539614/视觉227800/答案值1920token。teacher forcing允许REPEAT复制前一个gold，测试的是双问题整体干预，评价单题独立没有配对答案。来源、evidence_verified=false、单种子/历史暴露开发边界不变。
+- **验收与运行：** 最终完整177项unittest通过15.149秒；报告器复算612raw、12划分、训练步骤/token/权重/初始化通过。主机pengxingchen-91同NAS；冻结前授权改用唯一GPU1 UUIDd1dfbcd1…，6阶段全部exit0，无失败重跑。训练/评价/顺序进程均退出，tmux frame-pair已结束，不留占卡/等卡。协议SHA0cd36e6a…，源身份由协议与run/source_snapshot保存，最终交接提交不替代运行源码。
+- **交接：** 本checkout frame-pair-main，分支research/frame-pair-main-20261017，基点4a7fcdc；权重与完整run仅本checkout NAS artifacts/runs，精确路径/SHA见报告与run_index，紧凑raw/步骤/协议/指标/自含HTML随Git。results/review.html已生成，未新开服务，父独立审计、统一浏览器检查及集成已完成；无自动下一轮实验或新下载。独立集成交付结果见下文，科研上暂不扩SFT或GRPO。
 
-- **2026-10-17新阶段启动：同图双参照系联合答案监督。** 用户要求继续下一阶段，现授权实施既有数据PAIR/REPEAT两组对照。旧任务全部完成，原checkout/旧集成只读；新主任务frame-pair-main与父frame-pair-integration各独立clone/分支，基点4a7fcdc，主机pengxingchen-91、同NAS。320train配对完整性和每题3次标签/输出位置暴露设计已独立核对；当前仅CPU实现准备，不能标为训练或评价完成。GPU0随后被他人占用，冻结前指定空闲GPU1 UUID GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95，正式两组同卡顺序，加载前复查。新产物分别保存在任务独立目录。
+- **父集成验收完成：** 独立复算612raw、12子集、两组2560步、权重/初始化/输入身份及source_group区间通过；合并43项产物与冻结源码/数据SHA一致。完整183项unittest通过（13.376秒）。真实Chromium核验本轮306题与历史200题、506图片、21项筛选及raw展开通过；首次缺浏览器动态库路径的启动失败已记录，复用本机缓存依赖后通过，未升级环境。见[综合报告](frame_pair_integration_v1_report.md)及artifacts/frame_pair_integration_v1/delivery.json。
+- **交接目录与状态：** 父目录/root/nas/spatialframe_tasks/frame-pair-integration，分支research/frame-pair-integration-20261017；子分支c27718d0b53778c096362ef2b20577f0e927feef已远程核实，子会话在推送后因额度退出，父完成集成交付，无重跑或产物丢失。原checkout和旧集成只读。六阶段PID834592/834903/835158/837354/838947/839374均退出，序列exit0，tmux frame-pair已结束，无计算/等卡/GPU驻留。
+- **统一查看入口：** http://127.0.0.1:8774/frame_pair_integration_v1/index.html ，只读服务PID842173绑定127.0.0.1，不改旧服务；服务器浏览器通过，客户端SSH转发未核验。所有新增完整权重仍只在frame-pair-main/artifacts/runs的NAS，compact raw/报告/协议/页面/审计随Git。正常合入最新main并推送，最终远程SHA在交付消息核实，不进行自引用提交。
+- **科研决策与下一步：** 调整研究推进重点，暂不继续堆监督字段/双题或启动GRPO。下一唯一建议是固定已有A模型，比较目标遮挡与等面积背景遮挡，诊断目标视觉证据依赖；仅用现有数据、不训练。本轮未启动后续实验，具体顺序见implementation_plan。
+
+## 前一已完成阶段（历史记录）
+
 
 - **匹配监督、CPU诊断及最终集成验收已完成。** 用户授权子会话自主执行，继续使用原数据/权重，无新数据或人工审批前置要求。匹配分支`074649c9579841c01f486440b0911c9b54b4454c`、CPU诊断分支`a99c0d86990254cc2cc4c4751be2bda8e68f3d56`均干净并已远程核实。父集成目录`/root/nas/spatialframe_tasks/identity-match-integration`，分支`research/identity-match-integration-20261016`；原checkout保留只读旧快照。
 - **真实结果与判断：** dev M_REP142/200题、51/100对；M_ID145/200题、53/100对。主差+2pp，source_group配对bootstrap 2000次、seed20260920区间[-3,+7]pp；body61→66、screen81→79。尚不能确认稳定总体收益，不作结构绑定或独立泛化声明。见[综合报告](identity_match_integration_v1_report.md)、[主实验报告](identity_match_v1_report.md)、[CPU诊断](identity_diagnosis_v1_report.md)。辅助来源及evidence_verified=false保留。

@@ -1,0 +1,159 @@
+{
+  "status": "passed",
+  "checks": [
+    "complete raw coverage",
+    "strict reparse",
+    "same evaluation input/prompt/tokens",
+    "fresh same-seed identical initial LoRA hashes",
+    "1280 microsteps/160 updates",
+    "same pair-slot order and balanced per-position label exposure",
+    "weight update and final adapter hashes",
+    "independent integer counts"
+  ],
+  "counts": {
+    "calibration": {
+      "REPEAT": {
+        "correct": 73,
+        "pairs": 28,
+        "n": 106
+      },
+      "PAIR": {
+        "correct": 79,
+        "pairs": 32,
+        "n": 106
+      }
+    },
+    "dev_old": {
+      "REPEAT": {
+        "correct": 113,
+        "pairs": 42,
+        "n": 160
+      },
+      "PAIR": {
+        "correct": 116,
+        "pairs": 45,
+        "n": 160
+      }
+    },
+    "dev_new": {
+      "REPEAT": {
+        "correct": 29,
+        "pairs": 11,
+        "n": 40
+      },
+      "PAIR": {
+        "correct": 28,
+        "pairs": 9,
+        "n": 40
+      }
+    },
+    "dev": {
+      "REPEAT": {
+        "correct": 142,
+        "pairs": 53,
+        "n": 200
+      },
+      "PAIR": {
+        "correct": 144,
+        "pairs": 54,
+        "n": 200
+      }
+    },
+    "calibration_same": {
+      "REPEAT": {
+        "correct": 17,
+        "pairs": 5,
+        "n": 28
+      },
+      "PAIR": {
+        "correct": 18,
+        "pairs": 6,
+        "n": 28
+      }
+    },
+    "calibration_opposite": {
+      "REPEAT": {
+        "correct": 56,
+        "pairs": 23,
+        "n": 78
+      },
+      "PAIR": {
+        "correct": 61,
+        "pairs": 26,
+        "n": 78
+      }
+    },
+    "dev_old_same": {
+      "REPEAT": {
+        "correct": 38,
+        "pairs": 11,
+        "n": 56
+      },
+      "PAIR": {
+        "correct": 38,
+        "pairs": 11,
+        "n": 56
+      }
+    },
+    "dev_old_opposite": {
+      "REPEAT": {
+        "correct": 75,
+        "pairs": 31,
+        "n": 104
+      },
+      "PAIR": {
+        "correct": 78,
+        "pairs": 34,
+        "n": 104
+      }
+    },
+    "dev_new_same": {
+      "REPEAT": {
+        "correct": 10,
+        "pairs": 3,
+        "n": 16
+      },
+      "PAIR": {
+        "correct": 8,
+        "pairs": 1,
+        "n": 16
+      }
+    },
+    "dev_new_opposite": {
+      "REPEAT": {
+        "correct": 19,
+        "pairs": 8,
+        "n": 24
+      },
+      "PAIR": {
+        "correct": 20,
+        "pairs": 8,
+        "n": 24
+      }
+    },
+    "dev_same": {
+      "REPEAT": {
+        "correct": 48,
+        "pairs": 14,
+        "n": 72
+      },
+      "PAIR": {
+        "correct": 46,
+        "pairs": 12,
+        "n": 72
+      }
+    },
+    "dev_opposite": {
+      "REPEAT": {
+        "correct": 94,
+        "pairs": 39,
+        "n": 128
+      },
+      "PAIR": {
+        "correct": 98,
+        "pairs": 42,
+        "n": 128
+      }
+    }
+  }
+}

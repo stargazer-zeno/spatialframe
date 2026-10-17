@@ -1,0 +1,76 @@
+{
+  "status": "local_delivery_verified",
+  "created_utc": "2026-10-17T10:54:24.118136+00:00",
+  "host": "pengxingchen-91",
+  "branch": "research/frame-pair-integration-20261017",
+  "parent_audit_commit": "44241c2",
+  "child_commit": "c27718d0b53778c096362ef2b20577f0e927feef",
+  "evidence_verified": false,
+  "tests": {
+    "count": 183,
+    "seconds": 13.376,
+    "exit_code": 0,
+    "command": "PYTHONPATH=/root/nas/spatialframe_tasks/frame-pair-integration/src /opt/conda/envs/spatialframe/bin/python -m unittest discover -s tests -v"
+  },
+  "browser": {
+    "status": "passed",
+    "cards": 506,
+    "images": 506,
+    "filter_checks": 21,
+    "command": "LD_LIBRARY_PATH=/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux-gnu /opt/conda/envs/spatialframe/bin/python scripts/check_frame_pair_review.py --url http://127.0.0.1:8774 --out artifacts/frame_pair_integration_v1/browser.json",
+    "initial_failure": "Chromium launch exit127: libnspr4.so missing from library search path; no experiment failure; existing cached dependencies reused"
+  },
+  "requirements": {
+    "two_real_trainings": true,
+    "raw_records": 612,
+    "independent_audit": true,
+    "merged_hashes_verified": true,
+    "compute_exited": true,
+    "existing_data_only": true,
+    "Chinese_reports": true
+  },
+  "weights_storage": "NAS only: /root/nas/spatialframe_tasks/frame-pair-main/artifacts/runs; exact paths/hashes in artifacts/frame_pair_v1/results/run_index.json",
+  "review_service": {
+    "pid": 842173,
+    "host": "pengxingchen-91",
+    "port": 8774,
+    "argv": [
+      "/opt/conda/bin/python",
+      "-m",
+      "http.server",
+      "8774",
+      "--bind",
+      "127.0.0.1",
+      "--directory",
+      "/root/nas/spatialframe_tasks/frame-pair-integration/artifacts"
+    ],
+    "url": "http://127.0.0.1:8774/frame_pair_integration_v1/index.html",
+    "client_ssh_forwarding_verified": false
+  },
+  "next_experiment_started": false,
+  "remaining_actions": [
+    "commit final integration evidence",
+    "normal push branch and main",
+    "verify remote SHA in final response"
+  ],
+  "notes": [
+    "Child session quota error occurred after child commit/push; root completed delivery without rerunning models.",
+    "Raw tqdm logs retain original trailing whitespace; handwritten code/docs diff checks pass."
+  ],
+  "files_sha256": {
+    "artifacts/frame_pair_integration_v1/design_audit.json": "9154f5370a6f4e08928f371bab251310d8d58ac371ec1d5099367bb414d12c14",
+    "artifacts/frame_pair_integration_v1/preparation_audit.json": "261ee438c218622751b10c77b788709e8dbe657fbc3faf2193e44ec4a8869a9f",
+    "artifacts/frame_pair_integration_v1/index.html": "b052f90b62bd4040a85c492d932094c334949632b3600a0619574efec9721254",
+    "artifacts/frame_pair_integration_v1/result_audit.json": "fe6149455fdd1c6048c91737fcfee0ab6cdd731a9a60d83632e4d3e084d9ab45",
+    "artifacts/frame_pair_integration_v1/tests_delivery.log": "0b7f402759d846ea7ea9618571cb545e44dca50544cd21170c8b155bb1cbec0c",
+    "artifacts/frame_pair_integration_v1/review_service.json": "10eae4dad2074310e055a89cc0a394ba62c554a9acdbde2a02cab06dfe42e387",
+    "artifacts/frame_pair_integration_v1/merged_artifact_audit.json": "b750a76da1e86f183810c902517cf0551d66196e68d2bdfcd05e753a682a1696",
+    "artifacts/frame_pair_integration_v1/browser.png": "71d139d69cab6339a2c7768d938ecb2e57b7c141627986976a39e2d0d6a19431",
+    "artifacts/frame_pair_integration_v1/browser.json": "d41b3cf955c250de736825d0d8790e6a1e7e6dab06c3f5aea91ca99da0a8b29e",
+    "artifacts/frame_pair_integration_v1/process_audit.json": "d7ea374c64a71f153453f3dbd203360605da8cce80e8188d6ebfc62692e34e13",
+    "docs/progress.md": "51866dd9af60380fed08d2378a0f093fc2be158ead0da66ee6cb9f5cb8a2ce90",
+    "docs/implementation_plan.md": "205b67ab22443ba6c24bceb975fae8b3b46354f2bb7a2ab0e1775bab4a213aee",
+    "docs/file_index.md": "2623dc432ecce99fe88e0770d0dc53424c6c7e2fe25ee43e2ecbbe85dc031bf4",
+    "docs/frame_pair_integration_v1_report.md": "732ca8ef20f8055a750e1937a34d2c966f3f1e68ea72c32df2e282f9d91bb0d0"
+  }
+}

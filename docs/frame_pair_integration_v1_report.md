@@ -62,3 +62,5 @@ PAIR−REPEAT检验双题联合训练相对重复问题的整体干预，不能�
 独立审计：[result_audit.json](../artifacts/frame_pair_integration_v1/result_audit.json)。原始回答、指标、逐步训练记录、来源索引：[results目录](../artifacts/frame_pair_v1/results/)。统一逐题入口：[index.html](../artifacts/frame_pair_integration_v1/index.html)。
 
 完整run和adapter保存在NAS任务目录`/root/nas/spatialframe_tasks/frame-pair-main/artifacts/runs/`，具体目录和SHA见[run_index.json](../artifacts/frame_pair_v1/results/run_index.json)与training索引。权重和完整run不进入普通Git；紧凑raw、协议、报告、测试与页面进入Git。最终完整测试、浏览器验证、进程退出与远程提交核实见交付记录及progress。
+
+验收结果：183项完整unittest通过（13.376秒），Chromium核验506张题卡/图片和21项筛选及raw展开通过；全部6个计算阶段exit0并已退出。入口为http://127.0.0.1:8774/frame_pair_integration_v1/index.html，仅回环绑定；客户端需SSH转发。首次浏览器启动因动态库路径缺失失败，复用既有缓存依赖后通过，无安装或模型重跑。

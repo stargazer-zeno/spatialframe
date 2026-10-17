@@ -300,7 +300,16 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `tests/test_frame_pair_audit.py`：active，unittest；合成反例验证独立审计拒绝gold提示、错误第二答案、以重复替代联合、缺失/重复slot及组间图像变化，不生成实验标签。
 
-- `scripts/check_frame_pair_review.py`：active，`--url http://127.0.0.1:PORT --out NEW_JSON`；真实Chromium核验本轮306题和历史诊断200题、图片、筛选与raw展开；待实际评价和页面生成后运行。
+- `scripts/check_frame_pair_review.py`：active，`--url http://127.0.0.1:PORT --out NEW_JSON`；真实Chromium核验本轮306题和历史诊断200题、图片、筛选与raw展开；交付时对真实结果页面运行。
 - `artifacts/frame_pair_integration_v1/index.html`：active，手写只读统一入口；链接本轮真实结果和历史CPU诊断，准备期明确未完成，交付后按真实结果更新。
 
 - `docs/frame_pair_integration_v1_report.md`：active；父集成中文综合报告，输入本轮真实raw/指标及独立审计，输出研究结论、边界和唯一下一步建议。
+- `src/mirrorframe/frame_pair.py`: active同图双参照系/重复问题监督prepare/train/evaluate模块；已接收pair与base→完整模板检查、冻结训练输入、独立LoRA与单题C0raw。
+- `scripts/run_frame_pair.py`: active顺序托管入口；冻结协议→smoke、正式训练、评价阶段PID/log/exit；成功索引保留并由报告器审计，不支持中断断点恢复。
+- `tests/test_frame_pair.py`: active CPU真实性/问题与位置暴露/成对几何/固定smoke覆盖测试，unittest discovery运行。
+- `artifacts/frame_pair_v1/`: generated协议、pair-slot训练输入、exposure、逐组完整模板token/mask、固定子集、运行索引和结果；由frame_pair生成。完整run/权重在忽略artifacts/runs，准备snapshot仅NAS。
+- `src/mirrorframe/frame_pair_report.py`: active真实raw/训练/初始化/token审计与报告模块；完成runs→全分母指标/source_group区间/历史只读参照/逐题自含HTML。
+
+- `docs/frame_pair_v1_report.md`: active中文双参照系实验交付；冻结协议/真实训练/612raw→结果、解释边界、成本、NAS权重与Git交接；配合results/report.md核验。
+
+- `artifacts/frame_pair_integration_v1/`交付补充：result_audit.json、merged_artifact_audit.json、process_audit.json、browser.json/png、tests_delivery.log、review_service.json、delivery.json为本轮完整核验证据；review_service.log为仅本机可再生访问日志，不作为实验原始输出。
