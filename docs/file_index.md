@@ -302,3 +302,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `scripts/check_frame_pair_review.py`：active，`--url http://127.0.0.1:PORT --out NEW_JSON`；真实Chromium核验本轮306题和历史诊断200题、图片、筛选与raw展开；待实际评价和页面生成后运行。
 - `artifacts/frame_pair_integration_v1/index.html`：active，手写只读统一入口；链接本轮真实结果和历史CPU诊断，准备期明确未完成，交付后按真实结果更新。
+
+- `docs/frame_pair_integration_v1_report.md`：active；父集成中文综合报告，输入本轮真实raw/指标及独立审计，输出研究结论、边界和唯一下一步建议。

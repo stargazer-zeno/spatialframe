@@ -3,9 +3,10 @@
 <style>body{font:17px/1.7 system-ui,sans-serif;max-width:900px;margin:48px auto;padding:0 24px;color:#172333}a{color:#165eb6}li{margin:16px 0}.status{background:#fff4d6;padding:16px;border-radius:8px}</style></head>
 <body><!-- 用途：统一访问本轮联合监督与历史诊断；输入为任务实际生成页面，浏览器只读查看。 -->
 <h1>同图双参照系联合答案监督</h1>
-<p class="status">当前真实实验仍在运行，结果页将在完整评价后生成；此入口不代表实验完成。</p>
+<p class="status">两组训练与612条评价均已完成，独立原始结果审计通过。dev：REPEAT 142/200题、53/100对；PAIR 144/200题、54/100对。配对差+1个百分点，探索性95%区间[-6,+7]个百分点，尚无稳定增益证据。</p>
 <p>比较联合回答body/screen与重复回答单题；训练标签及位置暴露匹配，评价仍独立单题。</p>
-<ul><li><a data-review href="../frame_pair_v1/results/review.html">本轮PAIR / REPEAT逐题结果（待生成）</a></li>
+<ul><li><a data-review href="../frame_pair_v1/results/review.html">本轮PAIR / REPEAT逐题结果：306题及改善／退化筛选</a></li>
 <li><a data-review href="../identity_diagnosis_v1/index.html">历史BASE / A / G / I错误诊断</a></li></ul>
 <p>仅使用现有数据；单种子、历史开发暴露、辅助标签evidence_verified=false。联合训练中的第二答案可见teacher-forced第一答案，结果不能单独证明身体绑定机制。</p>
+<p>body均62/100，左侧召回改善伴随右侧退化；建议停止继续堆叠同类监督，先诊断目标定位与参照系理解的瓶颈。本轮未自动启动后续实验。</p>
 </body></html>
