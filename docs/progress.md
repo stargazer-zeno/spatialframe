@@ -4,6 +4,8 @@
 
 ## 当前交接摘要
 
+- **真实执行进度：** 两组smoke均通过，PAIR正式训练已在tmux `spatialframe-frame-pair-v1`启动，PID835158，run `20261017T081934Z_pengxingchen-91_frame_pair_PAIR_train_680d841e`，GPU1；加载/实际步数以任务目录实时记录为准。父完整准备审计通过，1280实际记录映射/图像/标签暴露/token/旧C0输入身份均核对；6项独立反例测试通过。子实现177项完整unittest通过15.149秒，最终父集成完整测试及真实结果审计仍待实验结束。每组监督17280、前缀539614、视觉227800、答案值1920token；单序列prefix可不同，总和恰好相同，不称等实际耗时。
+
 - **2026-10-17新阶段启动：同图双参照系联合答案监督。** 用户要求继续下一阶段，现授权实施既有数据PAIR/REPEAT两组对照。旧任务全部完成，原checkout/旧集成只读；新主任务frame-pair-main与父frame-pair-integration各独立clone/分支，基点4a7fcdc，主机pengxingchen-91、同NAS。320train配对完整性和每题3次标签/输出位置暴露设计已独立核对；当前仅CPU实现准备，不能标为训练或评价完成。GPU0随后被他人占用，冻结前指定空闲GPU1 UUID GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95，正式两组同卡顺序，加载前复查。新产物分别保存在任务独立目录。
 
 - **匹配监督、CPU诊断及最终集成验收已完成。** 用户授权子会话自主执行，继续使用原数据/权重，无新数据或人工审批前置要求。匹配分支`074649c9579841c01f486440b0911c9b54b4454c`、CPU诊断分支`a99c0d86990254cc2cc4c4751be2bda8e68f3d56`均干净并已远程核实。父集成目录`/root/nas/spatialframe_tasks/identity-match-integration`，分支`research/identity-match-integration-20261016`；原checkout保留只读旧快照。

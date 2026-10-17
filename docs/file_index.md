@@ -295,3 +295,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 ## 2026-10-17双参照系集成审查
 
 - `artifacts/frame_pair_integration_v1/`：generated/active；父独立设计/最终审计及浏览器和交付记录目录；设计阶段design_audit.json核对已接收320对与计划的标签/位置暴露，明确completed_experiment=false；不含新训练权重。
+
+- `scripts/check_frame_pair.py`：active，`--root CHECKOUT --out NEW_JSON [--prepared-only]`；独立检查1280条真实双题/重复任务、标签及位置暴露、模板token、训练/权重/评价和12子集原始计数及bootstrap；准备模式不代表实验完成。
+
+- `tests/test_frame_pair_audit.py`：active，unittest；合成反例验证独立审计拒绝gold提示、错误第二答案、以重复替代联合、缺失/重复slot及组间图像变化，不生成实验标签。
+
+- `scripts/check_frame_pair_review.py`：active，`--url http://127.0.0.1:PORT --out NEW_JSON`；真实Chromium核验本轮306题和历史诊断200题、图片、筛选与raw展开；待实际评价和页面生成后运行。
+- `artifacts/frame_pair_integration_v1/index.html`：active，手写只读统一入口；链接本轮真实结果和历史CPU诊断，准备期明确未完成，交付后按真实结果更新。
