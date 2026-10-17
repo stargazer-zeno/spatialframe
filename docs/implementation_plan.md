@@ -1,5 +1,8 @@
 # 当前实施计划
 
+当前授权阶段（2026-10-17）：同图双参照系PAIR与重复问题REPEAT公平对照。顺序：pair/暴露/完整模板检查→覆盖same/opposite的两组真实smoke→两组从base各1280微步正式训练→各306题统一单题C0评价→全分母指标/独立raw审计/中文报告与页面→完整unittest→分支提交推送并由父独立集成。不根据dev调参或增加组数。详细协议artifacts/frame_pair_v1/protocol.json；当前状态见progress。以下旧计划为历史背景。
+
+
 用途：确定接下来做什么及何时交付。使用方式：结合[当前进度](progress.md)和[实验协议](experiment_protocol.md)执行；历史阶段保留在下方。
 
 ## 当前执行顺序（2026-10-16匹配实验已完成）

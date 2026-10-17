@@ -291,3 +291,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `docs/identity_match_v1_report.md`: active中文匹配监督交付报告；读取冻结协议、完整训练与612条真实raw，解释整数结果、成本、失败历史、边界和NAS权重交接；与生成results/report.md交叉核验。
 
 - `artifacts/identity_match_integration_v1/`最终交付补充：独立审计与两组训练审计、browser.json/png、tests_delivery.log、review_service.json、delivery.json随Git；运行中HTTP访问日志review_service.log为本机忽略的可再生服务日志，非实验raw。
+
+- `src/mirrorframe/frame_pair.py`: active同图双参照系/重复问题监督prepare/train/evaluate模块；已接收pair与base→完整模板检查、冻结训练输入、独立LoRA与单题C0raw。
+- `scripts/run_frame_pair.py`: active顺序托管入口；冻结协议→smoke、正式训练、评价阶段PID/log/exit；成功索引保留并由报告器审计，不支持中断断点恢复。
+- `tests/test_frame_pair.py`: active CPU真实性/问题与位置暴露/成对几何/固定smoke覆盖测试，unittest discovery运行。
+- `artifacts/frame_pair_v1/`: generated协议、pair-slot训练输入、exposure、逐组完整模板token/mask、固定子集、运行索引和结果；由frame_pair生成。完整run/权重在忽略artifacts/runs，准备snapshot仅NAS。
+- `src/mirrorframe/frame_pair_report.py`: active真实raw/训练/初始化/token审计与报告模块；完成runs→全分母指标/source_group区间/历史只读参照/逐题自含HTML。
