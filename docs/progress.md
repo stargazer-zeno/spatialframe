@@ -1,13 +1,13 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-16。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-17。
 
 ## 当前交接摘要
 
-- **当前运行（09:00Z）：** PAIR正式训练完成1280微步/160更新（159非零LR），训练壁钟2423.869秒，监督17280/前缀539614/视觉227800token，最终权重9733df1c…；run artifacts/runs/20261017T081934Z_pengxingchen-91_frame_pair_PAIR_train_680d841e，旧PID835158已退出。REPEAT正式PID837354已从base新初始化，run artifacts/runs/20261017T090023Z_pengxingchen-91_frame_pair_REPEAT_train_91911e4e，tmux spatialframe-frame-pair-v1；完成后两组各306题评价。两组smoke均已成功，完整177项unittest通过15.149秒，准备完整模板/暴露与父独立审计通过。逐例前缀长度可不同、两组总和相同；尚无正式评价结果，不宣称实验完成。
-- **2026-10-17 新授权阶段执行中：** 同图双参照系PAIR对重复问题REPEAT，现有320/53/100对、原始base，独立frame-pair-main分支research/frame-pair-main-20261017，基点4a7fcdc。各pair四序列、各原题三次标签暴露；评价仍独立单题C0。GPU0被外部使用，冻结前父明确改分配唯一GPU1 UUID GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95。先CPU完整模板/mask/exposure检查，后smoke和独立base正式训练/评价；实际状态见artifacts/frame_pair_v1/sequence与run status。
-- **设计边界：** 双题prefix可能不同，目标长度与标签位置暴露实际核验；teacher forcing的answer_2可见前一个assistant gold，REPEAT可复制，PAIR相反对不能。因此是联合双问题整体干预，不是纯身份绑定或contrastive loss。用户输入不含gold、评价没有配对问题/答案；evidence_verified=false与历史暴露开发边界保留。没有下载/人工审批/正向结果门槛，不自动扩组。
-- **资源：** pengxingchen-91，同NAS；源健康identity-match-integration及旧任务全只读，旧计算完成退出。新run/权重只写本checkout，Conda复用且PYTHONPATH已确认本src，未安装依赖。训练由tmux中scripts/run_frame_pair.py顺序托管。此时尚未完成实验，不以准备替代结果。
+- **2026-10-17 同图双参照系实验完成：** PAIR/REPEAT两组真实smoke、独立base正式训练各1280微步/160更新（159非零LR）、各306题统一C0评价均完成，无未运行组。[中文报告](frame_pair_v1_report.md)。dev REPEAT142/200题、53/100对；PAIR144/200题、54/100对；主差+1pp，source_group配对2000次bootstrap区间[-6,+7]pp，seed20260920。纠错9/致错7，body62→62、screen80→82；身体左27/52→30/52，右35/48→32/48。尚不能确认稳定收益或结构绑定。
+- **分层与解释：** 校准配对28→32/53、旧dev42→45/80、新dev11→9/20；same14→12/36、opposite39→42/64。每原题监督3次/每输出位置1次，实际assistant目标长度相同；逐例prefix可不同但总和相同，各组监督17280/前缀539614/视觉227800/答案值1920token。teacher forcing允许REPEAT复制前一个gold，测试的是双问题整体干预，评价单题独立没有配对答案。来源、evidence_verified=false、单种子/历史暴露开发边界不变。
+- **验收与运行：** 最终完整177项unittest通过15.149秒；报告器复算612raw、12划分、训练步骤/token/权重/初始化通过。主机pengxingchen-91同NAS；冻结前授权改用唯一GPU1 UUIDd1dfbcd1…，6阶段全部exit0，无失败重跑。训练/评价/顺序进程均退出，tmux frame-pair已结束，不留占卡/等卡。协议SHA0cd36e6a…，源身份由协议与run/source_snapshot保存，最终交接提交不替代运行源码。
+- **交接：** 本checkout frame-pair-main，分支research/frame-pair-main-20261017，基点4a7fcdc；权重与完整run仅本checkout NAS artifacts/runs，精确路径/SHA见报告与run_index，紧凑raw/步骤/协议/指标/自含HTML随Git。results/review.html已生成，未新开服务，由父独立审计、统一浏览器检查及正常集成；无自动下一轮实验或新下载。下一步仅完成该独立集成交付，科研上暂不扩SFT或GRPO。
 
 以下为已完成历史阶段：
 

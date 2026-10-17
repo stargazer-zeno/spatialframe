@@ -297,3 +297,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_frame_pair.py`: active CPU真实性/问题与位置暴露/成对几何/固定smoke覆盖测试，unittest discovery运行。
 - `artifacts/frame_pair_v1/`: generated协议、pair-slot训练输入、exposure、逐组完整模板token/mask、固定子集、运行索引和结果；由frame_pair生成。完整run/权重在忽略artifacts/runs，准备snapshot仅NAS。
 - `src/mirrorframe/frame_pair_report.py`: active真实raw/训练/初始化/token审计与报告模块；完成runs→全分母指标/source_group区间/历史只读参照/逐题自含HTML。
+
+- `docs/frame_pair_v1_report.md`: active中文双参照系实验交付；冻结协议/真实训练/612raw→结果、解释边界、成本、NAS权重与Git交接；配合results/report.md核验。
