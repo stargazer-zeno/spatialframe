@@ -46,3 +46,9 @@ class FramePairTests(unittest.TestCase):
         selected=smoke_rows(rows)
         self.assertEqual(len(selected),8)
         self.assertEqual({(r['relation'],r['slot']) for r in selected},{(r,s) for r in ('same','opposite') for s in range(4)})
+
+    def test_strict_raw_scoring(self):
+        from mirrorframe.frame_pair_report import strict_answer
+        self.assertEqual(strict_answer('{"semantic_answer":"left"}'),'left')
+        for raw in ('[["semantic_answer","left"]]', '{"semantic_answer":"left","semantic_answer":"left"}', '{"semantic_answer":"left","extra":0}', '```json\n{"semantic_answer":"left"}\n```'):
+            self.assertIsNone(strict_answer(raw))

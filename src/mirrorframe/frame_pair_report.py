@@ -114,8 +114,8 @@ def report():
         peak_gpu_bytes=max(r['raw']['peak_gpu_bytes'] for r in pred[g].values())) for g in groups}
     result=dict(groups=metrics,comparisons=comparisons,training=training,evaluation_cost=evaluation_cost,evidence_verified=False,scope=protocol['scope'])
     write_json(out/'metrics.json',result)
-    write_json(out/'verification.json',dict(status='passed',checks=['complete raw coverage','strict reparse','same input/prompt/tokens',
-        'fresh same-seed identical initial LoRA hashes','1280 microsteps/160 updates','same sample-slot order','weight update and final adapter hashes','independent integer counts'],counts=counts))
+    write_json(out/'verification.json',dict(status='passed',checks=['complete raw coverage','strict reparse','same evaluation input/prompt/tokens',
+        'fresh same-seed identical initial LoRA hashes','1280 microsteps/160 updates','same pair-slot order and balanced per-position label exposure','weight update and final adapter hashes','independent integer counts'],counts=counts))
     write_json(out/'run_index.json',dict(evaluation=runs,training=training,protocol_sha256=sha256(ROOT/'protocol.json'),full_runs_and_weights_in_git=False))
     historical_root=Path('artifacts/identity_ablation_v1')
     previous_inputs=unique(read_jsonl(historical_root/'eval_inputs.jsonl'))
@@ -137,6 +137,9 @@ def report():
             historical[group]['scores'][split]=dict(correct=sum(r['correct'] for r in d),pair_correct=round(m['pair_accuracy']*m['pair_n']),n=m['n'],pair_n=m['pair_n'])
     matched_root=Path('artifacts/identity_match_v1')
     if unique(read_jsonl(matched_root/'eval_inputs.jsonl'))!=inputs:raise ValueError('matched historical evaluation differs')
+    matched_protocol=json.loads((matched_root/'protocol.json').read_text())
+    for key in ('model','model_download','max_pixels','max_new_tokens','seed'):
+        if matched_protocol[key]!=protocol[key]:raise ValueError('matched historical config differs')
     for group in ('M_ID','M_REP'):
         file=matched_root/'results'/f'predictions_{group}.jsonl';rows=read_jsonl(file);by_id=unique(rows)
         if set(by_id)!=set(inputs):raise ValueError('matched historical coverage')
