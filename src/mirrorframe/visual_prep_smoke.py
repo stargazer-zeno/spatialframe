@@ -144,12 +144,12 @@ def model():
                         invocations=1
                         payload=dict(image=view['image'],prompt=answer_prompt(item['question'],view['coordinates']))
                         final_history=single_history(payload);result=policy.generate(final_history,256-decision['generated_tokens'])
-                        turns.append(dict(kind='tool_answer',history=final_history,raw=result));answer,reason=parse(result['text'],'ST')
+                        turns.append(dict(kind='tool_answer',history=final_history,raw=result));answer,reason=parse(result['text'],'C0')
                 else:
                     view=record['views'][mode]
                     payload=dict(image=view['image'],prompt=answer_prompt(item['question'],view['coordinates']))
                     history=single_history(payload);result=policy.generate(history,256)
-                    turns.append(dict(kind='specified_observation_answer',history=history,raw=result));answer,reason=parse(result['text'],'ST')
+                    turns.append(dict(kind='specified_observation_answer',history=history,raw=result));answer,reason=parse(result['text'],'C0')
                 row=dict(sample_id=item['sample_id'],mode=mode,turns=turns,semantic_answer=answer,parse_error=reason,
                     actual_on_demand_invocations=invocations,execution_mode='model_autonomous' if mode=='DYNAMIC' else 'specified_action_actual_on_demand' if mode=='FIXED_LIVE' else 'specified_action_cached_real_tool',
                     tool_record_sha256=execution['records_sha256'],model_load_seconds=loaded,evidence_verified=False)

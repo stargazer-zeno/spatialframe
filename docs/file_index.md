@@ -342,3 +342,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `src/mirrorframe/visual_prep_smoke.py`：活动准备/工具/推理CLI，`prepare|tools|model`固定旧train 10源图，保留7种表示、自主动作及指定真实动作的输入/raw/成本；初始assisted权重只读复用，不做正式评价。
 - `scripts/annotation/review_visual_prep.py`：活动盲查页图生成器；`--run [--batch]`读取本批原图问题和完整真实预标注，生成6图/页原图与姿态对照及inspection_index；不生成任何审核结论。
 - `artifacts/tool_views/visual_assistance_prep_v1/inspection/`：可重建盲查JPEG；上述脚本从冻结清单/真实预测生成，NAS保存，非新证据。
+- `src/mirrorframe/visual_prep_audit.py`：活动独立工程核验CLI；从不可变实际raw重解析答案，逐图验哈希/原图回退/表示包含/预算/成本，写派生审计；保留首次state解析接线错误，不重跑模型。
+- `src/mirrorframe/visual_prep_review.py`：活动审核编译器；读明确助手决定及真实预测，输出pending_packet、独立supervision和简洁筛选页；第一遍pass不等于几何确认，人工/接收始终保持真实状态。
+- `docs/visual_assistance_prep_v1_report.md`：活动中文阶段报告（进行中）；汇总真实预标注/smoke、当前未完成核查与最终验收缺口，不把计划量当成果。

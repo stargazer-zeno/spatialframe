@@ -46,3 +46,29 @@ class VisualAssistanceTests(unittest.TestCase):
         self.assertEqual({r['sample_id'] for r in queue},{'2','3','4','6','7'})
         self.assertTrue(all(r['destination']==('train' if r['split']=='train' else 'internal_eval') for r in first))
         self.assertEqual(queue,freeze_queue(pool,accepted,[dict(a='1',b='5')])[0])
+
+    def test_answer_schema_matches_smoke_prompt(self):
+        from mirrorframe.visual_prep_smoke import answer_prompt
+        from mirrorframe.input_variants import parse
+        self.assertIn('仅含semantic_answer',answer_prompt('问题'))
+        self.assertEqual(parse('{"semantic_answer":"left"}','C0'),('left',None))
+        self.assertIsNotNone(parse('{"semantic_answer":"left","state":{}}','C0')[1])
+
+    def test_dense_retention_does_not_change_v3_selection(self):
+        import numpy as np
+        from mirrorframe.visual_assistance import DenseLocator
+        from mirrorframe.query_repair_v3 import AutomaticLocatorV3
+        def configure(cls):
+            obj=object.__new__(cls)
+            obj.detect=lambda image,text:[dict(box=[1,1,30,30],score=.9,label='person')]
+            points=np.ones((1,133,2))*10;scores=np.ones((1,133))*.9
+            points[0,6]=[20,10];scores[0,8]=.1
+            obj.pose=lambda *a,**k:(points,scores)
+            return obj
+        im=Image.new('RGB',(40,40));q='男子的举起的手属于其自身的左侧还是右侧？'
+        old=configure(AutomaticLocatorV3)(im,q);new=configure(DenseLocator)(im,q)
+        self.assertEqual(old['status'],'ok');self.assertEqual(old['observations'],new['observations'])
+        self.assertEqual(old['selected_owner'],new['selected_owner']);self.assertEqual(old['selected_target'],new['selected_target'])
+        self.assertEqual(len(new['dense_points']),12)
+        self.assertFalse(next(p for p in new['dense_points'] if p['index']==8)['available'])
+        self.assertEqual(len(new['raw_pose']['points'][0]),133)
