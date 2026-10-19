@@ -1,0 +1,38 @@
+{
+  "version": "visual_assistance_prep_v1",
+  "sources": 10,
+  "questions": 20,
+  "seed": 20260920,
+  "selection": "2 sources per limb x historical multi_subject tag; then at most2 negation sources, without model outputs",
+  "inputs_sha256": "d6faaea4fe9d9b42a1a9880de8225d07baf559583c52bbf9ef0ab0ce8731086e",
+  "old_data_sha256": "00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397",
+  "adapter": "/root/nas/spatialframe/artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter",
+  "adapter_sha256": {
+    "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+    "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+    "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+    "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+    "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+  },
+  "parent_protocol_sha256": "34ccfc2778e5344b9825896866a9f72bf6d30db578831442b6392df5390eb07e",
+  "model": "/root/nas/model/Qwen3.5-4B",
+  "max_pixels": 262144,
+  "max_new_tokens": 256,
+  "decision_tokens": 32,
+  "do_sample": false,
+  "variants": [
+    "C0",
+    "T",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "VT"
+  ],
+  "dynamic_variant": "V2",
+  "scope": "Functional smoke only, old accepted main train. No accuracy improvement claim.",
+  "failure_policy": "Any sparse component missing: original pixels. Dense joints optional, never fabricated.",
+  "evidence_verified": false
+}
