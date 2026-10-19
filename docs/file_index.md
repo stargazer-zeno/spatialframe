@@ -330,3 +330,12 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `docs/occlusion_v1_report.md`：active中文交付报告；真实遮挡raw/覆盖/独立审计→科研结论、成本、限制与唯一下一步，链接实际逐题页面。
 - `artifacts/occlusion_v1/`交付补充：独立审计/浏览器/进程/测试/交付JSON与日志、结果manifest随Git；review_service.log为本机忽略的可再生服务日志；首次CPU准备失败保留独立runs目录。
+
+## 视觉辅助准备 v1（进行中）
+
+- `src/mirrorframe/visual_prep_data.py`：活动候选冻结器；`python -m mirrorframe.visual_prep_data`读取旧reserve/隔离/接收清单，生成版本化顺序、首批盲包、抽检计划及哈希，不接收标签。
+- `src/mirrorframe/visual_assistance.py`：活动运行时库；供新闭环调用，输入原图与当前问题，复用v3选择，输出实际密集姿态及C0/T/V1/V2/V3/V4/VT，不修改历史runner。
+- `scripts/annotation/preannotate_visual_prep.py`：活动CLI；`--packet --out`调用原预标注组件，输出任务专属DINO/RTMW原始记录，无接收或训练。
+- `tests/test_visual_assistance.py`：活动合成单测；验证隔离、失败原图回退、同源表示和冻结队列，不是实际模型实验。
+- `data/annotations/visual_assistance_prep_v1/`：生成候选资产；由visual_prep_data生成，manifest记录输入/输出SHA、首批420候选及0新增接收，旧输入不变。
+- `artifacts/visual_assistance_prep_v1/`：本阶段紧凑身份/运行证据目录；resource_map.json记录本checkout和只读NAS模型路径，后续运行索引在此保存；完整运行留在artifacts/runs。

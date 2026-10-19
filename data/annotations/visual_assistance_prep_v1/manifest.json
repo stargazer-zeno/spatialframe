@@ -1,0 +1,35 @@
+{
+  "version": "visual_assistance_prep_v1",
+  "candidate_seed": 20260920,
+  "spotcheck_seed": 20261005,
+  "inventory": 1794,
+  "first_batch": 420,
+  "strata": {
+    "train/human_upper_limb": 160,
+    "train/human_lower_limb": 160,
+    "internal_eval/human_upper_limb": 50,
+    "internal_eval/human_lower_limb": 50
+  },
+  "accepted_new": 0,
+  "human_reviewed": 0,
+  "assistant_reviewed": 0,
+  "status": "frozen_pending_preannotation",
+  "evidence_verified": false,
+  "old_train_pairs": 320,
+  "preserved_inputs": {
+    "data/annotations/expansion_v1/reserve_queue.jsonl": "448f6dae5709a4d30112bbfda3f9fba1114f8496620c6a88b32e93dc7070ad88",
+    "data/annotations/expansion_v1/near_candidates.jsonl": "f342fb9505c34a634ca682e375231f0fa37e4f433a07777a765cb4e6837151cc",
+    "data/annotations/assisted_reviewed_v3/pairs.jsonl": "00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397",
+    "data/annotations/assisted_reviewed_v3/reserve_pairs.jsonl": "f05b30224128283bc07bdef9d7153f4fd1cae7d5b132db9c99595ad30332a5fb",
+    "artifacts/audit/manifest.jsonl": "5d925645b976f6564465cf2340991eea4f09bcbeb58b167a44809c9a8c40a9cc",
+    "data/mirrorqa_dedup_v1/vqa_files/all.jsonl": "c13355727d5599fc5a90f755d87cb535e6c4dc14ffaaa6f6fb4cb1e6f4c201cc"
+  },
+  "artifacts": {
+    "queue.jsonl": "ad78fae2b7a39cf23564be71366e0fd48bb33afcd11c953d0005c7df8cd6b05c",
+    "selection.jsonl": "2dd76a58bc867fffa234adfd17897c16aac16df51d5a01a96503b54cb0012bb6",
+    "blind_packet.jsonl": "5a26ab397b60c1e3316e1d3e22282be77fa93d5ce9b93eb589eb80acf75c8232",
+    "excluded_at_freeze.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "spotcheck_plan.json": "1078e32e2c043b8b99161091142e06abe710f8b498a49df85895c9ba75fcc239"
+  },
+  "limitations": "Same corpus internal evaluation; inherited near-duplicate quarantine, not verified upstream event independence. Replacements follow frozen stratum order."
+}

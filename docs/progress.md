@@ -350,3 +350,11 @@ AGENTS现在按当前任务读取资料，按变化运行必要检查；当前�
 - AGENTS写入单一写入方、NAS接管、GitHub资源分类、恢复边界、60秒等待和完成／暂停统一交接规则；指南保存两段长期可用提示词。README改为链接当前状态，避免再次执行已完成四组诊断；实施计划的旧章节引用改为报告链接，文件索引同步更新。
 - 修正冻结实验runner的实际限制：prepare接受模型路径，run读取冻结路径与完整manifest；迁移仍需下一执行阶段做版本化适配，本轮没有实现或声称已支持路径覆盖／断点恢复。
 - 检查仅涉及文档链接／锚点、shell语法、CLI帮助和相关源码、两种存储方式的完成／暂停场景及git diff；未安装依赖、下载权重、重跑实验或全套测试。验收通过：129个本地链接／锚点、7段bash命令语法，download_model／check_readiness／pose_diagnostic／overlay_diagnostic的--help与相关源码行为一致，git diff --check通过。四种场景走读：NAS完成→确认单一写入后推进下一已授权阶段；NAS暂停→保留共享改动与部分run后续接；GitHub完成→核对任务提交及必要资源后推进；GitHub暂停→恢复可重建资源，缺失不可重建断点则只阻塞依赖工作。本机未发现本任务姿态推理／等待进程；提交前fetch后领先／落后0/0。
+
+## 2026-10-19 视觉辅助准备任务启动（新分支，尚未交付）
+
+用户附件授权本轮扩标与1A真实闭环，不授权六组训练/全量评价/RL。独立checkout `/root/nas/spatialframe_tasks/visual-assistance-prep`，分支`research/visual-assistance-prep-20261019`，基线`901bb16ab01e908b9df365de28ea193fd5bcf9a5`已确认等于origin/main；主机pengxingchen-91，CIFS源保持不变，旧任务已完成，旧checkout只读。
+
+首批冻结420候选，训练上下肢各160、val内部评价上下肢各50，seed20260920；沿用近重复隔离和已接收473源图排除，首批哈希/尺寸全部核验。抽检seed20261005，21组，实际人工0、新接收0、助手核查0。队列及输入身份在`data/annotations/visual_assistance_prep_v1/manifest.json`；不称已扩到640对。Conda spatialframe pip check通过，mirrorframe.__file__确认来自本checkout，环境未更改。
+
+正在实现版本化密集观察与真实预标注；下一步完成整批实际工具运行、逐图助手核查与顺序替补、旧train小型模型闭环、页面/测试/报告。尚无新模型答案或训练，不标阶段完成。完整交付后才停止供用户检查。

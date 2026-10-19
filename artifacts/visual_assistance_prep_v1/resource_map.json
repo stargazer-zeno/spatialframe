@@ -1,0 +1,22 @@
+{
+  "version": "visual_assistance_prep_v1",
+  "checkout": "/root/nas/spatialframe_tasks/visual-assistance-prep",
+  "source_baseline": "901bb16ab01e908b9df365de28ea193fd5bcf9a5",
+  "images": "/root/nas/spatialframe_tasks/visual-assistance-prep/data/mirrorqa_dedup_v1/images",
+  "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+  "pose": {
+    "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+    "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+    "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+    "package": "rtmlib==0.0.16",
+    "input_size": [
+      192,
+      256
+    ]
+  },
+  "base_model": "/root/nas/model/Qwen3.5-4B",
+  "parent_protocol_sha256": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+  "environment": "spatialframe",
+  "old_checkouts": "read_only",
+  "evidence_verified": false
+}
