@@ -55,12 +55,13 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 | [docs/annotation_protocol.md](../docs/annotation_protocol.md) | 独立标注与辅助审核规范 | 标注/审核及来源判断时使用 | 当前 |
 | [docs/architecture.md](../docs/architecture.md) | 项目架构图 | 理解模块、数据流和Agent流程 | 当前 |
 | [docs/archive/implementation_plan_through_20261003.md](../docs/archive/implementation_plan_through_20261003.md) | 原研究路线及调整记录 | 历史对照；现行计划在docs根目录 | 归档 |
+| [docs/archive/implementation_plan_through_20261019.md](../docs/archive/implementation_plan_through_20261019.md) | 89d4b69时点的实施计划与独立裁剪建议；仅迁移相对链接 | 历史对照，不作为当前执行顺序；现行计划见docs根目录 | 归档 |
 | [docs/archive/progress_through_20261003.md](../docs/archive/progress_through_20261003.md) | 完整旧进度台账 | 按需复查历史命令/失败，不作为当前待办 | 归档 |
 | [docs/archive/reports/项目进展汇报_20260922.md](../docs/archive/reports/项目进展汇报_20260922.md) | 旧汇报与实验案例 | 历史阅读；配图在同目录assets | 归档 |
-| [docs/experiment_protocol.md](../docs/experiment_protocol.md) | 防泄漏、比较和研究结论规则 | 实验设计及评分时查阅 | 当前 |
+| [docs/experiment_protocol.md](../docs/experiment_protocol.md) | 防泄漏、比较和研究结论规则，含当前Agent/RL与历史协议适用范围 | 实验设计及评分时查阅，旧阶段门槛不覆盖当前范围 | 当前 |
 | [docs/file_index.md](../docs/file_index.md) | 本索引；手写文件逐项与批量数据分组介绍 | 新增/移动/删除文件时同一提交维护 | 当前 |
 | [docs/final_collection.md](../docs/final_collection.md) | 新源独立final采集方案 | 进入final阶段再使用 | 当前 |
-| [docs/implementation_plan.md](../docs/implementation_plan.md) | 当前任务及人工核查后VD自动工具、扩数据/模型容量和训练顺序 | 读取当前阶段与固定对照安排，避免执行历史待办 | 当前 |
+| [docs/implementation_plan.md](../docs/implementation_plan.md) | 两阶段路线：视觉辅助Agent/RL论文优先，身份绑定方法与机制后置 | 按1A→1B→1C→1D续接，读取核心对照、交付终点及第二阶段目标 | 当前 |
 | [docs/literature.md](../docs/literature.md) | 相关工作和创新边界 | 研究定位时查阅引用 | 当前 |
 | [docs/next_stage_server_guide.md](../docs/next_stage_server_guide.md) | NAS／GitHub接管、固定模型迁移限制、资源策略与统一交接指南 | 先选存储场景；两种可复用提示词→继续一个已授权阶段、检查并同步 | 当前 |
 | [docs/paired_diagnostic_v3_report.md](../docs/paired_diagnostic_v3_report.md) | 本轮真实四组诊断的中文解释、四个优先案例及复算/访问说明 | 人工核验入口；紧凑指标/原始预测/原图→结果解释与下一阶段建议 | 当前报告 |

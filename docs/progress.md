@@ -2,7 +2,16 @@
 
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-19。
 
-## 当前交接摘要
+## 当前交接摘要：主线重排，下一项为1A（2026-10-19）
+
+- **用户已确认优先级：** 第一阶段完成视觉标记／结构化视觉辅助→自动工具Agent→强化学习→论文材料；第二阶段再研究身体身份绑定的新方法和机制。[现行实施计划](implementation_plan.md)是唯一任务顺序，1A闭环、1B轨迹SFT、1C RL与主干对照、1D论文收口。
+- **本次已完成／未运行：** 保存全部既有进度，归档旧计划、重写两阶段路线、同步协议适用范围与文件索引；纯文档变更，未改代码/数据/模型，未启动工具、训练、推理或新下载，不新增实验成绩。旧的独立裁剪建议与暂停RL仅保留为历史决定，当前裁剪归入视觉辅助工具，RL为第一阶段计划任务。
+- **下一续接只执行1A：** 复用v3查询、真实定位/标记/裁剪与轨迹循环，核查已验收权重身份，冻结最小动作和观察接口，完成main train小型真实闭环smoke；交付调用/失败路径、原始轨迹、资源映射及运行入口。不要直接重做遮挡/身份消融或启动全量RL，也不以先获得正向dev结果为准入门槛。
+- **证据与保存：** 既有raw、审核记录、报告和run均保留；辅助来源`evidence_verified=false`与历史开发暴露不变，全部权重/完整run仍按各报告保存在NAS，未把NAS保存冒称Git备份。旧计划见[归档](archive/implementation_plan_through_20261019.md)，历史研究建议不覆盖本次用户决策。
+- **当前工作区／身份：** `/root/nas/spatialframe_tasks/occlusion-main`，分支`research/occlusion-main-20261019`，主机`pengxingchen-91`，CIFS NAS `//172.20.137.85/pengxingchen`；本次文档基点`89d4b692bacc27a5a97f09cacb84cf30531dd806`。原`/root/nas/spatialframe`保持`01a3306`只读旧快照。上一阶段计算已退出；本次无新计算/等卡进程，不改旧页面服务。历史推理源码仍以原protocol/source_snapshot为准。
+- **交付检查：** 执行文档相对链接、归档正文保留、Git diff及变更范围检查；本轮仅文档，不重复187项既有unittest或模型实验。任务提交正常推送并核对远程，最终SHA及推送结果在交付消息记录；无未运行实验冒充完成。
+
+## 最近完成实验：固定A遮挡诊断（历史事实保留）
 
 - **2026-10-19固定A视觉证据诊断完整交付：** 仅复用原数据/权重，12条训练smoke和536条正式遮挡推理均成功；旧C0 306条严格身份复用，无新训练或下载。新checkout `/root/nas/spatialframe_tasks/occlusion-main`，分支research/occlusion-main-20261019，基点3b3574a，原checkout/旧任务只读。见[中文报告](occlusion_v1_report.md)。
 - **真实结果：** 匹配dev176题/88对，C0/TARGET/BACKGROUND正确120/105/118，配对45/37/42。主单题BG−TARGET +7.39pp、source_group2000次bootstrap区间[0.57,14.77]pp；配对+5.68pp区间[-3.41,15.91]pp。body正确52/49/52，screen68/56/66；body额外下降区间跨零，不能认定身体绑定，也不能仅凭分组区间断言两组效应差异显著。
@@ -10,7 +19,7 @@
 - **验收：** 187项完整unittest通过12.208秒；独立核验536新raw＋306 C0、四划分整数/侧别/配对/转移/区间、权重/环境/源码快照/输入身份通过。真实Chromium核验306题卡、842图片、60种筛选与raw展开通过。证据artifacts/occlusion_v1/independent_audit.json、browser.json、tests_delivery.log、delivery.json。
 - **运行及保存：** 主机pengxingchen-91、原CIFS NAS，唯一GPU0 UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2；smoke PID884727、正式PID884973与顺序任务均退出，tmux已结束，sequence_exit_code=0，无占卡/等卡。推理源码2b41b6d及实际run/source_snapshot；正式run 20261019T061547Z_pengxingchen-91_occlusion_evaluation_bcdc9806，smoke 20261019T061458Z_pengxingchen-91_occlusion_smoke_15b2444e，完整run/派生PNG在本checkout NAS，旧A adapter仍identity-main只读复用。紧凑raw/协议/页面/报告/审计随Git。CPU准备prompt接口错误于冻结前修复，失败目录保留，无失败模型运行。
 - **页面和交接：** http://127.0.0.1:8775/occlusion_v1/results/review.html ，只读服务PID885724仅回环，客户端SSH转发未核验；旧服务未改。完成审查后正常推任务分支及main，远程SHA在最终消息核实，不回写自引用提交。
-- **下一步决策：** 继续视觉证据/主体关联方向，暂停堆监督字段/双题/GRPO；唯一建议是固定A的主体＋目标联合裁剪收益测试，复用旧ZR几何但裁原图（历史ZR裁叠图），不搜索参数或训练。本轮未启动，细节见implementation_plan与报告。
+- **当时的下一步建议（已被上方主线重排替代）：** 继续视觉证据/主体关联方向，暂停堆监督字段/双题/GRPO；唯一建议是固定A的主体＋目标联合裁剪收益测试，复用旧ZR几何但裁原图（历史ZR裁叠图），不搜索参数或训练。本轮未启动，细节见implementation_plan与报告。
 
 ## 前阶段完成交接（历史）
 
