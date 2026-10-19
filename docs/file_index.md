@@ -313,3 +313,11 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `docs/frame_pair_v1_report.md`: active中文双参照系实验交付；冻结协议/真实训练/612raw→结果、解释边界、成本、NAS权重与Git交接；配合results/report.md核验。
 
 - `artifacts/frame_pair_integration_v1/`交付补充：result_audit.json、merged_artifact_audit.json、process_audit.json、browser.json/png、tests_delivery.log、review_service.json、delivery.json为本轮完整核验证据；review_service.log为仅本机可再生访问日志，不作为实验原始输出。
+
+## 2026-10-19视觉证据依赖诊断
+
+- `src/mirrorframe/occlusion.py`：active，prepare/verify/smoke/evaluate；已有框、原图和A模型→固定灰遮挡PNG、来源协议及真实预测，不训练。
+- `src/mirrorframe/occlusion_report.py`：active，模块CLI；真实raw与冻结可用子集→覆盖、配对指标、中文报告和逐题HTML。
+- `scripts/run_occlusion.py`：active，冻结准备→断线安全顺序smoke/评价及PID/log/exit记录，不支持自动断点恢复。
+- `tests/test_occlusion.py`：active，unittest；合成矩形→越界拒绝、全位置可用性和像素隔离验证。
+- `artifacts/occlusion_v1/`：generated，协议、几何、输入、运行索引、raw/指标/页面与审计；由occlusion和report模块生成。images为可再生NAS忽略PNG，完整runs与准备失败保留NAS，不进入普通Git。
