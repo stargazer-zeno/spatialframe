@@ -1,0 +1,99 @@
+{
+  "status": "local_delivery_verified",
+  "created_utc": "2026-10-19T06:30:18.020213+00:00",
+  "host": "pengxingchen-91",
+  "branch": "research/occlusion-main-20261019",
+  "base_commit": "3b3574ad74ea165aa96961a919b10c347700752f",
+  "inference_source_commit": "2b41b6d",
+  "inference_source_identity": "protocol source_sha256 and actual run source_snapshot",
+  "evidence_verified": false,
+  "tests": {
+    "count": 187,
+    "seconds": 12.208,
+    "exit_code": 0
+  },
+  "requirements": {
+    "existing_data_only": true,
+    "no_training": true,
+    "smoke_records": 12,
+    "new_evaluation_records": 536,
+    "reused_C0_records": 306,
+    "matched_questions": 268,
+    "unavailable_pairs": 19,
+    "independent_pixel_checks": 272,
+    "independent_raw_audit": true,
+    "browser_cards": 306,
+    "browser_images": 842,
+    "browser_filters": 60,
+    "compute_exited": true
+  },
+  "storage": {
+    "new_weights": false,
+    "adapter": "/root/nas/spatialframe_tasks/identity-main/artifacts/runs/20261016T021458Z_pengxingchen-91_identity_A_train_a84e4e6a/adapter",
+    "full_runs": "NAS only: /root/nas/spatialframe_tasks/occlusion-main/artifacts/runs",
+    "regenerable_images": "/root/nas/spatialframe_tasks/occlusion-main/artifacts/occlusion_v1/images",
+    "tracked": "compact raw, protocol, inputs, geometry, metrics, self-contained review page, reports, audit"
+  },
+  "failures": [
+    {
+      "stage": "CPU preparation before freeze",
+      "error": "prompt signature TypeError",
+      "path": "artifacts/runs/20261019T061046Z_pengxingchen-91_occlusion_prepare_failed_6af31848",
+      "resolved": true,
+      "model_run": false
+    }
+  ],
+  "review_service": {
+    "pid": 885724,
+    "host": "pengxingchen-91",
+    "port": 8775,
+    "argv": [
+      "/opt/conda/bin/python",
+      "-m",
+      "http.server",
+      "8775",
+      "--bind",
+      "127.0.0.1",
+      "--directory",
+      "/root/nas/spatialframe_tasks/occlusion-main/artifacts"
+    ],
+    "url": "http://127.0.0.1:8775/occlusion_v1/results/review.html",
+    "client_ssh_forwarding_verified": false
+  },
+  "next_experiment_started": false,
+  "remaining_actions": [
+    "commit final results/docs",
+    "normal push task branch and main",
+    "verify remote SHA in final response"
+  ],
+  "files_sha256": {
+    "artifacts/occlusion_v1/geometry.jsonl": "2369aa03f9e9cb2cb20e5e2758f10f31705aadb3ba951a0c704993d288e1e2d6",
+    "artifacts/occlusion_v1/eval_inputs.jsonl": "ead1ca8fe0fb9322714bdc632af1910838607eb23a860214bcc9dd412f0cba78",
+    "artifacts/occlusion_v1/smoke_inputs.jsonl": "5e0e7941e973bdd9edd2c5155a25de1be93f28ee1d5182253e763115579c3d5f",
+    "artifacts/occlusion_v1/protocol.json": "aaeda2ca7c157a99d09aad21465868ebb6faaa2a29a8d28402c04996da4c4c40",
+    "artifacts/occlusion_v1/sequence.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "artifacts/occlusion_v1/smoke.log": "408a9cdf85f04ba6e6e9b4d6177fa9358990baec15a574a189574b8e15a7202f",
+    "artifacts/occlusion_v1/active_stage.json": "eac2a1621aee3bf9e0f497bd38d5f64429f794df2f50d765a4fe291a8ad465c9",
+    "artifacts/occlusion_v1/smoke.json": "962872c765e5d58c3b4442f1b178197de243747149650f1d83cf1eeb39a11e72",
+    "artifacts/occlusion_v1/sequence.json": "e5864302aeb51bc99edbf70ec3d50add439ce2ae4d60253bc1e591516957b22c",
+    "artifacts/occlusion_v1/evaluate.log": "510f57354c8a341ff1c4be338205c5a1d005522a23a864fe5e49b62b833f27fd",
+    "artifacts/occlusion_v1/evaluation.json": "5e9346a85d47c2cbc6dbe9bbeaaa1f7f187625e54372dc9d893fd16029d1b17a",
+    "artifacts/occlusion_v1/tests_delivery.log": "ba06f222fb4367805b0004a0bb72c46261f65a1d0c386ddd89a324f97c9fbd52",
+    "artifacts/occlusion_v1/sequence_exit_code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "artifacts/occlusion_v1/report_build.log": "61f857f2efaa532160962e04b98970cd5057ec39371f520b72912b1eb7191fca",
+    "artifacts/occlusion_v1/independent_audit.log": "8afe45bc99de346f0a4d4f4738fb52762a22cb1069e36be56b694bd0bf7d2c40",
+    "artifacts/occlusion_v1/review_service.json": "e678fed56b2f4ce0e5aadea1d52a0fff96ad6f0ecacd759ef71733bace9ecc2f",
+    "artifacts/occlusion_v1/independent_audit.json": "a19346d6f59d6baeb3efe000e85d423523560e1b88d6192b78486aea377ebbf8",
+    "artifacts/occlusion_v1/browser.png": "d21bf7513e01afd18ac81f0c5240816fd79e0a90f40bcfede30801dba58309d3",
+    "artifacts/occlusion_v1/browser.json": "95ecc422059b7a48f6f1371842cfae352397b1ca6adc4d1c01bb924c1481a665",
+    "artifacts/occlusion_v1/process_audit.json": "4e161ef07143644e6adc9b9bf6548b481af2a10381f5fffc41c8534b980ac078",
+    "docs/occlusion_v1_report.md": "4da240ec4d57b7e1170c516024418077b2e8975a563fedc977f94756a51c76b3",
+    "docs/progress.md": "93b255c6df519afbc8379ca5c17f6287106dd3a401a6c7cc4d75f89d853ddd26",
+    "docs/implementation_plan.md": "2ec79de9b8b02f6291e63ff4246e3e118ad2f73e4b8c1c1c5b47667e1b2121f1",
+    "docs/file_index.md": "02d61e5de521409949a68809dc453b58040f6733d12953b96a864dddd6f5306a",
+    "scripts/check_occlusion_independent.py": "1328e267e509b1593870de929275759ff1af2d0c3362be8a0357dbe7ed0eea0b",
+    "scripts/check_occlusion_review.py": "9d46a88a8b34c32e89b2549764515e1af7a34c8ee2347507e66124ec28f74773",
+    "src/mirrorframe/occlusion.py": "ec50e1a1559fc5ee65939846d1909a1c58fa57be43cb5533b2e37b79b188668d",
+    "src/mirrorframe/occlusion_report.py": "c439ae77655a81ec86d4ca5b9059c509c5e33a82ebb58c7da6f43861c85fefca"
+  }
+}

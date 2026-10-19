@@ -323,3 +323,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/occlusion_v1/`：generated，协议、几何、输入、运行索引、raw/指标/页面与审计；由occlusion和report模块生成。images为可再生NAS忽略PNG，完整runs与准备失败保留NAS，不进入普通Git。
 
 - `scripts/check_occlusion_review.py`：active，--url/--out；真实页面与原始预测→306题卡/图片、60种筛选组合和raw展开浏览器证据。
+
+- `scripts/check_occlusion_independent.py`：active，--root/--out；独立枚举/像素及实际842条raw/初始化权重身份/覆盖/整数计分/转移/source_group区间→最终审计JSON，不调用实验评分器。
+
+- `docs/occlusion_v1_report.md`：active中文交付报告；真实遮挡raw/覆盖/独立审计→科研结论、成本、限制与唯一下一步，链接实际逐题页面。
+- `artifacts/occlusion_v1/`交付补充：独立审计/浏览器/进程/测试/交付JSON与日志、结果manifest随Git；review_service.log为本机忽略的可再生服务日志；首次CPU准备失败保留独立runs目录。

@@ -4,7 +4,13 @@
 
 ## 当前交接摘要
 
-- **2026-10-19视觉证据诊断已授权并准备完成：** 当前新checkout occlusion-main，分支research/occlusion-main-20261019，基点3b3574a；原checkout/旧任务只读，同pengxingchen-91与原NAS，旧计算已完成。固定A adapter和C0身份复用通过；校准46/53对、dev88/100对可构造同面积背景，预定匹配268题，新推理536条；另12条训练smoke。缺19源图背景，双方不回退且不计模型错。独立只读审查2000个枚举案例、272张PNG像素与EXIF通过，4项相关测试通过。首次CPU准备prompt接口错误在冻结前修复，失败目录artifacts/runs/20261019T061046Z_pengxingchen-91_occlusion_prepare_failed_6af31848保留，无失败模型运行。GPU0 UUID72f3be6a…预定，实际加载前复查。12条训练smoke已完成且均格式有效，PID884727退出；正式评价PID884973在tmux spatialframe-occlusion-v1运行，run 20261019T061547Z_pengxingchen-91_occlusion_evaluation_bcdc9806。实际步数以status/raw为准，正式评价未完成，不标为实验完成。
+- **2026-10-19固定A视觉证据诊断完整交付：** 仅复用原数据/权重，12条训练smoke和536条正式遮挡推理均成功；旧C0 306条严格身份复用，无新训练或下载。新checkout `/root/nas/spatialframe_tasks/occlusion-main`，分支research/occlusion-main-20261019，基点3b3574a，原checkout/旧任务只读。见[中文报告](occlusion_v1_report.md)。
+- **真实结果：** 匹配dev176题/88对，C0/TARGET/BACKGROUND正确120/105/118，配对45/37/42。主单题BG−TARGET +7.39pp、source_group2000次bootstrap区间[0.57,14.77]pp；配对+5.68pp区间[-3.41,15.91]pp。body正确52/49/52，screen68/56/66；body额外下降区间跨零，不能认定身体绑定，也不能仅凭分组区间断言两组效应差异显著。
+- **覆盖与协议：** 校准46/53对、dev88/100对可用（旧68/80、新20/20），共268题；19源图无合格背景，两种遮挡均不推理、不回退，不计模型错。全量C0校准76/106、dev142/200；匹配C0不能与全量成绩混比。固定128灰值/同面积/原尺寸、pair共享位置、背景避开指定主体与目标，272张实际PNG像素及独立全整数位置枚举通过。保持辅助来源evidence_verified=false与历史暴露开发边界。
+- **验收：** 187项完整unittest通过12.208秒；独立核验536新raw＋306 C0、四划分整数/侧别/配对/转移/区间、权重/环境/源码快照/输入身份通过。真实Chromium核验306题卡、842图片、60种筛选与raw展开通过。证据artifacts/occlusion_v1/independent_audit.json、browser.json、tests_delivery.log、delivery.json。
+- **运行及保存：** 主机pengxingchen-91、原CIFS NAS，唯一GPU0 UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2；smoke PID884727、正式PID884973与顺序任务均退出，tmux已结束，sequence_exit_code=0，无占卡/等卡。推理源码2b41b6d及实际run/source_snapshot；正式run 20261019T061547Z_pengxingchen-91_occlusion_evaluation_bcdc9806，smoke 20261019T061458Z_pengxingchen-91_occlusion_smoke_15b2444e，完整run/派生PNG在本checkout NAS，旧A adapter仍identity-main只读复用。紧凑raw/协议/页面/报告/审计随Git。CPU准备prompt接口错误于冻结前修复，失败目录保留，无失败模型运行。
+- **页面和交接：** http://127.0.0.1:8775/occlusion_v1/results/review.html ，只读服务PID885724仅回环，客户端SSH转发未核验；旧服务未改。完成审查后正常推任务分支及main，远程SHA在最终消息核实，不回写自引用提交。
+- **下一步决策：** 继续视觉证据/主体关联方向，暂停堆监督字段/双题/GRPO；唯一建议是固定A的主体＋目标联合裁剪收益测试，复用旧ZR几何但裁原图（历史ZR裁叠图），不搜索参数或训练。本轮未启动，细节见implementation_plan与报告。
 
 ## 前阶段完成交接（历史）
 

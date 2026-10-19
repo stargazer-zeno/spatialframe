@@ -1,0 +1,38 @@
+{
+  "host": "pengxingchen-91",
+  "status": "passed",
+  "sequence": [
+    {
+      "action": "smoke",
+      "pid": 884727,
+      "argv": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.occlusion",
+        "smoke"
+      ],
+      "started_utc": "2026-10-19T06:14:52Z",
+      "returncode": 0,
+      "finished_utc": "2026-10-19T06:15:43Z"
+    },
+    {
+      "action": "evaluate",
+      "pid": 884973,
+      "argv": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.occlusion",
+        "evaluate"
+      ],
+      "started_utc": "2026-10-19T06:15:43Z",
+      "returncode": 0,
+      "finished_utc": "2026-10-19T06:23:00Z"
+    }
+  ],
+  "sequence_exit_code": "0",
+  "compute_exited": true,
+  "tmux_sessions": [
+    "gpu-monitor",
+    "spatialframe-auto"
+  ]
+}
