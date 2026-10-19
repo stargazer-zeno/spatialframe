@@ -4,7 +4,7 @@
 
 ## 当前交接摘要
 
-- **2026-10-19视觉证据诊断已授权并准备完成：** 当前新checkout occlusion-main，分支research/occlusion-main-20261019，基点3b3574a；原checkout/旧任务只读，同pengxingchen-91与原NAS，旧计算已完成。固定A adapter和C0身份复用通过；校准46/53对、dev88/100对可构造同面积背景，预定匹配268题，新推理536条；另12条训练smoke。缺19源图背景，双方不回退且不计模型错。独立只读审查2000个枚举案例、272张PNG像素与EXIF通过，4项相关测试通过。首次CPU准备prompt接口错误在冻结前修复，失败目录artifacts/runs/20261019T061046Z_pengxingchen-91_occlusion_prepare_failed_6af31848保留，无失败模型运行。GPU0 UUID72f3be6a…预定，实际加载前复查。当前尚未运行模型，不标为完成。
+- **2026-10-19视觉证据诊断已授权并准备完成：** 当前新checkout occlusion-main，分支research/occlusion-main-20261019，基点3b3574a；原checkout/旧任务只读，同pengxingchen-91与原NAS，旧计算已完成。固定A adapter和C0身份复用通过；校准46/53对、dev88/100对可构造同面积背景，预定匹配268题，新推理536条；另12条训练smoke。缺19源图背景，双方不回退且不计模型错。独立只读审查2000个枚举案例、272张PNG像素与EXIF通过，4项相关测试通过。首次CPU准备prompt接口错误在冻结前修复，失败目录artifacts/runs/20261019T061046Z_pengxingchen-91_occlusion_prepare_failed_6af31848保留，无失败模型运行。GPU0 UUID72f3be6a…预定，实际加载前复查。12条训练smoke已完成且均格式有效，PID884727退出；正式评价PID884973在tmux spatialframe-occlusion-v1运行，run 20261019T061547Z_pengxingchen-91_occlusion_evaluation_bcdc9806。实际步数以status/raw为准，正式评价未完成，不标为实验完成。
 
 ## 前阶段完成交接（历史）
 

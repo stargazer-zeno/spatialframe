@@ -321,3 +321,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/run_occlusion.py`：active，冻结准备→断线安全顺序smoke/评价及PID/log/exit记录，不支持自动断点恢复。
 - `tests/test_occlusion.py`：active，unittest；合成矩形→越界拒绝、全位置可用性和像素隔离验证。
 - `artifacts/occlusion_v1/`：generated，协议、几何、输入、运行索引、raw/指标/页面与审计；由occlusion和report模块生成。images为可再生NAS忽略PNG，完整runs与准备失败保留NAS，不进入普通Git。
+
+- `scripts/check_occlusion_review.py`：active，--url/--out；真实页面与原始预测→306题卡/图片、60种筛选组合和raw展开浏览器证据。
