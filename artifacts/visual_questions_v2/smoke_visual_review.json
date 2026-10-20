@@ -1,0 +1,112 @@
+{
+  "reviewed_at": "2026-10-20T07:35:24Z",
+  "reviewer_kind": "assistant_visual",
+  "human_review": null,
+  "evidence_verified": false,
+  "selection": "All ten frozen sources, no replacements",
+  "sheets": [
+    {
+      "image": "artifacts/tool_views/visual_questions_v2/smoke_inspection/01.jpg",
+      "sha256": "a63330389b6c7fd27fdbcf7ec09ba07651c3d3d735e0e7385ad80b93f04152c7",
+      "question_ids": [
+        "mq_3ce22b1b2e55db6f118b_body",
+        "mq_0ef9ec19612a490785a6_body"
+      ]
+    },
+    {
+      "image": "artifacts/tool_views/visual_questions_v2/smoke_inspection/02.jpg",
+      "sha256": "c4f41e127e8152388f637428d48f71c8c799c6c5156b004e37a546a983ff947c",
+      "question_ids": [
+        "mq_d25b1fe692a95c74e352_body",
+        "mq_37ca55ef17042e2432a1_body"
+      ]
+    },
+    {
+      "image": "artifacts/tool_views/visual_questions_v2/smoke_inspection/03.jpg",
+      "sha256": "daad8644411d8a2fe416c7b66e5e31a70fd05106cd754a22af060e273ea543fa",
+      "question_ids": [
+        "mq_f2bb243b34fd2ce501c6_body",
+        "mq_ba4f29b698081414406d_body"
+      ]
+    },
+    {
+      "image": "artifacts/tool_views/visual_questions_v2/smoke_inspection/04.jpg",
+      "sha256": "2847f069260c04aae75e1a6c461fb34d4668c13b57c5736ac7b2860f6172d3b6",
+      "question_ids": [
+        "mq_ee6e062301e196e9414b_body",
+        "mq_e67722605d85b1cd1adb_body"
+      ]
+    },
+    {
+      "image": "artifacts/tool_views/visual_questions_v2/smoke_inspection/05.jpg",
+      "sha256": "15c91c6ccd989e926d5894c65e4bd5f6b31a18e1f270d052719ab9d6475ff783",
+      "question_ids": [
+        "mq_ef9c63a81758fdcbc435_body",
+        "mq_ae5700067483ef4d50aa_body"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "question_id": "mq_3ce22b1b2e55db6f118b_body",
+      "execution_sha256": "5c3068203ea7d656b57e45a15006ff0001d7953d189260be90fbf9dffc38803f",
+      "assessment": "partial",
+      "notes": "主体为男孩，目标长框含勺柄与持勺手但明显偏宽长；肩点有落在下巴附近，髋/下肢在衣物遮挡边缘，不视作准确全骨架。"
+    },
+    {
+      "question_id": "mq_0ef9ec19612a490785a6_body",
+      "execution_sha256": "4029691e8d82b2baf5e26ee43843a363f5be354e1bb73aa68238426512b43d1f",
+      "assessment": "wrong_target",
+      "notes": "人物正确；题目要托盘手，橙框却在拿食物的另一手。warning托盘子保留，ok不等于定位正确。"
+    },
+    {
+      "question_id": "mq_d25b1fe692a95c74e352_body",
+      "execution_sha256": "0a0e8d47d428210e69e7105b0fd5f5a56b1e40445f00e49b306806da5632b961",
+      "assessment": "partial",
+      "notes": "前景发球者正确；目标框囊括球拍和握拍手，较手范围宽；部分肩/躯干点偏移。"
+    },
+    {
+      "question_id": "mq_37ca55ef17042e2432a1_body",
+      "execution_sha256": "6ba4887ba0e5a21f257315f85886133f6f680d8ef977be5fce30862cdfdb3eb7",
+      "assessment": "fallback",
+      "notes": "手腕类别解析拒绝；原图回退，无伪造框点。"
+    },
+    {
+      "question_id": "mq_f2bb243b34fd2ce501c6_body",
+      "execution_sha256": "668d5ef3b83e7dfbe31cb3af4993a31b106ad32d5ff539abbc6acfc2010ebe3e",
+      "assessment": "fallback",
+      "notes": "手腕类别解析拒绝；原图回退。"
+    },
+    {
+      "question_id": "mq_ba4f29b698081414406d_body",
+      "execution_sha256": "1f9434799e529ea1f27c6bb469165d1c0d89052495afd8136bbc81677921f75e",
+      "assessment": "fallback",
+      "notes": "主体结构不支持，婴儿握牙刷原图回退。"
+    },
+    {
+      "question_id": "mq_ee6e062301e196e9414b_body",
+      "execution_sha256": "d7ecabf1678e74e052bcdd5f3b73fba9273e57fcc2c0b6007b390444a2f36b62",
+      "assessment": "uncertain",
+      "notes": "蓝衣/红衣摔跤者重叠；主体框及骨架可能混合双方肢体，目标在前伸脚附近但人物归属不能凭ok确定。"
+    },
+    {
+      "question_id": "mq_e67722605d85b1cd1adb_body",
+      "execution_sha256": "ce60e8b6a2ae2c61719e1c84ddec325af205b9377b33e38fc64b3d7396d04680",
+      "assessment": "wrong_target",
+      "notes": "背包人物选择合理，但橙框在后方脚；正式题为身前脚。空间关系warning保留。"
+    },
+    {
+      "question_id": "mq_ef9c63a81758fdcbc435_body",
+      "execution_sha256": "86bd567375eefcd4f38852c0a46a0397de893fb27a84aad48eddd018e07cfecf",
+      "assessment": "plausible",
+      "notes": "白衣击球者与脚跟抬起、脚尖触地的后脚相符；小目标与远景限制，未作独立人工精确标注。"
+    },
+    {
+      "question_id": "mq_ae5700067483ef4d50aa_body",
+      "execution_sha256": "8399fd632aec203523edcc4b1e2ad7998fcf72e43b82458457ed7808f2d9d833",
+      "assessment": "fallback",
+      "notes": "捕手主体结构不支持；原图回退。"
+    }
+  ],
+  "conclusion": "Input and real observations connected, natural semantic/pose errors retained. No rules, labels, thresholds or smoke samples changed."
+}

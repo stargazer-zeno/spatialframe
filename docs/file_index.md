@@ -378,3 +378,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/visual_questions_v2/`：visual_questions生成的正式题版本；manifest绑定旧输入、1770题、独立答案/审核/来源、原21组抽检和固定10源图smoke，新增仍待接收。
 - `artifacts/visual_questions_v2/`：本轮紧凑运行/审计目录；工具入口保存实际执行JSON、逐题视图和运行索引，完整run在artifacts/runs，不包含新权重。
 - `artifacts/tool_views/visual_questions_v2/`：visual_question_tools按执行内容身份生成七表示PNG，NAS保存，可由真实缓存重建；不计新增源图。
+
+- `src/mirrorframe/visual_question_smoke.py`：活动新增train固定小smoke CLI；读取正式题和真实工具缓存，使用旧已验收adapter执行C0/T/V2/V3及自主/指定实时动作，保存120条输入/raw/成本，不读标签。
+- `src/mirrorframe/visual_question_audit.py`：活动审计CLI，`smoke|all`；独立检查题目/缓存/图像/七表示一致性、实际成本与各划分统计，不评分答案。
+- `artifacts/visual_questions_v2/`补充：smoke_inspection_index和smoke_visual_review保存固定10例真实查看图SHA与助手结论，仍非人工；smoke_audit核验实际工具视图，不推断定位准确率。

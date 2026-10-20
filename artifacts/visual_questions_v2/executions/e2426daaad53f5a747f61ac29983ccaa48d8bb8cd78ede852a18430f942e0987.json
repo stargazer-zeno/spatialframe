@@ -1,0 +1,155 @@
+{
+  "key": "e2426daaad53f5a747f61ac29983ccaa48d8bb8cd78ede852a18430f942e0987",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "f2bb243b34fd2ce501c646ba6dafc894c5e44f1575a06bbdc6102b7287e6f678",
+  "executed_question": "蓝衣网球运动员的佩戴护腕的手腕属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_target_category"
+      ],
+      "warnings": [],
+      "original": {
+        "owner_text": "蓝衣网球运动员",
+        "target_text": "佩戴护腕的手腕",
+        "owner_query": "person wearing blue shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": null,
+      "draft": null
+    },
+    "error": "ValueError: unsupported_target_category",
+    "elapsed_seconds": 0.00011633522808551788,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/e2426daaad53f5a747f61ac29983ccaa48d8bb8cd78ede852a18430f942e0987/C0.png",
+      "image_sha256": "0dcf9af8e3f55e1499ece0d99bf090b7d5b75f8229bcdb78d25dbf7e70a465f0",
+      "render_seconds": 0.07309385761618614
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/e2426daaad53f5a747f61ac29983ccaa48d8bb8cd78ede852a18430f942e0987/T.png",
+      "image_sha256": "0dcf9af8e3f55e1499ece0d99bf090b7d5b75f8229bcdb78d25dbf7e70a465f0",
+      "render_seconds": 0.05881654843688011
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/e2426daaad53f5a747f61ac29983ccaa48d8bb8cd78ede852a18430f942e0987/V1.png",
+      "image_sha256": "0dcf9af8e3f55e1499ece0d99bf090b7d5b75f8229bcdb78d25dbf7e70a465f0",
+      "render_seconds": 0.058152840472757816
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/e2426daaad53f5a747f61ac29983ccaa48d8bb8cd78ede852a18430f942e0987/V2.png",
+      "image_sha256": "0dcf9af8e3f55e1499ece0d99bf090b7d5b75f8229bcdb78d25dbf7e70a465f0",
+      "render_seconds": 0.05852879583835602
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/e2426daaad53f5a747f61ac29983ccaa48d8bb8cd78ede852a18430f942e0987/V3.png",
+      "image_sha256": "0dcf9af8e3f55e1499ece0d99bf090b7d5b75f8229bcdb78d25dbf7e70a465f0",
+      "render_seconds": 0.061656429432332516
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/e2426daaad53f5a747f61ac29983ccaa48d8bb8cd78ede852a18430f942e0987/V4.png",
+      "image_sha256": "0dcf9af8e3f55e1499ece0d99bf090b7d5b75f8229bcdb78d25dbf7e70a465f0",
+      "render_seconds": 0.059985920786857605
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/e2426daaad53f5a747f61ac29983ccaa48d8bb8cd78ede852a18430f942e0987/VT.png",
+      "image_sha256": "0dcf9af8e3f55e1499ece0d99bf090b7d5b75f8229bcdb78d25dbf7e70a465f0",
+      "render_seconds": 0.05945524666458368
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T073033Z_pengxingchen-91_formal_question_tools_smoke_55019f98",
+      "host": "pengxingchen-91",
+      "pid": 1017690,
+      "source_commit": "2eb56109f3b5c6c7b6ffd94519112abc442a2a4a",
+      "module_sha256": "f31937e36833bd0cb2ad352240ecf0f8efa51fc190bf0c17be314a723d1dbc47",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:30:33Z",
+      "scope": "smoke"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 0.43174242228269577,
+  "evidence_verified": false
+}
