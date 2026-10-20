@@ -11,6 +11,11 @@
 - **正式题smoke已验收（阶段仍进行中）：** 工具源码2eb5610，run `20261020T073033Z_pengxingchen-91_formal_question_tools_smoke_55019f98`，10次定位/20题、18组件调用，12题ok/8查询失败；70实际表示核验通过，固定10图全部实际查看，记录目标误选/多人混合风险，不改规则。回答源码a9cb373，run `20261020T073615Z_pengxingchen-91_formal_question_model_20784843`，120记录完成，0格式失败、0自主/20指定调用（12ok/8失败）；GPU0 UUID保持，进程结束后不驻留。新raw SHA 9b3f7411cd75acb76ce7ea7c7673900ec8ef5d2eeb9fb305d2a925f42eb04d39。六组协议已冻结，140真实mask/56meta LoRA目标通过，未加载基础权重或训练；相关10项测试通过，最终全套/浏览器/全量工具尚待。
 - **下一步：** 从当前源码启动全量固定CPU工具缓存（训练优先，后校准/评价工具，无回答预测），复用已证同身份旧dense10次和新smoke缓存；完善回执页面浏览器核验、六组样本构造、最终审计/报告/全套测试。阶段未完成；最新运行身份随artifacts/visual_questions_v2记录。
 
+- **全量工具正在运行：** run `20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517`，源码d5c5583、主机pengxingchen-91、Python1020883／会话12069；同一实际进程已核查存活，逐题进度读run/status.json与all_tools_launch.log，不重启。顺序旧train→新train→calibration→old_dev→new_eval，共1770题计划；仅CPU工具，无评价回答预测。单次完整缓存逐项落盘；当前所有计数以运行记录为准，未完成不能当完成。
+- **独立准备已推进：** 原21组回执页面实际Chromium导出/导入、错误扩审原组、观察筛选与100图片通过；合成回执丢弃，实际人审0。412真实待查快照通过接收schema验证。新增修订版本支持局部问题缓存、接收清单和原队列替补请求；六组样本独立审计脚本已实现，待全量观察后运行。代码相关10测试通过；[执行中报告](visual_questions_v2_report.md)保存命令和完整边界，阶段仍未完成。
+- **最近验证快照：** 全量run/status已到162/1770且同主机Python1020883存活；当前新增执行缓存和all_tools_launch.log为本任务进行中产物，尚未最终提交。最新相关11项测试通过（0.076秒），含临时目录完整回执导入/父版本保留/按原训练队列替补；真实人审仍0。当前页面只显示已完成smoke，等待全量映射后重建，不能把20题页面当1770题交付。
+- **续接动作：** 观察会话12069/同主机PID1020883直到真实终态；不要因为观察超时重新运行。完成后`visual_question_audit all`→`visual_training_prep build`→`scripts/check_visual_training_prep.py`→重建页面与browser --final→最终全套unittest→最终报告/进程/输入保存审计、提交推送远程核实。无人工回执保持待接收，全部自动工作仍须完成。本次没有暂停请求，不停止正在执行的正常工具进程。
+
 ## 当前交接摘要：准备阶段已复核，下一步接通正式问题与真实观察（2026-10-20）
 
 - **复核结论：** 部分完成，继续第一阶段主线，暂不启动六组训练。[独立复核与执行计划](visual_assistance_prep_v1_review.md)，紧凑检查见`artifacts/visual_assistance_prep_v1_parent_review/audit.json`。本轮仅只读记录/代码审查和CPU解析检查，无检测器、回答模型、训练或新下载。

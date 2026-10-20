@@ -6,16 +6,18 @@ Writes a local page with explicit human receipt export/import; no automatic
 confirmation, acceptance, server mutation or model prediction occurs.
 """
 import argparse
+import html
 import json
 import os
 from pathlib import Path
 from .io import read_jsonl, sha256
-from .visual_questions import ROOT, ART, digest
+from .visual_questions import ROOT, ART, digest, load
 from .visual_question_review import snapshots
 
 
 def build(parent=ROOT):
     parent=Path(parent)
+    load(parent)
     out=ART if parent==ROOT else ART/'revisions'/parent.name
     out.mkdir(parents=True,exist_ok=True)
     rows=read_jsonl(parent/'inputs.jsonl');snaps=snapshots(parent)
@@ -40,6 +42,52 @@ def build(parent=ROOT):
     encoded=json.dumps(payload,ensure_ascii=False).replace('<','\\u003c')
     (out/'review.html').write_text(TEMPLATE.replace('__PAYLOAD__',encoded),encoding='utf-8')
     print(out/'review.html')
+    build_observations(parent,out)
+
+
+def build_observations(parent,out):
+    """Read-only companion: every actual question mapping and smoke trajectory."""
+    mapping=out/'all_question_views.jsonl'
+    if not mapping.exists():mapping=out/'smoke_question_views.jsonl'
+    records=read_jsonl(mapping) if mapping.exists() else []
+    rows={r['question_id']:r for r in read_jsonl(parent/'inputs.jsonl')}
+    esc=lambda x:html.escape(str(x),quote=True)
+    href=lambda p:esc(os.path.relpath(p,out))
+    parts=['''<!doctype html><html lang="zh"><meta charset="utf-8"><title>正式题实际自动观察</title>
+<style>body{font:16px system-ui;max-width:1250px;margin:24px auto;background:#f4f6f8}article{background:white;padding:18px;margin:12px 0}img{max-width:350px;max-height:300px}figure{display:inline-block;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere}select{font:inherit;padding:8px}</style>
+<h1>正式问题 · 实际自动观察与smoke</h1><p>此页所有自动框点来自真实工具；ok不等于定位正确，warning与失败原样保留。新增数据待人工接收，不报告准确率提升。</p>
+<p><a href="review.html">21组人工回执入口</a></p><select id="filter"><option value="all">全部工具题</option>
+<option>old_train</option><option>new_train</option><option>calibration</option><option>old_dev</option><option>new_eval</option>
+<option value="smoke">实际回答smoke</option></select><span id="count"></span>''']
+    for r in records:
+        q=rows[r['question_id']]
+        if q['question_version']!=r['question_version']:continue
+        tool=json.loads(Path(r['execution_file']).read_text())['tool']
+        parts.append('<article data-split="'+esc(q['split'])+'"><h2>'+esc(q['question'])+'</h2><p>'+
+            esc(q['question_id'])+' · '+esc(tool['status'])+' · '+esc(tool['failure_kind'])+
+            ' · '+('已接收' if q['accepted'] else '待接收')+'</p><p>warning：'+esc(tool['query_trace']['warnings'])+'</p>')
+        parts.append('<details><summary>实际 C0/T/V1/V2/V3/V4/VT</summary>')
+        for variant,v in r['views'].items():
+            parts.append('<figure><figcaption>'+esc(variant)+(' · 原图回退' if v['fallback'] else '')+
+                '</figcaption><img loading="lazy" src="'+href(v['image'])+'"></figure><details><summary>'+
+                esc(variant)+' 实际提示</summary><pre>'+esc(v['prompt'])+'</pre></details>')
+        parts.append('</details><details><summary>真实工具原始输出／成本</summary><pre>'+
+            esc(json.dumps(tool,ensure_ascii=False,indent=2))+'</pre></details></article>')
+    raw=ART/'smoke_raw.jsonl'
+    if raw.exists():
+        for r in read_jsonl(raw):
+            q=rows[r['question_id']]
+            parts.append('<article data-split="smoke"><h2>'+esc(q['question'])+' · '+esc(r['mode'])+'</h2>')
+            seen=set()
+            for t in r['turns']:
+                for h in t['history']:
+                    for c in h['content']:
+                        if c['type']=='image' and c['image'] not in seen:
+                            seen.add(c['image']);parts.append('<img loading="lazy" src="'+href(c['image'])+'">')
+            parts.append('<details><summary>真实输入／raw／调用／成本</summary><pre>'+
+                esc(json.dumps(r,ensure_ascii=False,indent=2))+'</pre></details></article>')
+    parts.append('''<script>const f=document.getElementById('filter');function apply(){let n=0;for(const a of document.querySelectorAll('article')){a.hidden=f.value==='all'?a.dataset.split==='smoke':a.dataset.split!==f.value;if(!a.hidden)n++}document.getElementById('count').textContent=' 显示 '+n+' 题'}f.onchange=apply;apply()</script></html>''')
+    (out/'observations.html').write_text(''.join(parts),encoding='utf-8')
 
 
 # Canvas drawing and explicit browser persistence/export follow annotation_ui.
@@ -50,6 +98,7 @@ section{background:white;padding:18px;margin:12px 0}button,input,select,textarea
 textarea{width:95%;height:65px}canvas{max-width:100%;touch-action:none}img{max-width:340px;max-height:300px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere}#status{color:#155f75}figure{display:inline-block;margin:6px}</style>
 <h1>正式中文问题与人工抽检</h1>
+<p><a href="observations.html">查看全部实际自动观察与回答smoke</a></p>
 <p>原412候选、21组、抽检项保持冻结。审核标注和自动观察分开。请实际检查后逐项保存；任何错误扩审原组。
 机器与助手来源仍为 evidence_verified=false。本页不会自动批准或向服务器提交。</p>
 <section>检查人 <input id="reviewer" placeholder="填写实际检查人">

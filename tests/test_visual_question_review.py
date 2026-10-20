@@ -93,5 +93,38 @@ class ReceiptTests(unittest.TestCase):
         r['target']['body_identity']='left'
         with self.assertRaises(ValueError):require_formal([r],1)
 
+    def test_import_creates_loadable_version_and_ordered_replacement_request(self):
+        import json
+        from unittest.mock import patch
+        from mirrorframe.io import write_json,write_jsonl,sha256
+        from mirrorframe.visual_questions import backend_identity,load
+        from mirrorframe.visual_question_review import ingest
+        root=Path(self.temp.name)/'version';prep=Path(self.temp.name)/'prep'
+        root.mkdir();prep.mkdir()
+        for name,rows in [('inputs.jsonl',self.rows),('supervision.jsonl',self.labels),
+                          ('review_geometry.jsonl',self.geos)]:
+            write_jsonl(root/name,rows)
+        write_json(root/'spotcheck_plan.json',self.plan)
+        write_json(root/'manifest.json',dict(backend=backend_identity(),smoke_pair_ids=['a','b'],
+            artifacts={p.name:sha256(p) for p in root.iterdir()}))
+        write_jsonl(prep/'pending_packet.jsonl',[{'sample_id':'used'}])
+        write_jsonl(prep/'queue.jsonl',[
+            dict(sample_id='eval',destination='internal_eval',part='human_upper_limb'),
+            dict(sample_id='used',destination='train',part='human_upper_limb'),
+            dict(sample_id='next',destination='train',part='human_upper_limb'),
+            dict(sample_id='later',destination='train',part='human_upper_limb')])
+        receipt=Path(self.temp.name)/'synthetic_receipt.json'
+        write_json(receipt,dict(plan_sha256=sha256(root/'spotcheck_plan.json'),
+            parent_manifest_sha256=sha256(root/'manifest.json'),receipts=[self.receipt(decision='invalid')]))
+        before=sha256(root/'inputs.jsonl')
+        with patch('mirrorframe.visual_question_review.ROOT',root),patch('mirrorframe.visual_question_review.PREP',prep):
+            out=ingest(receipt,root)
+        _,rows=load(out)
+        self.assertFalse(any(r['accepted'] for r in rows))
+        request=json.loads((out/'replacement_request.json').read_text())
+        self.assertEqual([r['sample_id'] for r in request['candidates']],['next'])
+        self.assertEqual(sha256(root/'inputs.jsonl'),before)
+        self.assertEqual(json.loads((out/'manifest.json').read_text())['unresolved_pairs'],['a'])
+
 
 if __name__=='__main__':unittest.main()

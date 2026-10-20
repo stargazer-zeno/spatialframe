@@ -15,7 +15,7 @@ from PIL import Image
 from .annotation_sampling import disposition
 from .geometry import box_valid, screen_relation
 from .io import read_jsonl, write_json, write_jsonl, sha256
-from .visual_questions import ROOT, PREP, digest, question_key, validate
+from .visual_questions import ROOT, PREP, digest, question_key, validate, load
 
 
 def snapshots(root=ROOT):
@@ -127,6 +127,7 @@ def apply_receipts(rows, labels, geos, base, plan, receipts, previous=None):
 
 def ingest(path, parent=ROOT):
     parent=Path(parent)
+    load(parent)  # Verify the complete parent snapshot before accepting a receipt.
     bundle=json.loads(Path(path).read_text())
     plan=json.loads((ROOT/'spotcheck_plan.json').read_text())
     if bundle.get('plan_sha256')!=sha256(ROOT/'spotcheck_plan.json'):
@@ -147,6 +148,24 @@ def ingest(path, parent=ROOT):
                        ('group_states.jsonl',states),('formal_train_inputs.jsonl',[r for r in inputs if r['accepted'] and r['split'] in ('old_train','new_train')])]:
         write_jsonl(out/name,value)
     write_json(out/'checks.json',checks)
+    # Reserve replacements without relabelling anything or moving eval sources.
+    # Future execution uses the existing preannotation workflow on this exact
+    # remaining queue prefix; invalid originals and their receipt remain here.
+    from collections import Counter
+    by_pair={r['pair_id']:r for r in inputs}
+    need=Counter(by_pair[sid]['part'] for sid,c in checks.items()
+                 if not c['resolved'] and by_pair[sid]['split']=='new_train')
+    processed={r['sample_id'] for r in read_jsonl(PREP/'pending_packet.jsonl')}
+    queue=read_jsonl(PREP/'queue.jsonl')
+    requested=[]
+    for part,n in sorted(need.items()):
+        pool=[r for r in queue if r['destination']=='train' and
+              r['part']=='human_'+part+'_limb' and r['sample_id'] not in processed]
+        requested.extend(pool[:n])
+    write_json(out/'replacement_request.json',dict(status='not_executed',needed_by_limb=dict(need),
+        candidates=requested,queue_sha256=sha256(PREP/'queue.jsonl'),
+        processed_snapshot_sha256=sha256(PREP/'pending_packet.jsonl'),
+        policy='Continue original train stratum prefixes; no model-answer selection or cross-split transfer'))
     old={r['question_id']:r for r in rows}
     frozen=json.loads((ROOT/'manifest.json').read_text())
     write_json(out/'manifest.json',dict(parent=str(parent),parent_sha256=sha256(parent/'manifest.json'),
@@ -155,6 +174,8 @@ def ingest(path, parent=ROOT):
         human_checked=len(checks),approved_groups=len({s['group'] for s in states if s['group_passed']}),
         accepted_new_pairs=sum(s['group_passed'] for s in states),
         unresolved_pairs=[sid for sid,c in checks.items() if not c['resolved']],
+        replacement_order_source=str(PREP/'queue.jsonl'),
+        replacement_policy='Unresolved invalid new-train sources remain unaccepted; any replacement must continue the preserved stratum queue, never resample this plan',
         backend=frozen['backend'],smoke_pair_ids=frozen['smoke_pair_ids'],
         artifacts={p.name:sha256(p) for p in out.iterdir()},evidence_verified=False))
     print(out)

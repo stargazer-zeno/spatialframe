@@ -380,7 +380,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/tool_views/visual_questions_v2/`：visual_question_tools按执行内容身份生成七表示PNG，NAS保存，可由真实缓存重建；不计新增源图。
 
 - `src/mirrorframe/visual_question_smoke.py`：活动新增train固定小smoke CLI；读取正式题和真实工具缓存，使用旧已验收adapter执行C0/T/V2/V3及自主/指定实时动作，保存120条输入/raw/成本，不读标签。
-- `src/mirrorframe/visual_question_audit.py`：活动审计CLI，`smoke|all`；独立检查题目/缓存/图像/七表示一致性、实际成本与各划分统计，不评分答案。
+- `src/mirrorframe/visual_question_audit.py`：活动审计CLI，`smoke|all|model`；独立检查题目/缓存/图像/七表示及实际回答一致性、实际成本与各划分统计，不评分答案。
 - `artifacts/visual_questions_v2/`补充：smoke_inspection_index和smoke_visual_review保存固定10例真实查看图SHA与助手结论，仍非人工；smoke_audit核验实际工具视图，不推断定位准确率。
 
 - `src/mirrorframe/visual_question_review.py`：活动人工回执导入CLI，`--receipt FILE [--parent DIR]`；复用原抽检组规则，验证真实检查快照，输出追加版本/组批准/正式已接收清单；问题修订只改变对应题身份。
@@ -389,3 +389,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_visual_question_review.py`：合成回执/训练门槛测试，检验原组扩审、真实人审与批准分离、缺失/歧义拒绝和局部题目修订；不产生实际人工回执。
 - `artifacts/visual_questions_v2/training/`：visual_training_prep生成六组协议、预览/已接收清单及mask/init核验；完整目标1760名义更新/9310正式回答，尚未训练，新数据待接收。
 - `data/annotations/visual_questions_v2/revisions/`：真实回执导入后才生成的追加版本目录；每版本保留原回执、父manifest、修改题目身份/监督/审核几何和实际组接收状态，目前没有真实回执。
+
+- `scripts/check_visual_question_browser.py`：活动浏览器验收CLI，`[--final]`；检查21组回执交互/错误扩审、真实工具/回答页面与图片，合成下载仅临时存储并丢弃，输出browser证据。
+- `scripts/check_visual_training_prep.py`：活动六组独立核验CLI，`[--formal GROUP]`；逐序列检查题目/视图/答案/划分/重复与更新数、meta/mask证据；正式模式拒绝待接收或不足目标的清单，不运行训练。
+- `docs/visual_questions_v2_report.md`：活动中文本阶段报告；记录正式问题修复、真实观察/smoke、人工回执路径、六组准备及尚未完成项，供最终结果检查。
+- `artifacts/visual_questions_v2/`补充：review.html为显式人工回执页面，observations.html为实际自动观察/回答只读页；receipt_schema_check、browser_development、训练optimizer_base_reference等记录独立核验。浏览器失败日志保留，合成回执不保存为真实人审。

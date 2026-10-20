@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-assistance-prep/scripts/check_visual_question_browser.py", line 95, in <module>
+    main(p.parse_args().final)
+  File "/root/nas/spatialframe_tasks/visual-assistance-prep/scripts/check_visual_question_browser.py", line 79, in main
+    page.locator('article:not([hidden]) details').first.locator('summary').click()
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/playwright/sync_api/_generated.py", line 18032, in click
+    self._sync(
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/playwright/_impl/_sync_base.py", line 115, in _sync
+    return task.result()
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/playwright/_impl/_locator.py", line 165, in click
+    return await self._frame._click(self._selector, strict=True, **params)
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/playwright/_impl/_frame.py", line 594, in _click
+    await self._channel.send("click", self._timeout, locals_to_params(locals()))
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/playwright/_impl/_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Locator.click: Error: strict mode violation: locator("article:not([hidden]) details").first.locator("summary") resolved to 8 elements:
+    1) <summary>实际 C0/T/V1/V2/V3/V4/VT</summary> aka get_by_text("实际 C0/T/V1/V2/V3/V4/VT").first
+    2) <summary>C0 实际提示</summary> aka get_by_text("C0 实际提示").first
+    3) <summary>T 实际提示</summary> aka get_by_text("T 实际提示").first
+    4) <summary>V1 实际提示</summary> aka get_by_text("V1 实际提示").first
+    5) <summary>V2 实际提示</summary> aka get_by_text("V2 实际提示").first
+    6) <summary>V3 实际提示</summary> aka get_by_text("V3 实际提示").first
+    7) <summary>V4 实际提示</summary> aka get_by_text("V4 实际提示").first
+    8) <summary>VT 实际提示</summary> aka get_by_text("VT 实际提示").first
+
+Call log:
+  - waiting for locator("article:not([hidden]) details").first.locator("summary")
+
+ERROR conda.cli.main_run:execute(127): `conda run python scripts/check_visual_question_browser.py` failed. (See above for error)

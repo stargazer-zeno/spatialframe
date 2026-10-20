@@ -31,8 +31,15 @@ MATRIX={'R640':['C0','V2'],'T640':['C0','T','V2'],
         'D640':['C0','V2','V3'],'V320':['C0','V2'],'V320-Repeat':['C0','V2']}
 
 
-def protocol():
-    path=OUT/'protocol.json'
+def directories(questions):
+    questions=Path(questions)
+    art=ART if questions==ROOT else ART/'revisions'/questions.name
+    return questions,art,art/'training'
+
+
+def protocol(questions=ROOT):
+    questions,art,out=directories(questions)
+    path=out/'protocol.json'
     if path.exists():raise FileExistsError('preserve frozen training protocol')
     old=json.loads(Path('artifacts/assisted_sft_v1/protocol.json').read_text())
     p=dict(version='visual_training_preparation_v2',model=old['model'],
@@ -52,7 +59,7 @@ def protocol():
         preview_target_pairs=dict(old_train=320,new_train=320,calibration=53,old_dev=100,new_eval=92),
         target_micro_sequences=14080,target_nominal_updates=1760,target_formal_answers=9310,
         extra_reviewed_calibration_diagnostic_max_answers=212,
-        question_manifest_sha256=sha256(ROOT/'manifest.json'),
+        question_manifest_sha256=sha256(questions/'manifest.json'),
         status='Preparation only; formal training never launched',evidence_verified=False)
     write_json(path,p);print(path)
 
@@ -96,22 +103,23 @@ def require_formal(rows, expected_sources):
     return rows
 
 
-def build():
-    frozen,rows=load();p=json.loads((OUT/'protocol.json').read_text())
-    if p['question_manifest_sha256']!=sha256(ROOT/'manifest.json'):raise ValueError('question protocol changed')
-    if (OUT/'manifest.json').exists():raise FileExistsError('preserve training dataset version')
-    labels={r['question_id']:r for r in read_jsonl(ROOT/'supervision.jsonl')}
-    views={r['question_id']:r for r in read_jsonl(ART/'all_question_views.jsonl')}
+def build(questions=ROOT):
+    questions,art,out=directories(questions)
+    frozen,rows=load(questions);p=json.loads((out/'protocol.json').read_text())
+    if p['question_manifest_sha256']!=sha256(questions/'manifest.json'):raise ValueError('question protocol changed')
+    if (out/'manifest.json').exists():raise FileExistsError('preserve training dataset version')
+    labels={r['question_id']:r for r in read_jsonl(questions/'supervision.jsonl')}
+    views={r['question_id']:r for r in read_jsonl(art/'all_question_views.jsonl')}
     summary={}
     for group in GROUPS:
         examples=build_examples(rows,labels,views,group,p)
         formal=[r for r in examples if r['accepted']]
         source_count=len({r['pair_id'] for r in examples})
         formal_count=len({r['pair_id'] for r in formal})
-        write_jsonl(OUT/(group+'_preview.jsonl'),examples)
+        write_jsonl(out/(group+'_preview.jsonl'),examples)
         # Accepted-only manifest may be smaller than the named intended group.
         # require_formal rejects using that smaller list as a 640-source group.
-        write_jsonl(OUT/(group+'_accepted_only.jsonl'),formal)
+        write_jsonl(out/(group+'_accepted_only.jsonl'),formal)
         summary[group]=dict(preview_sources=source_count,preview_sequences=len(examples),
             preview_updates=math.ceil(len(examples)/p['gradient_accumulation']),
             accepted_sources=formal_count,accepted_sequences=len(formal),
@@ -128,15 +136,17 @@ def build():
         preview_formal_answers=sum(eval_questions.values())*19,
         accepted_formal_answers_if_replanned=sum(accepted_eval.values())*19,
         training_started=False,all_six_ready=all(x['formal_ready'] for x in summary.values()),
-        artifacts={f.name:sha256(f) for f in OUT.glob('*.jsonl')},
-        protocol_sha256=sha256(OUT/'protocol.json'),evidence_verified=False)
-    assert manifest['preview_updates']==1760 and manifest['preview_formal_answers']==9310
-    write_json(OUT/'manifest.json',manifest);print(json.dumps(summary,indent=2))
+        artifacts={f.name:sha256(f) for f in out.glob('*.jsonl')},
+        protocol_sha256=sha256(out/'protocol.json'),evidence_verified=False)
+    if questions==ROOT:
+        assert manifest['preview_updates']==1760 and manifest['preview_formal_answers']==9310
+    write_json(out/'manifest.json',manifest);print(json.dumps(summary,indent=2))
 
 
-def check():
+def check(questions=ROOT):
     """Use the actual local processor; construct only meta tensors for LoRA."""
-    p=json.loads((OUT/'protocol.json').read_text())
+    questions,art,out=directories(questions)
+    p=json.loads((out/'protocol.json').read_text())
     import torch
     from transformers import AutoProcessor,AutoConfig,AutoModelForImageTextToText
     from accelerate import init_empty_weights
@@ -145,8 +155,8 @@ def check():
     processor=AutoProcessor.from_pretrained(p['model'],local_files_only=True)
     processor.image_processor.max_pixels=p['max_pixels']
     processor.image_processor.size['longest_edge']=p['max_pixels']
-    views=read_jsonl(ART/'smoke_question_views.jsonl')
-    labels={r['question_id']:r for r in read_jsonl(ROOT/'supervision.jsonl')}
+    views=read_jsonl(art/'smoke_question_views.jsonl')
+    labels={r['question_id']:r for r in read_jsonl(questions/'supervision.jsonl')}
     masks=[]
     # Every representation on both reference frames, success and failure images.
     for row in views:
@@ -175,15 +185,16 @@ def check():
     assert not any(param.requires_grad for name,param in model.named_parameters() if 'visual' in name)
     trainable=[name for name,param in model.named_parameters() if param.requires_grad]
     assert trainable and all('lora_' in name for name in trainable)
-    write_json(OUT/'supervision_init_check.json',dict(status='passed',mask_examples=masks,
+    write_json(out/'supervision_init_check.json',dict(status='passed',mask_examples=masks,
         lora_targets=targets,trainable_names=trainable,meta_only=True,pretrained_weights_loaded=False,
         adapter_loaded=False,optimizer_created=False,training_started=False,
         base_config_sha256=sha256(Path(p['model'])/'config.json'),
-        protocol_sha256=sha256(OUT/'protocol.json'),evidence_verified=False))
+        protocol_sha256=sha256(out/'protocol.json'),evidence_verified=False))
     print('Actual processor masks:',len(masks),'meta LoRA targets:',len(targets))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=['protocol','build','check'])
-    globals()[parser.parse_args().action]()
+    parser.add_argument('--questions',default=str(ROOT))
+    args=parser.parse_args();globals()[args.action](args.questions)
