@@ -10,7 +10,7 @@
 
 新增320训练源图和92内部评价源图仍待接收；评价采用上肢50、下肢42，不补凑100。正式新增接收0，旧320训练/53校准/100dev保持原样；全部辅助标签仍`evidence_verified=false`。本轮不训练六组模型、不运行校准或评价回答、不开展RL或额外消融、不下载图片/权重。
 
-独立[输入审计](../artifacts/visual_questions_v2/input_audit.json)已逐题核对全部1770正式文本、标签来源与新增英文审计元数据；[保存核验](../artifacts/visual_questions_v2/preservation_check.json)确认22项既有输入、旧产物及运行身份SHA保持不变。正式入口只接受布尔true的接收状态，字符串不能被误当作已接收；相关11项测试通过。
+独立[输入审计](../artifacts/visual_questions_v2/input_audit.json)已逐题核对全部1770正式文本、标签来源与新增英文审计元数据；[保存核验](../artifacts/visual_questions_v2/preservation_check.json)确认22项既有输入、旧产物及运行身份SHA保持不变。正式入口只接受布尔true的接收状态，字符串不能被误当作已接收；相关12项测试通过。
 
 ## 固定新增train真实smoke
 
