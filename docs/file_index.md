@@ -331,7 +331,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `docs/occlusion_v1_report.md`：active中文交付报告；真实遮挡raw/覆盖/独立审计→科研结论、成本、限制与唯一下一步，链接实际逐题页面。
 - `artifacts/occlusion_v1/`交付补充：独立审计/浏览器/进程/测试/交付JSON与日志、结果manifest随Git；review_service.log为本机忽略的可再生服务日志；首次CPU准备失败保留独立runs目录。
 
-## 视觉辅助准备 v1（用户要求暂停，未完成）
+## 视觉辅助准备 v1（已恢复执行，未完成）
 
 - `src/mirrorframe/visual_prep_data.py`：活动候选冻结器；`python -m mirrorframe.visual_prep_data`读取旧reserve/隔离/接收清单，生成版本化顺序、首批盲包、抽检计划及哈希，不接收标签。
 - `src/mirrorframe/visual_assistance.py`：活动运行时库；供新闭环调用，输入原图与当前问题，复用v3选择，输出实际密集姿态及C0/T/V1/V2/V3/V4/VT，不修改历史runner。
@@ -344,4 +344,12 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/tool_views/visual_assistance_prep_v1/inspection/`：可重建盲查JPEG；上述脚本从冻结清单/真实预测生成，NAS保存，非新证据。
 - `src/mirrorframe/visual_prep_audit.py`：活动独立工程核验CLI；从不可变实际raw重解析答案，逐图验哈希/原图回退/表示包含/预算/成本，写派生审计；保留首次state解析接线错误，不重跑模型。
 - `src/mirrorframe/visual_prep_review.py`：活动审核编译器；读明确助手决定及真实预测，输出pending_packet、独立supervision和简洁筛选页；第一遍pass不等于几何确认，人工/接收始终保持真实状态。
-- `docs/visual_assistance_prep_v1_report.md`：活动中文阶段报告（用户要求暂停，未完成）；汇总真实预标注/smoke、当前未完成核查与最终验收缺口，不把计划量当成果。
+- `docs/visual_assistance_prep_v1_report.md`：活动中文阶段报告（执行中，未完成）；汇总真实预标注/smoke、当前未完成核查与最终验收缺口，不把计划量当成果。
+
+- `scripts/annotation/detail_visual_prep.py`：活动放大复核图CLI；读取pending_packet与原图，输出四例/页目标框和编号姿态候选，不写审核结论。
+- `artifacts/tool_views/visual_assistance_prep_v1/detail/`：上述CLI生成的可重建放大核查图，NAS保存，仅供审核，不进入模型输入。
+
+- `src/mirrorframe/visual_prep_batches.py`：活动替补CLI；prepare按实际缺口和原冻结队列生成不可变分层盲包，ingest校验完整真实run并保存raw副本，供审核编译器合并读取，不改首批冻结输入。
+- `tests/test_visual_prep_review.py`：活动合成测试；检验缺参考点不冒充有效题对、复核图身份、人工状态防伪及替补顺序/耗尽规则。
+- `data/annotations/visual_assistance_prep_v1/assistant_geometry_review.jsonl`：助手实际逐点复核记录；显式框点修正、缺失、身份和排除理由，绑定原复核图/初查哈希；人工为空且未接收。
+- `data/annotations/visual_assistance_prep_v1/replacements/`：visual_prep_batches生成的版本化替补盲包、选择与真实预标注副本；preparation.json和replacement_batches.json绑定输入/run/哈希，活动生成数据。

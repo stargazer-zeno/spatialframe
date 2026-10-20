@@ -12,22 +12,80 @@ from pathlib import Path
 from .io import read_jsonl,write_jsonl,write_json,sha256
 from .geometry import iou,box_valid
 from .annotation_sampling import disposition
+from .geometry import screen_relation
+import math
 
 ROOT=Path('data/annotations/visual_assistance_prep_v1')
 ART=Path('artifacts/visual_assistance_prep_v1')
 
 
+def finalize_geometry(item, decision):
+    """Validate an explicit visual decision; missing required anchors block a pair."""
+    item['assistant_geometry_review']=decision
+    item['valid_pending_pair']=False
+    if not decision:
+        return None
+    if decision['sample_id']!=item['sample_id']:
+        raise ValueError('geometry decision ID mismatch')
+    if decision.get('human_review') is not None or decision.get('group_approval') is not None or decision.get('accepted') is not False:
+        raise ValueError('assistant decision cannot manufacture human acceptance')
+    if sha256(decision['review_sheet'])!=decision['review_sheet_sha256']:
+        raise ValueError('review evidence image changed')
+    import hashlib
+    first=hashlib.sha256(json.dumps(item['assistant_review'],ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+    if first!=decision['first_pass_sha256']:
+        raise ValueError('first-pass decision changed after geometry review')
+    if decision['status']=='excluded':
+        item.update(review_status='exclude',geometry_status='excluded')
+        return None
+    if decision['status']!='verified' or decision['identity'] not in ('left','right'):
+        raise ValueError('invalid explicit decision')
+    w,h=item['image_width'],item['image_height']
+    owner,target=decision['owner_box'],decision['target_box']
+    if not box_valid(owner,w,h) or not box_valid(target,w,h):
+        raise ValueError('invalid reviewed boxes '+item['sample_id'])
+    points=decision['keypoints']
+    for p in points.values():
+        pos=p['position']
+        if p['available']!=(pos is not None):raise ValueError('point availability mismatch')
+        if pos is not None and (len(pos)!=2 or not all(math.isfinite(v) for v in pos) or not (0<=pos[0]<=w and 0<=pos[1]<=h)):
+            raise ValueError('invalid reviewed point')
+    proposal=item['reviewed_geometry'] or {}
+    family='shoulder' if item['part']=='human_upper_limb' else 'hip'
+    keys=[side+'_'+family for side in ('left','right')]
+    anchors=[points[k]['position'] for k in keys]
+    item['reviewed_geometry']=dict(proposal,owner_box=owner,target_box=target,keypoints=points,anchor_keys=keys,
+        provenance='assistant_visual_second_pass',confidence_semantics='Original proposal score only; no confidence assigned to manual corrections',
+        edges=[[a,b] for a,b in [('left_shoulder','right_shoulder'),('left_shoulder','left_elbow'),('left_elbow','left_wrist'),('right_shoulder','right_elbow'),('right_elbow','right_wrist'),('left_shoulder','left_hip'),('right_shoulder','right_hip'),('left_hip','right_hip'),('left_hip','left_knee'),('left_knee','left_ankle'),('right_hip','right_knee'),('right_knee','right_ankle')] if points[a]['available'] and points[b]['available']])
+    item['review_status']='geometry_reviewed'
+    answer=None
+    if all(a is not None for a in anchors):
+        midpoint=[sum(a[k] for a in anchors)/2 for k in (0,1)]
+        answer=screen_relation(target,midpoint,max(2,.02*(owner[2]-owner[0])))
+    item['geometry_status']='missing_anchors' if answer is None else 'ambiguous_screen' if answer=='unknown' else 'assistant_verified'
+    item['valid_pending_pair']=item['geometry_status']=='assistant_verified'
+    return dict(body_identity=decision['identity'],body_answer=decision['identity'],screen_answer=answer,
+        label_origin='assistant_visual_second_pass',geometry_status=item['geometry_status'],valid_pending_pair=item['valid_pending_pair'])
+
+
 def compile_pending():
-    rows=read_jsonl(ROOT/'blind_packet.jsonl');selection={r['sample_id']:r for r in read_jsonl(ROOT/'selection.jsonl')}
-    raw={r['sample_id']:r for r in read_jsonl(ART/'preannotation_predictions.jsonl')}
+    from .visual_prep_batches import combined
+    rows,selected,predictions=combined()
+    selection={r['sample_id']:r for r in selected};raw={r['sample_id']:r for r in predictions}
     decisions=read_jsonl(ROOT/'assistant_review.jsonl');reviews={r['sample_id']:r for r in decisions}
     if len(reviews)!=len(decisions):raise ValueError('duplicate assistant decisions')
     if set(reviews)-set(selection):raise ValueError('unknown reviewed ID')
-    checks={r['sample_id']:r for r in disposition(json.loads((ROOT/'spotcheck_plan.json').read_text()),{})}
+    geometry_path=ROOT/'assistant_geometry_review.jsonl'
+    geometry_decisions=read_jsonl(geometry_path) if geometry_path.exists() else []
+    final={r['sample_id']:r for r in geometry_decisions}
+    if len(final)!=len(geometry_decisions) or set(final)-set(selection):raise ValueError('duplicate or unknown geometry decision')
+    plan=ROOT/'processed_spotcheck_plan.json'
+    if not plan.exists():plan=ROOT/'spotcheck_plan.json'
+    checks={r['sample_id']:r for r in disposition(json.loads(plan.read_text()),{})}
     packet=[];supervision=[]
     for i,r in enumerate(rows,1):
         sid=r['sample_id'];d=reviews.get(sid);p=raw[sid]
-        item=dict(r,source_group=selection[sid]['source_group'],destination=selection[sid]['destination'],
+        item=dict(r,part=selection[sid]['part'],source_group=selection[sid]['source_group'],destination=selection[sid]['destination'],
             automatic_prediction_ref=dict(file=str(ART/'preannotation_predictions.jsonl'),sample_id=sid),
             assistant_review=d,human_review=None,group_approval=None,accepted=False,evidence_verified=False,
             spotcheck=checks[sid],review_status='not_reviewed',geometry_status='not_reviewed',reviewed_geometry=None)
@@ -58,18 +116,27 @@ def compile_pending():
                 screen=f'{od}的{td}中心位于该人物双'+('肩' if family=='shoulder' else '髋')+'中点的画面左侧还是画面右侧？'
                 screen_answer=None
                 if all(a is not None for a in anchors):
-                    from .geometry import screen_relation
                     midpoint=[sum(a[k] for a in anchors)/2 for k in (0,1)]
                     screen_answer=screen_relation(target,midpoint,max(2,.02*(owner[2]-owner[0])))
                 supervision.append(dict(sample_id=sid,body_identity=d['identity'],body_answer=d['identity'],screen_answer=screen_answer,
                     pair_questions=dict(body=body,screen=screen),label_origin='assistant_visual_provisional',
                     geometry_status=item['geometry_status'],accepted=False,human_review=None,group_approval=None,evidence_verified=False))
+        labels=finalize_geometry(item,final.get(sid))
+        if labels:
+            existing=next((s for s in supervision if s['sample_id']==sid),None)
+            if existing is not None:existing.update(labels)
+        elif final.get(sid,{}).get('status')=='excluded':
+            supervision=[s for s in supervision if s['sample_id']!=sid]
         packet.append(item)
     write_jsonl(ROOT/'pending_packet.jsonl',packet);write_jsonl(ROOT/'supervision.jsonl',supervision)
     summary=dict(candidates=len(rows),preannotated=len(raw),assistant_first_pass=len(decisions),
         dispositions=dict(Counter(d['assistant_disposition'] for d in decisions)),
         geometry_status=dict(Counter(r['geometry_status'] for r in packet)),
-        fully_assistant_verified=0,human_reviewed=0,formally_accepted=0,evidence_verified=False,
+        assistant_geometry_reviewed=len(final),fully_assistant_verified=sum(r['valid_pending_pair'] for r in packet),
+        valid_pending_strata=dict(Counter(r['destination']+'/'+r['part'] for r in packet if r['valid_pending_pair'])),
+        excluded=sum(r['geometry_status']=='excluded' for r in packet),
+        geometry_review_sha256=sha256(geometry_path) if geometry_path.exists() else None,
+        human_reviewed=0,formally_accepted=0,evidence_verified=False,
         review_sha256=sha256(ROOT/'assistant_review.jsonl'),raw_sha256=sha256(ART/'preannotation_predictions.jsonl'))
     write_json(ROOT/'review_summary.json',summary)
     build_page(packet,summary)
