@@ -398,3 +398,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/visual_questions_v2/input_audit.json`与`preservation_check.json`：生成的独立输入/保存核验；1770正式题逐项关联原中文问题、标签与英文来源，22项旧输入/产物/身份SHA不变；不重复大权重或旧图片全量核验。
 
 - `artifacts/visual_questions_v2/pause_record.json`：用户暂停生成的终态交接记录；绑定已核实主机/PID/exit130、1370题部分映射SHA、未提交NAS缓存及恢复边界，runner原始失败状态保留。
+
+- `artifacts/visual_questions_v2/continuation_preflight.json`：暂停后继续前的实际检查；绑定1370题/685完整执行缓存SHA、原部分映射和不变源码/问题/后端身份，供新run复用验证。all_tools_continuation_launch.log保留新run独立日志，原暂停日志不覆盖。
