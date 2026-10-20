@@ -1,21 +1,18 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-19。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-20。
 
-## 当前交接摘要：视觉辅助准备已按用户要求恢复执行（2026-10-19，未完成阶段）
+## 当前交接摘要：视觉辅助准备自动部分已交付，等待结果检查（2026-10-20）
 
-- **唯一活动任务与边界：** 用户附件要求完整“适量扩标、同源多视图资产与自动视觉辅助闭环”。独立checkout `/root/nas/spatialframe_tasks/visual-assistance-prep`，分支`research/visual-assistance-prep-20261019`，基线`901bb16ab01e908b9df365de28ea193fd5bcf9a5`包含设计且与接管时origin/main一致。旧checkout只读。完成本阶段后停止，不进入六组训练、全量评价或RL。下文旧设计完成不代表此任务已完成。
-- **2026-10-20执行中快照：** 首轮替补153已真实预标注并逐例复核，累计573条初查/逐点复核；编译374有效待抽检题对（train上149/下138，内部评价上48/下39），140排除、45缺参考、14画面模糊。最终叠图审计尚未完成，人工/接收仍0。第二轮冻结41条替补（11/22/2/6），下肢内部评价剩余队列仅6条，不能补造目标。question-only真实工具573源图/4011表示完成，原始英文问题全部query_unavailable，均原图回退；与旧train中文smoke12/20可用分别报告。
-- **本轮身份：** replacement001 run `artifacts/runs/20261020T024854Z_pengxingchen-91_visual_prep_replacements_001`源码fc12214，raw SHA 2d459aa5ff2f84cd2aa72dfbb84ad79e489a34fdb23c66ea3cccea7872b40eb0；候选视图PID994435已完成，详细执行身份在candidate_views_execution.json。当前修改包括替补工具和真实复核记录，尚未最终交付。下一步执行replacement002，再最终叠图/标签审计、视图/隔离审计、页面和全套测试。
-
-- **实际进展（2026-10-20续接）：** 首批420张真实预标注、初查及第二遍逐点视觉复核完成。编译后267张具备有效待抽检题对几何（train上107/下101，内部评价上36/下23），108排除、37缺必要参考点、8画面关系模糊。该计数仍需最终几何/标签审计，人工0、正式接收0、evidence_verified=false。旧320训练对及53校准/100dev不变。
-- **当前快照：** 分支基点86f3ac17cd8553666dbc1fc98387082ead7b454b；assistant_review.jsonl保存420条初查，assistant_geometry_review.jsonl保存420条实际放大复核及修正。所有detail图哈希绑定复核记录，原自动预测不覆盖。完成第二遍编译，准备按冻结queue继续153张替补（53/59/14/27）；本阶段未完成。当前本主机无遗留推理/等卡进程，下一预标注启动另记run身份。
-- **真实smoke：** 10个旧main train源图/20题冻结，七表示各20＋DYNAMIC20＋FIXED_LIVE20，共180条，模型进程正常完成。实际缓存工具12可用/8查询不可用；dense可用点9–12，失败不造点。自主调用0；指定实际调用20。首次解析误接ST的state模式，raw原样保留，已修代码并按提示对应严格C0解析重算，11条真实格式失败。140表示像素/哈希、一致性/包含、回退、token预算独立检查通过；不是准确率提升实验。
-- **源码／权重／run：** 预标注源码8cd6e6455f8a091bdb3c1328c46c2cdf7bb7c75c；工具cb1522abbb138c708f7ec3ace70ec100f17abbc3；模型619b03e3d45faef4b09ae180555cbfb7389ea60f（之后只修解析，不重跑）。使用旧initial assisted adapter，全部adapter文件SHA对历史协议通过，路径/哈希在resource_map和smoke_protocol。run目录分别`artifacts/runs/20261019T074720Z_pengxingchen-91_visual_prep_annotations`、`20261019T074938Z_pengxingchen-91_visual_prep_tools_ad30ce96`、`20261019T075523Z_pengxingchen-91_visual_prep_model_3c4bef75`。紧凑raw/实际live工具/日志/身份保存在`artifacts/visual_assistance_prep_v1/`，生成图保留NAS。
-- **环境／进程：** 主机pengxingchen-91，同CIFS `//172.20.137.85/pengxingchen`；Conda spatialframe未改，pip check通过，PYTHONPATH首项为本checkout/src且导入身份通过。唯一使用GPU0 UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2；预标注PID892581、工具PID893472、模型PID895229均已退出，会话均终态0，nvidia-smi无计算进程，不留等待器/新服务。
-- **测试及待办：** 6项相关合成测试通过，实际smoke审计通过；完整unittest尚未进行阶段交付验收，最终代码确定后执行。当前初步页面`artifacts/visual_assistance_prep_v1/review.html`有原图、姿态sheet、状态和抽检/问题筛选，但尚缺所有新增样本七表示与完整smoke展示/浏览器验收。阶段报告[进行中报告](visual_assistance_prep_v1_report.md)明确缺口。
-- **下一动作／验收：** 顺序替补至各层目标或原队列耗尽；补齐question-only自动几何与七表示、最终修正叠图及审计、完整页面/浏览器核验、中文报告与最终全套测试。没有人工回执仍完成自动部分并待抽检；不启动正式训练/评价/RL。保持本任务独立分支，完成后提交推送核实。
-
+- **阶段与边界：** 用户授权的扩标、同源七表示与真实工具闭环可自动部分完成；[完整中文报告](visual_assistance_prep_v1_report.md)。本次交付后停止，等待用户结果检查及真实人工抽检，不自动进入六组训练、全量评价或RL。未下载数据/权重，未改变共享环境，原checkout及用户depthlm.pdf保持只读。
+- **数据实际结果：** 冻结1794候选，顺序处理629张（首批420＋替补153/41/6/7/2），实际预标注、初查及逐点复核各629；最终叠图追加审计50。有效待抽检412（train上160/下160，内部评价上50/下42），排除153、缺必要参考48、画面歧义16。评价下肢83张队列已耗尽，缺8，不跨划分。旧320 main train、53校准及100dev原样保留；正式新增接收0，尚未扩成640正式训练对。
+- **抽检与证据：** `data/annotations/visual_assistance_prep_v1/delivery_manifest.json`绑定最终数据/监督/审核/实际视图SHA；`delivery_spotcheck_plan.json`对412有效记录每20条抽1含尾组，共21组，seed20261005。处理全集32组计划另外保留。人工回执/组批准均空，evidence_verified=false；任何错误扩审整组。629条逐点记录和50条最终审计保留追加修正来源，不能替代人工。
+- **真实工具和smoke：** 新增629条原英文问题均query_unavailable、0下游检测/姿态调用，4403表示保留原图回退及真实成本；不能称作可用标记资产。旧train固定10源图/20题，180实际回答；中文缓存工具12可用/8查询失败，密集点9–12。自主调用0，指定实时20（12可用/8失败）。原raw保留，严格C0重解析仍11格式失败，不重跑；未在校准/dev/新评价预测答案，未宣称准确率收益。
+- **验收：** 独立新增审计通过4403图像及476条未排除几何记录的一致性、输入隔离/顺序/哈希/接收状态；旧smoke140视图/180raw审计复用。首次人物框审计失败保留，依据实际图修正后全量通过。最终unittest197项通过（13.466秒，`tests_delivery.log`）。真实Chromium验证629候选/180smoke、全部5筛选、5831个唯一图片解码，无页面错误、未提交回执；见`browser_check.json/png`。
+- **页面与进程：** `http://127.0.0.1:8776/artifacts/visual_assistance_prep_v1/review.html`仅绑定本机，保留只读服务PID1002502（`review_service.json`）；未验证外部端口转发。`process_audit.json`于2026-10-20T03:59:48Z核查全部10个实际计算PID均不存在、无本任务计算/等卡进程、nvidia-smi无计算进程。未停止他人进程，旧服务未动。
+- **Git／主机／源码：** 主机pengxingchen-91，CIFS `//172.20.137.85/pengxingchen`；独立checkout `/root/nas/spatialframe_tasks/visual-assistance-prep`，分支`research/visual-assistance-prep-20261019`；任务基线901bb16，交付前源码cd7346c及本次最终改动。真实推理源码分别为初标8cd6e64、工具cb1522a、模型619b03e、替补001 fc12214、002–005 cd7346c，完整run/输入快照和SHA在`artifacts/visual_assistance_prep_v1/run_index.json`及各run，不混同最终交接提交。源码和紧凑交付记录随提交；仍在追加的`artifacts/visual_assistance_prep_v1/review_service.log`仅留NAS未跟踪，不代表未完成计算。最终远程SHA只在交付消息核实，不回写自引用。
+- **资源与复现：** `resource_map.json`和`smoke_protocol.json`记录Base `/root/nas/model/Qwen3.5-4B`及历史initial assisted adapter身份，已核SHA不重复加载大模型。仅使用GPU0 UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2。紧凑raw/报告/HTML/索引随Git，生成图在任务`artifacts/tool_views/visual_assistance_prep_v1/`，完整run在任务`artifacts/runs/`，权重仍在资源映射所指NAS路径；跨服务器须保持或转移这些资源，不能仅靠Git恢复权重。
+- **下一动作与验收条件：** 用户检查报告和21组抽检项，错误扩审、真实记录人审与组批准；再决定英文查询覆盖修复及内部评价缺8时的协议范围。缺人工接收、英文自动观察不可用、评价未满三项仍不满足六组训练条件。本阶段没有未完成的自动计算或暂停中的作业，不重启旧实验，不擅自追加后续阶段。以下为历史设计/过程，不代表当前待办。
 
 ## 当前交接摘要：视觉辅助扩标与受控训练设计完成，尚未运行（2026-10-19）
 

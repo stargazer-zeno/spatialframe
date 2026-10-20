@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "scope": "Engineering consistency and provenance; visual correctness remains assisted pending human sampling",
+  "sources": 629,
+  "valid_pending": 412,
+  "strata": {
+    "train/human_upper_limb": {
+      "target": 160,
+      "valid_pending": 160,
+      "processed": 230,
+      "remaining_queue": 506,
+      "shortfall": 0
+    },
+    "train/human_lower_limb": {
+      "target": 160,
+      "valid_pending": 160,
+      "processed": 249,
+      "remaining_queue": 638,
+      "shortfall": 0
+    },
+    "internal_eval/human_upper_limb": {
+      "target": 50,
+      "valid_pending": 50,
+      "processed": 67,
+      "remaining_queue": 21,
+      "shortfall": 0
+    },
+    "internal_eval/human_lower_limb": {
+      "target": 50,
+      "valid_pending": 42,
+      "processed": 83,
+      "remaining_queue": 0,
+      "shortfall": 8
+    }
+  },
+  "old_pairs": {
+    "train": 746,
+    "dev": 200
+  },
+  "old_train_sources": 373,
+  "image_checks": 4403,
+  "geometry_checks": 476,
+  "automatic_tool_status": {
+    "unavailable": 629
+  },
+  "automatic_failure_kinds": {
+    "query_unavailable": 629
+  },
+  "automatic_dense_counts": {
+    "0": 629
+  },
+  "actual_tool_calls": 0,
+  "actual_detector_calls": 0,
+  "dispatch_seconds": 298.1838774709031,
+  "render_seconds": 296.49496055953205,
+  "reviewed_missing_points": {
+    "left_hip": 116,
+    "right_hip": 119,
+    "left_knee": 158,
+    "right_knee": 160,
+    "left_ankle": 188,
+    "right_ankle": 195,
+    "left_wrist": 83,
+    "left_elbow": 88,
+    "right_wrist": 59,
+    "right_elbow": 57,
+    "left_shoulder": 29,
+    "right_shoulder": 29
+  },
+  "preannotation_seconds": 222.69989380706102,
+  "human_receipts": 0,
+  "accepted_new": 0,
+  "evidence_verified": false
+}

@@ -2,11 +2,10 @@
 
 Usage: python -m mirrorframe.visual_prep_review. Reads frozen candidates, actual
 predictions and explicit decisions; writes a derived annotation packet, labels
-in a separate supervision file, and a simple local review page. Incomplete
+in a separate supervision file. visual_prep_page renders these records. Incomplete
 reviews remain incomplete. No human receipts are created by this module.
 """
 from collections import Counter
-import html
 import json
 from pathlib import Path
 from .io import read_jsonl,write_jsonl,write_json,sha256
@@ -85,6 +84,17 @@ def compile_pending():
     geometry_decisions=read_jsonl(geometry_path) if geometry_path.exists() else []
     final={r['sample_id']:r for r in geometry_decisions}
     if len(final)!=len(geometry_decisions) or set(final)-set(selection):raise ValueError('duplicate or unknown geometry decision')
+    audit_path=ROOT/'assistant_final_audit.jsonl'
+    audit_rows=read_jsonl(audit_path) if audit_path.exists() else []
+    import hashlib
+    for audit in audit_rows:
+        sid=audit['sample_id'];previous=final[sid]
+        digest=hashlib.sha256(json.dumps(previous,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+        if digest!=audit['previous_decision_sha256'] or sha256(audit['review_sheet'])!=audit['review_sheet_sha256']:
+            raise ValueError('final visual audit provenance mismatch')
+        if audit['changes']:
+            final[sid]=dict(previous,**audit['changes'])
+            final[sid].update(review_sheet=audit['review_sheet'],review_sheet_sha256=audit['review_sheet_sha256'],superseded_decision_sha256=digest)
     plan=ROOT/'processed_spotcheck_plan.json'
     if not plan.exists():plan=ROOT/'spotcheck_plan.json'
     checks={r['sample_id']:r for r in disposition(json.loads(plan.read_text()),{})}
@@ -117,7 +127,7 @@ def compile_pending():
                 item['reviewed_geometry']=geometry
                 item['geometry_status']='pending_visual_confirmation' if all(a is not None for a in anchors) else 'missing_anchors'
                 # A pass in the first visual pass is not full geometric acceptance.
-                od=d['owner_description'];td=d['target_description']
+                od=final.get(sid,{}).get('owner_description',d['owner_description']);td=final.get(sid,{}).get('target_description',d['target_description'])
                 body=f'{od}的{td}属于其自身的左侧还是右侧？'
                 screen=f'{od}的{td}中心位于该人物双'+('肩' if family=='shoulder' else '髋')+'中点的画面左侧还是画面右侧？'
                 screen_answer=None
@@ -139,26 +149,14 @@ def compile_pending():
         dispositions=dict(Counter(d['assistant_disposition'] for d in decisions)),
         geometry_status=dict(Counter(r['geometry_status'] for r in packet)),
         assistant_geometry_reviewed=len(final),fully_assistant_verified=sum(r['valid_pending_pair'] for r in packet),
+        final_overlay_audits=len(audit_rows),
         valid_pending_strata=dict(Counter(r['destination']+'/'+r['part'] for r in packet if r['valid_pending_pair'])),
         excluded=sum(r['geometry_status']=='excluded' for r in packet),
         geometry_review_sha256=sha256(geometry_path) if geometry_path.exists() else None,
         human_reviewed=0,formally_accepted=0,evidence_verified=False,
         review_sha256=sha256(ROOT/'assistant_review.jsonl'),raw_sources=raw_sources)
     write_json(ROOT/'review_summary.json',summary)
-    build_page(packet,summary)
     print(json.dumps(summary,ensure_ascii=False,indent=2))
 
-
-def build_page(packet,summary):
-    sampled={g['sampled_id'] for g in json.loads((ROOT/'spotcheck_plan.json').read_text())['groups']}
-    cards=[]
-    for i,r in enumerate(packet,1):
-        sid=r['sample_id'];status=r['review_status'];is_sample=sid in sampled
-        body=html.escape(json.dumps(dict(assistant=r['assistant_review'],geometry=r['reviewed_geometry'],spotcheck=r['spotcheck']),ensure_ascii=False,indent=2))
-        cards.append(f'<article data-status="{status}" data-sampled="{str(is_sample).lower()}"><h3>{i}. {html.escape(r["question"])}</h3><p>{status} · {r["geometry_status"]} · 人工未检查 · 正式接收否'+(' · 抽检项' if is_sample else '')+f'</p><img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/{r["image"]}" alt="原图"><a href="../tool_views/visual_assistance_prep_v1/inspection/{(i-1)//6+1:03d}.jpg">原图/真实自动姿态对照</a><details><summary>助手初查与候选几何（未接收）</summary><pre>{body}</pre></details></article>')
-    text='''<!doctype html><meta charset="utf-8"><title>视觉辅助准备核查</title><style>body{font:16px sans-serif;max-width:1100px;margin:25px auto;background:#f4f5f7}article{background:white;padding:16px;margin:16px 0;border:1px solid #ccd}img{max-width:600px;max-height:430px;display:block}pre{white-space:pre-wrap}button,select{font:inherit;padding:6px}</style><h1>视觉辅助准备 v1：核查进行中</h1><p>自动预测与助手修正分开；初查pass不是几何验证通过。人工回执0，新增接收0，evidence_verified=false。</p><p><a href="smoke_audit.json">真实smoke核验</a> · <a href="smoke_raw.jsonl">不可变raw副本</a> · <a href="smoke_reparsed.jsonl">解析修正派生记录</a> · <a href="../../data/annotations/visual_assistance_prep_v1/spotcheck_plan.json">抽检计划</a></p><select id="filter"><option value="all">全部</option><option value="sampled">抽检项</option><option value="problems">有问题/待细查</option><option value="not_reviewed">尚未核查</option></select><span id="count"></span>'''
-    text+='<pre>'+html.escape(json.dumps(summary,ensure_ascii=False,indent=2))+'</pre>'+''.join(cards)
-    text+='''<script>const f=document.querySelector('#filter');function apply(){let n=0;for(const a of document.querySelectorAll('article')){const s=a.dataset.status;const show=f.value==='all'||f.value==='sampled'&&a.dataset.sampled==='true'||f.value==='problems'&&['exclude','needs_detail'].includes(s)||f.value==='not_reviewed'&&s==='not_reviewed';a.hidden=!show;if(show)n++;}document.querySelector('#count').textContent=' 显示 '+n+' 项';}f.onchange=apply;apply();</script>'''
-    (ART/'review.html').write_text(text)
 
 if __name__=='__main__':compile_pending()

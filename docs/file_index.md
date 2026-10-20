@@ -343,8 +343,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/annotation/review_visual_prep.py`：活动盲查页图生成器；`--run [--batch]`读取本批原图问题和完整真实预标注，生成6图/页原图与姿态对照及inspection_index；不生成任何审核结论。
 - `artifacts/tool_views/visual_assistance_prep_v1/inspection/`：可重建盲查JPEG；上述脚本从冻结清单/真实预测生成，NAS保存，非新证据。
 - `src/mirrorframe/visual_prep_audit.py`：活动独立工程核验CLI；从不可变实际raw重解析答案，逐图验哈希/原图回退/表示包含/预算/成本，写派生审计；保留首次state解析接线错误，不重跑模型。
-- `src/mirrorframe/visual_prep_review.py`：活动审核编译器；读明确助手决定及真实预测，输出pending_packet、独立supervision和简洁筛选页；第一遍pass不等于几何确认，人工/接收始终保持真实状态。
-- `docs/visual_assistance_prep_v1_report.md`：活动中文阶段报告（执行中，未完成）；汇总真实预标注/smoke、当前未完成核查与最终验收缺口，不把计划量当成果。
+- `src/mirrorframe/visual_prep_review.py`：活动审核编译器；读明确助手决定及真实预测，输出pending_packet和独立supervision；页面由visual_prep_page单独生成；第一遍pass不等于几何确认，人工/接收始终保持真实状态。
+- `docs/visual_assistance_prep_v1_report.md`：活动中文阶段交付报告；汇总真实预标注/smoke、最终审计与待人工抽检缺口，不把计划量当成果。
 
 - `scripts/annotation/detail_visual_prep.py`：活动放大复核图CLI；读取pending_packet与原图，输出四例/页目标框和编号姿态候选，不写审核结论。
 - `artifacts/tool_views/visual_assistance_prep_v1/detail/`：上述CLI生成的可重建放大核查图，NAS保存，仅供审核，不进入模型输入。
@@ -360,3 +360,12 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/tool_views/visual_assistance_prep_v1/replacements/`：替补原图/候选姿态JPEG，review_visual_replacements生成，NAS保存，已绑定复核哈希的图不覆盖。
 - `artifacts/tool_views/visual_assistance_prep_v1/automatic/`：visual_prep_views生成的实际七表示PNG，按candidate_views.jsonl索引和SHA保存NAS，失败原图回退不充当可用工具。
 - `artifacts/visual_assistance_prep_v1/`补充：candidate_views.jsonl、candidate_views_execution.json及launch日志保存自动视图输入/输出/状态/身份；replacement日志对应原始预标注run。
+
+- `scripts/annotation/render_visual_reviewed.py`：活动CLI；读取最终审核决定与原图，生成按决定哈希命名的审核专用叠图、reviewed_images索引和可选四例核查图；不进入模型输入。
+- `src/mirrorframe/visual_prep_page.py`：活动CLI，`python -m mirrorframe.visual_prep_page`；读取实际候选/七表示/监督/smoke轨迹，生成本地review.html及筛选入口，不生成回执。
+- `scripts/check_visual_prep_delivery.py`：活动独立审计CLI；核查冻结输入、顺序补位、隔离、原始记录、几何/标签、真实视图与接收状态，输出candidate_audit和交付manifest/有效候选抽检计划。
+- `scripts/check_visual_prep_browser.py`：活动浏览器验收CLI，`--url --out`；Chromium验证实际卡片、筛选及全部图片解码，输出JSON/截图，不提交人工回执。
+- `data/annotations/visual_assistance_prep_v1/assistant_final_audit.jsonl`：助手最终叠图复核及追加修正，绑定上一决定与实际查看图哈希；保留初查和逐点原记录，不冒充人工证据。
+- `data/annotations/visual_assistance_prep_v1/`交付补充：delivery_manifest.json、delivery_pending_pairs.jsonl、delivery_spotcheck_plan.json由check_visual_prep_delivery生成，冻结412个有效待抽检题对与21个抽检组；处理全集计划单独保留。
+- `artifacts/tool_views/visual_assistance_prep_v1/reviewed/`：render_visual_reviewed生成的审核专用PNG及最终复核JPEG，NAS保存；reviewed_images.json绑定决定/图像SHA，复核证据图不覆盖。
+- `artifacts/visual_assistance_prep_v1/`交付补充：run_index/cost_summary记录真实运行身份与组件成本；candidate_audit、reviewed_images、browser_check、process_audit、交付测试/渲染/编译日志及review_service记录验证和访问状态。紧凑JSON/日志/HTML/截图随Git；完整run与渲染图在NAS，原始失败日志保留；持续追加的review_service.log仅留NAS不跟踪。

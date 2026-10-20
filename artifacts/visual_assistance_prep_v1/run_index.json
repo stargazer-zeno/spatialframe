@@ -1,0 +1,559 @@
+{
+  "host": "pengxingchen-91",
+  "runs": [
+    {
+      "kind": "preannotation_execution.json",
+      "path": "artifacts/runs/20261019T074720Z_pengxingchen-91_visual_prep_annotations",
+      "status": "complete",
+      "records": 420,
+      "predictions_sha256": "86ea9506f6428efbf3a07ac95d4662ece559929a230e79e2a8b421987599a4cb",
+      "host": "pengxingchen-91",
+      "pid": 892581,
+      "gpu": {
+        "index": "0",
+        "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+      },
+      "source_commit": "8cd6e6455f8a091bdb3c1328c46c2cdf7bb7c75c"
+    },
+    {
+      "kind": "smoke_tools_execution.json",
+      "path": "artifacts/runs/20261019T074938Z_pengxingchen-91_visual_prep_tools_ad30ce96",
+      "host": "pengxingchen-91",
+      "pid": 893472,
+      "source_commit": "cb1522abbb138c708f7ec3ace70ec100f17abbc3",
+      "status": "complete",
+      "records_sha256": "9f9f5afc057325f4e031d9e63599e23a6c72e135df03ebabfeedab2cb945f693"
+    },
+    {
+      "kind": "smoke_model_execution.json",
+      "path": "artifacts/runs/20261019T075523Z_pengxingchen-91_visual_prep_model_3c4bef75",
+      "host": "pengxingchen-91",
+      "pid": 895229,
+      "gpu": {
+        "index": "0",
+        "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+      },
+      "source_commit": "619b03e3d45faef4b09ae180555cbfb7389ea60f",
+      "status": "complete",
+      "answers_sha256": "900a761d3f912064dee95f1bd55d8c760b0336702b489882ed7f116b702e612a"
+    },
+    {
+      "kind": "replacement_preannotation",
+      "path": "artifacts/runs/20261020T024854Z_pengxingchen-91_visual_prep_replacements_001",
+      "status": "complete",
+      "rows": 153,
+      "raw_sha256": "2d459aa5ff2f84cd2aa72dfbb84ad79e489a34fdb23c66ea3cccea7872b40eb0",
+      "identity": {
+        "host": "pengxingchen-91",
+        "pid": 994043,
+        "created_utc": "2026-10-20T02:50:17Z",
+        "source_commit": "fc122148a283b1a111ae51b93caede4dad96dbdd",
+        "script_sha256": "f9a0040edadadbd543d439179e19c3e450f1e677fad8fba3d75ebe9364cb8e7f",
+        "packet": "data/annotations/visual_assistance_prep_v1/replacements/001/blind_packet.jsonl",
+        "packet_sha256": "113d8c27384f505a6c91cc78052e176bcae099a1e61d0047aa174740707061fc",
+        "rows": 153,
+        "gpu": {
+          "index": "0",
+          "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+          "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+        },
+        "packages": {
+          "rtmlib": "0.0.16",
+          "onnxruntime": "1.23.2",
+          "opencv-python": "4.12.0.88",
+          "opencv-contrib-python": "4.12.0.88",
+          "opencv-python-headless": "4.12.0.88",
+          "numpy": "2.2.6",
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "transformers": "5.6.0.dev0",
+          "Pillow": "12.2.0"
+        },
+        "grounding_manifest": {
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "files": [
+            {
+              "file": "config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+              "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+            },
+            {
+              "file": "preprocessor_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+              "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+            },
+            {
+              "file": "special_tokens_map.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+            },
+            {
+              "file": "tokenizer.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+              "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+            },
+            {
+              "file": "tokenizer_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+              "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+            },
+            {
+              "file": "vocab.txt",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+              "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+            },
+            {
+              "file": "added_tokens.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+              "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+            },
+            {
+              "file": "model.safetensors",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+              "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+            }
+          ]
+        },
+        "pose_manifest": {
+          "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+          "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+          "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+          "package": "rtmlib==0.0.16",
+          "input_size": [
+            192,
+            256
+          ]
+        },
+        "rules": {
+          "detector_threshold": 0.25,
+          "text_threshold": 0.25,
+          "person_nms": 0.7,
+          "max_pose_people": 8,
+          "joint_threshold": 0.5
+        },
+        "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+        "evidence_verified": false
+      }
+    },
+    {
+      "kind": "replacement_preannotation",
+      "path": "artifacts/runs/20261020T031734Z_pengxingchen-91_visual_prep_replacements_002",
+      "status": "complete",
+      "rows": 41,
+      "raw_sha256": "c6715b03e7e6c1e1ad3b27d5dd9d25b62e3bd4ca45b0d2f1956626c641893dfb",
+      "identity": {
+        "host": "pengxingchen-91",
+        "pid": 995651,
+        "created_utc": "2026-10-20T03:17:38Z",
+        "source_commit": "cd7346c1e7437944ed3cffb546f7adbf2dcdf6c2",
+        "script_sha256": "f9a0040edadadbd543d439179e19c3e450f1e677fad8fba3d75ebe9364cb8e7f",
+        "packet": "data/annotations/visual_assistance_prep_v1/replacements/002/blind_packet.jsonl",
+        "packet_sha256": "25fc9abc4aa6f22f25fab3c3b9d257a01d7ee8a7e7b70c6a9f61cb1ffd9a8143",
+        "rows": 41,
+        "gpu": {
+          "index": "0",
+          "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+          "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 4, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 4, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+        },
+        "packages": {
+          "rtmlib": "0.0.16",
+          "onnxruntime": "1.23.2",
+          "opencv-python": "4.12.0.88",
+          "opencv-contrib-python": "4.12.0.88",
+          "opencv-python-headless": "4.12.0.88",
+          "numpy": "2.2.6",
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "transformers": "5.6.0.dev0",
+          "Pillow": "12.2.0"
+        },
+        "grounding_manifest": {
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "files": [
+            {
+              "file": "config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+              "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+            },
+            {
+              "file": "preprocessor_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+              "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+            },
+            {
+              "file": "special_tokens_map.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+            },
+            {
+              "file": "tokenizer.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+              "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+            },
+            {
+              "file": "tokenizer_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+              "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+            },
+            {
+              "file": "vocab.txt",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+              "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+            },
+            {
+              "file": "added_tokens.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+              "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+            },
+            {
+              "file": "model.safetensors",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+              "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+            }
+          ]
+        },
+        "pose_manifest": {
+          "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+          "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+          "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+          "package": "rtmlib==0.0.16",
+          "input_size": [
+            192,
+            256
+          ]
+        },
+        "rules": {
+          "detector_threshold": 0.25,
+          "text_threshold": 0.25,
+          "person_nms": 0.7,
+          "max_pose_people": 8,
+          "joint_threshold": 0.5
+        },
+        "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+        "evidence_verified": false
+      }
+    },
+    {
+      "kind": "replacement_preannotation",
+      "path": "artifacts/runs/20261020T032455Z_pengxingchen-91_visual_prep_replacements_003",
+      "status": "complete",
+      "rows": 6,
+      "raw_sha256": "a2c75d23e666b7c63878887f5adbc229fb22fdf680e6f196ea236e5f0aa3109a",
+      "identity": {
+        "host": "pengxingchen-91",
+        "pid": 997347,
+        "created_utc": "2026-10-20T03:24:59Z",
+        "source_commit": "cd7346c1e7437944ed3cffb546f7adbf2dcdf6c2",
+        "script_sha256": "f9a0040edadadbd543d439179e19c3e450f1e677fad8fba3d75ebe9364cb8e7f",
+        "packet": "data/annotations/visual_assistance_prep_v1/replacements/003/blind_packet.jsonl",
+        "packet_sha256": "ca4fbf5af1ced8e7c4d96734e3af6b7939426446484076793899a29f5b4596af",
+        "rows": 6,
+        "gpu": {
+          "index": "0",
+          "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+          "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 11116, 26\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+        },
+        "packages": {
+          "rtmlib": "0.0.16",
+          "onnxruntime": "1.23.2",
+          "opencv-python": "4.12.0.88",
+          "opencv-contrib-python": "4.12.0.88",
+          "opencv-python-headless": "4.12.0.88",
+          "numpy": "2.2.6",
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "transformers": "5.6.0.dev0",
+          "Pillow": "12.2.0"
+        },
+        "grounding_manifest": {
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "files": [
+            {
+              "file": "config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+              "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+            },
+            {
+              "file": "preprocessor_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+              "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+            },
+            {
+              "file": "special_tokens_map.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+            },
+            {
+              "file": "tokenizer.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+              "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+            },
+            {
+              "file": "tokenizer_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+              "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+            },
+            {
+              "file": "vocab.txt",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+              "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+            },
+            {
+              "file": "added_tokens.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+              "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+            },
+            {
+              "file": "model.safetensors",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+              "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+            }
+          ]
+        },
+        "pose_manifest": {
+          "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+          "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+          "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+          "package": "rtmlib==0.0.16",
+          "input_size": [
+            192,
+            256
+          ]
+        },
+        "rules": {
+          "detector_threshold": 0.25,
+          "text_threshold": 0.25,
+          "person_nms": 0.7,
+          "max_pose_people": 8,
+          "joint_threshold": 0.5
+        },
+        "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+        "evidence_verified": false
+      }
+    },
+    {
+      "kind": "replacement_preannotation",
+      "path": "artifacts/runs/20261020T033241Z_pengxingchen-91_visual_prep_replacements_004",
+      "status": "complete",
+      "rows": 7,
+      "raw_sha256": "f1d94759b0e262dd79f84baff8e406611a205499cf1e9d84a6a32130794aca83",
+      "identity": {
+        "host": "pengxingchen-91",
+        "pid": 999409,
+        "created_utc": "2026-10-20T03:32:46Z",
+        "source_commit": "cd7346c1e7437944ed3cffb546f7adbf2dcdf6c2",
+        "script_sha256": "f9a0040edadadbd543d439179e19c3e450f1e677fad8fba3d75ebe9364cb8e7f",
+        "packet": "data/annotations/visual_assistance_prep_v1/replacements/004/blind_packet.jsonl",
+        "packet_sha256": "0febaf74222e849433bed944f19a4dcd82ec556e71e9612e2d82b9c53d0989af",
+        "rows": 7,
+        "gpu": {
+          "index": "0",
+          "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+          "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+        },
+        "packages": {
+          "rtmlib": "0.0.16",
+          "onnxruntime": "1.23.2",
+          "opencv-python": "4.12.0.88",
+          "opencv-contrib-python": "4.12.0.88",
+          "opencv-python-headless": "4.12.0.88",
+          "numpy": "2.2.6",
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "transformers": "5.6.0.dev0",
+          "Pillow": "12.2.0"
+        },
+        "grounding_manifest": {
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "files": [
+            {
+              "file": "config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+              "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+            },
+            {
+              "file": "preprocessor_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+              "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+            },
+            {
+              "file": "special_tokens_map.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+            },
+            {
+              "file": "tokenizer.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+              "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+            },
+            {
+              "file": "tokenizer_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+              "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+            },
+            {
+              "file": "vocab.txt",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+              "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+            },
+            {
+              "file": "added_tokens.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+              "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+            },
+            {
+              "file": "model.safetensors",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+              "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+            }
+          ]
+        },
+        "pose_manifest": {
+          "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+          "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+          "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+          "package": "rtmlib==0.0.16",
+          "input_size": [
+            192,
+            256
+          ]
+        },
+        "rules": {
+          "detector_threshold": 0.25,
+          "text_threshold": 0.25,
+          "person_nms": 0.7,
+          "max_pose_people": 8,
+          "joint_threshold": 0.5
+        },
+        "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+        "evidence_verified": false
+      }
+    },
+    {
+      "kind": "replacement_preannotation",
+      "path": "artifacts/runs/20261020T034213Z_pengxingchen-91_visual_prep_replacements_005",
+      "status": "complete",
+      "rows": 2,
+      "raw_sha256": "2f8d69bb7e2fe196df8f2bc314f27a7b6045d00a7eaaf2fb33cec9b163993b3a",
+      "identity": {
+        "host": "pengxingchen-91",
+        "pid": 1001423,
+        "created_utc": "2026-10-20T03:42:17Z",
+        "source_commit": "cd7346c1e7437944ed3cffb546f7adbf2dcdf6c2",
+        "script_sha256": "f9a0040edadadbd543d439179e19c3e450f1e677fad8fba3d75ebe9364cb8e7f",
+        "packet": "data/annotations/visual_assistance_prep_v1/replacements/005/blind_packet.jsonl",
+        "packet_sha256": "03eda79170c9e60b693d19a2d094c1d44f7e65cf6b598bb18c27126dba279ae2",
+        "rows": 2,
+        "gpu": {
+          "index": "0",
+          "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+          "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+        },
+        "packages": {
+          "rtmlib": "0.0.16",
+          "onnxruntime": "1.23.2",
+          "opencv-python": "4.12.0.88",
+          "opencv-contrib-python": "4.12.0.88",
+          "opencv-python-headless": "4.12.0.88",
+          "numpy": "2.2.6",
+          "torch": "2.5.1+cu121",
+          "torchvision": "0.20.1+cu121",
+          "transformers": "5.6.0.dev0",
+          "Pillow": "12.2.0"
+        },
+        "grounding_manifest": {
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "files": [
+            {
+              "file": "config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+              "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+            },
+            {
+              "file": "preprocessor_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+              "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+            },
+            {
+              "file": "special_tokens_map.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+              "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+            },
+            {
+              "file": "tokenizer.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+              "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+            },
+            {
+              "file": "tokenizer_config.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+              "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+            },
+            {
+              "file": "vocab.txt",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+              "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+            },
+            {
+              "file": "added_tokens.json",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+              "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+            },
+            {
+              "file": "model.safetensors",
+              "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+              "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+            }
+          ]
+        },
+        "pose_manifest": {
+          "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+          "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+          "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+          "package": "rtmlib==0.0.16",
+          "input_size": [
+            192,
+            256
+          ]
+        },
+        "rules": {
+          "detector_threshold": 0.25,
+          "text_threshold": 0.25,
+          "person_nms": 0.7,
+          "max_pose_people": 8,
+          "joint_threshold": 0.5
+        },
+        "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+        "evidence_verified": false
+      }
+    }
+  ],
+  "resource_map": "artifacts/visual_assistance_prep_v1/resource_map.json",
+  "automatic_view_executions": [
+    {
+      "host": "pengxingchen-91",
+      "pid": 994435,
+      "source_commit": "fc122148a283b1a111ae51b93caede4dad96dbdd",
+      "module_sha256": "4bc526f975423ec96d06cafe8aba23694419841afaee38e7cb0ac8f6d64cdd82",
+      "started_utc": "2026-10-20T02:54:52Z",
+      "backend": "CPU unchanged v3",
+      "input_policy": "Original blind English question and image pixels only; no reviewed fields, IDs or labels passed to locator",
+      "evidence_verified": false,
+      "gpu_before_cpu_load": "Tue Oct 20 10:54:52 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 590.48.01              Driver Version: 590.48.01      CUDA Version: 13.1     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 3090        On  |   00000000:18:00.0 Off |                  N/A |\n| 30%   36C    P8             19W /  350W |       1MiB /  24576MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA GeForce RTX 3090        On  |   00000000:3B:00.0 Off |                  N/A |\n| 30%   35C    P8             15W /  350W |       1MiB /  24576MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   2  NVIDIA GeForce RTX 3090        On  |   00000000:86:00.0 Off |                  N/A |\n| 30%   35C    P8             15W /  350W |       1MiB /  24576MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   3  NVIDIA GeForce RTX 3090        On  |   00000000:AF:00.0 Off |                  N/A |\n| 30%   36C    P8             20W /  350W |       1MiB /  24576MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n"
+    },
+    {
+      "host": "pengxingchen-91",
+      "pid": 1001821,
+      "source_commit": "cd7346c1e7437944ed3cffb546f7adbf2dcdf6c2",
+      "module_sha256": "4bc526f975423ec96d06cafe8aba23694419841afaee38e7cb0ac8f6d64cdd82",
+      "started_utc": "2026-10-20T03:47:03Z",
+      "backend": "CPU unchanged v3",
+      "input_policy": "Original blind English question and image pixels only; no reviewed fields, IDs or labels passed to locator",
+      "evidence_verified": false,
+      "gpu_before_cpu_load": "Tue Oct 20 11:47:03 2026       \n+-----------------------------------------------------------------------------------------+\n| NVIDIA-SMI 590.48.01              Driver Version: 590.48.01      CUDA Version: 13.1     |\n+-----------------------------------------+------------------------+----------------------+\n| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n|                                         |                        |               MIG M. |\n|=========================================+========================+======================|\n|   0  NVIDIA GeForce RTX 3090        On  |   00000000:18:00.0 Off |                  N/A |\n| 30%   34C    P8             19W /  350W |       1MiB /  24576MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   1  NVIDIA GeForce RTX 3090        On  |   00000000:3B:00.0 Off |                  N/A |\n| 30%   35C    P8             16W /  350W |       1MiB /  24576MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   2  NVIDIA GeForce RTX 3090        On  |   00000000:86:00.0 Off |                  N/A |\n| 30%   35C    P8             15W /  350W |       1MiB /  24576MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n|   3  NVIDIA GeForce RTX 3090        On  |   00000000:AF:00.0 Off |                  N/A |\n| 30%   36C    P8             20W /  350W |       1MiB /  24576MiB |      0%      Default |\n|                                         |                        |                  N/A |\n+-----------------------------------------+------------------------+----------------------+\n\n+-----------------------------------------------------------------------------------------+\n| Processes:                                                                              |\n|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n|        ID   ID                                                               Usage      |\n|=========================================================================================|\n|  No running processes found                                                             |\n+-----------------------------------------------------------------------------------------+\n"
+    }
+  ],
+  "evidence_verified": false
+}

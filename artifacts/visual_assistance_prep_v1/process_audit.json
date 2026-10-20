@@ -1,0 +1,80 @@
+{
+  "checked_utc": "2026-10-20T03:59:48.369556+00:00",
+  "host": "pengxingchen-91",
+  "mount": "//172.20.137.85/pengxingchen",
+  "branch": "research/visual-assistance-prep-20261019",
+  "source_snapshot": "cd7346c plus final committed task changes; inference source identities remain in run_index",
+  "recorded_process_checks": [
+    {
+      "pid": 892581,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    },
+    {
+      "pid": 893472,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    },
+    {
+      "pid": 895229,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    },
+    {
+      "pid": 994043,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    },
+    {
+      "pid": 995651,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    },
+    {
+      "pid": 997347,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    },
+    {
+      "pid": 999409,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    },
+    {
+      "pid": 1001423,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    },
+    {
+      "pid": 994435,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    },
+    {
+      "pid": 1001821,
+      "recorded_host": "pengxingchen-91",
+      "current_cmdline": null
+    }
+  ],
+  "active_task_compute": [],
+  "gpu_query_returncode": 0,
+  "gpu_compute_processes": "",
+  "review_service": {
+    "host": "pengxingchen-91",
+    "pid": 1002502,
+    "command": [
+      "/opt/conda/envs/spatialframe/bin/python",
+      "-m",
+      "http.server",
+      "8776",
+      "--bind",
+      "127.0.0.1",
+      "--directory",
+      "/root/nas/spatialframe_tasks/visual-assistance-prep"
+    ],
+    "url": "http://127.0.0.1:8776/artifacts/visual_assistance_prep_v1/review.html",
+    "started_utc": "2026-10-20T03:58:19.980034+00:00",
+    "purpose": "Read-only review page; no compute or GPU waiter"
+  },
+  "notes": "Read-only page service retained; no task inference/training/GPU waiter remains. No process was killed."
+}

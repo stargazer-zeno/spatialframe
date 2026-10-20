@@ -39,6 +39,32 @@ class VisualAssistanceTests(unittest.TestCase):
         r=self.record();r['is_gold']=True
         with self.assertRaises(ValueError):geometry(r)
 
+    def test_component_failures_remain_distinct(self):
+        from unittest.mock import patch
+        from mirrorframe.visual_assistance import DenseLocator
+        from mirrorframe.query_repair_v3 import AutomaticLocatorV3
+        obj=object.__new__(DenseLocator);original=lambda *a,**k:None;obj.pose=original
+        for query,calls,expected in [('unavailable',[],'query_unavailable'),('ok',[],'detection_failed'),('ok',[{'tool':'pose_anchors'}],'pose_missing')]:
+            raw=dict(status='unavailable',query_trace={'status':query},calls=calls,is_gold=False)
+            with patch.object(AutomaticLocatorV3,'__call__',return_value=raw):
+                result=obj(Image.new('RGB',(40,40)),'single question')
+            self.assertEqual(result['failure_kind'],expected)
+            self.assertEqual(result['dense_points'],[])
+            self.assertIs(obj.pose,original)
+        with patch.object(AutomaticLocatorV3,'__call__',side_effect=RuntimeError('backend failed')):
+            with self.assertRaises(RuntimeError):obj(Image.new('RGB',(40,40)),'single question')
+        self.assertIs(obj.pose,original)
+
+    def test_render_failure_records_real_fallback(self):
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            im=Image.new('RGB',(40,40),'purple');out=Path(d)/'fallback.png'
+            with patch('mirrorframe.visual_assistance.ImageDraw.Draw',side_effect=OSError('synthetic draw failure')):
+                result=render(im,self.record(),'V4',out)
+            self.assertEqual(result['failure_kind'],'render_failed')
+            self.assertTrue(result['fallback']);self.assertEqual(result['point_positions'],[])
+            with Image.open(out) as loaded:self.assertEqual(loaded.tobytes(),im.tobytes())
+
     def test_queue_does_not_cross_split_or_use_answers(self):
         pool=[dict(sample_id=str(i),source_group=str(i),sha256=str(i),part='human_upper_limb',split='train' if i<4 else 'val') for i in range(8)]
         accepted=[dict(pair_id='0',source_group='0',sha256='0')]

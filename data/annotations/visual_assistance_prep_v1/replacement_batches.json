@@ -112,7 +112,7 @@
     }
   },
   {
-    "status": "prepared",
+    "status": "preannotated",
     "ordinal_start": 574,
     "rows": 41,
     "packet": "data/annotations/visual_assistance_prep_v1/replacements/002/blind_packet.jsonl",
@@ -127,6 +127,430 @@
     },
     "evidence_verified": false,
     "packet_sha256": "25fc9abc4aa6f22f25fab3c3b9d257a01d7ee8a7e7b70c6a9f61cb1ffd9a8143",
-    "selection_sha256": "66a99b6bdab9f64008c01db7c2407648544f4515f62138e884662c5b8ab209e4"
+    "selection_sha256": "66a99b6bdab9f64008c01db7c2407648544f4515f62138e884662c5b8ab209e4",
+    "run": "artifacts/runs/20261020T031734Z_pengxingchen-91_visual_prep_replacements_002",
+    "raw": "data/annotations/visual_assistance_prep_v1/replacements/002/preannotation_predictions.jsonl",
+    "raw_sha256": "c6715b03e7e6c1e1ad3b27d5dd9d25b62e3bd4ca45b0d2f1956626c641893dfb",
+    "identity": {
+      "host": "pengxingchen-91",
+      "pid": 995651,
+      "created_utc": "2026-10-20T03:17:38Z",
+      "source_commit": "cd7346c1e7437944ed3cffb546f7adbf2dcdf6c2",
+      "script_sha256": "f9a0040edadadbd543d439179e19c3e450f1e677fad8fba3d75ebe9364cb8e7f",
+      "packet": "data/annotations/visual_assistance_prep_v1/replacements/002/blind_packet.jsonl",
+      "packet_sha256": "25fc9abc4aa6f22f25fab3c3b9d257a01d7ee8a7e7b70c6a9f61cb1ffd9a8143",
+      "rows": 41,
+      "gpu": {
+        "index": "0",
+        "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 4, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 4, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+      },
+      "packages": {
+        "rtmlib": "0.0.16",
+        "onnxruntime": "1.23.2",
+        "opencv-python": "4.12.0.88",
+        "opencv-contrib-python": "4.12.0.88",
+        "opencv-python-headless": "4.12.0.88",
+        "numpy": "2.2.6",
+        "torch": "2.5.1+cu121",
+        "torchvision": "0.20.1+cu121",
+        "transformers": "5.6.0.dev0",
+        "Pillow": "12.2.0"
+      },
+      "grounding_manifest": {
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "files": [
+          {
+            "file": "config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+            "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+          },
+          {
+            "file": "preprocessor_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+            "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+          },
+          {
+            "file": "special_tokens_map.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+          },
+          {
+            "file": "tokenizer.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+            "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+          },
+          {
+            "file": "tokenizer_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+            "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+          },
+          {
+            "file": "vocab.txt",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          },
+          {
+            "file": "added_tokens.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+            "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+          },
+          {
+            "file": "model.safetensors",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+            "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+          }
+        ]
+      },
+      "pose_manifest": {
+        "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+        "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+        "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+        "package": "rtmlib==0.0.16",
+        "input_size": [
+          192,
+          256
+        ]
+      },
+      "rules": {
+        "detector_threshold": 0.25,
+        "text_threshold": 0.25,
+        "person_nms": 0.7,
+        "max_pose_people": 8,
+        "joint_threshold": 0.5
+      },
+      "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+      "evidence_verified": false
+    }
+  },
+  {
+    "status": "preannotated",
+    "ordinal_start": 615,
+    "rows": 6,
+    "packet": "data/annotations/visual_assistance_prep_v1/replacements/003/blind_packet.jsonl",
+    "selection": "data/annotations/visual_assistance_prep_v1/replacements/003/selection.jsonl",
+    "summary_sha256": "f07314d7788f586c9a680bb66d13705d8be5681e94b83a1779788fe16bfbfaca",
+    "queue_sha256": "ad78fae2b7a39cf23564be71366e0fd48bb33afcd11c953d0005c7df8cd6b05c",
+    "strata": {
+      "train/human_upper_limb": 1,
+      "train/human_lower_limb": 4,
+      "internal_eval/human_upper_limb": 1
+    },
+    "evidence_verified": false,
+    "packet_sha256": "ca4fbf5af1ced8e7c4d96734e3af6b7939426446484076793899a29f5b4596af",
+    "selection_sha256": "d1578901596d9c6a7611feee22158befaeeaa3cdc06a3fc19fccf97ad1ae8400",
+    "run": "artifacts/runs/20261020T032455Z_pengxingchen-91_visual_prep_replacements_003",
+    "raw": "data/annotations/visual_assistance_prep_v1/replacements/003/preannotation_predictions.jsonl",
+    "raw_sha256": "a2c75d23e666b7c63878887f5adbc229fb22fdf680e6f196ea236e5f0aa3109a",
+    "identity": {
+      "host": "pengxingchen-91",
+      "pid": 997347,
+      "created_utc": "2026-10-20T03:24:59Z",
+      "source_commit": "cd7346c1e7437944ed3cffb546f7adbf2dcdf6c2",
+      "script_sha256": "f9a0040edadadbd543d439179e19c3e450f1e677fad8fba3d75ebe9364cb8e7f",
+      "packet": "data/annotations/visual_assistance_prep_v1/replacements/003/blind_packet.jsonl",
+      "packet_sha256": "ca4fbf5af1ced8e7c4d96734e3af6b7939426446484076793899a29f5b4596af",
+      "rows": 6,
+      "gpu": {
+        "index": "0",
+        "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 11116, 26\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+      },
+      "packages": {
+        "rtmlib": "0.0.16",
+        "onnxruntime": "1.23.2",
+        "opencv-python": "4.12.0.88",
+        "opencv-contrib-python": "4.12.0.88",
+        "opencv-python-headless": "4.12.0.88",
+        "numpy": "2.2.6",
+        "torch": "2.5.1+cu121",
+        "torchvision": "0.20.1+cu121",
+        "transformers": "5.6.0.dev0",
+        "Pillow": "12.2.0"
+      },
+      "grounding_manifest": {
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "files": [
+          {
+            "file": "config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+            "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+          },
+          {
+            "file": "preprocessor_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+            "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+          },
+          {
+            "file": "special_tokens_map.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+          },
+          {
+            "file": "tokenizer.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+            "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+          },
+          {
+            "file": "tokenizer_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+            "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+          },
+          {
+            "file": "vocab.txt",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          },
+          {
+            "file": "added_tokens.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+            "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+          },
+          {
+            "file": "model.safetensors",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+            "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+          }
+        ]
+      },
+      "pose_manifest": {
+        "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+        "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+        "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+        "package": "rtmlib==0.0.16",
+        "input_size": [
+          192,
+          256
+        ]
+      },
+      "rules": {
+        "detector_threshold": 0.25,
+        "text_threshold": 0.25,
+        "person_nms": 0.7,
+        "max_pose_people": 8,
+        "joint_threshold": 0.5
+      },
+      "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+      "evidence_verified": false
+    }
+  },
+  {
+    "status": "preannotated",
+    "ordinal_start": 621,
+    "rows": 7,
+    "packet": "data/annotations/visual_assistance_prep_v1/replacements/004/blind_packet.jsonl",
+    "selection": "data/annotations/visual_assistance_prep_v1/replacements/004/selection.jsonl",
+    "summary_sha256": "5a6c88b69b44dcb0b13fa9e07b83760a3a80c55782a7e2424632faf3ccb2c5e3",
+    "queue_sha256": "ad78fae2b7a39cf23564be71366e0fd48bb33afcd11c953d0005c7df8cd6b05c",
+    "strata": {
+      "train/human_upper_limb": 3,
+      "train/human_lower_limb": 4
+    },
+    "evidence_verified": false,
+    "packet_sha256": "0febaf74222e849433bed944f19a4dcd82ec556e71e9612e2d82b9c53d0989af",
+    "selection_sha256": "08aa7b32bc9a09cf4aaf7851ed5b07c21c8460c53fefa5c191ef69df33a3f96b",
+    "run": "artifacts/runs/20261020T033241Z_pengxingchen-91_visual_prep_replacements_004",
+    "raw": "data/annotations/visual_assistance_prep_v1/replacements/004/preannotation_predictions.jsonl",
+    "raw_sha256": "f1d94759b0e262dd79f84baff8e406611a205499cf1e9d84a6a32130794aca83",
+    "identity": {
+      "host": "pengxingchen-91",
+      "pid": 999409,
+      "created_utc": "2026-10-20T03:32:46Z",
+      "source_commit": "cd7346c1e7437944ed3cffb546f7adbf2dcdf6c2",
+      "script_sha256": "f9a0040edadadbd543d439179e19c3e450f1e677fad8fba3d75ebe9364cb8e7f",
+      "packet": "data/annotations/visual_assistance_prep_v1/replacements/004/blind_packet.jsonl",
+      "packet_sha256": "0febaf74222e849433bed944f19a4dcd82ec556e71e9612e2d82b9c53d0989af",
+      "rows": 7,
+      "gpu": {
+        "index": "0",
+        "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+      },
+      "packages": {
+        "rtmlib": "0.0.16",
+        "onnxruntime": "1.23.2",
+        "opencv-python": "4.12.0.88",
+        "opencv-contrib-python": "4.12.0.88",
+        "opencv-python-headless": "4.12.0.88",
+        "numpy": "2.2.6",
+        "torch": "2.5.1+cu121",
+        "torchvision": "0.20.1+cu121",
+        "transformers": "5.6.0.dev0",
+        "Pillow": "12.2.0"
+      },
+      "grounding_manifest": {
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "files": [
+          {
+            "file": "config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+            "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+          },
+          {
+            "file": "preprocessor_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+            "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+          },
+          {
+            "file": "special_tokens_map.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+          },
+          {
+            "file": "tokenizer.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+            "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+          },
+          {
+            "file": "tokenizer_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+            "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+          },
+          {
+            "file": "vocab.txt",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          },
+          {
+            "file": "added_tokens.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+            "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+          },
+          {
+            "file": "model.safetensors",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+            "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+          }
+        ]
+      },
+      "pose_manifest": {
+        "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+        "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+        "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+        "package": "rtmlib==0.0.16",
+        "input_size": [
+          192,
+          256
+        ]
+      },
+      "rules": {
+        "detector_threshold": 0.25,
+        "text_threshold": 0.25,
+        "person_nms": 0.7,
+        "max_pose_people": 8,
+        "joint_threshold": 0.5
+      },
+      "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+      "evidence_verified": false
+    }
+  },
+  {
+    "status": "preannotated",
+    "ordinal_start": 628,
+    "rows": 2,
+    "packet": "data/annotations/visual_assistance_prep_v1/replacements/005/blind_packet.jsonl",
+    "selection": "data/annotations/visual_assistance_prep_v1/replacements/005/selection.jsonl",
+    "summary_sha256": "3be3b257e81e68672dd8ebaacf60c3484f4201fd062b79bd44c765d4348c5f1e",
+    "queue_sha256": "ad78fae2b7a39cf23564be71366e0fd48bb33afcd11c953d0005c7df8cd6b05c",
+    "strata": {
+      "train/human_upper_limb": 2
+    },
+    "evidence_verified": false,
+    "packet_sha256": "03eda79170c9e60b693d19a2d094c1d44f7e65cf6b598bb18c27126dba279ae2",
+    "selection_sha256": "25b37a80094fd62008d81ba48a013c5b92798b8150352b171fc4b903a97efa24",
+    "run": "artifacts/runs/20261020T034213Z_pengxingchen-91_visual_prep_replacements_005",
+    "raw": "data/annotations/visual_assistance_prep_v1/replacements/005/preannotation_predictions.jsonl",
+    "raw_sha256": "2f8d69bb7e2fe196df8f2bc314f27a7b6045d00a7eaaf2fb33cec9b163993b3a",
+    "identity": {
+      "host": "pengxingchen-91",
+      "pid": 1001423,
+      "created_utc": "2026-10-20T03:42:17Z",
+      "source_commit": "cd7346c1e7437944ed3cffb546f7adbf2dcdf6c2",
+      "script_sha256": "f9a0040edadadbd543d439179e19c3e450f1e677fad8fba3d75ebe9364cb8e7f",
+      "packet": "data/annotations/visual_assistance_prep_v1/replacements/005/blind_packet.jsonl",
+      "packet_sha256": "03eda79170c9e60b693d19a2d094c1d44f7e65cf6b598bb18c27126dba279ae2",
+      "rows": 2,
+      "gpu": {
+        "index": "0",
+        "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+      },
+      "packages": {
+        "rtmlib": "0.0.16",
+        "onnxruntime": "1.23.2",
+        "opencv-python": "4.12.0.88",
+        "opencv-contrib-python": "4.12.0.88",
+        "opencv-python-headless": "4.12.0.88",
+        "numpy": "2.2.6",
+        "torch": "2.5.1+cu121",
+        "torchvision": "0.20.1+cu121",
+        "transformers": "5.6.0.dev0",
+        "Pillow": "12.2.0"
+      },
+      "grounding_manifest": {
+        "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+        "files": [
+          {
+            "file": "config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/config.json",
+            "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a"
+          },
+          {
+            "file": "preprocessor_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/preprocessor_config.json",
+            "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60"
+          },
+          {
+            "file": "special_tokens_map.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/special_tokens_map.json",
+            "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+          },
+          {
+            "file": "tokenizer.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer.json",
+            "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+          },
+          {
+            "file": "tokenizer_config.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/tokenizer_config.json",
+            "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56"
+          },
+          {
+            "file": "vocab.txt",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/vocab.txt",
+            "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+          },
+          {
+            "file": "added_tokens.json",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/added_tokens.json",
+            "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2"
+          },
+          {
+            "file": "model.safetensors",
+            "url": "https://huggingface.co/IDEA-Research/grounding-dino-tiny/resolve/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors",
+            "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3"
+          }
+        ]
+      },
+      "pose_manifest": {
+        "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+        "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+        "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+        "package": "rtmlib==0.0.16",
+        "input_size": [
+          192,
+          256
+        ]
+      },
+      "rules": {
+        "detector_threshold": 0.25,
+        "text_threshold": 0.25,
+        "person_nms": 0.7,
+        "max_pose_people": 8,
+        "joint_threshold": 0.5
+      },
+      "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+      "evidence_verified": false
+    }
   }
 ]

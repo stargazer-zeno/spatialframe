@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-assistance-prep/scripts/check_visual_prep_delivery.py", line 123, in <module>
+    if __name__=='__main__':main()
+  File "/root/nas/spatialframe_tasks/visual-assistance-prep/scripts/check_visual_prep_delivery.py", line 101, in main
+    check(o[0]<=cx<=o[2] and o[1]<=cy<=o[3],'target center outside owner '+str(d['index']))
+  File "/root/nas/spatialframe_tasks/visual-assistance-prep/scripts/check_visual_prep_delivery.py", line 24, in check
+    if not condition:raise ValueError(message)
+ValueError: target center outside owner 576
+ERROR conda.cli.main_run:execute(127): `conda run python scripts/check_visual_prep_delivery.py` failed. (See above for error)
