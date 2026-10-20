@@ -8,6 +8,9 @@
 
 已冻结visual_questions_v2：1770正式中文题，旧train640、新train640、calibration106、old_dev200、new_eval184；新增接收0。输入、答案监督、审核几何和英文来源分离；完整解析结果/图像/后端身份缓存，同图不同实际问题保留逐题版本。相关3项测试通过。固定新train10源图/20题（每肢前4＋前2查询拒绝）已冻结，接下来真实工具smoke、实际查看、必要回答smoke，再全量工具缓存；回执与训练配置尚未完成。现有629预标注和旧raw不改。此处为源码冻结快照，运行身份随后记录于artifacts/visual_questions_v2及任务run。
 
+- **正式题smoke已验收（阶段仍进行中）：** 工具源码2eb5610，run `20261020T073033Z_pengxingchen-91_formal_question_tools_smoke_55019f98`，10次定位/20题、18组件调用，12题ok/8查询失败；70实际表示核验通过，固定10图全部实际查看，记录目标误选/多人混合风险，不改规则。回答源码a9cb373，run `20261020T073615Z_pengxingchen-91_formal_question_model_20784843`，120记录完成，0格式失败、0自主/20指定调用（12ok/8失败）；GPU0 UUID保持，进程结束后不驻留。新raw SHA 9b3f7411cd75acb76ce7ea7c7673900ec8ef5d2eeb9fb305d2a925f42eb04d39。六组协议已冻结，140真实mask/56meta LoRA目标通过，未加载基础权重或训练；相关10项测试通过，最终全套/浏览器/全量工具尚待。
+- **下一步：** 从当前源码启动全量固定CPU工具缓存（训练优先，后校准/评价工具，无回答预测），复用已证同身份旧dense10次和新smoke缓存；完善回执页面浏览器核验、六组样本构造、最终审计/报告/全套测试。阶段未完成；最新运行身份随artifacts/visual_questions_v2记录。
+
 ## 当前交接摘要：准备阶段已复核，下一步接通正式问题与真实观察（2026-10-20）
 
 - **复核结论：** 部分完成，继续第一阶段主线，暂不启动六组训练。[独立复核与执行计划](visual_assistance_prep_v1_review.md)，紧凑检查见`artifacts/visual_assistance_prep_v1_parent_review/audit.json`。本轮仅只读记录/代码审查和CPU解析检查，无检测器、回答模型、训练或新下载。

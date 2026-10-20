@@ -142,14 +142,15 @@ def prepare():
     print('Frozen formal questions:', counts, 'smoke sources:', len(smoke), flush=True)
 
 
-def load():
-    p = json.loads((ROOT/'manifest.json').read_text())
+def load(root=ROOT):
+    root = Path(root)
+    p = json.loads((root/'manifest.json').read_text())
     for name, expected in p['artifacts'].items():
-        if sha256(ROOT/name) != expected:
+        if sha256(root/name) != expected:
             raise ValueError('changed frozen artifact '+name)
     if p['backend'] != backend_identity():
         raise ValueError('backend changed; new version required')
-    rows = read_jsonl(ROOT/'inputs.jsonl')
+    rows = read_jsonl(root/'inputs.jsonl')
     validate(rows)
     return p, rows
 

@@ -54,21 +54,29 @@ def old_cache(rows, backend):
     return result
 
 
-def run(scope):
-    protocol, rows = load()
+def run(scope, questions=ROOT):
+    questions=Path(questions)
+    art=ART if questions==ROOT else ART/'revisions'/questions.name
+    protocol, rows = load(questions)
     if scope == 'smoke':
         rows = [r for r in rows if r['pair_id'] in protocol['smoke_pair_ids']]
-    elif not (ART/'smoke_visual_review.json').exists():
-        raise ValueError('fixed smoke must be actually inspected before full cache')
+    else:
+        if not (ART/'smoke_visual_review.json').exists() or json.loads((ART/'smoke_audit.json').read_text())['status']!='passed':
+            raise ValueError('fixed smoke must be inspected and audited before full cache')
+        answer_state=json.loads((ART/'smoke_model_execution.json').read_text())['status']
+        if answer_state!='blocked_no_free_gpu' and json.loads((ART/'smoke_model_audit.json').read_text())['status']!='passed':
+            raise ValueError('model smoke audit missing')
+        order={s:i for i,s in enumerate(('old_train','new_train','calibration','old_dev','new_eval'))}
+        rows=sorted(rows,key=lambda r:order[r['split']])
     out = Path('artifacts/runs')/run_id('formal_question_tools_'+scope)
     out.mkdir(parents=True)
     identity = dict(path=str(out), host=socket.gethostname(), pid=os.getpid(),
         source_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
-        module_sha256=sha256(__file__), protocol_sha256=sha256(ROOT/'manifest.json'),
+        module_sha256=sha256(__file__), protocol_sha256=sha256(questions/'manifest.json'),
         started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), scope=scope)
     (out/'source.py').write_bytes(Path(__file__).read_bytes())
     write_json(out/'identity.json', identity)
-    index = ART/(scope+'_tools_execution.json')
+    index = art/(scope+'_tools_execution.json')
     write_json(index, dict(identity, status='running'))
     reused = old_cache(rows, protocol['backend'])
     locator = None
@@ -116,7 +124,7 @@ def run(scope):
             write_json(out/'status.json', dict(status='running', completed=number, total=len(rows)))
             print(number, len(rows), row['split'], saved['tool']['status'], saved['tool']['failure_kind'], flush=True)
         write_jsonl(out/'question_views.jsonl', mapped)
-        write_jsonl(ART/(scope+'_question_views.jsonl'), mapped)
+        write_jsonl(art/(scope+'_question_views.jsonl'), mapped)
         final = dict(identity, status='complete', questions=len(rows),
                      unique_executions=len({r['execution_key'] for r in mapped}),
                      newly_materialized=new_executions, records_sha256=sha256(out/'question_views.jsonl'))
@@ -131,4 +139,5 @@ def run(scope):
 if __name__ == '__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('scope', choices=['smoke','all'])
-    run(p.parse_args().scope)
+    p.add_argument('--questions',default=str(ROOT))
+    a=p.parse_args();run(a.scope,a.questions)

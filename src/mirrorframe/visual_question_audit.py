@@ -81,6 +81,60 @@ def audit(scope):
     return result
 
 
+def model_audit():
+    from .input_variants import parse
+    from .trajectory_dialogue import parse_action, first_turn
+    protocol,inputs=load()
+    inputs={r['question_id']:r for r in inputs if r['pair_id'] in protocol['smoke_pair_ids']}
+    records=read_jsonl(ART/'smoke_raw.jsonl')
+    identity=json.loads((ART/'smoke_model_execution.json').read_text())
+    assert identity['status']=='complete' and len(records)==120
+    assert sha256(ART/'smoke_raw.jsonl')==identity['raw_sha256']
+    cached={r['question_id']:r for r in read_jsonl(ART/'smoke_question_views.jsonl')}
+    seen=set();counts=Counter();cost=Counter()
+    for r in records:
+        q=inputs[r['question_id']];key=(r['question_id'],r['mode'])
+        assert key not in seen;seen.add(key)
+        assert q['split']=='new_train' and r['question_version']==q['question_version']
+        assert sum(t['raw']['generated_tokens'] for t in r['turns'])<=256
+        answer=None;reason=None
+        for t in r['turns']:
+            assert all(h['role']=='user' for h in t['history'])
+            images=[c['image'] for h in t['history'] for c in h['content'] if c['type']=='image']
+            texts=[c['text'] for h in t['history'] for c in h['content'] if c['type']=='text']
+            assert len(images)==1 and q['question'] in texts[0]
+            assert [sha256(p) for p in images]==t['image_sha256']
+            if t['kind']=='decision':
+                assert t['history']==[first_turn(q['image'],q['question'])]
+                action,reason=parse_action(t['raw']['text'])
+                answer=action.get('semantic_answer') if action else None
+            else:
+                view=r['actual_tool']['view'] if t['kind']=='tool_answer' else cached[q['question_id']]['views'][r['mode']]
+                coords=view['coordinates']
+                assert images==[view['image']] and t['image_sha256']==[view['image_sha256']]
+                assert texts[0]==answer_prompt(q['question'],coords)
+                answer,reason=parse(t['raw']['text'],'C0')
+            for k in ('input_tokens','generated_tokens','visual_tokens','elapsed_seconds','generation_seconds'):
+                assert t['raw'][k]>=0;cost[k]+=t['raw'][k]
+        assert answer==r['semantic_answer'] and reason==r['parse_error']
+        counts['format_errors']+=int(reason is not None)
+        counts['records:'+r['mode']]+=1
+        counts['autonomous_calls' if r['mode']=='DYNAMIC' else 'specified_calls']+=r['actual_on_demand_invocations']
+        if r['actual_tool'] is not None:
+            a=r['actual_tool'];tool=a['tool']
+            assert tool['query_trace']==adapt(q['question'])
+            assert tool['tool_calls']==len(tool['calls'])
+            assert sha256(a['view']['image'])==a['view']['image_sha256']
+            counts['live_status:'+tool['status']]+=1
+            counts['live_component_calls']+=tool['tool_calls']
+            cost['live_dispatch_seconds']+=a['dispatch_seconds']
+    result=dict(status='passed',counts=dict(counts),cost=dict(cost),
+        raw_sha256=identity['raw_sha256'],scope='Fixed new-train engineering smoke, no accuracy scoring',
+        evidence_verified=False)
+    write_json(ART/'smoke_model_audit.json',result);print(json.dumps(result,indent=2))
+    return result
+
+
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('scope',choices=['smoke','all'])
-    audit(p.parse_args().scope)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('scope',choices=['smoke','all','model'])
+    a=p.parse_args();model_audit() if a.scope=='model' else audit(a.scope)
