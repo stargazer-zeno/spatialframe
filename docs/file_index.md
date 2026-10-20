@@ -353,3 +353,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_visual_prep_review.py`：活动合成测试；检验缺参考点不冒充有效题对、复核图身份、人工状态防伪及替补顺序/耗尽规则。
 - `data/annotations/visual_assistance_prep_v1/assistant_geometry_review.jsonl`：助手实际逐点复核记录；显式框点修正、缺失、身份和排除理由，绑定原复核图/初查哈希；人工为空且未接收。
 - `data/annotations/visual_assistance_prep_v1/replacements/`：visual_prep_batches生成的版本化替补盲包、选择与真实预标注副本；preparation.json和replacement_batches.json绑定输入/run/哈希，活动生成数据。
+
+- `scripts/annotation/review_visual_replacements.py`：活动替补核查图CLI；--batch读取冻结盲包/真实预测，输出编号原图与最大人物候选对照图，候选不等于主体确认。
+- `scripts/annotation/record_visual_replacement_review.py`：活动显式复核记录CLI；stdin接收逐例视觉判断、保留点和手工坐标，追加带证据哈希的助手记录，不推断或生成审核判断。
+- `src/mirrorframe/visual_prep_views.py`：活动question-only工具缓存CLI；原图与原始问题→真实v3状态/七表示和执行身份，既有缓存按SHA复用，未使用监督标签。
+- `artifacts/tool_views/visual_assistance_prep_v1/replacements/`：替补原图/候选姿态JPEG，review_visual_replacements生成，NAS保存，已绑定复核哈希的图不覆盖。
+- `artifacts/tool_views/visual_assistance_prep_v1/automatic/`：visual_prep_views生成的实际七表示PNG，按candidate_views.jsonl索引和SHA保存NAS，失败原图回退不充当可用工具。
+- `artifacts/visual_assistance_prep_v1/`补充：candidate_views.jsonl、candidate_views_execution.json及launch日志保存自动视图输入/输出/状态/身份；replacement日志对应原始预标注run。

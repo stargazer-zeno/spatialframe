@@ -69,8 +69,14 @@ def finalize_geometry(item, decision):
 
 
 def compile_pending():
-    from .visual_prep_batches import combined
+    from .visual_prep_batches import combined,batches
     rows,selected,predictions=combined()
+    raw_sources=[dict(file=str(ART/'preannotation_predictions.jsonl'),sha256=sha256(ART/'preannotation_predictions.jsonl'))]
+    raw_files={r['sample_id']:raw_sources[0]['file'] for r in read_jsonl(ROOT/'blind_packet.jsonl')}
+    for batch in batches():
+        if batch['status']=='preannotated':
+            raw_sources.append(dict(file=batch['raw'],sha256=batch['raw_sha256']))
+            raw_files.update({r['sample_id']:batch['raw'] for r in read_jsonl(batch['packet'])})
     selection={r['sample_id']:r for r in selected};raw={r['sample_id']:r for r in predictions}
     decisions=read_jsonl(ROOT/'assistant_review.jsonl');reviews={r['sample_id']:r for r in decisions}
     if len(reviews)!=len(decisions):raise ValueError('duplicate assistant decisions')
@@ -86,7 +92,7 @@ def compile_pending():
     for i,r in enumerate(rows,1):
         sid=r['sample_id'];d=reviews.get(sid);p=raw[sid]
         item=dict(r,part=selection[sid]['part'],source_group=selection[sid]['source_group'],destination=selection[sid]['destination'],
-            automatic_prediction_ref=dict(file=str(ART/'preannotation_predictions.jsonl'),sample_id=sid),
+            automatic_prediction_ref=dict(file=raw_files[sid],sample_id=sid),
             assistant_review=d,human_review=None,group_approval=None,accepted=False,evidence_verified=False,
             spotcheck=checks[sid],review_status='not_reviewed',geometry_status='not_reviewed',reviewed_geometry=None)
         if d:
@@ -137,7 +143,7 @@ def compile_pending():
         excluded=sum(r['geometry_status']=='excluded' for r in packet),
         geometry_review_sha256=sha256(geometry_path) if geometry_path.exists() else None,
         human_reviewed=0,formally_accepted=0,evidence_verified=False,
-        review_sha256=sha256(ROOT/'assistant_review.jsonl'),raw_sha256=sha256(ART/'preannotation_predictions.jsonl'))
+        review_sha256=sha256(ROOT/'assistant_review.jsonl'),raw_sources=raw_sources)
     write_json(ROOT/'review_summary.json',summary)
     build_page(packet,summary)
     print(json.dumps(summary,ensure_ascii=False,indent=2))
