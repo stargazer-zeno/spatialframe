@@ -1,0 +1,67 @@
+{
+  "version": "visual_questions_v2",
+  "status": "pending_new_acceptance",
+  "counts": {
+    "old_train": 640,
+    "old_dev": 200,
+    "calibration": 106,
+    "new_train": 640,
+    "new_eval": 184
+  },
+  "source_hashes": {
+    "data/annotations/assisted_reviewed_v3/pairs.jsonl": "00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397",
+    "data/annotations/assisted_reviewed_v3/reserve_pairs.jsonl": "f05b30224128283bc07bdef9d7153f4fd1cae7d5b132db9c99595ad30332a5fb",
+    "data/annotations/visual_assistance_prep_v1/pending_packet.jsonl": "86a32f51a7b105479f054b5e5f79d5d719f710a05cc127dc1b32c7ef52f3fab4",
+    "data/annotations/visual_assistance_prep_v1/supervision.jsonl": "f4560bdcf31a62690d1d2f0302b4275ee84d26d5558fd00fef4113050e02367a",
+    "data/annotations/visual_assistance_prep_v1/delivery_spotcheck_plan.json": "dd6bbcb5939d0593863f2f306c4b41d8e2cd760d2cbcd0430acffc3b037168bd",
+    "data/mirrorqa_dedup_v1/vqa_files/all.jsonl": "c13355727d5599fc5a90f755d87cb535e6c4dc14ffaaa6f6fb4cb1e6f4c201cc"
+  },
+  "artifacts": {
+    "inputs.jsonl": "23872ef996991a8a7c392d69cab74f2cd5e8dd0292c9321eea09bdc2f0dc1a1a",
+    "supervision.jsonl": "9d9a5006e83d284b5991116c617938381bb9711782b9c0450754b6ec35172803",
+    "review_geometry.jsonl": "87c13f6d1000a8b09bc923d1a70de42af46552bd02987eb97d4a338f5780559d",
+    "question_provenance.jsonl": "4e1a9c78047890cba890cd18d49415b06822b0b8ff575328891a8c4dd063fa7a",
+    "spotcheck_plan.json": "dd6bbcb5939d0593863f2f306c4b41d8e2cd760d2cbcd0430acffc3b037168bd"
+  },
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "seed": 20260920,
+  "smoke_pair_ids": [
+    "mq_3ce22b1b2e55db6f118b",
+    "mq_0ef9ec19612a490785a6",
+    "mq_d25b1fe692a95c74e352",
+    "mq_37ca55ef17042e2432a1",
+    "mq_ee6e062301e196e9414b",
+    "mq_e67722605d85b1cd1adb",
+    "mq_ef9c63a81758fdcbc435",
+    "mq_ae5700067483ef4d50aa",
+    "mq_f2bb243b34fd2ce501c6",
+    "mq_ba4f29b698081414406d"
+  ],
+  "smoke_selection": "First four per limb, then first two query-unavailable new-train sources; no answers inspected",
+  "new_eval_target_pairs": 92,
+  "human_receipts": 0,
+  "accepted_new": 0,
+  "evidence_verified": false
+}

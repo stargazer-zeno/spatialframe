@@ -371,3 +371,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/visual_assistance_prep_v1/`交付补充：delivery_manifest.json、delivery_pending_pairs.jsonl、delivery_spotcheck_plan.json由check_visual_prep_delivery生成，冻结412个有效待抽检题对与21个抽检组；处理全集计划单独保留。
 - `artifacts/tool_views/visual_assistance_prep_v1/reviewed/`：render_visual_reviewed生成的审核专用PNG及最终复核JPEG，NAS保存；reviewed_images.json绑定决定/图像SHA，复核证据图不覆盖。
 - `artifacts/visual_assistance_prep_v1/`交付补充：run_index/cost_summary记录真实运行身份与组件成本；candidate_audit、reviewed_images、browser_check、process_audit、交付测试/渲染/编译日志及review_service记录验证和访问状态。紧凑JSON/日志/HTML/截图随Git；完整run与渲染图在NAS，原始失败日志保留；持续追加的review_service.log仅留NAS不跟踪。
+
+- `src/mirrorframe/visual_questions.py`：活动正式中文问题导出CLI；读既有接收/待抽检资料，生成问题白名单、独立监督/审核/来源与固定smoke清单；提供内容身份和逐题运行时白名单。
+- `src/mirrorframe/visual_question_tools.py`：活动真实工具CLI，`smoke|all`；读冻结正式题，按完整解析/图像/后端身份共享实际定位，输出逐题七表示映射、成本与不可变执行缓存，旧记录不覆盖。
+- `tests/test_visual_questions.py`：活动合成单元测试；核查问题修订/后端变化缓存失效、完整配对与运行时监督隔离。
+- `data/annotations/visual_questions_v2/`：visual_questions生成的正式题版本；manifest绑定旧输入、1770题、独立答案/审核/来源、原21组抽检和固定10源图smoke，新增仍待接收。
+- `artifacts/visual_questions_v2/`：本轮紧凑运行/审计目录；工具入口保存实际执行JSON、逐题视图和运行索引，完整run在artifacts/runs，不包含新权重。
+- `artifacts/tool_views/visual_questions_v2/`：visual_question_tools按执行内容身份生成七表示PNG，NAS保存，可由真实缓存重建；不计新增源图。
