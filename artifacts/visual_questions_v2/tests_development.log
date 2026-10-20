@@ -6,12 +6,68 @@ test_question_revision_only_changes_relevant_identity (test_visual_question_revi
 test_reject_stale_or_silent_revision (test_visual_question_review.ReceiptTests) ... ok
 test_sample_approval_does_not_fabricate_human_checks (test_visual_question_review.ReceiptTests) ... ok
 test_unresolved_geometry_blocks_group (test_visual_question_review.ReceiptTests) ... ok
+test_audit_keeps_single_representation_render_failure (test_visual_questions.FormalQuestionTests) ... ok
 test_pairs_and_metadata_fail_closed (test_visual_questions.FormalQuestionTests) ... ok
 test_runtime_whitelist_excludes_added_gold (test_visual_questions.FormalQuestionTests) ... ok
 test_shared_execution_requires_full_query_and_backend_identity (test_visual_questions.FormalQuestionTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 11 tests in 0.085s
+Ran 12 tests in 0.109s
 
 OK
-/tmp/tmp247w534h/version/revisions/e461d6f46c43d8ef7a6e
+/tmp/tmpe42sc78d/version/revisions/801cb10a1c406204ac30
+{
+  "status": "passed",
+  "scope": "all",
+  "questions": 2,
+  "unique_executions": 1,
+  "images_verified": 7,
+  "non_original_pixel_views": {
+    "V1": 1,
+    "V2": 1,
+    "V4": 1,
+    "VT": 1
+  },
+  "by_split": {
+    "new_train": {
+      "comparable_pixels:C0->V1": 1,
+      "changed_pixels:C0->V1": 1,
+      "comparable_pixels:V1->V2": 1,
+      "changed_pixels:V1->V2": 1,
+      "comparable_pixels:V2->V3": 0,
+      "changed_pixels:V2->V3": 0,
+      "comparable_pixels:V3->V4": 0,
+      "changed_pixels:V3->V4": 0,
+      "fallback:C0": 0,
+      "render_failure:C0": 0,
+      "fallback:T": 0,
+      "render_failure:T": 0,
+      "fallback:V1": 0,
+      "render_failure:V1": 0,
+      "fallback:V2": 0,
+      "render_failure:V2": 0,
+      "fallback:V3": 1,
+      "render_failure:V3": 1,
+      "fallback:V4": 0,
+      "render_failure:V4": 0,
+      "fallback:VT": 0,
+      "render_failure:VT": 0,
+      "nonempty_coordinate_observations": 1,
+      "unique_executions": 1,
+      "historical_reused_executions": 0,
+      "new_component_calls": 0,
+      "new_tool_seconds": 0,
+      "actual_recorded_component_calls": 0,
+      "render_seconds": 0.003065241500735283,
+      "materialization_seconds_including_render_and_load": 0,
+      "questions": 2,
+      "status:ok": 2,
+      "failure:None": 2,
+      "points:3": 2
+    }
+  },
+  "formal_inputs_sha256": "b69ed8ed460d3a063569c66e4c0ed8aa8f01d9d7834bff22685b4c94fc988d51",
+  "mapping_sha256": "fe76081a78d40744b0f0fc1baf09e1aca28e905714ef59ff754e4203d25d0068",
+  "evidence_verified": false,
+  "meaning": "Engineering consistency, not independent localization accuracy"
+}

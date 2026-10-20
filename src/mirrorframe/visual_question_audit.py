@@ -6,6 +6,7 @@ and writes engineering checks without accepting labels or scoring answers.
 """
 from collections import Counter, defaultdict
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from PIL import Image
@@ -37,24 +38,39 @@ def audit(scope):
             assert tool['tool_calls']==len(tool['calls'])
             assert all(call['seconds']>=0 for call in tool['calls'])
             with Image.open(q['image']) as im: original=im.convert('RGB');pixels=original.tobytes();size=original.size
+            pixel_digests={}
             for v,meta in c['views'].items():
                 assert sha256(meta['image'])==meta['image_sha256']
                 with Image.open(meta['image']) as im:
                     assert im.size==size
                     raw=im.convert('RGB').tobytes()
+                    pixel_digests[v]=hashlib.sha256(raw).hexdigest()
                     if v in ('C0','T') or meta['fallback']:assert raw==pixels
                     elif raw!=pixels:different[v]+=1
+                if meta['fallback']:
+                    assert not meta['coordinates'] and not meta['point_positions'] and not meta['edges']
+                    assert meta['failure_kind']
                 images+=1
             vv=c['views']
             assert set(vv)==set(VARIANTS)
-            assert vv['T']['coordinates']==vv['VT']['coordinates']
+            usable=lambda *names:all(not vv[name]['fallback'] for name in names)
+            if usable('T','VT'):assert vv['T']['coordinates']==vv['VT']['coordinates']
             if tool['status']=='ok':
                 assert vv['T']['coordinates']==coordinate_text(geometry(tool)) or vv['T']['failure_kind']=='render_failed'
-            assert vv['V2']['point_positions']==vv['VT']['point_positions']
-            assert vv['V3']['point_positions']==vv['V4']['point_positions']
-            assert all(p in vv['V3']['point_positions'] for p in vv['V2']['point_positions'])
+            if usable('V2','VT'):assert vv['V2']['point_positions']==vv['VT']['point_positions']
+            if usable('V3','V4'):assert vv['V3']['point_positions']==vv['V4']['point_positions']
+            if usable('V2','V3'):assert all(p in vv['V3']['point_positions'] for p in vv['V2']['point_positions'])
             assert all(p in vv['V4']['point_positions'] for edge in vv['V4']['edges'] for p in edge)
             stat=metrics[q['split']]
+            for before,after in [('C0','V1'),('V1','V2'),('V2','V3'),('V3','V4')]:
+                stat['comparable_pixels:'+before+'->'+after]+=int(usable(before,after))
+                stat['changed_pixels:'+before+'->'+after]+=int(usable(before,after) and pixel_digests[before]!=pixel_digests[after])
+            assert pixel_digests['C0']==pixel_digests['T']
+            if vv['V2']['fallback']==vv['VT']['fallback']:assert pixel_digests['V2']==pixel_digests['VT']
+            for variant,meta in vv.items():
+                stat['fallback:'+variant]+=int(meta['fallback'])
+                stat['render_failure:'+variant]+=int(meta['failure_kind']=='render_failed')
+            stat['nonempty_coordinate_observations']+=int(bool(vv['T']['coordinates']))
             stat['unique_executions']+=1
             stat['historical_reused_executions']+=int(c['origin']['historical_cost_not_recharged'])
             if not c['origin']['historical_cost_not_recharged']:
@@ -62,6 +78,7 @@ def audit(scope):
                 stat['new_tool_seconds']+=tool['elapsed_seconds']
             stat['actual_recorded_component_calls']+=tool['tool_calls']
             stat['render_seconds']+=sum(v['render_seconds'] for v in vv.values())
+            stat['materialization_seconds_including_render_and_load']+=c['dispatch_and_render_seconds']
             unique[key]=c
         c=unique[key];tool=c['tool'];stat=metrics[q['split']]
         stat['questions']+=1;stat['status:'+tool['status']]+=1
