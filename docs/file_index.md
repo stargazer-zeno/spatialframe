@@ -394,3 +394,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/check_visual_training_prep.py`：活动六组独立核验CLI，`[--formal GROUP]`；逐序列检查题目/视图/答案/划分/重复与更新数、meta/mask证据；正式模式拒绝待接收或不足目标的清单，不运行训练。
 - `docs/visual_questions_v2_report.md`：活动中文本阶段报告；记录正式问题修复、真实观察/smoke、人工回执路径、六组准备及尚未完成项，供最终结果检查。
 - `artifacts/visual_questions_v2/`补充：review.html为显式人工回执页面，observations.html为实际自动观察/回答只读页；receipt_schema_check、browser_development、训练optimizer_base_reference等记录独立核验。浏览器失败日志保留，合成回执不保存为真实人审。
+
+- `artifacts/visual_questions_v2/input_audit.json`与`preservation_check.json`：生成的独立输入/保存核验；1770正式题逐项关联原中文问题、标签与英文来源，22项旧输入/产物/身份SHA不变；不重复大权重或旧图片全量核验。

@@ -87,6 +87,8 @@ class ReceiptTests(unittest.TestCase):
     def test_formal_gate_never_accepts_preview_or_wrong_size(self):
         r=dict(accepted=False,split='new_train',pair_id='a',target={'semantic_answer':'left'})
         with self.assertRaises(ValueError):require_formal([r],1)
+        r['accepted']='false'
+        with self.assertRaises(ValueError):require_formal([r],1)
         r['accepted']=True
         with self.assertRaises(ValueError):require_formal([r],640)
         self.assertEqual(require_formal([r],1),[r])

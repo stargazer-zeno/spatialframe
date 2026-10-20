@@ -94,7 +94,7 @@ def build_examples(rows,labels,views,group,p):
 
 
 def require_formal(rows, expected_sources):
-    if not rows or not all(r['accepted'] and r['split'] in ('old_train','new_train') for r in rows):
+    if not rows or not all(r['accepted'] is True and r['split'] in ('old_train','new_train') for r in rows):
         raise ValueError('pending or nontrain input cannot enter formal training')
     if len({r['pair_id'] for r in rows})!=expected_sources:
         raise ValueError('accepted source count differs; recalculate protocol before running')

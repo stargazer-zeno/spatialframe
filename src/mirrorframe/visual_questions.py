@@ -59,6 +59,9 @@ def validate(rows):
             raise ValueError('unexpected input fields')
         if r['question_version'] != question_key(r):
             raise ValueError('question identity mismatch')
+        if type(r['accepted']) is not bool or r['split'] not in (
+                'old_train','new_train','calibration','old_dev','new_eval'):
+            raise ValueError('invalid acceptance or split')
         pairs[r['pair_id']].append(r)
     if len({r['question_id'] for r in rows}) != len(rows):
         raise ValueError('duplicate question')
