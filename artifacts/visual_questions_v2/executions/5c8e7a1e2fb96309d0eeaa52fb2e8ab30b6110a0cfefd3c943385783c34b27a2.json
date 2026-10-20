@@ -1,0 +1,261 @@
+{
+  "key": "5c8e7a1e2fb96309d0eeaa52fb2e8ab30b6110a0cfefd3c943385783c34b27a2",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "d2aab807d126f4db304af621967171af7f99d0309d2ff682ac8bc6b80d0ce3a5",
+  "executed_question": "戴黑帽穿灰色衣裤的滑板运动员的高抬弯曲的腿属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete wearing black hat wearing gray shirt.",
+        "seconds": 8.50883103441447,
+        "candidates": [
+          {
+            "box": [
+              103.46209716796875,
+              98.49966430664062,
+              370.75897216796875,
+              505.27532958984375
+            ],
+            "score": 0.7037493586540222,
+            "label": "athlete"
+          },
+          {
+            "box": [
+              132.40573120117188,
+              99.03247833251953,
+              193.8538818359375,
+              135.61727905273438
+            ],
+            "score": 0.34591761231422424,
+            "label": "hat"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "leg bent.",
+        "crop_box": [
+          76,
+          57,
+          382,
+          546
+        ],
+        "seconds": 8.271729368716478,
+        "candidates": [
+          {
+            "box": [
+              41.90620803833008,
+              180.57345581054688,
+              107.12012481689453,
+              335.2633361816406
+            ],
+            "score": 0.2924111783504486,
+            "label": "leg"
+          },
+          {
+            "box": [
+              91.64250946044922,
+              220.01358032226562,
+              190.46218872070312,
+              425.07830810546875
+            ],
+            "score": 0.27868887782096863,
+            "label": "leg"
+          },
+          {
+            "box": [
+              90.70623779296875,
+              218.3296356201172,
+              227.95384216308594,
+              453.21502685546875
+            ],
+            "score": 0.2528165578842163,
+            "label": "leg"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:戴裤滑板",
+        "unsupported_target_modifier:高抬"
+      ],
+      "original": {
+        "owner_text": "戴黑帽穿灰色衣裤的滑板运动员",
+        "target_text": "高抬弯曲的腿",
+        "owner_query": "person wearing black hat.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "戴黑帽穿灰色衣裤的滑板运动员",
+        "target_text": "高抬弯曲的腿",
+        "owner_query": "athlete wearing black hat wearing gray shirt.",
+        "target_query": "leg bent.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "戴黑帽穿灰色衣裤的滑板运动员",
+        "target_text": "高抬弯曲的腿",
+        "owner_query": "athlete wearing black hat wearing gray shirt.",
+        "target_query": "leg bent.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "戴黑帽穿灰色衣裤的滑板运动员",
+      "target_text": "高抬弯曲的腿",
+      "owner_query": "athlete wearing black hat wearing gray shirt.",
+      "target_query": "leg bent.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        103.46209716796875,
+        98.49966430664062,
+        370.75897216796875,
+        505.27532958984375
+      ],
+      "score": 0.7037493586540222,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 16.780784751288593,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/5c8e7a1e2fb96309d0eeaa52fb2e8ab30b6110a0cfefd3c943385783c34b27a2/C0.png",
+      "image_sha256": "b152d7f528c747652f76d2b6c616f33d5e1361d449b4997d6f543887acb5e306",
+      "render_seconds": 0.08062771055847406
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5c8e7a1e2fb96309d0eeaa52fb2e8ab30b6110a0cfefd3c943385783c34b27a2/T.png",
+      "image_sha256": "b152d7f528c747652f76d2b6c616f33d5e1361d449b4997d6f543887acb5e306",
+      "render_seconds": 0.07662100996822119
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5c8e7a1e2fb96309d0eeaa52fb2e8ab30b6110a0cfefd3c943385783c34b27a2/V1.png",
+      "image_sha256": "b152d7f528c747652f76d2b6c616f33d5e1361d449b4997d6f543887acb5e306",
+      "render_seconds": 0.07711177691817284
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5c8e7a1e2fb96309d0eeaa52fb2e8ab30b6110a0cfefd3c943385783c34b27a2/V2.png",
+      "image_sha256": "b152d7f528c747652f76d2b6c616f33d5e1361d449b4997d6f543887acb5e306",
+      "render_seconds": 0.07712520752102137
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5c8e7a1e2fb96309d0eeaa52fb2e8ab30b6110a0cfefd3c943385783c34b27a2/V3.png",
+      "image_sha256": "b152d7f528c747652f76d2b6c616f33d5e1361d449b4997d6f543887acb5e306",
+      "render_seconds": 0.0782927805557847
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5c8e7a1e2fb96309d0eeaa52fb2e8ab30b6110a0cfefd3c943385783c34b27a2/V4.png",
+      "image_sha256": "b152d7f528c747652f76d2b6c616f33d5e1361d449b4997d6f543887acb5e306",
+      "render_seconds": 0.07754253782331944
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5c8e7a1e2fb96309d0eeaa52fb2e8ab30b6110a0cfefd3c943385783c34b27a2/VT.png",
+      "image_sha256": "b152d7f528c747652f76d2b6c616f33d5e1361d449b4997d6f543887acb5e306",
+      "render_seconds": 0.0771881602704525
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31",
+      "host": "pengxingchen-91",
+      "pid": 1052061,
+      "source_commit": "685d94cc19f7eb71f5bac375e872c0a538fc6986",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T15:00:48Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 17.328270892612636,
+  "evidence_verified": false
+}

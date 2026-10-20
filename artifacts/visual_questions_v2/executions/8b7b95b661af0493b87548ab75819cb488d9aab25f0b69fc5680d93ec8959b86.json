@@ -1,0 +1,258 @@
+{
+  "key": "8b7b95b661af0493b87548ab75819cb488d9aab25f0b69fc5680d93ec8959b86",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "73b944487447e0c94fa40072265904c617649e99f5495c98200be6d177c96710",
+  "executed_question": "深色上衣运动员的握球拍的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete wearing dark shirt.",
+        "seconds": 6.33686878439039,
+        "candidates": [
+          {
+            "box": [
+              16.161725997924805,
+              28.747547149658203,
+              135.27606201171875,
+              181.77845764160156
+            ],
+            "score": 0.42888641357421875,
+            "label": "athlete"
+          },
+          {
+            "box": [
+              79.3976821899414,
+              55.97182083129883,
+              118.61082458496094,
+              99.74150085449219
+            ],
+            "score": 0.375200092792511,
+            "label": "shirt"
+          },
+          {
+            "box": [
+              72.20130157470703,
+              28.95294189453125,
+              135.0550079345703,
+              181.81556701660156
+            ],
+            "score": 0.29720091819763184,
+            "label": "athlete"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand holding racket.",
+        "crop_box": [
+          4,
+          13,
+          148,
+          198
+        ],
+        "seconds": 6.421588999219239,
+        "candidates": [
+          {
+            "box": [
+              43.082191467285156,
+              80.09233856201172,
+              82.20519256591797,
+              103.9483413696289
+            ],
+            "score": 0.2621038556098938,
+            "label": "holdinget"
+          },
+          {
+            "box": [
+              12.003366470336914,
+              14.382735252380371,
+              130.39614868164062,
+              167.99588012695312
+            ],
+            "score": 0.2757996916770935,
+            "label": "holding racket"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [],
+      "original": {
+        "owner_text": "深色上衣运动员",
+        "target_text": "握球拍的手",
+        "owner_query": "person.",
+        "target_query": "hand holding a ball.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "深色上衣运动员",
+        "target_text": "握球拍的手",
+        "owner_query": "athlete wearing dark shirt.",
+        "target_query": "hand holding racket.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "深色上衣运动员",
+        "target_text": "握球拍的手",
+        "owner_query": "athlete wearing dark shirt.",
+        "target_query": "hand holding racket.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "深色上衣运动员",
+      "target_text": "握球拍的手",
+      "owner_query": "athlete wearing dark shirt.",
+      "target_query": "hand holding racket.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        16.161725997924805,
+        28.747547149658203,
+        135.27606201171875,
+        181.77845764160156
+      ],
+      "score": 0.42888641357421875,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.758675493299961,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/8b7b95b661af0493b87548ab75819cb488d9aab25f0b69fc5680d93ec8959b86/C0.png",
+      "image_sha256": "fbdda859a5898b4be04201ab9c54cc341b38c0bb3f5d4906bae0ad240ae3c441",
+      "render_seconds": 0.02294767275452614
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8b7b95b661af0493b87548ab75819cb488d9aab25f0b69fc5680d93ec8959b86/T.png",
+      "image_sha256": "fbdda859a5898b4be04201ab9c54cc341b38c0bb3f5d4906bae0ad240ae3c441",
+      "render_seconds": 0.017299900762736797
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8b7b95b661af0493b87548ab75819cb488d9aab25f0b69fc5680d93ec8959b86/V1.png",
+      "image_sha256": "fbdda859a5898b4be04201ab9c54cc341b38c0bb3f5d4906bae0ad240ae3c441",
+      "render_seconds": 0.017075146548449993
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8b7b95b661af0493b87548ab75819cb488d9aab25f0b69fc5680d93ec8959b86/V2.png",
+      "image_sha256": "fbdda859a5898b4be04201ab9c54cc341b38c0bb3f5d4906bae0ad240ae3c441",
+      "render_seconds": 0.017491761595010757
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8b7b95b661af0493b87548ab75819cb488d9aab25f0b69fc5680d93ec8959b86/V3.png",
+      "image_sha256": "fbdda859a5898b4be04201ab9c54cc341b38c0bb3f5d4906bae0ad240ae3c441",
+      "render_seconds": 0.018050975166261196
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8b7b95b661af0493b87548ab75819cb488d9aab25f0b69fc5680d93ec8959b86/V4.png",
+      "image_sha256": "fbdda859a5898b4be04201ab9c54cc341b38c0bb3f5d4906bae0ad240ae3c441",
+      "render_seconds": 0.018010244704782963
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8b7b95b661af0493b87548ab75819cb488d9aab25f0b69fc5680d93ec8959b86/VT.png",
+      "image_sha256": "fbdda859a5898b4be04201ab9c54cc341b38c0bb3f5d4906bae0ad240ae3c441",
+      "render_seconds": 0.018139928579330444
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 12.888672166503966,
+  "evidence_verified": false
+}

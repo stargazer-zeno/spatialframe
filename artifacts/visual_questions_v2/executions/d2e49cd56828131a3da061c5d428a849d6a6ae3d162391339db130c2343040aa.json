@@ -1,0 +1,230 @@
+{
+  "key": "d2e49cd56828131a3da061c5d428a849d6a6ae3d162391339db130c2343040aa",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "a5b3c15563f4060654cde9bc88b19e0769c1a52d88b89abf8c096796032d9f16",
+  "executed_question": "跑步队列最右橙衣男子的准备前迈的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man wearing orange shirt on the right.",
+        "seconds": 6.690946366637945,
+        "candidates": [
+          {
+            "box": [
+              304.204345703125,
+              151.11038208007812,
+              360.310302734375,
+              290.515625
+            ],
+            "score": 0.5300808548927307,
+            "label": "man"
+          },
+          {
+            "box": [
+              310.62908935546875,
+              170.50469970703125,
+              358.2274169921875,
+              225.2231903076172
+            ],
+            "score": 0.3782236874103546,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          305,
+          165,
+          363,
+          231
+        ],
+        "seconds": 5.466039533726871,
+        "candidates": []
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:跑步队列",
+        "unsupported_target_modifier:准备前迈"
+      ],
+      "original": {
+        "owner_text": "跑步队列最右橙衣男子",
+        "target_text": "准备前迈的脚",
+        "owner_query": "man wearing orange shirt on the right.",
+        "target_query": "foot.",
+        "direction": "right",
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "跑步队列最右橙衣男子",
+        "target_text": "准备前迈的脚",
+        "owner_query": "man wearing orange shirt on the right.",
+        "target_query": "foot.",
+        "direction": "right",
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "跑步队列最右橙衣男子",
+        "target_text": "准备前迈的脚",
+        "owner_query": "man wearing orange shirt on the right.",
+        "target_query": "foot.",
+        "direction": "right",
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "跑步队列最右橙衣男子",
+      "target_text": "准备前迈的脚",
+      "owner_query": "man wearing orange shirt on the right.",
+      "target_query": "foot.",
+      "direction": "right",
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        310.62908935546875,
+        170.50469970703125,
+        358.2274169921875,
+        225.2231903076172
+      ],
+      "score": 0.3782236874103546,
+      "label": "shirt"
+    },
+    "error": "ValueError: no valid detection",
+    "elapsed_seconds": 12.157195233739913,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/d2e49cd56828131a3da061c5d428a849d6a6ae3d162391339db130c2343040aa/C0.png",
+      "image_sha256": "3b288085f9f5057190471824c7d91cfbfdd90ce7a5cc4f545378b527524aadf0",
+      "render_seconds": 0.08126445580273867
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/d2e49cd56828131a3da061c5d428a849d6a6ae3d162391339db130c2343040aa/T.png",
+      "image_sha256": "3b288085f9f5057190471824c7d91cfbfdd90ce7a5cc4f545378b527524aadf0",
+      "render_seconds": 0.07632612530142069
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/d2e49cd56828131a3da061c5d428a849d6a6ae3d162391339db130c2343040aa/V1.png",
+      "image_sha256": "3b288085f9f5057190471824c7d91cfbfdd90ce7a5cc4f545378b527524aadf0",
+      "render_seconds": 0.07594042643904686
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/d2e49cd56828131a3da061c5d428a849d6a6ae3d162391339db130c2343040aa/V2.png",
+      "image_sha256": "3b288085f9f5057190471824c7d91cfbfdd90ce7a5cc4f545378b527524aadf0",
+      "render_seconds": 0.07790963910520077
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/d2e49cd56828131a3da061c5d428a849d6a6ae3d162391339db130c2343040aa/V3.png",
+      "image_sha256": "3b288085f9f5057190471824c7d91cfbfdd90ce7a5cc4f545378b527524aadf0",
+      "render_seconds": 0.07592869643121958
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/d2e49cd56828131a3da061c5d428a849d6a6ae3d162391339db130c2343040aa/V4.png",
+      "image_sha256": "3b288085f9f5057190471824c7d91cfbfdd90ce7a5cc4f545378b527524aadf0",
+      "render_seconds": 0.07678796909749508
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/d2e49cd56828131a3da061c5d428a849d6a6ae3d162391339db130c2343040aa/VT.png",
+      "image_sha256": "3b288085f9f5057190471824c7d91cfbfdd90ce7a5cc4f545378b527524aadf0",
+      "render_seconds": 0.07684564590454102
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 12.701977614313364,
+  "evidence_verified": false
+}

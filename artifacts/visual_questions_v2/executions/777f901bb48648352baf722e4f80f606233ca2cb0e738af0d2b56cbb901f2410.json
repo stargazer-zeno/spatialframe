@@ -1,0 +1,207 @@
+{
+  "key": "777f901bb48648352baf722e4f80f606233ca2cb0e738af0d2b56cbb901f2410",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "0b4bebe7df5077afe1a6f4d6993ebf586d8b0d47787083515657b705f42ab835",
+  "executed_question": "白衣白帽网球运动员的未握球拍的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_negation"
+      ],
+      "warnings": [
+        "unsupported_target_modifier:未"
+      ],
+      "original": {
+        "owner_text": "白衣白帽网球运动员",
+        "target_text": "未握球拍的手",
+        "owner_query": "person wearing white shirt wearing white hat.",
+        "target_query": "hand holding a ball.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": null,
+      "draft": {
+        "owner_text": "白衣白帽网球运动员",
+        "target_text": "未握球拍的手",
+        "owner_query": "tennis player wearing white shirt wearing white hat.",
+        "target_query": "hand holding racket.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "error": "ValueError: unsupported_negation",
+    "elapsed_seconds": 0.0002183755859732628,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/777f901bb48648352baf722e4f80f606233ca2cb0e738af0d2b56cbb901f2410/C0.png",
+      "image_sha256": "1e6fb289626db7f116edaa386653697412b00b280bbedb3f2e0ddd1ea98c1330",
+      "render_seconds": 0.0322034377604723
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/777f901bb48648352baf722e4f80f606233ca2cb0e738af0d2b56cbb901f2410/T.png",
+      "image_sha256": "1e6fb289626db7f116edaa386653697412b00b280bbedb3f2e0ddd1ea98c1330",
+      "render_seconds": 0.023687271401286125
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/777f901bb48648352baf722e4f80f606233ca2cb0e738af0d2b56cbb901f2410/V1.png",
+      "image_sha256": "1e6fb289626db7f116edaa386653697412b00b280bbedb3f2e0ddd1ea98c1330",
+      "render_seconds": 0.02323807869106531
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/777f901bb48648352baf722e4f80f606233ca2cb0e738af0d2b56cbb901f2410/V2.png",
+      "image_sha256": "1e6fb289626db7f116edaa386653697412b00b280bbedb3f2e0ddd1ea98c1330",
+      "render_seconds": 0.022641446441411972
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/777f901bb48648352baf722e4f80f606233ca2cb0e738af0d2b56cbb901f2410/V3.png",
+      "image_sha256": "1e6fb289626db7f116edaa386653697412b00b280bbedb3f2e0ddd1ea98c1330",
+      "render_seconds": 0.02171195950359106
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/777f901bb48648352baf722e4f80f606233ca2cb0e738af0d2b56cbb901f2410/V4.png",
+      "image_sha256": "1e6fb289626db7f116edaa386653697412b00b280bbedb3f2e0ddd1ea98c1330",
+      "render_seconds": 0.021020160987973213
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/777f901bb48648352baf722e4f80f606233ca2cb0e738af0d2b56cbb901f2410/VT.png",
+      "image_sha256": "1e6fb289626db7f116edaa386653697412b00b280bbedb3f2e0ddd1ea98c1330",
+      "render_seconds": 0.021013299003243446
+    }
+  },
+  "origin": {
+    "tool": {
+      "status": "unavailable",
+      "observations": {},
+      "calls": [],
+      "is_gold": false,
+      "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "unavailable",
+        "reasons": [
+          "unsupported_negation"
+        ],
+        "warnings": [
+          "unsupported_target_modifier:未"
+        ],
+        "original": {
+          "owner_text": "白衣白帽网球运动员",
+          "target_text": "未握球拍的手",
+          "owner_query": "person wearing white shirt wearing white hat.",
+          "target_query": "hand holding a ball.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "queries": null,
+        "draft": {
+          "owner_text": "白衣白帽网球运动员",
+          "target_text": "未握球拍的手",
+          "owner_query": "tennis player wearing white shirt wearing white hat.",
+          "target_query": "hand holding racket.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        }
+      },
+      "error": "ValueError: unsupported_negation",
+      "elapsed_seconds": 0.0002183755859732628,
+      "tool_calls": 0,
+      "version": "visual_assistance_v1",
+      "evidence_verified": false,
+      "dense_points": [],
+      "edges": [],
+      "failure_kind": "query_unavailable"
+    },
+    "source": "artifacts/visual_assistance_prep_v1/smoke_tools_raw.jsonl",
+    "source_sha256": "9f9f5afc057325f4e031d9e63599e23a6c72e135df03ebabfeedab2cb945f693",
+    "source_question_id": "mq_0b4bebe7df5077afe1a6_screen",
+    "original_execution": {
+      "path": "artifacts/runs/20261019T074938Z_pengxingchen-91_visual_prep_tools_ad30ce96",
+      "host": "pengxingchen-91",
+      "pid": 893472,
+      "source_commit": "cb1522abbb138c708f7ec3ace70ec100f17abbc3",
+      "status": "complete",
+      "records_sha256": "9f9f5afc057325f4e031d9e63599e23a6c72e135df03ebabfeedab2cb945f693"
+    },
+    "historical_cost_not_recharged": true
+  },
+  "dispatch_and_render_seconds": 0.16655350662767887,
+  "evidence_verified": false
+}

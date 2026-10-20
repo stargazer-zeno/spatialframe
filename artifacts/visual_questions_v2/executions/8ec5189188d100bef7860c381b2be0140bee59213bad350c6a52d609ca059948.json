@@ -1,0 +1,261 @@
+{
+  "key": "8ec5189188d100bef7860c381b2be0140bee59213bad350c6a52d609ca059948",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "be7e90d302b4e789801c43e8a7a06b983e00364daf11a47f3c0985550483c3d6",
+  "executed_question": "深红上衣人物的握刮皮器的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person wearing red shirt.",
+        "seconds": 7.550571275874972,
+        "candidates": [
+          {
+            "box": [
+              130.62652587890625,
+              52.08932876586914,
+              425.2738037109375,
+              386.18402099609375
+            ],
+            "score": 0.44760507345199585,
+            "label": "shirt"
+          },
+          {
+            "box": [
+              124.36136627197266,
+              2.689342498779297,
+              424.8019714355469,
+              460.2095947265625
+            ],
+            "score": 0.4024650454521179,
+            "label": "person"
+          },
+          {
+            "box": [
+              123.8340072631836,
+              2.4669265747070312,
+              424.6669921875,
+              387.93878173828125
+            ],
+            "score": 0.28427624702453613,
+            "label": "person"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand.",
+        "crop_box": [
+          101,
+          18,
+          427,
+          420
+        ],
+        "seconds": 6.054073445498943,
+        "candidates": [
+          {
+            "box": [
+              29.316062927246094,
+              237.22683715820312,
+              99.77152252197266,
+              312.8056945800781
+            ],
+            "score": 0.6754507422447205,
+            "label": "hand"
+          },
+          {
+            "box": [
+              127.55360412597656,
+              276.579833984375,
+              229.30203247070312,
+              364.47210693359375
+            ],
+            "score": 0.670961856842041,
+            "label": "hand"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:深",
+        "unsupported_target_modifier:握刮皮器"
+      ],
+      "original": {
+        "owner_text": "深红上衣人物",
+        "target_text": "握刮皮器的手",
+        "owner_query": "person.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "深红上衣人物",
+        "target_text": "握刮皮器的手",
+        "owner_query": "person wearing red shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "深红上衣人物",
+        "target_text": "握刮皮器的手",
+        "owner_query": "person wearing red shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "深红上衣人物",
+      "target_text": "握刮皮器的手",
+      "owner_query": "person wearing red shirt.",
+      "target_query": "hand.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        130.62652587890625,
+        52.08932876586914,
+        425.2738037109375,
+        386.18402099609375
+      ],
+      "score": 0.44760507345199585,
+      "label": "shirt"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 13.604919943027198,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/8ec5189188d100bef7860c381b2be0140bee59213bad350c6a52d609ca059948/C0.png",
+      "image_sha256": "502c5b455da82572d84b9520bfc299f148bf10499f747d83f3cda3fe580eb237",
+      "render_seconds": 0.11863136384636164
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8ec5189188d100bef7860c381b2be0140bee59213bad350c6a52d609ca059948/T.png",
+      "image_sha256": "502c5b455da82572d84b9520bfc299f148bf10499f747d83f3cda3fe580eb237",
+      "render_seconds": 0.11273060459643602
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8ec5189188d100bef7860c381b2be0140bee59213bad350c6a52d609ca059948/V1.png",
+      "image_sha256": "502c5b455da82572d84b9520bfc299f148bf10499f747d83f3cda3fe580eb237",
+      "render_seconds": 0.11311711557209492
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8ec5189188d100bef7860c381b2be0140bee59213bad350c6a52d609ca059948/V2.png",
+      "image_sha256": "502c5b455da82572d84b9520bfc299f148bf10499f747d83f3cda3fe580eb237",
+      "render_seconds": 0.1146765174344182
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8ec5189188d100bef7860c381b2be0140bee59213bad350c6a52d609ca059948/V3.png",
+      "image_sha256": "502c5b455da82572d84b9520bfc299f148bf10499f747d83f3cda3fe580eb237",
+      "render_seconds": 0.16453271359205246
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8ec5189188d100bef7860c381b2be0140bee59213bad350c6a52d609ca059948/V4.png",
+      "image_sha256": "502c5b455da82572d84b9520bfc299f148bf10499f747d83f3cda3fe580eb237",
+      "render_seconds": 0.16822002828121185
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/8ec5189188d100bef7860c381b2be0140bee59213bad350c6a52d609ca059948/VT.png",
+      "image_sha256": "502c5b455da82572d84b9520bfc299f148bf10499f747d83f3cda3fe580eb237",
+      "render_seconds": 0.11355926375836134
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 14.514460004866123,
+  "evidence_verified": false
+}

@@ -1,0 +1,271 @@
+{
+  "key": "b9710eb1da75e4d9586a435aa2651ea66691cc1a4ff9aa9bf239afa31e93b99a",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "b58a335983fb29eab8f08f9160f2e1c6961428a5b7112d8600bd81818afe84d1",
+  "executed_question": "白衣棒球运动员的后屈悬空的腿属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete wearing white shirt.",
+        "seconds": 6.64792366605252,
+        "candidates": [
+          {
+            "box": [
+              293.2662353515625,
+              40.802276611328125,
+              557.3936767578125,
+              379.6123352050781
+            ],
+            "score": 0.6062537431716919,
+            "label": "athlete"
+          },
+          {
+            "box": [
+              391.2803649902344,
+              76.81238555908203,
+              467.15673828125,
+              188.34109497070312
+            ],
+            "score": 0.39574214816093445,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "leg.",
+        "crop_box": [
+          266,
+          6,
+          584,
+          414
+        ],
+        "seconds": 6.692180786281824,
+        "candidates": [
+          {
+            "box": [
+              28.751832962036133,
+              195.57232666015625,
+              146.05711364746094,
+              372.3434753417969
+            ],
+            "score": 0.311065137386322,
+            "label": "leg"
+          },
+          {
+            "box": [
+              65.0030517578125,
+              197.78314208984375,
+              145.4999542236328,
+              347.2681579589844
+            ],
+            "score": 0.33279725909233093,
+            "label": "leg"
+          },
+          {
+            "box": [
+              134.9430694580078,
+              185.0535430908203,
+              263.79412841796875,
+              283.45294189453125
+            ],
+            "score": 0.34813985228538513,
+            "label": "leg"
+          },
+          {
+            "box": [
+              134.4695587158203,
+              182.1461944580078,
+              289.3215637207031,
+              294.2160339355469
+            ],
+            "score": 0.28515833616256714,
+            "label": "leg"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:棒球",
+        "unsupported_target_modifier:后屈悬空"
+      ],
+      "original": {
+        "owner_text": "白衣棒球运动员",
+        "target_text": "后屈悬空的腿",
+        "owner_query": "person wearing white shirt.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "白衣棒球运动员",
+        "target_text": "后屈悬空的腿",
+        "owner_query": "athlete wearing white shirt.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "白衣棒球运动员",
+        "target_text": "后屈悬空的腿",
+        "owner_query": "athlete wearing white shirt.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "白衣棒球运动员",
+      "target_text": "后屈悬空的腿",
+      "owner_query": "athlete wearing white shirt.",
+      "target_query": "leg.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        293.2662353515625,
+        40.802276611328125,
+        557.3936767578125,
+        379.6123352050781
+      ],
+      "score": 0.6062537431716919,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 13.340296220965683,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/b9710eb1da75e4d9586a435aa2651ea66691cc1a4ff9aa9bf239afa31e93b99a/C0.png",
+      "image_sha256": "ffb36a6251a81b86da8a4069d3e5227800d4563ba3a6c9979d2fb72f492bca8e",
+      "render_seconds": 0.07587339822202921
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b9710eb1da75e4d9586a435aa2651ea66691cc1a4ff9aa9bf239afa31e93b99a/T.png",
+      "image_sha256": "ffb36a6251a81b86da8a4069d3e5227800d4563ba3a6c9979d2fb72f492bca8e",
+      "render_seconds": 0.06861937511712313
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b9710eb1da75e4d9586a435aa2651ea66691cc1a4ff9aa9bf239afa31e93b99a/V1.png",
+      "image_sha256": "ffb36a6251a81b86da8a4069d3e5227800d4563ba3a6c9979d2fb72f492bca8e",
+      "render_seconds": 0.06842329259961843
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b9710eb1da75e4d9586a435aa2651ea66691cc1a4ff9aa9bf239afa31e93b99a/V2.png",
+      "image_sha256": "ffb36a6251a81b86da8a4069d3e5227800d4563ba3a6c9979d2fb72f492bca8e",
+      "render_seconds": 0.06867515575140715
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b9710eb1da75e4d9586a435aa2651ea66691cc1a4ff9aa9bf239afa31e93b99a/V3.png",
+      "image_sha256": "ffb36a6251a81b86da8a4069d3e5227800d4563ba3a6c9979d2fb72f492bca8e",
+      "render_seconds": 0.06859645247459412
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b9710eb1da75e4d9586a435aa2651ea66691cc1a4ff9aa9bf239afa31e93b99a/V4.png",
+      "image_sha256": "ffb36a6251a81b86da8a4069d3e5227800d4563ba3a6c9979d2fb72f492bca8e",
+      "render_seconds": 0.06847013533115387
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b9710eb1da75e4d9586a435aa2651ea66691cc1a4ff9aa9bf239afa31e93b99a/VT.png",
+      "image_sha256": "ffb36a6251a81b86da8a4069d3e5227800d4563ba3a6c9979d2fb72f492bca8e",
+      "render_seconds": 0.06825674418359995
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31",
+      "host": "pengxingchen-91",
+      "pid": 1052061,
+      "source_commit": "685d94cc19f7eb71f5bac375e872c0a538fc6986",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T15:00:48Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 13.83073771558702,
+  "evidence_verified": false
+}

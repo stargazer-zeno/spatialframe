@@ -1,0 +1,262 @@
+{
+  "key": "f35bb2012bcd540d5273b6c0d5e80ac99a8b8caf3289455239eb3cea8c50e3ee",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "0fbce309f1804bc2de9718e820a3008d31df8044f66119e73ae0f7dfcee3e0ee",
+  "executed_question": "前景穿蓝绿色上衣的网球运动员的向后上方伸出的手臂属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "tennis player wearing green shirt in the foreground.",
+        "seconds": 5.347913712263107,
+        "candidates": [
+          {
+            "box": [
+              39.94752883911133,
+              10.255053520202637,
+              258.7654724121094,
+              477.9090270996094
+            ],
+            "score": 0.6266675591468811,
+            "label": "tennis player"
+          },
+          {
+            "box": [
+              75.34959411621094,
+              63.18693542480469,
+              222.632080078125,
+              231.3622283935547
+            ],
+            "score": 0.3843146562576294,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "arm extended.",
+        "crop_box": [
+          18,
+          0,
+          281,
+          500
+        ],
+        "seconds": 7.119216517545283,
+        "candidates": [
+          {
+            "box": [
+              144.61849975585938,
+              10.112993240356445,
+              182.58619689941406,
+              82.31072235107422
+            ],
+            "score": 0.3283100724220276,
+            "label": "arm"
+          },
+          {
+            "box": [
+              141.86207580566406,
+              10.238737106323242,
+              240.3141326904297,
+              262.0510559082031
+            ],
+            "score": 0.3268091678619385,
+            "label": "arm"
+          },
+          {
+            "box": [
+              140.7591552734375,
+              116.5819091796875,
+              240.2950897216797,
+              262.2496032714844
+            ],
+            "score": 0.3019614517688751,
+            "label": "arm"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:蓝",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:向后上方"
+      ],
+      "original": {
+        "owner_text": "前景穿蓝绿色上衣的网球运动员",
+        "target_text": "向后上方伸出的手臂",
+        "owner_query": "person in the foreground.",
+        "target_query": "arm.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "前景穿蓝绿色上衣的网球运动员",
+        "target_text": "向后上方伸出的手臂",
+        "owner_query": "tennis player wearing green shirt in the foreground.",
+        "target_query": "arm extended.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "前景穿蓝绿色上衣的网球运动员",
+        "target_text": "向后上方伸出的手臂",
+        "owner_query": "tennis player wearing green shirt in the foreground.",
+        "target_query": "arm extended.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "前景穿蓝绿色上衣的网球运动员",
+      "target_text": "向后上方伸出的手臂",
+      "owner_query": "tennis player wearing green shirt in the foreground.",
+      "target_query": "arm extended.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        39.94752883911133,
+        10.255053520202637,
+        258.7654724121094,
+        477.9090270996094
+      ],
+      "score": 0.6266675591468811,
+      "label": "tennis player"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.467719743028283,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/f35bb2012bcd540d5273b6c0d5e80ac99a8b8caf3289455239eb3cea8c50e3ee/C0.png",
+      "image_sha256": "517dc738f048b0389eaa9bf5f1cd9024c70e7eda29eec165bb65745a19e1f58b",
+      "render_seconds": 0.10447379853576422
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/f35bb2012bcd540d5273b6c0d5e80ac99a8b8caf3289455239eb3cea8c50e3ee/T.png",
+      "image_sha256": "517dc738f048b0389eaa9bf5f1cd9024c70e7eda29eec165bb65745a19e1f58b",
+      "render_seconds": 0.0979283582419157
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/f35bb2012bcd540d5273b6c0d5e80ac99a8b8caf3289455239eb3cea8c50e3ee/V1.png",
+      "image_sha256": "517dc738f048b0389eaa9bf5f1cd9024c70e7eda29eec165bb65745a19e1f58b",
+      "render_seconds": 0.09893258195370436
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/f35bb2012bcd540d5273b6c0d5e80ac99a8b8caf3289455239eb3cea8c50e3ee/V2.png",
+      "image_sha256": "517dc738f048b0389eaa9bf5f1cd9024c70e7eda29eec165bb65745a19e1f58b",
+      "render_seconds": 0.10169592034071684
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/f35bb2012bcd540d5273b6c0d5e80ac99a8b8caf3289455239eb3cea8c50e3ee/V3.png",
+      "image_sha256": "517dc738f048b0389eaa9bf5f1cd9024c70e7eda29eec165bb65745a19e1f58b",
+      "render_seconds": 0.09871995821595192
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/f35bb2012bcd540d5273b6c0d5e80ac99a8b8caf3289455239eb3cea8c50e3ee/V4.png",
+      "image_sha256": "517dc738f048b0389eaa9bf5f1cd9024c70e7eda29eec165bb65745a19e1f58b",
+      "render_seconds": 0.09928104560822248
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/f35bb2012bcd540d5273b6c0d5e80ac99a8b8caf3289455239eb3cea8c50e3ee/VT.png",
+      "image_sha256": "517dc738f048b0389eaa9bf5f1cd9024c70e7eda29eec165bb65745a19e1f58b",
+      "render_seconds": 0.09925595577806234
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 13.177543914876878,
+  "evidence_verified": false
+}

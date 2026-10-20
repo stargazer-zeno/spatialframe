@@ -1,0 +1,261 @@
+{
+  "key": "63bb37dc4b9b06aa41a46c9d904566c4772d8aa28494aa6ee7f30ef85bd716be",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "c645ac1172caadc43b3ec4e92f4a61a0d6c1605beb53b2541686a3a50e94d39b",
+  "executed_question": "穿浅色上衣发球的网球运动员的题目所指稍微抬起并踮脚的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "tennis player wearing light colored shirt.",
+        "seconds": 8.459787956438959,
+        "candidates": [
+          {
+            "box": [
+              356.43603515625,
+              137.13522338867188,
+              451.6932373046875,
+              337.41021728515625
+            ],
+            "score": 0.9153035879135132,
+            "label": "tennis player"
+          },
+          {
+            "box": [
+              388.6676025390625,
+              191.48037719726562,
+              429.99444580078125,
+              246.5828094482422
+            ],
+            "score": 0.38395875692367554,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          346,
+          117,
+          462,
+          358
+        ],
+        "seconds": 7.87703356705606,
+        "candidates": [
+          {
+            "box": [
+              88.70883178710938,
+              207.86849975585938,
+              100.68938446044922,
+              220.00694274902344
+            ],
+            "score": 0.3326084315776825,
+            "label": "foot"
+          },
+          {
+            "box": [
+              82.80519104003906,
+              198.685791015625,
+              100.83158111572266,
+              220.0756072998047
+            ],
+            "score": 0.3307431936264038,
+            "label": "foot"
+          },
+          {
+            "box": [
+              60.40094757080078,
+              207.66705322265625,
+              72.93646240234375,
+              219.22149658203125
+            ],
+            "score": 0.31825491786003113,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:发球",
+        "unsupported_target_modifier:题目所指稍微踮脚"
+      ],
+      "original": {
+        "owner_text": "穿浅色上衣发球的网球运动员",
+        "target_text": "题目所指稍微抬起并踮脚的脚",
+        "owner_query": "person.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿浅色上衣发球的网球运动员",
+        "target_text": "题目所指稍微抬起并踮脚的脚",
+        "owner_query": "tennis player wearing light colored shirt.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿浅色上衣发球的网球运动员",
+        "target_text": "题目所指稍微抬起并踮脚的脚",
+        "owner_query": "tennis player wearing light colored shirt.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿浅色上衣发球的网球运动员",
+      "target_text": "题目所指稍微抬起并踮脚的脚",
+      "owner_query": "tennis player wearing light colored shirt.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        356.43603515625,
+        137.13522338867188,
+        451.6932373046875,
+        337.41021728515625
+      ],
+      "score": 0.9153035879135132,
+      "label": "tennis player"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 16.337043372914195,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/63bb37dc4b9b06aa41a46c9d904566c4772d8aa28494aa6ee7f30ef85bd716be/C0.png",
+      "image_sha256": "ba38d7afac5966714a561ec48b6f9d2afad266ea5f9c99af8266318c80f0a5ed",
+      "render_seconds": 0.07445475365966558
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/63bb37dc4b9b06aa41a46c9d904566c4772d8aa28494aa6ee7f30ef85bd716be/T.png",
+      "image_sha256": "ba38d7afac5966714a561ec48b6f9d2afad266ea5f9c99af8266318c80f0a5ed",
+      "render_seconds": 0.0704716257750988
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/63bb37dc4b9b06aa41a46c9d904566c4772d8aa28494aa6ee7f30ef85bd716be/V1.png",
+      "image_sha256": "ba38d7afac5966714a561ec48b6f9d2afad266ea5f9c99af8266318c80f0a5ed",
+      "render_seconds": 0.07090940978378057
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/63bb37dc4b9b06aa41a46c9d904566c4772d8aa28494aa6ee7f30ef85bd716be/V2.png",
+      "image_sha256": "ba38d7afac5966714a561ec48b6f9d2afad266ea5f9c99af8266318c80f0a5ed",
+      "render_seconds": 0.0715378001332283
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/63bb37dc4b9b06aa41a46c9d904566c4772d8aa28494aa6ee7f30ef85bd716be/V3.png",
+      "image_sha256": "ba38d7afac5966714a561ec48b6f9d2afad266ea5f9c99af8266318c80f0a5ed",
+      "render_seconds": 0.07068160269409418
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/63bb37dc4b9b06aa41a46c9d904566c4772d8aa28494aa6ee7f30ef85bd716be/V4.png",
+      "image_sha256": "ba38d7afac5966714a561ec48b6f9d2afad266ea5f9c99af8266318c80f0a5ed",
+      "render_seconds": 0.06985506042838097
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/63bb37dc4b9b06aa41a46c9d904566c4772d8aa28494aa6ee7f30ef85bd716be/VT.png",
+      "image_sha256": "ba38d7afac5966714a561ec48b6f9d2afad266ea5f9c99af8266318c80f0a5ed",
+      "render_seconds": 0.07026840932667255
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31",
+      "host": "pengxingchen-91",
+      "pid": 1052061,
+      "source_commit": "685d94cc19f7eb71f5bac375e872c0a538fc6986",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T15:00:48Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 16.837389423511922,
+  "evidence_verified": false
+}

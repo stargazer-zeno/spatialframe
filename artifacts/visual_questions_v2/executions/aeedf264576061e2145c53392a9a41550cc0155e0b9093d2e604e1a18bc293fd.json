@@ -1,0 +1,217 @@
+{
+  "key": "aeedf264576061e2145c53392a9a41550cc0155e0b9093d2e604e1a18bc293fd",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "1b2537d3a122a5411396db3de5ee5677b5360a241d0c76a3efb1fe156406ac2d",
+  "executed_question": "后方穿深蓝长袖上衣的人的抬起准备迈步的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person in the background.",
+        "seconds": 7.391927864402533,
+        "candidates": [
+          {
+            "box": [
+              201.51544189453125,
+              65.8609848022461,
+              247.4251708984375,
+              186.1703338623047
+            ],
+            "score": 0.30848976969718933,
+            "label": "person"
+          },
+          {
+            "box": [
+              425.29010009765625,
+              51.827388763427734,
+              485.0896911621094,
+              229.38230895996094
+            ],
+            "score": 0.28571978211402893,
+            "label": "person"
+          },
+          {
+            "box": [
+              114.0634765625,
+              50.22043991088867,
+              264.3240661621094,
+              340.80657958984375
+            ],
+            "score": 0.2930756211280823,
+            "label": "person"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:深蓝长袖上衣",
+        "unsupported_target_modifier:准备迈步"
+      ],
+      "original": {
+        "owner_text": "后方穿深蓝长袖上衣",
+        "target_text": "人的抬起准备迈步的脚",
+        "owner_query": "person.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "后方穿深蓝长袖上衣的人",
+        "target_text": "抬起准备迈步的脚",
+        "owner_query": "person in the background.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "后方穿深蓝长袖上衣的人",
+        "target_text": "抬起准备迈步的脚",
+        "owner_query": "person in the background.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "后方穿深蓝长袖上衣的人",
+      "target_text": "抬起准备迈步的脚",
+      "owner_query": "person in the background.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 7.392114602029324,
+    "tool_calls": 1,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/aeedf264576061e2145c53392a9a41550cc0155e0b9093d2e604e1a18bc293fd/C0.png",
+      "image_sha256": "5439fc02d7a3f8351125a2d0f6944751fdb5c8b8839eec39c57538820488c90c",
+      "render_seconds": 0.0601874478161335
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/aeedf264576061e2145c53392a9a41550cc0155e0b9093d2e604e1a18bc293fd/T.png",
+      "image_sha256": "5439fc02d7a3f8351125a2d0f6944751fdb5c8b8839eec39c57538820488c90c",
+      "render_seconds": 0.05503498390316963
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/aeedf264576061e2145c53392a9a41550cc0155e0b9093d2e604e1a18bc293fd/V1.png",
+      "image_sha256": "5439fc02d7a3f8351125a2d0f6944751fdb5c8b8839eec39c57538820488c90c",
+      "render_seconds": 0.05551355145871639
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/aeedf264576061e2145c53392a9a41550cc0155e0b9093d2e604e1a18bc293fd/V2.png",
+      "image_sha256": "5439fc02d7a3f8351125a2d0f6944751fdb5c8b8839eec39c57538820488c90c",
+      "render_seconds": 0.056231128983199596
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/aeedf264576061e2145c53392a9a41550cc0155e0b9093d2e604e1a18bc293fd/V3.png",
+      "image_sha256": "5439fc02d7a3f8351125a2d0f6944751fdb5c8b8839eec39c57538820488c90c",
+      "render_seconds": 0.05571864265948534
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/aeedf264576061e2145c53392a9a41550cc0155e0b9093d2e604e1a18bc293fd/V4.png",
+      "image_sha256": "5439fc02d7a3f8351125a2d0f6944751fdb5c8b8839eec39c57538820488c90c",
+      "render_seconds": 0.05638348124921322
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/aeedf264576061e2145c53392a9a41550cc0155e0b9093d2e604e1a18bc293fd/VT.png",
+      "image_sha256": "5439fc02d7a3f8351125a2d0f6944751fdb5c8b8839eec39c57538820488c90c",
+      "render_seconds": 0.05557265877723694
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 7.790857614949346,
+  "evidence_verified": false
+}

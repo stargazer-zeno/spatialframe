@@ -1,0 +1,281 @@
+{
+  "key": "a01e8b55e7d0db8171b410fa00c847d558a5008f2295d7ce169f0a8c1e4a2353",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "55d4278f47c13e4e1ef61e46dede6bd39bfbd337fc7a302ef96c2c8cff9c8295",
+  "executed_question": "穿白色短袖深色短裤的足球运动员的迈向前方足球的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "soccer player wearing white shirt wearing dark shorts.",
+        "seconds": 7.30651246663183,
+        "candidates": [
+          {
+            "box": [
+              415.0033874511719,
+              90.12091064453125,
+              470.004150390625,
+              174.9186553955078
+            ],
+            "score": 0.431026428937912,
+            "label": "shirt"
+          },
+          {
+            "box": [
+              335.5482177734375,
+              56.295841217041016,
+              539.7803344726562,
+              286.787841796875
+            ],
+            "score": 0.5678036212921143,
+            "label": "soccer player"
+          },
+          {
+            "box": [
+              335.3362731933594,
+              48.778263092041016,
+              439.71270751953125,
+              280.34051513671875
+            ],
+            "score": 0.2586609721183777,
+            "label": "soccer player"
+          },
+          {
+            "box": [
+              361.360595703125,
+              152.9239501953125,
+              420.58575439453125,
+              197.28860473632812
+            ],
+            "score": 0.28473570942878723,
+            "label": "shorts"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          315,
+          33,
+          561,
+          310
+        ],
+        "seconds": 5.451030696742237,
+        "candidates": [
+          {
+            "box": [
+              201.07777404785156,
+              217.4262237548828,
+              224.10018920898438,
+              252.38575744628906
+            ],
+            "score": 0.33616265654563904,
+            "label": "foot"
+          },
+          {
+            "box": [
+              90.10892486572266,
+              228.4392547607422,
+              123.57372283935547,
+              244.4370880126953
+            ],
+            "score": 0.3230283558368683,
+            "label": "foot"
+          },
+          {
+            "box": [
+              20.87409019470215,
+              228.9004669189453,
+              42.5252799987793,
+              245.25241088867188
+            ],
+            "score": 0.27016913890838623,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_object_action",
+        "unsupported_target_modifier:迈向前方"
+      ],
+      "original": {
+        "owner_text": "穿白色短袖深色短裤的足球运动员",
+        "target_text": "迈向前方足球的脚",
+        "owner_query": "person.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿白色短袖深色短裤的足球运动员",
+        "target_text": "迈向前方足球的脚",
+        "owner_query": "soccer player wearing white shirt wearing dark shorts.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿白色短袖深色短裤的足球运动员",
+        "target_text": "迈向前方足球的脚",
+        "owner_query": "soccer player wearing white shirt wearing dark shorts.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿白色短袖深色短裤的足球运动员",
+      "target_text": "迈向前方足球的脚",
+      "owner_query": "soccer player wearing white shirt wearing dark shorts.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        335.5482177734375,
+        56.295841217041016,
+        539.7803344726562,
+        286.787841796875
+      ],
+      "score": 0.5678036212921143,
+      "label": "soccer player"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.757802261970937,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/a01e8b55e7d0db8171b410fa00c847d558a5008f2295d7ce169f0a8c1e4a2353/C0.png",
+      "image_sha256": "b0bca58a579864cc1db21644351b93ad42f1c33933e584c3991a6a2a5281e45f",
+      "render_seconds": 0.08980082347989082
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a01e8b55e7d0db8171b410fa00c847d558a5008f2295d7ce169f0a8c1e4a2353/T.png",
+      "image_sha256": "b0bca58a579864cc1db21644351b93ad42f1c33933e584c3991a6a2a5281e45f",
+      "render_seconds": 0.09582746494561434
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a01e8b55e7d0db8171b410fa00c847d558a5008f2295d7ce169f0a8c1e4a2353/V1.png",
+      "image_sha256": "b0bca58a579864cc1db21644351b93ad42f1c33933e584c3991a6a2a5281e45f",
+      "render_seconds": 0.07221892010420561
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a01e8b55e7d0db8171b410fa00c847d558a5008f2295d7ce169f0a8c1e4a2353/V2.png",
+      "image_sha256": "b0bca58a579864cc1db21644351b93ad42f1c33933e584c3991a6a2a5281e45f",
+      "render_seconds": 0.07109096087515354
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a01e8b55e7d0db8171b410fa00c847d558a5008f2295d7ce169f0a8c1e4a2353/V3.png",
+      "image_sha256": "b0bca58a579864cc1db21644351b93ad42f1c33933e584c3991a6a2a5281e45f",
+      "render_seconds": 0.07373062614351511
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a01e8b55e7d0db8171b410fa00c847d558a5008f2295d7ce169f0a8c1e4a2353/V4.png",
+      "image_sha256": "b0bca58a579864cc1db21644351b93ad42f1c33933e584c3991a6a2a5281e45f",
+      "render_seconds": 0.07205223198980093
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a01e8b55e7d0db8171b410fa00c847d558a5008f2295d7ce169f0a8c1e4a2353/VT.png",
+      "image_sha256": "b0bca58a579864cc1db21644351b93ad42f1c33933e584c3991a6a2a5281e45f",
+      "render_seconds": 0.07213851623237133
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 13.30859723687172,
+  "evidence_verified": false
+}

@@ -1,0 +1,260 @@
+{
+  "key": "1aa0c24fa4d69947464146a62e639c3195841ef05e75bbbecac68e915b64e8c2",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "2c296cd0b2d2f5ae191fba105120e0a691a867f5d96547432bbfd3b918f62514",
+  "executed_question": "打伞穿粉色上衣长裙的女子的向前迈出的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "woman wearing pink shirt.",
+        "seconds": 6.5542484587058425,
+        "candidates": [
+          {
+            "box": [
+              367.4997253417969,
+              139.3927459716797,
+              490.104248046875,
+              477.7516784667969
+            ],
+            "score": 0.7816465497016907,
+            "label": "woman"
+          },
+          {
+            "box": [
+              407.25738525390625,
+              194.80044555664062,
+              474.57025146484375,
+              301.5218811035156
+            ],
+            "score": 0.4060288965702057,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot stepping forward.",
+        "crop_box": [
+          355,
+          105,
+          503,
+          495
+        ],
+        "seconds": 5.349975301884115,
+        "candidates": [
+          {
+            "box": [
+              36.08496856689453,
+              346.4533996582031,
+              77.04423522949219,
+              372.7347717285156
+            ],
+            "score": 0.32713204622268677,
+            "label": "foot"
+          },
+          {
+            "box": [
+              75.215087890625,
+              349.96368408203125,
+              122.7669448852539,
+              370.00579833984375
+            ],
+            "score": 0.2953464090824127,
+            "label": "foot"
+          },
+          {
+            "box": [
+              8.28543472290039,
+              342.1552734375,
+              52.55235290527344,
+              361.99749755859375
+            ],
+            "score": 0.3251098394393921,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:打伞长裙"
+      ],
+      "original": {
+        "owner_text": "打伞穿粉色上衣长裙的女子",
+        "target_text": "向前迈出的脚",
+        "owner_query": "woman.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "打伞穿粉色上衣长裙的女子",
+        "target_text": "向前迈出的脚",
+        "owner_query": "woman wearing pink shirt.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "打伞穿粉色上衣长裙的女子",
+        "target_text": "向前迈出的脚",
+        "owner_query": "woman wearing pink shirt.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "打伞穿粉色上衣长裙的女子",
+      "target_text": "向前迈出的脚",
+      "owner_query": "woman wearing pink shirt.",
+      "target_query": "foot stepping forward.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        367.4997253417969,
+        139.3927459716797,
+        490.104248046875,
+        477.7516784667969
+      ],
+      "score": 0.7816465497016907,
+      "label": "woman"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.90456668753177,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/1aa0c24fa4d69947464146a62e639c3195841ef05e75bbbecac68e915b64e8c2/C0.png",
+      "image_sha256": "c0153af12d8ddfb04c196eab3240b96d7c81a25d02da4eebf183b2e2b5d0819a",
+      "render_seconds": 0.10400441009551287
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1aa0c24fa4d69947464146a62e639c3195841ef05e75bbbecac68e915b64e8c2/T.png",
+      "image_sha256": "c0153af12d8ddfb04c196eab3240b96d7c81a25d02da4eebf183b2e2b5d0819a",
+      "render_seconds": 0.09464667458087206
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1aa0c24fa4d69947464146a62e639c3195841ef05e75bbbecac68e915b64e8c2/V1.png",
+      "image_sha256": "c0153af12d8ddfb04c196eab3240b96d7c81a25d02da4eebf183b2e2b5d0819a",
+      "render_seconds": 0.09510526806116104
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1aa0c24fa4d69947464146a62e639c3195841ef05e75bbbecac68e915b64e8c2/V2.png",
+      "image_sha256": "c0153af12d8ddfb04c196eab3240b96d7c81a25d02da4eebf183b2e2b5d0819a",
+      "render_seconds": 0.09536105953156948
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1aa0c24fa4d69947464146a62e639c3195841ef05e75bbbecac68e915b64e8c2/V3.png",
+      "image_sha256": "c0153af12d8ddfb04c196eab3240b96d7c81a25d02da4eebf183b2e2b5d0819a",
+      "render_seconds": 0.09539089910686016
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1aa0c24fa4d69947464146a62e639c3195841ef05e75bbbecac68e915b64e8c2/V4.png",
+      "image_sha256": "c0153af12d8ddfb04c196eab3240b96d7c81a25d02da4eebf183b2e2b5d0819a",
+      "render_seconds": 0.09583065938204527
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1aa0c24fa4d69947464146a62e639c3195841ef05e75bbbecac68e915b64e8c2/VT.png",
+      "image_sha256": "c0153af12d8ddfb04c196eab3240b96d7c81a25d02da4eebf183b2e2b5d0819a",
+      "render_seconds": 0.09446390811353922
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31",
+      "host": "pengxingchen-91",
+      "pid": 1052061,
+      "source_commit": "685d94cc19f7eb71f5bac375e872c0a538fc6986",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T15:00:48Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 12.583463246002793,
+  "evidence_verified": false
+}

@@ -2,31 +2,18 @@
 
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-20。
 
-## 当前执行：已按用户命令继续（2026-10-20，阶段未完成）
+## 当前交付：正式问题与真实观察、训练准备自动工作已完成（2026-10-20）
 
-用户附件授权完成正式问题导出、真实工具与新增train小smoke、原21组回执入口、六组训练配置准备，交付后停止；不启动正式训练、全量回答评价或RL。当前同主机`pengxingchen-91`、CIFS `//172.20.137.85/pengxingchen`、唯一任务checkout `/root/nas/spatialframe_tasks/visual-assistance-prep`，分支`research/visual-assistance-prep-20261019`。旧checkout和用户depthlm.pdf未改；只读8776服务PID1002502保留，旧未跟踪review_service.log不提交、不删除。之前未推送的36dc43d/28c0276已正常补推。
+用途与下一步：先查看[完整中文报告](visual_questions_v2_report.md)，由用户检查结果并按原21组提交真实人工回执。本阶段交付后停止；不自动启动六组正式训练、全量回答评价、RL，不重做629预标注或已完成模型smoke。
 
-### 已完成与真实边界
-
-- **正式输入：** `data/annotations/visual_questions_v2/manifest.json`冻结1770中文题：旧train640、新train640、calibration106、old_dev200、new_eval184。工具输入与答案/审核几何/英文来源分离，完整解析结果与图像/后端身份决定执行缓存，逐题提示和版本独立。`input_audit.json`逐项核对1770题，`preservation_check.json`确认22项旧输入/产物/身份SHA未改；629预标注、原失败缓存与旧raw保留。
-- **真实smoke：** 工具源码2eb5610，run `20261020T073033Z_pengxingchen-91_formal_question_tools_smoke_55019f98`，10源图/20题、10执行/18底层调用，12题ok/8查询失败；固定10图已实际查看并记录目标误选、宽框及多人骨架风险。70视图核验通过，6可用源图四步增量表示均实际改变像素。回答源码a9cb373，run `20261020T073615Z_pengxingchen-91_formal_question_model_20784843`，120真实记录，0格式失败、0自主/20指定实时调用（12ok/8失败）；raw SHA `9b3f7411cd75acb76ce7ea7c7673900ec8ef5d2eeb9fb305d2a925f42eb04d39`。回答GPU0任务已退出，不驻留，不据结果调规则。
-- **回执与训练准备：** 原21组/412候选入口已通过实际Chromium导出、导入、错误扩审原组20项和smoke页面核验；合成回执已丢弃，真实人审0、批准组0、新增接收0。问题修订版本和原训练队列替补请求入口已实现。六组协议、140真实processor监督mask、56个meta LoRA目标及基座小文件/优化器默认参数检查通过；未加载基础权重做训练、未创建优化器。完整六组样本清单尚待全量观察。
-- **开发检查：** 最新相关12项测试通过（0.109秒），包括临时目录回执修订/顺序替补和单表示渲染失败审计。当前页面仅展示20题工具smoke与120回答，不代表1770题已交付；最终全套测试尚未运行。[执行中报告](visual_questions_v2_report.md)记录详细证据和回执命令。
-
-### 当前运行与后续验收
-
-用户已重新激活目标。同主机/NAS、分支685d94c接管，原计算已停止且已跟踪工作区干净；continuation_preflight.json核对1370题/685完整缓存JSON及部分映射SHA、实际module路径、问题manifest、源码和后端身份一致。新run `artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31`，真实源码685d94cc19f7eb71f5bac375e872c0a538fc6986、Python1052061、Conda1052034、会话65265。工具模块SHA与旧run一致；按完整1770题重建映射，逐张验证完整缓存PNG后复用，仅为缺少缓存的400题执行工具。不恢复中断的单次推理，不覆盖旧run/暂停日志；当前日志all_tools_continuation_launch.log。
-
-新会话正在验证缓存并运行。实际进度读新run/status.json；不要将前缀缓存映射的计数理解为重复定位。待真实终态后依次全量工具审计、六组清单/独立审计、最终页面/browser、完整unittest、报告/成本/进程/文件索引和Git交付。新增人审/接收仍0，正式训练/全量回答评价/RL不启动。
-
-### 历史暂停交接（已获继续命令，原证据保留）
-
-- 用户明确要求“先暂停一下，等我命令再继续执行”。核实主机、PID启动身份、cwd和完整命令后，仅向本任务Python1020883发送SIGINT；会话12069实际exit130，Python及Conda1020875均已退出。只读8776服务1002502保留；没有新建计算或GPU等待任务。
-- 中断run：`artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517`；实际推理源码`d5c5583c4d8e554f3a25da7c07f8fbeea246448c`，问题manifest SHA `c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f`。runner真实终态保留`failed/KeyboardInterrupt()`，不改写成完成；1370/1770题已写入partial_question_views.jsonl（旧train640＋新train640＋校准90），其余400题未完成。
-- `artifacts/visual_questions_v2/pause_record.json`保存终态、部分映射SHA和资源位置。完整run、部分映射、PNG和未提交全量执行缓存保留NAS；已跟踪smoke不变，未提交缓存尚无完整Git备份。停止时正在处理的样本可能留下部分产物，一并保留，不混入已完成结果。旧review_service.log仍不提交。
-- 当时等待明确继续命令，现已由上述重新激活请求解除。恢复前已核实同主机/NAS/任务归属及Git状态；保留本次中断run。runner没有中断推理续跑支持，应使用新run ID，允许仅复用图像/完整查询/后端身份一致且哈希通过的完整缓存；不覆盖原部分记录，不盲目重复已有定位。
-- 恢复后的完成顺序：完整1770题工具映射 → `visual_question_audit all` → `visual_training_prep build`及独立样本/接收数审计 → 全量页面/browser --final → 最终全套unittest → 报告/成本/进程退出/文件索引 → 提交推送并核实远程SHA。新增人审与接收仍0，正式训练、全量回答评价、RL不启动。
-- 暂停前实现/检查提交5efc784、交接整理提交fabb92e；后者此前已核实远程一致。本次暂停提交与远程核实在交付消息说明，推理源码仍为d5c5583。阶段未完成。
+- **结果：** 1770正式中文题、885执行缓存、6195七表示图通过全量审计；工具1204题ok/566失败，均保留真实成本。602可用源图中V2→V3有1例仅两参考点、没有额外点，真实保留。固定新train10图/20题已实际查看，120条回答smoke：0自主/20指定实时调用、0格式失败；不是准确率收益或独立人审证据。
+- **接收与训练：** 新train320和新评价92（上50/下42）全部待接收；真实人审0、批准组0、新增接收0，正式训练仍旧320源图。原21组页面导出/导入、错误扩审和修订入口完成；合成回执已丢弃。六组14080任务/1760目标更新、19单元/9310目标回答准备通过，实际接收清单分开保存；640组正式检查拒绝不足分母。140真实mask与56meta LoRA目标通过，未训练。
+- **验收：** 全套unittest209项通过（12.365秒）；浏览器通过1770题/120smoke、21组、6225唯一图片及全部筛选，无页面错误。输入/旧raw保存审计复用绑定原始身份；最终证据见artifacts/visual_questions_v2及delivery_manifest.json。最终代码确定后只执行此次完整unittest，未重复大权重核验。
+- **计算身份：** 工具smoke源2eb5610、回答smoke源a9cb373、旧全量工具源d5c5583。用户暂停时1370题、Python1020883/会话12069按已核实身份SIGINT退出130，原run/日志/部分映射保留。用户重新激活后685完整缓存通过核验，新run `20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31`源685d94c、Python1052061/会话65265正常exit0，仅新增200执行补齐400题。原暂停元数据不改写为完成。
+- **进程与页面：** 所有任务计算和验收进程均已退出，无GPU等待；回答GPU0已释放。只读服务1002502保留，绑定127.0.0.1:8776，页面位于`artifacts/visual_questions_v2/review.html`与`observations.html`；未验证用户侧转发。其他用户进程未动，旧review_service.log保持NAS未跟踪。
+- **工作区与Git：** 主机pengxingchen-91，同CIFS `//172.20.137.85/pengxingchen`，checkout `/root/nas/spatialframe_tasks/visual-assistance-prep`，分支`research/visual-assistance-prep-20261019`；交付前实现/交接28080be已核实远程。本次完整交付提交/远程SHA在交付消息核实，不自引用回写。原checkout及depthlm.pdf未改，不合并main。
+- **保存位置：** 正式输入在data/annotations/visual_questions_v2；紧凑执行/raw/清单/页面/审计和索引随Git。PNG在artifacts/tool_views/visual_questions_v2，完整run与中断部分映射在artifacts/runs，均留NAS；权重/初始adapter仍按原resource_map.json，完整路径和SHA见run_index.json及delivery_manifest。中断在途单次调用无完整计时，未编造成本；可核算的完整组件调用含实时smoke共2152次。
+- **下一动作与验收条件：** 等用户结果检查及原21组真实抽检回执；错误扩审原组、必要修订/顺序替补后，按真实接收数重算正式分母。问题修改只补相关身份缓存，标签修改不重复定位。没有真实回执时不把新增候选计入正式训练，不因缺人审重做已完成自动工作。本阶段没有未完成自动计算或遗留等待者。
 
 ## 历史复核：准备阶段已复核（2026-10-20，已进入上述执行阶段）
 

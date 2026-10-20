@@ -1,0 +1,184 @@
+{
+  "status": "complete_recorded_costs",
+  "cache": {
+    "questions": 1770,
+    "unique_executions": 885,
+    "historical_reused_executions": 10,
+    "new_component_calls": 2116,
+    "actual_recorded_component_calls": 2134,
+    "new_tool_seconds": 9616.200889298692,
+    "render_seconds": 476.82149081211537,
+    "materialization_seconds_including_render_and_load": 10119.730039069429
+  },
+  "cache_origins": {
+    "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517": 665,
+    "historical_prior_stage": 10,
+    "artifacts/runs/20261020T073033Z_pengxingchen-91_formal_question_tools_smoke_55019f98": 10,
+    "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31": 200
+  },
+  "model_smoke_counts": {
+    "format_errors": 0,
+    "records:C0": 20,
+    "specified_calls": 20,
+    "records:T": 20,
+    "records:V2": 20,
+    "records:V3": 20,
+    "records:DYNAMIC": 20,
+    "autonomous_calls": 0,
+    "records:FIXED_LIVE": 20,
+    "live_status:ok": 12,
+    "live_component_calls": 36,
+    "live_status:unavailable": 8
+  },
+  "model_smoke_cost": {
+    "input_tokens": 41710,
+    "generated_tokens": 1308,
+    "visual_tokens": 23880,
+    "elapsed_seconds": 112.75366356689483,
+    "generation_seconds": 108.23403755109757,
+    "live_dispatch_seconds": 180.8357912208885
+  },
+  "new_complete_component_calls_including_live": 2152,
+  "definitions": [
+    "Cache totals count each equivalent execution once across body/screen and seven representations.",
+    "New-tool totals include the new-train smoke already present in the all-cache set; do not add smoke cache cost twice.",
+    "Historical prior-stage 10 executions / 18 component calls are recorded but not recharged.",
+    "Materialization includes rendering/loading and overlaps tool/render timing; do not sum overlapping fields.",
+    "Live smoke is separate from cached observations: 20 fresh specified requests / 36 component calls.",
+    "One manually interrupted in-flight request has no complete result or component timing; retained log does not support inventing its cost. Recorded totals exclude that unmeasured partial request, cache verification I/O and user pause time."
+  ],
+  "by_split_summary": {
+    "old_train": {
+      "questions": 640,
+      "ok": 452,
+      "unavailable": 188,
+      "failure_questions": {
+        "pose_missing": 12,
+        "detection_failed": 112,
+        "query_unavailable": 64
+      },
+      "warning_occurrences": 1138,
+      "point_count_question_distribution": {
+        "1": 2,
+        "8": 58,
+        "10": 54,
+        "9": 30,
+        "12": 236,
+        "0": 178,
+        "4": 14,
+        "11": 24,
+        "6": 18,
+        "5": 10,
+        "7": 14,
+        "3": 2
+      },
+      "new_component_calls": 782,
+      "tool_seconds": 3474.3081622626632,
+      "render_seconds": 206.5312050897628
+    },
+    "old_dev": {
+      "questions": 200,
+      "ok": 136,
+      "unavailable": 64,
+      "failure_questions": {
+        "detection_failed": 44,
+        "query_unavailable": 20
+      },
+      "warning_occurrences": 268,
+      "point_count_question_distribution": {
+        "0": 64,
+        "12": 70,
+        "8": 16,
+        "5": 10,
+        "4": 4,
+        "11": 8,
+        "6": 8,
+        "10": 12,
+        "9": 6,
+        "7": 2
+      },
+      "new_component_calls": 244,
+      "tool_seconds": 1170.895264364779,
+      "render_seconds": 45.88851242791861
+    },
+    "calibration": {
+      "questions": 106,
+      "ok": 62,
+      "unavailable": 44,
+      "failure_questions": {
+        "detection_failed": 26,
+        "query_unavailable": 16,
+        "pose_missing": 2
+      },
+      "warning_occurrences": 200,
+      "point_count_question_distribution": {
+        "8": 8,
+        "10": 8,
+        "6": 4,
+        "0": 44,
+        "12": 30,
+        "4": 2,
+        "7": 4,
+        "9": 4,
+        "11": 2
+      },
+      "new_component_calls": 120,
+      "tool_seconds": 569.616677149199,
+      "render_seconds": 28.2956347418949
+    },
+    "new_train": {
+      "questions": 640,
+      "ok": 442,
+      "unavailable": 198,
+      "failure_questions": {
+        "query_unavailable": 100,
+        "detection_failed": 90,
+        "pose_missing": 8
+      },
+      "warning_occurrences": 840,
+      "point_count_question_distribution": {
+        "8": 40,
+        "10": 62,
+        "0": 192,
+        "12": 226,
+        "4": 12,
+        "11": 56,
+        "9": 8,
+        "7": 14,
+        "3": 10,
+        "6": 12,
+        "2": 2,
+        "5": 6
+      },
+      "new_component_calls": 764,
+      "tool_seconds": 3431.771244692616,
+      "render_seconds": 154.52758717350662
+    },
+    "new_eval": {
+      "questions": 184,
+      "ok": 112,
+      "unavailable": 72,
+      "failure_questions": {
+        "detection_failed": 36,
+        "pose_missing": 2,
+        "query_unavailable": 34
+      },
+      "warning_occurrences": 280,
+      "point_count_question_distribution": {
+        "8": 8,
+        "12": 72,
+        "11": 6,
+        "10": 8,
+        "0": 72,
+        "5": 8,
+        "9": 2,
+        "6": 4,
+        "7": 4
+      },
+      "new_component_calls": 206,
+      "tool_seconds": 969.609540829435,
+      "render_seconds": 41.57855137903243
+    }
+  },
+  "evidence_verified": false
+}

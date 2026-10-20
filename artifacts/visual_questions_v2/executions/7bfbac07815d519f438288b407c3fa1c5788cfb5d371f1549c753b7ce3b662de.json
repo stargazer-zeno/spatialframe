@@ -1,0 +1,229 @@
+{
+  "key": "7bfbac07815d519f438288b407c3fa1c5788cfb5d371f1549c753b7ce3b662de",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "0218020651b6cdcc0051563f75750c8200d34fc49bf34cc053cd59c1f13cad03",
+  "executed_question": "最右侧红衣女子的抬起的雪鞋属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "woman wearing red shirt on the right.",
+        "seconds": 6.758674027398229,
+        "candidates": [
+          {
+            "box": [
+              368.4000244140625,
+              123.59239959716797,
+              593.3977661132812,
+              376.8204040527344
+            ],
+            "score": 0.6604830622673035,
+            "label": "woman"
+          },
+          {
+            "box": [
+              467.4936218261719,
+              158.33799743652344,
+              588.7803955078125,
+              277.661376953125
+            ],
+            "score": 0.3927994668483734,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          455,
+          146,
+          601,
+          290
+        ],
+        "seconds": 4.817039962857962,
+        "candidates": []
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_target_modifier:雪"
+      ],
+      "original": {
+        "owner_text": "最右侧红衣女子",
+        "target_text": "抬起的雪鞋",
+        "owner_query": "woman wearing red shirt on the right.",
+        "target_query": "raised foot.",
+        "direction": "right",
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "最右侧红衣女子",
+        "target_text": "抬起的雪鞋",
+        "owner_query": "woman wearing red shirt on the right.",
+        "target_query": "foot raised.",
+        "direction": "right",
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "最右侧红衣女子",
+        "target_text": "抬起的雪鞋",
+        "owner_query": "woman wearing red shirt on the right.",
+        "target_query": "foot raised.",
+        "direction": "right",
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "最右侧红衣女子",
+      "target_text": "抬起的雪鞋",
+      "owner_query": "woman wearing red shirt on the right.",
+      "target_query": "foot raised.",
+      "direction": "right",
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        467.4936218261719,
+        158.33799743652344,
+        588.7803955078125,
+        277.661376953125
+      ],
+      "score": 0.3927994668483734,
+      "label": "shirt"
+    },
+    "error": "ValueError: no valid detection",
+    "elapsed_seconds": 11.575954397208989,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/7bfbac07815d519f438288b407c3fa1c5788cfb5d371f1549c753b7ce3b662de/C0.png",
+      "image_sha256": "45d16f4565b5d6cf4613145a66fbe78df3a07b8ae1829775dcf351a102751e80",
+      "render_seconds": 0.10325792897492647
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7bfbac07815d519f438288b407c3fa1c5788cfb5d371f1549c753b7ce3b662de/T.png",
+      "image_sha256": "45d16f4565b5d6cf4613145a66fbe78df3a07b8ae1829775dcf351a102751e80",
+      "render_seconds": 0.09737956896424294
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7bfbac07815d519f438288b407c3fa1c5788cfb5d371f1549c753b7ce3b662de/V1.png",
+      "image_sha256": "45d16f4565b5d6cf4613145a66fbe78df3a07b8ae1829775dcf351a102751e80",
+      "render_seconds": 0.0970445815473795
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7bfbac07815d519f438288b407c3fa1c5788cfb5d371f1549c753b7ce3b662de/V2.png",
+      "image_sha256": "45d16f4565b5d6cf4613145a66fbe78df3a07b8ae1829775dcf351a102751e80",
+      "render_seconds": 0.09709753002971411
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7bfbac07815d519f438288b407c3fa1c5788cfb5d371f1549c753b7ce3b662de/V3.png",
+      "image_sha256": "45d16f4565b5d6cf4613145a66fbe78df3a07b8ae1829775dcf351a102751e80",
+      "render_seconds": 0.09627824649214745
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7bfbac07815d519f438288b407c3fa1c5788cfb5d371f1549c753b7ce3b662de/V4.png",
+      "image_sha256": "45d16f4565b5d6cf4613145a66fbe78df3a07b8ae1829775dcf351a102751e80",
+      "render_seconds": 0.09633364155888557
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7bfbac07815d519f438288b407c3fa1c5788cfb5d371f1549c753b7ce3b662de/VT.png",
+      "image_sha256": "45d16f4565b5d6cf4613145a66fbe78df3a07b8ae1829775dcf351a102751e80",
+      "render_seconds": 0.09664767794311047
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 12.26363536529243,
+  "evidence_verified": false
+}

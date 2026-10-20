@@ -1,0 +1,191 @@
+{
+  "status": "automatic_scope_verified",
+  "utc": "2026-10-20T15:54:49.228201+00:00",
+  "requirements": [
+    {
+      "requirement": "formal_question_export",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "1770 Chinese body/screen questions, exact source linkage and separate input/answer/geometry/English provenance",
+      "evidence": [
+        "input_audit.json",
+        "../../data/annotations/visual_questions_v2/manifest.json"
+      ]
+    },
+    {
+      "requirement": "tool_input_isolation",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "Runtime image/question whitelist, tool non-gold fields and frozen question consistency through views/training",
+      "evidence": [
+        "all_audit.json",
+        "training/audit.json",
+        "tests_delivery.log"
+      ]
+    },
+    {
+      "requirement": "cache_identity",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "Image/full equivalent query/backend identity; 885 executions with 1770 per-question mappings; 685 pre-pause caches unchanged in final mapping",
+      "evidence": [
+        "all_audit.json",
+        "continuation_preflight.json"
+      ]
+    },
+    {
+      "requirement": "fixed_real_smoke",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "10 frozen new-train sources actually executed and visually inspected, natural errors retained",
+      "evidence": [
+        "smoke_audit.json",
+        "smoke_visual_review.json",
+        "smoke_inspection_index.json"
+      ]
+    },
+    {
+      "requirement": "real_answer_smoke",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "120 actual records, zero autonomous and 20 specified calls, strict format and token/pixel/greedy constraints verified",
+      "evidence": [
+        "smoke_model_audit.json",
+        "smoke_model_execution.json",
+        "smoke_raw.jsonl"
+      ]
+    },
+    {
+      "requirement": "all_fixed_observations",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "All train first, then calibration/olddev/neweval tools only; 1770 complete, no evaluation answer predictions",
+      "evidence": [
+        "all_tools_execution.json",
+        "all_audit.json",
+        "run_index.json"
+      ]
+    },
+    {
+      "requirement": "seven_representations",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "6195 image/geometry/prompt relationships checked; no fabricated points; actual single V3/V2 equality retained",
+      "evidence": [
+        "all_audit.json",
+        "representation_exception.json"
+      ]
+    },
+    {
+      "requirement": "real_counts_and_cost",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "Per-split failures/warnings/point distributions/cost; one count per execution, historical cost not recharged; interrupted request timing unknown",
+      "evidence": [
+        "cost_summary.json",
+        "all_audit.json"
+      ]
+    },
+    {
+      "requirement": "human_receipt_entry",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "Same 412 candidates and 21 frozen groups; actual browser export/import and original-group error expansion; synthetic receipts discarded",
+      "evidence": [
+        "browser_final.json",
+        "receipt_schema_check.json"
+      ]
+    },
+    {
+      "requirement": "no_false_acceptance",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "New train320/new eval92 all pending, actual checked/approved/accepted zero; actual human checks separate from group approval",
+      "evidence": [
+        "training/manifest.json",
+        "browser_final.json",
+        "tests_delivery.log"
+      ]
+    },
+    {
+      "requirement": "local_revision_and_replacement",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "Immutable parent-based revisions, question-specific cache invalidation, label-only cache retained, original training queue replacement request tested",
+      "evidence": [
+        "tests_development.log",
+        "tests_delivery.log"
+      ]
+    },
+    {
+      "requirement": "six_training_groups",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "14080 preview tasks, proper six groups/order/repeats and accepted-only lists; 640-source preflight rejects insufficient accepted count",
+      "evidence": [
+        "training/audit.json",
+        "training/manifest.json"
+      ]
+    },
+    {
+      "requirement": "base_mask_and_hyperparameters",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "Same original Qwen3.5-4B independent LoRA, 140 actual processor masks and 56 meta targets; no optimizer/training",
+      "evidence": [
+        "training/protocol.json",
+        "training/supervision_init_check.json",
+        "training/optimizer_base_reference.json"
+      ]
+    },
+    {
+      "requirement": "frozen_denominators",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "1760 nominal updates, 19 units, 106+200+184=490 questions/9310 answers; actual acceptance remains explicitly smaller",
+      "evidence": [
+        "training/protocol.json",
+        "training/manifest.json"
+      ]
+    },
+    {
+      "requirement": "preservation_and_scope",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "Old annotations/raw/failure records retained; no new image/model downloads, formal training, full answer evaluation or RL",
+      "evidence": [
+        "preservation_check.json",
+        "run_index.json",
+        "pause_record.json"
+      ]
+    },
+    {
+      "requirement": "final_tests_and_pages",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "209 full tests passed, 1770 observations/120 smoke and 6225 images passed real browser; local screenshot inspected",
+      "evidence": [
+        "tests_delivery.log",
+        "browser_final.json",
+        "browser_final.png"
+      ]
+    },
+    {
+      "requirement": "runtime_and_handoff",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "Task compute exited, no GPU waiter, read-only service retained; stopped and continuation runs/source commits distinct",
+      "evidence": [
+        "process_audit.json",
+        "run_index.json",
+        "pause_record.json"
+      ]
+    },
+    {
+      "requirement": "report_docs_and_artifacts",
+      "status": "verified_for_authorized_automatic_scope",
+      "meaning": "Chinese report, progress, implementation order and index updated; compact artifacts bound in delivery manifest",
+      "evidence": [
+        "../../docs/visual_questions_v2_report.md",
+        "../../docs/progress.md",
+        "../../docs/implementation_plan.md",
+        "../../docs/file_index.md"
+      ]
+    }
+  ],
+  "markdown_links_checked": {
+    "docs/visual_questions_v2_report.md": 16,
+    "docs/progress.md": 1,
+    "docs/implementation_plan.md": 22
+  },
+  "actual_new_human_checks": 0,
+  "actual_approved_groups": 0,
+  "actual_new_acceptance": 0,
+  "formal_training_started": false,
+  "stop_after_delivery": true,
+  "git_delivery": "Final delivery commit and exact remote SHA verified separately in final message; no self-referential commit",
+  "evidence_verified": false
+}

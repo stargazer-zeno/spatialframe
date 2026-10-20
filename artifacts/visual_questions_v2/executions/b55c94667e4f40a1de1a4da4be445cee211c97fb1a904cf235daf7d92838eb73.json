@@ -1,0 +1,164 @@
+{
+  "key": "b55c94667e4f40a1de1a4da4be445cee211c97fb1a904cf235daf7d92838eb73",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "f3224141c785ee552cd0647ed4f46133e531c8f766a26821afd9ed8197a07b41",
+  "executed_question": "红衣男子的没有拿东西的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_negation"
+      ],
+      "warnings": [
+        "unsupported_target_modifier:没有拿东西"
+      ],
+      "original": {
+        "owner_text": "红衣男子",
+        "target_text": "没有拿东西的手",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": null,
+      "draft": {
+        "owner_text": "红衣男子",
+        "target_text": "没有拿东西的手",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "error": "ValueError: unsupported_negation",
+    "elapsed_seconds": 0.00014083273708820343,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/b55c94667e4f40a1de1a4da4be445cee211c97fb1a904cf235daf7d92838eb73/C0.png",
+      "image_sha256": "6785b9bae5e4aa4a2f2403c8082bf338860188dbef0302d71ee654b828023125",
+      "render_seconds": 0.14448090735822916
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/b55c94667e4f40a1de1a4da4be445cee211c97fb1a904cf235daf7d92838eb73/T.png",
+      "image_sha256": "6785b9bae5e4aa4a2f2403c8082bf338860188dbef0302d71ee654b828023125",
+      "render_seconds": 0.1359668094664812
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/b55c94667e4f40a1de1a4da4be445cee211c97fb1a904cf235daf7d92838eb73/V1.png",
+      "image_sha256": "6785b9bae5e4aa4a2f2403c8082bf338860188dbef0302d71ee654b828023125",
+      "render_seconds": 0.13589069806039333
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/b55c94667e4f40a1de1a4da4be445cee211c97fb1a904cf235daf7d92838eb73/V2.png",
+      "image_sha256": "6785b9bae5e4aa4a2f2403c8082bf338860188dbef0302d71ee654b828023125",
+      "render_seconds": 0.13566999975591898
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/b55c94667e4f40a1de1a4da4be445cee211c97fb1a904cf235daf7d92838eb73/V3.png",
+      "image_sha256": "6785b9bae5e4aa4a2f2403c8082bf338860188dbef0302d71ee654b828023125",
+      "render_seconds": 0.1352746430784464
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/b55c94667e4f40a1de1a4da4be445cee211c97fb1a904cf235daf7d92838eb73/V4.png",
+      "image_sha256": "6785b9bae5e4aa4a2f2403c8082bf338860188dbef0302d71ee654b828023125",
+      "render_seconds": 0.16333938855677843
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "query_unavailable",
+      "image": "artifacts/tool_views/visual_questions_v2/b55c94667e4f40a1de1a4da4be445cee211c97fb1a904cf235daf7d92838eb73/VT.png",
+      "image_sha256": "6785b9bae5e4aa4a2f2403c8082bf338860188dbef0302d71ee654b828023125",
+      "render_seconds": 0.13726799748837948
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 0.9909364040941,
+  "evidence_verified": false
+}

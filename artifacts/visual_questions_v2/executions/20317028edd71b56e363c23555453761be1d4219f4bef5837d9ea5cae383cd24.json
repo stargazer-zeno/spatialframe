@@ -1,0 +1,251 @@
+{
+  "key": "20317028edd71b56e363c23555453761be1d4219f4bef5837d9ea5cae383cd24",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "2c0f35dfb5cfdb2ffe63dd412f24a9b0d62db74b20276e0f78c153d5d343c451",
+  "executed_question": "冲浪男子的位于冲浪板前端的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man.",
+        "seconds": 4.629080655053258,
+        "candidates": [
+          {
+            "box": [
+              74.11103057861328,
+              35.60795593261719,
+              134.50225830078125,
+              170.08074951171875
+            ],
+            "score": 0.8368338346481323,
+            "label": "man"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          68,
+          22,
+          141,
+          184
+        ],
+        "seconds": 6.169612584635615,
+        "candidates": [
+          {
+            "box": [
+              21.98819351196289,
+              139.47900390625,
+              31.881431579589844,
+              147.39512634277344
+            ],
+            "score": 0.28405651450157166,
+            "label": "foot"
+          },
+          {
+            "box": [
+              33.69327163696289,
+              137.1070098876953,
+              47.77280807495117,
+              148.11024475097656
+            ],
+            "score": 0.2780790627002716,
+            "label": "foot"
+          },
+          {
+            "box": [
+              38.29035949707031,
+              135.67276000976562,
+              47.38197708129883,
+              145.0809783935547
+            ],
+            "score": 0.29229676723480225,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:冲浪",
+        "unsupported_target_modifier:位于冲浪板前端"
+      ],
+      "original": {
+        "owner_text": "冲浪男子",
+        "target_text": "位于冲浪板前端的脚",
+        "owner_query": "man.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "冲浪男子",
+        "target_text": "位于冲浪板前端的脚",
+        "owner_query": "man.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "冲浪男子",
+        "target_text": "位于冲浪板前端的脚",
+        "owner_query": "man.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "冲浪男子",
+      "target_text": "位于冲浪板前端的脚",
+      "owner_query": "man.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        74.11103057861328,
+        35.60795593261719,
+        134.50225830078125,
+        170.08074951171875
+      ],
+      "score": 0.8368338346481323,
+      "label": "man"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 10.798932407982647,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/20317028edd71b56e363c23555453761be1d4219f4bef5837d9ea5cae383cd24/C0.png",
+      "image_sha256": "ae1654f7059ffa0e69447ddfac9a23b7bdae928fb768ef4c6fadf20d002a121c",
+      "render_seconds": 0.02791337575763464
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/20317028edd71b56e363c23555453761be1d4219f4bef5837d9ea5cae383cd24/T.png",
+      "image_sha256": "ae1654f7059ffa0e69447ddfac9a23b7bdae928fb768ef4c6fadf20d002a121c",
+      "render_seconds": 0.021742044016718864
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/20317028edd71b56e363c23555453761be1d4219f4bef5837d9ea5cae383cd24/V1.png",
+      "image_sha256": "ae1654f7059ffa0e69447ddfac9a23b7bdae928fb768ef4c6fadf20d002a121c",
+      "render_seconds": 0.021474359557032585
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/20317028edd71b56e363c23555453761be1d4219f4bef5837d9ea5cae383cd24/V2.png",
+      "image_sha256": "ae1654f7059ffa0e69447ddfac9a23b7bdae928fb768ef4c6fadf20d002a121c",
+      "render_seconds": 0.02083728089928627
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/20317028edd71b56e363c23555453761be1d4219f4bef5837d9ea5cae383cd24/V3.png",
+      "image_sha256": "ae1654f7059ffa0e69447ddfac9a23b7bdae928fb768ef4c6fadf20d002a121c",
+      "render_seconds": 0.021376365795731544
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/20317028edd71b56e363c23555453761be1d4219f4bef5837d9ea5cae383cd24/V4.png",
+      "image_sha256": "ae1654f7059ffa0e69447ddfac9a23b7bdae928fb768ef4c6fadf20d002a121c",
+      "render_seconds": 0.021676615811884403
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/20317028edd71b56e363c23555453761be1d4219f4bef5837d9ea5cae383cd24/VT.png",
+      "image_sha256": "ae1654f7059ffa0e69447ddfac9a23b7bdae928fb768ef4c6fadf20d002a121c",
+      "render_seconds": 0.02152376715093851
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 10.9565520696342,
+  "evidence_verified": false
+}

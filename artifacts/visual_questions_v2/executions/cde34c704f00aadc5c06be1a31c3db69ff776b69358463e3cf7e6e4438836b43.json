@@ -1,0 +1,227 @@
+{
+  "key": "cde34c704f00aadc5c06be1a31c3db69ff776b69358463e3cf7e6e4438836b43",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "de02ba0bade386e821d4e4e8bd337c80a99f9cef70fc180e01a935b2f92b37cb",
+  "executed_question": "撑红伞的人的抬起准备迈步的靴子属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person.",
+        "seconds": 6.85381043702364,
+        "candidates": [
+          {
+            "box": [
+              233.09375,
+              150.4725341796875,
+              332.6559143066406,
+              385.99566650390625
+            ],
+            "score": 0.8213919997215271,
+            "label": "person"
+          },
+          {
+            "box": [
+              392.9632568359375,
+              63.715240478515625,
+              471.7122802734375,
+              267.7927551269531
+            ],
+            "score": 0.8142414689064026,
+            "label": "person"
+          },
+          {
+            "box": [
+              516.1688842773438,
+              18.140695571899414,
+              570.5659790039062,
+              140.80519104003906
+            ],
+            "score": 0.7389641404151917,
+            "label": "person"
+          },
+          {
+            "box": [
+              72.3970947265625,
+              212.10406494140625,
+              209.57611083984375,
+              479.63287353515625
+            ],
+            "score": 0.658776581287384,
+            "label": "person"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:撑红伞",
+        "unsupported_target_modifier:准备迈步"
+      ],
+      "original": {
+        "owner_text": "撑红伞",
+        "target_text": "人的抬起准备迈步的靴子",
+        "owner_query": "person.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "撑红伞的人",
+        "target_text": "抬起准备迈步的靴子",
+        "owner_query": "person.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "撑红伞的人",
+        "target_text": "抬起准备迈步的靴子",
+        "owner_query": "person.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "撑红伞的人",
+      "target_text": "抬起准备迈步的靴子",
+      "owner_query": "person.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 6.85432240832597,
+    "tool_calls": 1,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/cde34c704f00aadc5c06be1a31c3db69ff776b69358463e3cf7e6e4438836b43/C0.png",
+      "image_sha256": "e8d21e17cff3296878028fdaee72a65e5062b9d711d3813d0e8165e68a8fc19c",
+      "render_seconds": 0.10572079475969076
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/cde34c704f00aadc5c06be1a31c3db69ff776b69358463e3cf7e6e4438836b43/T.png",
+      "image_sha256": "e8d21e17cff3296878028fdaee72a65e5062b9d711d3813d0e8165e68a8fc19c",
+      "render_seconds": 0.09672940894961357
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/cde34c704f00aadc5c06be1a31c3db69ff776b69358463e3cf7e6e4438836b43/V1.png",
+      "image_sha256": "e8d21e17cff3296878028fdaee72a65e5062b9d711d3813d0e8165e68a8fc19c",
+      "render_seconds": 0.09738070145249367
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/cde34c704f00aadc5c06be1a31c3db69ff776b69358463e3cf7e6e4438836b43/V2.png",
+      "image_sha256": "e8d21e17cff3296878028fdaee72a65e5062b9d711d3813d0e8165e68a8fc19c",
+      "render_seconds": 0.0975795378908515
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/cde34c704f00aadc5c06be1a31c3db69ff776b69358463e3cf7e6e4438836b43/V3.png",
+      "image_sha256": "e8d21e17cff3296878028fdaee72a65e5062b9d711d3813d0e8165e68a8fc19c",
+      "render_seconds": 0.09642363898456097
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/cde34c704f00aadc5c06be1a31c3db69ff776b69358463e3cf7e6e4438836b43/V4.png",
+      "image_sha256": "e8d21e17cff3296878028fdaee72a65e5062b9d711d3813d0e8165e68a8fc19c",
+      "render_seconds": 0.11450105905532837
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/cde34c704f00aadc5c06be1a31c3db69ff776b69358463e3cf7e6e4438836b43/VT.png",
+      "image_sha256": "e8d21e17cff3296878028fdaee72a65e5062b9d711d3813d0e8165e68a8fc19c",
+      "render_seconds": 0.09611728228628635
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 7.570695029571652,
+  "evidence_verified": false
+}

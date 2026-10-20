@@ -1,0 +1,258 @@
+{
+  "key": "dc5d4e5cb4d4f1e296ae8f1e97d47ab2a35dd9b917c3f4c2508432c655d47eb4",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "883e057ce31a70b0d0d94bd37c249838730d66e45cbbd02beab29602e8637a3d",
+  "executed_question": "白背心运动员的向前迈出的鞋属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete wearing white tank top.",
+        "seconds": 4.722235661931336,
+        "candidates": [
+          {
+            "box": [
+              50.07756805419922,
+              15.17086124420166,
+              177.8579864501953,
+              223.83572387695312
+            ],
+            "score": 0.8139022588729858,
+            "label": "athlete"
+          },
+          {
+            "box": [
+              83.50497436523438,
+              51.72149658203125,
+              121.52702331542969,
+              130.28692626953125
+            ],
+            "score": 0.3939611613750458,
+            "label": "tank top"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot stepping forward.",
+        "crop_box": [
+          37,
+          0,
+          191,
+          224
+        ],
+        "seconds": 7.4216101644560695,
+        "candidates": [
+          {
+            "box": [
+              111.35662078857422,
+              206.24778747558594,
+              124.7725601196289,
+              223.46871948242188
+            ],
+            "score": 0.3364826440811157,
+            "label": "foot"
+          },
+          {
+            "box": [
+              13.933867454528809,
+              197.78604125976562,
+              25.47638511657715,
+              223.0263671875
+            ],
+            "score": 0.328585684299469,
+            "label": "foot"
+          },
+          {
+            "box": [
+              13.90477180480957,
+              15.255509376525879,
+              127.02055358886719,
+              222.99412536621094
+            ],
+            "score": 0.2962724566459656,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [],
+      "original": {
+        "owner_text": "白背心运动员",
+        "target_text": "向前迈出的鞋",
+        "owner_query": "person wearing white tank top.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "白背心运动员",
+        "target_text": "向前迈出的鞋",
+        "owner_query": "athlete wearing white tank top.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "白背心运动员",
+        "target_text": "向前迈出的鞋",
+        "owner_query": "athlete wearing white tank top.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "白背心运动员",
+      "target_text": "向前迈出的鞋",
+      "owner_query": "athlete wearing white tank top.",
+      "target_query": "foot stepping forward.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        50.07756805419922,
+        15.17086124420166,
+        177.8579864501953,
+        223.83572387695312
+      ],
+      "score": 0.8139022588729858,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.144344960339367,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/dc5d4e5cb4d4f1e296ae8f1e97d47ab2a35dd9b917c3f4c2508432c655d47eb4/C0.png",
+      "image_sha256": "792f26d878a4f65ce52b6aaf4055355395b0c41156d12bfa33084664bf95e0b1",
+      "render_seconds": 0.024968662299215794
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/dc5d4e5cb4d4f1e296ae8f1e97d47ab2a35dd9b917c3f4c2508432c655d47eb4/T.png",
+      "image_sha256": "792f26d878a4f65ce52b6aaf4055355395b0c41156d12bfa33084664bf95e0b1",
+      "render_seconds": 0.02117576263844967
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/dc5d4e5cb4d4f1e296ae8f1e97d47ab2a35dd9b917c3f4c2508432c655d47eb4/V1.png",
+      "image_sha256": "792f26d878a4f65ce52b6aaf4055355395b0c41156d12bfa33084664bf95e0b1",
+      "render_seconds": 0.02073444239795208
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/dc5d4e5cb4d4f1e296ae8f1e97d47ab2a35dd9b917c3f4c2508432c655d47eb4/V2.png",
+      "image_sha256": "792f26d878a4f65ce52b6aaf4055355395b0c41156d12bfa33084664bf95e0b1",
+      "render_seconds": 0.020404295064508915
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/dc5d4e5cb4d4f1e296ae8f1e97d47ab2a35dd9b917c3f4c2508432c655d47eb4/V3.png",
+      "image_sha256": "792f26d878a4f65ce52b6aaf4055355395b0c41156d12bfa33084664bf95e0b1",
+      "render_seconds": 0.02237598318606615
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/dc5d4e5cb4d4f1e296ae8f1e97d47ab2a35dd9b917c3f4c2508432c655d47eb4/V4.png",
+      "image_sha256": "792f26d878a4f65ce52b6aaf4055355395b0c41156d12bfa33084664bf95e0b1",
+      "render_seconds": 0.021266690455377102
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/dc5d4e5cb4d4f1e296ae8f1e97d47ab2a35dd9b917c3f4c2508432c655d47eb4/VT.png",
+      "image_sha256": "792f26d878a4f65ce52b6aaf4055355395b0c41156d12bfa33084664bf95e0b1",
+      "render_seconds": 0.020027736201882362
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 12.297278333455324,
+  "evidence_verified": false
+}

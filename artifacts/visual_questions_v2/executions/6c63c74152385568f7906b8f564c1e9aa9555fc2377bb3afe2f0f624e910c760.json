@@ -1,0 +1,241 @@
+{
+  "key": "6c63c74152385568f7906b8f564c1e9aa9555fc2377bb3afe2f0f624e910c760",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "5516732e22728d2aa58553dc012ef3a667087b0071ff7eea476ef11cee76b0ce",
+  "executed_question": "浅蓝球裙女子的掌心朝上举起的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "woman.",
+        "seconds": 7.572953458875418,
+        "candidates": [
+          {
+            "box": [
+              130.32034301757812,
+              18.3313045501709,
+              242.15931701660156,
+              479.33428955078125
+            ],
+            "score": 0.8110195398330688,
+            "label": "woman"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand raised.",
+        "crop_box": [
+          119,
+          0,
+          254,
+          500
+        ],
+        "seconds": 3.5466211140155792,
+        "candidates": [
+          {
+            "box": [
+              60.5704231262207,
+              17.655723571777344,
+              102.76798248291016,
+              43.420963287353516
+            ],
+            "score": 0.3457654118537903,
+            "label": "hand"
+          },
+          {
+            "box": [
+              11.783915519714355,
+              16.281009674072266,
+              122.7017593383789,
+              480.6343078613281
+            ],
+            "score": 0.3516596853733063,
+            "label": "hand"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:浅蓝球裙",
+        "unsupported_target_modifier:掌心朝上"
+      ],
+      "original": {
+        "owner_text": "浅蓝球裙女子",
+        "target_text": "掌心朝上举起的手",
+        "owner_query": "woman.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "浅蓝球裙女子",
+        "target_text": "掌心朝上举起的手",
+        "owner_query": "woman.",
+        "target_query": "hand raised.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "浅蓝球裙女子",
+        "target_text": "掌心朝上举起的手",
+        "owner_query": "woman.",
+        "target_query": "hand raised.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "浅蓝球裙女子",
+      "target_text": "掌心朝上举起的手",
+      "owner_query": "woman.",
+      "target_query": "hand raised.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        130.32034301757812,
+        18.3313045501709,
+        242.15931701660156,
+        479.33428955078125
+      ],
+      "score": 0.8110195398330688,
+      "label": "woman"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.119813477620482,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/6c63c74152385568f7906b8f564c1e9aa9555fc2377bb3afe2f0f624e910c760/C0.png",
+      "image_sha256": "0a715d6d53730bbeb6212806aa50700e04f3f995f1a7c3f1ef79ddf333c66901",
+      "render_seconds": 0.07431288063526154
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6c63c74152385568f7906b8f564c1e9aa9555fc2377bb3afe2f0f624e910c760/T.png",
+      "image_sha256": "0a715d6d53730bbeb6212806aa50700e04f3f995f1a7c3f1ef79ddf333c66901",
+      "render_seconds": 0.06877688225358725
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6c63c74152385568f7906b8f564c1e9aa9555fc2377bb3afe2f0f624e910c760/V1.png",
+      "image_sha256": "0a715d6d53730bbeb6212806aa50700e04f3f995f1a7c3f1ef79ddf333c66901",
+      "render_seconds": 0.06971633154898882
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6c63c74152385568f7906b8f564c1e9aa9555fc2377bb3afe2f0f624e910c760/V2.png",
+      "image_sha256": "0a715d6d53730bbeb6212806aa50700e04f3f995f1a7c3f1ef79ddf333c66901",
+      "render_seconds": 0.0701484614983201
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6c63c74152385568f7906b8f564c1e9aa9555fc2377bb3afe2f0f624e910c760/V3.png",
+      "image_sha256": "0a715d6d53730bbeb6212806aa50700e04f3f995f1a7c3f1ef79ddf333c66901",
+      "render_seconds": 0.0699778525158763
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6c63c74152385568f7906b8f564c1e9aa9555fc2377bb3afe2f0f624e910c760/V4.png",
+      "image_sha256": "0a715d6d53730bbeb6212806aa50700e04f3f995f1a7c3f1ef79ddf333c66901",
+      "render_seconds": 0.06944824010133743
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6c63c74152385568f7906b8f564c1e9aa9555fc2377bb3afe2f0f624e910c760/VT.png",
+      "image_sha256": "0a715d6d53730bbeb6212806aa50700e04f3f995f1a7c3f1ef79ddf333c66901",
+      "render_seconds": 0.06950842216610909
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 11.613333631306887,
+  "evidence_verified": false
+}

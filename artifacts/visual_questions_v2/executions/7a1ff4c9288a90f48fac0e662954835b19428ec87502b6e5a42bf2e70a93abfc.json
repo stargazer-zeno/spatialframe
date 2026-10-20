@@ -1,0 +1,268 @@
+{
+  "key": "7a1ff4c9288a90f48fac0e662954835b19428ec87502b6e5a42bf2e70a93abfc",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "532ba295cef81db2b89b6ee5cdd3bf6da90ceb590aeb82e8f3b195720703f383",
+  "executed_question": "最右侧速滑运动员的抬起的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "speed skater on the right.",
+        "seconds": 4.889785497449338,
+        "candidates": [
+          {
+            "box": [
+              12.1963472366333,
+              32.900245666503906,
+              91.6178207397461,
+              188.69813537597656
+            ],
+            "score": 0.3821713328361511,
+            "label": "speed skater"
+          },
+          {
+            "box": [
+              124.08609771728516,
+              37.259437561035156,
+              199.3322296142578,
+              205.48806762695312
+            ],
+            "score": 0.3991771638393402,
+            "label": "speed skater"
+          },
+          {
+            "box": [
+              58.72608184814453,
+              0.1802377700805664,
+              155.23992919921875,
+              163.17529296875
+            ],
+            "score": 0.28207823634147644,
+            "label": "speed skater"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          116,
+          20,
+          207,
+          223
+        ],
+        "seconds": 5.906045159325004,
+        "candidates": [
+          {
+            "box": [
+              38.339012145996094,
+              157.21128845214844,
+              53.8065071105957,
+              183.84121704101562
+            ],
+            "score": 0.327313631772995,
+            "label": "foot"
+          },
+          {
+            "box": [
+              44.11924743652344,
+              171.51950073242188,
+              53.71587371826172,
+              183.80186462402344
+            ],
+            "score": 0.3261796534061432,
+            "label": "foot"
+          },
+          {
+            "box": [
+              38.59824752807617,
+              157.4664306640625,
+              50.30364990234375,
+              174.95953369140625
+            ],
+            "score": 0.30257120728492737,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [],
+      "original": {
+        "owner_text": "最右侧速滑运动员",
+        "target_text": "抬起的脚",
+        "owner_query": "person on the right.",
+        "target_query": "raised foot.",
+        "direction": "right",
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "最右侧速滑运动员",
+        "target_text": "抬起的脚",
+        "owner_query": "speed skater on the right.",
+        "target_query": "foot raised.",
+        "direction": "right",
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "最右侧速滑运动员",
+        "target_text": "抬起的脚",
+        "owner_query": "speed skater on the right.",
+        "target_query": "foot raised.",
+        "direction": "right",
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "最右侧速滑运动员",
+      "target_text": "抬起的脚",
+      "owner_query": "speed skater on the right.",
+      "target_query": "foot raised.",
+      "direction": "right",
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        124.08609771728516,
+        37.259437561035156,
+        199.3322296142578,
+        205.48806762695312
+      ],
+      "score": 0.3991771638393402,
+      "label": "speed skater"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 10.796373264864087,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/7a1ff4c9288a90f48fac0e662954835b19428ec87502b6e5a42bf2e70a93abfc/C0.png",
+      "image_sha256": "d1bcb54607ec0c9bdf0836ccbb2cdb81b65aef5ae3daa1cf14962d27cd775a79",
+      "render_seconds": 0.0248631713911891
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7a1ff4c9288a90f48fac0e662954835b19428ec87502b6e5a42bf2e70a93abfc/T.png",
+      "image_sha256": "d1bcb54607ec0c9bdf0836ccbb2cdb81b65aef5ae3daa1cf14962d27cd775a79",
+      "render_seconds": 0.019011780619621277
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7a1ff4c9288a90f48fac0e662954835b19428ec87502b6e5a42bf2e70a93abfc/V1.png",
+      "image_sha256": "d1bcb54607ec0c9bdf0836ccbb2cdb81b65aef5ae3daa1cf14962d27cd775a79",
+      "render_seconds": 0.01898909918963909
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7a1ff4c9288a90f48fac0e662954835b19428ec87502b6e5a42bf2e70a93abfc/V2.png",
+      "image_sha256": "d1bcb54607ec0c9bdf0836ccbb2cdb81b65aef5ae3daa1cf14962d27cd775a79",
+      "render_seconds": 0.018980941735208035
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7a1ff4c9288a90f48fac0e662954835b19428ec87502b6e5a42bf2e70a93abfc/V3.png",
+      "image_sha256": "d1bcb54607ec0c9bdf0836ccbb2cdb81b65aef5ae3daa1cf14962d27cd775a79",
+      "render_seconds": 0.019950073212385178
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7a1ff4c9288a90f48fac0e662954835b19428ec87502b6e5a42bf2e70a93abfc/V4.png",
+      "image_sha256": "d1bcb54607ec0c9bdf0836ccbb2cdb81b65aef5ae3daa1cf14962d27cd775a79",
+      "render_seconds": 0.019584421068429947
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7a1ff4c9288a90f48fac0e662954835b19428ec87502b6e5a42bf2e70a93abfc/VT.png",
+      "image_sha256": "d1bcb54607ec0c9bdf0836ccbb2cdb81b65aef5ae3daa1cf14962d27cd775a79",
+      "render_seconds": 0.01938668265938759
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 10.93917375151068,
+  "evidence_verified": false
+}

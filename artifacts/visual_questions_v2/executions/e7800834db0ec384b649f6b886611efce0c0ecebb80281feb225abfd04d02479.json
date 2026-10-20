@@ -1,0 +1,250 @@
+{
+  "key": "e7800834db0ec384b649f6b886611efce0c0ecebb80281feb225abfd04d02479",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "4805cacb1007f5e919b17b443e37c1d36218511d225a0c5ff6d3ce6001d9e9d3",
+  "executed_question": "左侧白衣柔道男子的前踢脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man wearing white shirt on the left.",
+        "seconds": 4.7308171689510345,
+        "candidates": [
+          {
+            "box": [
+              80.78551483154297,
+              13.817726135253906,
+              206.2632293701172,
+              207.23822021484375
+            ],
+            "score": 0.4907732307910919,
+            "label": "man"
+          },
+          {
+            "box": [
+              20.05548858642578,
+              20.573028564453125,
+              120.16232299804688,
+              106.80274200439453
+            ],
+            "score": 0.29269951581954956,
+            "label": "shirt"
+          },
+          {
+            "box": [
+              17.701251983642578,
+              3.9620132446289062,
+              140.06060791015625,
+              213.79473876953125
+            ],
+            "score": 0.27456343173980713,
+            "label": "man"
+          },
+          {
+            "box": [
+              102.10065460205078,
+              26.485612869262695,
+              189.33531188964844,
+              95.31158447265625
+            ],
+            "score": 0.3439367115497589,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          10,
+          11,
+          131,
+          116
+        ],
+        "seconds": 5.699009144678712,
+        "candidates": []
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:柔道",
+        "unsupported_target_modifier:前踢"
+      ],
+      "original": {
+        "owner_text": "左侧白衣柔道男子",
+        "target_text": "前踢脚",
+        "owner_query": "man wearing white shirt on the left.",
+        "target_query": "foot.",
+        "direction": "left",
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "左侧白衣柔道男子",
+        "target_text": "前踢脚",
+        "owner_query": "man wearing white shirt on the left.",
+        "target_query": "foot.",
+        "direction": "left",
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "左侧白衣柔道男子",
+        "target_text": "前踢脚",
+        "owner_query": "man wearing white shirt on the left.",
+        "target_query": "foot.",
+        "direction": "left",
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "左侧白衣柔道男子",
+      "target_text": "前踢脚",
+      "owner_query": "man wearing white shirt on the left.",
+      "target_query": "foot.",
+      "direction": "left",
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        20.05548858642578,
+        20.573028564453125,
+        120.16232299804688,
+        106.80274200439453
+      ],
+      "score": 0.29269951581954956,
+      "label": "shirt"
+    },
+    "error": "ValueError: no valid detection",
+    "elapsed_seconds": 10.430054782889783,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/e7800834db0ec384b649f6b886611efce0c0ecebb80281feb225abfd04d02479/C0.png",
+      "image_sha256": "6ac3263b0241e9c9f7ea18da09b53e40b9c3f5620902a92107f6a4b2e702c087",
+      "render_seconds": 0.030770447105169296
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e7800834db0ec384b649f6b886611efce0c0ecebb80281feb225abfd04d02479/T.png",
+      "image_sha256": "6ac3263b0241e9c9f7ea18da09b53e40b9c3f5620902a92107f6a4b2e702c087",
+      "render_seconds": 0.026507826521992683
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e7800834db0ec384b649f6b886611efce0c0ecebb80281feb225abfd04d02479/V1.png",
+      "image_sha256": "6ac3263b0241e9c9f7ea18da09b53e40b9c3f5620902a92107f6a4b2e702c087",
+      "render_seconds": 0.03644686937332153
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e7800834db0ec384b649f6b886611efce0c0ecebb80281feb225abfd04d02479/V2.png",
+      "image_sha256": "6ac3263b0241e9c9f7ea18da09b53e40b9c3f5620902a92107f6a4b2e702c087",
+      "render_seconds": 0.03602634742856026
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e7800834db0ec384b649f6b886611efce0c0ecebb80281feb225abfd04d02479/V3.png",
+      "image_sha256": "6ac3263b0241e9c9f7ea18da09b53e40b9c3f5620902a92107f6a4b2e702c087",
+      "render_seconds": 0.036303069442510605
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e7800834db0ec384b649f6b886611efce0c0ecebb80281feb225abfd04d02479/V4.png",
+      "image_sha256": "6ac3263b0241e9c9f7ea18da09b53e40b9c3f5620902a92107f6a4b2e702c087",
+      "render_seconds": 0.03199242241680622
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e7800834db0ec384b649f6b886611efce0c0ecebb80281feb225abfd04d02479/VT.png",
+      "image_sha256": "6ac3263b0241e9c9f7ea18da09b53e40b9c3f5620902a92107f6a4b2e702c087",
+      "render_seconds": 0.027638237923383713
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 10.656662330962718,
+  "evidence_verified": false
+}

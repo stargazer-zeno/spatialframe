@@ -1,0 +1,260 @@
+{
+  "key": "4055928c39e9604bd2940a839e66d7f040ca1931d64b7f66be4c2e8d3655c32c",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "55b97633d176dbb76bf18b16f45ba97b9c3aedc4e690f7100c578aa010c739bf",
+  "executed_question": "左侧蓝衣球员的后方足尖接地的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "player wearing blue shirt on the left.",
+        "seconds": 4.860123359598219,
+        "candidates": [
+          {
+            "box": [
+              11.21432876586914,
+              9.520825386047363,
+              122.2696762084961,
+              210.69729614257812
+            ],
+            "score": 0.4798731505870819,
+            "label": "player"
+          },
+          {
+            "box": [
+              43.723445892333984,
+              35.13470458984375,
+              111.52452850341797,
+              109.28326416015625
+            ],
+            "score": 0.37303364276885986,
+            "label": "shirt"
+          },
+          {
+            "box": [
+              0.0,
+              2.9880924224853516,
+              26.713064193725586,
+              209.2179718017578
+            ],
+            "score": 0.2953745126724243,
+            "label": "player"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          0,
+          0,
+          30,
+          224
+        ],
+        "seconds": 1.769187392666936,
+        "candidates": [
+          {
+            "box": [
+              12.696060180664062,
+              21.60563850402832,
+              28.926490783691406,
+              47.84934997558594
+            ],
+            "score": 0.3068239688873291,
+            "label": "foot"
+          },
+          {
+            "box": [
+              3.835574150085449,
+              59.36931610107422,
+              24.60228729248047,
+              90.0975112915039
+            ],
+            "score": 0.2903086245059967,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_target_modifier:后方足尖接地"
+      ],
+      "original": {
+        "owner_text": "左侧蓝衣球员",
+        "target_text": "后方足尖接地的脚",
+        "owner_query": "person wearing blue shirt on the left.",
+        "target_query": "foot.",
+        "direction": "left",
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "左侧蓝衣球员",
+        "target_text": "后方足尖接地的脚",
+        "owner_query": "player wearing blue shirt on the left.",
+        "target_query": "foot.",
+        "direction": "left",
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "左侧蓝衣球员",
+        "target_text": "后方足尖接地的脚",
+        "owner_query": "player wearing blue shirt on the left.",
+        "target_query": "foot.",
+        "direction": "left",
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "左侧蓝衣球员",
+      "target_text": "后方足尖接地的脚",
+      "owner_query": "player wearing blue shirt on the left.",
+      "target_query": "foot.",
+      "direction": "left",
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        0.0,
+        2.9880924224853516,
+        26.713064193725586,
+        209.2179718017578
+      ],
+      "score": 0.2953745126724243,
+      "label": "player"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 6.629542208276689,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/4055928c39e9604bd2940a839e66d7f040ca1931d64b7f66be4c2e8d3655c32c/C0.png",
+      "image_sha256": "08482354f9cd90632a43e8868b7a5b37ba8c03689791635a6ee8d1da07aa8672",
+      "render_seconds": 0.02106135431677103
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/4055928c39e9604bd2940a839e66d7f040ca1931d64b7f66be4c2e8d3655c32c/T.png",
+      "image_sha256": "08482354f9cd90632a43e8868b7a5b37ba8c03689791635a6ee8d1da07aa8672",
+      "render_seconds": 0.016143119893968105
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/4055928c39e9604bd2940a839e66d7f040ca1931d64b7f66be4c2e8d3655c32c/V1.png",
+      "image_sha256": "08482354f9cd90632a43e8868b7a5b37ba8c03689791635a6ee8d1da07aa8672",
+      "render_seconds": 0.017113160341978073
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/4055928c39e9604bd2940a839e66d7f040ca1931d64b7f66be4c2e8d3655c32c/V2.png",
+      "image_sha256": "08482354f9cd90632a43e8868b7a5b37ba8c03689791635a6ee8d1da07aa8672",
+      "render_seconds": 0.017394120804965496
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/4055928c39e9604bd2940a839e66d7f040ca1931d64b7f66be4c2e8d3655c32c/V3.png",
+      "image_sha256": "08482354f9cd90632a43e8868b7a5b37ba8c03689791635a6ee8d1da07aa8672",
+      "render_seconds": 0.01754677202552557
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/4055928c39e9604bd2940a839e66d7f040ca1931d64b7f66be4c2e8d3655c32c/V4.png",
+      "image_sha256": "08482354f9cd90632a43e8868b7a5b37ba8c03689791635a6ee8d1da07aa8672",
+      "render_seconds": 0.017523718997836113
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/4055928c39e9604bd2940a839e66d7f040ca1931d64b7f66be4c2e8d3655c32c/VT.png",
+      "image_sha256": "08482354f9cd90632a43e8868b7a5b37ba8c03689791635a6ee8d1da07aa8672",
+      "render_seconds": 0.016868572682142258
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 6.754161478020251,
+  "evidence_verified": false
+}

@@ -1,0 +1,250 @@
+{
+  "key": "242f33548ed4193bbec0f0588eda7712187fc4d59d740c8943af9b6cc3c1d2f2",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "7e901eda1ed4aa3c9178d5e4c5b15018152c995889f2723828e85488b9f0b40f",
+  "executed_question": "戴彩色头巾的长者的握雨伞柄的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "elderly person.",
+        "seconds": 6.693324597552419,
+        "candidates": [
+          {
+            "box": [
+              1.9321632385253906,
+              72.02140808105469,
+              468.4787292480469,
+              637.39599609375
+            ],
+            "score": 0.8682278990745544,
+            "label": "elderly person"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand holding umbrella handle.",
+        "crop_box": [
+          0,
+          15,
+          480,
+          640
+        ],
+        "seconds": 6.5829170467332006,
+        "candidates": [
+          {
+            "box": [
+              87.41376495361328,
+              560.011474609375,
+              183.44093322753906,
+              623.7485961914062
+            ],
+            "score": 0.3295595645904541,
+            "label": "hand"
+          },
+          {
+            "box": [
+              1.9185876846313477,
+              1.967400312423706,
+              477.74322509765625,
+              620.42626953125
+            ],
+            "score": 0.32406720519065857,
+            "label": "holding umbrella handle"
+          },
+          {
+            "box": [
+              2.1989965438842773,
+              2.967212438583374,
+              477.8802795410156,
+              580.5571899414062
+            ],
+            "score": 0.2985684871673584,
+            "label": "umbrella"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:戴彩色头巾"
+      ],
+      "original": {
+        "owner_text": "戴彩色头巾",
+        "target_text": "长者的握雨伞柄的手",
+        "owner_query": "person.",
+        "target_query": "hand holding a umbrella.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "戴彩色头巾的长者",
+        "target_text": "握雨伞柄的手",
+        "owner_query": "elderly person.",
+        "target_query": "hand holding umbrella handle.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "戴彩色头巾的长者",
+        "target_text": "握雨伞柄的手",
+        "owner_query": "elderly person.",
+        "target_query": "hand holding umbrella handle.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "戴彩色头巾的长者",
+      "target_text": "握雨伞柄的手",
+      "owner_query": "elderly person.",
+      "target_query": "hand holding umbrella handle.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        1.9321632385253906,
+        72.02140808105469,
+        468.4787292480469,
+        637.39599609375
+      ],
+      "score": 0.8682278990745544,
+      "label": "elderly person"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 13.27652432397008,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/242f33548ed4193bbec0f0588eda7712187fc4d59d740c8943af9b6cc3c1d2f2/C0.png",
+      "image_sha256": "50095fc4f22304bb136046492da799b9cb506486c4faf02250ae34ecdb4be435",
+      "render_seconds": 0.07675876747816801
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/242f33548ed4193bbec0f0588eda7712187fc4d59d740c8943af9b6cc3c1d2f2/T.png",
+      "image_sha256": "50095fc4f22304bb136046492da799b9cb506486c4faf02250ae34ecdb4be435",
+      "render_seconds": 0.07102822605520487
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/242f33548ed4193bbec0f0588eda7712187fc4d59d740c8943af9b6cc3c1d2f2/V1.png",
+      "image_sha256": "50095fc4f22304bb136046492da799b9cb506486c4faf02250ae34ecdb4be435",
+      "render_seconds": 0.07071112561970949
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/242f33548ed4193bbec0f0588eda7712187fc4d59d740c8943af9b6cc3c1d2f2/V2.png",
+      "image_sha256": "50095fc4f22304bb136046492da799b9cb506486c4faf02250ae34ecdb4be435",
+      "render_seconds": 0.07021144311875105
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/242f33548ed4193bbec0f0588eda7712187fc4d59d740c8943af9b6cc3c1d2f2/V3.png",
+      "image_sha256": "50095fc4f22304bb136046492da799b9cb506486c4faf02250ae34ecdb4be435",
+      "render_seconds": 0.07424288615584373
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/242f33548ed4193bbec0f0588eda7712187fc4d59d740c8943af9b6cc3c1d2f2/V4.png",
+      "image_sha256": "50095fc4f22304bb136046492da799b9cb506486c4faf02250ae34ecdb4be435",
+      "render_seconds": 0.07167308777570724
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/242f33548ed4193bbec0f0588eda7712187fc4d59d740c8943af9b6cc3c1d2f2/VT.png",
+      "image_sha256": "50095fc4f22304bb136046492da799b9cb506486c4faf02250ae34ecdb4be435",
+      "render_seconds": 0.07228338997811079
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 13.788518937304616,
+  "evidence_verified": false
+}

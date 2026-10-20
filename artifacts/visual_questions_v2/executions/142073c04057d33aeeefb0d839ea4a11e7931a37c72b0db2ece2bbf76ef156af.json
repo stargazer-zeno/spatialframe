@@ -1,0 +1,241 @@
+{
+  "key": "142073c04057d33aeeefb0d839ea4a11e7931a37c72b0db2ece2bbf76ef156af",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "e11eeb3fa449c076acaffd456e91267932af892e0f53d618b02f86310eb337f5",
+  "executed_question": "穿白色网球裙的运动员的迈在前面的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete.",
+        "seconds": 6.933503036387265,
+        "candidates": [
+          {
+            "box": [
+              176.43951416015625,
+              116.38134002685547,
+              324.1456298828125,
+              558.1452026367188
+            ],
+            "score": 0.8495092391967773,
+            "label": "athlete"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          161,
+          72,
+          339,
+          603
+        ],
+        "seconds": 4.390642469748855,
+        "candidates": [
+          {
+            "box": [
+              41.08280563354492,
+              436.9251403808594,
+              110.94380950927734,
+              474.5459289550781
+            ],
+            "score": 0.38054001331329346,
+            "label": "foot"
+          },
+          {
+            "box": [
+              108.7748794555664,
+              442.654541015625,
+              161.27001953125,
+              484.3074951171875
+            ],
+            "score": 0.3682332932949066,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:白色网球裙",
+        "unsupported_target_modifier:迈在前面"
+      ],
+      "original": {
+        "owner_text": "穿白色网球裙的运动员",
+        "target_text": "迈在前面的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿白色网球裙的运动员",
+        "target_text": "迈在前面的脚",
+        "owner_query": "athlete.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿白色网球裙的运动员",
+        "target_text": "迈在前面的脚",
+        "owner_query": "athlete.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿白色网球裙的运动员",
+      "target_text": "迈在前面的脚",
+      "owner_query": "athlete.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        176.43951416015625,
+        116.38134002685547,
+        324.1456298828125,
+        558.1452026367188
+      ],
+      "score": 0.8495092391967773,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.324329468421638,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/142073c04057d33aeeefb0d839ea4a11e7931a37c72b0db2ece2bbf76ef156af/C0.png",
+      "image_sha256": "ff5e1745cdfbb4ae8395173e66fe386ff877ad31d83af29d2f5dc22c92839486",
+      "render_seconds": 0.07928088493645191
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/142073c04057d33aeeefb0d839ea4a11e7931a37c72b0db2ece2bbf76ef156af/T.png",
+      "image_sha256": "ff5e1745cdfbb4ae8395173e66fe386ff877ad31d83af29d2f5dc22c92839486",
+      "render_seconds": 0.07546042371541262
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/142073c04057d33aeeefb0d839ea4a11e7931a37c72b0db2ece2bbf76ef156af/V1.png",
+      "image_sha256": "ff5e1745cdfbb4ae8395173e66fe386ff877ad31d83af29d2f5dc22c92839486",
+      "render_seconds": 0.0747924717143178
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/142073c04057d33aeeefb0d839ea4a11e7931a37c72b0db2ece2bbf76ef156af/V2.png",
+      "image_sha256": "ff5e1745cdfbb4ae8395173e66fe386ff877ad31d83af29d2f5dc22c92839486",
+      "render_seconds": 0.07581486366689205
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/142073c04057d33aeeefb0d839ea4a11e7931a37c72b0db2ece2bbf76ef156af/V3.png",
+      "image_sha256": "ff5e1745cdfbb4ae8395173e66fe386ff877ad31d83af29d2f5dc22c92839486",
+      "render_seconds": 0.07658487185835838
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/142073c04057d33aeeefb0d839ea4a11e7931a37c72b0db2ece2bbf76ef156af/V4.png",
+      "image_sha256": "ff5e1745cdfbb4ae8395173e66fe386ff877ad31d83af29d2f5dc22c92839486",
+      "render_seconds": 0.0757896788418293
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/142073c04057d33aeeefb0d839ea4a11e7931a37c72b0db2ece2bbf76ef156af/VT.png",
+      "image_sha256": "ff5e1745cdfbb4ae8395173e66fe386ff877ad31d83af29d2f5dc22c92839486",
+      "render_seconds": 0.0762033723294735
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31",
+      "host": "pengxingchen-91",
+      "pid": 1052061,
+      "source_commit": "685d94cc19f7eb71f5bac375e872c0a538fc6986",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T15:00:48Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 11.861968602985144,
+  "evidence_verified": false
+}

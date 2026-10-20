@@ -1,0 +1,242 @@
+{
+  "key": "5ee104fd12321a0f71b17aa4d8bf1cfd3de90d9c0397d6daaa603fff1af7d503",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "4f2649dd131c890553915a3d5348e098d9438def9992cc502e5d9b83059eacc4",
+  "executed_question": "背对镜头的6号白色棒球服运动员的举到肩边并握球棒的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete.",
+        "seconds": 6.516952159814537,
+        "candidates": [
+          {
+            "box": [
+              149.96286010742188,
+              94.12161254882812,
+              337.31494140625,
+              588.6486206054688
+            ],
+            "score": 0.7831880450248718,
+            "label": "athlete"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand holding baseball bat.",
+        "crop_box": [
+          131,
+          44,
+          357,
+          639
+        ],
+        "seconds": 4.997767542488873,
+        "candidates": [
+          {
+            "box": [
+              21.402807235717773,
+              52.94908905029297,
+              204.33847045898438,
+              544.0624389648438
+            ],
+            "score": 0.2663445472717285,
+            "label": "baseball bat"
+          },
+          {
+            "box": [
+              65.06396484375,
+              77.00286865234375,
+              102.18480682373047,
+              127.51050567626953
+            ],
+            "score": 0.2544577717781067,
+            "label": "hand"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_jersey_identity",
+        "unsupported_owner_modifier:背对镜头6号白色棒球服",
+        "unsupported_target_modifier:举到肩边"
+      ],
+      "original": {
+        "owner_text": "背对镜头的6号白色棒球服运动员",
+        "target_text": "举到肩边并握球棒的手",
+        "owner_query": "person.",
+        "target_query": "hand holding a baseball bat.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "背对镜头的6号白色棒球服运动员",
+        "target_text": "举到肩边并握球棒的手",
+        "owner_query": "athlete.",
+        "target_query": "hand holding baseball bat.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "背对镜头的6号白色棒球服运动员",
+        "target_text": "举到肩边并握球棒的手",
+        "owner_query": "athlete.",
+        "target_query": "hand holding baseball bat.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "背对镜头的6号白色棒球服运动员",
+      "target_text": "举到肩边并握球棒的手",
+      "owner_query": "athlete.",
+      "target_query": "hand holding baseball bat.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        149.96286010742188,
+        94.12161254882812,
+        337.31494140625,
+        588.6486206054688
+      ],
+      "score": 0.7831880450248718,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.514979308471084,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/5ee104fd12321a0f71b17aa4d8bf1cfd3de90d9c0397d6daaa603fff1af7d503/C0.png",
+      "image_sha256": "63b8c91ff715282b290bf74457b8217011f9bd93d75432764a613c7b6030952f",
+      "render_seconds": 0.07762520667165518
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5ee104fd12321a0f71b17aa4d8bf1cfd3de90d9c0397d6daaa603fff1af7d503/T.png",
+      "image_sha256": "63b8c91ff715282b290bf74457b8217011f9bd93d75432764a613c7b6030952f",
+      "render_seconds": 0.0719538489356637
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5ee104fd12321a0f71b17aa4d8bf1cfd3de90d9c0397d6daaa603fff1af7d503/V1.png",
+      "image_sha256": "63b8c91ff715282b290bf74457b8217011f9bd93d75432764a613c7b6030952f",
+      "render_seconds": 0.07331840321421623
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5ee104fd12321a0f71b17aa4d8bf1cfd3de90d9c0397d6daaa603fff1af7d503/V2.png",
+      "image_sha256": "63b8c91ff715282b290bf74457b8217011f9bd93d75432764a613c7b6030952f",
+      "render_seconds": 0.07403259258717299
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5ee104fd12321a0f71b17aa4d8bf1cfd3de90d9c0397d6daaa603fff1af7d503/V3.png",
+      "image_sha256": "63b8c91ff715282b290bf74457b8217011f9bd93d75432764a613c7b6030952f",
+      "render_seconds": 0.07353304605931044
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5ee104fd12321a0f71b17aa4d8bf1cfd3de90d9c0397d6daaa603fff1af7d503/V4.png",
+      "image_sha256": "63b8c91ff715282b290bf74457b8217011f9bd93d75432764a613c7b6030952f",
+      "render_seconds": 0.0736580528318882
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5ee104fd12321a0f71b17aa4d8bf1cfd3de90d9c0397d6daaa603fff1af7d503/VT.png",
+      "image_sha256": "63b8c91ff715282b290bf74457b8217011f9bd93d75432764a613c7b6030952f",
+      "render_seconds": 0.07529981527477503
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 12.040248944424093,
+  "evidence_verified": false
+}

@@ -1,0 +1,218 @@
+{
+  "key": "b50b2f1f5efbf0532d93357f9eabf258559d6e2e35ebd8c691d3ff3ede5c26d9",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "5b02359ffb150d5e98f60c44c3c155ae8c0afb62af9198f3ff241ab1b830c0a8",
+  "executed_question": "前景白帽水球运动员的托着球的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete wearing white hat in the foreground.",
+        "seconds": 4.851174077950418,
+        "candidates": [
+          {
+            "box": [
+              51.2372932434082,
+              120.50963592529297,
+              221.3555908203125,
+              223.6475830078125
+            ],
+            "score": 0.36089807748794556,
+            "label": "athlete"
+          },
+          {
+            "box": [
+              148.5767364501953,
+              122.33583068847656,
+              180.58404541015625,
+              171.9378662109375
+            ],
+            "score": 0.3621249198913574,
+            "label": "hat"
+          },
+          {
+            "box": [
+              31.990352630615234,
+              93.06231689453125,
+              223.44537353515625,
+              223.70846557617188
+            ],
+            "score": 0.37849223613739014,
+            "label": "athlete"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:水球",
+        "unsupported_object_action",
+        "unsupported_target_modifier:托"
+      ],
+      "original": {
+        "owner_text": "前景白帽水球运动员",
+        "target_text": "托着球的手",
+        "owner_query": "person wearing white hat in the foreground.",
+        "target_query": "hand holding a ball.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "前景白帽水球运动员",
+        "target_text": "托着球的手",
+        "owner_query": "athlete wearing white hat in the foreground.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "前景白帽水球运动员",
+        "target_text": "托着球的手",
+        "owner_query": "athlete wearing white hat in the foreground.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "前景白帽水球运动员",
+      "target_text": "托着球的手",
+      "owner_query": "athlete wearing white hat in the foreground.",
+      "target_query": "hand.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 4.851358560845256,
+    "tool_calls": 1,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/b50b2f1f5efbf0532d93357f9eabf258559d6e2e35ebd8c691d3ff3ede5c26d9/C0.png",
+      "image_sha256": "692657498820dd9efff90f72504bf43adcb10f73cbf84afc35d8631423389134",
+      "render_seconds": 0.026346500031650066
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b50b2f1f5efbf0532d93357f9eabf258559d6e2e35ebd8c691d3ff3ede5c26d9/T.png",
+      "image_sha256": "692657498820dd9efff90f72504bf43adcb10f73cbf84afc35d8631423389134",
+      "render_seconds": 0.021815759129822254
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b50b2f1f5efbf0532d93357f9eabf258559d6e2e35ebd8c691d3ff3ede5c26d9/V1.png",
+      "image_sha256": "692657498820dd9efff90f72504bf43adcb10f73cbf84afc35d8631423389134",
+      "render_seconds": 0.022068935446441174
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b50b2f1f5efbf0532d93357f9eabf258559d6e2e35ebd8c691d3ff3ede5c26d9/V2.png",
+      "image_sha256": "692657498820dd9efff90f72504bf43adcb10f73cbf84afc35d8631423389134",
+      "render_seconds": 0.021884920075535774
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b50b2f1f5efbf0532d93357f9eabf258559d6e2e35ebd8c691d3ff3ede5c26d9/V3.png",
+      "image_sha256": "692657498820dd9efff90f72504bf43adcb10f73cbf84afc35d8631423389134",
+      "render_seconds": 0.021333307027816772
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b50b2f1f5efbf0532d93357f9eabf258559d6e2e35ebd8c691d3ff3ede5c26d9/V4.png",
+      "image_sha256": "692657498820dd9efff90f72504bf43adcb10f73cbf84afc35d8631423389134",
+      "render_seconds": 0.02617021556943655
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/b50b2f1f5efbf0532d93357f9eabf258559d6e2e35ebd8c691d3ff3ede5c26d9/VT.png",
+      "image_sha256": "692657498820dd9efff90f72504bf43adcb10f73cbf84afc35d8631423389134",
+      "render_seconds": 0.0218700235709548
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 5.013843280263245,
+  "evidence_verified": false
+}

@@ -1,0 +1,207 @@
+{
+  "key": "5fae7d211fce5653d8fecbe62a71a0f8ff1ffdbd54527665a3b8b3adac08cc22",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "7218763dc0f2365750104dd0fe712bb949f1bc863f4952ac5e4e6def2e11c442",
+  "executed_question": "穿浅色长袖衬衫坐在长椅上的灰发男子的搭在另一条腿上的腿属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man.",
+        "seconds": 6.633050766773522,
+        "candidates": [
+          {
+            "box": [
+              359.4125671386719,
+              117.11211395263672,
+              558.6422119140625,
+              449.41064453125
+            ],
+            "score": 0.44839924573898315,
+            "label": "man"
+          },
+          {
+            "box": [
+              209.49710083007812,
+              134.9651336669922,
+              377.17242431640625,
+              446.0892639160156
+            ],
+            "score": 0.4586406946182251,
+            "label": "man"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:浅色长袖衬衫坐在长椅上灰发",
+        "unsupported_target_modifier:搭在另一条腿上"
+      ],
+      "original": {
+        "owner_text": "穿浅色长袖衬衫坐在长椅上的灰发男子",
+        "target_text": "搭在另一条腿上的腿",
+        "owner_query": "man.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿浅色长袖衬衫坐在长椅上的灰发男子",
+        "target_text": "搭在另一条腿上的腿",
+        "owner_query": "man.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿浅色长袖衬衫坐在长椅上的灰发男子",
+        "target_text": "搭在另一条腿上的腿",
+        "owner_query": "man.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿浅色长袖衬衫坐在长椅上的灰发男子",
+      "target_text": "搭在另一条腿上的腿",
+      "owner_query": "man.",
+      "target_query": "leg.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 6.633285518735647,
+    "tool_calls": 1,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/5fae7d211fce5653d8fecbe62a71a0f8ff1ffdbd54527665a3b8b3adac08cc22/C0.png",
+      "image_sha256": "468d84fcc29f08d4ea20090ae943761e2c7c366546b4c7bc8da80d2adcaeb869",
+      "render_seconds": 0.0933374734595418
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5fae7d211fce5653d8fecbe62a71a0f8ff1ffdbd54527665a3b8b3adac08cc22/T.png",
+      "image_sha256": "468d84fcc29f08d4ea20090ae943761e2c7c366546b4c7bc8da80d2adcaeb869",
+      "render_seconds": 0.08821558579802513
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5fae7d211fce5653d8fecbe62a71a0f8ff1ffdbd54527665a3b8b3adac08cc22/V1.png",
+      "image_sha256": "468d84fcc29f08d4ea20090ae943761e2c7c366546b4c7bc8da80d2adcaeb869",
+      "render_seconds": 0.08676757756620646
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5fae7d211fce5653d8fecbe62a71a0f8ff1ffdbd54527665a3b8b3adac08cc22/V2.png",
+      "image_sha256": "468d84fcc29f08d4ea20090ae943761e2c7c366546b4c7bc8da80d2adcaeb869",
+      "render_seconds": 0.08754795044660568
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5fae7d211fce5653d8fecbe62a71a0f8ff1ffdbd54527665a3b8b3adac08cc22/V3.png",
+      "image_sha256": "468d84fcc29f08d4ea20090ae943761e2c7c366546b4c7bc8da80d2adcaeb869",
+      "render_seconds": 0.08701792731881142
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5fae7d211fce5653d8fecbe62a71a0f8ff1ffdbd54527665a3b8b3adac08cc22/V4.png",
+      "image_sha256": "468d84fcc29f08d4ea20090ae943761e2c7c366546b4c7bc8da80d2adcaeb869",
+      "render_seconds": 0.08715563826262951
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/5fae7d211fce5653d8fecbe62a71a0f8ff1ffdbd54527665a3b8b3adac08cc22/VT.png",
+      "image_sha256": "468d84fcc29f08d4ea20090ae943761e2c7c366546b4c7bc8da80d2adcaeb869",
+      "render_seconds": 0.0888061486184597
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 7.255714552477002,
+  "evidence_verified": false
+}

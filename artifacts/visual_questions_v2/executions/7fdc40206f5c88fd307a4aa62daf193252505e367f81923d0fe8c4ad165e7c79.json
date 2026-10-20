@@ -1,0 +1,272 @@
+{
+  "key": "7fdc40206f5c88fd307a4aa62daf193252505e367f81923d0fe8c4ad165e7c79",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "f178d111b2942e30520fc117503371fcb9eb8f3223afb3bff76f88f1cf979e3f",
+  "executed_question": "穿蓝色82号比赛服的跨栏运动员的向前跨出的腿属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete.",
+        "seconds": 4.6689377296715975,
+        "candidates": [
+          {
+            "box": [
+              38.221099853515625,
+              4.869256973266602,
+              195.94847106933594,
+              223.82086181640625
+            ],
+            "score": 0.4713681936264038,
+            "label": "athlete"
+          },
+          {
+            "box": [
+              44.34823226928711,
+              4.932923316955566,
+              195.7753448486328,
+              204.92306518554688
+            ],
+            "score": 0.29069823026657104,
+            "label": "athlete"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "leg.",
+        "crop_box": [
+          22,
+          0,
+          212,
+          224
+        ],
+        "seconds": 5.90324289072305,
+        "candidates": [
+          {
+            "box": [
+              18.701400756835938,
+              158.44876098632812,
+              77.38987731933594,
+              224.0
+            ],
+            "score": 0.31681549549102783,
+            "label": "leg"
+          },
+          {
+            "box": [
+              87.96846771240234,
+              126.42796325683594,
+              146.6828155517578,
+              188.9951171875
+            ],
+            "score": 0.2975221276283264,
+            "label": "leg"
+          },
+          {
+            "box": [
+              16.876323699951172,
+              126.50358581542969,
+              145.9238739013672,
+              224.0
+            ],
+            "score": 0.2526557147502899,
+            "label": "leg"
+          },
+          {
+            "box": [
+              103.04655456542969,
+              126.45829772949219,
+              146.6416015625,
+              189.02713012695312
+            ],
+            "score": 0.2866455614566803,
+            "label": "leg"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_jersey_identity",
+        "unsupported_owner_modifier:蓝色82号比赛服跨栏",
+        "unsupported_target_modifier:向前跨出"
+      ],
+      "original": {
+        "owner_text": "穿蓝色82号比赛服的跨栏运动员",
+        "target_text": "向前跨出的腿",
+        "owner_query": "person.",
+        "target_query": "leg stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿蓝色82号比赛服的跨栏运动员",
+        "target_text": "向前跨出的腿",
+        "owner_query": "athlete.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿蓝色82号比赛服的跨栏运动员",
+        "target_text": "向前跨出的腿",
+        "owner_query": "athlete.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿蓝色82号比赛服的跨栏运动员",
+      "target_text": "向前跨出的腿",
+      "owner_query": "athlete.",
+      "target_query": "leg.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        38.221099853515625,
+        4.869256973266602,
+        195.94847106933594,
+        223.82086181640625
+      ],
+      "score": 0.4713681936264038,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 10.572475058026612,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/7fdc40206f5c88fd307a4aa62daf193252505e367f81923d0fe8c4ad165e7c79/C0.png",
+      "image_sha256": "b07ccc566bcb90191785a0f93dd6f8135aca5c308daeba552829ee0d27d3ee36",
+      "render_seconds": 0.026869569905102253
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7fdc40206f5c88fd307a4aa62daf193252505e367f81923d0fe8c4ad165e7c79/T.png",
+      "image_sha256": "b07ccc566bcb90191785a0f93dd6f8135aca5c308daeba552829ee0d27d3ee36",
+      "render_seconds": 0.021684945560991764
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7fdc40206f5c88fd307a4aa62daf193252505e367f81923d0fe8c4ad165e7c79/V1.png",
+      "image_sha256": "b07ccc566bcb90191785a0f93dd6f8135aca5c308daeba552829ee0d27d3ee36",
+      "render_seconds": 0.02329930942505598
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7fdc40206f5c88fd307a4aa62daf193252505e367f81923d0fe8c4ad165e7c79/V2.png",
+      "image_sha256": "b07ccc566bcb90191785a0f93dd6f8135aca5c308daeba552829ee0d27d3ee36",
+      "render_seconds": 0.022305579856038094
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7fdc40206f5c88fd307a4aa62daf193252505e367f81923d0fe8c4ad165e7c79/V3.png",
+      "image_sha256": "b07ccc566bcb90191785a0f93dd6f8135aca5c308daeba552829ee0d27d3ee36",
+      "render_seconds": 0.022285310551524162
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7fdc40206f5c88fd307a4aa62daf193252505e367f81923d0fe8c4ad165e7c79/V4.png",
+      "image_sha256": "b07ccc566bcb90191785a0f93dd6f8135aca5c308daeba552829ee0d27d3ee36",
+      "render_seconds": 0.02201523818075657
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/7fdc40206f5c88fd307a4aa62daf193252505e367f81923d0fe8c4ad165e7c79/VT.png",
+      "image_sha256": "b07ccc566bcb90191785a0f93dd6f8135aca5c308daeba552829ee0d27d3ee36",
+      "render_seconds": 0.022604419849812984
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 10.734823766164482,
+  "evidence_verified": false
+}

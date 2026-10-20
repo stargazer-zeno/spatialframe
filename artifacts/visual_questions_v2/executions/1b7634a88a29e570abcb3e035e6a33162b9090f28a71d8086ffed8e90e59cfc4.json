@@ -1,0 +1,252 @@
+{
+  "key": "1b7634a88a29e570abcb3e035e6a33162b9090f28a71d8086ffed8e90e59cfc4",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "91730011e992a95c8e92d0cd45ec891d994b8b30c9e6b7b511b357fa3810a432",
+  "executed_question": "戴棒球帽持手套的远处男子的向后抬起的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man.",
+        "seconds": 5.125490736216307,
+        "candidates": [
+          {
+            "box": [
+              481.72882080078125,
+              38.775611877441406,
+              596.550048828125,
+              283.7300109863281
+            ],
+            "score": 0.4551670551300049,
+            "label": "man"
+          },
+          {
+            "box": [
+              1.325826644897461,
+              108.69053649902344,
+              259.27410888671875,
+              601.7835083007812
+            ],
+            "score": 0.36103829741477966,
+            "label": "man"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          470,
+          14,
+          609,
+          309
+        ],
+        "seconds": 6.528643558733165,
+        "candidates": [
+          {
+            "box": [
+              43.42869567871094,
+              252.91900634765625,
+              65.88101959228516,
+              269.3289794921875
+            ],
+            "score": 0.3581232726573944,
+            "label": "foot"
+          },
+          {
+            "box": [
+              13.967887878417969,
+              210.6600341796875,
+              39.00872802734375,
+              249.19932556152344
+            ],
+            "score": 0.3640286326408386,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:戴棒球帽持手套远处",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:向后"
+      ],
+      "original": {
+        "owner_text": "戴棒球帽持手套的远处男子",
+        "target_text": "向后抬起的脚",
+        "owner_query": "man.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "戴棒球帽持手套的远处男子",
+        "target_text": "向后抬起的脚",
+        "owner_query": "man.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "戴棒球帽持手套的远处男子",
+        "target_text": "向后抬起的脚",
+        "owner_query": "man.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "戴棒球帽持手套的远处男子",
+      "target_text": "向后抬起的脚",
+      "owner_query": "man.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        481.72882080078125,
+        38.775611877441406,
+        596.550048828125,
+        283.7300109863281
+      ],
+      "score": 0.4551670551300049,
+      "label": "man"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.6543357539922,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/1b7634a88a29e570abcb3e035e6a33162b9090f28a71d8086ffed8e90e59cfc4/C0.png",
+      "image_sha256": "0e72ad635ae01a523fa00a720a3f84b92a0ad229115abc37d7376bcab13080a6",
+      "render_seconds": 0.09378855302929878
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1b7634a88a29e570abcb3e035e6a33162b9090f28a71d8086ffed8e90e59cfc4/T.png",
+      "image_sha256": "0e72ad635ae01a523fa00a720a3f84b92a0ad229115abc37d7376bcab13080a6",
+      "render_seconds": 0.08819428086280823
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1b7634a88a29e570abcb3e035e6a33162b9090f28a71d8086ffed8e90e59cfc4/V1.png",
+      "image_sha256": "0e72ad635ae01a523fa00a720a3f84b92a0ad229115abc37d7376bcab13080a6",
+      "render_seconds": 0.08829985558986664
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1b7634a88a29e570abcb3e035e6a33162b9090f28a71d8086ffed8e90e59cfc4/V2.png",
+      "image_sha256": "0e72ad635ae01a523fa00a720a3f84b92a0ad229115abc37d7376bcab13080a6",
+      "render_seconds": 0.08920596819370985
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1b7634a88a29e570abcb3e035e6a33162b9090f28a71d8086ffed8e90e59cfc4/V3.png",
+      "image_sha256": "0e72ad635ae01a523fa00a720a3f84b92a0ad229115abc37d7376bcab13080a6",
+      "render_seconds": 0.08810408599674702
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1b7634a88a29e570abcb3e035e6a33162b9090f28a71d8086ffed8e90e59cfc4/V4.png",
+      "image_sha256": "0e72ad635ae01a523fa00a720a3f84b92a0ad229115abc37d7376bcab13080a6",
+      "render_seconds": 0.08809163607656956
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1b7634a88a29e570abcb3e035e6a33162b9090f28a71d8086ffed8e90e59cfc4/VT.png",
+      "image_sha256": "0e72ad635ae01a523fa00a720a3f84b92a0ad229115abc37d7376bcab13080a6",
+      "render_seconds": 0.08839722163975239
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31",
+      "host": "pengxingchen-91",
+      "pid": 1052061,
+      "source_commit": "685d94cc19f7eb71f5bac375e872c0a538fc6986",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T15:00:48Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 12.282875412143767,
+  "evidence_verified": false
+}

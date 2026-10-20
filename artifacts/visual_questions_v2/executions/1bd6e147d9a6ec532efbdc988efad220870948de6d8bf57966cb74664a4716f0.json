@@ -1,0 +1,262 @@
+{
+  "key": "1bd6e147d9a6ec532efbdc988efad220870948de6d8bf57966cb74664a4716f0",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "512813e35f8a1ce4bb98d40fc605a2344584d245cd09d4b013a959e2528f57dc",
+  "executed_question": "穿蓝白条纹上衣的花滑运动员的接触冰面的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "figure skater.",
+        "seconds": 4.652970424853265,
+        "candidates": [
+          {
+            "box": [
+              50.07365417480469,
+              35.92778396606445,
+              189.87060546875,
+              213.05484008789062
+            ],
+            "score": 0.8686308860778809,
+            "label": "figure skater"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          36,
+          18,
+          204,
+          224
+        ],
+        "seconds": 5.879379328340292,
+        "candidates": [
+          {
+            "box": [
+              139.94622802734375,
+              101.36637115478516,
+              153.24024963378906,
+              112.5709228515625
+            ],
+            "score": 0.3686591684818268,
+            "label": "foot"
+          },
+          {
+            "box": [
+              114.65797424316406,
+              183.31231689453125,
+              128.52842712402344,
+              194.41221618652344
+            ],
+            "score": 0.367206335067749,
+            "label": "foot"
+          },
+          {
+            "box": [
+              114.51197814941406,
+              178.92250061035156,
+              128.66403198242188,
+              194.56674194335938
+            ],
+            "score": 0.2913708984851837,
+            "label": "foot"
+          },
+          {
+            "box": [
+              119.76947784423828,
+              99.5689926147461,
+              153.264892578125,
+              113.2911376953125
+            ],
+            "score": 0.2758190333843231,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:蓝白条纹上衣",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:接触冰面"
+      ],
+      "original": {
+        "owner_text": "穿蓝白条纹上衣的花滑运动员",
+        "target_text": "接触冰面的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿蓝白条纹上衣的花滑运动员",
+        "target_text": "接触冰面的脚",
+        "owner_query": "figure skater.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿蓝白条纹上衣的花滑运动员",
+        "target_text": "接触冰面的脚",
+        "owner_query": "figure skater.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿蓝白条纹上衣的花滑运动员",
+      "target_text": "接触冰面的脚",
+      "owner_query": "figure skater.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        50.07365417480469,
+        35.92778396606445,
+        189.87060546875,
+        213.05484008789062
+      ],
+      "score": 0.8686308860778809,
+      "label": "figure skater"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 10.532915656454861,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/1bd6e147d9a6ec532efbdc988efad220870948de6d8bf57966cb74664a4716f0/C0.png",
+      "image_sha256": "70f2450e2004da553e7a5fd31460ca598092420395555d2c76903c6ca2d91cfe",
+      "render_seconds": 0.46663260739296675
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1bd6e147d9a6ec532efbdc988efad220870948de6d8bf57966cb74664a4716f0/T.png",
+      "image_sha256": "70f2450e2004da553e7a5fd31460ca598092420395555d2c76903c6ca2d91cfe",
+      "render_seconds": 0.0752988401800394
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1bd6e147d9a6ec532efbdc988efad220870948de6d8bf57966cb74664a4716f0/V1.png",
+      "image_sha256": "70f2450e2004da553e7a5fd31460ca598092420395555d2c76903c6ca2d91cfe",
+      "render_seconds": 0.04779632668942213
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1bd6e147d9a6ec532efbdc988efad220870948de6d8bf57966cb74664a4716f0/V2.png",
+      "image_sha256": "70f2450e2004da553e7a5fd31460ca598092420395555d2c76903c6ca2d91cfe",
+      "render_seconds": 0.05065681412816048
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1bd6e147d9a6ec532efbdc988efad220870948de6d8bf57966cb74664a4716f0/V3.png",
+      "image_sha256": "70f2450e2004da553e7a5fd31460ca598092420395555d2c76903c6ca2d91cfe",
+      "render_seconds": 0.05501401051878929
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1bd6e147d9a6ec532efbdc988efad220870948de6d8bf57966cb74664a4716f0/V4.png",
+      "image_sha256": "70f2450e2004da553e7a5fd31460ca598092420395555d2c76903c6ca2d91cfe",
+      "render_seconds": 0.043812897987663746
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1bd6e147d9a6ec532efbdc988efad220870948de6d8bf57966cb74664a4716f0/VT.png",
+      "image_sha256": "70f2450e2004da553e7a5fd31460ca598092420395555d2c76903c6ca2d91cfe",
+      "render_seconds": 0.045603507198393345
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 11.32057661563158,
+  "evidence_verified": false
+}

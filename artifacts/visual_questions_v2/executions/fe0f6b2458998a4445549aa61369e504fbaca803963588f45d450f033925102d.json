@@ -1,0 +1,258 @@
+{
+  "key": "fe0f6b2458998a4445549aa61369e504fbaca803963588f45d450f033925102d",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "0495079b4bda0724e71363964bde291eb710f0f9b0a75bcb6ae0cf40738b8b46",
+  "executed_question": "左侧橙衣女子的握伞柄的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "woman wearing orange shirt on the left.",
+        "seconds": 6.386703439056873,
+        "candidates": [
+          {
+            "box": [
+              448.0352478027344,
+              144.75064086914062,
+              574.0953369140625,
+              478.33001708984375
+            ],
+            "score": 0.31408971548080444,
+            "label": "woman"
+          },
+          {
+            "box": [
+              151.7537841796875,
+              180.32247924804688,
+              266.8954162597656,
+              361.02392578125
+            ],
+            "score": 0.3453417718410492,
+            "label": "shirt"
+          },
+          {
+            "box": [
+              108.50218200683594,
+              99.73236083984375,
+              269.9093322753906,
+              478.37408447265625
+            ],
+            "score": 0.436063289642334,
+            "label": "woman"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand holding umbrella handle.",
+        "crop_box": [
+          92,
+          61,
+          287,
+          481
+        ],
+        "seconds": 6.360471183434129,
+        "candidates": [
+          {
+            "box": [
+              89.44927978515625,
+              100.87849426269531,
+              121.61369323730469,
+              147.37030029296875
+            ],
+            "score": 0.32399803400039673,
+            "label": "hand"
+          },
+          {
+            "box": [
+              0.009007751941680908,
+              0.02153545618057251,
+              195.0,
+              158.15135192871094
+            ],
+            "score": 0.34377649426460266,
+            "label": "holding umbrella handle"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [],
+      "original": {
+        "owner_text": "左侧橙衣女子",
+        "target_text": "握伞柄的手",
+        "owner_query": "woman wearing orange shirt on the left.",
+        "target_query": "hand holding a umbrella.",
+        "direction": "left",
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "左侧橙衣女子",
+        "target_text": "握伞柄的手",
+        "owner_query": "woman wearing orange shirt on the left.",
+        "target_query": "hand holding umbrella handle.",
+        "direction": "left",
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "左侧橙衣女子",
+        "target_text": "握伞柄的手",
+        "owner_query": "woman wearing orange shirt on the left.",
+        "target_query": "hand holding umbrella handle.",
+        "direction": "left",
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "左侧橙衣女子",
+      "target_text": "握伞柄的手",
+      "owner_query": "woman wearing orange shirt on the left.",
+      "target_query": "hand holding umbrella handle.",
+      "direction": "left",
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        108.50218200683594,
+        99.73236083984375,
+        269.9093322753906,
+        478.37408447265625
+      ],
+      "score": 0.436063289642334,
+      "label": "woman"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.747418096289039,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/fe0f6b2458998a4445549aa61369e504fbaca803963588f45d450f033925102d/C0.png",
+      "image_sha256": "58380e5dcabf5949bef227b9fe07f17e5b6ded4b99cec78ae812768ea34fb6c7",
+      "render_seconds": 0.13102307356894016
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/fe0f6b2458998a4445549aa61369e504fbaca803963588f45d450f033925102d/T.png",
+      "image_sha256": "58380e5dcabf5949bef227b9fe07f17e5b6ded4b99cec78ae812768ea34fb6c7",
+      "render_seconds": 0.12650340888649225
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/fe0f6b2458998a4445549aa61369e504fbaca803963588f45d450f033925102d/V1.png",
+      "image_sha256": "58380e5dcabf5949bef227b9fe07f17e5b6ded4b99cec78ae812768ea34fb6c7",
+      "render_seconds": 0.1290544755756855
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/fe0f6b2458998a4445549aa61369e504fbaca803963588f45d450f033925102d/V2.png",
+      "image_sha256": "58380e5dcabf5949bef227b9fe07f17e5b6ded4b99cec78ae812768ea34fb6c7",
+      "render_seconds": 0.12751069385558367
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/fe0f6b2458998a4445549aa61369e504fbaca803963588f45d450f033925102d/V3.png",
+      "image_sha256": "58380e5dcabf5949bef227b9fe07f17e5b6ded4b99cec78ae812768ea34fb6c7",
+      "render_seconds": 0.12872469518333673
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/fe0f6b2458998a4445549aa61369e504fbaca803963588f45d450f033925102d/V4.png",
+      "image_sha256": "58380e5dcabf5949bef227b9fe07f17e5b6ded4b99cec78ae812768ea34fb6c7",
+      "render_seconds": 0.12927071657031775
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/fe0f6b2458998a4445549aa61369e504fbaca803963588f45d450f033925102d/VT.png",
+      "image_sha256": "58380e5dcabf5949bef227b9fe07f17e5b6ded4b99cec78ae812768ea34fb6c7",
+      "render_seconds": 0.1277945712208748
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 13.651181767694652,
+  "evidence_verified": false
+}

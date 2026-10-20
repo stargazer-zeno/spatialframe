@@ -400,3 +400,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/visual_questions_v2/pause_record.json`：用户暂停生成的终态交接记录；绑定已核实主机/PID/exit130、1370题部分映射SHA、未提交NAS缓存及恢复边界，runner原始失败状态保留。
 
 - `artifacts/visual_questions_v2/continuation_preflight.json`：暂停后继续前的实际检查；绑定1370题/685完整执行缓存SHA、原部分映射和不变源码/问题/后端身份，供新run复用验证。all_tools_continuation_launch.log保留新run独立日志，原暂停日志不覆盖。
+
+- `artifacts/visual_questions_v2/`最终交付证据：all_audit/成本汇总绑定1770题、885执行与6195图；representation_exception记录真实V3/V2相同的单例；run_index保留四次运行源码/终态及NAS资源；process_audit记录计算退出/只读服务；delivery_manifest与completion_audit绑定已审计输出、测试及目标要求。由冻结缓存/raw/现有审计汇总生成，训练未启动，人工接收为0。
+- `artifacts/visual_questions_v2/training/`最终生成清单：六组preview和accepted_only JSONL及manifest/audit，共14080预览任务；生成器visual_training_prep、独立检查scripts/check_visual_training_prep.py，未接收数据不能满足640源图正式组入口。
+- `artifacts/visual_questions_v2/browser_final.json/png`、`tests_delivery.log`：最终浏览器与完整209测试证据；完整页面1770观察/120smoke，合成回执丢弃。源码/紧凑记录随Git，6195生成PNG与完整运行目录依run_index保留NAS。

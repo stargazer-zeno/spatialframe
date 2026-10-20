@@ -1,0 +1,272 @@
+{
+  "key": "1118bc3fe1f7733605060e91a7320a4d33720270fb8f0b36e41dd4ef8a50776e",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "a0dd3baa82c986c730f815aabaaff67f19de99ec29e8b225383a1f7b438f1f1d",
+  "executed_question": "穿蓝黄球衣持曲棍球杆的运动员的向后抬起脚尖朝下的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete wearing yellow jersey.",
+        "seconds": 4.865827951580286,
+        "candidates": [
+          {
+            "box": [
+              10.795417785644531,
+              57.84267807006836,
+              87.9380874633789,
+              204.77667236328125
+            ],
+            "score": 0.4351702332496643,
+            "label": "athlete"
+          },
+          {
+            "box": [
+              13.22000503540039,
+              77.45675659179688,
+              66.13140869140625,
+              133.0966339111328
+            ],
+            "score": 0.267280250787735,
+            "label": "jersey"
+          },
+          {
+            "box": [
+              197.5830841064453,
+              0.0,
+              224.0,
+              139.46316528320312
+            ],
+            "score": 0.2626075744628906,
+            "label": "athlete"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          3,
+          43,
+          96,
+          220
+        ],
+        "seconds": 7.34242613427341,
+        "candidates": [
+          {
+            "box": [
+              13.663609504699707,
+              126.79219055175781,
+              26.44522476196289,
+              159.9141082763672
+            ],
+            "score": 0.3236420452594757,
+            "label": "foot"
+          },
+          {
+            "box": [
+              63.17186737060547,
+              148.1201629638672,
+              77.38404846191406,
+              159.4821319580078
+            ],
+            "score": 0.257655531167984,
+            "label": "foot"
+          },
+          {
+            "box": [
+              13.058636665344238,
+              126.37940216064453,
+              32.027591705322266,
+              160.0435028076172
+            ],
+            "score": 0.34293481707572937,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:蓝持曲棍球杆",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:向后脚尖朝下"
+      ],
+      "original": {
+        "owner_text": "穿蓝黄球衣持曲棍球杆的运动员",
+        "target_text": "向后抬起脚尖朝下的脚",
+        "owner_query": "person.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿蓝黄球衣持曲棍球杆的运动员",
+        "target_text": "向后抬起脚尖朝下的脚",
+        "owner_query": "athlete wearing yellow jersey.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿蓝黄球衣持曲棍球杆的运动员",
+        "target_text": "向后抬起脚尖朝下的脚",
+        "owner_query": "athlete wearing yellow jersey.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿蓝黄球衣持曲棍球杆的运动员",
+      "target_text": "向后抬起脚尖朝下的脚",
+      "owner_query": "athlete wearing yellow jersey.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        10.795417785644531,
+        57.84267807006836,
+        87.9380874633789,
+        204.77667236328125
+      ],
+      "score": 0.4351702332496643,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.208462925627828,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/1118bc3fe1f7733605060e91a7320a4d33720270fb8f0b36e41dd4ef8a50776e/C0.png",
+      "image_sha256": "38705efe4bad40ed43d9f99235e9f9ff2f96ba0395755a0f26d995eba87d1fbc",
+      "render_seconds": 0.02057197131216526
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1118bc3fe1f7733605060e91a7320a4d33720270fb8f0b36e41dd4ef8a50776e/T.png",
+      "image_sha256": "38705efe4bad40ed43d9f99235e9f9ff2f96ba0395755a0f26d995eba87d1fbc",
+      "render_seconds": 0.017031315714120865
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1118bc3fe1f7733605060e91a7320a4d33720270fb8f0b36e41dd4ef8a50776e/V1.png",
+      "image_sha256": "38705efe4bad40ed43d9f99235e9f9ff2f96ba0395755a0f26d995eba87d1fbc",
+      "render_seconds": 0.01631974894553423
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1118bc3fe1f7733605060e91a7320a4d33720270fb8f0b36e41dd4ef8a50776e/V2.png",
+      "image_sha256": "38705efe4bad40ed43d9f99235e9f9ff2f96ba0395755a0f26d995eba87d1fbc",
+      "render_seconds": 0.01701132208108902
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1118bc3fe1f7733605060e91a7320a4d33720270fb8f0b36e41dd4ef8a50776e/V3.png",
+      "image_sha256": "38705efe4bad40ed43d9f99235e9f9ff2f96ba0395755a0f26d995eba87d1fbc",
+      "render_seconds": 0.016554774716496468
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1118bc3fe1f7733605060e91a7320a4d33720270fb8f0b36e41dd4ef8a50776e/V4.png",
+      "image_sha256": "38705efe4bad40ed43d9f99235e9f9ff2f96ba0395755a0f26d995eba87d1fbc",
+      "render_seconds": 0.01685994863510132
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1118bc3fe1f7733605060e91a7320a4d33720270fb8f0b36e41dd4ef8a50776e/VT.png",
+      "image_sha256": "38705efe4bad40ed43d9f99235e9f9ff2f96ba0395755a0f26d995eba87d1fbc",
+      "render_seconds": 0.017186894081532955
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31",
+      "host": "pengxingchen-91",
+      "pid": 1052061,
+      "source_commit": "685d94cc19f7eb71f5bac375e872c0a538fc6986",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T15:00:48Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 12.330843987874687,
+  "evidence_verified": false
+}

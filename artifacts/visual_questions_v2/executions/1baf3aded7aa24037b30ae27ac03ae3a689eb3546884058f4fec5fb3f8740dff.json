@@ -1,0 +1,272 @@
+{
+  "key": "1baf3aded7aa24037b30ae27ac03ae3a689eb3546884058f4fec5fb3f8740dff",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "674078f5cbe5fe6ebb39a92f500324c84574586c69b01523f9d82b4936707640",
+  "executed_question": "最前方穿黑色速滑服、戴蓝色头盔的运动员的向后屈曲抬起的腿属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete.",
+        "seconds": 4.874730243347585,
+        "candidates": [
+          {
+            "box": [
+              14.393980979919434,
+              18.994239807128906,
+              155.19094848632812,
+              199.51126098632812
+            ],
+            "score": 0.5099330544471741,
+            "label": "athlete"
+          },
+          {
+            "box": [
+              114.00627899169922,
+              25.227031707763672,
+              213.55702209472656,
+              201.4376983642578
+            ],
+            "score": 0.45056644082069397,
+            "label": "athlete"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "leg raised.",
+        "crop_box": [
+          0,
+          0,
+          170,
+          218
+        ],
+        "seconds": 6.386420397087932,
+        "candidates": [
+          {
+            "box": [
+              78.72013092041016,
+              53.33429718017578,
+              153.2997283935547,
+              166.53111267089844
+            ],
+            "score": 0.27840399742126465,
+            "label": "leg"
+          },
+          {
+            "box": [
+              53.920753479003906,
+              79.3991470336914,
+              87.07902526855469,
+              199.16806030273438
+            ],
+            "score": 0.27951478958129883,
+            "label": "leg"
+          },
+          {
+            "box": [
+              43.33134078979492,
+              35.18471145629883,
+              154.9512939453125,
+              197.4158172607422
+            ],
+            "score": 0.26155638694763184,
+            "label": "leg"
+          },
+          {
+            "box": [
+              78.611328125,
+              52.46696090698242,
+              154.42909240722656,
+              189.07034301757812
+            ],
+            "score": 0.286335289478302,
+            "label": "leg"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:最前方黑色速滑服戴蓝色头盔",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:向后屈曲"
+      ],
+      "original": {
+        "owner_text": "最前方穿黑色速滑服、戴蓝色头盔的运动员",
+        "target_text": "向后屈曲抬起的腿",
+        "owner_query": "person.",
+        "target_query": "raised leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "最前方穿黑色速滑服、戴蓝色头盔的运动员",
+        "target_text": "向后屈曲抬起的腿",
+        "owner_query": "athlete.",
+        "target_query": "leg raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "最前方穿黑色速滑服、戴蓝色头盔的运动员",
+        "target_text": "向后屈曲抬起的腿",
+        "owner_query": "athlete.",
+        "target_query": "leg raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "最前方穿黑色速滑服、戴蓝色头盔的运动员",
+      "target_text": "向后屈曲抬起的腿",
+      "owner_query": "athlete.",
+      "target_query": "leg raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        14.393980979919434,
+        18.994239807128906,
+        155.19094848632812,
+        199.51126098632812
+      ],
+      "score": 0.5099330544471741,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.261390403844416,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/1baf3aded7aa24037b30ae27ac03ae3a689eb3546884058f4fec5fb3f8740dff/C0.png",
+      "image_sha256": "51fb0655a819c9af716386f419cc8c108b6655ec50bee7b28495a88d70dc46e8",
+      "render_seconds": 0.026473169215023518
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1baf3aded7aa24037b30ae27ac03ae3a689eb3546884058f4fec5fb3f8740dff/T.png",
+      "image_sha256": "51fb0655a819c9af716386f419cc8c108b6655ec50bee7b28495a88d70dc46e8",
+      "render_seconds": 0.021099498495459557
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1baf3aded7aa24037b30ae27ac03ae3a689eb3546884058f4fec5fb3f8740dff/V1.png",
+      "image_sha256": "51fb0655a819c9af716386f419cc8c108b6655ec50bee7b28495a88d70dc46e8",
+      "render_seconds": 0.02156111318618059
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1baf3aded7aa24037b30ae27ac03ae3a689eb3546884058f4fec5fb3f8740dff/V2.png",
+      "image_sha256": "51fb0655a819c9af716386f419cc8c108b6655ec50bee7b28495a88d70dc46e8",
+      "render_seconds": 0.021967786364257336
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1baf3aded7aa24037b30ae27ac03ae3a689eb3546884058f4fec5fb3f8740dff/V3.png",
+      "image_sha256": "51fb0655a819c9af716386f419cc8c108b6655ec50bee7b28495a88d70dc46e8",
+      "render_seconds": 0.021938576363027096
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1baf3aded7aa24037b30ae27ac03ae3a689eb3546884058f4fec5fb3f8740dff/V4.png",
+      "image_sha256": "51fb0655a819c9af716386f419cc8c108b6655ec50bee7b28495a88d70dc46e8",
+      "render_seconds": 0.026928769424557686
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/1baf3aded7aa24037b30ae27ac03ae3a689eb3546884058f4fec5fb3f8740dff/VT.png",
+      "image_sha256": "51fb0655a819c9af716386f419cc8c108b6655ec50bee7b28495a88d70dc46e8",
+      "render_seconds": 0.022365935146808624
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 11.424676639027894,
+  "evidence_verified": false
+}

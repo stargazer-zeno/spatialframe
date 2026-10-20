@@ -1,0 +1,251 @@
+{
+  "key": "facb40ae7e9ecc9b3af48e66dd5c4ff3af9c80b37bab7a1bc0d169bde5f59267",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "62bdbbccac2e249d84b1868cfbb2944b04cb6c20d367f20cd82b58b2a347114d",
+  "executed_question": "黑白衣速滑运动员的在前面的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "speed skater wearing white shirt.",
+        "seconds": 5.006756594404578,
+        "candidates": [
+          {
+            "box": [
+              74.7227554321289,
+              15.018634796142578,
+              220.24485778808594,
+              215.31134033203125
+            ],
+            "score": 0.7529080510139465,
+            "label": "speed skater"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          60,
+          0,
+          224,
+          224
+        ],
+        "seconds": 6.801155092194676,
+        "candidates": [
+          {
+            "box": [
+              16.694360733032227,
+              135.65357971191406,
+              50.206268310546875,
+              187.16941833496094
+            ],
+            "score": 0.3371301591396332,
+            "label": "foot"
+          },
+          {
+            "box": [
+              71.63391876220703,
+              170.2593231201172,
+              88.9249038696289,
+              216.2211151123047
+            ],
+            "score": 0.33584538102149963,
+            "label": "foot"
+          },
+          {
+            "box": [
+              40.10045623779297,
+              137.16343688964844,
+              50.32986831665039,
+              156.16778564453125
+            ],
+            "score": 0.2950054705142975,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:黑",
+        "unsupported_target_modifier:在前面"
+      ],
+      "original": {
+        "owner_text": "黑白衣速滑运动员",
+        "target_text": "在前面的脚",
+        "owner_query": "person wearing white shirt.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "黑白衣速滑运动员",
+        "target_text": "在前面的脚",
+        "owner_query": "speed skater wearing white shirt.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "黑白衣速滑运动员",
+        "target_text": "在前面的脚",
+        "owner_query": "speed skater wearing white shirt.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "黑白衣速滑运动员",
+      "target_text": "在前面的脚",
+      "owner_query": "speed skater wearing white shirt.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        74.7227554321289,
+        15.018634796142578,
+        220.24485778808594,
+        215.31134033203125
+      ],
+      "score": 0.7529080510139465,
+      "label": "speed skater"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.808126835152507,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/facb40ae7e9ecc9b3af48e66dd5c4ff3af9c80b37bab7a1bc0d169bde5f59267/C0.png",
+      "image_sha256": "9bfef827fdd34e72b6a00994cf4d9591efe82d406edd240cdc3374c2e2e935f9",
+      "render_seconds": 0.02230905182659626
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/facb40ae7e9ecc9b3af48e66dd5c4ff3af9c80b37bab7a1bc0d169bde5f59267/T.png",
+      "image_sha256": "9bfef827fdd34e72b6a00994cf4d9591efe82d406edd240cdc3374c2e2e935f9",
+      "render_seconds": 0.016729862429201603
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/facb40ae7e9ecc9b3af48e66dd5c4ff3af9c80b37bab7a1bc0d169bde5f59267/V1.png",
+      "image_sha256": "9bfef827fdd34e72b6a00994cf4d9591efe82d406edd240cdc3374c2e2e935f9",
+      "render_seconds": 0.016611485742032528
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/facb40ae7e9ecc9b3af48e66dd5c4ff3af9c80b37bab7a1bc0d169bde5f59267/V2.png",
+      "image_sha256": "9bfef827fdd34e72b6a00994cf4d9591efe82d406edd240cdc3374c2e2e935f9",
+      "render_seconds": 0.016106664203107357
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/facb40ae7e9ecc9b3af48e66dd5c4ff3af9c80b37bab7a1bc0d169bde5f59267/V3.png",
+      "image_sha256": "9bfef827fdd34e72b6a00994cf4d9591efe82d406edd240cdc3374c2e2e935f9",
+      "render_seconds": 0.016632625833153725
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/facb40ae7e9ecc9b3af48e66dd5c4ff3af9c80b37bab7a1bc0d169bde5f59267/V4.png",
+      "image_sha256": "9bfef827fdd34e72b6a00994cf4d9591efe82d406edd240cdc3374c2e2e935f9",
+      "render_seconds": 0.016759431920945644
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/facb40ae7e9ecc9b3af48e66dd5c4ff3af9c80b37bab7a1bc0d169bde5f59267/VT.png",
+      "image_sha256": "9bfef827fdd34e72b6a00994cf4d9591efe82d406edd240cdc3374c2e2e935f9",
+      "render_seconds": 0.016806731931865215
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31",
+      "host": "pengxingchen-91",
+      "pid": 1052061,
+      "source_commit": "685d94cc19f7eb71f5bac375e872c0a538fc6986",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T15:00:48Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 11.930737250484526,
+  "evidence_verified": false
+}

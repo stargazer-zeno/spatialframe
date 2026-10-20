@@ -1,0 +1,258 @@
+{
+  "key": "a31a06811e586deeca145f6e66cba7cf174a4d171a82b4df64ed7db2b1c303b1",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "21e9293892b5a035dad7aea51a86ec6a3210a2c07a8974f198d79eaf120b1bde",
+  "executed_question": "红衣男子的弯曲的手臂属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man wearing red shirt.",
+        "seconds": 7.780734788626432,
+        "candidates": [
+          {
+            "box": [
+              288.3632507324219,
+              75.19114685058594,
+              382.5382995605469,
+              408.6212463378906
+            ],
+            "score": 0.8120230436325073,
+            "label": "man"
+          },
+          {
+            "box": [
+              289.0474853515625,
+              120.5768814086914,
+              382.2953796386719,
+              242.8502960205078
+            ],
+            "score": 0.42470455169677734,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "arm bent.",
+        "crop_box": [
+          278,
+          41,
+          392,
+          425
+        ],
+        "seconds": 3.9051806842908263,
+        "candidates": [
+          {
+            "box": [
+              45.78312301635742,
+              86.2261962890625,
+              104.10167694091797,
+              135.69088745117188
+            ],
+            "score": 0.36179590225219727,
+            "label": "arm bent"
+          },
+          {
+            "box": [
+              43.7070198059082,
+              64.599609375,
+              104.10359954833984,
+              136.14303588867188
+            ],
+            "score": 0.29646915197372437,
+            "label": "arm bent"
+          },
+          {
+            "box": [
+              12.087374687194824,
+              35.323917388916016,
+              103.65050506591797,
+              367.5401611328125
+            ],
+            "score": 0.35001757740974426,
+            "label": "arm bent"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [],
+      "original": {
+        "owner_text": "红衣男子",
+        "target_text": "弯曲的手臂",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "arm.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "红衣男子",
+        "target_text": "弯曲的手臂",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "arm bent.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "红衣男子",
+        "target_text": "弯曲的手臂",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "arm bent.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "红衣男子",
+      "target_text": "弯曲的手臂",
+      "owner_query": "man wearing red shirt.",
+      "target_query": "arm bent.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        288.3632507324219,
+        75.19114685058594,
+        382.5382995605469,
+        408.6212463378906
+      ],
+      "score": 0.8120230436325073,
+      "label": "man"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.68620358966291,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/a31a06811e586deeca145f6e66cba7cf174a4d171a82b4df64ed7db2b1c303b1/C0.png",
+      "image_sha256": "e68f3ad7bdc10fc6a9ee8eda522f79f59b357617716a04bd1acaf3300d503122",
+      "render_seconds": 0.12789951264858246
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a31a06811e586deeca145f6e66cba7cf174a4d171a82b4df64ed7db2b1c303b1/T.png",
+      "image_sha256": "e68f3ad7bdc10fc6a9ee8eda522f79f59b357617716a04bd1acaf3300d503122",
+      "render_seconds": 0.12459375523030758
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a31a06811e586deeca145f6e66cba7cf174a4d171a82b4df64ed7db2b1c303b1/V1.png",
+      "image_sha256": "e68f3ad7bdc10fc6a9ee8eda522f79f59b357617716a04bd1acaf3300d503122",
+      "render_seconds": 0.12438167538493872
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a31a06811e586deeca145f6e66cba7cf174a4d171a82b4df64ed7db2b1c303b1/V2.png",
+      "image_sha256": "e68f3ad7bdc10fc6a9ee8eda522f79f59b357617716a04bd1acaf3300d503122",
+      "render_seconds": 0.12605791818350554
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a31a06811e586deeca145f6e66cba7cf174a4d171a82b4df64ed7db2b1c303b1/V3.png",
+      "image_sha256": "e68f3ad7bdc10fc6a9ee8eda522f79f59b357617716a04bd1acaf3300d503122",
+      "render_seconds": 0.12603164743632078
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a31a06811e586deeca145f6e66cba7cf174a4d171a82b4df64ed7db2b1c303b1/V4.png",
+      "image_sha256": "e68f3ad7bdc10fc6a9ee8eda522f79f59b357617716a04bd1acaf3300d503122",
+      "render_seconds": 0.12608788162469864
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a31a06811e586deeca145f6e66cba7cf174a4d171a82b4df64ed7db2b1c303b1/VT.png",
+      "image_sha256": "e68f3ad7bdc10fc6a9ee8eda522f79f59b357617716a04bd1acaf3300d503122",
+      "render_seconds": 0.12534931302070618
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 12.570184048265219,
+  "evidence_verified": false
+}

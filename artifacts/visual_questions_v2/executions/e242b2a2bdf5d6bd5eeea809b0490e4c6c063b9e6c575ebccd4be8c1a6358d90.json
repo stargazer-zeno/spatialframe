@@ -1,0 +1,261 @@
+{
+  "key": "e242b2a2bdf5d6bd5eeea809b0490e4c6c063b9e6c575ebccd4be8c1a6358d90",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "ebf5f2265805261c0e70172d4806c103d6fc5a6f2758311f8ddd004056e740fc",
+  "executed_question": "海边蓝色短裤男子的握冲浪板下沿的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man wearing blue shorts.",
+        "seconds": 7.606622159481049,
+        "candidates": [
+          {
+            "box": [
+              160.10037231445312,
+              44.08622360229492,
+              320.45733642578125,
+              422.79376220703125
+            ],
+            "score": 0.4943515658378601,
+            "label": "man"
+          },
+          {
+            "box": [
+              209.39651489257812,
+              293.8521728515625,
+              294.4202880859375,
+              364.1647644042969
+            ],
+            "score": 0.4515415132045746,
+            "label": "shorts"
+          },
+          {
+            "box": [
+              153.1243133544922,
+              42.66569519042969,
+              416.2032775878906,
+              422.4031677246094
+            ],
+            "score": 0.2798553705215454,
+            "label": "man"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand.",
+        "crop_box": [
+          144,
+          6,
+          337,
+          425
+        ],
+        "seconds": 6.258779427967966,
+        "candidates": [
+          {
+            "box": [
+              89.45006561279297,
+              273.2571105957031,
+              125.92561340332031,
+              312.269775390625
+            ],
+            "score": 0.4998374581336975,
+            "label": "hand"
+          },
+          {
+            "box": [
+              16.669898986816406,
+              247.9613494873047,
+              45.8287239074707,
+              279.27484130859375
+            ],
+            "score": 0.49223563075065613,
+            "label": "hand"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:海边",
+        "unsupported_target_modifier:握冲浪板下沿"
+      ],
+      "original": {
+        "owner_text": "海边蓝色短裤男子",
+        "target_text": "握冲浪板下沿的手",
+        "owner_query": "man.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "海边蓝色短裤男子",
+        "target_text": "握冲浪板下沿的手",
+        "owner_query": "man wearing blue shorts.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "海边蓝色短裤男子",
+        "target_text": "握冲浪板下沿的手",
+        "owner_query": "man wearing blue shorts.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "海边蓝色短裤男子",
+      "target_text": "握冲浪板下沿的手",
+      "owner_query": "man wearing blue shorts.",
+      "target_query": "hand.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        160.10037231445312,
+        44.08622360229492,
+        320.45733642578125,
+        422.79376220703125
+      ],
+      "score": 0.4943515658378601,
+      "label": "man"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 13.865684749558568,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/e242b2a2bdf5d6bd5eeea809b0490e4c6c063b9e6c575ebccd4be8c1a6358d90/C0.png",
+      "image_sha256": "51c40253a1599fa99fb3d03395b615def204024e8ecd62f38dacb890e571f77b",
+      "render_seconds": 0.11694126576185226
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e242b2a2bdf5d6bd5eeea809b0490e4c6c063b9e6c575ebccd4be8c1a6358d90/T.png",
+      "image_sha256": "51c40253a1599fa99fb3d03395b615def204024e8ecd62f38dacb890e571f77b",
+      "render_seconds": 0.11719998437911272
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e242b2a2bdf5d6bd5eeea809b0490e4c6c063b9e6c575ebccd4be8c1a6358d90/V1.png",
+      "image_sha256": "51c40253a1599fa99fb3d03395b615def204024e8ecd62f38dacb890e571f77b",
+      "render_seconds": 0.28533439990133047
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e242b2a2bdf5d6bd5eeea809b0490e4c6c063b9e6c575ebccd4be8c1a6358d90/V2.png",
+      "image_sha256": "51c40253a1599fa99fb3d03395b615def204024e8ecd62f38dacb890e571f77b",
+      "render_seconds": 0.11435344070196152
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e242b2a2bdf5d6bd5eeea809b0490e4c6c063b9e6c575ebccd4be8c1a6358d90/V3.png",
+      "image_sha256": "51c40253a1599fa99fb3d03395b615def204024e8ecd62f38dacb890e571f77b",
+      "render_seconds": 0.11415654607117176
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e242b2a2bdf5d6bd5eeea809b0490e4c6c063b9e6c575ebccd4be8c1a6358d90/V4.png",
+      "image_sha256": "51c40253a1599fa99fb3d03395b615def204024e8ecd62f38dacb890e571f77b",
+      "render_seconds": 0.11251739598810673
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/e242b2a2bdf5d6bd5eeea809b0490e4c6c063b9e6c575ebccd4be8c1a6358d90/VT.png",
+      "image_sha256": "51c40253a1599fa99fb3d03395b615def204024e8ecd62f38dacb890e571f77b",
+      "render_seconds": 0.11514955013990402
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 14.844963987357914,
+  "evidence_verified": false
+}

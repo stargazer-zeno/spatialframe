@@ -1,0 +1,250 @@
+{
+  "key": "a835ed2569b58d5d9f27b03e57e50455990527c34b9b01707e2ee3c0c4192f4a",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "cf97af62ad8ba70825fff878537eb90e4f3d1abdfa407deca99c63e1c76f9c0e",
+  "executed_question": "前景戴眼镜女子的放在桌上的手臂属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "woman wearing glasses in the foreground.",
+        "seconds": 7.469593433663249,
+        "candidates": [
+          {
+            "box": [
+              252.66700744628906,
+              68.55360412597656,
+              584.2587890625,
+              424.4404602050781
+            ],
+            "score": 0.8427178263664246,
+            "label": "woman"
+          },
+          {
+            "box": [
+              331.9497375488281,
+              127.76609802246094,
+              431.337158203125,
+              153.56736755371094
+            ],
+            "score": 0.4922100603580475,
+            "label": "glasses"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "arm.",
+        "crop_box": [
+          219,
+          32,
+          618,
+          427
+        ],
+        "seconds": 5.0161240343004465,
+        "candidates": [
+          {
+            "box": [
+              248.19192504882812,
+              179.43739318847656,
+              356.2475891113281,
+              394.8766784667969
+            ],
+            "score": 0.257589191198349,
+            "label": "arm"
+          },
+          {
+            "box": [
+              34.096046447753906,
+              135.22686767578125,
+              111.74297332763672,
+              213.0312957763672
+            ],
+            "score": 0.2659320831298828,
+            "label": "arm"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_target_modifier:放在桌上"
+      ],
+      "original": {
+        "owner_text": "前景戴眼镜女子",
+        "target_text": "放在桌上的手臂",
+        "owner_query": "woman wearing glasses in the foreground.",
+        "target_query": "arm.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "前景戴眼镜女子",
+        "target_text": "放在桌上的手臂",
+        "owner_query": "woman wearing glasses in the foreground.",
+        "target_query": "arm.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "前景戴眼镜女子",
+        "target_text": "放在桌上的手臂",
+        "owner_query": "woman wearing glasses in the foreground.",
+        "target_query": "arm.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "前景戴眼镜女子",
+      "target_text": "放在桌上的手臂",
+      "owner_query": "woman wearing glasses in the foreground.",
+      "target_query": "arm.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        252.66700744628906,
+        68.55360412597656,
+        584.2587890625,
+        424.4404602050781
+      ],
+      "score": 0.8427178263664246,
+      "label": "woman"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.485912351869047,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/a835ed2569b58d5d9f27b03e57e50455990527c34b9b01707e2ee3c0c4192f4a/C0.png",
+      "image_sha256": "2f3222b7ce51c41c9213cd0b638dd41bfa4ae8caedf4a129192ae10bc2c71991",
+      "render_seconds": 0.08227021992206573
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a835ed2569b58d5d9f27b03e57e50455990527c34b9b01707e2ee3c0c4192f4a/T.png",
+      "image_sha256": "2f3222b7ce51c41c9213cd0b638dd41bfa4ae8caedf4a129192ae10bc2c71991",
+      "render_seconds": 0.07669223472476006
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a835ed2569b58d5d9f27b03e57e50455990527c34b9b01707e2ee3c0c4192f4a/V1.png",
+      "image_sha256": "2f3222b7ce51c41c9213cd0b638dd41bfa4ae8caedf4a129192ae10bc2c71991",
+      "render_seconds": 0.07631372008472681
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a835ed2569b58d5d9f27b03e57e50455990527c34b9b01707e2ee3c0c4192f4a/V2.png",
+      "image_sha256": "2f3222b7ce51c41c9213cd0b638dd41bfa4ae8caedf4a129192ae10bc2c71991",
+      "render_seconds": 0.07579361367970705
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a835ed2569b58d5d9f27b03e57e50455990527c34b9b01707e2ee3c0c4192f4a/V3.png",
+      "image_sha256": "2f3222b7ce51c41c9213cd0b638dd41bfa4ae8caedf4a129192ae10bc2c71991",
+      "render_seconds": 0.07813167478889227
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a835ed2569b58d5d9f27b03e57e50455990527c34b9b01707e2ee3c0c4192f4a/V4.png",
+      "image_sha256": "2f3222b7ce51c41c9213cd0b638dd41bfa4ae8caedf4a129192ae10bc2c71991",
+      "render_seconds": 0.07654210273176432
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/a835ed2569b58d5d9f27b03e57e50455990527c34b9b01707e2ee3c0c4192f4a/VT.png",
+      "image_sha256": "2f3222b7ce51c41c9213cd0b638dd41bfa4ae8caedf4a129192ae10bc2c71991",
+      "render_seconds": 0.07588332612067461
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T150047Z_pengxingchen-91_formal_question_tools_all_c9f14b31",
+      "host": "pengxingchen-91",
+      "pid": 1052061,
+      "source_commit": "685d94cc19f7eb71f5bac375e872c0a538fc6986",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T15:00:48Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 13.031195518560708,
+  "evidence_verified": false
+}

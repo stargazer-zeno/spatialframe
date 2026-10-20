@@ -1,0 +1,271 @@
+{
+  "key": "17fa3efa28d0c70b0a866b53913a0f05d59d9a04b78e4f944713a7b0c7ebacbe",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "2bfaa6c278ece184c74ad891d416ec035eb2fcc41c67f9b23c5ce3c7fdfeb7d7",
+  "executed_question": "戴斗笠蹲坐在船上的人的踩在扫帚上的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person.",
+        "seconds": 5.696858744136989,
+        "candidates": [
+          {
+            "box": [
+              359.28729248046875,
+              79.29915618896484,
+              603.0277709960938,
+              517.678955078125
+            ],
+            "score": 0.7613798975944519,
+            "label": "person"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          334,
+          35,
+          628,
+          562
+        ],
+        "seconds": 8.010478481650352,
+        "candidates": [
+          {
+            "box": [
+              65.5960693359375,
+              427.6825866699219,
+              112.82770538330078,
+              481.9764404296875
+            ],
+            "score": 0.3128763437271118,
+            "label": "foot"
+          },
+          {
+            "box": [
+              65.5609130859375,
+              401.8705139160156,
+              113.20813751220703,
+              481.9312438964844
+            ],
+            "score": 0.25609511137008667,
+            "label": "foot"
+          },
+          {
+            "box": [
+              24.664392471313477,
+              361.4867248535156,
+              84.26195526123047,
+              414.20068359375
+            ],
+            "score": 0.3322180509567261,
+            "label": "foot"
+          },
+          {
+            "box": [
+              26.3183650970459,
+              399.3341979980469,
+              62.74168014526367,
+              414.2546691894531
+            ],
+            "score": 0.28069955110549927,
+            "label": "foot"
+          },
+          {
+            "box": [
+              24.424636840820312,
+              380.4603576660156,
+              64.98872375488281,
+              414.3336181640625
+            ],
+            "score": 0.2986445128917694,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:戴斗笠蹲坐在船上",
+        "unsupported_target_modifier:踩在扫帚上"
+      ],
+      "original": {
+        "owner_text": "戴斗笠蹲坐在船上",
+        "target_text": "人的踩在扫帚上的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "戴斗笠蹲坐在船上的人",
+        "target_text": "踩在扫帚上的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "戴斗笠蹲坐在船上的人",
+        "target_text": "踩在扫帚上的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "戴斗笠蹲坐在船上的人",
+      "target_text": "踩在扫帚上的脚",
+      "owner_query": "person.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        359.28729248046875,
+        79.29915618896484,
+        603.0277709960938,
+        517.678955078125
+      ],
+      "score": 0.7613798975944519,
+      "label": "person"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 13.70757329184562,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/17fa3efa28d0c70b0a866b53913a0f05d59d9a04b78e4f944713a7b0c7ebacbe/C0.png",
+      "image_sha256": "705d1ad6bded56f0574c0931c56957c084cb36c1fc83530b095bdeaab87352ab",
+      "render_seconds": 0.11304000485688448
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/17fa3efa28d0c70b0a866b53913a0f05d59d9a04b78e4f944713a7b0c7ebacbe/T.png",
+      "image_sha256": "705d1ad6bded56f0574c0931c56957c084cb36c1fc83530b095bdeaab87352ab",
+      "render_seconds": 0.10767370648682117
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/17fa3efa28d0c70b0a866b53913a0f05d59d9a04b78e4f944713a7b0c7ebacbe/V1.png",
+      "image_sha256": "705d1ad6bded56f0574c0931c56957c084cb36c1fc83530b095bdeaab87352ab",
+      "render_seconds": 0.10747543815523386
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/17fa3efa28d0c70b0a866b53913a0f05d59d9a04b78e4f944713a7b0c7ebacbe/V2.png",
+      "image_sha256": "705d1ad6bded56f0574c0931c56957c084cb36c1fc83530b095bdeaab87352ab",
+      "render_seconds": 0.10781266074627638
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/17fa3efa28d0c70b0a866b53913a0f05d59d9a04b78e4f944713a7b0c7ebacbe/V3.png",
+      "image_sha256": "705d1ad6bded56f0574c0931c56957c084cb36c1fc83530b095bdeaab87352ab",
+      "render_seconds": 0.10785659868270159
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/17fa3efa28d0c70b0a866b53913a0f05d59d9a04b78e4f944713a7b0c7ebacbe/V4.png",
+      "image_sha256": "705d1ad6bded56f0574c0931c56957c084cb36c1fc83530b095bdeaab87352ab",
+      "render_seconds": 0.10936909448355436
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/17fa3efa28d0c70b0a866b53913a0f05d59d9a04b78e4f944713a7b0c7ebacbe/VT.png",
+      "image_sha256": "705d1ad6bded56f0574c0931c56957c084cb36c1fc83530b095bdeaab87352ab",
+      "render_seconds": 0.11056362744420767
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 14.475426545366645,
+  "evidence_verified": false
+}

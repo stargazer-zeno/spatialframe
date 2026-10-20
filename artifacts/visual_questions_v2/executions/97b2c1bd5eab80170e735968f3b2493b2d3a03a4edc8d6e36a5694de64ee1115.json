@@ -1,0 +1,242 @@
+{
+  "key": "97b2c1bd5eab80170e735968f3b2493b2d3a03a4edc8d6e36a5694de64ee1115",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "a039accbea2542eba46aa5f65b963aa15c5e45c1660ab3c0da30ebcb9be29bdf",
+  "executed_question": "打网球的人的身后的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person.",
+        "seconds": 6.640146987512708,
+        "candidates": [
+          {
+            "box": [
+              291.9893798828125,
+              148.12210083007812,
+              414.8570251464844,
+              442.14300537109375
+            ],
+            "score": 0.845954954624176,
+            "label": "person"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          279,
+          118,
+          428,
+          472
+        ],
+        "seconds": 5.823747061192989,
+        "candidates": [
+          {
+            "box": [
+              67.39619445800781,
+              291.3911437988281,
+              111.8263931274414,
+              312.3904724121094
+            ],
+            "score": 0.5011144280433655,
+            "label": "foot"
+          },
+          {
+            "box": [
+              14.642339706420898,
+              274.7596740722656,
+              51.77238845825195,
+              324.1169738769531
+            ],
+            "score": 0.4920922517776489,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:打网球",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:身后"
+      ],
+      "original": {
+        "owner_text": "打网球",
+        "target_text": "人的身后的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "打网球的人",
+        "target_text": "身后的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "打网球的人",
+        "target_text": "身后的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "打网球的人",
+      "target_text": "身后的脚",
+      "owner_query": "person.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        291.9893798828125,
+        148.12210083007812,
+        414.8570251464844,
+        442.14300537109375
+      ],
+      "score": 0.845954954624176,
+      "label": "person"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.464150242507458,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/97b2c1bd5eab80170e735968f3b2493b2d3a03a4edc8d6e36a5694de64ee1115/C0.png",
+      "image_sha256": "4ffc27312480f7927a71142dece98efa6e3422269ea5f51989c24b57786c0b00",
+      "render_seconds": 0.11028336733579636
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/97b2c1bd5eab80170e735968f3b2493b2d3a03a4edc8d6e36a5694de64ee1115/T.png",
+      "image_sha256": "4ffc27312480f7927a71142dece98efa6e3422269ea5f51989c24b57786c0b00",
+      "render_seconds": 0.10606480482965708
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/97b2c1bd5eab80170e735968f3b2493b2d3a03a4edc8d6e36a5694de64ee1115/V1.png",
+      "image_sha256": "4ffc27312480f7927a71142dece98efa6e3422269ea5f51989c24b57786c0b00",
+      "render_seconds": 0.10607094410806894
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/97b2c1bd5eab80170e735968f3b2493b2d3a03a4edc8d6e36a5694de64ee1115/V2.png",
+      "image_sha256": "4ffc27312480f7927a71142dece98efa6e3422269ea5f51989c24b57786c0b00",
+      "render_seconds": 0.10953241214156151
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/97b2c1bd5eab80170e735968f3b2493b2d3a03a4edc8d6e36a5694de64ee1115/V3.png",
+      "image_sha256": "4ffc27312480f7927a71142dece98efa6e3422269ea5f51989c24b57786c0b00",
+      "render_seconds": 0.1126503050327301
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/97b2c1bd5eab80170e735968f3b2493b2d3a03a4edc8d6e36a5694de64ee1115/V4.png",
+      "image_sha256": "4ffc27312480f7927a71142dece98efa6e3422269ea5f51989c24b57786c0b00",
+      "render_seconds": 0.11064011510461569
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/97b2c1bd5eab80170e735968f3b2493b2d3a03a4edc8d6e36a5694de64ee1115/VT.png",
+      "image_sha256": "4ffc27312480f7927a71142dece98efa6e3422269ea5f51989c24b57786c0b00",
+      "render_seconds": 0.10814785491675138
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 13.230990114621818,
+  "evidence_verified": false
+}

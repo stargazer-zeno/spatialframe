@@ -1,0 +1,291 @@
+{
+  "key": "6d9a091fb9dd64545914ae1654654c9e2a5dfbca0aea1d57d9e14c9c680be736",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "dda13927cb42ab82f867e994e19af31887da1b7a39c661b8e1fe1ed195a5fbf3",
+  "executed_question": "背向镜头穿黑色上衣浅色裤子的行人的行走时抬起的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person wearing black shirt wearing light colored pants.",
+        "seconds": 6.545292870141566,
+        "candidates": [
+          {
+            "box": [
+              428.69805908203125,
+              182.75796508789062,
+              494.269775390625,
+              392.27850341796875
+            ],
+            "score": 0.4597737491130829,
+            "label": "person"
+          },
+          {
+            "box": [
+              430.4419250488281,
+              292.4057312011719,
+              489.5562438964844,
+              320.30487060546875
+            ],
+            "score": 0.3924015164375305,
+            "label": "pants"
+          },
+          {
+            "box": [
+              271.5097351074219,
+              174.36610412597656,
+              363.4225769042969,
+              477.5644836425781
+            ],
+            "score": 0.32931557297706604,
+            "label": "person"
+          },
+          {
+            "box": [
+              430.1204833984375,
+              214.63014221191406,
+              493.259033203125,
+              299.32403564453125
+            ],
+            "score": 0.2875579297542572,
+            "label": "shirt"
+          },
+          {
+            "box": [
+              281.8663330078125,
+              206.22885131835938,
+              357.6591491699219,
+              330.9651794433594
+            ],
+            "score": 0.30268099904060364,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          422,
+          161,
+          501,
+          414
+        ],
+        "seconds": 3.88114847894758,
+        "candidates": [
+          {
+            "box": [
+              24.315351486206055,
+              210.8531951904297,
+              47.28562927246094,
+              229.5011749267578
+            ],
+            "score": 0.325834721326828,
+            "label": "foot"
+          },
+          {
+            "box": [
+              36.421104431152344,
+              212.68348693847656,
+              47.48273468017578,
+              229.97877502441406
+            ],
+            "score": 0.33075591921806335,
+            "label": "foot"
+          },
+          {
+            "box": [
+              24.592233657836914,
+              211.2313995361328,
+              44.963138580322266,
+              225.55845642089844
+            ],
+            "score": 0.2654154300689697,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:背向镜头子行",
+        "unsupported_target_modifier:行走时"
+      ],
+      "original": {
+        "owner_text": "背向镜头穿黑色上衣浅色裤子",
+        "target_text": "行人的行走时抬起的脚",
+        "owner_query": "person.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "背向镜头穿黑色上衣浅色裤子的行人",
+        "target_text": "行走时抬起的脚",
+        "owner_query": "person wearing black shirt wearing light colored pants.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "背向镜头穿黑色上衣浅色裤子的行人",
+        "target_text": "行走时抬起的脚",
+        "owner_query": "person wearing black shirt wearing light colored pants.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "背向镜头穿黑色上衣浅色裤子的行人",
+      "target_text": "行走时抬起的脚",
+      "owner_query": "person wearing black shirt wearing light colored pants.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        428.69805908203125,
+        182.75796508789062,
+        494.269775390625,
+        392.27850341796875
+      ],
+      "score": 0.4597737491130829,
+      "label": "person"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 10.426731851883233,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/6d9a091fb9dd64545914ae1654654c9e2a5dfbca0aea1d57d9e14c9c680be736/C0.png",
+      "image_sha256": "28ad92c5a0582d4f264748f0404615f1dc8a7a4a0bac3a2d355dd380bdb8833e",
+      "render_seconds": 0.09330630954355001
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6d9a091fb9dd64545914ae1654654c9e2a5dfbca0aea1d57d9e14c9c680be736/T.png",
+      "image_sha256": "28ad92c5a0582d4f264748f0404615f1dc8a7a4a0bac3a2d355dd380bdb8833e",
+      "render_seconds": 0.08837801776826382
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6d9a091fb9dd64545914ae1654654c9e2a5dfbca0aea1d57d9e14c9c680be736/V1.png",
+      "image_sha256": "28ad92c5a0582d4f264748f0404615f1dc8a7a4a0bac3a2d355dd380bdb8833e",
+      "render_seconds": 0.08915578667074442
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6d9a091fb9dd64545914ae1654654c9e2a5dfbca0aea1d57d9e14c9c680be736/V2.png",
+      "image_sha256": "28ad92c5a0582d4f264748f0404615f1dc8a7a4a0bac3a2d355dd380bdb8833e",
+      "render_seconds": 0.08856347016990185
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6d9a091fb9dd64545914ae1654654c9e2a5dfbca0aea1d57d9e14c9c680be736/V3.png",
+      "image_sha256": "28ad92c5a0582d4f264748f0404615f1dc8a7a4a0bac3a2d355dd380bdb8833e",
+      "render_seconds": 0.08945400360971689
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6d9a091fb9dd64545914ae1654654c9e2a5dfbca0aea1d57d9e14c9c680be736/V4.png",
+      "image_sha256": "28ad92c5a0582d4f264748f0404615f1dc8a7a4a0bac3a2d355dd380bdb8833e",
+      "render_seconds": 0.08897409588098526
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/6d9a091fb9dd64545914ae1654654c9e2a5dfbca0aea1d57d9e14c9c680be736/VT.png",
+      "image_sha256": "28ad92c5a0582d4f264748f0404615f1dc8a7a4a0bac3a2d355dd380bdb8833e",
+      "render_seconds": 0.08928176388144493
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 11.057221781462431,
+  "evidence_verified": false
+}

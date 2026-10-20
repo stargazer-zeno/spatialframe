@@ -1,0 +1,270 @@
+{
+  "key": "30544409834ad63f1573433c280da1f34979244fb69f37eba8da57d820db44c2",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "f4b09ce0c5c5dac9d0f82924c33fc0e1ee0cb5aaf30db11060f4dce1259ff5e2",
+  "executed_question": "黑衣男子的后抬腿属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man wearing black shirt.",
+        "seconds": 4.894353193230927,
+        "candidates": [
+          {
+            "box": [
+              66.00679779052734,
+              15.381823539733887,
+              485.80596923828125,
+              600.5604858398438
+            ],
+            "score": 0.6940438151359558,
+            "label": "man"
+          },
+          {
+            "box": [
+              143.6576690673828,
+              79.0536117553711,
+              392.7232360839844,
+              350.7825012207031
+            ],
+            "score": 0.416128545999527,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "leg.",
+        "crop_box": [
+          24,
+          0,
+          528,
+          612
+        ],
+        "seconds": 5.82857130933553,
+        "candidates": [
+          {
+            "box": [
+              223.2983856201172,
+              333.2218933105469,
+              311.82989501953125,
+              600.5795288085938
+            ],
+            "score": 0.3277190923690796,
+            "label": "leg"
+          },
+          {
+            "box": [
+              271.3448791503906,
+              319.0025939941406,
+              458.3302917480469,
+              524.3764038085938
+            ],
+            "score": 0.3100263178348541,
+            "label": "leg"
+          },
+          {
+            "box": [
+              277.89202880859375,
+              423.1957092285156,
+              458.4880065917969,
+              523.7051391601562
+            ],
+            "score": 0.25165504217147827,
+            "label": "leg"
+          },
+          {
+            "box": [
+              278.02789306640625,
+              426.49798583984375,
+              419.10882568359375,
+              477.7767028808594
+            ],
+            "score": 0.2887696921825409,
+            "label": "leg"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_target_modifier:后抬"
+      ],
+      "original": {
+        "owner_text": "黑衣男子",
+        "target_text": "后抬腿",
+        "owner_query": "man wearing black shirt.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "黑衣男子",
+        "target_text": "后抬腿",
+        "owner_query": "man wearing black shirt.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "黑衣男子",
+        "target_text": "后抬腿",
+        "owner_query": "man wearing black shirt.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "黑衣男子",
+      "target_text": "后抬腿",
+      "owner_query": "man wearing black shirt.",
+      "target_query": "leg.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        66.00679779052734,
+        15.381823539733887,
+        485.80596923828125,
+        600.5604858398438
+      ],
+      "score": 0.6940438151359558,
+      "label": "man"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 10.723164884373546,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/30544409834ad63f1573433c280da1f34979244fb69f37eba8da57d820db44c2/C0.png",
+      "image_sha256": "dd14901213f10018527d79041e95a32bcdb7a4a699ce9b2e86c5bc8b3e161cbc",
+      "render_seconds": 0.12239767424762249
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/30544409834ad63f1573433c280da1f34979244fb69f37eba8da57d820db44c2/T.png",
+      "image_sha256": "dd14901213f10018527d79041e95a32bcdb7a4a699ce9b2e86c5bc8b3e161cbc",
+      "render_seconds": 0.11489628162235022
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/30544409834ad63f1573433c280da1f34979244fb69f37eba8da57d820db44c2/V1.png",
+      "image_sha256": "dd14901213f10018527d79041e95a32bcdb7a4a699ce9b2e86c5bc8b3e161cbc",
+      "render_seconds": 0.11433849390596151
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/30544409834ad63f1573433c280da1f34979244fb69f37eba8da57d820db44c2/V2.png",
+      "image_sha256": "dd14901213f10018527d79041e95a32bcdb7a4a699ce9b2e86c5bc8b3e161cbc",
+      "render_seconds": 0.11681604851037264
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/30544409834ad63f1573433c280da1f34979244fb69f37eba8da57d820db44c2/V3.png",
+      "image_sha256": "dd14901213f10018527d79041e95a32bcdb7a4a699ce9b2e86c5bc8b3e161cbc",
+      "render_seconds": 0.1198225487023592
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/30544409834ad63f1573433c280da1f34979244fb69f37eba8da57d820db44c2/V4.png",
+      "image_sha256": "dd14901213f10018527d79041e95a32bcdb7a4a699ce9b2e86c5bc8b3e161cbc",
+      "render_seconds": 0.11683469451963902
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/30544409834ad63f1573433c280da1f34979244fb69f37eba8da57d820db44c2/VT.png",
+      "image_sha256": "dd14901213f10018527d79041e95a32bcdb7a4a699ce9b2e86c5bc8b3e161cbc",
+      "render_seconds": 0.11795114912092686
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 11.549913418479264,
+  "evidence_verified": false
+}

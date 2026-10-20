@@ -1,0 +1,250 @@
+{
+  "key": "60cce99860e767b1d026c318efc266f100fed3d5c00e212b29794b41f90941ed",
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "image_sha256": "2b32ac80ca0ca1a5644b6caf8d65093c73870a1a3d6ac71ca6b42ffb3cb51cb1",
+  "executed_question": "红衣男子的踩船上的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man wearing red shirt.",
+        "seconds": 8.520563871599734,
+        "candidates": [
+          {
+            "box": [
+              20.040416717529297,
+              51.26438903808594,
+              264.3035583496094,
+              361.3990173339844
+            ],
+            "score": 0.6669663786888123,
+            "label": "man"
+          },
+          {
+            "box": [
+              60.606788635253906,
+              94.7305679321289,
+              187.82058715820312,
+              223.62648010253906
+            ],
+            "score": 0.4110281765460968,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          0,
+          20,
+          289,
+          380
+        ],
+        "seconds": 6.2872174652293324,
+        "candidates": [
+          {
+            "box": [
+              219.1999969482422,
+              218.396728515625,
+              264.2769775390625,
+              251.88201904296875
+            ],
+            "score": 0.48109951615333557,
+            "label": "foot"
+          },
+          {
+            "box": [
+              126.05188751220703,
+              308.1941833496094,
+              156.0755157470703,
+              341.2666931152344
+            ],
+            "score": 0.47518396377563477,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_target_modifier:踩船上"
+      ],
+      "original": {
+        "owner_text": "红衣男子",
+        "target_text": "踩船上的脚",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "红衣男子",
+        "target_text": "踩船上的脚",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "红衣男子",
+        "target_text": "踩船上的脚",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "红衣男子",
+      "target_text": "踩船上的脚",
+      "owner_query": "man wearing red shirt.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        20.040416717529297,
+        51.26438903808594,
+        264.3035583496094,
+        361.3990173339844
+      ],
+      "score": 0.6669663786888123,
+      "label": "man"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 14.808006105013192,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "views": {
+    "C0": {
+      "variant": "C0",
+      "fallback": false,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": null,
+      "image": "artifacts/tool_views/visual_questions_v2/60cce99860e767b1d026c318efc266f100fed3d5c00e212b29794b41f90941ed/C0.png",
+      "image_sha256": "bed7f0a1d5f2a28d61ebe3358024f1b15e7c74c5433e0c6fb6f73c83fa6de6e7",
+      "render_seconds": 0.06669932324439287
+    },
+    "T": {
+      "variant": "T",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/60cce99860e767b1d026c318efc266f100fed3d5c00e212b29794b41f90941ed/T.png",
+      "image_sha256": "bed7f0a1d5f2a28d61ebe3358024f1b15e7c74c5433e0c6fb6f73c83fa6de6e7",
+      "render_seconds": 0.06349763926118612
+    },
+    "V1": {
+      "variant": "V1",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/60cce99860e767b1d026c318efc266f100fed3d5c00e212b29794b41f90941ed/V1.png",
+      "image_sha256": "bed7f0a1d5f2a28d61ebe3358024f1b15e7c74c5433e0c6fb6f73c83fa6de6e7",
+      "render_seconds": 0.06195814721286297
+    },
+    "V2": {
+      "variant": "V2",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/60cce99860e767b1d026c318efc266f100fed3d5c00e212b29794b41f90941ed/V2.png",
+      "image_sha256": "bed7f0a1d5f2a28d61ebe3358024f1b15e7c74c5433e0c6fb6f73c83fa6de6e7",
+      "render_seconds": 0.06251550931483507
+    },
+    "V3": {
+      "variant": "V3",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/60cce99860e767b1d026c318efc266f100fed3d5c00e212b29794b41f90941ed/V3.png",
+      "image_sha256": "bed7f0a1d5f2a28d61ebe3358024f1b15e7c74c5433e0c6fb6f73c83fa6de6e7",
+      "render_seconds": 0.06254252512007952
+    },
+    "V4": {
+      "variant": "V4",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/60cce99860e767b1d026c318efc266f100fed3d5c00e212b29794b41f90941ed/V4.png",
+      "image_sha256": "bed7f0a1d5f2a28d61ebe3358024f1b15e7c74c5433e0c6fb6f73c83fa6de6e7",
+      "render_seconds": 0.0618586428463459
+    },
+    "VT": {
+      "variant": "VT",
+      "fallback": true,
+      "coordinates": "",
+      "point_positions": [],
+      "edges": [],
+      "failure_kind": "detection_failed",
+      "image": "artifacts/tool_views/visual_questions_v2/60cce99860e767b1d026c318efc266f100fed3d5c00e212b29794b41f90941ed/VT.png",
+      "image_sha256": "bed7f0a1d5f2a28d61ebe3358024f1b15e7c74c5433e0c6fb6f73c83fa6de6e7",
+      "render_seconds": 0.06301277317106724
+    }
+  },
+  "origin": {
+    "execution": {
+      "path": "artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517",
+      "host": "pengxingchen-91",
+      "pid": 1020883,
+      "source_commit": "d5c5583c4d8e554f3a25da7c07f8fbeea246448c",
+      "module_sha256": "6d3d6474dce58b78dc66a56b13f1376f2b510f700ef3f7ad96bf3206bd7464cf",
+      "protocol_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+      "started_utc": "2026-10-20T07:44:46Z",
+      "scope": "all"
+    },
+    "historical_cost_not_recharged": false
+  },
+  "dispatch_and_render_seconds": 15.253736183047295,
+  "evidence_verified": false
+}
