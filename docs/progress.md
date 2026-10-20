@@ -2,7 +2,7 @@
 
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-20。
 
-## 当前执行：正式问题接通与真实观察重建（2026-10-20，阶段未完成）
+## 当前状态：用户要求暂停（2026-10-20，阶段未完成）
 
 用户附件授权完成正式问题导出、真实工具与新增train小smoke、原21组回执入口、六组训练配置准备，交付后停止；不启动正式训练、全量回答评价或RL。当前同主机`pengxingchen-91`、CIFS `//172.20.137.85/pengxingchen`、唯一任务checkout `/root/nas/spatialframe_tasks/visual-assistance-prep`，分支`research/visual-assistance-prep-20261019`。旧checkout和用户depthlm.pdf未改；只读8776服务PID1002502保留，旧未跟踪review_service.log不提交、不删除。之前未推送的36dc43d/28c0276已正常补推。
 
@@ -13,12 +13,14 @@
 - **回执与训练准备：** 原21组/412候选入口已通过实际Chromium导出、导入、错误扩审原组20项和smoke页面核验；合成回执已丢弃，真实人审0、批准组0、新增接收0。问题修订版本和原训练队列替补请求入口已实现。六组协议、140真实processor监督mask、56个meta LoRA目标及基座小文件/优化器默认参数检查通过；未加载基础权重做训练、未创建优化器。完整六组样本清单尚待全量观察。
 - **开发检查：** 最新相关12项测试通过（0.109秒），包括临时目录回执修订/顺序替补和单表示渲染失败审计。当前页面仅展示20题工具smoke与120回答，不代表1770题已交付；最终全套测试尚未运行。[执行中报告](visual_questions_v2_report.md)记录详细证据和回执命令。
 
-### 正在执行的唯一计算与下一步
+### 暂停交接与恢复边界
 
-- **全量固定工具：** run `artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517`，实际推理源码`d5c5583c4d8e554f3a25da7c07f8fbeea246448c`，同主机Python1020883／会话12069。此次整理时实际进程存活、已完成598/1770题；实时状态以run/status.json和进程核对为准。顺序旧train→新train→calibration→old_dev→new_eval，仅沿用冻结CPU工具协议，无评价答案预测；单项完整缓存持续落盘，不因观察超时重启。
-- **代码与产物：** 当前实现/检查提交5efc784；全量运行后续缓存和all_tools_launch.log仍是进行中未提交产物，完成后统一验收保存。最终推理源码与后续交接提交须分开记录；旧只读服务日志不纳入任务提交。当前没有本任务GPU推理或GPU等待进程。
-- **唯一续接顺序：** 等会话12069真实终态 → `visual_question_audit all` → `visual_training_prep build` → `scripts/check_visual_training_prep.py`及正式入口接收数检查 → 重建页面和browser --final → 最终全套unittest → 更新报告/实际成本/身份与进程退出证据 → 提交、推送并核实远程SHA。不重复未变化的历史模型实验/大模型哈希，不合并main。
-- **完成条件：** 全1770题工具与七表示审计、六组预览/实际接收清单、完整页面、测试及Git交付全部完成。没有真实回执时新增320训练/92评价保持待接收；自动工作仍全部完成，正式训练不启动。本阶段未完成，没有暂停或交接给另一写入者。
+- 用户明确要求“先暂停一下，等我命令再继续执行”。核实主机、PID启动身份、cwd和完整命令后，仅向本任务Python1020883发送SIGINT；会话12069实际exit130，Python及Conda1020875均已退出。只读8776服务1002502保留；没有新建计算或GPU等待任务。
+- 中断run：`artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517`；实际推理源码`d5c5583c4d8e554f3a25da7c07f8fbeea246448c`，问题manifest SHA `c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f`。runner真实终态保留`failed/KeyboardInterrupt()`，不改写成完成；1370/1770题已写入partial_question_views.jsonl（旧train640＋新train640＋校准90），其余400题未完成。
+- `artifacts/visual_questions_v2/pause_record.json`保存终态、部分映射SHA和资源位置。完整run、部分映射、PNG和未提交全量执行缓存保留NAS；已跟踪smoke不变，未提交缓存尚无完整Git备份。停止时正在处理的样本可能留下部分产物，一并保留，不混入已完成结果。旧review_service.log仍不提交。
+- 等用户明确命令再继续，当前不执行任何后续计算。恢复时先核实同主机/NAS/任务归属及Git状态；保留本次中断run。runner没有中断推理续跑支持，应使用新run ID，允许仅复用图像/完整查询/后端身份一致且哈希通过的完整缓存；不覆盖原部分记录，不盲目重复已有定位。
+- 恢复后的完成顺序：完整1770题工具映射 → `visual_question_audit all` → `visual_training_prep build`及独立样本/接收数审计 → 全量页面/browser --final → 最终全套unittest → 报告/成本/进程退出/文件索引 → 提交推送并核实远程SHA。新增人审与接收仍0，正式训练、全量回答评价、RL不启动。
+- 暂停前实现/检查提交5efc784、交接整理提交fabb92e；后者此前已核实远程一致。本次暂停提交与远程核实在交付消息说明，推理源码仍为d5c5583。阶段未完成。
 
 ## 历史复核：准备阶段已复核（2026-10-20，已进入上述执行阶段）
 

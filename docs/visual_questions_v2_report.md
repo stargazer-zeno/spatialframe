@@ -1,4 +1,4 @@
-# 正式问题接通与训练准备 v2（执行中）
+# 正式问题接通与训练准备 v2（已暂停，未完成）
 
 用途：记录本轮正式中文问题、真实观察、回执接收入口和六组配置的实际状态。使用：当前运行与下一步以[进度](progress.md)为准；本报告在全量工具/最终验收完成后更新，当前不是阶段完成声明。
 
@@ -24,11 +24,13 @@
 
 证据：[问题清单manifest](../data/annotations/visual_questions_v2/manifest.json)、[工具审计](../artifacts/visual_questions_v2/smoke_audit.json)、[实际逐图检查](../artifacts/visual_questions_v2/smoke_visual_review.json)、[回答审计](../artifacts/visual_questions_v2/smoke_model_audit.json)、[原始回答](../artifacts/visual_questions_v2/smoke_raw.jsonl)。
 
-## 全量固定观察（尚在执行）
+## 全量固定观察（用户要求暂停）
 
 冻结协议后启动1770题工具缓存，顺序为旧train→新train→calibration→old_dev→new_eval；只生成工具观察，不执行评价答案预测。复用已证同身份的旧dense10次执行及新smoke缓存，不为了换表示重复检测。真实状态、逐题日志、失败与部分缓存保存在`artifacts/visual_questions_v2/`；最终需按划分汇总可用/失败/warning/点数及真实成本，当前不得将计划1770写成实际已完成。
 
-当前run：`artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517`，实际源码`d5c5583`，主机pengxingchen-91、PID1020883，CPU沿用既有后端。此为原工具执行方式，不是无GPU后的回答模型CPU回退；GPU回答smoke已退出。
+用户要求暂停后，已核实身份并用SIGINT停止任务，会话exit130；runner保留真实`failed/KeyboardInterrupt()`。1370/1770题部分映射与缓存保留NAS，尚未全量审计；详细暂停身份与SHA见[暂停记录](../artifacts/visual_questions_v2/pause_record.json)。等待明确命令后再继续。
+
+中断run：`artifacts/runs/20261020T074446Z_pengxingchen-91_formal_question_tools_all_e3023517`，实际源码`d5c5583`，主机pengxingchen-91、PID1020883，CPU沿用既有后端。此为原工具执行方式，不是无GPU后的回答模型CPU回退；GPU回答smoke已退出。
 
 ## 人工回执与接收
 
