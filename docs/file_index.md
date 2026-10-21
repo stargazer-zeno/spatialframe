@@ -404,3 +404,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/visual_questions_v2/`最终交付证据：all_audit/成本汇总绑定1770题、885执行与6195图；representation_exception记录真实V3/V2相同的单例；run_index保留四次运行源码/终态及NAS资源；process_audit记录计算退出/只读服务；delivery_manifest与completion_audit绑定已审计输出、测试及目标要求。由冻结缓存/raw/现有审计汇总生成，训练未启动，人工接收为0。
 - `artifacts/visual_questions_v2/training/`最终生成清单：六组preview和accepted_only JSONL及manifest/audit，共14080预览任务；生成器visual_training_prep、独立检查scripts/check_visual_training_prep.py，未接收数据不能满足640源图正式组入口。
 - `artifacts/visual_questions_v2/browser_final.json/png`、`tests_delivery.log`：最终浏览器与完整209测试证据；完整页面1770观察/120smoke，合成回执丢弃。源码/紧凑记录随Git，6195生成PNG与完整运行目录依run_index保留NAS。
+
+- `artifacts/visual_questions_v2_parent_review/audit.json`：2026-10-21对e6381b2交付的独立只读复算记录；读取冻结交付manifest、正式输入/监督、执行缓存、smoke和训练清单，核对968项SHA、1770题计数/映射、14080训练预览、21组及70张PNG抽样。由本次CPU审查生成；活动紧凑证据，未执行模型/训练，全量图像和209测试沿用已绑定记录。当前下一阶段顺序在implementation_plan，复核摘要在progress。

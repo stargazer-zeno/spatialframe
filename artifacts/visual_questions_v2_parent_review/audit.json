@@ -1,0 +1,128 @@
+{
+  "utc": "2026-10-21T03:08:07.106365+00:00",
+  "source_commit": "e6381b2c7a66c02be88ec21ed91a64c2f7dfa49d",
+  "manifest_hashes_checked": 968,
+  "errors": [],
+  "splits": {
+    "old_train": {
+      "questions": 640,
+      "unavailable": 188,
+      "failure:pose_missing": 12,
+      "ok": 452,
+      "failure:None": 452,
+      "failure:detection_failed": 112,
+      "failure:query_unavailable": 64
+    },
+    "new_train": {
+      "questions": 640,
+      "ok": 442,
+      "failure:None": 442,
+      "unavailable": 198,
+      "failure:query_unavailable": 100,
+      "failure:detection_failed": 90,
+      "failure:pose_missing": 8
+    },
+    "calibration": {
+      "questions": 106,
+      "ok": 62,
+      "failure:None": 62,
+      "unavailable": 44,
+      "failure:detection_failed": 26,
+      "failure:query_unavailable": 16,
+      "failure:pose_missing": 2
+    },
+    "old_dev": {
+      "questions": 200,
+      "unavailable": 64,
+      "failure:detection_failed": 44,
+      "ok": 136,
+      "failure:None": 136,
+      "failure:query_unavailable": 20
+    },
+    "new_eval": {
+      "questions": 184,
+      "ok": 112,
+      "failure:None": 112,
+      "unavailable": 72,
+      "failure:detection_failed": 36,
+      "failure:pose_missing": 2,
+      "failure:query_unavailable": 34
+    }
+  },
+  "unique_executions": 885,
+  "representation_changes": {
+    "C0->V1": 602,
+    "V1->V2": 602,
+    "V2->V3": 601,
+    "V3->V4": 602
+  },
+  "sampled_image_hashes": 70,
+  "reused_full_image_audit": "artifacts/visual_questions_v2/all_audit.json",
+  "smoke": {
+    "C0": {
+      "records": 20,
+      "format_errors": 0,
+      "tool_calls": 0
+    },
+    "T": {
+      "records": 20,
+      "format_errors": 0,
+      "tool_calls": 0
+    },
+    "V2": {
+      "records": 20,
+      "format_errors": 0,
+      "tool_calls": 0
+    },
+    "V3": {
+      "records": 20,
+      "format_errors": 0,
+      "tool_calls": 0
+    },
+    "DYNAMIC": {
+      "records": 20,
+      "format_errors": 0,
+      "tool_calls": 0
+    },
+    "FIXED_LIVE": {
+      "records": 20,
+      "format_errors": 0,
+      "tool_calls": 20
+    }
+  },
+  "training": {
+    "V320": {
+      "preview_rows": 1280,
+      "sources": 320,
+      "accepted_sources": 320
+    },
+    "V640": {
+      "preview_rows": 2560,
+      "sources": 640,
+      "accepted_sources": 320
+    },
+    "V320-Repeat": {
+      "preview_rows": 2560,
+      "sources": 320,
+      "accepted_sources": 320
+    },
+    "R640": {
+      "preview_rows": 2560,
+      "sources": 640,
+      "accepted_sources": 320
+    },
+    "T640": {
+      "preview_rows": 2560,
+      "sources": 640,
+      "accepted_sources": 320
+    },
+    "D640": {
+      "preview_rows": 2560,
+      "sources": 640,
+      "accepted_sources": 320
+    }
+  },
+  "spotcheck_groups": 21,
+  "new_accepted_sources": 0,
+  "no_model_tool_training_executed": true
+}
