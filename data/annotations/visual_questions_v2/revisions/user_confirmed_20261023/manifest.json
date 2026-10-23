@@ -1,0 +1,73 @@
+{
+  "version": "visual_questions_v2_user_confirmed_20261023",
+  "status": "accepted_by_explicit_user_batch_confirmation",
+  "counts": {
+    "old_train": 640,
+    "old_dev": 200,
+    "calibration": 106,
+    "new_train": 640,
+    "new_eval": 184
+  },
+  "source_hashes": {
+    "data/annotations/assisted_reviewed_v3/pairs.jsonl": "00b67588f18bdf7dcb98f6c88637ee958dfa141b28603044283371fdeb318397",
+    "data/annotations/assisted_reviewed_v3/reserve_pairs.jsonl": "f05b30224128283bc07bdef9d7153f4fd1cae7d5b132db9c99595ad30332a5fb",
+    "data/annotations/visual_assistance_prep_v1/pending_packet.jsonl": "86a32f51a7b105479f054b5e5f79d5d719f710a05cc127dc1b32c7ef52f3fab4",
+    "data/annotations/visual_assistance_prep_v1/supervision.jsonl": "f4560bdcf31a62690d1d2f0302b4275ee84d26d5558fd00fef4113050e02367a",
+    "data/annotations/visual_assistance_prep_v1/delivery_spotcheck_plan.json": "dd6bbcb5939d0593863f2f306c4b41d8e2cd760d2cbcd0430acffc3b037168bd",
+    "data/mirrorqa_dedup_v1/vqa_files/all.jsonl": "c13355727d5599fc5a90f755d87cb535e6c4dc14ffaaa6f6fb4cb1e6f4c201cc"
+  },
+  "artifacts": {
+    "user_confirmation.json": "e9db3f0673c39ad621020b664cee27e1078a8039b7b70f7c65a7914b7c11cfd0",
+    "inputs.jsonl": "84c9d2d2cd58742e8eee32beaef1d74f1e56fd6a58836a9353c2f810e2cf7c5c",
+    "supervision.jsonl": "87d7af09e59e2f0f8e8efa54791f51a2036d6cd9c3c3a3ecdd10da88b7ee465e",
+    "review_geometry.jsonl": "264c15ff7855fc1405f9ad113e2d5e5b607e576bf576b0054a9462cc52897639",
+    "question_provenance.jsonl": "4e1a9c78047890cba890cd18d49415b06822b0b8ff575328891a8c4dd063fa7a",
+    "spotcheck_plan.json": "dd6bbcb5939d0593863f2f306c4b41d8e2cd760d2cbcd0430acffc3b037168bd",
+    "group_states.jsonl": "a75edd60d4c6bfdf1d32c8cce69a960f5994a4aa6b701360dab286eb8eb6ed87"
+  },
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "seed": 20260920,
+  "smoke_pair_ids": [
+    "mq_3ce22b1b2e55db6f118b",
+    "mq_0ef9ec19612a490785a6",
+    "mq_d25b1fe692a95c74e352",
+    "mq_37ca55ef17042e2432a1",
+    "mq_ee6e062301e196e9414b",
+    "mq_e67722605d85b1cd1adb",
+    "mq_ef9c63a81758fdcbc435",
+    "mq_ae5700067483ef4d50aa",
+    "mq_f2bb243b34fd2ce501c6",
+    "mq_ba4f29b698081414406d"
+  ],
+  "smoke_selection": "First four per limb, then first two query-unavailable new-train sources; no answers inspected",
+  "new_eval_target_pairs": 92,
+  "human_receipts": 0,
+  "accepted_new": 412,
+  "evidence_verified": false,
+  "parent": "data/annotations/visual_questions_v2",
+  "parent_sha256": "c73ab880c7207a4bd84c20ef6dcf33b47f4ab6a33ddc8b810aea8cd3d4bfb46f",
+  "user_confirmation": true,
+  "per_item_human_review": "unspecified; aggregate user confirmation preserved"
+}
