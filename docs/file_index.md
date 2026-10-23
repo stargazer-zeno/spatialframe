@@ -447,7 +447,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `artifacts/visual_sft_v1/delivery.json`：父交接的逐项完成审计与紧凑文件/文档SHA索引；输入真实数据接收、六组训练/19单元评价、226测试、原/重定位浏览器和来源/进程验收，记录已通过项、可选未运行项、下一阶段未启动、NAS/Git资源分层和回环服务。排除自身哈希；最终Git正常推送与远程SHA在交付消息核实，不制造自引用提交。
 
-## V3选择性Agent v1（active，2026-10-23）
+## V3选择性Agent v1（已完成开发实验，2026-10-24）
 
 |文件/目录|用途与调用方式|输入→输出|状态|
 |---|---|---|---|
@@ -461,6 +461,15 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |artifacts/visual_agent_sft_v1/|本轮生成器visual_agent_*；protocol/launch/manifest定位|冻结协议、inputs、compact raw、指标、adapter索引|generated；紧凑记录Git，权重/full run NAS|
 |tests/test_visual_agent_report.py|unittest；独立raw/schema/分母/预算及备份不可覆盖及依赖映射核验|合成raw→整数/失败测试结果|active|
 |scripts/check_visual_agent_delivery.py|最终CPU/browser验收；--preflight先查既有浏览器|完整run/raw/测试日志→acceptance.json/png|active|
-|docs/visual_agent_sft_v1_report.md|中文阶段报告；结合协议/raw阅读|冻结设计/真实训练评价→结果与证据边界|active，运行中待最终结果|
+|docs/visual_agent_sft_v1_report.md|中文阶段报告；结合协议/raw阅读|冻结设计/真实训练评价→结果与证据边界|active，最终报告|
 |scripts/continue_visual_agent_evaluation.py|tmux内版本化续接，显式映射已完成依赖（CIFS不依赖symlink）；GPU检查至多60秒|已完成训练+0回答启动失败→新完整评价run/报告/测试|active|
 |tests/test_visual_agent_continuation.py|unittest，GPU等待界限和未完成依赖拒绝|合成资源状态→无GPU运行的调度测试|active|
+
+
+- `artifacts/visual_agent_sft_v1/completed/`：visual_agent_report从原训练run及新完整评价run复制的紧凑教师/2560监督回合/训练steps/六组2940raw/三轮live记录，compact_manifest绑定源路径与SHA；generated，Git备份，不含权重。
+- `artifacts/visual_agent_sft_v1/results/`：visual_agent_report读取冻结标签与raw生成的五划分metrics、35比较、pipeline_costs、live_summary、verification、report.md及review.html，manifest绑定全部文件；generated，已验收；相对图像引用同NAS资源checkout。
+- `artifacts/visual_agent_sft_v1/acceptance.json/png/log`、`cpu_*_audit.json`、`final_diagnostics.json`：最终验收脚本、只读CPU独立审计及父raw描述性检查的输出；输入真实raw/权重/config/steps/浏览器，输出整数/区间/成本/违例类型和截图；generated，不改变评分或人工证据状态。
+- `artifacts/visual_agent_sft_v1/launch*.json`、`model_index.json`、`hardware.json`、`*_checkpoint.json`、`compact_manifest.json`：冻结/启动/模型与紧凑证据身份索引；原中间状态保留，最终状态以acceptance及delivery为准；generated，Git，所指完整run和adapter仅NAS。
+- `artifacts/visual_agent_sft_v1/failures/`：父交接逐字保存零回答GPU检查失败及CIFS设置失败日志、状态和源码；generated，历史失败，不能当作有效评价或恢复断点。
+- `artifacts/visual_agent_sft_v1/review_server.json/log`：父进程启动的回环8777只读服务身份/日志，服务目录为spatialframe_tasks以解析跨checkout图片；generated，json随Git，活动log仅本地并在.git/info/exclude排除，运行服务保留，日志会继续增长，不作为不可变实验记录。
+- `artifacts/visual_agent_sft_v1/delivery.json`、`stage_status.json`、`dependency_paths.json`、`tests_delivery.log`、`controller*.log`、`continuation_controller*.log`：父交接汇总或从完整run逐字复制的完成/路径/测试/调度证据，delivery绑定最终紧凑文件及文档SHA、进程退出与资源分类；generated，最终交付记录，排除自身与活动HTTP日志的哈希。

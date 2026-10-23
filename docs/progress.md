@@ -1,23 +1,23 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-23。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-24。
 
-## 当前阶段：V640→V3选择性Agent（2026-10-23，正式SFT及独立核验完成，新run统一评价中）
+## 当前阶段：V640→V3选择性Agent已完成并验收，停止供结果检查
 
-用户附件授权本轮完整教师、一次SFT及六组2940正式评价；不启动RL。独立checkout `/root/nas/spatialframe_tasks/visual-agent-sft-v1`，分支 `research/visual-agent-sft-v1-20261023`，来源基点 `0634ae0d3598043e3e6149e0ad66369f8e6d41c2`。原仓库及资源checkout只读。主机pengxingchen-91，同CIFS `//172.20.137.85/pengxingchen`；上一阶段明确已结束，目标目录原先不存在。
+用户授权的教师、一次SFT、六组2940正式评价、真实工具检查、报告及验收已完成；本轮不启动RL。[中文完整报告](visual_agent_sft_v1_report.md)，[验收](../artifacts/visual_agent_sft_v1/acceptance.json)，[模型索引](../artifacts/visual_agent_sft_v1/model_index.json)。
 
-- 已冻结 `artifacts/visual_agent_sft_v1/protocol.json`：1280训练题、106/200/184评价题，V640 final实际SHA，真实缓存内容寻址；仅一次V3，无结构化状态监督。
-- 新入口 `python -m mirrorframe.visual_agent_run`，持久调度 `scripts/run_visual_agent_stage.py`；PYTHONPATH指向本checkout/src，复用Conda spatialframe，未修改共享环境。
-- 11项相关CPU测试通过，含真实processor两图及历史assistant mask。独立CPU审计的5项具体问题已修正；真实后端smoke完成12/12（成功/自然失败各2条强制调用；自主调用0，格式失败0）。教师2560/2560已完成；独立CPU审计确认四格672/241/243/124、Nc162/Nd1118，其中65正动作来自C0格式错误。2560监督回合/接受标签/固定权重/种子顺序全部独立重建一致。训练smoke8微步/1次更新及真实重载均通过；正式SFT已从原V640完成2560微步/320名义/319非零LR更新并通过保存核验；首次评价在GPU空闲检查时退出，0回答、无raw。原失败run完整保留；现GPU0重新核查空闲，使用独立新run仅续接完整评价，不重跑教师或训练。
-- 初始run `20261023T130735Z_pengxingchen-91_visual_agent_sft_v1` 的教师、smoke和正式训练已完成，controller/训练均退出；完整训练身份与adapter保持原路径。当前唯一活动评价run见下节，最新入口为 `artifacts/visual_agent_sft_v1/launch.json`。推理不支持续跑，失败保留原产物，不拼接部分结果。
-- 当前初始化权重与全部自动观察均可从资源checkout访问；权重/full runs留NAS，紧凑记录和报告随Git。本轮完成后停止，下一轮RL/追加SFT须先检查本轮结果。
+- **结论：** 正式缓存评价Agent自主请求198/490（40.41%，原V640为0），旧dev DYNAMIC/FIXED为150/151题、58/61对；新评价152/150题、66/63对。动态对固定的配对区间均跨0，未证明稳定优越或等效。相对原V640动态，新评价多对13题/14对，旧dev多对5题/5对；没有额外SFT控制，不归因于动作监督独有作用。
+- **负结果与边界：** Agent C0有115个禁用路径下仍输出locate的违例，严格计错、没有派发工具；动态对C0的大分差主要包含接口效应。DYNAMIC身体右召回及旧dev追加20子集退化。少请求59.59%，但模型组件时间较FIXED增加26.96%，未证明整体更省。最终固定4题真实检查自主调用0，强制4请求/12后端调用；不冒称观察到真实自主后端执行。数据保持evidence_verified=false，全部开发实验。
+- **教师与训练：** 1280题×2教师回答；Nc162/Nd1118，65个正动作来自C0格式失败。2560监督回合、320名义/319非零LR更新，一次正式训练从原V640同LoRA开始，112/112张量改变。正式训练5168.911秒，峰值11535536128字节，参数L1变化1669.2999。最终adapter文件SHA `fd5748b326f43fdc4490fd129eee6991e9501659fab25ff9124161087a43dbe3`；路径为初始run的training/adapter，不使用smoke权重。
+- **实际run：** 初始 `20261023T130735Z_pengxingchen-91_visual_agent_sft_v1` 完成6依赖阶段，首个评价在GPU检查退出，0回答/无raw；第一次续接 `20261023T152444Z_pengxingchen-91_visual_agent_eval_v1` 因CIFS不支持symlink在设置阶段失败，无推理。失败完整保留在runs及紧凑failures。最终评价run `20261023T152950Z_pengxingchen-91_visual_agent_eval_v1` 用带SHA的dependency_paths.json引用6完整依赖，完整重启评价而非恢复/拼接，不重训。
+- **身份：** 独立checkout `/root/nas/spatialframe_tasks/visual-agent-sft-v1`，分支 `research/visual-agent-sft-v1-20261023`，资源基点 `0634ae0d3598043e3e6149e0ad66369f8e6d41c2`。主机pengxingchen-91，同CIFS `//172.20.137.85/pengxingchen`；原仓库及资源checkout只读。实际训练源码commit fc8d512、V640评价c1e0822、Agent评价d24d3c3、最终live bce96a2，精确身份以各config/source_snapshot SHA为准；15冻结核心模块始终一致。交接提交不替代运行源码。
+- **验收：** 247项完整unittest通过（23.017秒）；独立CPU严格重解析2940raw，30分层单元/35比较及源图bootstrap复算全一致；初始化/更新/保存、loss mask、失败路径、预算、真实工具和成本核验通过。浏览器490卡片、96筛选组合、400唯一图片及原文展示通过，截图已查看。完整步骤/命令见launch、各config、tests及acceptance，不重跑已完成实验。
+- **资源：** 紧凑raw/配置/steps/协议/指标/页面/审计随Git；权重、完整run/source_snapshot、图像和真实cache仍在NAS。base为Qwen3.5-4B revision851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a，可按固定版本下载；最终adapter不可由base下载替代，无NAS时必须另行转移并核验，不静默重训。Conda spatialframe未升级。本轮没有optimizer断点可声称无损训练恢复。
+- **进程交接：** 原controller1177639/训练1190360、新controller1214154、评价1214231/1220772、live1229285及report/tests均已在所属主机结束，两个任务tmux会话自然退出；这些PID仅作历史定位，不能作后续kill目标。无本任务GPU等待，GPU0 UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2` 在验收时无compute进程。只读HTTP PID1229786保留，回环入口 `http://127.0.0.1:8777/visual-agent-sft-v1/artifacts/visual_agent_sft_v1/results/review.html`；其他服务/进程未动。
+- **当前交付：** 最终运行终态保留compute_complete_acceptance_pending作为原controller记录，实际最终完成由acceptance与delivery确认；不回写原失败/中间快照。最终远程SHA在交付消息核验，不做自引用提交。任务改动随本分支交付，不合并main；原checkout无关改动保持原样。
+- **下一动作及标准：** 用户先检查本轮结果，再按实施计划1C冻结同一Agent起点的RL与追加SFT唯一对照、奖励/预算与真实工具执行方案；所需权重/数据/缓存已列在模型索引和报告。当前不启动、不将1C标完成。身体身份绑定仍为第二阶段，后置不执行。
 
-### 评价续接补充（2026-10-23T15:30Z）
-
-- 正式训练完成2560微步/320名义/319非零LR更新；真实耗时5168.9114秒、峰值11535536128字节、参数L1变化1669.2999。初始77047d…6e0e，最终e0e324…1309，保存adapter文件SHA fd5748…dbe3。独立CPU逐tensor及raw复算全部通过，见cpu_training_audit.json。
-- 原run首个evaluation_V640在GPU空闲检查退出，0回答且无raw；当时瞬时显存/利用率未落盘，不推断具体原因。随后查GPU0空闲。第一次续接设置在CIFS symlink创建时失败，也未启动评价；失败日志、源码与目录均保留，见artifacts/visual_agent_sft_v1/failures。
-- 当前唯一评价run为 `20261023T152950Z_pengxingchen-91_visual_agent_eval_v1`，controller PID1214154，Agent评价PID1220772（V640 PID1214231已正常结束）；tmux `spatialframe-visual-agent-eval-20261023`。初始训练run保持原记录，6个已完成依赖经带SHA的dependency_paths.json映射引用，不复制权重、不重训、不恢复或拼接部分推理。
-- 新controller源码c1e0822，推理/训练核心仍匹配原冻结协议。GPU0重新空闲核查通过，V640三模式1470条已完整成功，raw SHA338c013f…54ac3c1；Agent三模式1470条正在运行，随后实际按需检查、统一报告及完整测试。首轮launch已保存在launch_initial.json，当前入口仍为launch.json。
+以下为既有阶段的历史完成记录，不覆盖以上当前状态。
 
 ## 六组视觉辅助SFT主干已完成并通过验收（2026-10-23）
 

@@ -1,0 +1,48 @@
+{
+  "base_model": "/root/nas/model/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "initial": {
+    "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+    "sha256": {
+      "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+      "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+    }
+  },
+  "Agent": {
+    "path": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training/adapter",
+    "sha256": {
+      "adapter_config.json": "8f22a39db940ba21f75f67b61958cdff31be8bc32aa158391336e935e715cb78",
+      "adapter_model.safetensors": "fd5748b326f43fdc4490fd129eee6991e9501659fab25ff9124161087a43dbe3"
+    }
+  },
+  "training": {
+    "status": "training_complete",
+    "group": "Agent",
+    "micro_steps": 2560,
+    "optimizer_steps": 320,
+    "nonzero_lr_updates": 319,
+    "supervised_tokens": 29910,
+    "input_tokens": 1078476,
+    "visual_tokens": 610706,
+    "training_seconds": 5168.911394585855,
+    "mean_loss": 0.060135842899696,
+    "peak_gpu_bytes": 11535536128,
+    "initial_trainable_sha256": "77047d01161b3472ad0a05acc46c4411d875398695000458281f3559ddfe6e0e",
+    "final_trainable_sha256": "e0e3243028b88e8362b45e30e60daf763a95186409273b3bf610fa7e3db21309",
+    "parameter_l1_change": 1669.2999205589294,
+    "adapter_sha256": {
+      "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+      "adapter/adapter_config.json": "8f22a39db940ba21f75f67b61958cdff31be8bc32aa158391336e935e715cb78",
+      "adapter/adapter_model.safetensors": "fd5748b326f43fdc4490fd129eee6991e9501659fab25ff9124161087a43dbe3",
+      "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+      "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    },
+    "examples_sha256": "f6d7cebdae60c1fec0b9ae3b8313917f6d24f00beb2898de1a38194a1cf1aab6",
+    "steps_sha256": "16606f31ffdb78eebf596ac3183b75f59bbf7b253d1f495705e6ff1fe291548d",
+    "evidence_verified": false
+  },
+  "storage": "NAS transfer-required adapter and full runs; compact evidence in Git",
+  "evidence_verified": false
+}

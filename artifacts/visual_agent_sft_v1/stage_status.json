@@ -1,0 +1,238 @@
+{
+  "status": "compute_complete_acceptance_pending",
+  "completed": [
+    {
+      "stage": "smoke",
+      "pid": 1177643,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "smoke",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/smoke",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/smoke.log",
+      "exit_code": 0,
+      "wall_seconds": 96.46080583333969,
+      "reused_completed_stage": true,
+      "source_directory": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/smoke"
+    },
+    {
+      "stage": "teacher",
+      "pid": 1178191,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "teacher",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/teacher",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/teacher.log",
+      "exit_code": 0,
+      "wall_seconds": 2599.198810679838,
+      "reused_completed_stage": true,
+      "source_directory": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/teacher"
+    },
+    {
+      "stage": "dataset",
+      "pid": 1189434,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "dataset",
+        "--teacher",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/teacher",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/dataset"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/dataset.log",
+      "exit_code": 0,
+      "wall_seconds": 13.006815746426582,
+      "reused_completed_stage": true,
+      "source_directory": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/dataset"
+    },
+    {
+      "stage": "training_smoke",
+      "pid": 1189505,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "train",
+        "--dataset-dir",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/dataset",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training_smoke",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "--smoke"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training_smoke.log",
+      "exit_code": 0,
+      "wall_seconds": 48.72826253063977,
+      "reused_completed_stage": true,
+      "source_directory": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training_smoke"
+    },
+    {
+      "stage": "smoke_reload",
+      "pid": 1189845,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "live",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/smoke_reload",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "--adapter",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training_smoke/adapter"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/smoke_reload.log",
+      "exit_code": 0,
+      "wall_seconds": 89.77489345241338,
+      "reused_completed_stage": true,
+      "source_directory": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/smoke_reload"
+    },
+    {
+      "stage": "training",
+      "pid": 1190360,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "train",
+        "--dataset-dir",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/dataset",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training.log",
+      "exit_code": 0,
+      "wall_seconds": 5192.783937715925,
+      "reused_completed_stage": true,
+      "source_directory": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training"
+    },
+    {
+      "stage": "evaluation_V640",
+      "pid": 1214231,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "evaluate",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1/evaluation_V640",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1/evaluation_V640.log",
+      "exit_code": 0,
+      "wall_seconds": 1554.7605444500223
+    },
+    {
+      "stage": "evaluation_Agent",
+      "pid": 1220772,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "evaluate",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1/evaluation_Agent",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "--adapter",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training/adapter"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1/evaluation_Agent.log",
+      "exit_code": 0,
+      "wall_seconds": 1976.635598283261
+    },
+    {
+      "stage": "live_Agent",
+      "pid": 1229285,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "live",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1/live_Agent",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "--adapter",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training/adapter"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1/live_Agent.log",
+      "exit_code": 0,
+      "wall_seconds": 116.05574583727866
+    },
+    {
+      "stage": "report",
+      "pid": 1229921,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "report",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1/report.log",
+      "exit_code": 0,
+      "wall_seconds": 30.40055491309613
+    },
+    {
+      "stage": "tests",
+      "pid": 1230115,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1/tests.log",
+      "exit_code": 0,
+      "wall_seconds": 27.280629901215434
+    }
+  ],
+  "preserved_failure": {
+    "directory": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/evaluation_V640",
+    "record": {
+      "stage": "evaluation_V640",
+      "pid": 1211629,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "evaluate",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/evaluation_V640",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/evaluation_V640.log",
+      "exit_code": 1,
+      "wall_seconds": 0.6423303447663784
+    },
+    "status": {
+      "status": "failed",
+      "completed": 0,
+      "error": "RuntimeError('assigned GPU unavailable; no waiter left running')",
+      "partial_raw_preserved": true
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "smoke": {
+    "adapter": {
+      "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+      "sha256": {
+        "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+        "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+      }
+    },
+    "scope": "fixed train integration check; smoke_reload uses disposable adapter",
+    "modes": {
+      "C0": {
+        "questions": 4,
+        "requests": 0,
+        "autonomous_calls": 0,
+        "forced_calls": 0,
+        "current_backend_calls": 0,
+        "current_backend_seconds": 0,
+        "cache_hits": 0,
+        "status": {}
+      },
+      "FIXED": {
+        "questions": 4,
+        "requests": 4,
+        "autonomous_calls": 0,
+        "forced_calls": 4,
+        "current_backend_calls": 12,
+        "current_backend_seconds": 49.61335235554725,
+        "cache_hits": 0,
+        "status": {
+          "unavailable": 2,
+          "ok": 2
+        }
+      },
+      "DYNAMIC": {
+        "questions": 4,
+        "requests": 0,
+        "autonomous_calls": 0,
+        "forced_calls": 0,
+        "current_backend_calls": 0,
+        "current_backend_seconds": 0,
+        "cache_hits": 0,
+        "status": {}
+      }
+    }
+  },
+  "smoke_reload": {
+    "adapter": {
+      "path": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training_smoke/adapter",
+      "sha256": {
+        "adapter_config.json": "e384a2dd078c8e36b7e5f86d399d3fffa8ab980f2247c2bc4d83eb0ee8858072",
+        "adapter_model.safetensors": "b1d5c40b90f6f6cb73a8a6d334754d25ba8842b80bba879141202b53ecf16cc8"
+      }
+    },
+    "scope": "fixed train integration check; smoke_reload uses disposable adapter",
+    "modes": {
+      "C0": {
+        "questions": 4,
+        "requests": 0,
+        "autonomous_calls": 0,
+        "forced_calls": 0,
+        "current_backend_calls": 0,
+        "current_backend_seconds": 0,
+        "cache_hits": 0,
+        "status": {}
+      },
+      "FIXED": {
+        "questions": 4,
+        "requests": 4,
+        "autonomous_calls": 0,
+        "forced_calls": 4,
+        "current_backend_calls": 12,
+        "current_backend_seconds": 51.84589849412441,
+        "cache_hits": 0,
+        "status": {
+          "unavailable": 2,
+          "ok": 2
+        }
+      },
+      "DYNAMIC": {
+        "questions": 4,
+        "requests": 0,
+        "autonomous_calls": 0,
+        "forced_calls": 0,
+        "current_backend_calls": 0,
+        "current_backend_seconds": 0,
+        "cache_hits": 0,
+        "status": {}
+      }
+    }
+  },
+  "live_Agent": {
+    "adapter": {
+      "path": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training/adapter",
+      "sha256": {
+        "adapter_config.json": "8f22a39db940ba21f75f67b61958cdff31be8bc32aa158391336e935e715cb78",
+        "adapter_model.safetensors": "fd5748b326f43fdc4490fd129eee6991e9501659fab25ff9124161087a43dbe3"
+      }
+    },
+    "scope": "fixed train integration check; smoke_reload uses disposable adapter",
+    "modes": {
+      "C0": {
+        "questions": 4,
+        "requests": 0,
+        "autonomous_calls": 0,
+        "forced_calls": 0,
+        "current_backend_calls": 0,
+        "current_backend_seconds": 0,
+        "cache_hits": 0,
+        "status": {}
+      },
+      "FIXED": {
+        "questions": 4,
+        "requests": 4,
+        "autonomous_calls": 0,
+        "forced_calls": 4,
+        "current_backend_calls": 12,
+        "current_backend_seconds": 51.44287783745676,
+        "cache_hits": 0,
+        "status": {
+          "unavailable": 2,
+          "ok": 2
+        }
+      },
+      "DYNAMIC": {
+        "questions": 4,
+        "requests": 0,
+        "autonomous_calls": 0,
+        "forced_calls": 0,
+        "current_backend_calls": 0,
+        "current_backend_seconds": 0,
+        "cache_hits": 0,
+        "status": {}
+      }
+    }
+  }
+}
