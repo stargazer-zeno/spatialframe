@@ -59,10 +59,13 @@ def unittest_result(path):
     if len(matches) != 1:
         raise ValueError('one actual full unittest summary required')
     match = matches[0]
-    tail = text[match.end():].strip()
-    if not re.fullmatch(r'OK(?: \([^\n]*\))?', tail) or re.search(r'^FAILED\b', text, re.M):
+    # unittest writes its summary to stderr; buffered fixture stdout can be
+    # flushed after that summary in the merged controller log.
+    tail = text[match.end():].lstrip()
+    success = re.match(r'OK(?: \([^\n]*\))?(?:\n|$)', tail)
+    if success is None or re.search(r'^FAILED\b', text, re.M):
         raise ValueError('final unittest log not successful')
-    return dict(tests=int(match[1]), seconds=float(match[2]), result=tail)
+    return dict(tests=int(match[1]), seconds=float(match[2]), result=success.group(0).strip())
 
 
 def preflight(root, url):

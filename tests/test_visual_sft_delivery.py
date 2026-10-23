@@ -29,7 +29,9 @@ class DeliveryTests(unittest.TestCase):
             result=delivery.unittest_result(path)
             self.assertEqual(result['tests'],227)
             self.assertEqual(result['seconds'],13.456)
-            for text in ('Ran 227 tests in 13.456s\nFAILED (failures=1)\n', 'OK\n', 'Ran 2 tests in 1.0s\nOK\nRan 2 tests in 1.0s\nOK\n'):
+            path.write_text('Ran 227 tests in 13.456s\n\nOK\n{"fixture stdout": true}\n')
+            self.assertEqual(delivery.unittest_result(path)['result'],'OK')
+            for text in ('Ran 227 tests in 13.456s\nFAILED (failures=1)\n', 'OK\n', 'Ran 2 tests in 1.0s\nOK\nRan 2 tests in 1.0s\nOK\n', 'Ran 227 tests in 13.456s\nOK\nFAILED (errors=1)\n'):
                 path.write_text(text)
                 with self.assertRaises(ValueError):delivery.unittest_result(path)
 
