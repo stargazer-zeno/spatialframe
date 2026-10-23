@@ -1,9 +1,10 @@
-"""Check final delivery gating and actual unittest-log parsing using temp files.
+"""Check delivery gating, executed source hashes and actual unittest logs.
 
 Usage: python -m unittest discover -s tests -p test_visual_sft_delivery.py -v.
 No GPU, browser, real runs or acceptance artifacts are touched by these tests.
 """
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import tempfile
@@ -14,6 +15,23 @@ delivery=importlib.util.module_from_spec(spec);spec.loader.exec_module(delivery)
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_source_snapshot_hashes_not_resource_root_git_metadata(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);snapshot=root/'source_snapshot';snapshot.mkdir()
+            hashes={}
+            for name in delivery.CORE_MODULES:
+                content=('executed '+name).encode();(snapshot/name).write_bytes(content)
+                hashes[name]=hashlib.sha256(content).hexdigest()
+            (root/'config.json').write_text(json.dumps(dict(source_commit='resource-root-only',
+                provenance=dict(source_sha256=hashes))))
+            checked=delivery.source_identity(root)
+            self.assertEqual(checked['source_sha256'],hashes)
+            self.assertEqual(checked['recorded_source_commit'],'resource-root-only')
+            module=snapshot/delivery.CORE_MODULES[0];module.write_text('changed')
+            with self.assertRaises(ValueError):delivery.source_identity(root)
+            module.unlink()
+            with self.assertRaises(ValueError):delivery.source_identity(root)
+
     def test_refuse_active_or_failed_stage(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp)

@@ -103,6 +103,8 @@ def comparisons_available(cells):
     pairs = []
     for group, variants in MATRIX.items():
         pairs.extend(((group, 'C0'), (group, v)) for v in variants if v != 'C0')
+    pairs.extend((('V640', before), ('V640', after)) for before, after in
+                 [('T', 'V2'), ('V2', 'V3'), ('V3', 'V4'), ('V2', 'VT')])
     for a, b, vv in [('V320', 'V320-Repeat', ('C0', 'V2')),
                      ('V320', 'V640', ('C0', 'V2')), ('V320-Repeat', 'V640', ('C0', 'V2')),
                      ('R640', 'V640', ('C0', 'V2')), ('T640', 'V640', ('C0', 'T', 'V2')),

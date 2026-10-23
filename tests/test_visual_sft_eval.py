@@ -47,6 +47,10 @@ class VisualSFTEvaluationTests(unittest.TestCase):
         cells={(g,v):{} for g,vv in MATRIX.items() for v in vv}
         self.assertEqual(len(cells),19)
         self.assertIn((('V320-Repeat','V2'),('V640','V2')),comparisons_available(cells))
+        comparisons=comparisons_available(cells)
+        self.assertEqual(len(comparisons),len(set(comparisons)))
+        for before,after in [('T','V2'),('V2','V3'),('V3','V4'),('V2','VT')]:
+            self.assertIn((('V640',before),('V640',after)),comparisons)
         with self.assertRaises(ValueError): unique([{'question_id':'x'},{'question_id':'x'}])
 
     def test_independent_json_object_boundary_matches_strict_parser(self):
@@ -112,6 +116,11 @@ class VisualSFTEvaluationTests(unittest.TestCase):
                 summary=json.loads((root/'report/metrics.json').read_text())
                 self.assertEqual(summary['metrics']['calibration']['V640/V3']['correct'],0)
                 self.assertEqual(summary['metrics']['calibration']['V640/V3']['n'],2)
+                for split in ('calibration','old_dev','new_eval'):
+                    for before,after in [('T','V2'),('V2','V3'),('V3','V4'),('V2','VT')]:
+                        comparison=summary['comparisons'][split]['V640/'+before+'__V640/'+after]
+                        self.assertIn('net_change_ci95',comparison)
+                        self.assertIn('net_change_ci95',comparison['pairs'])
                 self.assertEqual(json.loads((root/'report/verification.json').read_text())['answers'],114)
                 self.assertTrue((root/'report/review.html').is_file())
         finally:os.chdir(prior)

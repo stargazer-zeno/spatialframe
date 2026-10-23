@@ -3,8 +3,8 @@
 Usage: python scripts/check_visual_sft_delivery.py --resource-root PARENT
 [--launch artifacts/visual_sft_v1/launch.json] [--preflight].
 Preflight checks dependencies/browser/service only and never writes acceptance.
-Final mode reuses training and inference audits, checks actual test logs and
-490-card results; writes new acceptance.json and acceptance.png beside launch.
+Final mode reuses training and inference audits, checks executed source hashes,
+actual test logs and 490-card results; writes new acceptance.json/png beside launch.
 """
 import argparse
 from collections import Counter
@@ -20,6 +20,7 @@ from urllib.request import urlopen
 
 BROWSER_LIB = '/root/.cache/spatialframe-browser-deps/root/usr/lib/x86_64-linux-gnu'
 GROUPS = {'V320', 'V320-Repeat', 'V640', 'R640', 'T640', 'D640'}
+CORE_MODULES = ('visual_training.py', 'visual_sft_eval.py', 'model.py', 'trajectory_dialogue.py')
 
 
 def read(path):
@@ -66,6 +67,23 @@ def unittest_result(path):
     if success is None or re.search(r'^FAILED\b', text, re.M):
         raise ValueError('final unittest log not successful')
     return dict(tests=int(match[1]), seconds=float(match[2]), result=success.group(0).strip())
+
+
+def source_identity(directory):
+    """Check executed source snapshots, preserving historical Git metadata."""
+    from mirrorframe.io import sha256
+    directory = Path(directory)
+    config = read(directory/'config.json')
+    recorded = config.get('provenance', {}).get('source_sha256', {})
+    if not recorded or any(name not in recorded for name in CORE_MODULES):
+        raise ValueError('executed source provenance incomplete: '+str(directory))
+    snapshot = directory/'source_snapshot'
+    actual = {p.name: sha256(p) for p in snapshot.glob('*.py')}
+    if actual != recorded:
+        raise ValueError('executed source snapshot differs: '+str(directory))
+    return dict(snapshot=str(snapshot), modules=len(actual), source_sha256=actual,
+                recorded_source_commit=config.get('source_commit'),
+                note='Snapshot hashes identify executed modules; Git metadata may refer to resource-root after chdir')
 
 
 def preflight(root, url):
@@ -133,11 +151,15 @@ def audit(config):
     from mirrorframe.visual_sft_report import audit_run, summarize
     from mirrorframe.visual_training_prep import MATRIX
     output=require_terminal(config)
-    training={};initial=set();cells={};raws=0
+    training={};initial=set();cells={};raws=0;sources={};core_hashes=set()
     labels={r['question_id']:r for r in read_jsonl(Path(config['questions'])/'supervision.jsonl')}
     aggregate=read(output/'results/metrics.json')['metrics']
     for group in sorted(GROUPS):
         tr=output/group/'training';evaluation=output/group/'evaluation'
+        sources[group] = dict(training=source_identity(tr), evaluation=source_identity(evaluation),
+                              worker_checkout=next(w['checkout'] for w in config['workers'] if group in w['groups']))
+        for phase in ('training', 'evaluation'):
+            core_hashes.add(tuple(sources[group][phase]['source_sha256'][name] for name in CORE_MODULES))
         checked=verify(tr);summary=read(tr/'training.json');tc=read(tr/'config.json')
         if tc['group']!=group or tc['smoke'] or checked['group']!=group:
             raise ValueError('formal training identity differs')
@@ -165,11 +187,12 @@ def audit(config):
                     raise ValueError('published integer metrics differ from real raw')
     steps=sum(v['audit']['optimizer_steps'] for v in training.values())
     sequences=sum(v['audit']['micro_steps'] for v in training.values())
-    if len(initial)!=1 or steps!=1760 or sequences!=14080 or len(cells)!=19 or raws!=9310:
-        raise ValueError('full experiment totals or common initialization differ')
+    if len(initial)!=1 or len(core_hashes)!=1 or steps!=1760 or sequences!=14080 or len(cells)!=19 or raws!=9310:
+        raise ValueError('full totals, common initialization or executed core source differ')
     tests=unittest_result(output/'tests_delivery.log')
     return dict(training=training,cells=cells,answers=raws,optimizer_steps=steps,micro_steps=sequences,
                 common_initial_lora_sha256=next(iter(initial)),unittest=dict(**tests,sha256=sha256(output/'tests_delivery.log')),
+                executed_sources=sources, common_core_source_sha256=dict(zip(CORE_MODULES,next(iter(core_hashes)))),
                 metrics_sha256=sha256(output/'results/metrics.json'),page_sha256=sha256(output/'results/review.html'))
 
 

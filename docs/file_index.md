@@ -416,14 +416,16 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `src/mirrorframe/visual_training.py`：活动六组正式训练/verify CLI；已接收清单与相同base→独立LoRA、原始步骤/token/显存/实际LR、最终adapter、初始化和真实保存权重验证，支持8微批smoke。
 - `tests/test_visual_training.py`：训练暴露/隔离、重复顺序、LR与保存权重复算测试；合成临时数据，无正式模型运行。
 - `src/mirrorframe/visual_sft_eval.py`：活动19单元统一评价CLI；只读正式题/真实工具缓存/最终adapter，输出独立raw/成本/运行身份，不读gold评分。
-- `src/mirrorframe/visual_sft_report.py`：活动全19单元严格复算/配对bootstrap/中文报告和逐题页CLI；独立复算区分JSON对象/数组并拒绝重复键；原始预测和监督分离读取，全部失败保留主分母，校准选择至多两个动作。
-- `tests/test_visual_sft_eval.py`：评价白名单、严格JSON对象/数组/重复键边界及全矩阵报告测试；临时合成结果不冒充真实实验。
+- `src/mirrorframe/visual_sft_report.py`：活动全19单元严格复算/配对bootstrap/中文报告和逐题页CLI；独立复算区分JSON对象/数组并拒绝重复键；原始预测和监督分离读取，全部失败保留主分母，校准选择至多两个动作；覆盖预登记V640内T→V2、V2→V3、V3→V4及V2→VT配对比较。
+- `tests/test_visual_sft_eval.py`：评价白名单、严格JSON对象/数组/重复键边界及全矩阵报告测试，核对四项预登记表示比较及其三划分区间；临时合成结果不冒充真实实验。
 - `tests/test_visual_stage_launcher.py`：调度失败隔离测试；模拟子进程证明训练失败跳过对应评价但继续其他组，核查checkout/PYTHONPATH/GPU分配。
 - `artifacts/visual_sft_v1/`：活动紧凑阶段索引；launch.json绑定接收版本、两checkout/GPU、六组/9310回答目标及NAS输出；smoke保存8微批真实更新/权重独立核验，完整权重和raw输出在launch.output与smoke原run。
 
-- `scripts/check_visual_sft_delivery.py`：活动最终验收CLI，`--resource-root PARENT [--preflight]`；六组/19单元/9310raw及报告测试全部完成后，复用训练/评价复算核验真实权重、初始化、更新和整数成绩，浏览器核验490题与全部实际图片/筛选/原始输出，生成acceptance.json/png。preflight只检查环境，不生成通过验收记录；verify复算生成器可能同内容重写原verification.json，验收时另核对前后SHA。
-- `tests/test_visual_sft_delivery.py`：验收终态拒绝、六组完整性和真实unittest日志解析测试；覆盖OK后缓冲stdout，不运行模型或产生真实验收记录。
+- `scripts/check_visual_sft_delivery.py`：活动最终验收CLI，`--resource-root PARENT [--preflight]`；六组/19单元/9310raw及报告测试全部完成后，复用训练/评价复算核验真实权重、初始化、更新和整数成绩，逐run核对实际source_snapshot/SHA及公共核心模块一致性，保留Git字段而不将resource-root提交冒称执行来源，浏览器核验490题与全部实际图片/筛选/原始输出，生成acceptance.json/png。preflight只检查环境，不生成通过验收记录；verify复算生成器可能同内容重写原verification.json，验收时另核对前后SHA。
+- `tests/test_visual_sft_delivery.py`：验收终态拒绝、六组完整性、快照SHA匹配/篡改/缺失及真实unittest日志解析测试；覆盖OK后缓冲stdout，不运行模型或产生真实验收记录。
 
 - `artifacts/visual_sft_v1/completed/`：已完成组的紧凑Git备份；从launch.output各组完整run逐字复制训练config/init/steps/examples/summary/verify及评价config/status/raw，manifest绑定原始路径与SHA。已完成组的各自分母/校验见manifest；权重/完整source_snapshot仍在NAS，阶段整体尚待验收。
 
 - `artifacts/visual_sft_v1/progress_review_20261023.json`：本轮只读CPU核查生成的时间戳快照；输入为stage状态及V640/R640/T640完成组的manifest/紧凑备份/原始run，输出三组27项哈希、5880raw分母/解析/预算及训练身份一致性记录。不是准确率报告或最终验收；实时状态以progress链接的run为准。
+
+- `artifacts/visual_sft_v1/source_review_20261023.json`：活动阶段CPU来源核查记录；输入9份已产生的训练/评价config与source_snapshot，逐份验证83个Python模块及公共核心模块SHA，保留worker归属和原Git字段；生成器为check_visual_sft_delivery.source_identity的只读调用，后续全12份在最终验收再次覆盖。无模型运行或中间准确率分析。
