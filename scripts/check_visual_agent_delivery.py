@@ -127,6 +127,13 @@ def main():
     for name,info in compact['files'].items():
         if sha256(ART/name)!=info['sha256'] or sha256(info['source'])!=info['sha256']:raise ValueError('compact raw copy differs')
     process_ids=[launch['pid']]+[r['pid'] for r in state['completed']]
+    if launch.get('completed_dependencies_from'):
+        parent=Path(launch['completed_dependencies_from'])
+        dependency=json.loads((run/'dependency_paths.json').read_text())
+        if sha256(parent/'status.json')!=dependency['parent_status_sha256']:raise ValueError('preserved parent status changed')
+        parent_identity=json.loads((parent/'identity.json').read_text())
+        if parent_identity['host']!=launch['host']:raise ValueError('parent owning host differs')
+        process_ids.append(parent_identity['pid'])
     for pid in process_ids:
         path=Path('/proc')/str(pid)/'cmdline'
         if path.exists():

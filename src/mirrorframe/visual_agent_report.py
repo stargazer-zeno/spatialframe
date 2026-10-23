@@ -147,6 +147,48 @@ def metrics(gold,records):
     return m,details
 
 
+def pipeline_costs(run):
+    """Separate measured model/optimizer wall time, replay and new backend work."""
+    run=Path(run)
+    training={name:json.loads((stage_directory(run,name)/'training.json').read_text())
+              for name in ('training_smoke','training')}
+    inference={};historical={};replays=[];actual=[]
+    inference_names=('smoke','teacher','smoke_reload','evaluation_V640','evaluation_Agent','live_Agent')
+    for name in inference_names:
+        rows=read_jsonl(stage_directory(run,name)/'raw.jsonl')
+        totals={k:sum(r['cost'][k] for r in rows) for k in
+                ('input_tokens','visual_tokens','generated_tokens','action_tokens','answer_tokens','decision_tokens','image_encodings','elapsed_seconds','generation_seconds')}
+        totals.update(units=len(rows),peak_gpu_bytes=max(r['cost']['peak_gpu_bytes'] for r in rows))
+        inference[name]=totals
+        for r in rows:
+            tool=r['tool']
+            if tool is None:continue
+            if tool['execution_mode']=='cache_replay':
+                replays.append(tool);key=tool['execution_key']
+                if key in historical and historical[key]['execution_sha256']!=tool['execution_sha256']:raise ValueError('historical cache identity collision')
+                historical[key]=tool
+            elif tool['execution_mode']=='actual_on_demand':actual.append(dict(tool,mode=r['mode'],stage=name))
+            else:raise ValueError('unregistered tool execution mode')
+    completed=json.loads((run/'status.json').read_text())['completed']
+    gpu_names=set(inference_names)|set(training)
+    walls={r['stage']:r['wall_seconds'] for r in completed if r['stage'] in gpu_names and r['exit_code']==0}
+    if set(walls)!=gpu_names:raise ValueError('incomplete GPU process cost coverage')
+    return dict(training=training,inference=inference,gpu_process_wall_seconds=walls,
+        gpu_process_wall_seconds_total=sum(walls.values()),gpu_process_wall_hours_total=sum(walls.values())/3600,
+        gpu_wall_note='GPU-intended child process wall time, including loading, CPU tool waits and saving; not CUDA kernel time or online latency',
+        cached_tools=dict(current_replay_requests=len(replays),unique_historical_executions=len(historical),
+            unique_historical_backend_calls=sum(t['historical_backend_calls'] for t in historical.values()),
+            unique_historical_backend_seconds=sum(t['historical_backend_seconds'] for t in historical.values()),
+            replay_equivalent_backend_calls=sum(t['historical_backend_calls'] for t in replays),
+            replay_equivalent_backend_seconds=sum(t['historical_backend_seconds'] for t in replays),
+            current_replay_dispatch_seconds=sum(t['dispatch_seconds'] for t in replays),current_backend_executions=0),
+        newly_executed_tools=dict(requests=len(actual),forced_requests=sum(t['mode']=='FIXED' for t in actual),
+            autonomous_requests=sum(t['mode']=='DYNAMIC' for t in actual),backend_calls=sum(t['current_backend_calls'] for t in actual),
+            backend_seconds=sum(t['current_backend_seconds'] for t in actual),dispatch_seconds=sum(t['dispatch_seconds'] for t in actual),
+            counts_by_stage={n:dict(forced=sum(t['stage']==n and t['mode']=='FIXED' for t in actual),autonomous=sum(t['stage']==n and t['mode']=='DYNAMIC' for t in actual)) for n in ('smoke','smoke_reload','live_Agent')}),
+        evidence_verified=False)
+
+
 def report(run):
     run=Path(run).resolve();p=protocol();all_items=read_jsonl(ART/'inputs.jsonl')
     items=[r for r in all_items if r['split'] in ('calibration','old_dev','new_eval')]
@@ -191,6 +233,7 @@ def report(run):
     out=ART/'results';out.mkdir(parents=True,exist_ok=False)
     write_json(out/'metrics.json',dict(cells=results,comparisons=comparisons,bootstrap=dict(unit='source_group',repetitions=2000,seed=20260920),evidence_verified=False))
     write_json(out/'live_summary.json',live_summary)
+    write_json(out/'pipeline_costs.json',pipeline_costs(run))
     write_json(out/'verification.json',dict(status='passed',answers=2940,cells=6,questions=490,training=training_audit,source_snapshots=True,strict_raw_reparse=True))
     write_json(ART/'model_index.json',dict(base_model=p['model'],base_revision=p['model_download']['resolved_revision'],
         initial=p['initial_adapter'],Agent=checkpoint_identity(stage_directory(run,'training')/'adapter'),training=training,
