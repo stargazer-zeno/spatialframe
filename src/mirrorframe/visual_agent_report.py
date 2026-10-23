@@ -20,6 +20,20 @@ from .paired_report import transitions
 from .overlay_report import pair_transition
 
 
+def stage_directory(run,name):
+    """Resolve complete imported stages through an explicit CIFS-safe path map."""
+    run=Path(run);mapping=run/'dependency_paths.json'
+    if mapping.exists():
+        identity=json.loads((run/'identity.json').read_text())
+        if identity['dependency_paths_sha256']!=sha256(mapping):raise ValueError('dependency mapping changed')
+        data=json.loads(mapping.read_text())
+        allowed={'smoke','teacher','dataset','training_smoke','smoke_reload','training'}
+        if data['version']!='completed_stage_path_map_v1' or set(data['directories'])!=allowed:
+            raise ValueError('invalid complete-stage mapping')
+        if name in allowed:return Path(data['directories'][name]).resolve()
+    return run/name
+
+
 def copy_preserved(source,dest):
     """Copy compact evidence once, or verify an existing byte-identical backup."""
     source,dest=Path(source),Path(dest);digest=sha256(source)
@@ -148,13 +162,13 @@ def report(run):
         cfg,raw=audit_run(run/('evaluation_'+name),p,items);configs[name]=cfg
         for mode in ('C0','FIXED','DYNAMIC'):cells[name+'/'+mode]={r['question_id']:r for r in raw if r['mode']==mode}
     if configs['V640']['adapter']!=p['initial_adapter']:raise ValueError('wrong initial checkpoint')
-    training=json.loads((run/'training/training.json').read_text())
+    training=json.loads((stage_directory(run,'training')/'training.json').read_text())
     if configs['Agent']['loaded_lora_sha256']!=training['final_trainable_sha256']:raise ValueError('wrong Agent checkpoint')
     from .visual_agent_training import verify
-    training_audit=verify(run/'training')
+    training_audit=verify(stage_directory(run,'training'))
     live_summary={}
     for name in ('smoke','smoke_reload','live_Agent'):
-        live_cfg,rr=audit_run(run/name,p,[r for r in all_items if r['question_id'] in p['smoke_ids']])
+        live_cfg,rr=audit_run(stage_directory(run,name),p,[r for r in all_items if r['question_id'] in p['smoke_ids']])
         live_summary[name]=dict(adapter=live_cfg['adapter'],scope='fixed train integration check; smoke_reload uses disposable adapter',modes={})
         for mode in ('C0','FIXED','DYNAMIC'):
             subset=[r for r in rr if r['mode']==mode];tt=[r['tool'] for r in subset if r['tool']]
@@ -179,7 +193,7 @@ def report(run):
     write_json(out/'live_summary.json',live_summary)
     write_json(out/'verification.json',dict(status='passed',answers=2940,cells=6,questions=490,training=training_audit,source_snapshots=True,strict_raw_reparse=True))
     write_json(ART/'model_index.json',dict(base_model=p['model'],base_revision=p['model_download']['resolved_revision'],
-        initial=p['initial_adapter'],Agent=checkpoint_identity(run/'training/adapter'),training=training,
+        initial=p['initial_adapter'],Agent=checkpoint_identity(stage_directory(run,'training')/'adapter'),training=training,
         storage='NAS transfer-required adapter and full runs; compact evidence in Git',evidence_verified=False))
     # Byte-for-byte compact evidence; weights and snapshots remain in the full run.
     copied={}
@@ -192,11 +206,11 @@ def report(run):
     }.items():
         dest=ART/'completed'/folder;dest.mkdir(parents=True,exist_ok=True)
         for name in names:
-            source=run/folder/name
+            source=stage_directory(run,folder)/name
             copied[str((dest/name).relative_to(ART))]=copy_preserved(source,dest/name)
     for folder in ('smoke','smoke_reload','live_Agent'):
-        for source in (run/folder).glob('actual_tool_*/raw.json'):
-            relative=source.relative_to(run/folder);dest=ART/'completed'/folder/relative
+        for source in stage_directory(run,folder).glob('actual_tool_*/raw.json'):
+            relative=source.relative_to(stage_directory(run,folder));dest=ART/'completed'/folder/relative
             copied[str(dest.relative_to(ART))]=copy_preserved(source,dest)
     write_json(ART/'compact_manifest.json',dict(files=copied,full_run=str(run),evidence_verified=False))
     write_page(out,gold,cells)

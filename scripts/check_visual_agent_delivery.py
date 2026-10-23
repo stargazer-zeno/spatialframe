@@ -18,7 +18,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from mirrorframe.io import read_jsonl,sha256,write_json
 from mirrorframe.visual_agent_data import ART,protocol
-from mirrorframe.visual_agent_report import audit_run,metrics
+from mirrorframe.visual_agent_report import audit_run,metrics,stage_directory
 from mirrorframe.paired_report import transitions
 from mirrorframe.overlay_report import pair_transition
 from mirrorframe.visual_agent_training import verify
@@ -65,7 +65,7 @@ def processor_smoke(p,run):
     import hashlib
     processor=AutoProcessor.from_pretrained(p['model'],local_files_only=True)
     processor.image_processor.max_pixels=262144;processor.image_processor.size['longest_edge']=262144
-    rows=read_jsonl(run/'smoke/raw.jsonl');checks=[]
+    rows=read_jsonl(stage_directory(run,'smoke')/'raw.jsonl');checks=[]
     for r in rows:
         if r['mode']!='FIXED':continue
         history=r['turns'][0]['history']
@@ -103,8 +103,8 @@ def main():
     for name,reserve in [('old_dev_original80',False),('old_dev_added20',True)]:
         partitions[name]=[r for r in eval_items if r['split']=='old_dev' and ('reserve_pairs.jsonl' in labels[r['question_id']]['label_origin'])==reserve]
     truth={s:[dict(r,semantic_answer=labels[r['question_id']]['semantic_answer'],sample_id=r['question_id']) for r in rr] for s,rr in partitions.items()}
-    before=sha256(run/'training/verification.json');training=verify(run/'training')
-    if before!=sha256(run/'training/verification.json'):raise ValueError('verification recheck changed')
+    before=sha256(stage_directory(run,'training')/'verification.json');training=verify(stage_directory(run,'training'))
+    if before!=sha256(stage_directory(run,'training')/'verification.json'):raise ValueError('verification recheck changed')
     for name in ('V640','Agent'):
         path=run/('evaluation_'+name);cfg,raw=audit_run(path,p,eval_items);sources[name]=source_identity(path);provenance.append(cfg['provenance'])
         for mode in ('C0','FIXED','DYNAMIC'):
@@ -117,8 +117,8 @@ def main():
         for name,expected in comparisons.items():
             a,b=name.split('__');got=dict(**transitions(truth[split],details[split,a],details[split,b]),pairs=pair_transition(truth[split],details[split,a],details[split,b]))
             if got!=expected:raise ValueError('comparison/bootstrap differs')
-    sources['training']=source_identity(run/'training')
-    provenance.append(json.loads((run/'training/config.json').read_text())['provenance'])
+    sources['training']=source_identity(stage_directory(run,'training'))
+    provenance.append(json.loads((stage_directory(run,'training')/'config.json').read_text())['provenance'])
     for field in ('packages','model_metadata_sha256','weight_files'):
         if any(v[field]!=provenance[0][field] for v in provenance[1:]):raise ValueError('environment/base mismatch '+field)
     tests=unittest_result(run/'tests.log')

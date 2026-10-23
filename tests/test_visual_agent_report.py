@@ -4,11 +4,13 @@ Run through unittest discovery. Synthetic records exercise invalid JSON, budget
 violations, uncalled failures and complete paired counts without GPU inference.
 """
 import copy
+import json
 import tempfile
 from pathlib import Path
 import unittest
 from mirrorframe.visual_agent_dialogue import evaluate_one
-from mirrorframe.visual_agent_report import strict,reparse,metrics,copy_preserved
+from mirrorframe.visual_agent_report import strict,reparse,metrics,copy_preserved,stage_directory
+from mirrorframe.io import sha256
 
 
 class Policy:
@@ -35,6 +37,16 @@ class AgentReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):copy_preserved(source,dest)
             self.assertEqual(dest.read_text(),'actual raw')
 
+    def test_completed_path_mapping_cannot_redirect_evaluation(self):
+        with tempfile.TemporaryDirectory() as temp:
+            run=Path(temp);names=('smoke','teacher','dataset','training_smoke','smoke_reload','training')
+            mapping=run/'dependency_paths.json'
+            mapping.write_text(json.dumps(dict(version='completed_stage_path_map_v1',directories={n:str(run/'prior'/n) for n in names})))
+            (run/'identity.json').write_text(json.dumps(dict(dependency_paths_sha256=sha256(mapping))))
+            self.assertEqual(stage_directory(run,'training'),run/'prior/training')
+            self.assertEqual(stage_directory(run,'evaluation_Agent'),run/'evaluation_Agent')
+            mapping.write_text('{}')
+            with self.assertRaisesRegex(ValueError,'mapping changed'):stage_directory(run,'training')
     def test_independent_schema(self):
         for value in ('[]','[["action","locate"]]','{"action":"locate","action":"locate"}',
                       '{"action":"answer","semantic_answer":"left","gold":1}'):

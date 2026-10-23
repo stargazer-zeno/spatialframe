@@ -2,7 +2,7 @@
 """Continue completed Agent dependencies into a new complete evaluation run.
 
 Usage: --parent COMPLETED_TRAINING_RUN --output NEW_RUN --gpu UUID. Preserves the
-original failed zero-answer launch and links only complete immutable dependency
+original failed zero-answer launch and maps only complete immutable dependency
 stages. Does not resume inference or retrain. GPU readiness waits at most60s;
 scientific children are never retried. Run under tmux for SSH independence.
 """
@@ -66,7 +66,7 @@ def readiness(gpu,limit=60):
 def run(parent,output,gpu):
     p=protocol();parent=Path(parent).resolve();history,failure=complete_dependencies(parent)
     out=Path(output).resolve();out.mkdir(parents=True,exist_ok=False)
-    for name in DEPENDENCIES:(out/name).symlink_to(parent/name,target_is_directory=True)
+    write_json(out/'dependency_paths.json',dict(version='completed_stage_path_map_v1',directories={name:str(parent/name) for name in DEPENDENCIES},parent_status_sha256=sha256(parent/'status.json'),note='Read-only references to complete stages; no inference resume or copied weights'))
     prior=ART/'launch.json';archived=ART/'launch_initial.json'
     if archived.exists():raise FileExistsError('continuation already registered')
     archived.write_bytes(prior.read_bytes())
@@ -74,6 +74,8 @@ def run(parent,output,gpu):
         started_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),controller_sha256=sha256(__file__),
         protocol_sha256=sha256(ART/'protocol.json'),tmux_session=os.environ.get('SPATIALFRAME_TMUX_SESSION'),
         completed_dependencies_from=str(parent),initial_launch_sha256=sha256(archived),
+        dependency_paths_sha256=sha256(out/'dependency_paths.json'),
+        preserved_setup_failure=str(ROOT/'artifacts/runs/20261023T152444Z_pengxingchen-91_visual_agent_eval_v1'),
         preserved_zero_answer_failure=failure,resume_supported=False,
         continuation='Reuse complete dependencies only; all evaluation cells start fresh; no inference resume, no retraining')
     write_json(ART/'launch.json',launch);write_json(out/'identity.json',launch)
