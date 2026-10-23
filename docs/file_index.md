@@ -429,3 +429,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/visual_sft_v1/progress_review_20261023.json`：本轮只读CPU核查生成的时间戳快照；输入为stage状态及V640/R640/T640完成组的manifest/紧凑备份/原始run，输出三组27项哈希、5880raw分母/解析/预算及训练身份一致性记录。不是准确率报告或最终验收；实时状态以progress链接的run为准。
 
 - `artifacts/visual_sft_v1/source_review_20261023.json`：活动阶段CPU来源核查记录；输入9份已产生的训练/评价config与source_snapshot，逐份验证83个Python模块及公共核心模块SHA，保留worker归属和原Git字段；生成器为check_visual_sft_delivery.source_identity的只读调用，后续全12份在最终验收再次覆盖。无模型运行或中间准确率分析。
+
+- `scripts/summarize_visual_view_density.py`：活动CPU报告CLI，`--views JSONL --output NEW_DIR [--plot]`；从实际point_positions/edges/fallback按split与execution_key去重，失败计0点，输出源图级V2/V3点数和V4边数分布、均值、输入/生成器SHA及可选独立SVG/PNG。绘图可使用进程局部缓存依赖，不修改训练环境，不读取答案或运行模型。
+- `tests/test_visual_view_density.py`：活动CPU元数据测试；合成配对记录检查执行去重、失败保留0点/边及冲突拒绝，不进行绘图或推理。
+- `artifacts/visual_sft_v1/rendered_geometry/`：上述CLI生成的885源执行/1770题实际可见点边统计counts.json、分划分SVG/PNG图及manifest；原输入为已接收revision的all_question_views，283失败保留0点，V4点位与V3相同。图不是定位正确率或新证据；原工具available点统计不能替代本统计。绘图使用`/root/.cache/spatialframe-report-plot-deps`隔离依赖（matplotlib3.10.9/numpy2.2.6），只在生成图的子进程PYTHONPATH使用；模型/训练共享环境未安装或升级。
