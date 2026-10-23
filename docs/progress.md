@@ -13,6 +13,9 @@
 - 唯一当前运行入口`artifacts/visual_sft_v1/launch.json`；NAS输出`/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1`。controller.log、stage_status.json、worker_0/1.json及每组training/evaluation/raw为权威状态。tmux与Python不依赖本地SSH，勿重复启动；续接先核实真实进程和各状态，不凭旧PID终止。当前仍为运行中，目标14080微步/1760名义更新/9310回答尚未宣称完成。
 - 训练/评价模块与测试分别由子agent提交6db2c46/0afe2d2，主任务集成代码源59a6d95、runner源18a55ed；每次计算保存实际source_snapshot，launcher SHA与资源/输入路径绑定launch.json。原checkout只读，旧review_service.log未跟踪保留。后续验收需核对六最终adapter、实际更新、完整raw/分母/成本/图页和最终全套测试；阶段完成前不启动Agent/RL下一轮。
 
+- **运行中续接补充：** 最终验收脚本`PYTHONPATH=src /opt/conda/envs/spatialframe/bin/python scripts/check_visual_sft_delivery.py`已集成，新增3项相关测试通过。实际`--preflight`验证既有Chromium/8776服务可用；仅进程局部加入已缓存浏览器动态库路径，环境/训练配置未改。正式模式对当前running状态拒绝，不会把准备/运行状态标为验收完成。测试日志解析已用历史209项真实日志验证，允许OK后的缓冲stdout且拒绝失败/多个总结。
+- **下一验收动作：** controller与各实际进程终态后，核对六组训练与评价记录，再运行上述脚本；运行前后记录六个training/verification.json的SHA，因为复用verify生成器会同内容重写验证记录。独立浏览器验收覆盖490卡片、全部图像解码、筛选与raw展开，脚本通过后再写综合中文报告/进度、提交推送并核实远程。当前仍等待已有计算，未重启、调参或增加实验组。
+
 ## 最新复核与下一阶段（2026-10-21）
 
 - **结论：** e6381b2交付的自动准备工作通过本轮独立复核；继续第一阶段视觉辅助主线，下一里程碑是既定六组正式SFT与统一评价，不再重开工具覆盖优化、预标注或表示搜索。本轮用户只要求核查与计划，没有启动训练、检测、模型回答或RL。
