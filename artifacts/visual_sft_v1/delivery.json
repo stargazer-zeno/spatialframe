@@ -1,0 +1,493 @@
+{
+  "status": "accepted_stage_delivery",
+  "checked_utc": "2026-10-23T10:20:45.185128+00:00",
+  "host": "pengxingchen-91",
+  "branch": "research/visual-assistance-prep-20261019",
+  "run": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1",
+  "requirements": {
+    "data_acceptance": {
+      "status": "passed",
+      "evidence": "/root/nas/spatialframe_tasks/visual-assistance-prep/data/annotations/visual_questions_v2/revisions/user_confirmed_20261023/user_confirmation.json",
+      "question_splits": {
+        "old_train": 640,
+        "old_dev": 200,
+        "calibration": 106,
+        "new_train": 640,
+        "new_eval": 184
+      }
+    },
+    "six_independent_training": {
+      "status": "passed",
+      "evidence": "acceptance.json audit.training and common initial SHA; 14080 micro/1760 nominal/1754 nonzero LR"
+    },
+    "two_isolated_workers_and_detached_tmux": {
+      "status": "passed",
+      "evidence": "launch.json, completed worker records and environment_process_audit; jobs ended normally"
+    },
+    "complete_frozen_19_cell_evaluation": {
+      "status": "passed",
+      "evidence": "results/verification.json and acceptance.json: 9310 actual answers"
+    },
+    "raw_integer_bootstrap_costs": {
+      "status": "passed",
+      "evidence": "results/metrics.json, independent_integer_review.json, training_costs.json and raw backups"
+    },
+    "full_unittest": {
+      "status": "passed",
+      "tests": 226,
+      "seconds": 17.644,
+      "evidence": "tests_delivery.log"
+    },
+    "real_browser_and_readable_results": {
+      "status": "passed",
+      "evidence": "acceptance.json and portable_browser.json; original and rebased page checks"
+    },
+    "source_environment_and_weight_identity": {
+      "status": "passed",
+      "evidence": "acceptance.json executed_sources/training and environment_process_audit.json"
+    },
+    "original_records_preserved": {
+      "status": "passed",
+      "evidence": "all six completed manifests matched originals; verification_rewrite_guard same bytes"
+    },
+    "chinese_report_progress_plan_index": {
+      "status": "passed",
+      "evidence": [
+        "docs/visual_sft_v1_report.md",
+        "docs/progress.md",
+        "docs/implementation_plan.md",
+        "docs/file_index.md"
+      ]
+    },
+    "compute_stopped_on_owning_host": {
+      "status": "passed",
+      "evidence": "environment_process_audit.json; no model/GPU wait process; readonly service retained"
+    }
+  },
+  "skipped_optional": [
+    "At-most-212 reviewed-geometry calibration answers not run",
+    "Train full counterfactual opportunity predictions not run; action ranking uses calibration only"
+  ],
+  "next_stage": "Direct answer / one V3 observation trajectory SFT Agent from V640; designed only, not started",
+  "deferred": [
+    "Agent/RL training",
+    "Stage-two body identity binding",
+    "Independent-source final claims and publication novelty verification"
+  ],
+  "service": {
+    "pid": 1002502,
+    "command": "/opt/conda/envs/spatialframe/bin/python -m http.server 8776 --bind 127.0.0.1 --directory /root/nas/spatialframe_tasks/visual-assistance-prep ",
+    "listeners": [
+      "0100007F:2248"
+    ],
+    "index": "http://127.0.0.1:8776/artifacts/visual_sft_v1/index.html",
+    "client_ssh_forward_verified": false
+  },
+  "storage": {
+    "git": "Compact raw/steps/configs/protocols/metrics/reports/pages/audits",
+    "nas_transfer_required": "All six adapters, full run/source snapshots, original images and cached view PNGs; see model_index and prior resource maps",
+    "base_model": "Existing fixed public revision reused; no new download"
+  },
+  "source_copies_sha256": {
+    "training_costs.json": "7bb19e65a61538d48eee19463e0d228b68953a4cef0f68416f0dc0e1e20a3e99",
+    "stage_status.json": "2dbc5c8ed9f5a764c21fcf5afa595e6548b61eef99989143192efe6a4b8cae60",
+    "worker_0.json": "8119d39e54fb8262f3c417cfd6cade6d0bf33f6b3f093b4b2c9e872635c30c09",
+    "worker_1.json": "d236def5bb79e5adbf84cbe6c03eec838a77bf31cb4f7b352b4f97417cb96c61",
+    "report.log": "2b9de8a4e15dde8f356628476ba8a9be76992ca3969a3c6255469ca5553f307b",
+    "tests_delivery.log": "f761cc95d4310b118b78dd76f8caab7a22aac4fa03e7344629dfb90b8a87dd6c"
+  },
+  "git_transport": "Final normal push and remote SHA are verified in delivery message, outside this manifest to avoid self-referential commits",
+  "files": {
+    "artifacts/visual_sft_v1/acceptance.json": {
+      "sha256": "dd9511ac0f38061efa68d682ae85c59eeb6386c8cae59906ce247c6b858041bc",
+      "bytes": 118106
+    },
+    "artifacts/visual_sft_v1/acceptance.png": {
+      "sha256": "e65cd2f49a404f1db149b31d3270da512f92292928daf8c941410cc0d8727906",
+      "bytes": 639020
+    },
+    "artifacts/visual_sft_v1/completed/D640/evaluation/config.json": {
+      "sha256": "c7dc38ec0d3c06cb79bfbf4f37ea779f05259fd4b165efcecb4d0b6f63363f69",
+      "bytes": 17280
+    },
+    "artifacts/visual_sft_v1/completed/D640/evaluation/predictions.jsonl": {
+      "sha256": "ab8c1a164577fd7350777c7fb83651146b5b371180475c34f5295a6f7f677d9e",
+      "bytes": 2059378
+    },
+    "artifacts/visual_sft_v1/completed/D640/evaluation/status.json": {
+      "sha256": "e332f6cf0bde719d6a8255f5dcdbaa010a4ccc54eb901cda99f56cb20962f84e",
+      "bytes": 132
+    },
+    "artifacts/visual_sft_v1/completed/D640/manifest.json": {
+      "sha256": "fe3716078509972bf5f55da7af755541cdd97ab49a3204fad832fc80262464ef",
+      "bytes": 3319
+    },
+    "artifacts/visual_sft_v1/completed/D640/training/config.json": {
+      "sha256": "6fba3fcffd1d6f262af87d233eee784bc55f174ec7b9e758d6c59cacc22c98ed",
+      "bytes": 531769
+    },
+    "artifacts/visual_sft_v1/completed/D640/training/examples.jsonl": {
+      "sha256": "387b386e796b12b9b8651210c773bc8fb50b7921d01d926f5a1fb601ff910f68",
+      "bytes": 3738710
+    },
+    "artifacts/visual_sft_v1/completed/D640/training/initialization.json": {
+      "sha256": "0c733371603659ceda66bf7dc3169b08f422184b885880b91fce35c3dafdccd7",
+      "bytes": 14421
+    },
+    "artifacts/visual_sft_v1/completed/D640/training/steps.jsonl": {
+      "sha256": "2771923aea4f82d97f74c41f57ed81a04cfdfe9fe73c48132e9d6cb2f734bfea",
+      "bytes": 1376961
+    },
+    "artifacts/visual_sft_v1/completed/D640/training/training.json": {
+      "sha256": "316eef324cab3401816888229329b4e17d1a5d472bf4437cf71c497478d4a95f",
+      "bytes": 1511
+    },
+    "artifacts/visual_sft_v1/completed/D640/training/verification.json": {
+      "sha256": "11eb13f7cd5524822c2a305161aea59296ebd0575ce5c741cea1a1c59870cd70",
+      "bytes": 193
+    },
+    "artifacts/visual_sft_v1/completed/R640/evaluation/config.json": {
+      "sha256": "74c2a7f4f2155d3e70d0dc46457b40b7ef05439f470d649acb0cb08efb26bdc8",
+      "bytes": 17269
+    },
+    "artifacts/visual_sft_v1/completed/R640/evaluation/predictions.jsonl": {
+      "sha256": "d3f7b158b022037b415f8ba944e81dfbece0941d546b089864107f948e6da350",
+      "bytes": 1373016
+    },
+    "artifacts/visual_sft_v1/completed/R640/evaluation/status.json": {
+      "sha256": "9c2d37a3b38deb8bdcbbe20d9fca93bb108dbf8e93a68a19745d7f4c36383fc6",
+      "bytes": 131
+    },
+    "artifacts/visual_sft_v1/completed/R640/manifest.json": {
+      "sha256": "46420746f57a1c244a420f1884af0339bbde1da4083c842eb99f3cd0662f3e3e",
+      "bytes": 3318
+    },
+    "artifacts/visual_sft_v1/completed/R640/training/config.json": {
+      "sha256": "e89d38a3c1f7d2468f0783e79f80b351ca66ae9c9b43533771929119e976da87",
+      "bytes": 274484
+    },
+    "artifacts/visual_sft_v1/completed/R640/training/examples.jsonl": {
+      "sha256": "3a1944b870bfa3554ec3a035051115cb0a8dea29d90bed83a53adc3228d93775",
+      "bytes": 3738710
+    },
+    "artifacts/visual_sft_v1/completed/R640/training/initialization.json": {
+      "sha256": "0c733371603659ceda66bf7dc3169b08f422184b885880b91fce35c3dafdccd7",
+      "bytes": 14421
+    },
+    "artifacts/visual_sft_v1/completed/R640/training/steps.jsonl": {
+      "sha256": "9d84996b23865f9dee2463621fea18fc9ceaae89493aae50c923d35e22e3ad42",
+      "bytes": 1377072
+    },
+    "artifacts/visual_sft_v1/completed/R640/training/training.json": {
+      "sha256": "6c572d2141960ae73868cc17ef2e52989a554bfd0c832caa4ab83dce3724eb40",
+      "bytes": 1512
+    },
+    "artifacts/visual_sft_v1/completed/R640/training/verification.json": {
+      "sha256": "0d8531dfdc75ccd87ff6606569d687ed6e59058bf67d2e7167bad9f2036c9045",
+      "bytes": 193
+    },
+    "artifacts/visual_sft_v1/completed/T640/evaluation/config.json": {
+      "sha256": "71006b221bea421d20a8fea74bb16821d3452a6e0ca467fc676893158ef777c9",
+      "bytes": 17279
+    },
+    "artifacts/visual_sft_v1/completed/T640/evaluation/predictions.jsonl": {
+      "sha256": "d729e7913bd1f1563beb205fe38d063569849362aab3bef06b847696695eb497",
+      "bytes": 2165061
+    },
+    "artifacts/visual_sft_v1/completed/T640/evaluation/status.json": {
+      "sha256": "bf78f0e07df1488fc34936bc2595464248747d494ad760d21c3ebcb20caa3b22",
+      "bytes": 132
+    },
+    "artifacts/visual_sft_v1/completed/T640/manifest.json": {
+      "sha256": "eb4e840ff0c8e97d4680b4ed289de3e5d8f72837ca19d2928244023b8e21b447",
+      "bytes": 3319
+    },
+    "artifacts/visual_sft_v1/completed/T640/training/config.json": {
+      "sha256": "4074d1a6c85eea619fb6293d68c12630f649a47468163c908246417a27de3d34",
+      "bytes": 530484
+    },
+    "artifacts/visual_sft_v1/completed/T640/training/examples.jsonl": {
+      "sha256": "b85c9721d1c4f35071b964a9432a9693f8d52648ccfb7dbaa29128faa6b76c1e",
+      "bytes": 4043998
+    },
+    "artifacts/visual_sft_v1/completed/T640/training/initialization.json": {
+      "sha256": "0c733371603659ceda66bf7dc3169b08f422184b885880b91fce35c3dafdccd7",
+      "bytes": 14421
+    },
+    "artifacts/visual_sft_v1/completed/T640/training/steps.jsonl": {
+      "sha256": "e1ed489494fb0b88c48d969f13492ff4ec23b57d9a741da08a65e9f9042117b0",
+      "bytes": 1375680
+    },
+    "artifacts/visual_sft_v1/completed/T640/training/training.json": {
+      "sha256": "0d870ac79b448e96b4299c4f4390b7cd65a42d3ac7ea5929068c2c3cdd0d5ff5",
+      "bytes": 1511
+    },
+    "artifacts/visual_sft_v1/completed/T640/training/verification.json": {
+      "sha256": "26c2d86d9c49981f843c5ac0552677cd28d5dde4bc56ef27bec57535bbd8e145",
+      "bytes": 193
+    },
+    "artifacts/visual_sft_v1/completed/V320/evaluation/config.json": {
+      "sha256": "bf6fa61de611a7b458c6b872fb2b0cdb05aeee203bfcd127f6854f045124b4fe",
+      "bytes": 17267
+    },
+    "artifacts/visual_sft_v1/completed/V320/evaluation/predictions.jsonl": {
+      "sha256": "db9714bee593381032b4f87bb42a1758c8488c53d828de86a20cfab6e1817fdf",
+      "bytes": 1373045
+    },
+    "artifacts/visual_sft_v1/completed/V320/evaluation/status.json": {
+      "sha256": "5c7e4c68edd5a32a63f52b999ba4d29e982a5aaac4c18a87911aef39bab70396",
+      "bytes": 131
+    },
+    "artifacts/visual_sft_v1/completed/V320/manifest.json": {
+      "sha256": "64ab0b04d978f817b2d05ecedba3a9aaeeb28ffb1ef086750678d5f1f558d6d0",
+      "bytes": 3317
+    },
+    "artifacts/visual_sft_v1/completed/V320/training/config.json": {
+      "sha256": "91d3a391f4b8bdfb0af3da285c32d315c4d798a222052f3bcc3a6b9e14c1ee10",
+      "bytes": 274489
+    },
+    "artifacts/visual_sft_v1/completed/V320/training/examples.jsonl": {
+      "sha256": "360a11489bbc8e62e7409c7740072a22a8015149f933f54f99c1a19f116c5a4d",
+      "bytes": 1892348
+    },
+    "artifacts/visual_sft_v1/completed/V320/training/initialization.json": {
+      "sha256": "0c733371603659ceda66bf7dc3169b08f422184b885880b91fce35c3dafdccd7",
+      "bytes": 14421
+    },
+    "artifacts/visual_sft_v1/completed/V320/training/steps.jsonl": {
+      "sha256": "72926f3b03eae07d841e8a81cbc36ad9731d76d114aef8cea663da1e2b8ae8c1",
+      "bytes": 687230
+    },
+    "artifacts/visual_sft_v1/completed/V320/training/training.json": {
+      "sha256": "18bd2bb203b2ab5aec0d36205b02d8f3e49a8fc4432cd429fa0cada6db5769d1",
+      "bytes": 1510
+    },
+    "artifacts/visual_sft_v1/completed/V320/training/verification.json": {
+      "sha256": "5a36a596a79fb901688af07df59a24f78409ecb1c96fe5110e28552d7c897782",
+      "bytes": 193
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/evaluation/config.json": {
+      "sha256": "ff1551dbc24c611176732adacf9189f0ad9c759f07f27a659d1a37c381d9279a",
+      "bytes": 17282
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/evaluation/predictions.jsonl": {
+      "sha256": "1eb86b75a91f49145824a39672e7dfa88ed62b09e2cd77afb8e4c5b91090bd4e",
+      "bytes": 1379770
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/evaluation/status.json": {
+      "sha256": "788619a87437c73b368625033e71e68005a3c595807ea82e6db0cdf0b0f6c067",
+      "bytes": 131
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/manifest.json": {
+      "sha256": "45c2c13b7d3d916b40b2b6959a3b24583d6da7d047ad1574ade5b05029e9e36b",
+      "bytes": 3395
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/training/config.json": {
+      "sha256": "b39f3592ebd37a1ea84f295c1cc3549a20ce634cced3932bf5fa5847a67b0c5f",
+      "bytes": 274512
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/training/examples.jsonl": {
+      "sha256": "9628c379c03587b7e1cda9bd1b325c900ee359c10ffd82f12c471e6221e0cd62",
+      "bytes": 3784696
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/training/initialization.json": {
+      "sha256": "0c733371603659ceda66bf7dc3169b08f422184b885880b91fce35c3dafdccd7",
+      "bytes": 14421
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/training/steps.jsonl": {
+      "sha256": "9415119cc5a8b2b384f1a84c4be787ff7d1363240f2371563a2ea5d084ba54c7",
+      "bytes": 1377079
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/training/training.json": {
+      "sha256": "77e6fd0f3e45c575e51b36fc7131d856846616230a7824815561ef123b74a63c",
+      "bytes": 1519
+    },
+    "artifacts/visual_sft_v1/completed/V320-Repeat/training/verification.json": {
+      "sha256": "0d7e43f98e971062ad127ae7d5f2ded24533e9a763f7c4aa2c9a0e51304ecdfe",
+      "bytes": 200
+    },
+    "artifacts/visual_sft_v1/completed/V640/evaluation/config.json": {
+      "sha256": "3afd349c088e58f5b832ff0e3e20219662c478c9713f82ad48658a3cd2be836b",
+      "bytes": 17316
+    },
+    "artifacts/visual_sft_v1/completed/V640/evaluation/predictions.jsonl": {
+      "sha256": "463011c2d03b0b2c2401c4f6823ed2a517bda84d12e006f27354f49a1254b6ea",
+      "bytes": 5017389
+    },
+    "artifacts/visual_sft_v1/completed/V640/evaluation/status.json": {
+      "sha256": "25abec1778ef058cc04e5f61db8a1af2aa93edd7d40e662a5ec9e86178218a01",
+      "bytes": 132
+    },
+    "artifacts/visual_sft_v1/completed/V640/manifest.json": {
+      "sha256": "68b7dbb55e9b8710fdbc23ebf806b5b886b1d42392adfa8553793c7d8c41837c",
+      "bytes": 3319
+    },
+    "artifacts/visual_sft_v1/completed/V640/training/config.json": {
+      "sha256": "c81b33b79680745a3eb697d1ce7acc23aaa35487d9ef12e5921d90e683742b71",
+      "bytes": 531769
+    },
+    "artifacts/visual_sft_v1/completed/V640/training/examples.jsonl": {
+      "sha256": "589dbe99e00ea5cfcfe37d955ae86fa85ede37f52c01b3f9527e578088ca4518",
+      "bytes": 3738710
+    },
+    "artifacts/visual_sft_v1/completed/V640/training/initialization.json": {
+      "sha256": "0c733371603659ceda66bf7dc3169b08f422184b885880b91fce35c3dafdccd7",
+      "bytes": 14421
+    },
+    "artifacts/visual_sft_v1/completed/V640/training/steps.jsonl": {
+      "sha256": "7a373f082ce9817d63f5a577bc7dcea33fe8f84bf1eb52755df174c4a08cddb3",
+      "bytes": 1376997
+    },
+    "artifacts/visual_sft_v1/completed/V640/training/training.json": {
+      "sha256": "8c993d4b99b6f0ec5c467216a9829db03d521878c0aa017d4280f6f286a393a7",
+      "bytes": 1512
+    },
+    "artifacts/visual_sft_v1/completed/V640/training/verification.json": {
+      "sha256": "2547755dbd6b8cd1eea32e39780e2888a401e7c4b3e0c4106348394e0b8717ad",
+      "bytes": 193
+    },
+    "artifacts/visual_sft_v1/environment_process_audit.json": {
+      "sha256": "31848cd4774d3570abde5ff9d1856005161da7893ff78851231d5fd4d9d74b7f",
+      "bytes": 5946
+    },
+    "artifacts/visual_sft_v1/independent_integer_review.json": {
+      "sha256": "892c3de4b9106a7ea3d7f5415b6c3e109d8512bcf93dc7765cabf09a46f198f8",
+      "bytes": 5597
+    },
+    "artifacts/visual_sft_v1/index.html": {
+      "sha256": "c46e60a812f48898aada366fbaec07e15675b0e4d7cc034d71586139ffbb8107",
+      "bytes": 3054
+    },
+    "artifacts/visual_sft_v1/index_check.png": {
+      "sha256": "86a74075728013402a1dd110f082eabbfd9df4a4ecde45cb36f1f37d79d0d5d7",
+      "bytes": 263939
+    },
+    "artifacts/visual_sft_v1/launch.json": {
+      "sha256": "71c08fa55f95d967cb7b90a8c78a4b86c9a2ac6893e0331e444f22d4341ee199",
+      "bytes": 2057
+    },
+    "artifacts/visual_sft_v1/model_index.json": {
+      "sha256": "47252b0c97a0d2a5f3afb9796be288ebd1c6fe2a95e8db53b39ede0c8b839adb",
+      "bytes": 8104
+    },
+    "artifacts/visual_sft_v1/portable_browser.json": {
+      "sha256": "d7d07e6bded741e8656b0f7152bb84026b26ed4f37912dad9a43a6f97b3bdb09",
+      "bytes": 1209
+    },
+    "artifacts/visual_sft_v1/portable_review.png": {
+      "sha256": "e65cd2f49a404f1db149b31d3270da512f92292928daf8c941410cc0d8727906",
+      "bytes": 639020
+    },
+    "artifacts/visual_sft_v1/progress_review_20261023.json": {
+      "sha256": "67c25a41db286de92f726de4ca6a898081b8406f03588d33a69c6436ed59c220",
+      "bytes": 4640
+    },
+    "artifacts/visual_sft_v1/rendered_geometry/counts.json": {
+      "sha256": "d99336b195b8afb51efca21c7ff76b1cc1c27b1fe64ab3409bd38c7a3162a6d4",
+      "bytes": 6603
+    },
+    "artifacts/visual_sft_v1/rendered_geometry/manifest.json": {
+      "sha256": "dec9da264e9d8cc3052da40fed2d51f000bbb636e4ea3e3af3d35a6edb592a59",
+      "bytes": 788
+    },
+    "artifacts/visual_sft_v1/rendered_geometry/rendered_geometry_distribution.png": {
+      "sha256": "a2c7a642290dee3e05147bac4d9bfc21edf71385816712a2729ecd1e1a7aca02",
+      "bytes": 91858
+    },
+    "artifacts/visual_sft_v1/rendered_geometry/rendered_geometry_distribution.svg": {
+      "sha256": "b6b88eea87596ab1876cb9c899ccfd9bd5a5f96a588c917a7da42312399fea07",
+      "bytes": 166153
+    },
+    "artifacts/visual_sft_v1/report.log": {
+      "sha256": "2b9de8a4e15dde8f356628476ba8a9be76992ca3969a3c6255469ca5553f307b",
+      "bytes": 22
+    },
+    "artifacts/visual_sft_v1/results/manifest.json": {
+      "sha256": "700850faf8b1344a8b60a534cd9dcbae72f32ebd073030a8ff5b9f02d95e800c",
+      "bytes": 1482
+    },
+    "artifacts/visual_sft_v1/results/metrics.json": {
+      "sha256": "737e95ac5bc516e581e6ae1ce536b3bbb30f2c6f07ab3f34f294fcd55004c159",
+      "bytes": 643593
+    },
+    "artifacts/visual_sft_v1/results/report.md": {
+      "sha256": "6d17746cea3126327a934c006c6960db29f4401080c9981a0b61339a459fa64c",
+      "bytes": 4493
+    },
+    "artifacts/visual_sft_v1/results/review.html": {
+      "sha256": "18a66a346cd19879bf01d65d3b80108c3c6419b6083b171945d3b3fe33997cc6",
+      "bytes": 2553147
+    },
+    "artifacts/visual_sft_v1/results/run_index.json": {
+      "sha256": "1754410977937ea6cdd3d60af79acf2e72aee59f5367eaf5626d4e8ec267ac0a",
+      "bytes": 114327
+    },
+    "artifacts/visual_sft_v1/results/source_manifest.json": {
+      "sha256": "644542e54710718a30b504f620f16f880e5c89ca6cb47402c78a2f9a4cf07cce",
+      "bytes": 463
+    },
+    "artifacts/visual_sft_v1/results/verification.json": {
+      "sha256": "545c5a5ae6714ea01a5fb913fe7774665765044d87f7e5a79b7234d9d9b22148",
+      "bytes": 393
+    },
+    "artifacts/visual_sft_v1/smoke/config.json": {
+      "sha256": "d7477ee0afd20797a95dc1bff0140ebd92935ee9e8084b4a0a89b66806e2a3a5",
+      "bytes": 274298
+    },
+    "artifacts/visual_sft_v1/smoke/initialization.json": {
+      "sha256": "0c733371603659ceda66bf7dc3169b08f422184b885880b91fce35c3dafdccd7",
+      "bytes": 14421
+    },
+    "artifacts/visual_sft_v1/smoke/steps.jsonl": {
+      "sha256": "df0a254892bb4915a9c94e5f5f3568cab0b75acd0be3bb65032aeef367843546",
+      "bytes": 4249
+    },
+    "artifacts/visual_sft_v1/smoke/training.json": {
+      "sha256": "293e0f5d9d09f61bf04d547516613f8a35ad8f698ff0181c851f77d6fb5a6135",
+      "bytes": 1492
+    },
+    "artifacts/visual_sft_v1/smoke/verification.json": {
+      "sha256": "f8e6b1c4fa4e5fbe8782bf900202d62b028212d06339ed294d5ce5944d9824ba",
+      "bytes": 186
+    },
+    "artifacts/visual_sft_v1/source_review_20261023.json": {
+      "sha256": "13f8a310e9a6fc3c454e12734d610750bd288cf03a5410fd5b2aa3c93e6f946e",
+      "bytes": 78005
+    },
+    "artifacts/visual_sft_v1/stage_status.json": {
+      "sha256": "2dbc5c8ed9f5a764c21fcf5afa595e6548b61eef99989143192efe6a4b8cae60",
+      "bytes": 2909
+    },
+    "artifacts/visual_sft_v1/tests_delivery.log": {
+      "sha256": "f761cc95d4310b118b78dd76f8caab7a22aac4fa03e7344629dfb90b8a87dd6c",
+      "bytes": 21791
+    },
+    "artifacts/visual_sft_v1/training_costs.json": {
+      "sha256": "7bb19e65a61538d48eee19463e0d228b68953a4cef0f68416f0dc0e1e20a3e99",
+      "bytes": 10142
+    },
+    "artifacts/visual_sft_v1/verification_before_final.json": {
+      "sha256": "05562d67c0066396588d8ad301c4f932ee8a81ede5d81fc1867d57bbdcea0611",
+      "bytes": 561
+    },
+    "artifacts/visual_sft_v1/verification_rewrite_guard.json": {
+      "sha256": "df08a9ed70782c1ad30810534447a8c326f6e0e93ba9996b83938b7425debfe6",
+      "bytes": 1247
+    },
+    "artifacts/visual_sft_v1/worker_0.json": {
+      "sha256": "8119d39e54fb8262f3c417cfd6cade6d0bf33f6b3f093b4b2c9e872635c30c09",
+      "bytes": 1261
+    },
+    "artifacts/visual_sft_v1/worker_1.json": {
+      "sha256": "d236def5bb79e5adbf84cbe6c03eec838a77bf31cb4f7b352b4f97417cb96c61",
+      "bytes": 1282
+    }
+  },
+  "documents": {
+    "docs/progress.md": "75e9fa9b0743603d977710bb2590d0a8ec04a8b330f2c037502d0c271002e446",
+    "docs/implementation_plan.md": "e41e438e3a52c108b1cfddef0538672a8974267cc7afb0412161347a06d96f74",
+    "docs/file_index.md": "c86bd7615a8f67ae5c5553073ed0cd7ae2b611a835871948b97c95e8d5375530",
+    "docs/visual_sft_v1_report.md": "97825a9de396e36c4b7b8b0461f2927b45e8bd44ae6627d5ad0ded8703e5c9b4"
+  },
+  "evidence_verified": false
+}

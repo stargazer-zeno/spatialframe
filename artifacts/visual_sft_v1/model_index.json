@@ -1,0 +1,111 @@
+{
+  "base_model": "/root/nas/model/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "models": {
+    "V320": {
+      "adapter": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V320/training/adapter",
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "223bb5e168043a5900db2b778ed05de6aeeb13d5016a2336c3f6bd26084851ea",
+        "adapter/adapter_model.safetensors": "a53548f03829300dbf7d80f3190df2dd654209855b79d73fdc2a9294d06061e0",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "final_trainable_sha256": "410cfc150900e3f9f9510395f7209cd90e573b28ba995f1c2e696c69b3d13102",
+      "micro_steps": 1280,
+      "optimizer_steps": 160,
+      "storage": "Transfer-required NAS; weights not uploaded to ordinary Git"
+    },
+    "V320-Repeat": {
+      "adapter": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V320-Repeat/training/adapter",
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "284172fa24749abaeefd06e4d406111caf58885a1290aa5c4e3186470ca8d12d",
+        "adapter/adapter_model.safetensors": "0583cd7cec1ccbdd2d78acfe6376cc3100df243f2e63319d486c2a9f4c5dc380",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "final_trainable_sha256": "42a9931c8043f2e87a4c90170657cb43725437f61d0a0fab9e5d27c4372efdd8",
+      "micro_steps": 2560,
+      "optimizer_steps": 320,
+      "storage": "Transfer-required NAS; weights not uploaded to ordinary Git"
+    },
+    "V640": {
+      "adapter": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+        "adapter/adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "final_trainable_sha256": "77047d01161b3472ad0a05acc46c4411d875398695000458281f3559ddfe6e0e",
+      "micro_steps": 2560,
+      "optimizer_steps": 320,
+      "storage": "Transfer-required NAS; weights not uploaded to ordinary Git"
+    },
+    "R640": {
+      "adapter": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/R640/training/adapter",
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "da5eb5a24c9fef96bd47825fd78df3e49d788738e54e3652b5f6abddf035d4a1",
+        "adapter/adapter_model.safetensors": "27fa3eddee72c075553da85f40fe0d3b264d77d0c0a7ca27861fcbee1150a16d",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "final_trainable_sha256": "5439b5bcb9c8ea6410063b8b88081a902ebb112e90e90b00ff81f9ac46c965dd",
+      "micro_steps": 2560,
+      "optimizer_steps": 320,
+      "storage": "Transfer-required NAS; weights not uploaded to ordinary Git"
+    },
+    "T640": {
+      "adapter": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/T640/training/adapter",
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "ca9778469d45ed0fd4c2a2840615197554d02b274f78e6240276cadc712f6bd8",
+        "adapter/adapter_model.safetensors": "92f2b2f7f3b39cd09500fe5363f8ede7b606c6ecb580330543de791776a58c2a",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "final_trainable_sha256": "f2c8718e4252e32924998fe7095fab892aaa13b27cc6c5175797a2a2b4a1392d",
+      "micro_steps": 2560,
+      "optimizer_steps": 320,
+      "storage": "Transfer-required NAS; weights not uploaded to ordinary Git"
+    },
+    "D640": {
+      "adapter": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/D640/training/adapter",
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "250c1b470095d04c8bb00d62a1bfaa3df71c2d0324d7cf40e0d3b2f1abd426a0",
+        "adapter/adapter_model.safetensors": "71d4b2ed2ac29a553b844e5645c7748668267ae1710d4018a15f66071f2ef29c",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "final_trainable_sha256": "fb82bce5957d5d5128bcec47fb27d8cc2d2efea4a9339d3de11669f76795a97c",
+      "micro_steps": 2560,
+      "optimizer_steps": 320,
+      "storage": "Transfer-required NAS; weights not uploaded to ordinary Git"
+    }
+  },
+  "run": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1",
+  "preserve_original_source_snapshots": true,
+  "evidence_verified": false
+}

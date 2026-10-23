@@ -424,7 +424,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/check_visual_sft_delivery.py`：活动最终验收CLI，`--resource-root PARENT [--preflight]`；六组/19单元/9310raw及报告测试全部完成后，复用训练/评价复算核验真实权重、初始化、更新和整数成绩，逐run核对实际source_snapshot/SHA及公共核心模块一致性，保留Git字段而不将resource-root提交冒称执行来源，浏览器核验490题与全部实际图片/筛选/原始输出，生成acceptance.json/png。preflight只检查环境，不生成通过验收记录；verify复算生成器可能同内容重写原verification.json，验收时另核对前后SHA。
 - `tests/test_visual_sft_delivery.py`：验收终态拒绝、六组完整性、快照SHA匹配/篡改/缺失及真实unittest日志解析测试；覆盖OK后缓冲stdout，不运行模型或产生真实验收记录。
 
-- `artifacts/visual_sft_v1/completed/`：已完成组的紧凑Git备份；从launch.output各组完整run逐字复制训练config/init/steps/examples/summary/verify及评价config/status/raw，manifest绑定原始路径与SHA。已备份R640/V640/T640/D640/V320，各自分母/校验见manifest；权重/完整source_snapshot仍在NAS，阶段整体尚待验收。
+- `artifacts/visual_sft_v1/completed/`：已完成组的紧凑Git备份；从launch.output各组完整run逐字复制训练config/init/steps/examples/summary/verify及评价config/status/raw，manifest绑定原始路径与SHA。六组全部已备份，各自分母/校验见manifest；生成时pending字段保留历史快照，当前整体已通过父acceptance验收。权重/完整source_snapshot仍在NAS。
 
 - `artifacts/visual_sft_v1/progress_review_20261023.json`：本轮只读CPU核查生成的时间戳快照；输入为stage状态及V640/R640/T640完成组的manifest/紧凑备份/原始run，输出三组27项哈希、5880raw分母/解析/预算及训练身份一致性记录。不是准确率报告或最终验收；实时状态以progress链接的run为准。
 
@@ -433,3 +433,16 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/summarize_visual_view_density.py`：活动CPU报告CLI，`--views JSONL --output NEW_DIR [--plot]`；从实际point_positions/edges/fallback按split与execution_key去重，失败计0点，输出源图级V2/V3点数和V4边数分布、均值、输入/生成器SHA及可选独立SVG/PNG。绘图可使用进程局部缓存依赖，不修改训练环境，不读取答案或运行模型。
 - `tests/test_visual_view_density.py`：活动CPU元数据测试；合成配对记录检查执行去重、失败保留0点/边及冲突拒绝，不进行绘图或推理。
 - `artifacts/visual_sft_v1/rendered_geometry/`：上述CLI生成的885源执行/1770题实际可见点边统计counts.json、分划分SVG/PNG图及manifest；原输入为已接收revision的all_question_views，283失败保留0点，V4点位与V3相同。图不是定位正确率或新证据；原工具available点统计不能替代本统计。绘图使用`/root/.cache/spatialframe-report-plot-deps`隔离依赖（matplotlib3.10.9/numpy2.2.6），只在生成图的子进程PYTHONPATH使用；模型/训练共享环境未安装或升级。
+
+- `docs/visual_sft_v1_report.md`：活动中文主干报告；输入六组真实raw/训练成本/统一指标与独立验收，输出19单元整数成绩、主配对区间、左右/失败/成本解释、候选动作及下一Agent顺序；无新模型运行。
+- `artifacts/visual_sft_v1/results/`：可随Git交接的紧凑完整指标/run索引/原报告/verification及重定位逐题HTML；原metrics等逐字复制自launch.output/results，HTML由visual_sft_report.write_page用同490题/9310raw重建相对图片链接。source_manifest保存原生成清单，当前manifest绑定重定位输出；无改分或推理。
+- `artifacts/visual_sft_v1/index.html`：活动只读统一入口；父交接根据验收后的指标/报告生成主结果导航、开发边界和实际点数图，链接短路径逐题页、指标、验收、模型索引和紧凑raw；沿用127.0.0.1:8776服务。
+- `artifacts/visual_sft_v1/model_index.json`：父交接从六training.json汇总base revision与全部adapter路径/完整SHA及更新身份；NAS权重需迁移、不上传普通Git，不是重新下载或生成权重。
+- `artifacts/visual_sft_v1/training_costs.json`、`stage_status.json`、`worker_0.json`、`worker_1.json`、`report.log`、`tests_delivery.log`：从完整run逐字复制的终态/成本/226测试紧凑证据。controller终态pending_acceptance是父验收前的真实快照，最终以acceptance/delivery为准，不回写历史状态。
+- `artifacts/visual_sft_v1/acceptance.json/png`：check_visual_sft_delivery对已完成六组/19单元的真实最终验收，包含实际权重/源快照/整数指标/完整测试/490卡片与1715图筛选raw检查及截图；标签来源evidence_verified=false保留。
+- `artifacts/visual_sft_v1/verification_before_final.json`、`verification_rewrite_guard.json`：父验收包装器在复用verify前后记录六verification.json SHA并与紧凑原始manifest一致性核对，证明同内容重写未改变字节；不是模型重新运行。
+- `artifacts/visual_sft_v1/environment_process_audit.json`：父只读核查12份Python/依赖/基础模型元数据一致、所属主机训练/评价/报告/测试/worker/controller退出及tmux自然结束；不重哈希未变的基础模型或干预他人进程。
+- `artifacts/visual_sft_v1/independent_integer_review.json`：独立子agent严格raw复算后返回19×3划分整数表，父与正式metrics逐项对照57单元；记录方法与metrics SHA，不以缓存答案替代独立解析。
+- `artifacts/visual_sft_v1/portable_browser.json`、`portable_review.png`、`index_check.png`：重定位结果页与新统一入口的真实浏览器核验；输入同原始已验收raw/图片，验证490卡片/1715图/筛选raw及入口8链接与点数图，区别于原路径acceptance截图。
+
+- `artifacts/visual_sft_v1/delivery.json`：父交接的逐项完成审计与紧凑文件/文档SHA索引；输入真实数据接收、六组训练/19单元评价、226测试、原/重定位浏览器和来源/进程验收，记录已通过项、可选未运行项、下一阶段未启动、NAS/Git资源分层和回环服务。排除自身哈希；最终Git正常推送与远程SHA在交付消息核实，不制造自引用提交。
