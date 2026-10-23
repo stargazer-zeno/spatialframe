@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "audit_source": "Independent CPU subagent; raw reparsed and dataset rebuilt in memory; no dev predictions read",
+  "checked_utc": "2026-10-23T13:55:45.723473+00:00",
+  "teacher_records": 2560,
+  "train_questions": 1280,
+  "source_images": 640,
+  "counts": {
+    "both_correct": 672,
+    "tool_only_correct": 241,
+    "direct_only_correct": 243,
+    "both_wrong": 124,
+    "unavailable": 386,
+    "c0_format_failure": 109,
+    "fixed_format_failure": 0
+  },
+  "Nc": 162,
+  "Nd": 1118,
+  "positive_action_c0_format_failures": 65,
+  "positive_action_valid_wrong_answers": 97,
+  "raw_call_weight": 4,
+  "call_weight": 2.8992072480181204,
+  "direct_weight": 0.7248018120045301,
+  "tool_answer_weight": 1,
+  "checks": [
+    "Actual V640 file and loaded parameter identity",
+    "No train/evaluation question/pair/source/image overlap",
+    "640 source image and tool-cache SHA verified",
+    "1280 FIXED replay records have0 current backend calls",
+    "2560 rounds independently rebuilt from accepted labels",
+    "Canonical masked B history and original-image A history",
+    "Exact seeded order and weights match"
+  ],
+  "teacher_sha256": "06577824279495ae78627f0e717dcdbe6bd15a764e58747a2811a76d03f3d92d",
+  "examples_sha256": "f6d7cebdae60c1fec0b9ae3b8313917f6d24f00beb2898de1a38194a1cf1aab6",
+  "evidence_verified": false
+}

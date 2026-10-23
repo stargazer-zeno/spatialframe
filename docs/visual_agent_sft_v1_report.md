@@ -34,6 +34,14 @@ C0仅多一句“本次固定直接回答，禁止调用工具”，使用相同
 
 正式训练固定一轮、micro_batch1、累积8、320名义optimizer更新、LR5e-5、warmup8后线性衰减、weight_decay0.01、clip1.0；AdamW其余参数继承V640。沿用历史schedule最后一步LR0，因此预期319次非零LR更新，必须以实际steps核验。使用BF16、冻结视觉编码器、gradient checkpointing；只取最终checkpoint。正式训练重新加载原V640，不使用smoke权重。
 
+### 已完成的教师与训练smoke
+
+完整2560条教师回答已结束并通过独立CPU复算。四格为：两者正确672、仅工具正确241、仅直答正确243、两者错误124。不可用386；C0格式失败109、FIXED格式失败0。正调用162/1280（12.65625%），直答1118；调用原始权重4，归一后调用2.899207248、直答0.724801812，B=1。
+
+162个正调用标签中，65来自C0格式错误，97来自合法但错误的侧别答案。因此不能把全部正标签解释为视觉定位纠错机会；这也反映新接口的格式适配。仍严格按预登记规则计错和构造动作，不修补原输出、不改提示或重训。独立从接受标签重建全部2560回合、权重与seed顺序，与实际数据逐字段一致，见cpu_teacher_audit.json。
+
+真实训练smoke完成8微批/1次非零LR更新，15.8716秒，峰值11434833920字节，LoRA参数L1变化22.6413；实际初始参数hash与V640 final一致，保存tensor与内存最终tensor独立核验一致。临时smoke adapter只用于重载验证，不作正式初始化。
+
 ## 真实运行与成本口径
 
 完整依赖队列在tmux `spatialframe-visual-agent-v1-20261023` 中，由持久controller推进，不依赖SSH客户端。主机pengxingchen-91，run `20261023T130735Z_pengxingchen-91_visual_agent_sft_v1`，GPU0 UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2`；启动前确认空闲，每个GPU子进程加载前再次核查。controller/子进程PID、命令、日志和状态见[launch](../artifacts/visual_agent_sft_v1/launch.json)。无无限等待或科学实验自动重试。

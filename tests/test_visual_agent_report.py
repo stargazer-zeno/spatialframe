@@ -4,9 +4,11 @@ Run through unittest discovery. Synthetic records exercise invalid JSON, budget
 violations, uncalled failures and complete paired counts without GPU inference.
 """
 import copy
+import tempfile
+from pathlib import Path
 import unittest
 from mirrorframe.visual_agent_dialogue import evaluate_one
-from mirrorframe.visual_agent_report import strict,reparse,metrics
+from mirrorframe.visual_agent_report import strict,reparse,metrics,copy_preserved
 
 
 class Policy:
@@ -23,6 +25,16 @@ def record(qid,text):
 
 
 class AgentReportTests(unittest.TestCase):
+    def test_compact_raw_is_immutable(self):
+        with tempfile.TemporaryDirectory() as temp:
+            source=Path(temp)/'source';dest=Path(temp)/'copy'
+            source.write_text('actual raw')
+            first=copy_preserved(source,dest)
+            self.assertEqual(copy_preserved(source,dest),first)
+            source.write_text('changed raw')
+            with self.assertRaises(ValueError):copy_preserved(source,dest)
+            self.assertEqual(dest.read_text(),'actual raw')
+
     def test_independent_schema(self):
         for value in ('[]','[["action","locate"]]','{"action":"locate","action":"locate"}',
                       '{"action":"answer","semantic_answer":"left","gold":1}'):

@@ -20,6 +20,17 @@ from .paired_report import transitions
 from .overlay_report import pair_transition
 
 
+def copy_preserved(source,dest):
+    """Copy compact evidence once, or verify an existing byte-identical backup."""
+    source,dest=Path(source),Path(dest);digest=sha256(source)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    if dest.exists():
+        if sha256(dest)!=digest:raise ValueError('refuse to overwrite compact raw: '+str(dest))
+    else:shutil.copyfile(source,dest)
+    if sha256(dest)!=digest:raise ValueError('copy verification failed')
+    return dict(source=str(source),sha256=digest)
+
+
 def strict(text):
     """Independent object parser, with duplicates/arrays/additional keys rejected."""
     class Pairs(list):pass
@@ -176,13 +187,17 @@ def report(run):
         'teacher':['raw.jsonl','config.json','status.json'],
         'dataset':['examples.jsonl','opportunities.json'],
         'training':['training.json','steps.jsonl','initialization.json','verification.json','config.json','status.json'],
-        'training_smoke':['training.json','steps.jsonl','initialization.json','verification.json','config.json'],
+        'training_smoke':['training.json','steps.jsonl','examples.jsonl','initialization.json','verification.json','config.json','status.json'],
         **{n:['raw.jsonl','config.json','status.json'] for n in ('smoke','smoke_reload','live_Agent','evaluation_V640','evaluation_Agent')}
     }.items():
-        dest=ART/'completed'/folder;dest.mkdir(parents=True,exist_ok=False)
+        dest=ART/'completed'/folder;dest.mkdir(parents=True,exist_ok=True)
         for name in names:
-            source=run/folder/name;shutil.copyfile(source,dest/name)
-            copied[str((dest/name).relative_to(ART))]=dict(source=str(source),sha256=sha256(source))
+            source=run/folder/name
+            copied[str((dest/name).relative_to(ART))]=copy_preserved(source,dest/name)
+    for folder in ('smoke','smoke_reload','live_Agent'):
+        for source in (run/folder).glob('actual_tool_*/raw.json'):
+            relative=source.relative_to(run/folder);dest=ART/'completed'/folder/relative
+            copied[str(dest.relative_to(ART))]=copy_preserved(source,dest)
     write_json(ART/'compact_manifest.json',dict(files=copied,full_run=str(run),evidence_verified=False))
     write_page(out,gold,cells)
     lines=['# V640 起点的 V3 选择性视觉工具 SFT Agent','',

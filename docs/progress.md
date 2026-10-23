@@ -2,14 +2,14 @@
 
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-23。
 
-## 当前阶段：V640→V3选择性Agent（2026-10-23，真实smoke完成，教师运行中）
+## 当前阶段：V640→V3选择性Agent（2026-10-23，教师与smoke通过，正式SFT运行中）
 
 用户附件授权本轮完整教师、一次SFT及六组2940正式评价；不启动RL。独立checkout `/root/nas/spatialframe_tasks/visual-agent-sft-v1`，分支 `research/visual-agent-sft-v1-20261023`，来源基点 `0634ae0d3598043e3e6149e0ad66369f8e6d41c2`。原仓库及资源checkout只读。主机pengxingchen-91，同CIFS `//172.20.137.85/pengxingchen`；上一阶段明确已结束，目标目录原先不存在。
 
 - 已冻结 `artifacts/visual_agent_sft_v1/protocol.json`：1280训练题、106/200/184评价题，V640 final实际SHA，真实缓存内容寻址；仅一次V3，无结构化状态监督。
 - 新入口 `python -m mirrorframe.visual_agent_run`，持久调度 `scripts/run_visual_agent_stage.py`；PYTHONPATH指向本checkout/src，复用Conda spatialframe，未修改共享环境。
-- 11项相关CPU测试通过，含真实processor两图及历史assistant mask。独立CPU审计的5项具体问题已修正；真实后端smoke完成12/12（成功/自然失败各2条强制调用；自主调用0，格式失败0）。教师正在生成2560条C0/FIXED反事实回答；正式训练与评价尚未完成。
-- 已启动run `20261023T130735Z_pengxingchen-91_visual_agent_sft_v1`，tmux `spatialframe-visual-agent-v1-20261023`，controller PID1177639，当前teacher PID1178191；运行源码基点ed73eee、精确模块SHA见各source_snapshot，GPU0 UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2`。这些PID仅作定位，续接须检查实际命令。完整身份和日志由 `artifacts/visual_agent_sft_v1/launch.json` 与所指run/status.json记录。推理不支持续跑，失败保留部分产物，不自动重试。下一步为真实smoke→train教师→2560监督回合→训练smoke/重载→正式SFT→两checkpoint×三模式→真实按需检查→报告/测试/独立核验。
+- 11项相关CPU测试通过，含真实processor两图及历史assistant mask。独立CPU审计的5项具体问题已修正；真实后端smoke完成12/12（成功/自然失败各2条强制调用；自主调用0，格式失败0）。教师2560/2560已完成；独立CPU审计确认四格672/241/243/124、Nc162/Nd1118，其中65正动作来自C0格式错误。2560监督回合/接受标签/固定权重/种子顺序全部独立重建一致。训练smoke8微步/1次更新及真实重载均通过；正式SFT已从原V640重新加载，评价尚未开始。
+- 已启动run `20261023T130735Z_pengxingchen-91_visual_agent_sft_v1`，tmux `spatialframe-visual-agent-v1-20261023`，controller PID1177639，当前formal training PID1190360（teacher1178191已退出）；运行源码基点ed73eee、精确模块SHA见各source_snapshot，GPU0 UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2`。这些PID仅作定位，续接须检查实际命令。完整身份和日志由 `artifacts/visual_agent_sft_v1/launch.json` 与所指run/status.json记录。推理不支持续跑，失败保留部分产物，不自动重试。下一步为真实smoke→train教师→2560监督回合→训练smoke/重载→正式SFT→两checkpoint×三模式→真实按需检查→报告/测试/独立核验。
 - 当前初始化权重与全部自动观察均可从资源checkout访问；权重/full runs留NAS，紧凑记录和报告随Git。本轮完成后停止，下一轮RL/追加SFT须先检查本轮结果。
 
 ## 六组视觉辅助SFT主干已完成并通过验收（2026-10-23）
