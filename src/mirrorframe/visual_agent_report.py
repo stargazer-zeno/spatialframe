@@ -81,6 +81,11 @@ def audit_run(path,p,items):
                         if k!='dispatch_seconds' and tool[k]!=actual[k]:raise ValueError('tool cache identity')
                 else:
                     if sha256(tool['actual_record'])!=tool['actual_sha256']:raise ValueError('actual tool changed')
+                    live=json.loads(Path(tool['actual_record']).read_text());t=live['tool'];v=live['view']
+                    if live['image_sha256']!=item['image_sha256'] or live['question']!=item['question']:raise ValueError('live input identity')
+                    status='ok' if t['status']=='ok' and not v.get('fallback',True) else 'unavailable'
+                    if tool['status']!=status or tool['current_backend_calls']!=len(t['calls']) or tool['current_backend_seconds']!=t['elapsed_seconds'] or tool['cache_hits']!=0:raise ValueError('live accounting mismatch')
+                    if status=='ok' and (tool['view_path']!=v['image'] or tool['view_sha256']!=sha256(v['image']) or v['image_sha256']!=tool['view_sha256']):raise ValueError('live V3 pixels changed')
                 if r['turns'][-1]['history']!=tool_history(item['image'],item['question'],tool):raise ValueError('tool history mismatch')
     return cfg,raw
 
@@ -109,6 +114,11 @@ def metrics(gold,records):
         historical_backend_seconds=sum(t['historical_backend_seconds'] for t in tt),
         replay_dispatch_seconds=sum(t['dispatch_seconds'] for t in tt),
         called_correct=sum(index[r['question_id']]['semantic_answer']==r['semantic_answer'] for r in gold if index[r['question_id']]['tool']))
+    unique_history={t['execution_key']:t for t in tt if t['execution_mode']=='cache_replay'}
+    m['tools'].update(unique_historical_executions=len(unique_history),
+        unique_historical_backend_calls=sum(t['historical_backend_calls'] for t in unique_history.values()),
+        unique_historical_backend_seconds=sum(t['historical_backend_seconds'] for t in unique_history.values()),
+        historical_cost_note='historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset')
     return m,details
 
 
@@ -131,8 +141,16 @@ def report(run):
     if configs['Agent']['loaded_lora_sha256']!=training['final_trainable_sha256']:raise ValueError('wrong Agent checkpoint')
     from .visual_agent_training import verify
     training_audit=verify(run/'training')
+    live_summary={}
     for name in ('smoke','smoke_reload','live_Agent'):
-        audit_run(run/name,p,[r for r in all_items if r['question_id'] in p['smoke_ids']])
+        live_cfg,rr=audit_run(run/name,p,[r for r in all_items if r['question_id'] in p['smoke_ids']])
+        live_summary[name]=dict(adapter=live_cfg['adapter'],scope='fixed train integration check; smoke_reload uses disposable adapter',modes={})
+        for mode in ('C0','FIXED','DYNAMIC'):
+            subset=[r for r in rr if r['mode']==mode];tt=[r['tool'] for r in subset if r['tool']]
+            live_summary[name]['modes'][mode]=dict(questions=len(subset),requests=len(tt),
+                autonomous_calls=len(tt) if mode=='DYNAMIC' else 0,forced_calls=len(tt) if mode=='FIXED' else 0,
+                current_backend_calls=sum(t['current_backend_calls'] for t in tt),current_backend_seconds=sum(t['current_backend_seconds'] for t in tt),
+                cache_hits=sum(t['cache_hits'] for t in tt),status=dict(Counter(t['status'] for t in tt)))
     partitions={s:[r for r in gold if r['split']==s] for s in ('calibration','old_dev','new_eval')}
     for name,reserve in [('old_dev_original80',False),('old_dev_added20',True)]:
         partitions[name]=[r for r in gold if r['split']=='old_dev' and ('reserve_pairs.jsonl' in labels[r['question_id']]['label_origin'])==reserve]
@@ -147,6 +165,7 @@ def report(run):
             comparisons[split][a+'__'+b]=dict(**transitions(subset,details[a],details[b]),pairs=pair_transition(subset,details[a],details[b]))
     out=ART/'results';out.mkdir(parents=True,exist_ok=False)
     write_json(out/'metrics.json',dict(cells=results,comparisons=comparisons,bootstrap=dict(unit='source_group',repetitions=2000,seed=20260920),evidence_verified=False))
+    write_json(out/'live_summary.json',live_summary)
     write_json(out/'verification.json',dict(status='passed',answers=2940,cells=6,questions=490,training=training_audit,source_snapshots=True,strict_raw_reparse=True))
     write_json(ART/'model_index.json',dict(base_model=p['model'],base_revision=p['model_download']['resolved_revision'],
         initial=p['initial_adapter'],Agent=checkpoint_identity(run/'training/adapter'),training=training,
