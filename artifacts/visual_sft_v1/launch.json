@@ -1,0 +1,42 @@
+{
+  "version": "visual_sft_stage_v1",
+  "python": "/opt/conda/envs/spatialframe/bin/python",
+  "resource_root": "/root/nas/spatialframe_tasks/visual-assistance-prep",
+  "questions": "/root/nas/spatialframe_tasks/visual-assistance-prep/data/annotations/visual_questions_v2/revisions/user_confirmed_20261023",
+  "views": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/revisions/user_confirmed_20261023/all_question_views.jsonl",
+  "dataset": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/revisions/user_confirmed_20261023/training",
+  "protocol": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/revisions/user_confirmed_20261023/training/protocol.json",
+  "smoke_verification": "/root/nas/spatialframe_tasks/visual-sft-runner/artifacts/runs/20261023T050811Z_pengxingchen-91_visual_sft_V320_smoke_gpu1/verification.json",
+  "output": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1",
+  "tmux_session": "spatialframe-visual-sft-20261023",
+  "workers": [
+    {
+      "checkout": "/root/nas/spatialframe_tasks/visual-assistance-prep",
+      "gpu": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "groups": [
+        "V640",
+        "D640",
+        "V320"
+      ]
+    },
+    {
+      "checkout": "/root/nas/spatialframe_tasks/visual-sft-runner",
+      "gpu": "GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898",
+      "groups": [
+        "R640",
+        "T640",
+        "V320-Repeat"
+      ]
+    }
+  ],
+  "formal_training_status": "authorized_accepted_data",
+  "target_micro_steps": 14080,
+  "target_optimizer_steps": 1760,
+  "target_answers": 9310,
+  "evidence_verified": false,
+  "launcher_sha256": "f99afe109a6939f15dda4426328cb60a15d87161aea018082251176bd983c283",
+  "source_commits": {
+    "/root/nas/spatialframe_tasks/visual-assistance-prep": "59a6d95db7da3ac25ab256cbfc1d76bc02379a42",
+    "/root/nas/spatialframe_tasks/visual-sft-runner": "18a55ede7102b66f87deae5548efa1ae664f3fd7"
+  }
+}

@@ -7,7 +7,11 @@
 - 用户本轮明确确认“人工已经核查完毕，数据确认无误”，授权接收新增数据、继续六组训练和统一评价、使用空闲GPU及子agent/tmux，阶段完毕后验收。该新授权替代历史“停止等待人审/不启动训练”的当前状态；历史记录保留。
 - 接收依据为用户批量确认原文，保存在`data/annotations/visual_questions_v2/revisions/user_confirmed_20261023/user_confirmation.json`。没有收到逐图回执，不补造逐图检查人/时刻；individual human_review保持null，批次接收依据与逐项审查状态分开。evidence_verified=false及开发实验边界保留。
 - 正式已接收训练640源图、新内部评价92源图（上50/下42）；旧53校准、100dev不变。问题/标签/自动观察未变，仅新增接收版本和对应accepted映射。六组14080序列、1760名义更新、19单元9310正式回答分母不变。
-- 独立子agent visual_sft_runner / visual_sft_eval在各自worktree实现训练和评价薄入口；主checkout仅root写入数据/公共文档。先做实际训练smoke检查权重更新，正式组重新独立base初始化；随后在tmux运行训练与评价。当前尚未宣称实验完成，进程/运行身份在启动后追加。
+- 子agent训练/评价入口已交付并集成；新增5项训练、4项评价及1项调度测试通过。独立第三agent全量审计14080任务、标签/问题/图像/顺序和接收依据通过。140processor mask/56meta目标检查完成。完整unittest安排在本阶段全部实验与报告结束后自动运行，再验收，不将启动当完成。
+- 真实GPU1 smoke完成8微批/1非零LR更新，16.2057秒、峰值10.33GB、参数L1变化29.8781；保存权重独立重算通过。smoke输出在runner checkout `artifacts/runs/20261023T050811Z_pengxingchen-91_visual_sft_V320_smoke_gpu1`，紧凑证据在`artifacts/visual_sft_v1/smoke`。首次GPU0被他人占用而安全拒绝，失败记录保留，未动他人进程。正式训练不使用smoke adapter。
+- 正式计算已在tmux `spatialframe-visual-sft-20261023`启动，主机pengxingchen-91；controller PID1142077，workers1142082/1142083，初始训练V640 PID1142085、R640 PID1142084已核实存活。GPU1 UUID GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95（prep checkout：V640/D640/V320）；GPU2 UUID GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898（runner checkout：R640/T640/V320-Repeat）。每组独立输出，先训练再对应评价；失败保留并继续其他独立组，全部完成才生成全19单元报告和完整测试。
+- 唯一当前运行入口`artifacts/visual_sft_v1/launch.json`；NAS输出`/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1`。controller.log、stage_status.json、worker_0/1.json及每组training/evaluation/raw为权威状态。tmux与Python不依赖本地SSH，勿重复启动；续接先核实真实进程和各状态，不凭旧PID终止。当前仍为运行中，目标14080微步/1760名义更新/9310回答尚未宣称完成。
+- 训练/评价模块与测试分别由子agent提交6db2c46/0afe2d2，主任务集成代码源59a6d95、runner源18a55ed；每次计算保存实际source_snapshot，launcher SHA与资源/输入路径绑定launch.json。原checkout只读，旧review_service.log未跟踪保留。后续验收需核对六最终adapter、实际更新、完整raw/分母/成本/图页和最终全套测试；阶段完成前不启动Agent/RL下一轮。
 
 ## 最新复核与下一阶段（2026-10-21）
 

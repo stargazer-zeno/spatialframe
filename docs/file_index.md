@@ -410,3 +410,13 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/accept_visual_batch_confirmation.py`：活动数据接收CLI；保留用户2026-10-23批量确认原文，将冻结412待接收源图导出追加接收版本和同身份观察映射，不生成逐图人审回执、不执行工具。
 - `data/annotations/visual_questions_v2/revisions/user_confirmed_20261023/`：上述CLI生成的实际接收版本；manifest、批量用户确认、问题/监督/审核/来源与组状态，问题标签不变，逐项human_review未枚举，evidence_verified=false。
 - `artifacts/visual_questions_v2/revisions/user_confirmed_20261023/`：接收CLI与visual_training_prep生成；复用885缓存的1770题映射、接收审计及六组正式训练清单/协议/mask检查，新增640正式训练源图目标全部就绪；模型实验输出另存专属run。
+
+- `scripts/run_visual_sft_stage.py`：活动tmux阶段调度CLI，--config JSON；独立checkout/GPU工作进程依次训练和评价指定三组，失败保留并继续独立组，全部完成后核验初始化/更新数、合并训练成本、生成19单元报告并执行完整unittest；不启动RL，最终状态待验收。
+
+- `src/mirrorframe/visual_training.py`：活动六组正式训练/verify CLI；已接收清单与相同base→独立LoRA、原始步骤/token/显存/实际LR、最终adapter、初始化和真实保存权重验证，支持8微批smoke。
+- `tests/test_visual_training.py`：训练暴露/隔离、重复顺序、LR与保存权重复算测试；合成临时数据，无正式模型运行。
+- `src/mirrorframe/visual_sft_eval.py`：活动19单元统一评价CLI；只读正式题/真实工具缓存/最终adapter，输出独立raw/成本/运行身份，不读gold评分。
+- `src/mirrorframe/visual_sft_report.py`：活动全19单元严格复算/配对bootstrap/中文报告和逐题页CLI；原始预测和监督分离读取，全部失败保留主分母，校准选择至多两个动作。
+- `tests/test_visual_sft_eval.py`：评价白名单、严格JSON与全矩阵报告测试；临时合成结果不冒充真实实验。
+- `tests/test_visual_stage_launcher.py`：调度失败隔离测试；模拟子进程证明训练失败跳过对应评价但继续其他组，核查checkout/PYTHONPATH/GPU分配。
+- `artifacts/visual_sft_v1/`：活动紧凑阶段索引；launch.json绑定接收版本、两checkout/GPU、六组/9310回答目标及NAS输出；smoke保存8微批真实更新/权重独立核验，完整权重和raw输出在launch.output与smoke原run。
