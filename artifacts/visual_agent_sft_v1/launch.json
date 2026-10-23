@@ -1,18 +1,51 @@
 {
   "host": "pengxingchen-91",
-  "pid": 1177639,
-  "output": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1",
+  "pid": 1214154,
+  "output": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1",
   "gpu": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
   "command": [
-    "scripts/run_visual_agent_stage.py",
-    "--output",
+    "scripts/continue_visual_agent_evaluation.py",
+    "--parent",
     "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1",
+    "--output",
+    "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152950Z_pengxingchen-91_visual_agent_eval_v1",
     "--gpu",
     "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
   ],
-  "started_utc": "2026-10-23T13:07:45Z",
-  "controller_sha256": "d74b134a804cb4511d07ae78752ce4607dd5c44407220516b0e97d5a123a91bd",
+  "started_utc": "2026-10-23T15:30:16Z",
+  "controller_sha256": "6a2e9d68bc32cc3a751fee316c81c24b747f798800484a4dc3e597c10586fead",
   "protocol_sha256": "20eeb9802771a3d50446e582c60614f5328c53501c3c0054ddb32b3fe2f1ebf0",
+  "tmux_session": "spatialframe-visual-agent-eval-20261023",
+  "completed_dependencies_from": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1",
+  "initial_launch_sha256": "e6744b9b6976d0e26fc2870029b178c654f16f012be6041b0480afbd4cbdd66a",
+  "dependency_paths_sha256": "1532157927d6ad1f8fd741c7ce156f3b6d607e67fc206b7068a1d2e3f253fea0",
+  "preserved_setup_failure": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152444Z_pengxingchen-91_visual_agent_eval_v1",
+  "preserved_zero_answer_failure": {
+    "directory": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/evaluation_V640",
+    "record": {
+      "stage": "evaluation_V640",
+      "pid": 1211629,
+      "command": [
+        "/opt/conda/envs/spatialframe/bin/python",
+        "-m",
+        "mirrorframe.visual_agent_run",
+        "evaluate",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/evaluation_V640",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      ],
+      "log": "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/evaluation_V640.log",
+      "exit_code": 1,
+      "wall_seconds": 0.6423303447663784
+    },
+    "status": {
+      "status": "failed",
+      "completed": 0,
+      "error": "RuntimeError('assigned GPU unavailable; no waiter left running')",
+      "partial_raw_preserved": true
+    }
+  },
   "resume_supported": false,
-  "tmux_session": "spatialframe-visual-agent-v1-20261023"
+  "continuation": "Reuse complete dependencies only; all evaluation cells start fresh; no inference resume, no retraining"
 }

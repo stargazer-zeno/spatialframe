@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "source": "Independent read-only CPU agent, direct safetensors and raw step recomputation; verify() not invoked",
+  "checked_utc": "2026-10-23T15:33:27.763274+00:00",
+  "micro_steps": 2560,
+  "optimizer_steps": 320,
+  "nonzero_lr_updates": 319,
+  "changed_lora_tensors": 112,
+  "total_lora_tensors": 112,
+  "initial_trainable_sha256": "77047d01161b3472ad0a05acc46c4411d875398695000458281f3559ddfe6e0e",
+  "final_trainable_sha256": "e0e3243028b88e8362b45e30e60daf763a95186409273b3bf610fa7e3db21309",
+  "adapter_sha256": "fd5748b326f43fdc4490fd129eee6991e9501659fab25ff9124161087a43dbe3",
+  "parameter_l1_change": 1669.2999205589294,
+  "supervised_tokens": 29910,
+  "prefix_input_tokens": 1078476,
+  "visual_tokens": 610706,
+  "max_input_tokens": 749,
+  "training_seconds": 5168.911394585855,
+  "peak_gpu_bytes": 11535536128,
+  "weighted_loss_over_accumulation": {
+    "call": 8.393849937049074,
+    "direct": 8.19973571733717,
+    "tool_answer": 5.035174396633465
+  },
+  "loss_note": "Scalar weighted loss shares, not gradient causal attribution",
+  "train_only_identity_order_weight_targets_verified": true,
+  "source_snapshots_verified": true,
+  "evidence_verified": false
+}

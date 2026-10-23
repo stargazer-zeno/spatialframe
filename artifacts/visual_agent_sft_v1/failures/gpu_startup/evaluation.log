@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/nas/spatialframe_tasks/visual-agent-sft-v1/src/mirrorframe/visual_agent_run.py", line 149, in <module>
+    if __name__=='__main__':main()
+  File "/root/nas/spatialframe_tasks/visual-agent-sft-v1/src/mirrorframe/visual_agent_run.py", line 146, in main
+    else:infer(args)
+  File "/root/nas/spatialframe_tasks/visual-agent-sft-v1/src/mirrorframe/visual_agent_run.py", line 91, in infer
+    write_json(out/'gpu.json',claim_gpu(args.gpu))
+  File "/root/nas/spatialframe_tasks/visual-agent-sft-v1/src/mirrorframe/visual_training.py", line 129, in claim_gpu
+    raise RuntimeError('assigned GPU unavailable; no waiter left running')
+RuntimeError: assigned GPU unavailable; no waiter left running

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-agent-sft-v1/scripts/continue_visual_agent_evaluation.py", line 109, in <module>
+    a=parser.parse_args();sys.exit(run(a.parent,a.output,a.gpu))
+  File "/root/nas/spatialframe_tasks/visual-agent-sft-v1/scripts/continue_visual_agent_evaluation.py", line 69, in run
+    for name in DEPENDENCIES:(out/name).symlink_to(parent/name,target_is_directory=True)
+  File "/opt/conda/envs/spatialframe/lib/python3.10/pathlib.py", line 1255, in symlink_to
+    self._accessor.symlink(target, self, target_is_directory)
+OSError: [Errno 5] Input/output error: '/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/smoke' -> '/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T152444Z_pengxingchen-91_visual_agent_eval_v1/smoke'
