@@ -446,3 +446,16 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/visual_sft_v1/portable_browser.json`、`portable_review.png`、`index_check.png`：重定位结果页与新统一入口的真实浏览器核验；输入同原始已验收raw/图片，验证490卡片/1715图/筛选raw及入口8链接与点数图，区别于原路径acceptance截图。
 
 - `artifacts/visual_sft_v1/delivery.json`：父交接的逐项完成审计与紧凑文件/文档SHA索引；输入真实数据接收、六组训练/19单元评价、226测试、原/重定位浏览器和来源/进程验收，记录已通过项、可选未运行项、下一阶段未启动、NAS/Git资源分层和回环服务。排除自身哈希；最终Git正常推送与远程SHA在交付消息核实，不制造自引用提交。
+
+## V3选择性Agent v1（active，2026-10-23）
+
+|文件/目录|用途与调用方式|输入→输出|状态|
+|---|---|---|---|
+|src/mirrorframe/visual_agent_dialogue.py|被本轮runner/trainer调用的纯答案对话与单次调度|图像/问题/实际返回→history/strict action/成本|active|
+|src/mirrorframe/visual_agent_data.py|prepare及train-only构造；内容寻址cache|接收版本/V640/真实cache/教师raw→冻结协议/2560回合|active|
+|src/mirrorframe/visual_agent_training.py|controller调用，继续原V640 LoRA|加权回合→steps/adapter/初始化及保存验证|active|
+|src/mirrorframe/visual_agent_run.py|python -m mirrorframe.visual_agent_run；版本化入口|冻结资源→smoke/teacher/六模式raw|active|
+|src/mirrorframe/visual_agent_report.py|report入口严格复算并生成简单逐题页|完整raw/独立标签→metrics/区间/HTML/紧凑记录|active|
+|scripts/run_visual_agent_stage.py|tmux内持久单卡依赖调度|--output/--gpu→子进程日志/status/完整阶段|active|
+|tests/test_visual_agent_v1.py|unittest；接口/失败/权重/mask/隔离|合成策略及真实processor→测试结果|active|
+|artifacts/visual_agent_sft_v1/|本轮生成器visual_agent_*；protocol/launch/manifest定位|冻结协议、inputs、compact raw、指标、adapter索引|generated；紧凑记录Git，权重/full run NAS|

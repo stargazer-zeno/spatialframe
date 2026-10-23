@@ -2,6 +2,16 @@
 
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-23。
 
+## 当前阶段：V640→V3选择性Agent（2026-10-23，准备完成待真实运行）
+
+用户附件授权本轮完整教师、一次SFT及六组2940正式评价；不启动RL。独立checkout `/root/nas/spatialframe_tasks/visual-agent-sft-v1`，分支 `research/visual-agent-sft-v1-20261023`，来源基点 `0634ae0d3598043e3e6149e0ad66369f8e6d41c2`。原仓库及资源checkout只读。主机pengxingchen-91，同CIFS `//172.20.137.85/pengxingchen`；上一阶段明确已结束，目标目录原先不存在。
+
+- 已冻结 `artifacts/visual_agent_sft_v1/protocol.json`：1280训练题、106/200/184评价题，V640 final实际SHA，真实缓存内容寻址；仅一次V3，无结构化状态监督。
+- 新入口 `python -m mirrorframe.visual_agent_run`，持久调度 `scripts/run_visual_agent_stage.py`；PYTHONPATH指向本checkout/src，复用Conda spatialframe，未修改共享环境。
+- 11项相关CPU测试通过，含真实processor两图及历史assistant mask。独立CPU审计的5项具体问题已修正；真实运行尚未完成，不能将准备/启动当验收。
+- 任务run ID、GPU UUID、tmux、PID和日志由 `artifacts/visual_agent_sft_v1/launch.json` 与所指run/status.json记录。推理不支持续跑，失败保留部分产物，不自动重试。下一步为真实smoke→train教师→2560监督回合→训练smoke/重载→正式SFT→两checkpoint×三模式→真实按需检查→报告/测试/独立核验。
+- 当前初始化权重与全部自动观察均可从资源checkout访问；权重/full runs留NAS，紧凑记录和报告随Git。本轮完成后停止，下一轮RL/追加SFT须先检查本轮结果。
+
 ## 六组视觉辅助SFT主干已完成并通过验收（2026-10-23）
 
 - **当前结论：** 六组真实训练、19单元/9310回答、统一报告和独立验收全部完成。[中文报告](visual_sft_v1_report.md)。扩容相对重复训练在新增内部评价有收益，旧dev未同步改善；没有证明视觉训练稳定优于原图训练、纯视觉稳定优于文字或标记越多越好。继续第一阶段，下一项收敛到选择性调用Agent，本轮没有启动Agent/RL。
