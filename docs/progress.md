@@ -4,6 +4,8 @@
 
 ## 六组正式实验已获授权，数据接收完成（2026-10-23，实施中）
 
+- **最新运行状态：** V640与R640两组已完成训练及全部评价；T640正式训练已完成2560微步/320名义更新/319非零LR更新，run内保存权重验证passed、初始化LoRA SHA与V640一致，已自动启动1470条统一评价（Python1153516，实际cmdline核实存活并已输出raw）。D640训练Python1151214继续；V320/Repeat仍排队。controller/tmux保持原运行，六组整体及最终验收尚未完成，所有实时分母/进度仍以launch.output的status/raw为准。
+
 - 用户本轮明确确认“人工已经核查完毕，数据确认无误”，授权接收新增数据、继续六组训练和统一评价、使用空闲GPU及子agent/tmux，阶段完毕后验收。该新授权替代历史“停止等待人审/不启动训练”的当前状态；历史记录保留。
 - 接收依据为用户批量确认原文，保存在`data/annotations/visual_questions_v2/revisions/user_confirmed_20261023/user_confirmation.json`。没有收到逐图回执，不补造逐图检查人/时刻；individual human_review保持null，批次接收依据与逐项审查状态分开。evidence_verified=false及开发实验边界保留。
 - 正式已接收训练640源图、新内部评价92源图（上50/下42）；旧53校准、100dev不变。问题/标签/自动观察未变，仅新增接收版本和对应accepted映射。六组14080序列、1760名义更新、19单元9310正式回答分母不变。
