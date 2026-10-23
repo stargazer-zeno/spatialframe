@@ -23,14 +23,16 @@ from .visual_training_prep import MATRIX
 
 def integer_counts(gold, records):
     """Independently parse exact JSON, protecting against cached answer drift."""
+    class ObjectPairs(list):
+        """Distinguish JSON objects from ordinary JSON arrays during decoding."""
     indexed = unique(records)
     values = defaultdict(list)
     correct = 0
     for row in gold:
         raw = indexed[row['question_id']]['raw']['text']
         try:
-            pairs = json.loads(raw, object_pairs_hook=lambda p: p)
-            valid = (isinstance(pairs, list) and len(pairs) == 1 and
+            pairs = json.loads(raw, object_pairs_hook=ObjectPairs)
+            valid = (isinstance(pairs, ObjectPairs) and len(pairs) == 1 and
                      pairs[0][0] == 'semantic_answer' and pairs[0][1] in ('left', 'right', 'unknown'))
             answer = pairs[0][1] if valid else None
         except (ValueError, TypeError, IndexError, KeyError):

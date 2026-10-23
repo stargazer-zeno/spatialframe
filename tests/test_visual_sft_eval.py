@@ -49,6 +49,23 @@ class VisualSFTEvaluationTests(unittest.TestCase):
         self.assertIn((('V320-Repeat','V2'),('V640','V2')),comparisons_available(cells))
         with self.assertRaises(ValueError): unique([{'question_id':'x'},{'question_id':'x'}])
 
+    def test_independent_json_object_boundary_matches_strict_parser(self):
+        from mirrorframe.input_variants import parse
+        texts = ['{"semantic_answer":"left"}', '{"semantic_answer":"right"}',
+                 '[["semantic_answer","left"]]', '[["semantic_answer","right"]]',
+                 '[[["semantic_answer","left"]]]',
+                 '{"semantic_answer":[["semantic_answer","left"]]}',
+                 '{"semantic_answer":"left","semantic_answer":"left"}',
+                 '{"semantic_answer":"left","semantic_answer":"right"}',
+                 '{"semantic_answer":{"semantic_answer":"left"}}']
+        for text in texts:
+            for side in ('left','right'):
+                with self.subTest(text=text,side=side):
+                    gold=[dict(question_id='q',pair_id='p',semantic_answer=side)]
+                    records=[dict(question_id='q',raw=dict(text=text))]
+                    expected=int(parse(text,'C0')[0] == side)
+                    self.assertEqual(integer_counts(gold,records),(expected,expected))
+
     def test_complete_report_from_raw_with_failure(self):
         prior=Path.cwd()
         try:
