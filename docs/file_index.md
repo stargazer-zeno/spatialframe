@@ -423,3 +423,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `scripts/check_visual_sft_delivery.py`：活动最终验收CLI，`--resource-root PARENT [--preflight]`；六组/19单元/9310raw及报告测试全部完成后，复用训练/评价复算核验真实权重、初始化、更新和整数成绩，浏览器核验490题与全部实际图片/筛选/原始输出，生成acceptance.json/png。preflight只检查环境，不生成通过验收记录；verify复算生成器可能同内容重写原verification.json，验收时另核对前后SHA。
 - `tests/test_visual_sft_delivery.py`：验收终态拒绝、六组完整性和真实unittest日志解析测试；覆盖OK后缓冲stdout，不运行模型或产生真实验收记录。
+
+- `artifacts/visual_sft_v1/completed/`：已完成组的紧凑Git备份；从launch.output各组完整run逐字复制训练config/init/steps/examples/summary/verify及评价config/status/raw，manifest绑定原始路径与SHA。当前仅R640完整，980回答/2560微步；权重/完整source_snapshot仍在NAS，阶段整体尚待验收。
