@@ -18,7 +18,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from mirrorframe.io import read_jsonl,sha256,write_json
 from mirrorframe.visual_agent_data import ART,protocol
-from mirrorframe.visual_agent_report import audit_run,metrics,stage_directory
+from mirrorframe.visual_agent_report import audit_run,metrics,stage_directory,pipeline_costs
 from mirrorframe.paired_report import transitions
 from mirrorframe.overlay_report import pair_transition
 from mirrorframe.visual_agent_training import verify
@@ -123,6 +123,7 @@ def main():
         if any(v[field]!=provenance[0][field] for v in provenance[1:]):raise ValueError('environment/base mismatch '+field)
     tests=unittest_result(run/'tests.log')
     if tests['tests']<242:raise ValueError('missing new tests in final suite')
+    if pipeline_costs(run)!=json.loads((ART/'results/pipeline_costs.json').read_text()):raise ValueError('pipeline cost recomputation differs')
     compact=json.loads((ART/'compact_manifest.json').read_text())
     for name,info in compact['files'].items():
         if sha256(ART/name)!=info['sha256'] or sha256(info['source'])!=info['sha256']:raise ValueError('compact raw copy differs')

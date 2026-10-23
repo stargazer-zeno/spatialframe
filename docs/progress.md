@@ -9,15 +9,15 @@
 - 已冻结 `artifacts/visual_agent_sft_v1/protocol.json`：1280训练题、106/200/184评价题，V640 final实际SHA，真实缓存内容寻址；仅一次V3，无结构化状态监督。
 - 新入口 `python -m mirrorframe.visual_agent_run`，持久调度 `scripts/run_visual_agent_stage.py`；PYTHONPATH指向本checkout/src，复用Conda spatialframe，未修改共享环境。
 - 11项相关CPU测试通过，含真实processor两图及历史assistant mask。独立CPU审计的5项具体问题已修正；真实后端smoke完成12/12（成功/自然失败各2条强制调用；自主调用0，格式失败0）。教师2560/2560已完成；独立CPU审计确认四格672/241/243/124、Nc162/Nd1118，其中65正动作来自C0格式错误。2560监督回合/接受标签/固定权重/种子顺序全部独立重建一致。训练smoke8微步/1次更新及真实重载均通过；正式SFT已从原V640完成2560微步/320名义/319非零LR更新并通过保存核验；首次评价在GPU空闲检查时退出，0回答、无raw。原失败run完整保留；现GPU0重新核查空闲，使用独立新run仅续接完整评价，不重跑教师或训练。
-- 已启动run `20261023T130735Z_pengxingchen-91_visual_agent_sft_v1`，tmux `spatialframe-visual-agent-v1-20261023`，controller PID1177639，当前formal training PID1190360（teacher1178191已退出）；运行源码基点ed73eee、精确模块SHA见各source_snapshot，GPU0 UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2`。这些PID仅作定位，续接须检查实际命令。完整身份和日志由 `artifacts/visual_agent_sft_v1/launch.json` 与所指run/status.json记录。推理不支持续跑，失败保留部分产物，不自动重试。下一步为真实smoke→train教师→2560监督回合→训练smoke/重载→正式SFT→两checkpoint×三模式→真实按需检查→报告/测试/独立核验。
+- 初始run `20261023T130735Z_pengxingchen-91_visual_agent_sft_v1` 的教师、smoke和正式训练已完成，controller/训练均退出；完整训练身份与adapter保持原路径。当前唯一活动评价run见下节，最新入口为 `artifacts/visual_agent_sft_v1/launch.json`。推理不支持续跑，失败保留原产物，不拼接部分结果。
 - 当前初始化权重与全部自动观察均可从资源checkout访问；权重/full runs留NAS，紧凑记录和报告随Git。本轮完成后停止，下一轮RL/追加SFT须先检查本轮结果。
 
 ### 评价续接补充（2026-10-23T15:30Z）
 
 - 正式训练完成2560微步/320名义/319非零LR更新；真实耗时5168.9114秒、峰值11535536128字节、参数L1变化1669.2999。初始77047d…6e0e，最终e0e324…1309，保存adapter文件SHA fd5748…dbe3。独立CPU逐tensor及raw复算全部通过，见cpu_training_audit.json。
 - 原run首个evaluation_V640在GPU空闲检查退出，0回答且无raw；当时瞬时显存/利用率未落盘，不推断具体原因。随后查GPU0空闲。第一次续接设置在CIFS symlink创建时失败，也未启动评价；失败日志、源码与目录均保留，见artifacts/visual_agent_sft_v1/failures。
-- 当前唯一评价run为 `20261023T152950Z_pengxingchen-91_visual_agent_eval_v1`，controller PID1214154，V640评价PID1214231；tmux `spatialframe-visual-agent-eval-20261023`。初始训练run保持原记录，6个已完成依赖经带SHA的dependency_paths.json映射引用，不复制权重、不重训、不恢复或拼接部分推理。
-- 新controller源码c1e0822，推理/训练核心仍匹配原冻结协议。GPU0重新空闲核查通过，V640三模式1470条已经真实开始；随后Agent三模式1470条、实际按需检查、统一报告及完整测试。首轮launch已保存在launch_initial.json，当前入口仍为launch.json。
+- 当前唯一评价run为 `20261023T152950Z_pengxingchen-91_visual_agent_eval_v1`，controller PID1214154，Agent评价PID1220772（V640 PID1214231已正常结束）；tmux `spatialframe-visual-agent-eval-20261023`。初始训练run保持原记录，6个已完成依赖经带SHA的dependency_paths.json映射引用，不复制权重、不重训、不恢复或拼接部分推理。
+- 新controller源码c1e0822，推理/训练核心仍匹配原冻结协议。GPU0重新空闲核查通过，V640三模式1470条已完整成功，raw SHA338c013f…54ac3c1；Agent三模式1470条正在运行，随后实际按需检查、统一报告及完整测试。首轮launch已保存在launch_initial.json，当前入口仍为launch.json。
 
 ## 六组视觉辅助SFT主干已完成并通过验收（2026-10-23）
 

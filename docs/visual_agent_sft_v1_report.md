@@ -69,3 +69,14 @@ V640和Agent各完整评价C0/FIXED/DYNAMIC，每单元106+200+184=490题，共2
 主比较为Agent DYNAMIC对Agent FIXED/C0，辅助比较为训练前后同模式及每个checkpoint的FIXED对C0。按source_group配对bootstrap2000次，seed20260920；分别报告旧dev和新评价，并将旧dev原80源图/追加20源图分列。区间为探索性区间，不以“不显著”宣称等效，不凭减少调用单独宣称有效。
 
 最终结果与结论待全部raw完成后补入。本轮没有额外SFT控制，不能单独隔离动作监督的因果贡献。完成后停止，先检查本阶段结果，再为同起点RL/追加SFT登记资源和唯一方案；第二阶段身体身份绑定继续保留但不执行。
+
+
+## 资源与下一阶段交接
+
+本轮基础模型为本地Qwen3.5-4B，公开固定revision `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`；共享Conda spatialframe未升级。基础权重可按已登记revision重新下载，完整实际训练adapter不能由基础模型下载替代。
+
+正式Agent adapter保留在NAS：`artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training/adapter`（相对本任务checkout）；`adapter_model.safetensors` SHA256为 `fd5748b326f43fdc4490fd129eee6991e9501659fab25ff9124161087a43dbe3`。真实参数tensor摘要为 `e0e3243028b88e8362b45e30e60daf763a95186409273b3bf610fa7e3db21309`，两种摘要口径不同。后续必须通过model_index核验同一起点；本轮模型产物不包含可声称无损续接的optimizer训练断点。
+
+Git保存冻结协议、输入身份、教师/训练/评价紧凑raw、实际steps、指标、独立核验及报告；完整run、代码快照、原始图像/工具图像、真实执行缓存、模型权重和环境仍在NAS。派生V3可按冻结真实观察与生成器重建并核对SHA，但不可用凭空生成的观察替代缺失的真实缓存。迁移需保留本任务与资源checkout的路径关系，或另建版本化映射，不改写历史manifest；Git可见不等于权重已备份。
+
+下一项1C需要本轮最终adapter、原640源图/1280训练题的接收标签、现有真实工具/缓存和相同基础模型环境。先检查本轮结果，再冻结同起点RL与追加SFT的唯一主方案及计算预算；不能把本轮没有额外SFT控制的分差归因为动作监督独有贡献。本轮不启动1C、不扩数据、不换起点，身体身份绑定仍是后置第二阶段。
