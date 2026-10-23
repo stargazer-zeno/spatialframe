@@ -1,0 +1,161 @@
+{
+  "purpose": "Read-only progress review, not final stage acceptance or interim accuracy analysis",
+  "checked_utc": "2026-10-23T08:35:39.757545+00:00",
+  "host": "pengxingchen-91",
+  "stage_status": {
+    "status": "running",
+    "pid": 1142077,
+    "host": "pengxingchen-91",
+    "started_utc": "2026-10-23T05:12:18Z",
+    "config": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_sft_v1/launch.json"
+  },
+  "groups": {
+    "V640": {
+      "training": {
+        "status": "training_complete",
+        "micro_steps": 2560,
+        "optimizer_steps": 320,
+        "nonzero_lr_updates": 319
+      },
+      "evaluation": {
+        "status": "complete",
+        "completed": 3430
+      }
+    },
+    "R640": {
+      "training": {
+        "status": "training_complete",
+        "micro_steps": 2560,
+        "optimizer_steps": 320,
+        "nonzero_lr_updates": 319
+      },
+      "evaluation": {
+        "status": "complete",
+        "completed": 980
+      }
+    },
+    "T640": {
+      "training": {
+        "status": "training_complete",
+        "micro_steps": 2560,
+        "optimizer_steps": 320,
+        "nonzero_lr_updates": 319
+      },
+      "evaluation": {
+        "status": "complete",
+        "completed": 1470
+      }
+    },
+    "D640": {
+      "training": {
+        "status": "training_complete",
+        "micro_steps": 2560,
+        "optimizer_steps": 320,
+        "nonzero_lr_updates": 319
+      },
+      "evaluation": {
+        "status": "running",
+        "completed": 22
+      }
+    },
+    "V320": {},
+    "V320-Repeat": {
+      "training": {
+        "status": "training",
+        "micro_step": 288,
+        "optimizer_step": 36
+      }
+    }
+  },
+  "completed_group_checks": {
+    "V640": {
+      "answers": 3430,
+      "variants": {
+        "C0": 490,
+        "T": 490,
+        "V1": 490,
+        "V2": 490,
+        "V3": 490,
+        "V4": 490,
+        "VT": 490
+      },
+      "backup_files_checked": 9,
+      "source_and_backup_sha256_match": true,
+      "strict_raw_parser_and_budget_match": true,
+      "training_micro_steps": 2560,
+      "nominal_updates": 320,
+      "nonzero_lr_updates": 319,
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "training_seconds": 4647.984527109191,
+      "peak_gpu_bytes": 10409435648,
+      "saved_weight_verification": {
+        "status": "passed",
+        "group": "V640",
+        "micro_steps": 2560,
+        "optimizer_steps": 320,
+        "nonzero_lr_updates": 319,
+        "actual_saved_weights_verified": true,
+        "evidence_verified": false
+      }
+    },
+    "R640": {
+      "answers": 980,
+      "variants": {
+        "C0": 490,
+        "V2": 490
+      },
+      "backup_files_checked": 9,
+      "source_and_backup_sha256_match": true,
+      "strict_raw_parser_and_budget_match": true,
+      "training_micro_steps": 2560,
+      "nominal_updates": 320,
+      "nonzero_lr_updates": 319,
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "training_seconds": 4556.171502240002,
+      "peak_gpu_bytes": 10409435648,
+      "saved_weight_verification": {
+        "status": "passed",
+        "group": "R640",
+        "micro_steps": 2560,
+        "optimizer_steps": 320,
+        "nonzero_lr_updates": 319,
+        "actual_saved_weights_verified": true,
+        "evidence_verified": false
+      }
+    },
+    "T640": {
+      "answers": 1470,
+      "variants": {
+        "C0": 490,
+        "T": 490,
+        "V2": 490
+      },
+      "backup_files_checked": 9,
+      "source_and_backup_sha256_match": true,
+      "strict_raw_parser_and_budget_match": true,
+      "training_micro_steps": 2560,
+      "nominal_updates": 320,
+      "nonzero_lr_updates": 319,
+      "initial_trainable_sha256": "8ca6d9e8bc792f30745d7a4d2bc99ab29850b165490f71c55e08c1003604bcfb",
+      "training_seconds": 4958.408878070302,
+      "peak_gpu_bytes": 11189029888,
+      "saved_weight_verification": {
+        "status": "passed",
+        "group": "T640",
+        "micro_steps": 2560,
+        "optimizer_steps": 320,
+        "nonzero_lr_updates": 319,
+        "actual_saved_weights_verified": true,
+        "evidence_verified": false
+      }
+    }
+  },
+  "evidence_verified": false,
+  "new_experiments_started": false,
+  "scoring_fix_commit": "994c095",
+  "final_acceptance_exists": false,
+  "completed_answers": 5880,
+  "target_answers": 9310,
+  "full_stage_delivered": false,
+  "next_action": "Finish existing six-group queue; produce all19-cell report and full tests; independently accept raw, checkpoints and page; only then design/execute authorized Agent stage."
+}
