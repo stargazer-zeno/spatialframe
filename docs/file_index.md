@@ -465,3 +465,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |scripts/check_visual_agent_delivery.py|最终CPU/browser验收；--preflight先查既有浏览器|完整run/raw/测试日志→acceptance.json/png|active|
 
 |docs/visual_agent_sft_v1_report.md|中文阶段报告；结合协议/raw阅读|冻结设计/真实训练评价→结果与证据边界|active，运行中待最终结果|
+
+|scripts/continue_visual_agent_evaluation.py|tmux内版本化续接，仅链接已完成依赖；GPU检查至多60秒|已完成训练+0回答启动失败→新完整评价run/报告/测试|active|
+|tests/test_visual_agent_continuation.py|unittest，GPU等待界限和未完成依赖拒绝|合成资源状态→无GPU运行的调度测试|active|
