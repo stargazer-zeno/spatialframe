@@ -1,0 +1,49 @@
+{
+  "image_sha256": "4f3d55f38ec7001e674707711367e363080d048a31417afa273138a162387f14",
+  "question": "中间黄绿衣跨栏者的向前的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_owner_target_structure"
+      ],
+      "warnings": [],
+      "original": {
+        "owner_text": "中间黄绿衣跨栏者",
+        "target_text": "向前的脚",
+        "owner_query": "person.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": null,
+      "draft": null
+    },
+    "error": "ValueError: unsupported_owner_target_structure",
+    "elapsed_seconds": 0.0010247770696878433,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "query_unavailable",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T075528Z_pengxingchen-91_pipeline_smoke/interface_smoke/actual_tool_001/V3.png",
+    "image_sha256": "46c5367505c05e40261f7432e829a05a0fd0302466eea9ea0486cd4beb3567f9",
+    "render_seconds": 0.029619360342621803
+  },
+  "evidence_verified": false
+}

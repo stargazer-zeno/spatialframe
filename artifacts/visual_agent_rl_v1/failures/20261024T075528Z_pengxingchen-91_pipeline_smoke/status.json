@@ -1,0 +1,40 @@
+{
+  "status": "failed",
+  "error": "RuntimeError('stage failed: rl_smoke')",
+  "completed": [
+    {
+      "stage": "interface_smoke",
+      "command": [
+        "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+        "-m",
+        "mirrorframe.pipeline_v1",
+        "smoke",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T075528Z_pengxingchen-91_pipeline_smoke/interface_smoke",
+        "--gpu",
+        "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 107.75079485494643,
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+    },
+    {
+      "stage": "rl_smoke",
+      "command": [
+        "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+        "-m",
+        "mirrorframe.pipeline_v1",
+        "rl",
+        "--output",
+        "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T075528Z_pengxingchen-91_pipeline_smoke/rl_smoke",
+        "--gpu",
+        "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+        "--smoke"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 23.003945843316615,
+      "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95"
+    }
+  ],
+  "partial_preserved": true
+}

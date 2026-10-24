@@ -2,6 +2,20 @@
 
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-24。
 
+## 当前阶段：单次V3 Pipeline与一次RL/SFT对照实施中（2026-10-24）
+
+本轮用户附件已授权连续完成方法、在线入口、公平直答、一次GRPO及同起点墙钟匹配SFT、完整评价与交付；取消尚未开始的论文稿/投稿/综述，第二阶段身份绑定暂不执行。完整任务保存在 `artifacts/visual_agent_rl_v1/user_request.txt`。以下历史阶段的停止要求已由本轮明确授权解除，不重训已有SFT。
+
+- **接管与资源：** 主机pengxingchen-91，同CIFS `//172.20.137.85/pengxingchen`。上阶段delivery记录完成且本机无其计算/等待进程。新独立clone `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支 `research/visual-agent-rl-v1-20261024`，起点验收提交 `0a24632684c4aa3cdac526038c43e8740dd83ea6`。origin原GitHub，未修改历史checkout或原仓库无关dirty文件。目标目录此前不存在。
+- **已实现未全验收：** 新 `pipeline_v1/resources/training/report` 与tmux依赖controller，方法说明和运行手册。1770题/885图、Agent adapter及旧工具资源首次身份校验通过；固定seed分层抽32 train题。新exact问题重放manifest明确关联历史query-equivalent真实观察，未知逐字问题cache_miss。7项CPU行为/GRPO数值测试通过。
+- **真实接口证据：** `artifacts/runs/20261024T075528Z_pengxingchen-91_pipeline_smoke/interface_smoke` 12条完成，14生成段。强制直答4/4合法；FIXED4请求（3ok/1自然unavailable、9底层调用）；DYNAMIC自主2请求/2ok/6底层调用，实际V3进入最终模型。独立CPU重新materialize、解码和哈希全部通过。该小smoke不是32题在线统计或正式评价。
+- **工程修复/失败保留：** CIFS venv symlink失败，改任务本机venv `/root/.cache/spatialframe/visual-agent-rl-v1-env`（继承既有spatialframe依赖，不升级共享Conda；pip check通过）。首tmux未继承PYTHONPATH、强制prefix未扩展mm_token_type_ids、参考adapter经BF16载入损失精度均已发现并修复；失败run与日志原样留存。
+- **当前未决：** 正式训练尚未启动。RL smoke在概率一致性门槛停止，未更新LoRA。cache/无cache整段teacher评分与采样在动作/答案分支有约0.057/0.063 logprob差；有限GPU探针证明逐prefix评分可逐token完全复现采样。FP32输出投影在后续train样本仍有0.035差异，未采用；现实现BF16无cache逐prefix统一采样/old/ref/current，每token立即backward，门槛1e-5。正在运行有限32 rollout/2更新smoke，正式仍未启动。详细probe、旧smoke状态见run与 `artifacts/visual_agent_rl_v1/` 日志。
+- **运行与进程：** controller各失败均已终态退出，没有GPU等待器。数值probe均已结束；最新训练smoke在tmux `spatialframe-rl-smoke`；实际状态必须核查tmux/ps和run日志，不以本文推断完成。所有GPU加载前重新按UUID检查，一次仅一张。任务环境和run均仅NAS/本机，未伪称Git已备份权重。
+- **后续验收条件：** 完成有限RL/SFT smoke及保存重载/参考冻结/实际更新，冻结最终数值适配和唯一配置；再一次正式RL→实际时间预算冻结→一次SFT-Control→4410主单元和V640490锚点→三checkpoint各32题在线FIXED/DYNAMIC→报告/逐题页/独立复算/完整unittest/交付。不能将后台启动、测试或接口smoke当成完整阶段完成。
+
+以下为历史已完成记录，不覆盖本轮当前状态。
+
 ## 当前阶段：V640→V3选择性Agent已完成并验收，停止供结果检查
 
 用户授权的教师、一次SFT、六组2940正式评价、真实工具检查、报告及验收已完成；本轮不启动RL。[中文完整报告](visual_agent_sft_v1_report.md)，[验收](../artifacts/visual_agent_sft_v1/acceptance.json)，[模型索引](../artifacts/visual_agent_sft_v1/model_index.json)。

@@ -1,0 +1,85 @@
+# 单次 V3 视觉工具选择 Agent
+
+用途：定义本轮实际方法、模块与证据边界。使用：配合[运行手册](pipeline_runbook.md)定位代码和产物；当前执行状态只见[progress](progress.md)。本轮不写论文、不包装创新性；以下正式预算已登记，完成与否须检查实际运行记录。
+
+策略是同一个 Qwen3.5-4B VLM 加语言 LoRA，没有路由分类器。原图和当前问题决定直接回答或请求一次 V3；调用后必须给最终答案。工具只执行自动定位、姿态及可视化，不提供身体左右答案。视觉编码器、查询 v3、检测/姿态权重、阈值、候选规则和渲染全部冻结。
+
+```mermaid
+flowchart LR
+ I[原图＋当前问题] --> P[同一VLM生成动作]
+ P -->|answer| A[侧别答案]
+ P -->|locate，最多一次| T[真实检测／姿态／V3渲染]
+ T -->|ok：实际V3＋最小状态| F[同一VLM，保留原图上下文]
+ T -->|unavailable：只有状态| F
+ F --> A
+```
+
+```mermaid
+flowchart LR
+ V[已完成视觉辅助SFT V640] --> S[已完成轨迹SFT Agent]
+ S --> R[一次GRPO：动作与答案语言LoRA]
+ S --> C[独立追加SFT：原2560监督回合]
+ S --> REF[冻结参考Agent]
+ REF --> R
+ R --> B[实际模型训练工作流秒数]
+ B --> C
+ R --> E[预算终点，统一三模式评价]
+ C --> E
+```
+
+|模块与代码|输入 → 输出|学习|
+|---|---|---|
+|`pipeline_v1.Policy`|PIL原图/当前题/允许的历史 → 真实生成token、原文、成本|仅语言LoRA|
+|`visual_agent_dialogue.first_turn/tool_history`|当前题、实际图、最小状态 → 固定模板历史|否|
+|`pipeline_v1.OnlineTool` → `visual_assistance.DenseLocator` → `query_repair_v3.AutomaticLocatorV3`|原图/当前题 → 自动框、实际匿名关节点、失败原因|冻结|
+|`visual_assistance.render(...,'V3',...)`|真实自动几何 → 原图上橙目标框、蓝人物框、绿匿名点|否|
+|`pipeline_resources.Replay`|图像SHA、逐字问题、后端身份 → 已登记自动观察或cache_miss|否|
+|`pipeline_training`|仅train生成轨迹/目标 → GRPO或追加SFT final adapter|语言LoRA r8/alpha16/dropout0|
+|离线报告|raw、独立标签、source_group → 整数指标/配对区间/逐题页|否|
+
+动作严格为 `{"action":"locate"}` 或 `{"action":"answer","semantic_answer":"left"}`；答案取 `left/right/unknown`，拒绝额外字段、重复字段和代码围栏。成功观察只向模型传实际 V3 图及 `{"status":"ok"}`；失败只传 `{"status":"unavailable"}` 和禁止再次调用的固定指令。详细几何、异常、路径和权重身份只进审计日志，不进模型文本。失败也计一次请求；不注入审核框点，不修补模型原文。工具失败时原图仍留在第一轮上下文。
+
+调用前只有一张原图。调用后的完整历史包含原图和成功时的一张 V3；失败不加图。每张图最多262144像素，DYNAMIC决策最多32 token，全部生成总计最多256 token。第二轮重新编码完整上下文，因此一次成功动态调用最多3次图像编码，不等于只有2次编码。
+
+为保持历史评价身份，第二轮中的 locate 历史保留原来的规范化序列；它是外部上下文而非新的模型生成。GRPO分别保存每段原始 `input_ids/completion_ids`，第一段动作只按第一段实际采样上下文计算概率，第二段只评分自己实际生成的答案；不对规范化历史再次算loss。生成后不decode再encode采样结果，EOS也保留。Qwen的多模态token type数组随追加文本同步扩展。
+
+策略看不到gold、样本ID、文件名语义、审核描述、配对信息或另一题答案。PIL载入消除路径文本。训练器在生成之后读取该题train标签算奖励；报告再读取评价标签评分。两题始终独立推理。机器辅助来源及 `evidence_verified=false` 不变，全部是历史暴露的开发实验。
+
+## 目标函数与掩码
+
+SFT-Control复用原2560回合、目标和固定权重：每题一个动作决策回合、一个工具后答案回合。`trajectory_dialogue.masked_batch`验证模板prefix逐token一致，仅末个assistant目标和EOS参与加权交叉熵；之前的用户、图像、工具和强制调用历史全部屏蔽。
+
+GRPO只使用1280道train题，每题4条temperature=.8/top_p=1/top_k=0的on-policy采样；每4题16轨迹微批累积一次更新，最多5120轨迹/320名义更新，每组只更新一次。奖励：
+
+`R = 1[最终格式合法且left/right匹配gold] - 0.02 × 请求数`。
+
+unknown、缺失和无效答案不获正确奖励；失败请求同样扣费。组优势为 `(R_i-mean(R))/(sample_std(R)+1e-4)`，零方差组记录且不重采样。对每条轨迹的实际生成动作和答案token取平均，再对16轨迹取平均：
+
+`L = mean_i mean_t {-min(r_it A_i, clip(r_it,.8,1.2) A_i) + .02 [exp(d_it)-d_it-1]}`，其中 `r=exp(logπθ-logπold)`、`d=logπref-logπθ`。所有概率都用同一温度缩放。old/reference/current统一采用无cache、逐token实际prefix、单位置logit的BF16前向；每token立即backward再按完整轨迹长度归一，避免保留多个完整计算图。old概率在更新前重算并与generate采样分数核对（绝对logprob误差门槛1e-5）；当前/旧概率train/eval比值误差也须≤1e-5。保存两者而不掩盖数值差异。参考是独立加载的相同Agent adapter，始终冻结并核对开始/结束hash，不能以关闭LoRA后的base替代。
+
+上述目标按[DeepSeekMath原论文](https://arxiv.org/abs/2402.03300)的序列归一GRPO定义；对照[TRL v0.24.0实现](https://github.com/huggingface/trl/blob/v0.24.0/trl/trainer/grpo_trainer.py)的温度、因果shift和`loss_type="grpo"`。采用本项目两段多模态轨迹适配，未使用TRL默认单段trainer，也不把奖励加权SFT称作GRPO。这里保留原序列长度归一的偏置局限。
+
+两训练分支都从同一Agent独立加载，创建新AdamW，不恢复不存在的历史optimizer。BF16（含原输出投影）、gradient checkpointing、LR1e-6、warmup8后线性衰减，clip norm1。正式RL重新加载共同Agent，不继承smoke。RL同时更新动作与答案生成的语言LoRA，不能单独声称只学路由。
+
+有限train兼容性检查发现整段BF16评分与逐prefix采样差异；FP32输出投影虽减轻首例误差，后续仍超门槛，故未采用。最终选择一致的逐prefix路径；RL无cache生成及每个评分/反向token均会重新编码图像，逐pass记录实测编码次数、视觉token和时间，不把它冒称一次编码。正式greedy评价仍沿用既有cache路径，三checkpoint相同。
+
+SFT预算在RL完成、正式评价前冻结：累计rollout模型工作、旧/参考评分、策略反向与更新的墙钟秒数。模型/工具加载、工具CPU执行、日志与校验另列。SFT沿原固定顺序循环，smoke步耗时预估并固定学习率日程，在预算附近的完整optimizer步结束；报告实际偏差、暴露与全部token。这是墙钟匹配，不是精确FLOPs匹配，不因误差重训。
+
+## 真实执行、重放与对照解释
+
+在线默认懒调用真实后端：只有解析出locate才派发，禁止静默缓存。显式replay通过新manifest的图像内容＋逐字问题＋完整后端身份查找。manifest绑定原有逐题自动执行，原body/screen可共享完整query trace相同的历史执行；登记原问题和实际历史执行问题，不运行时搜索近似题。未知精确问题返回cache_miss。缓存请求、历史去重执行和本轮实际执行分别统计。
+
+|模式/比较|能回答|不能回答|
+|---|---|---|
+|C0_FORCED_ANSWER|动作生成前固定answer/schema，只生成侧别后缀的原图表现|不是自主选择，不衡量禁用工具指令遵循|
+|FIXED|外部固定locate后同模型利用真实观察的表现|不能算自主调用|
+|DYNAMIC|同一模型选择与回答的部署路径表现|少请求不等于总时延更低|
+|RL动态 vs 同起点预算匹配SFT动态|这一次优化目标在本开发数据/预算下的整体差异|不隔离路由、答案、采样暴露等单独因果因素|
+|RL动态 vs 当前Agent|整轮RL后的变化|不能排除额外训练本身作用|
+|同checkpoint三模式|工具使用与自主选择相对外部固定控制的差异|不是各模式等计算量|
+
+强制直答前缀为 `{"action":"answer","semantic_answer":"`，保存前缀及真实后缀，未固定left/right/unknown，不把生成后的locate修成答案。旧C0仍是旧的禁用工具指令遵循实验，raw保持不变。
+
+历史事实保留：Agent动态请求198/490；尚未稳定胜过固定；旧C0有115次locate违例；162个正调用教师标签中65个来自教师C0格式失败。SFT-Control继承该来源局限。当前工具有解析、检测、姿态及渲染失败，定位ok不等于几何正确。单种子、开发数据、单checkpoint起点均不能证明独立泛化或创新性；身体身份研究为第二阶段，当前不执行。
+
+逐条实际验证、覆盖缺口和结果以运行报告及验收为准；工程链路可运行与科学假设获支持分开判定。

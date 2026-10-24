@@ -473,3 +473,21 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/visual_agent_sft_v1/failures/`：父交接逐字保存零回答GPU检查失败及CIFS设置失败日志、状态和源码；generated，历史失败，不能当作有效评价或恢复断点。
 - `artifacts/visual_agent_sft_v1/review_server.json/log`：父进程启动的回环8777只读服务身份/日志，服务目录为spatialframe_tasks以解析跨checkout图片；generated，json随Git，活动log仅本地并在.git/info/exclude排除，运行服务保留，日志会继续增长，不作为不可变实验记录。
 - `artifacts/visual_agent_sft_v1/delivery.json`、`stage_status.json`、`dependency_paths.json`、`tests_delivery.log`、`controller*.log`、`continuation_controller*.log`：父交接汇总或从完整run逐字复制的完成/路径/测试/调度证据，delivery绑定最终紧凑文件及文档SHA、进程退出与资源分类；generated，最终交付记录，排除自身与活动HTTP日志的哈希。
+
+## 单次V3 Pipeline与RL/SFT对照（2026-10-24，active）
+
+|路径|用途、使用、输入/输出及状态|
+|---|---|
+|`src/mirrorframe/pipeline_resources.py`|active库；prepare冻结历史数据/权重/自动观察身份及32题清单，Replay用精确图像/问题/后端索引；输出版本化协议/manifest。|
+|`src/mirrorframe/pipeline_v1.py`|active CLI；online/replay/evaluate/live/smoke/rl/sft/report统一入口；图像/当前题/checkpoint→真实动作、V3、答案和成本；无gold进入推理。|
+|`src/mirrorframe/pipeline_training.py`|active训练适配；共同Agent+train轨迹/标签→GRPO或墙钟预算追加SFT、token概率/梯度日志和final adapter；正式执行待smoke。|
+|`src/mirrorframe/pipeline_report.py`|active报告库；完整raw/标签/身份→4410主单元＋490锚点、配对bootstrap、成本、模型索引及HTML；缺失依赖拒绝报告成功。|
+|`scripts/run_pipeline_v1.py`|active tmux依赖controller；冻结资源/完成smoke→单GPU顺序训练评价；输出UTC run、PID/日志/status，不重试或部分恢复。|
+|`scripts/probe_pipeline_logprobs.py`|active有限兼容性探针；固定train sampled→逐prefix/整段/采样logprob比较；不更新模型，输出probe.json。|
+|`tests/test_pipeline_v1.py`|active unittest；合成动作/张量→派发、失败、前缀、精确key及GRPO梯度/clip验证，不冒充真实实验。|
+|`docs/method_pipeline_v1.md`|active方法定义；对照实际代码的推理/训练图、接口、目标/mask、可见信息与局限；随实验证据更新。|
+|`docs/pipeline_runbook.md`|active操作手册；资源、环境、单题/批量/训练/controller命令及恢复限制，输入本地资源，输出可审计run。|
+|`artifacts/visual_agent_rl_v1/`|active/generated紧凑协议、精确replay manifest、inputs、原始用户任务、controller/probe日志及后续报告/验收；生成器为pipeline_resources/pipeline_report和controller，当前未完成正式训练。|
+|`artifacts/runs/*pipeline*`、`*logprob*`|generated/NAS；本轮实际smoke/失败/探针/后续正式运行的原始输出、源码快照、真实图像与权重；以各identity/config/status为准，普通Git不保存完整run。|
+
+|`src/mirrorframe/pipeline_accept.py`|active验收库；accept --smoke读取实际32 on-policy轨迹、权重/梯度、真实工具及重载，复算reward/优势/概率；成功写smoke_acceptance，不冒充最终独立验收。|

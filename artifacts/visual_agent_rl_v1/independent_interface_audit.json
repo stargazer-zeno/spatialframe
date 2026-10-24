@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "auditor": "independent_audit subagent; read-only CPU",
+  "source": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T075528Z_pengxingchen-91_pipeline_smoke/interface_smoke",
+  "raw_sha256": "13b800a0d737e2783807912b9a86c4e39c48bcf10e7a0fc5b0016207ef501c6c",
+  "records": 12,
+  "segments": 14,
+  "processor_contexts_verified": 14,
+  "strict_actions": 14,
+  "actual_records": 6,
+  "source_modules": 91,
+  "C0_FORCED_ANSWER": {
+    "records": 4,
+    "requests": 0,
+    "generated_tokens": 20,
+    "image_encodings": 4
+  },
+  "FIXED": {
+    "records": 4,
+    "requests": 4,
+    "ok": 3,
+    "unavailable": 1,
+    "backend_calls": 9,
+    "generated_tokens": 52,
+    "image_encodings": 7
+  },
+  "DYNAMIC": {
+    "records": 4,
+    "autonomous_requests": 2,
+    "ok": 2,
+    "backend_calls": 6,
+    "generated_tokens": 68,
+    "image_encodings": 8
+  },
+  "gaps": [
+    "no dynamic natural failure observed",
+    "independent single-question online CLI not yet run",
+    "formal32-question statistics pending"
+  ],
+  "limitation": "only FIXED included cold start4.130251seconds; not fair latency comparison",
+  "evidence_verified": false
+}

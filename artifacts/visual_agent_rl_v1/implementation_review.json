@@ -1,0 +1,26 @@
+{
+  "python": "3.10.21",
+  "task_python": "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+  "environment": "venv --copies --system-site-packages from /opt/conda/envs/spatialframe; shared environment unmodified",
+  "algorithm_sources": [
+    "https://arxiv.org/abs/2402.03300",
+    "https://github.com/huggingface/trl/blob/v0.24.0/trl/trainer/grpo_trainer.py"
+  ],
+  "implementation": "project adaptation, not installed TRL trainer; two real multimodal segments and explicit reference adapter",
+  "numerical_probe": "BF16 whole-sequence versus exact-prefix difference isolated; frozen FP32 output head is under smoke validation",
+  "startup_failures": [
+    "CIFS lib64 symlink unsupported; failed .venv-rl preserved",
+    "tmux first launch lacked explicit PYTHONPATH; failed before worker launch"
+  ],
+  "packages": {
+    "torch": "2.5.1+cu121",
+    "transformers": "5.6.0.dev0",
+    "peft": "0.18.1",
+    "accelerate": "1.13.0",
+    "onnxruntime": "1.23.2",
+    "rtmlib": "0.0.16",
+    "tokenizers": "0.22.2",
+    "safetensors": "0.7.0"
+  },
+  "numerical_adaptation": "BF16 no-cache exact-prefix single-position sampling/old/ref/current; per-token backward; tolerance1e-5; FP32 head probe not adopted"
+}
