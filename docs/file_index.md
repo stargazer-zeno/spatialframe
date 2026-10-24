@@ -484,10 +484,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |`src/mirrorframe/pipeline_report.py`|active报告库；完整raw/标签/身份→4410主单元＋490锚点、配对bootstrap、成本、模型索引及HTML；缺失依赖拒绝报告成功。|
 |`scripts/run_pipeline_v1.py`|active tmux依赖controller；冻结资源/完成smoke→单GPU顺序训练评价；输出UTC run、PID/日志/status，不重试或部分恢复。|
 |`scripts/probe_pipeline_logprobs.py`|active有限兼容性探针；固定train sampled→逐prefix/整段/采样logprob比较；不更新模型，输出probe.json。|
-|`tests/test_pipeline_v1.py`|active unittest；合成动作/张量→派发、失败、前缀、精确key及GRPO梯度/clip验证，不冒充真实实验。|
+|`tests/test_pipeline_v1.py`|active unittest；合成动作/张量→派发、失败、前缀、精确key、GRPO梯度/clip及最终验收缺失/重复/冻结保护验证，不冒充真实实验。|
 |`docs/method_pipeline_v1.md`|active方法定义；对照实际代码的推理/训练图、接口、目标/mask、可见信息与局限；随实验证据更新。|
 |`docs/pipeline_runbook.md`|active操作手册；资源、环境、单题/批量/训练/controller命令及恢复限制，输入本地资源，输出可审计run。|
-|`artifacts/visual_agent_rl_v1/`|active/generated紧凑协议、精确replay manifest、inputs、原始用户任务、controller/probe日志及后续报告/验收；生成器为pipeline_resources/pipeline_report和controller，当前未完成正式训练。|
+|`artifacts/visual_agent_rl_v1/`|active/generated紧凑协议、精确replay manifest、inputs、原始用户任务、controller/probe日志及后续报告/验收；生成器为pipeline_resources/pipeline_report/pipeline_accept、controller及独立CPU/测试/浏览器审计；当前正式训练运行中，最终状态见progress与acceptance。|
 |`artifacts/runs/*pipeline*`、`*logprob*`|generated/NAS；本轮实际smoke/失败/探针/后续正式运行的原始输出、源码快照、真实图像与权重；以各identity/config/status为准，普通Git不保存完整run。|
-|`src/mirrorframe/pipeline_accept.py`|active验收库；accept --smoke读取实际32 on-policy轨迹、权重/梯度、真实工具及重载，复算reward/优势/概率；成功写smoke_acceptance，不冒充最终独立验收。|
+|`src/mirrorframe/pipeline_accept.py`|active验收库；accept --smoke冻结实际32轨迹证据，正式启动后禁止重写freeze；accept读取完整训练/预算/报告与独立审计、浏览器、测试、进程记录，缺依赖返回not_complete，成功写acceptance。|
 |`scripts/probe_pipeline_padding.py`|active有限数值探针；固定train接口raw→相同右pad宽度/逐位置BF16输出头的逐prefix与整段概率/梯度、CPU副本单步更新比较，模型权重不变；候选未通过梯度/更新阈值，已拒绝；原始输出见artifacts/visual_agent_rl_v1/padding_probe/。|

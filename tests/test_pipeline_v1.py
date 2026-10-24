@@ -4,6 +4,10 @@ Synthetic policies test dispatch and isolation; numeric tensors test GRPO's
 clipping, group advantages and gradients, without claiming model validation.
 """
 import unittest
+import json
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
 from mirrorframe.pipeline_v1 import rollout,FORCED_PREFIX
 from mirrorframe.pipeline_training import reward,advantages,objective
 from mirrorframe.pipeline_resources import exact_key
@@ -63,5 +67,40 @@ class PipelineTests(unittest.TestCase):
         self.assertAlmostEqual(float(loss),-1.2,places=5)
         loss.backward();self.assertEqual(float(x.grad),0)
         self.assertGreater(float(kl),0)
+    def test_running_formal_is_incomplete_without_refreezing(self):
+        from mirrorframe.pipeline_accept import final_acceptance
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'status.json').write_text(json.dumps(dict(status='running')))
+            freeze=root/'formal_freeze.json';freeze.write_text('original frozen bytes')
+            with patch('mirrorframe.pipeline_accept.ART',root),patch('mirrorframe.pipeline_accept.read_protocol',return_value={}):
+                result=final_acceptance(root)
+            self.assertEqual(result['status'],'not_complete')
+            self.assertEqual(freeze.read_text(),'original frozen bytes')
+    def test_smoke_cannot_refreeze_after_formal_launch(self):
+        from mirrorframe.pipeline_accept import acceptance
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'launch_formal.json').write_text('{}')
+            with patch('mirrorframe.pipeline_accept.ART',root),self.assertRaisesRegex(ValueError,'already launched'):
+                acceptance(root,True)
+    def test_compute_complete_with_missing_training_is_not_accepted(self):
+        from mirrorframe.pipeline_accept import final_acceptance
+        stages=['rl','sft','forced_V640','forced_Agent','evaluation_RL','evaluation_SFT','live_Agent','live_RL','live_SFT']
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder)
+            (root/'status.json').write_text(json.dumps(dict(status='compute_complete_acceptance_pending',completed=[dict(stage=s,exit_code=0) for s in stages])))
+            with patch('mirrorframe.pipeline_accept.ART',root),patch('mirrorframe.pipeline_accept.read_protocol',return_value={}):
+                result=final_acceptance(root)
+            self.assertEqual(result['status'],'not_complete')
+            self.assertIn(str(root/'rl/training.json'),result['missing'])
+    def test_live_duplicate_mode_and_wrong_order_rejected(self):
+        from mirrorframe.pipeline_report import completed
+        from mirrorframe.io import sha256
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);(root/'inputs.jsonl').write_text(json.dumps(dict(question_id='q'))+'\n')
+            (root/'raw.jsonl').write_text(''.join(json.dumps(dict(question_id='q',mode='FIXED'))+'\n' for _ in range(2)))
+            (root/'status.json').write_text(json.dumps(dict(status='complete',completed=2,raw_sha256=sha256(root/'raw.jsonl'))))
+            (root/'config.json').write_text(json.dumps(dict(action='live',expected_records=2,modes=['FIXED','DYNAMIC'])))
+            with patch('mirrorframe.pipeline_report.ART',root),patch('mirrorframe.pipeline_report.read_protocol',return_value=dict(live_ids=['q'])),self.assertRaisesRegex(ValueError,'order'):
+                completed(root)
 
 if __name__=='__main__':unittest.main()

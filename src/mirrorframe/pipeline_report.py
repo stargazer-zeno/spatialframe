@@ -11,12 +11,13 @@ from pathlib import Path
 from collections import Counter
 from urllib.parse import quote
 from .io import read_jsonl,write_json,sha256
-from .pipeline_resources import ART,PARENT,read_protocol
+from .pipeline_resources import ART,PARENT,read_protocol,Replay
 from .pipeline_v1 import FORCED_PREFIX,MODES
-from .visual_agent_report import metrics,reparse,audit_run,copy_preserved
+from .visual_agent_report import metrics,reparse,audit_run,copy_preserved,strict
 from .visual_sft_eval import checkpoint_identity
 from .paired_report import transitions
 from .overlay_report import pair_transition
+from .visual_agent_dialogue import first_turn,tool_history
 
 
 def completed(path):
@@ -24,16 +25,62 @@ def completed(path):
     if s['status']!='complete' or s['raw_sha256']!=sha256(path/'raw.jsonl'):raise ValueError('incomplete or modified raw')
     cfg=json.loads((path/'config.json').read_text());rows=read_jsonl(path/'raw.jsonl')
     if len(rows)!=s['completed'] or len(rows)!=cfg['expected_records']:raise ValueError('denominator mismatch')
+    if len(cfg['modes'])!=len(set(cfg['modes'])) or not set(cfg['modes']).issubset(MODES):raise ValueError('duplicate/unknown modes')
+    p=read_protocol();items=read_jsonl(ART/'inputs.jsonl')
+    byid={r['question_id']:r for r in items}
+    if cfg['action']=='live':ids=p['live_ids']
+    elif cfg['action']=='evaluate':ids=[r['question_id'] for r in items if r['split'] in ('calibration','old_dev','new_eval')]
+    elif cfg['action']=='smoke':ids=p['smoke_ids']
+    else:raise ValueError('completed batch expected')
+    expected=[(qid,mode) for i,qid in enumerate(ids) for mode in
+        (list(reversed(cfg['modes'])) if cfg['action']=='live' and i%2 else cfg['modes'])]
+    if [(r['question_id'],r['mode']) for r in rows]!=expected:raise ValueError('batch identity/order/denominator mismatch')
+    if cfg['protocol_sha256']!=sha256(ART/'protocol.json'):raise ValueError('protocol changed')
+    frozen=json.loads((ART/'formal_freeze.json').read_text())
+    for source,digest in cfg['provenance']['source_sha256'].items():
+        if sha256(path/'source_snapshot'/source)!=digest:raise ValueError('source snapshot changed')
+    for source,digest in frozen['core_sources'].items():
+        if source.startswith('src/') and cfg['provenance']['source_sha256'][Path(source).name]!=digest:
+            raise ValueError('runtime differs from frozen core: '+source)
+    replay=Replay(p) if cfg['tool_mode']=='cache_replay' else None
     for r in rows:
+        item=byid[r['question_id']]
+        if r['question_version']!=item['question_version'] or r['image_sha256']!=item['image_sha256']:
+            raise ValueError('question/image identity mismatch')
+        if r['control']!=('autonomous' if r['mode']=='DYNAMIC' else 'external_forced'):
+            raise ValueError('external and autonomous controls confused')
         reparse(r)
+        if r['mode']!='FIXED' and r['turns'][0]['history']!=[first_turn(item['image'],item['question'],direct=r['mode']=='C0_FORCED_ANSWER')]:
+            raise ValueError('original image/question prompt mismatch')
+        for turn in r['turns']:
+            raw=turn['raw']
+            if len(raw['input_ids'])!=raw['input_tokens'] or len(raw['completion_ids'])!=raw['generated_tokens']:
+                raise ValueError('token accounting mismatch')
         if r['mode']=='C0_FORCED_ANSWER':
             raw=r['turns'][0]['raw']
             if raw['forced_prefix']!=FORCED_PREFIX or raw['text']!=FORCED_PREFIX+raw['generated_text']:
                 raise ValueError('forced answer modified after generation')
+        elif any(t['raw']['forced_prefix'] for t in r['turns']):raise ValueError('unexpected externally forced prefix')
+        if r['tool'] and r['turns'][-1]['history']!=tool_history(item['image'],item['question'],r['tool']):
+            raise ValueError('actual observation absent or altered in answer context')
+        if replay and r['tool']:
+            actual=r['tool'];registered=replay(item['image'],item['question'])
+            for key in ('status','view_path','view_sha256','failure_kind','execution_mode','execution_key',
+                        'execution_sha256','exact_key','historical_executed_question','cache_hits',
+                        'current_backend_calls','historical_backend_calls','historical_backend_seconds'):
+                if actual.get(key)!=registered.get(key):raise ValueError('replay identity mismatch: '+key)
         if cfg['tool_mode']=='actual_on_demand' and r['tool']:
             t=r['tool'];real=json.loads(Path(t['actual_record']).read_text())
-            if sha256(t['actual_record'])!=t['actual_sha256'] or t['cache_hits'] or real['image_sha256']!=r['image_sha256']:
+            if (sha256(t['actual_record'])!=t['actual_sha256'] or t['cache_hits'] or
+                t['execution_mode']!='actual_on_demand' or real['image_sha256']!=r['image_sha256'] or
+                real['question']!=item['question'] or t['current_backend_calls']!=real['tool']['tool_calls']):
                 raise ValueError('actual tool identity mismatch')
+            status='ok' if real['tool']['status']=='ok' and not real['view']['fallback'] else 'unavailable'
+            expected=dict(status=status,view_path=real['view'].get('image') if status=='ok' else None,
+                view_sha256=real['view'].get('image_sha256') if status=='ok' else None,
+                failure_kind=real['view'].get('failure_kind') or real['tool'].get('failure_kind'),
+                current_backend_seconds=real['tool']['elapsed_seconds'],render_seconds=real['view'].get('render_seconds',0.))
+            if any(t[k]!=v for k,v in expected.items()):raise ValueError('actual return differs from raw backend/render result')
             if t['status']=='ok' and sha256(t['view_path'])!=t['view_sha256']:raise ValueError('V3 image changed')
     return cfg,rows
 
@@ -53,11 +100,17 @@ def report(run):
     cells={};configs={};source_manifest={}
     for name,path in paths.items():
         cfg,rows=completed(path);configs[name]=cfg
+        if cfg['modes']!=(['C0_FORCED_ANSWER'] if name in ('Agent','V640') else list(MODES)):
+            raise ValueError('checkpoint control cells differ from registered comparison')
         if cfg['protocol_sha256']!=sha256(ART/'protocol.json'):raise ValueError('protocol mismatch')
         expected=p['initial_adapter'] if name=='Agent' else p['v640'] if name=='V640' else checkpoint_identity(run/('rl' if name=='RL' else 'sft')/'adapter')
         if cfg['adapter']!=expected:raise ValueError('wrong checkpoint')
         for mode in cfg['modes']:cells[name+'/'+mode]={r['question_id']:r for r in rows if r['mode']==mode}
         source_manifest[name]=dict(path=str(path),raw_sha256=sha256(path/'raw.jsonl'))
+    for name,cfg in configs.items():
+        for key in ('python','packages','model_metadata_sha256','weight_files'):
+            if cfg['provenance'][key]!=configs['Agent']['provenance'][key]:raise ValueError('evaluation environment differs: '+name+'/'+key)
+        if cfg['generation_config']!=configs['Agent']['generation_config']:raise ValueError('evaluation decoding configuration differs')
     delivery=json.loads((PARENT/'artifacts/visual_agent_sft_v1/delivery.json').read_text())
     old_path=Path(delivery['run'])/'evaluation_Agent'
     old=json.loads(Path(p['parent_protocol']).read_text())
@@ -82,6 +135,11 @@ def report(run):
     for split,subset in partitions.items():
         results[split]={};details={};comparisons[split]={}
         for key,index in cells.items():results[split][key],details[key]=metrics(subset,[index[r['question_id']] for r in subset])
+        for key,index in cells.items():
+            selected=[index[r['question_id']] for r in subset]
+            results[split][key]['path_violations']=dict(
+                repeated_locate=sum(bool(r['tool']) and strict(r['turns'][-1]['raw']['text'])==dict(action='locate') for r in selected),
+                invalid_decision=sum(r['mode']=='DYNAMIC' and r['action'] is None for r in selected))
         for a,b in compare:comparisons[split][a+'__'+b]=dict(**transitions(subset,details[a],details[b]),pairs=pair_transition(subset,details[a],details[b]))
     training={name:json.loads((run/name/'training.json').read_text()) for name in ('rl','sft')}
     for name,t in training.items():
@@ -90,7 +148,15 @@ def report(run):
     live={}
     for name in ('Agent','RL','SFT'):
         cfg,rows=completed(run/('live_'+name));live[name]={}
+        expected=p['initial_adapter'] if name=='Agent' else checkpoint_identity(run/('rl' if name=='RL' else 'sft')/'adapter')
+        tensor_hash=p['initial_trainable_sha256'] if name=='Agent' else training['rl' if name=='RL' else 'sft']['final_trainable_sha256']
+        if cfg['adapter']!=expected or cfg['loaded_lora_sha256']!=tensor_hash or cfg['modes']!=['FIXED','DYNAMIC']:
+            raise ValueError('live checkpoint/modes differ from frozen experiment')
+        for key in ('python','packages','model_metadata_sha256','weight_files'):
+            if cfg['provenance'][key]!=configs['Agent']['provenance'][key]:raise ValueError('live environment differs')
+        if cfg['generation_config']!=configs['Agent']['generation_config']:raise ValueError('live decoding differs')
         if len(rows)!=64 or {r['question_id'] for r in rows}!=set(p['live_ids']):raise ValueError('live denominator changed')
+        source_manifest['live_'+name]=dict(path=str(run/('live_'+name)),raw_sha256=sha256(run/('live_'+name)/'raw.jsonl'))
         live[name]['model_load_seconds']=cfg['model_load_seconds']
         for mode in ('FIXED','DYNAMIC'):
             rr=[r for r in rows if r['mode']==mode];tt=[r['tool'] for r in rr if r['tool']]

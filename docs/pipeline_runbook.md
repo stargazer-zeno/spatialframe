@@ -39,8 +39,10 @@ tmux new-session -d -s spatialframe-rl-smoke -c "$PWD" \
 $PY scripts/run_pipeline_v1.py --phase formal --smoke-run /path/to/completed_smoke
 ```
 
-正式controller也应置于tmux中运行。每个run的identity/status保存主机、PID、命令、GPU、子进程与终态；日志在run内。客户端断开不会停止tmux。失败立即停止后续依赖，不无限重试。训练当前没有optimizer/scheduler/RNG恢复实现，不能声称无损恢复；异常保留部分产物，禁止拼接推理raw或静默重训正式实验。
+正式controller也应置于tmux中运行。若 `launch_formal.json` 已存在，先核对其所属主机、run/status与实际进程，续接不得再次运行启动命令。每个run的identity/status保存主机、PID、命令、GPU、子进程与终态；日志在run内。客户端断开不会停止tmux。失败立即停止后续依赖，不无限重试。训练当前没有optimizer/scheduler/RNG恢复实现，不能声称无损恢复；异常保留部分产物，禁止拼接推理raw或静默重训正式实验。
 
 每次推理raw含实际动作、强制前缀、生成后缀、token ID、工具请求/结果引用、V3 SHA、原图SHA、答案解析和分组件成本。实际tool目录保存原始请求/返回与V3 PNG。模型/后端身份在config/protocol，完整source_snapshot留NAS。参考概率、优势、KL、clip比例、梯度和更新日志在训练run。紧凑raw/指标/协议随Git，权重/图像/完整run/环境留NAS并在最终索引记录SHA。
 
-报告入口为 `$PY -m mirrorframe.pipeline_v1 report --output /path/to/formal_run`；smoke验收为 `$PY -m mirrorframe.pipeline_v1 accept --smoke --output /path/to/smoke_run`。smoke通过才写接受记录；最终还需独立指标复算、浏览器和进程核验，不能把smoke验收当整轮完成。最终运行完整 `python -m unittest discover -s tests -v`，再独立从raw复算指标与配对。逐题页复用现有组件，只绑定127.0.0.1空闲端口，不声称验证用户的SSH转发。
+报告入口为 `$PY -m mirrorframe.pipeline_v1 report --output /path/to/formal_run`；smoke验收为 `$PY -m mirrorframe.pipeline_v1 accept --smoke --output /path/to/smoke_run`。smoke通过才写冻结记录；正式launch存在后该命令拒绝重写历史freeze。正式验收用 `$PY -m mirrorframe.pipeline_v1 accept --output /path/to/formal_run`：计算仍在运行或证据缺失返回 `not_complete` 和missing；已完成计算后核对320组/5120轨迹、共同起点与保存、原监督顺序、预算、报告绑定及全部紧凑SHA。最终还需独立指标复算、浏览器和进程核验，不能把smoke验收当整轮完成。最终运行完整 `python -m unittest discover -s tests -v`，再独立从raw复算指标与配对。逐题页复用现有组件，只绑定127.0.0.1空闲端口，不声称验证用户的SSH转发。
+
+最终证据放在 `artifacts/visual_agent_rl_v1/`：`independent_audit.json` 绑定raw来源清单、labels/protocol、metrics/costs SHA，覆盖4410＋490、50分层单元与40个配对比较；`browser_verification.json` 绑定review SHA、490卡片、全部唯一图片解码、筛选/原文和无页面异常；`method_audit.json` 绑定方法/手册SHA。`tests_final.json` 保存完整discover命令、日志SHA及src/scripts/tests的Python源文件SHA；`process_verification.json` 记录所属主机核实、compute_running=false、gpu_waiters=false和实际检查身份。以上是实际检查的记录，不由文件存在或阶段启动推断通过；无收益不影响工程验收，未运行不得通过。完整controller终态保留原记录，最终接受状态由acceptance.json表示。
