@@ -61,7 +61,7 @@ unknown、缺失和无效答案不获正确奖励；失败请求同样扣费。�
 
 两训练分支都从同一Agent独立加载，创建新AdamW，不恢复不存在的历史optimizer。BF16（含原输出投影）、gradient checkpointing、LR1e-6、warmup8后线性衰减，clip norm1。正式RL重新加载共同Agent，不继承smoke。RL同时更新动作与答案生成的语言LoRA，不能单独声称只学路由。
 
-有限train兼容性检查发现整段BF16评分与逐prefix采样差异；FP32输出投影虽减轻首例误差，后续仍超门槛，故未采用。最终选择一致的逐prefix路径；RL无cache生成及每个评分/反向token均会重新编码图像，逐pass记录实测编码次数、视觉token和时间，不把它冒称一次编码。正式greedy评价仍沿用既有cache路径，三checkpoint相同。
+有限train兼容性检查发现整段BF16评分与逐prefix采样差异；FP32输出投影虽减轻首例误差，后续仍超门槛，故未采用。最终选择一致的逐prefix路径；RL无cache生成及每个评分/反向token均会重新编码图像，逐pass记录实测编码次数、视觉token和时间，不把它冒称一次编码。正式greedy评价仍沿用既有cache路径，三checkpoint相同。 后续固定右pad/逐位置输出头探针在6段（单图/双图/EOS/块边界）的概率和因果误差均为0，但两段梯度relative L2为1.92%/1.69%、单步AdamW更新量差13.07%/6.46%，未通过预登记兼容性阈值；该提速候选被拒绝，正式保持已验收的逐prefix实现。详细原始证据见 `artifacts/visual_agent_rl_v1/padding_probe/`。
 
 SFT预算在RL完成、正式评价前冻结：累计rollout模型工作、旧/参考评分、策略反向与更新的墙钟秒数。模型/工具加载、工具CPU执行、日志与校验另列。SFT沿原固定顺序循环，smoke步耗时预估并固定学习率日程，在预算附近的完整optimizer步结束；报告实际偏差、暴露与全部token。这是墙钟匹配，不是精确FLOPs匹配，不因误差重训。
 

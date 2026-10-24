@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "auditor": "/root/independent_audit",
+  "method": "read-only independent CPU reparse, statistics, processor reconstruction and safetensors hashes",
+  "scope": "RL/SFT smoke and reload only; not formal experiment completion",
+  "run": "artifacts/runs/20261024T081041Z_pengxingchen-91_pipeline_smoke",
+  "common_initial_trainable_sha256": "e0e3243028b88e8362b45e30e60daf763a95186409273b3bf610fa7e3db21309",
+  "rl": {
+    "questions": 8,
+    "rollouts": 32,
+    "optimizer_updates": 2,
+    "nonzero_lr_updates": 2,
+    "correct": 28,
+    "reward_sum": 27.72,
+    "autonomous_requests": 14,
+    "tool_ok": 9,
+    "tool_unavailable": 5,
+    "failure_reasons": {
+      "query_unavailable": 1,
+      "detection_failed": 4
+    },
+    "backend_calls": 35,
+    "zero_variance_groups": 2,
+    "generated_tokens": 528,
+    "sampling_old_max_abs_error": 0,
+    "first_group_reference_old_max_abs_error": 0,
+    "second_group_kl_cpu": 0.00019192169694339528,
+    "second_group_kl_recorded": 0.00019192060126977807,
+    "gradient_norms": [
+      0.5328137278556824,
+      0.4209025800228119
+    ],
+    "changed_tensors": 112,
+    "total_tensors": 112,
+    "parameter_l1_change": 1.014191465685144,
+    "workflow_seconds": 1496.9763479651883,
+    "adapter_sha256": "964634c944a315bd449b1d33b1c299fba08fed3289e7b5869230e7663f0f4ca9"
+  },
+  "sft": {
+    "micro_steps": 16,
+    "optimizer_updates": 2,
+    "nonzero_lr_updates": 2,
+    "supervised_tokens": 187,
+    "prefix_tokens": 6860,
+    "visual_tokens": 3912,
+    "changed_tensors": 112,
+    "total_tensors": 112,
+    "parameter_l1_change": 0.7527684754459187,
+    "workflow_seconds": 30.486139317043126,
+    "adapter_sha256": "840f3c84d2bb991099bf1bcd54af868192f0748332f018be203b95558ace4b88"
+  },
+  "reload": {
+    "RL": {
+      "records": 12,
+      "dynamic_requests": 3,
+      "dynamic_ok": 3
+    },
+    "SFT": {
+      "records": 12,
+      "dynamic_requests": 2,
+      "dynamic_ok": 2
+    },
+    "each_fixed": {
+      "requests": 4,
+      "ok": 3,
+      "unavailable": 1
+    },
+    "forced_answer_valid": "4/4 per checkpoint"
+  },
+  "evidence_verified": false
+}

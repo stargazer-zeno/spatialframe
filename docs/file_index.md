@@ -489,5 +489,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |`docs/pipeline_runbook.md`|active操作手册；资源、环境、单题/批量/训练/controller命令及恢复限制，输入本地资源，输出可审计run。|
 |`artifacts/visual_agent_rl_v1/`|active/generated紧凑协议、精确replay manifest、inputs、原始用户任务、controller/probe日志及后续报告/验收；生成器为pipeline_resources/pipeline_report和controller，当前未完成正式训练。|
 |`artifacts/runs/*pipeline*`、`*logprob*`|generated/NAS；本轮实际smoke/失败/探针/后续正式运行的原始输出、源码快照、真实图像与权重；以各identity/config/status为准，普通Git不保存完整run。|
-
 |`src/mirrorframe/pipeline_accept.py`|active验收库；accept --smoke读取实际32 on-policy轨迹、权重/梯度、真实工具及重载，复算reward/优势/概率；成功写smoke_acceptance，不冒充最终独立验收。|
+|`scripts/probe_pipeline_padding.py`|active有限数值探针；固定train接口raw→相同右pad宽度/逐位置BF16输出头的逐prefix与整段概率/梯度、CPU副本单步更新比较，模型权重不变；候选未通过梯度/更新阈值，已拒绝；原始输出见artifacts/visual_agent_rl_v1/padding_probe/。|

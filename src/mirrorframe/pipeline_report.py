@@ -91,9 +91,14 @@ def report(run):
     for name in ('Agent','RL','SFT'):
         cfg,rows=completed(run/('live_'+name));live[name]={}
         if len(rows)!=64 or {r['question_id'] for r in rows}!=set(p['live_ids']):raise ValueError('live denominator changed')
+        live[name]['model_load_seconds']=cfg['model_load_seconds']
         for mode in ('FIXED','DYNAMIC'):
             rr=[r for r in rows if r['mode']==mode];tt=[r['tool'] for r in rr if r['tool']]
-            live[name][mode]=dict(n=len(rr),requests=len(tt),actual_backend_calls=sum(t['current_backend_calls'] for t in tt),
+            import numpy as np
+            latencies=[r['cost']['end_to_end_seconds'] for r in rr]
+            live[name][mode]=dict(latency_p50=float(np.percentile(latencies,50)),latency_p95=float(np.percentile(latencies,95)),
+                warm_end_to_end_seconds=sum(r['cost']['end_to_end_seconds'] for r in rr if not (r['tool'] and r['tool']['cold_start'])),
+                cold_end_to_end_seconds=sum(r['cost']['end_to_end_seconds'] for r in rr if r['tool'] and r['tool']['cold_start']),n=len(rr),requests=len(tt),actual_backend_calls=sum(t['current_backend_calls'] for t in tt),
                 success=sum(t['status']=='ok' for t in tt),failures=dict(Counter(t['failure_kind'] for t in tt if t['status']!='ok')),
                 cold_requests=sum(t['cold_start'] for t in tt),warm_requests=sum(not t['cold_start'] for t in tt),
                 components={k:sum(r['cost'][k] for r in rr) for k in ('end_to_end_seconds','decision_seconds','generation_seconds','generated_tokens','visual_tokens','image_encodings')},
@@ -123,6 +128,18 @@ def report(run):
     lines+=['','|划分|比较|纠错/致错|单题差及95%区间|配对差及95%区间|','|---|---|---|---|---|']
     for split in ('old_dev','new_eval'):
         for key,c in comparisons[split].items():lines.append(f"|{split}|{key}|{c['wrong_to_right']}/{c['right_to_wrong']}|{c['net_accuracy_change']:.4f} {c['net_change_ci95']}|{c['pairs']['net_accuracy_change']:.4f} {c['pairs']['net_change_ci95']}|")
+    lines+=['','|训练|optimizer步|非零LR步|工作流秒|样本/轨迹暴露|目标token|全部模型输入token|全部视觉token|','|---|---|---|---|---|---|---|---|']
+    for name,t in training.items():
+        passes=t.get('pass_costs')
+        all_input=sum(c['input_tokens'] for c in passes.values()) if passes else t['input_tokens']+t['supervised_tokens']
+        all_visual=sum(c['visual_tokens'] for c in passes.values()) if passes else t['visual_tokens']
+        exposure=t.get('rollouts',t.get('micro_steps'))
+        lines.append(f"|{name}|{t['optimizer_steps']}|{t['nonzero_lr_updates']}|{t['workflow_seconds']:.3f}|{exposure}|{t['supervised_tokens']}|{all_input}|{all_visual}|")
+    lines+=['','|在线checkpoint/模式|题数|实际请求|成功|cold请求|端到端总秒|p50秒|p95秒|','|---|---|---|---|---|---|---|---|']
+    for name,values in live.items():
+        for mode in ('FIXED','DYNAMIC'):
+            v=values[mode]
+            lines.append(f"|{name}/{mode}|{v['n']}|{v['requests']}|{v['success']}|{v['cold_requests']}|{v['components']['end_to_end_seconds']:.3f}|{v['latency_p50']:.3f}|{v['latency_p95']:.3f}|")
     lines+=['','实际训练/在线组件成本与冷启动在costs.json；完整body/screen、身体左右召回、失败、请求、历史缓存去重在metrics.json。',
         '强制answer与旧C0指令遵循协议不同。所有失败计入主分母；区间跨零不等于等效；减少请求不等于整体提速。',
         '本轮一次配置、单种子及历史开发数据，不作独立泛化主张。不自动追加实验；第二阶段身份机制未执行。']

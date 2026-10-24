@@ -1,0 +1,974 @@
+{
+  "results": [
+    {
+      "kind": "decision",
+      "width": 256,
+      "gradient": {
+        "relative_l2": 0.019174926359018206,
+        "cosine": 0.9998164551368159,
+        "norm_a": 0.779536218192769,
+        "norm_b": 0.7787784585910571,
+        "max_abs": 0.0004177587106823921,
+        "finite": true
+      },
+      "update": {
+        "relative_l2": 0.13071528166648255,
+        "cosine": 0.991456786244379,
+        "norm_a": 0.0019039497839889708,
+        "norm_b": 0.001903956173211199,
+        "max_abs": 1.9998406060039997e-06,
+        "finite": true
+      },
+      "significant_tensors": [
+        {
+          "name": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.02159924991428852
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.024215638637542725
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.1.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.025521475821733475
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.1.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.024470215663313866
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.2.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.06514830142259598
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.2.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.026083119213581085
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.01618253067135811
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.024516278877854347
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.02453595958650112
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.023855319246649742
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.017515795305371284
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.02601752057671547
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.02226359024643898
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.024546843022108078
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.4.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.014704219996929169
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.4.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.02447531186044216
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.5.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.01793847046792507
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.5.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.024400077760219574
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.6.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.021405087783932686
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.6.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.023965774103999138
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.018694059923291206
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.021406231448054314
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.020660053938627243
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.024152064695954323
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.026861002668738365
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.021869784221053123
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.033430106937885284
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.0204996969550848
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.8.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.013425379991531372
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.8.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.02153198979794979
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.9.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0143584618344903
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.9.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.020096145570278168
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.10.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.028502654284238815
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.10.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.01885358989238739
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.018606748431921005
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.017205845564603806
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.014868631958961487
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.018650531768798828
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.008017528802156448
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.017533326521515846
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.013996604830026627
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.016836855560541153
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.12.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.010029646568000317
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.12.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.016469184309244156
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.13.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.008642922155559063
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.13.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.015408944338560104
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.14.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0058883302845060825
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.14.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.01400077622383833
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.008939436636865139
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.01309310831129551
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.011221785098314285
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.015019881539046764
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.00954240933060646
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.01443534530699253
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.006174413952976465
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.01445768866688013
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.16.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.007790241856127977
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.16.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.01325064618140459
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.17.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.008400050923228264
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.17.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.011830262839794159
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.18.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.007973507978022099
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.18.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.013533970341086388
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.006083451211452484
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.009789206087589264
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.00839575007557869
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.010345361195504665
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.007913323119282722
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.014119339175522327
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.0041679441928863525
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.012135827913880348
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.20.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.007363395765423775
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.20.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.013921081088483334
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.21.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.01030073780566454
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.21.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.01351528987288475
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.22.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0068037910386919975
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.22.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.01491258293390274
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.002975109266117215
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.008107904344797134
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.008240671828389168
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.010905834846198559
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.008233064785599709
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.012746498920023441
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.00579577824100852
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.01177852414548397
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.24.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.010282089933753014
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.24.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.014783630147576332
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.25.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.006977412384003401
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.25.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.012441114522516727
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.26.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.005627517122775316
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.26.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.012282096780836582
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.007280021905899048
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.009989704936742783
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.00798921287059784
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.013130581006407738
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.007176905870437622
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.01091837789863348
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.006646931637078524
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.010210012085735798
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.28.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.009099737741053104
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.28.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.010871541686356068
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.29.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.006445159669965506
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.29.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.01007886603474617
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.30.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.006518146954476833
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.30.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.008520154282450676
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 6.891092851901703e-08
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 5.82042432029084e-08
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.004623473156243563
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.00731286546215415
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.0015076511772349477
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.0026018887292593718
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 6.41891659824978e-08
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 4.723285940144706e-08
+        }
+      ],
+      "zero_gradient_tensors": [],
+      "seconds_whole_prefix": [
+        1.6952798031270504,
+        21.23197318892926
+      ],
+      "losses": [
+        0.7500010270338792,
+        0.7500010132789613
+      ],
+      "train_eval_probability_drifts": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    },
+    {
+      "kind": "tool_answer",
+      "width": 1024,
+      "gradient": {
+        "relative_l2": 0.016882397379134762,
+        "cosine": 0.9998689595814613,
+        "norm_a": 0.005352849327650943,
+        "norm_b": 0.005377792269099561,
+        "max_abs": 6.181508069857955e-06,
+        "finite": true
+      },
+      "update": {
+        "relative_l2": 0.06458823217441248,
+        "cosine": 0.9979143187549858,
+        "norm_a": 0.0017401046224817813,
+        "norm_b": 0.0017402184902767612,
+        "max_abs": 1.9741710275411606e-06,
+        "finite": true
+      },
+      "significant_tensors": [
+        {
+          "name": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.025654107332229614
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.0.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.021755721420049667
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.1.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.031116966158151627
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.1.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.02131972648203373
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.2.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.022021498531103134
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.2.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.021434366703033447
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.019479092210531235
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.02227264828979969
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.016568975523114204
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.019579168409109116
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.009521214291453362
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.02279507741332054
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.02313828095793724
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.3.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.020529456436634064
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.4.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.021510884165763855
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.4.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.020171482115983963
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.5.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.01685725897550583
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.5.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.01994824968278408
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.6.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.027208583429455757
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.6.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.019528312608599663
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.015746327117085457
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.018176043406128883
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.01630309224128723
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.019471511244773865
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.009447071701288223
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.02038557268679142
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.013440982438623905
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.7.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.01697920635342598
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.8.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.013441589660942554
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.8.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.016341164708137512
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.9.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.010503767989575863
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.9.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.015502946451306343
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.10.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0042054420337080956
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.10.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.014416808262467384
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.00877913273870945
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.013946512714028358
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.012367520481348038
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.014115484431385994
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.019006960093975067
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.013313455507159233
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.010897768661379814
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.11.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.011421033181250095
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.12.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.007045030128210783
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.12.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.012325514107942581
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.13.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.009070525877177715
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.13.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.011507193557918072
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.14.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.005137262865900993
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.14.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.009633448906242847
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.01037419494241476
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.00788468960672617
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.007974556647241116
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.009438569657504559
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.014837861992418766
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.008530438877642155
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.00711119594052434
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.15.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.0100988345220685
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.16.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.005457658786326647
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.16.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.00846837367862463
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.17.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.006206107791513205
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.17.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.009019396267831326
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.18.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.014690980315208435
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.18.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.009968070313334465
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.001728000701405108
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.007803602144122124
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.004945991560816765
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.00726700946688652
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.00494721345603466
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.010011482983827591
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.0031102600041776896
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.19.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.009112582542002201
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.20.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0038848535623401403
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.20.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.00950369331985712
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.21.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0053529683500528336
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.21.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.009011066518723965
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.22.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0035691550001502037
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.22.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.008349363692104816
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.0028918052557855844
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.005452477838844061
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.005288559477776289
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.006253605242818594
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.0042345281690359116
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.010906744748353958
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.002631476381793618
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.23.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.008422872982919216
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.24.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0032281221356242895
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.24.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.009421458467841148
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.25.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.003934815991669893
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.25.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.011697977781295776
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.26.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.003601444186642766
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.26.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.010721142403781414
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 0.0036514103412628174
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 0.007004858460277319
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.003358525922521949
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.0058371094055473804
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.005046155769377947
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.007984613999724388
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 0.001469099777750671
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.27.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 0.005395413376390934
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.28.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.003299024188891053
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.28.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.007490514311939478
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.29.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0023969945032149553
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.29.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.006520371418446302
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.30.linear_attn.in_proj_qkv.lora_A.default.weight",
+          "relative_l2": 0.0015547326765954494
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.30.linear_attn.in_proj_qkv.lora_B.default.weight",
+          "relative_l2": 0.005449795164167881
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.q_proj.lora_A.default.weight",
+          "relative_l2": 4.085061533487533e-08
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.q_proj.lora_B.default.weight",
+          "relative_l2": 5.186874929563601e-08
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.k_proj.lora_A.default.weight",
+          "relative_l2": 0.0006347994785755873
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.k_proj.lora_B.default.weight",
+          "relative_l2": 0.002667458262294531
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.v_proj.lora_A.default.weight",
+          "relative_l2": 0.0002164722391171381
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.v_proj.lora_B.default.weight",
+          "relative_l2": 0.0009031611843965948
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.o_proj.lora_A.default.weight",
+          "relative_l2": 4.263833375262038e-08
+        },
+        {
+          "name": "base_model.model.model.language_model.layers.31.self_attn.o_proj.lora_B.default.weight",
+          "relative_l2": 4.4224325534969466e-08
+        }
+      ],
+      "zero_gradient_tensors": [],
+      "seconds_whole_prefix": [
+        2.762643094174564,
+        37.43910695426166
+      ],
+      "losses": [
+        0.7500010270338792,
+        0.7500010132789613
+      ],
+      "train_eval_probability_drifts": [
+        0.0,
+        0.0
+      ],
+      "passed": false
+    }
+  ],
+  "complete": true,
+  "all_passed": false
+}

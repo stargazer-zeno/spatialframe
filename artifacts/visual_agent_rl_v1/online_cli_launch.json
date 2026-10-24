@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+    "-m",
+    "mirrorframe.pipeline_v1",
+    "online",
+    "--image",
+    "/root/nas/spatialframe_tasks/visual-assistance-prep/data/mirrorqa_dedup_v1/images/human_upper_limb0739.jpg",
+    "--question",
+    "蓝色短袖女子的横在身前握白色遥控器的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+    "--checkpoint",
+    "/root/nas/spatialframe_tasks/visual-agent-sft-v1/artifacts/runs/20261023T130735Z_pengxingchen-91_visual_agent_sft_v1/training/adapter"
+  ],
+  "selection": "first autonomous locate in fixed train interface smoke; no gold inspected",
+  "question_id": "mq_d2344c41262867045cc6_screen"
+}

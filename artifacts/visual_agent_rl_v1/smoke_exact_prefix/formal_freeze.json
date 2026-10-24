@@ -1,0 +1,24 @@
+{
+  "protocol_sha256": "371754e98d017b858a0b1fe702d6eac16862b2215cc0c8e424cae13655edba14",
+  "smoke_acceptance_sha256": "923fb205e6cf64394d7a80a01b1981c8ac059546eb656b115b0fb737f4b06c37",
+  "core_sources": {
+    "src/mirrorframe/pipeline_v1.py": "e382eb9b89a4305f6727080b2f72e424e8157e1c961ab6de79a60729d3b1bda5",
+    "src/mirrorframe/pipeline_resources.py": "3fe70f380390847c4152e9598b2737ec2447a1274fb505334119085a2d8db209",
+    "src/mirrorframe/pipeline_training.py": "b6048bb2c1f86afcd45ddc1b80b033ee9df2b2c4a526aa8ddcd6e570de4346b5",
+    "src/mirrorframe/visual_agent_dialogue.py": "cb26761d3e4b702b930dd87944ed589953a15bdbc373c2efcce3da9f7ce878a8",
+    "src/mirrorframe/trajectory_dialogue.py": "65d5b656b8e482fc3980c61e2b9a611a48eab5c47d489a5c763156bad37e2da9",
+    "src/mirrorframe/model.py": "ddcf9b0a7f461b580a0c32da52ac8e0775bebde6fc851f075f764e47a3e43413",
+    "src/mirrorframe/visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475",
+    "src/mirrorframe/query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+    "src/mirrorframe/fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+    "scripts/run_pipeline_v1.py": "70386861507cc312702a3782ac08f7d848f4b6516957ae0fc773b3d8c1124709"
+  },
+  "numerical_path": "BF16 no-cache exact-prefix/single-logit scoring; per-token backward",
+  "probability_tolerance": 1e-05,
+  "use_cache_during_rl": false,
+  "encoder_cache": false,
+  "cost_rule": "pass_costs includes every repeated prefix and actual encoding; summary input_tokens is only generation prefix count, not all-pass total",
+  "inference": "unchanged historical BF16 cached greedy for all three checkpoints",
+  "frozen_before_formal_evaluation": true,
+  "formal_not_started": true
+}

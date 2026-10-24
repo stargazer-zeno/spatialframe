@@ -1,0 +1,16 @@
+{
+  "raw": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T075528Z_pengxingchen-91_pipeline_smoke/interface_smoke/raw.jsonl",
+  "raw_sha256": "13b800a0d737e2783807912b9a86c4e39c48bcf10e7a0fc5b0016207ef501c6c",
+  "thresholds": {
+    "probability_max_abs": 1e-05,
+    "gradient_relative_l2": 0.01,
+    "gradient_cosine": 0.9999,
+    "significant_tensor_relative_l2": 0.03,
+    "significant_tensor_norm_fraction": 0.0001,
+    "update_relative_l2": 0.01,
+    "update_cosine": 0.9999
+  },
+  "gradient_cases": "first decision and first tool_answer",
+  "objective": "GRPO advantage=-.75, old=detached current, reference=old+.01; token mean",
+  "optimizer": "independent CPU copies: AdamW lr1e-6 betas(.9,.999),eps1e-8,weight_decay.01,clip1"
+}
