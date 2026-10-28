@@ -1,8 +1,8 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-24。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-28。
 
-## 当前阶段：单次V3 Pipeline正式RL运行中，尚未交付（2026-10-24）
+## 当前阶段：单次V3 Pipeline正式SFT-Control运行中，尚未交付（2026-10-28）
 
 本轮用户附件已授权连续完成方法、在线入口、公平直答、一次GRPO及同起点墙钟匹配SFT、完整评价与交付；取消尚未开始的论文稿/投稿/综述，第二阶段身份绑定暂不执行。完整任务保存在 `artifacts/visual_agent_rl_v1/user_request.txt`。以下历史阶段的停止要求已由本轮明确授权解除，不重训已有SFT。
 
@@ -10,11 +10,11 @@
 - **已完成工程/接口：** 统一online/replay/evaluate/live/rl/sft/report/accept入口、依赖controller、方法定义与手册。1770题/885图、Agent adapter与旧工具首次校验通过，32 train题及train顺序已冻结。12条接口smoke、两检查点各12条保存重载均通过；独立重建processor输入/生成token与工具/V3 SHA通过。单题 `20261024T084759Z_pengxingchen-91_pipeline_online` 只给image/question/checkpoint，实际自主请求1、后端3调用、0缓存，V3进入最终回答；21生成token、3图像编码、端到端20.574880秒（另model load22.692552秒）。详见online_cli/independent_audit.json，精确源码以各source_snapshot为准。
 - **已完成训练smoke：** `20261024T081041Z_pengxingchen-91_pipeline_smoke` 的RL为8题×4=32轨迹、528生成token、2次非零梯度/非零LR更新，workflow1496.976348秒；采样/old误差0、初始ref/old误差0，第二步mean KL0.0001919206，两个零方差题组保留。14次自主实际请求（9ok/5unavailable）、35后端调用，零缓存；参考hash不变。RL/SFT共同Agent独立起点，112/112语言LoRA张量各自改变，L1为1.0141914657/0.7527684754；SFT16微步/2更新、30.486139秒。保存重载与独立审计通过，证据在 `artifacts/visual_agent_rl_v1/smoke_exact_prefix/`。这些不是正式结果。
 - **数值选择与失败保留：** 初始整段BF16评分与采样有约0.057/0.063 logprob差，FP32头后续仍差0.035，均未采用。逐prefix路径已验证完全对齐。后续固定pad/逐位置输出头有限探针的6段概率/因果误差0，但gradient相对L2 1.92%/1.69%、AdamW更新量差13.07%/6.46%，未过预登记阈值，候选拒绝。正式保持BF16无cache逐token前向/立即反向；完整失败与probe保留，不放宽门槛。首次tmux PYTHONPATH、强制prefix多模态mask、参考adapter载入精度修复也保留原失败。
-- **唯一正式运行：** `artifacts/runs/20261024T085010Z_pengxingchen-91_pipeline_formal`，tmux `spatialframe-rl-formal`，controller PID1277191、RL worker PID1277205（仅历史定位，后续须核实命令），GPU0 UUID `GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2`。实际推理/训练源提交 `9d7565f0be7b6582c8eab22af46f6f540f2fa050`，已推送核对；身份/命令见launch_formal.json与run/config/source_snapshot。formal_freeze已绑定核心代码，后续仅CPU报告/验收增强，冻结训练/推理核心未改。
-- **已观察正式进展：** 首组16轨迹/4题、首次optimizer更新完成，gradient0.5468717、LR1.25e-7、272生成token，sample/old/ref误差0；8次请求全部明确cache_replay，当前后端0调用。独立CPU审计精确问题/图像/后端缓存、奖励/优势及token/成本通过，绑定前16行SHA，见formal_first_group_audit.json。首组模型工作流890.593829秒，不能视为320组完成或最终收益；正在后续组。按smoke/首组粗估RL约3天，追加SFT另按RL实际时间匹配，估计非保证。没有启动第二次正式训练。
+- **唯一正式运行：** `artifacts/runs/20261024T085010Z_pengxingchen-91_pipeline_formal`，主机pengxingchen-91，tmux `spatialframe-rl-formal`，controller PID1277191；阶段/子进程身份以run内`status.json`和主机命令核对。实际推理/训练源提交 `9d7565f0be7b6582c9eab22af46f6f540f2fa050`，已推送核对；身份/命令见`artifacts/visual_agent_rl_v1/launch_formal.json`与run/config。formal_freeze已绑定核心代码，冻结训练/推理核心未改。
+后台交接快照（2026-10-28）：SFT optimizer_step=6603，workflow=106726.12秒/登记预算207716.89秒（51.38%）；worker PID1942071仍由controller PID1277191管理，run status为running/sft，SFT status为training。主机pengxingchen-91上的tmux会话spatialframe-rl-formal仍存在，pane PID为1277191；tmux list-clients为空，当前没有连接客户端，SSH断开不会结束该pane或训练。没有向训练/controller发送信号，也未干预其他用户进程。按登记预算估算SFT尚需约28小时；随后约3920个新评价单元和192个真实在线调用粗估24–35小时，再加报告、复算、页面/测试/验收和Git交付约2–6小时。总剩余粗估约2.3–3天，考虑执行速度及资源波动对外按2–4天安排；待SFT、评价和controller结束后统一检查，不做实时轮询。
 - **检查与验收实现：** 最后代码变更后258项完整unittest通过（21.413秒），记录tests_acceptance.log/tests_final.json及源文件SHA；新增11项targeted通过，两份真实reload raw经过加强后的绑定校验。最终accept核对训练/预算/完整主表来源与checkpoint、独立复算、浏览器、测试和进程证据，缺项返回not_complete。正式运行中实测返回not_complete；不会重写freeze。当前不存在最终报告/最终验收通过的事实。
-- **资源与保存：** 本机任务venv `/root/.cache/spatialframe/visual-agent-rl-v1-env` 继承既有spatialframe依赖，pip check通过，共享Conda未升级。原模型/图片/自动缓存复用，身份以protocol/model_index映射为准；Agent adapter SHA `fd5748b326f43fdc4490fd129eee6991e9501659fab25ff9124161087a43dbe3`。紧凑smoke/失败/raw/协议/测试/审计随Git，权重、完整run、图像与环境仍NAS/本机。正式controller活动日志仅本地，未当不可变证据提交。旧smoke/probe/单题/test进程已退出；当前正式controller/RL仍运行，一次仅一张GPU，无GPU等待器。无训练恢复支持，不能中断后声称无损恢复。
-- **下一动作与验收条件：** 保持这一个正式run：RL5120轨迹/320名义更新→实际工作流预算冻结→同Agent一次SFT→V640/Agent强制直答与RL/SFT三模式（主表4410＋锚点490，Agent旧980仅身份一致复用）→三checkpoint固定32题真实在线。controller完成后生成报告、独立全量复算与中文分析、回环页面/全部图片验证、权重/成本/方法审计、最终进程退出与GPU释放，accept通过再交付并推送核实SHA。若controller失败，保留原失败和部分产物，先查原因；不得重复已完成训练或拼接不同推理run。当前阶段未完成，不将启动或首组审计当最终交付。
+- **资源与保存：** 本机任务venv `/root/.cache/spatialframe/visual-agent-rl-v1-env` 继承既有spatialframe依赖，pip check通过，共享Conda未升级。原模型/图片/自动缓存复用，身份以protocol/model_index映射为准；Agent adapter SHA `fd5748b326f43fdc4490fd129eee6991e9501659fab25ff9124161087a43dbe3`。紧凑smoke/失败/raw/协议/测试/审计随Git，权重、完整run、图像与环境仍NAS/本机。正式controller活动日志仅本地，未当不可变证据提交；旧smoke/probe/单题/test进程已退出。当前正式controller/SFT-Control仍运行，仅使用一张GPU，无GPU等待器。controller在tmux服务器端运行且当前无客户端连接。用户准备断开SSH；保持pane和GPU任务不变，待run全部阶段结束后再统一检查。无训练恢复支持，不能中断后声称无损恢复。
+- **下一动作与验收条件：** 保持这一个正式run，让SFT-Control按登记墙钟预算完成；不实时轮询。用户重连/全部阶段结束后，先核对tmux、controller终态和GPU，再统一检查controller随后依序执行的三checkpoint×三模式完整评价（主表4410＋V640锚点490，Agent旧980仅身份一致复用）和三checkpoint固定32题真实在线。完成后生成报告、独立全量复算与中文分析、回环页面/全部图片验证、权重/成本/方法审计、最终进程退出与GPU释放，accept通过再交付并推送核实SHA。若controller失败，保留原失败和部分产物，先查原因；不得重复已完成训练或拼接不同推理run。当前阶段未完成。
 
 以下为历史已完成记录，不覆盖本轮当前状态。
 
