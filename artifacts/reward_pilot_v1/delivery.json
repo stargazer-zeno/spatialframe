@@ -1,0 +1,61 @@
+{
+  "status": "已完成",
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261030T124558Z_pengxingchen-91_reward_pilot",
+  "controller": {
+    "status": "compute_complete",
+    "host": "pengxingchen-91",
+    "pid": 2451689,
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261030T124558Z_pengxingchen-91_reward_pilot",
+    "completed": [
+      {
+        "stage": "smoke",
+        "status": "complete",
+        "exit_code": 0,
+        "wall_seconds": 1398.481679406017,
+        "gpu": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      },
+      {
+        "stage": "train_cost",
+        "status": "complete",
+        "exit_code": 0,
+        "wall_seconds": 11514.865143011324,
+        "gpu": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95"
+      },
+      {
+        "stage": "train_acc",
+        "status": "complete",
+        "exit_code": 0,
+        "wall_seconds": 11770.738171921112,
+        "gpu": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      },
+      {
+        "stage": "eval_cost",
+        "status": "complete",
+        "exit_code": 0,
+        "wall_seconds": 322.32473353110254,
+        "gpu": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95"
+      },
+      {
+        "stage": "eval_acc",
+        "status": "complete",
+        "exit_code": 0,
+        "wall_seconds": 395.3193683642894,
+        "gpu": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+      }
+    ],
+    "elapsed_seconds": 25402.463281024247
+  },
+  "verification": {
+    "status": "complete",
+    "integer_recount": true,
+    "cards": 106,
+    "failures": {}
+  },
+  "tests_passed": true,
+  "images_decoded": true,
+  "log": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/reward_pilot_v1/tests_delivery_full.log",
+  "log_sha256": "df5d11a168b435cc1f38a024be6ec622437109852f20a3573a480745bb6af08a",
+  "host": "pengxingchen-91",
+  "pid": 2460657,
+  "source_commit": "3b7b0d3cae2c3e01fa7f1dcf82d7dc464d034160"
+}

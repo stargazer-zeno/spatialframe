@@ -3,6 +3,17 @@
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-28。
 
 
+## 2026-10-30 准确率优先奖励对照：已完成
+
+本轮用户授权离线诊断及一次小规模R-cost/R-acc，不授权继续正式训练。controller已退出，阶段终态 `compute_complete`；各组真实完成/失败见 `/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261030T124558Z_pengxingchen-91_reward_pilot/status.json`。报告见[奖励对照报告](reward_pilot_v1_report.md)。
+
+- 任务分支 `research/visual-agent-rl-v1-20261024`；主机 `pengxingchen-91`；本轮源身份见冻结 `artifacts/reward_pilot_v1/protocol.json` 与各source_snapshot。
+- 32源图64训练题，53源图106校准题；两组均从同一已验收Agent独立初始化。数据保持历史开发暴露及evidence_verified=false；未下载数据、未新增dev推理。
+- 完成状态 `complete`；完整unittest通过=True；逐题图像可解码=True。模型/完整raw仅NAS；紧凑产物和来源按本任务索引保存。
+- 本轮停止；下一项只建议、不自动执行。测试/资源/报告缺项必须先如实处理，未运行不计负结果，不续用部分训练权重。
+- Git推送与远端SHA记录在 `artifacts/reward_pilot_v1/git_handoff.json`（本机运行后记录），不得把NAS可见当Git备份。
+
+
 ## 2026-10-30 当前阶段：准确率优先奖励诊断与64题小规模对照
 
 用户已授权本轮完整执行：旧正式实验收口、离线奖励/教师诊断、R-cost/R-acc各16步及53对校准评价，最后交付停止。不扩大数据，不写论文，不新增dev推理，不自动追加正式训练。

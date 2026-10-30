@@ -1,0 +1,66 @@
+{
+  "optimizer_steps": 16,
+  "rollouts": 256,
+  "question_visits": 64,
+  "nonzero_lr_updates": 15,
+  "positive_gradient_steps": 15,
+  "zero_variance_groups": 11,
+  "workflow_seconds": 11472.440786304884,
+  "rollout_model_seconds": 1286.7191623803228,
+  "scoring_seconds": 2553.786243560724,
+  "update_seconds": 7631.935380363837,
+  "tool_dispatch_seconds": 0.5454944651573896,
+  "logging_seconds": 0.45338202361017466,
+  "pass_costs": {
+    "generation": {
+      "input_tokens": 1749219,
+      "generated_tokens": 4336,
+      "visual_tokens": 971025,
+      "image_encodings": 5506
+    },
+    "old_score": {
+      "input_tokens": 1749219,
+      "generated_tokens": 4336,
+      "visual_tokens": 971025,
+      "image_encodings": 5506
+    },
+    "reference_score": {
+      "input_tokens": 1749219,
+      "generated_tokens": 4336,
+      "visual_tokens": 971025,
+      "image_encodings": 5506
+    },
+    "update": {
+      "input_tokens": 1749219,
+      "generated_tokens": 4336,
+      "visual_tokens": 971025,
+      "image_encodings": 5506
+    }
+  },
+  "wall_seconds": 11477.122628918849,
+  "supervised_tokens": 4336,
+  "input_tokens": 148911,
+  "visual_tokens": 971025,
+  "sampling_alignment_max_abs": 0.0,
+  "initial_reference_logprob_max_abs": 0.0,
+  "steps_sha256": "d3fd7b601ae83539d297459441528e01bb8aea58bfc7deb8c52206ce5b7a9e87",
+  "rollouts_sha256": "7161fad7ad1913d162d20c850f85e54350884a79b20bf4e012b7d24ad38a785d",
+  "initial_trainable_sha256": "e0e3243028b88e8362b45e30e60daf763a95186409273b3bf610fa7e3db21309",
+  "final_trainable_sha256": "fb60a7af9759c1d2d4da699185634929ea326ee9a0ab37bbf7230f25587bd274",
+  "parameter_l1_change": 13.990888832136989,
+  "peak_gpu_bytes": 9823107072,
+  "evidence_verified": false,
+  "final_reference_sha256": "e0e3243028b88e8362b45e30e60daf763a95186409273b3bf610fa7e3db21309",
+  "adapter_sha256": {
+    "README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+    "adapter_model.safetensors": "4102a119610e33ac97ded93a83e839afe700652ccd279091a3e5ff7dba0ef35b",
+    "adapter_config.json": "388b95254588be2c608cc2f1a0ce38db77544f7bd065e50628128e70aba5bcd4",
+    "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+    "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749"
+  },
+  "saved_reload_sha256": "fb60a7af9759c1d2d4da699185634929ea326ee9a0ab37bbf7230f25587bd274",
+  "effective_update": true,
+  "status": "training_complete"
+}
