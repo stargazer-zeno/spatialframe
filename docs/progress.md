@@ -8,11 +8,11 @@
 用户已授权本轮完整执行：旧正式实验收口、离线奖励/教师诊断、R-cost/R-acc各16步及53对校准评价，最后交付停止。不扩大数据，不写论文，不新增dev推理，不自动追加正式训练。
 
 - checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支 `research/visual-agent-rl-v1-20261024`，主机pengxingchen-91。同任务旧计算及原CLI任务已结束、开始前工作区干净；其他服务不改动。
-- 旧正式run九阶段均exit0。已生成4410主单元＋490锚点报告；独立复算50分层单元/40比较全部一致；浏览器490卡片、400图片、16筛选通过。旧formal最终accept尚需补齐方法/进程/测试绑定，不能把新smoke当旧正式验收。
+- 旧正式run九阶段均exit0。已生成4410主单元＋490锚点报告；独立复算50分层单元/40比较全部一致；浏览器490卡片、400图片、16筛选通过。旧formal最终accept现已passed（所有missing为空），方法/进程/测试绑定及5120轨迹、103528个SFT微步核验通过。
 - 离线诊断：旧教师162正例中97来自内容错误、65来自格式失败；912个混合动作组中576全对、48全错、288对错混合。原扣分对全对混合组产生反调用优势。采样调用率首32步233/512、末32步101/512，与最终贪心零调用需分别解释。
 - 新协议 `artifacts/reward_pilot_v1/protocol.json` 已冻结：upper/lower各16源图、共64题，seed20260920；与106题校准按source_group/pair_id/imageSHA隔离。两组共同Agent独立起点，16步/256轨迹，warmup2/末步LR0（15非零步），只变扣分0.02或0。2步smoke用同数值路径与真实缓存，正式重新初始化。
 - 原 `pipeline_training.py` 未改；新增reward_pilot独立入口，沿用精确prefix生成/评分/反向。GPU阶段最多一张、无长等待；总训练8h（含smoke）、评价1h；超时只终止自己新建的进程组并保留部分结果。
-- 5项针对测试及263项完整unittest通过（23.362秒）；此后新增离线审计/收尾脚本将在交付前再完整检查。正式短训练是否启动/完成只看launch及其run/status，不根据本段推断。
+- 5项针对测试及263项完整unittest通过（23.362秒）；此后新增离线审计/收尾脚本将在交付前再完整检查。新短训练已于2026-10-30 12:45:58 UTC在tmux `spatialframe-reward-pilot`启动：controller PID2451689、smoke PID2451696，GPU UUID72f3be6a-e5c2-ba94-bfd8-48a7658e21f2；run为 `artifacts/runs/20261030T124558Z_pengxingchen-91_reward_pilot`。这些PID仅定位历史，当前完成状态必须读launch/run/status，不可据此kill。训练源提交256720c，完整源码身份见各snapshot及pilot协议。
 - 运行入口 `python -m mirrorframe.reward_pilot controller`；tmux中独立于SSH执行，launch保存run/PID/host。结束后CPU脚本负责报告核验、测试、文档及当前分支push/远端SHA；失败如实记录，不重启训练。
 - 逐题旧页面 `artifacts/visual_agent_rl_v1/results/review.html`；本轮页面完成后在 `artifacts/reward_pilot_v1/results/review.html`。全部模型/完整run保留NAS，紧凑raw/协议/报告随Git，evidence_verified=false。
 
