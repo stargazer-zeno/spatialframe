@@ -4,6 +4,23 @@
 
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
+
+## 2026-10-30 奖励小对照新增文件
+
+|路径|用途与输入/输出|状态|
+|---|---|---|
+|src/mirrorframe/reward_pilot.py|prepare/diagnose/controller/train/evaluate/report入口；冻结资源→分层抽样、预算控制、独立run|active|
+|src/mirrorframe/reward_pilot_training.py|由reward_pilot train调用；同Agent/真实缓存→精确prefix小规模RL；仅奖励/顺序/日程版本化|active|
+|src/mirrorframe/reward_pilot_eval.py|由reward_pilot evaluate调用；最终adapter＋106校准题→318真实回答，不读dev进行推理|active|
+|src/mirrorframe/reward_pilot_report.py|diagnose/report；旧轨迹/教师与新raw→来源绑定统计、配对区间、中文报告及逐题页|active|
+|tests/test_reward_pilot.py|unittest；奖励中性、格式/内容区分、抽样隔离和实际LR日程|active|
+|scripts/audit_pipeline_formal.py|独立CPU复算旧正式50单元/40比较，匹配冷启动样本及真实浏览器验证|active|
+|scripts/finalize_reward_pilot.py|controller退出后单次CPU收尾；真实状态→测试/图像检查/文档/提交和限时push，不重启计算|active|
+|docs/reward_pilot_v1_report.md|收尾脚本在实际结果产生后生成的中文报告；完成前不存在不冒称交付|generated after run|
+|artifacts/reward_pilot_v1/|协议/抽样、离线诊断、测试、launch、紧凑raw、指标与页面；reward_pilot和审计脚本生成；原始完整run/权重按索引引用NAS|generated / compact Git|
+|artifacts/runs/*reward_pilot*/|controller/子任务日志、初始化/源码快照、原始轨迹和最终adapter；按launch定位，不支持无损恢复|generated / NAS|
+|artifacts/visual_agent_rl_v1/results/、completed/|旧正式冻结结果的报告、逐题页、紧凑原始记录；pipeline_report生成，audit_pipeline_formal独立复核|generated / Git|
+
 ## 手写文件
 
 | 路径 | 作用 | 使用方式／输入输出 | 状态 |

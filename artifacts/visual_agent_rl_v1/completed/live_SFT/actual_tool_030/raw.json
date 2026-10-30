@@ -1,0 +1,136 @@
+{
+  "image_sha256": "a039accbea2542eba46aa5f65b963aa15c5e45c1660ab3c0da30ebcb9be29bdf",
+  "question": "打网球的人的身后的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person.",
+        "seconds": 7.5206981878727674,
+        "candidates": [
+          {
+            "box": [
+              291.9893798828125,
+              148.12210083007812,
+              414.8570251464844,
+              442.14300537109375
+            ],
+            "score": 0.845954954624176,
+            "label": "person"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          279,
+          118,
+          428,
+          472
+        ],
+        "seconds": 6.488552906550467,
+        "candidates": [
+          {
+            "box": [
+              67.39619445800781,
+              291.3911437988281,
+              111.8263931274414,
+              312.3904724121094
+            ],
+            "score": 0.5011144280433655,
+            "label": "foot"
+          },
+          {
+            "box": [
+              14.642339706420898,
+              274.7596740722656,
+              51.77238845825195,
+              324.1169738769531
+            ],
+            "score": 0.4920922517776489,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:打网球",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:身后"
+      ],
+      "original": {
+        "owner_text": "打网球",
+        "target_text": "人的身后的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "打网球的人",
+        "target_text": "身后的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "打网球的人",
+        "target_text": "身后的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "打网球的人",
+      "target_text": "身后的脚",
+      "owner_query": "person.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        291.9893798828125,
+        148.12210083007812,
+        414.8570251464844,
+        442.14300537109375
+      ],
+      "score": 0.845954954624176,
+      "label": "person"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 14.009495422244072,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T085010Z_pengxingchen-91_pipeline_formal/live_SFT/actual_tool_030/V3.png",
+    "image_sha256": "4ffc27312480f7927a71142dece98efa6e3422269ea5f51989c24b57786c0b00",
+    "render_seconds": 0.11579883936792612
+  },
+  "evidence_verified": false
+}

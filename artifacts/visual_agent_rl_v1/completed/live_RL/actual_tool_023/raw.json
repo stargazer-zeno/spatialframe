@@ -1,0 +1,49 @@
+{
+  "image_sha256": "532865f83216b15bd5a01b1c96f7d57be65705fbf0c3f50e5e17af9db0f50e41",
+  "question": "被托举的女花滑者的伸直的腿属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_owner_target_structure"
+      ],
+      "warnings": [],
+      "original": {
+        "owner_text": "被托举",
+        "target_text": "女花滑者的伸直的腿",
+        "owner_query": "person.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": null,
+      "draft": null
+    },
+    "error": "ValueError: unsupported_owner_target_structure",
+    "elapsed_seconds": 9.343959391117096e-05,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "query_unavailable",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T085010Z_pengxingchen-91_pipeline_formal/live_RL/actual_tool_023/V3.png",
+    "image_sha256": "c9dac2f72df619740a6e3167b69cbb755f04871ffc7888cba31dc753e0914b3e",
+    "render_seconds": 0.024504915811121464
+  },
+  "evidence_verified": false
+}

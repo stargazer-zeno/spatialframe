@@ -46,3 +46,9 @@ $PY scripts/run_pipeline_v1.py --phase formal --smoke-run /path/to/completed_smo
 报告入口为 `$PY -m mirrorframe.pipeline_v1 report --output /path/to/formal_run`；smoke验收为 `$PY -m mirrorframe.pipeline_v1 accept --smoke --output /path/to/smoke_run`。smoke通过才写冻结记录；正式launch存在后该命令拒绝重写历史freeze。正式验收用 `$PY -m mirrorframe.pipeline_v1 accept --output /path/to/formal_run`：计算仍在运行或证据缺失返回 `not_complete` 和missing；已完成计算后核对320组/5120轨迹、共同起点与保存、原监督顺序、预算、报告绑定及全部紧凑SHA。最终还需独立指标复算、浏览器和进程核验，不能把smoke验收当整轮完成。最终运行完整 `python -m unittest discover -s tests -v`，再独立从raw复算指标与配对。逐题页复用现有组件，只绑定127.0.0.1空闲端口，不声称验证用户的SSH转发。
 
 最终证据放在 `artifacts/visual_agent_rl_v1/`：`independent_audit.json` 绑定raw来源清单、labels/protocol、metrics/costs SHA，覆盖4410＋490、50分层单元与40个配对比较；`browser_verification.json` 绑定review SHA、490卡片、全部唯一图片解码、筛选/原文和无页面异常；`method_audit.json` 绑定方法/手册SHA。`tests_final.json` 保存完整discover命令、日志SHA及src/scripts/tests的Python源文件SHA；`process_verification.json` 记录所属主机核实、compute_running=false、gpu_waiters=false和实际检查身份。以上是实际检查的记录，不由文件存在或阶段启动推断通过；无收益不影响工程验收，未运行不得通过。完整controller终态保留原记录，最终接受状态由acceptance.json表示。
+
+## 2026-10-30 奖励诊断版本
+
+旧正式方法、参数和结果保持冻结。新入口为 `python -m mirrorframe.reward_pilot`，协议在 `artifacts/reward_pilot_v1/protocol.json`；64训练题、53对校准，R-cost/R-acc从已验收Agent独立初始化，各16更新/256轨迹，只改变调用扣分0.02或0；2步warmup，末步LR0。smoke复用真实缓存、2次更新，不是新增在线后端证据。最多一张GPU，训练累计8h含smoke，评价1h，失败/超时保留部分产物。controller必须用tmux运行；launch存在时先核对所属主机，不重复启动。完成后运行 `scripts/finalize_reward_pilot.py --run RUN`，无新dev推理，无自动下一轮。
+
+精确prefix逐token路径产生重复前向输入/视觉token，不能与唯一问题输入数混为一谈；旧57.7h墙钟匹配SFT约40.44遍不等于等FLOPs，也不能仅由暴露量断言过拟合。原RL最终贪心零调用与训练采样仍有调用是不同统计对象。

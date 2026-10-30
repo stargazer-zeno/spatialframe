@@ -1,0 +1,121 @@
+{
+  "image_sha256": "7b4206a5ba981e6959d1fbb6c121781d82d79aa92a9833909bbf15e46e84c79c",
+  "question": "画面中留胡须张嘴、穿深色西装的人的握红色饮料杯的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person wearing dark suit.",
+        "seconds": 5.82237443421036,
+        "candidates": [
+          {
+            "box": [
+              23.34896469116211,
+              107.53931427001953,
+              230.405517578125,
+              334.54449462890625
+            ],
+            "score": 0.3753054440021515,
+            "label": "suit"
+          },
+          {
+            "box": [
+              22.787883758544922,
+              38.33390808105469,
+              240.74049377441406,
+              334.05657958984375
+            ],
+            "score": 0.40472567081451416,
+            "label": "person"
+          },
+          {
+            "box": [
+              219.90878295898438,
+              54.10209274291992,
+              441.0347595214844,
+              334.354736328125
+            ],
+            "score": 0.41322124004364014,
+            "label": "person"
+          },
+          {
+            "box": [
+              222.3245849609375,
+              127.82743835449219,
+              441.5672912597656,
+              334.9513244628906
+            ],
+            "score": 0.3004535436630249,
+            "label": "suit"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:画面中留胡须张嘴",
+        "unsupported_target_modifier:握红色饮料杯"
+      ],
+      "original": {
+        "owner_text": "画面中留胡须张嘴、穿深色西装",
+        "target_text": "人的握红色饮料杯的手",
+        "owner_query": "person.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "画面中留胡须张嘴、穿深色西装的人",
+        "target_text": "握红色饮料杯的手",
+        "owner_query": "person wearing dark suit.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "画面中留胡须张嘴、穿深色西装的人",
+        "target_text": "握红色饮料杯的手",
+        "owner_query": "person wearing dark suit.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "画面中留胡须张嘴、穿深色西装的人",
+      "target_text": "握红色饮料杯的手",
+      "owner_query": "person wearing dark suit.",
+      "target_query": "hand.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 5.822602741420269,
+    "tool_calls": 1,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T085010Z_pengxingchen-91_pipeline_formal/live_Agent/actual_tool_040/V3.png",
+    "image_sha256": "55b20ded76ff76129c1973e5a4b08bb1bbc024c4a550f9f1a22f2c05cce56d30",
+    "render_seconds": 0.05733525939285755
+  },
+  "evidence_verified": false
+}

@@ -1,0 +1,155 @@
+{
+  "image_sha256": "6a5e9fd97db87d8aa34c697d627056b8f3d475b5188e2ad7c6c2bc66b87246ba",
+  "question": "后景投球者的向后抬起的鞋属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "pitcher in the background.",
+        "seconds": 6.232980844564736,
+        "candidates": [
+          {
+            "box": [
+              381.4221496582031,
+              111.0315933227539,
+              607.3606567382812,
+              514.802001953125
+            ],
+            "score": 0.4960305690765381,
+            "label": "pitcher"
+          },
+          {
+            "box": [
+              2.8432369232177734,
+              111.40276336669922,
+              223.29815673828125,
+              558.1189575195312
+            ],
+            "score": 0.27480223774909973,
+            "label": "pitcher"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          358,
+          70,
+          630,
+          556
+        ],
+        "seconds": 8.655176403932273,
+        "candidates": [
+          {
+            "box": [
+              132.9712677001953,
+              408.34979248046875,
+              164.76287841796875,
+              443.27618408203125
+            ],
+            "score": 0.3396715819835663,
+            "label": "foot"
+          },
+          {
+            "box": [
+              216.45030212402344,
+              332.2226867675781,
+              246.78553771972656,
+              395.5509338378906
+            ],
+            "score": 0.32473546266555786,
+            "label": "foot"
+          },
+          {
+            "box": [
+              26.043344497680664,
+              46.67457580566406,
+              246.9958038330078,
+              443.26373291015625
+            ],
+            "score": 0.2869609296321869,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_target_relation",
+        "unsupported_target_modifier:向后"
+      ],
+      "original": {
+        "owner_text": "后景投球者",
+        "target_text": "向后抬起的鞋",
+        "owner_query": "person.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "后景投球者",
+        "target_text": "向后抬起的鞋",
+        "owner_query": "pitcher in the background.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "后景投球者",
+        "target_text": "向后抬起的鞋",
+        "owner_query": "pitcher in the background.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "后景投球者",
+      "target_text": "向后抬起的鞋",
+      "owner_query": "pitcher in the background.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        381.4221496582031,
+        111.0315933227539,
+        607.3606567382812,
+        514.802001953125
+      ],
+      "score": 0.4960305690765381,
+      "label": "pitcher"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 14.888410832732916,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T085010Z_pengxingchen-91_pipeline_formal/live_SFT/actual_tool_036/V3.png",
+    "image_sha256": "fe7ef6e6a2906a075d69cbadab57a9f51f4238720534d7119ee1c705491fdf83",
+    "render_seconds": 0.1143766064196825
+  },
+  "evidence_verified": false
+}

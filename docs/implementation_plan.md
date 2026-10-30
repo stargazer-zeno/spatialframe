@@ -2,6 +2,13 @@
 
 用途：规定当前研究主线、阶段交付和续接顺序，防止完成一轮后无限追加诊断。使用：先读[当前进度](progress.md)，按本页完成一个里程碑；实验来源、评价和运行要求见[实验协议](experiment_protocol.md)。更新：2026-10-24，已授权进入1C单次V3 Pipeline与同起点RL/追加SFT，当前实现及smoke状态见progress。
 
+## 2026-10-30 当前授权：准确率优先小规模奖励对照
+
+顺序：旧正式结果核验→已有轨迹/旧教师离线分类→同Agent起点2步smoke→R-cost与R-acc顺序各16步→仅53对校准三模式统一评价→报告、测试、页面、Git交付并停止。具体配置以 `artifacts/reward_pilot_v1/protocol.json` 为准，实际状态见progress及launch。
+
+主指标为源图两题均正确；同时检查单题、body/screen、左右召回、调用、纠错/致错与成本。取消候选调用惩罚不是奖励调用，调用恢复不等于成功。只允许一次固定小对照，不选择中间checkpoint、不按结果重训、不改dev。预算不足或失败保留原样，不把未运行当负结果。结束最多推荐一项后续任务，不自动执行。长期“SFT→Agent→RL逐步提升”是待验证目标，第二阶段身份绑定和论文写作继续后置。
+
+
 ## 2026-10-24当前授权
 
 用户已检查Agent阶段并授权连续完成本轮完整Pipeline和1C：同一Agent起点一次GRPO及墙钟匹配追加SFT；先完成单题真实在线、显式重放和C0_FORCED_ANSWER，固定32道train在线验证，统一三checkpoint×三模式×490评价，另V640强制直答490。具体唯一配置/任务清单见 `artifacts/visual_agent_rl_v1/protocol.json` 与用户原始任务，方法见[方法定义](method_pipeline_v1.md)。当前进度仅以[progress](progress.md)顶部为准。

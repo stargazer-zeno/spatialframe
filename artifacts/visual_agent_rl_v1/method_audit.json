@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "method_sha256": "e51bf8ce2814882d95c209c99160ca32d413259c5c014648f726909db7c8f9a1",
+  "runbook_sha256": "8b9041f6eef8b58ac1c01071f1c8fc36adf53eb6d79364f0b91528215d837548",
+  "reviewed_sources": {
+    "src/mirrorframe/pipeline_training.py": "b6048bb2c1f86afcd45ddc1b80b033ee9df2b2c4a526aa8ddcd6e570de4346b5",
+    "src/mirrorframe/pipeline_v1.py": "e382eb9b89a4305f6727080b2f72e424e8157e1c961ab6de79a60729d3b1bda5",
+    "src/mirrorframe/visual_agent_dialogue.py": "cb26761d3e4b702b930dd87944ed589953a15bdbc373c2efcce3da9f7ce878a8"
+  },
+  "checks": [
+    "shared Agent initialized and frozen reference hash verified by formal acceptance",
+    "reward=correct-.02*requests; per-question sample-std normalized advantage",
+    "one update per sampled group; actual completion tokens only, normalized by trajectory length",
+    "temperature .8 applies to sampling and old/reference/current scores",
+    "canonical locate second-turn context masked, actual first-turn action scored",
+    "forced answer prefix does not supply side",
+    "cache replay separate from actual online backend",
+    "wall-clock equalization is not FLOPs equalization"
+  ],
+  "limitations": [
+    "formal RL zero greedy calls does not imply zero stochastic call probability",
+    "all observations and labels preserve assisted provenance",
+    "40.44 SFT exposures alone do not establish overfitting"
+  ]
+}

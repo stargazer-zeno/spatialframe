@@ -1,0 +1,93 @@
+# 单次V3 Agent：一轮GRPO与追加SFT开发实验
+
+用途：报告冻结三模式对照、训练及在线成本。使用：结合metrics.json、costs.json、raw及逐题页复算；全部evidence_verified=false。
+
+|划分|checkpoint/模式|正确/题数|两题均正确/源图|请求|格式失败|
+|---|---|---|---|---|---|
+|calibration|Agent/C0_FORCED_ANSWER|75/106|26/53|0|0|
+|calibration|V640/C0_FORCED_ANSWER|74/106|26/53|0|0|
+|calibration|RL/C0_FORCED_ANSWER|76/106|27/53|0|0|
+|calibration|RL/FIXED|77/106|30/53|106|0|
+|calibration|RL/DYNAMIC|78/106|29/53|0|0|
+|calibration|SFT/C0_FORCED_ANSWER|79/106|29/53|0|0|
+|calibration|SFT/FIXED|76/106|29/53|106|0|
+|calibration|SFT/DYNAMIC|72/106|25/53|16|0|
+|calibration|Agent/FIXED|78/106|31/53|106|0|
+|calibration|Agent/DYNAMIC|77/106|29/53|46|0|
+|old_dev|Agent/C0_FORCED_ANSWER|150/200|56/100|0|0|
+|old_dev|V640/C0_FORCED_ANSWER|146/200|55/100|0|0|
+|old_dev|RL/C0_FORCED_ANSWER|152/200|57/100|0|0|
+|old_dev|RL/FIXED|150/200|60/100|200|0|
+|old_dev|RL/DYNAMIC|151/200|57/100|0|0|
+|old_dev|SFT/C0_FORCED_ANSWER|151/200|56/100|0|0|
+|old_dev|SFT/FIXED|157/200|63/100|200|0|
+|old_dev|SFT/DYNAMIC|149/200|54/100|16|0|
+|old_dev|Agent/FIXED|151/200|61/100|200|0|
+|old_dev|Agent/DYNAMIC|150/200|58/100|82|0|
+|new_eval|Agent/C0_FORCED_ANSWER|157/184|70/92|0|0|
+|new_eval|V640/C0_FORCED_ANSWER|139/184|53/92|0|0|
+|new_eval|RL/C0_FORCED_ANSWER|157/184|69/92|0|0|
+|new_eval|RL/FIXED|151/184|64/92|184|0|
+|new_eval|RL/DYNAMIC|158/184|70/92|0|0|
+|new_eval|SFT/C0_FORCED_ANSWER|155/184|69/92|0|0|
+|new_eval|SFT/FIXED|151/184|65/92|184|0|
+|new_eval|SFT/DYNAMIC|154/184|67/92|14|0|
+|new_eval|Agent/FIXED|150/184|63/92|184|0|
+|new_eval|Agent/DYNAMIC|152/184|66/92|70|0|
+|old_dev_original80|Agent/C0_FORCED_ANSWER|122/160|46/80|0|0|
+|old_dev_original80|V640/C0_FORCED_ANSWER|117/160|45/80|0|0|
+|old_dev_original80|RL/C0_FORCED_ANSWER|124/160|47/80|0|0|
+|old_dev_original80|RL/FIXED|124/160|51/80|160|0|
+|old_dev_original80|RL/DYNAMIC|123/160|47/80|0|0|
+|old_dev_original80|SFT/C0_FORCED_ANSWER|124/160|46/80|0|0|
+|old_dev_original80|SFT/FIXED|131/160|54/80|160|0|
+|old_dev_original80|SFT/DYNAMIC|123/160|45/80|12|0|
+|old_dev_original80|Agent/FIXED|125/160|52/80|160|0|
+|old_dev_original80|Agent/DYNAMIC|123/160|49/80|64|0|
+|old_dev_added20|Agent/C0_FORCED_ANSWER|28/40|10/20|0|0|
+|old_dev_added20|V640/C0_FORCED_ANSWER|29/40|10/20|0|0|
+|old_dev_added20|RL/C0_FORCED_ANSWER|28/40|10/20|0|0|
+|old_dev_added20|RL/FIXED|26/40|9/20|40|0|
+|old_dev_added20|RL/DYNAMIC|28/40|10/20|0|0|
+|old_dev_added20|SFT/C0_FORCED_ANSWER|27/40|10/20|0|0|
+|old_dev_added20|SFT/FIXED|26/40|9/20|40|0|
+|old_dev_added20|SFT/DYNAMIC|26/40|9/20|4|0|
+|old_dev_added20|Agent/FIXED|26/40|9/20|40|0|
+|old_dev_added20|Agent/DYNAMIC|27/40|9/20|18|0|
+
+|划分|比较|纠错/致错|单题差及95%区间|配对差及95%区间|
+|---|---|---|---|---|
+|old_dev|SFT/DYNAMIC__RL/DYNAMIC|10/8|0.0100 [-0.025, 0.045]|0.0300 [-0.03, 0.09]|
+|old_dev|Agent/DYNAMIC__RL/DYNAMIC|4/3|0.0050 [-0.02, 0.03]|-0.0100 [-0.05, 0.03]|
+|old_dev|Agent/C0_FORCED_ANSWER__Agent/DYNAMIC|5/5|0.0000 [-0.03, 0.03]|0.0200 [-0.03, 0.08]|
+|old_dev|Agent/FIXED__Agent/DYNAMIC|5/6|-0.0050 [-0.035, 0.03]|-0.0300 [-0.09, 0.03]|
+|old_dev|RL/C0_FORCED_ANSWER__RL/DYNAMIC|2/3|-0.0050 [-0.03, 0.015]|0.0000 [-0.04, 0.04]|
+|old_dev|RL/FIXED__RL/DYNAMIC|10/9|0.0050 [-0.04, 0.05]|-0.0300 [-0.11, 0.04]|
+|old_dev|SFT/C0_FORCED_ANSWER__SFT/DYNAMIC|1/3|-0.0100 [-0.03, 0.01]|-0.0200 [-0.06, 0.02]|
+|old_dev|SFT/FIXED__SFT/DYNAMIC|2/10|-0.0400 [-0.075, -0.01]|-0.0900 [-0.15, -0.03]|
+|new_eval|SFT/DYNAMIC__RL/DYNAMIC|10/6|0.0217 [-0.016304347826086956, 0.06521739130434782]|0.0326 [-0.03260869565217391, 0.09782608695652174]|
+|new_eval|Agent/DYNAMIC__RL/DYNAMIC|10/4|0.0326 [-0.005434782608695652, 0.07608695652173914]|0.0435 [-0.021739130434782608, 0.11956521739130435]|
+|new_eval|Agent/C0_FORCED_ANSWER__Agent/DYNAMIC|4/9|-0.0272 [-0.059782608695652176, 0.0]|-0.0435 [-0.10869565217391304, 0.010869565217391304]|
+|new_eval|Agent/FIXED__Agent/DYNAMIC|4/2|0.0109 [-0.016304347826086956, 0.03804347826086957]|0.0326 [-0.010869565217391304, 0.08695652173913043]|
+|new_eval|RL/C0_FORCED_ANSWER__RL/DYNAMIC|3/2|0.0054 [-0.010869565217391304, 0.02717391304347826]|0.0109 [-0.021739130434782608, 0.05434782608695652]|
+|new_eval|RL/FIXED__RL/DYNAMIC|11/4|0.0380 [0.0, 0.08152173913043478]|0.0652 [0.0, 0.14130434782608695]|
+|new_eval|SFT/C0_FORCED_ANSWER__SFT/DYNAMIC|3/4|-0.0054 [-0.03260869565217391, 0.021739130434782608]|-0.0217 [-0.07608695652173914, 0.03260869565217391]|
+|new_eval|SFT/FIXED__SFT/DYNAMIC|10/7|0.0163 [-0.02717391304347826, 0.059782608695652176]|0.0217 [-0.05434782608695652, 0.09782608695652174]|
+
+|训练|optimizer步|非零LR步|工作流秒|样本/轨迹暴露|目标token|全部模型输入token|全部视觉token|
+|---|---|---|---|---|---|---|---|
+|rl|320|319|207716.888|5120|78425|119654016|66051244|
+|sft|12941|12941|207717.515|103528|1209616|44822438|24696494|
+
+|在线checkpoint/模式|题数|实际请求|成功|cold请求|端到端总秒|p50秒|p95秒|
+|---|---|---|---|---|---|---|---|
+|Agent/FIXED|32|32|20|1|357.877|12.912|15.391|
+|Agent/DYNAMIC|32|13|9|0|197.862|1.276|15.574|
+|RL/FIXED|32|32|20|1|365.146|13.046|15.820|
+|RL/DYNAMIC|32|0|0|0|30.781|0.966|0.988|
+|SFT/FIXED|32|32|20|1|401.748|14.849|16.844|
+|SFT/DYNAMIC|32|6|4|0|126.954|1.011|17.010|
+
+实际训练/在线组件成本与冷启动在costs.json；完整body/screen、身体左右召回、失败、请求、历史缓存去重在metrics.json。
+强制answer与旧C0指令遵循协议不同。所有失败计入主分母；区间跨零不等于等效；减少请求不等于整体提速。
+本轮一次配置、单种子及历史开发数据，不作独立泛化主张。不自动追加实验；第二阶段身份机制未执行。

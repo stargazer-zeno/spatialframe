@@ -1,0 +1,6081 @@
+{
+  "cells": {
+    "calibration": {
+      "Agent/C0_FORCED_ANSWER": {
+        "n": 106,
+        "correct": 75,
+        "accuracy": 0.7075471698113207,
+        "accuracy_ci95": [
+          0.6226415094339622,
+          0.7924528301886793
+        ],
+        "pair_n": 53,
+        "pair_correct": 26,
+        "pair_accuracy": 0.49056603773584906,
+        "pair_ci95": [
+          0.3584905660377358,
+          0.6226415094339622
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 30
+          },
+          "screen": {
+            "n": 53,
+            "correct": 45
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 13,
+            "recall": 0.3939393939393939
+          },
+          "right": {
+            "n": 20,
+            "correct": 17,
+            "recall": 0.85
+          }
+        },
+        "cost": {
+          "generated_tokens": 530,
+          "input_tokens": 36042,
+          "visual_tokens": 17976,
+          "elapsed_seconds": 55.05850155558437,
+          "generation_seconds": 52.90099871810526,
+          "image_encodings": 106,
+          "action_tokens": 0,
+          "answer_tokens": 530,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9252546560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "V640/C0_FORCED_ANSWER": {
+        "n": 106,
+        "correct": 74,
+        "accuracy": 0.6981132075471698,
+        "accuracy_ci95": [
+          0.6132075471698113,
+          0.7830188679245284
+        ],
+        "pair_n": 53,
+        "pair_correct": 26,
+        "pair_accuracy": 0.49056603773584906,
+        "pair_ci95": [
+          0.3584905660377358,
+          0.6226415094339622
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 28
+          },
+          "screen": {
+            "n": 53,
+            "correct": 46
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 11,
+            "recall": 0.3333333333333333
+          },
+          "right": {
+            "n": 20,
+            "correct": 17,
+            "recall": 0.85
+          }
+        },
+        "cost": {
+          "generated_tokens": 530,
+          "input_tokens": 36042,
+          "visual_tokens": 17976,
+          "elapsed_seconds": 74.95178718771785,
+          "generation_seconds": 71.84092245530337,
+          "image_encodings": 106,
+          "action_tokens": 0,
+          "answer_tokens": 530,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9252546560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/C0_FORCED_ANSWER": {
+        "n": 106,
+        "correct": 76,
+        "accuracy": 0.7169811320754716,
+        "accuracy_ci95": [
+          0.6320754716981132,
+          0.8018867924528302
+        ],
+        "pair_n": 53,
+        "pair_correct": 27,
+        "pair_accuracy": 0.5094339622641509,
+        "pair_ci95": [
+          0.37735849056603776,
+          0.6415094339622641
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 31
+          },
+          "screen": {
+            "n": 53,
+            "correct": 45
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 14,
+            "recall": 0.42424242424242425
+          },
+          "right": {
+            "n": 20,
+            "correct": 17,
+            "recall": 0.85
+          }
+        },
+        "cost": {
+          "generated_tokens": 530,
+          "input_tokens": 36042,
+          "visual_tokens": 17976,
+          "elapsed_seconds": 55.64046107698232,
+          "generation_seconds": 53.445506697520614,
+          "image_encodings": 106,
+          "action_tokens": 0,
+          "answer_tokens": 530,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/FIXED": {
+        "n": 106,
+        "correct": 77,
+        "accuracy": 0.7264150943396226,
+        "accuracy_ci95": [
+          0.6320754716981132,
+          0.8113207547169812
+        ],
+        "pair_n": 53,
+        "pair_correct": 30,
+        "pair_accuracy": 0.5660377358490566,
+        "pair_ci95": [
+          0.41509433962264153,
+          0.6981132075471698
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 31
+          },
+          "screen": {
+            "n": 53,
+            "correct": 46
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 18,
+            "recall": 0.5454545454545454
+          },
+          "right": {
+            "n": 20,
+            "correct": 13,
+            "recall": 0.65
+          }
+        },
+        "cost": {
+          "generated_tokens": 1378,
+          "input_tokens": 52430,
+          "visual_tokens": 29002,
+          "elapsed_seconds": 105.40311113372445,
+          "generation_seconds": 101.93882143963128,
+          "image_encodings": 168,
+          "action_tokens": 0,
+          "answer_tokens": 1378,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 106,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 62,
+          "unavailable": 44,
+          "failure_reasons": {
+            "detection_failed": 26,
+            "query_unavailable": 16,
+            "pose_missing": 2
+          },
+          "cache_hits": 106,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 240,
+          "historical_backend_seconds": 1139.233354298398,
+          "replay_dispatch_seconds": 2.284982232376933,
+          "called_correct": 77,
+          "unique_historical_executions": 53,
+          "unique_historical_backend_calls": 120,
+          "unique_historical_backend_seconds": 569.616677149199,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/DYNAMIC": {
+        "n": 106,
+        "correct": 78,
+        "accuracy": 0.7358490566037735,
+        "accuracy_ci95": [
+          0.6509433962264151,
+          0.8207547169811321
+        ],
+        "pair_n": 53,
+        "pair_correct": 29,
+        "pair_accuracy": 0.5471698113207547,
+        "pair_ci95": [
+          0.41509433962264153,
+          0.6792452830188679
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 32
+          },
+          "screen": {
+            "n": 53,
+            "correct": 46
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 15,
+            "recall": 0.45454545454545453
+          },
+          "right": {
+            "n": 20,
+            "correct": 17,
+            "recall": 0.85
+          }
+        },
+        "cost": {
+          "generated_tokens": 1378,
+          "input_tokens": 34134,
+          "visual_tokens": 17976,
+          "elapsed_seconds": 101.37771142181009,
+          "generation_seconds": 99.14108312502503,
+          "image_encodings": 106,
+          "action_tokens": 0,
+          "answer_tokens": 1378,
+          "decision_tokens": 1378,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/C0_FORCED_ANSWER": {
+        "n": 106,
+        "correct": 79,
+        "accuracy": 0.7452830188679245,
+        "accuracy_ci95": [
+          0.660377358490566,
+          0.8207547169811321
+        ],
+        "pair_n": 53,
+        "pair_correct": 29,
+        "pair_accuracy": 0.5471698113207547,
+        "pair_ci95": [
+          0.41509433962264153,
+          0.6792452830188679
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 34
+          },
+          "screen": {
+            "n": 53,
+            "correct": 45
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 16,
+            "recall": 0.48484848484848486
+          },
+          "right": {
+            "n": 20,
+            "correct": 18,
+            "recall": 0.9
+          }
+        },
+        "cost": {
+          "generated_tokens": 530,
+          "input_tokens": 36042,
+          "visual_tokens": 17976,
+          "elapsed_seconds": 62.25256587006152,
+          "generation_seconds": 60.09974716603756,
+          "image_encodings": 106,
+          "action_tokens": 0,
+          "answer_tokens": 530,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/FIXED": {
+        "n": 106,
+        "correct": 76,
+        "accuracy": 0.7169811320754716,
+        "accuracy_ci95": [
+          0.6132075471698113,
+          0.8113207547169812
+        ],
+        "pair_n": 53,
+        "pair_correct": 29,
+        "pair_accuracy": 0.5471698113207547,
+        "pair_ci95": [
+          0.39622641509433965,
+          0.6792452830188679
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 30
+          },
+          "screen": {
+            "n": 53,
+            "correct": 46
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 17,
+            "recall": 0.5151515151515151
+          },
+          "right": {
+            "n": 20,
+            "correct": 13,
+            "recall": 0.65
+          }
+        },
+        "cost": {
+          "generated_tokens": 1378,
+          "input_tokens": 52430,
+          "visual_tokens": 29002,
+          "elapsed_seconds": 117.40536524355412,
+          "generation_seconds": 114.41041889414191,
+          "image_encodings": 168,
+          "action_tokens": 0,
+          "answer_tokens": 1378,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 106,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 62,
+          "unavailable": 44,
+          "failure_reasons": {
+            "detection_failed": 26,
+            "query_unavailable": 16,
+            "pose_missing": 2
+          },
+          "cache_hits": 106,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 240,
+          "historical_backend_seconds": 1139.233354298398,
+          "replay_dispatch_seconds": 0.8338845549151301,
+          "called_correct": 76,
+          "unique_historical_executions": 53,
+          "unique_historical_backend_calls": 120,
+          "unique_historical_backend_seconds": 569.616677149199,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/DYNAMIC": {
+        "n": 106,
+        "correct": 72,
+        "accuracy": 0.6792452830188679,
+        "accuracy_ci95": [
+          0.5849056603773585,
+          0.7641509433962265
+        ],
+        "pair_n": 53,
+        "pair_correct": 25,
+        "pair_accuracy": 0.4716981132075472,
+        "pair_ci95": [
+          0.32075471698113206,
+          0.6037735849056604
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 27
+          },
+          "screen": {
+            "n": 53,
+            "correct": 45
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 14,
+            "recall": 0.42424242424242425
+          },
+          "right": {
+            "n": 20,
+            "correct": 13,
+            "recall": 0.65
+          }
+        },
+        "cost": {
+          "generated_tokens": 1506,
+          "input_tokens": 42155,
+          "visual_tokens": 22482,
+          "elapsed_seconds": 126.40898994915187,
+          "generation_seconds": 123.55173218250275,
+          "image_encodings": 127,
+          "action_tokens": 128,
+          "answer_tokens": 1378,
+          "decision_tokens": 1298,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 16,
+          "autonomous_calls": 16,
+          "call_rate": 0.1509433962264151,
+          "success": 5,
+          "unavailable": 11,
+          "failure_reasons": {
+            "detection_failed": 7,
+            "query_unavailable": 4
+          },
+          "cache_hits": 16,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 29,
+          "historical_backend_seconds": 166.4982300568372,
+          "replay_dispatch_seconds": 0.010034415870904922,
+          "called_correct": 7,
+          "unique_historical_executions": 15,
+          "unique_historical_backend_calls": 29,
+          "unique_historical_backend_seconds": 166.4981388496235,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/FIXED": {
+        "n": 106,
+        "correct": 78,
+        "accuracy": 0.7358490566037735,
+        "accuracy_ci95": [
+          0.6415094339622641,
+          0.8207547169811321
+        ],
+        "pair_n": 53,
+        "pair_correct": 31,
+        "pair_accuracy": 0.5849056603773585,
+        "pair_ci95": [
+          0.4528301886792453,
+          0.7169811320754716
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 32
+          },
+          "screen": {
+            "n": 53,
+            "correct": 46
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 19,
+            "recall": 0.5757575757575758
+          },
+          "right": {
+            "n": 20,
+            "correct": 13,
+            "recall": 0.65
+          }
+        },
+        "cost": {
+          "generated_tokens": 1378,
+          "input_tokens": 52430,
+          "visual_tokens": 29002,
+          "elapsed_seconds": 125.10971642285585,
+          "generation_seconds": 122.4343191254884,
+          "image_encodings": 168,
+          "action_tokens": 0,
+          "answer_tokens": 1378,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9340551680
+        },
+        "tools": {
+          "requests": 106,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 62,
+          "unavailable": 44,
+          "failure_reasons": {
+            "detection_failed": 26,
+            "query_unavailable": 16,
+            "pose_missing": 2
+          },
+          "cache_hits": 106,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 240,
+          "historical_backend_seconds": 1139.233354298398,
+          "replay_dispatch_seconds": 1.0189605597406626,
+          "called_correct": 78,
+          "unique_historical_executions": 53,
+          "unique_historical_backend_calls": 120,
+          "unique_historical_backend_seconds": 569.616677149199,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/DYNAMIC": {
+        "n": 106,
+        "correct": 77,
+        "accuracy": 0.7264150943396226,
+        "accuracy_ci95": [
+          0.6320754716981132,
+          0.8113207547169812
+        ],
+        "pair_n": 53,
+        "pair_correct": 29,
+        "pair_accuracy": 0.5471698113207547,
+        "pair_ci95": [
+          0.41509433962264153,
+          0.6792452830188679
+        ],
+        "status_counts": {
+          "answered": 106
+        },
+        "frames": {
+          "body": {
+            "n": 53,
+            "correct": 31
+          },
+          "screen": {
+            "n": 53,
+            "correct": 46
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 33,
+            "correct": 17,
+            "recall": 0.5151515151515151
+          },
+          "right": {
+            "n": 20,
+            "correct": 14,
+            "recall": 0.7
+          }
+        },
+        "cost": {
+          "generated_tokens": 1746,
+          "input_tokens": 61006,
+          "visual_tokens": 34748,
+          "elapsed_seconds": 162.768559881486,
+          "generation_seconds": 159.0399084193632,
+          "image_encodings": 176,
+          "action_tokens": 368,
+          "answer_tokens": 1378,
+          "decision_tokens": 1148,
+          "peak_gpu_bytes": 9340551680
+        },
+        "tools": {
+          "requests": 46,
+          "autonomous_calls": 46,
+          "call_rate": 0.4339622641509434,
+          "success": 24,
+          "unavailable": 22,
+          "failure_reasons": {
+            "detection_failed": 14,
+            "query_unavailable": 8
+          },
+          "cache_hits": 46,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 98,
+          "historical_backend_seconds": 517.2863618740812,
+          "replay_dispatch_seconds": 0.03712508920580149,
+          "called_correct": 34,
+          "unique_historical_executions": 27,
+          "unique_historical_backend_calls": 60,
+          "unique_historical_backend_seconds": 314.1094869747758,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      }
+    },
+    "old_dev": {
+      "Agent/C0_FORCED_ANSWER": {
+        "n": 200,
+        "correct": 150,
+        "accuracy": 0.75,
+        "accuracy_ci95": [
+          0.69,
+          0.805
+        ],
+        "pair_n": 100,
+        "pair_correct": 56,
+        "pair_accuracy": 0.56,
+        "pair_ci95": [
+          0.46,
+          0.65
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 65
+          },
+          "screen": {
+            "n": 100,
+            "correct": 85
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 23,
+            "recall": 0.4423076923076923
+          },
+          "right": {
+            "n": 48,
+            "correct": 42,
+            "recall": 0.875
+          }
+        },
+        "cost": {
+          "generated_tokens": 1000,
+          "input_tokens": 68550,
+          "visual_tokens": 35074,
+          "elapsed_seconds": 106.55952647607774,
+          "generation_seconds": 101.98997303750366,
+          "image_encodings": 200,
+          "action_tokens": 0,
+          "answer_tokens": 1000,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9252546560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "V640/C0_FORCED_ANSWER": {
+        "n": 200,
+        "correct": 146,
+        "accuracy": 0.73,
+        "accuracy_ci95": [
+          0.665,
+          0.79
+        ],
+        "pair_n": 100,
+        "pair_correct": 55,
+        "pair_accuracy": 0.55,
+        "pair_ci95": [
+          0.46,
+          0.65
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 64
+          },
+          "screen": {
+            "n": 100,
+            "correct": 82
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 22,
+            "recall": 0.4230769230769231
+          },
+          "right": {
+            "n": 48,
+            "correct": 42,
+            "recall": 0.875
+          }
+        },
+        "cost": {
+          "generated_tokens": 1000,
+          "input_tokens": 68550,
+          "visual_tokens": 35074,
+          "elapsed_seconds": 133.64885170850903,
+          "generation_seconds": 127.79750132933259,
+          "image_encodings": 200,
+          "action_tokens": 0,
+          "answer_tokens": 1000,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9252546560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/C0_FORCED_ANSWER": {
+        "n": 200,
+        "correct": 152,
+        "accuracy": 0.76,
+        "accuracy_ci95": [
+          0.7,
+          0.815
+        ],
+        "pair_n": 100,
+        "pair_correct": 57,
+        "pair_accuracy": 0.57,
+        "pair_ci95": [
+          0.47,
+          0.67
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 67
+          },
+          "screen": {
+            "n": 100,
+            "correct": 85
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 25,
+            "recall": 0.4807692307692308
+          },
+          "right": {
+            "n": 48,
+            "correct": 42,
+            "recall": 0.875
+          }
+        },
+        "cost": {
+          "generated_tokens": 1000,
+          "input_tokens": 68550,
+          "visual_tokens": 35074,
+          "elapsed_seconds": 106.54907736275345,
+          "generation_seconds": 102.09095084201545,
+          "image_encodings": 200,
+          "action_tokens": 0,
+          "answer_tokens": 1000,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/FIXED": {
+        "n": 200,
+        "correct": 150,
+        "accuracy": 0.75,
+        "accuracy_ci95": [
+          0.685,
+          0.815
+        ],
+        "pair_n": 100,
+        "pair_correct": 60,
+        "pair_accuracy": 0.6,
+        "pair_ci95": [
+          0.51,
+          0.7
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 64
+          },
+          "screen": {
+            "n": 100,
+            "correct": 86
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 28,
+            "recall": 0.5384615384615384
+          },
+          "right": {
+            "n": 48,
+            "correct": 36,
+            "recall": 0.75
+          }
+        },
+        "cost": {
+          "generated_tokens": 2600,
+          "input_tokens": 103130,
+          "visual_tokens": 59518,
+          "elapsed_seconds": 201.24444962572306,
+          "generation_seconds": 193.74264889210463,
+          "image_encodings": 336,
+          "action_tokens": 0,
+          "answer_tokens": 2600,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 200,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 136,
+          "unavailable": 64,
+          "failure_reasons": {
+            "detection_failed": 44,
+            "query_unavailable": 20
+          },
+          "cache_hits": 200,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 488,
+          "historical_backend_seconds": 2341.790528729558,
+          "replay_dispatch_seconds": 5.115729885175824,
+          "called_correct": 150,
+          "unique_historical_executions": 100,
+          "unique_historical_backend_calls": 244,
+          "unique_historical_backend_seconds": 1170.895264364779,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/DYNAMIC": {
+        "n": 200,
+        "correct": 151,
+        "accuracy": 0.755,
+        "accuracy_ci95": [
+          0.695,
+          0.81
+        ],
+        "pair_n": 100,
+        "pair_correct": 57,
+        "pair_accuracy": 0.57,
+        "pair_ci95": [
+          0.47,
+          0.67
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 66
+          },
+          "screen": {
+            "n": 100,
+            "correct": 85
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 23,
+            "recall": 0.4423076923076923
+          },
+          "right": {
+            "n": 48,
+            "correct": 43,
+            "recall": 0.8958333333333334
+          }
+        },
+        "cost": {
+          "generated_tokens": 2600,
+          "input_tokens": 64950,
+          "visual_tokens": 35074,
+          "elapsed_seconds": 191.87970172893256,
+          "generation_seconds": 187.30830113124102,
+          "image_encodings": 200,
+          "action_tokens": 0,
+          "answer_tokens": 2600,
+          "decision_tokens": 2600,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/C0_FORCED_ANSWER": {
+        "n": 200,
+        "correct": 151,
+        "accuracy": 0.755,
+        "accuracy_ci95": [
+          0.695,
+          0.81
+        ],
+        "pair_n": 100,
+        "pair_correct": 56,
+        "pair_accuracy": 0.56,
+        "pair_ci95": [
+          0.46,
+          0.66
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 62
+          },
+          "screen": {
+            "n": 100,
+            "correct": 89
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 25,
+            "recall": 0.4807692307692308
+          },
+          "right": {
+            "n": 48,
+            "correct": 37,
+            "recall": 0.7708333333333334
+          }
+        },
+        "cost": {
+          "generated_tokens": 1000,
+          "input_tokens": 68550,
+          "visual_tokens": 35074,
+          "elapsed_seconds": 133.29175291303545,
+          "generation_seconds": 128.64471614174545,
+          "image_encodings": 200,
+          "action_tokens": 0,
+          "answer_tokens": 1000,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/FIXED": {
+        "n": 200,
+        "correct": 157,
+        "accuracy": 0.785,
+        "accuracy_ci95": [
+          0.725,
+          0.84
+        ],
+        "pair_n": 100,
+        "pair_correct": 63,
+        "pair_accuracy": 0.63,
+        "pair_ci95": [
+          0.53,
+          0.72
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 68
+          },
+          "screen": {
+            "n": 100,
+            "correct": 89
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 32,
+            "recall": 0.6153846153846154
+          },
+          "right": {
+            "n": 48,
+            "correct": 36,
+            "recall": 0.75
+          }
+        },
+        "cost": {
+          "generated_tokens": 2600,
+          "input_tokens": 103130,
+          "visual_tokens": 59518,
+          "elapsed_seconds": 248.86100506596267,
+          "generation_seconds": 242.69222938921303,
+          "image_encodings": 336,
+          "action_tokens": 0,
+          "answer_tokens": 2600,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 200,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 136,
+          "unavailable": 64,
+          "failure_reasons": {
+            "detection_failed": 44,
+            "query_unavailable": 20
+          },
+          "cache_hits": 200,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 488,
+          "historical_backend_seconds": 2341.790528729558,
+          "replay_dispatch_seconds": 2.1588768465444446,
+          "called_correct": 157,
+          "unique_historical_executions": 100,
+          "unique_historical_backend_calls": 244,
+          "unique_historical_backend_seconds": 1170.895264364779,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/DYNAMIC": {
+        "n": 200,
+        "correct": 149,
+        "accuracy": 0.745,
+        "accuracy_ci95": [
+          0.685,
+          0.8
+        ],
+        "pair_n": 100,
+        "pair_correct": 54,
+        "pair_accuracy": 0.54,
+        "pair_ci95": [
+          0.45,
+          0.64
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 61
+          },
+          "screen": {
+            "n": 100,
+            "correct": 88
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 26,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 48,
+            "correct": 35,
+            "recall": 0.7291666666666666
+          }
+        },
+        "cost": {
+          "generated_tokens": 2728,
+          "input_tokens": 73524,
+          "visual_tokens": 40153,
+          "elapsed_seconds": 254.06839539762586,
+          "generation_seconds": 249.09799019806087,
+          "image_encodings": 225,
+          "action_tokens": 128,
+          "answer_tokens": 2600,
+          "decision_tokens": 2520,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 16,
+          "autonomous_calls": 16,
+          "call_rate": 0.08,
+          "success": 9,
+          "unavailable": 7,
+          "failure_reasons": {
+            "detection_failed": 5,
+            "query_unavailable": 2
+          },
+          "cache_hits": 16,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 37,
+          "historical_backend_seconds": 179.4381154635921,
+          "replay_dispatch_seconds": 0.009460598230361938,
+          "called_correct": 12,
+          "unique_historical_executions": 15,
+          "unique_historical_backend_calls": 34,
+          "unique_historical_backend_seconds": 166.80243423581123,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/FIXED": {
+        "n": 200,
+        "correct": 151,
+        "accuracy": 0.755,
+        "accuracy_ci95": [
+          0.685,
+          0.82
+        ],
+        "pair_n": 100,
+        "pair_correct": 61,
+        "pair_accuracy": 0.61,
+        "pair_ci95": [
+          0.52,
+          0.7
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 65
+          },
+          "screen": {
+            "n": 100,
+            "correct": 86
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 29,
+            "recall": 0.5576923076923077
+          },
+          "right": {
+            "n": 48,
+            "correct": 36,
+            "recall": 0.75
+          }
+        },
+        "cost": {
+          "generated_tokens": 2600,
+          "input_tokens": 103130,
+          "visual_tokens": 59518,
+          "elapsed_seconds": 230.6929848017171,
+          "generation_seconds": 223.53513664659113,
+          "image_encodings": 336,
+          "action_tokens": 0,
+          "answer_tokens": 2600,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9340551680
+        },
+        "tools": {
+          "requests": 200,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 136,
+          "unavailable": 64,
+          "failure_reasons": {
+            "detection_failed": 44,
+            "query_unavailable": 20
+          },
+          "cache_hits": 200,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 488,
+          "historical_backend_seconds": 2341.790528729558,
+          "replay_dispatch_seconds": 2.3058492112904787,
+          "called_correct": 151,
+          "unique_historical_executions": 100,
+          "unique_historical_backend_calls": 244,
+          "unique_historical_backend_seconds": 1170.895264364779,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/DYNAMIC": {
+        "n": 200,
+        "correct": 150,
+        "accuracy": 0.75,
+        "accuracy_ci95": [
+          0.685,
+          0.81
+        ],
+        "pair_n": 100,
+        "pair_correct": 58,
+        "pair_accuracy": 0.58,
+        "pair_ci95": [
+          0.49,
+          0.68
+        ],
+        "status_counts": {
+          "answered": 200
+        },
+        "frames": {
+          "body": {
+            "n": 100,
+            "correct": 64
+          },
+          "screen": {
+            "n": 100,
+            "correct": 86
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 52,
+            "correct": 25,
+            "recall": 0.4807692307692308
+          },
+          "right": {
+            "n": 48,
+            "correct": 39,
+            "recall": 0.8125
+          }
+        },
+        "cost": {
+          "generated_tokens": 3256,
+          "input_tokens": 115538,
+          "visual_tokens": 67872,
+          "elapsed_seconds": 292.7391345575452,
+          "generation_seconds": 284.8552784854546,
+          "image_encodings": 338,
+          "action_tokens": 656,
+          "answer_tokens": 2600,
+          "decision_tokens": 2190,
+          "peak_gpu_bytes": 9340551680
+        },
+        "tools": {
+          "requests": 82,
+          "autonomous_calls": 82,
+          "call_rate": 0.41,
+          "success": 56,
+          "unavailable": 26,
+          "failure_reasons": {
+            "detection_failed": 20,
+            "query_unavailable": 6
+          },
+          "cache_hits": 82,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 205,
+          "historical_backend_seconds": 1043.9551003333181,
+          "replay_dispatch_seconds": 0.08197026699781418,
+          "called_correct": 62,
+          "unique_historical_executions": 52,
+          "unique_historical_backend_calls": 129,
+          "unique_historical_backend_seconds": 655.6476971637458,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      }
+    },
+    "new_eval": {
+      "Agent/C0_FORCED_ANSWER": {
+        "n": 184,
+        "correct": 157,
+        "accuracy": 0.8532608695652174,
+        "accuracy_ci95": [
+          0.7880434782608695,
+          0.907608695652174
+        ],
+        "pair_n": 92,
+        "pair_correct": 70,
+        "pair_accuracy": 0.7608695652173914,
+        "pair_ci95": [
+          0.6630434782608695,
+          0.8478260869565217
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 75
+          },
+          "screen": {
+            "n": 92,
+            "correct": 82
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 31,
+            "recall": 0.775
+          },
+          "right": {
+            "n": 52,
+            "correct": 44,
+            "recall": 0.8461538461538461
+          }
+        },
+        "cost": {
+          "generated_tokens": 920,
+          "input_tokens": 63696,
+          "visual_tokens": 33492,
+          "elapsed_seconds": 97.79094738606364,
+          "generation_seconds": 93.81711523234844,
+          "image_encodings": 184,
+          "action_tokens": 0,
+          "answer_tokens": 920,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9252546560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "V640/C0_FORCED_ANSWER": {
+        "n": 184,
+        "correct": 139,
+        "accuracy": 0.7554347826086957,
+        "accuracy_ci95": [
+          0.6902173913043478,
+          0.8152173913043478
+        ],
+        "pair_n": 92,
+        "pair_correct": 53,
+        "pair_accuracy": 0.5760869565217391,
+        "pair_ci95": [
+          0.4673913043478261,
+          0.6739130434782609
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 59
+          },
+          "screen": {
+            "n": 92,
+            "correct": 80
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 21,
+            "recall": 0.525
+          },
+          "right": {
+            "n": 52,
+            "correct": 38,
+            "recall": 0.7307692307692307
+          }
+        },
+        "cost": {
+          "generated_tokens": 920,
+          "input_tokens": 63696,
+          "visual_tokens": 33492,
+          "elapsed_seconds": 129.66411900054663,
+          "generation_seconds": 123.9808613974601,
+          "image_encodings": 184,
+          "action_tokens": 0,
+          "answer_tokens": 920,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9252546560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/C0_FORCED_ANSWER": {
+        "n": 184,
+        "correct": 157,
+        "accuracy": 0.8532608695652174,
+        "accuracy_ci95": [
+          0.7934782608695652,
+          0.907608695652174
+        ],
+        "pair_n": 92,
+        "pair_correct": 69,
+        "pair_accuracy": 0.75,
+        "pair_ci95": [
+          0.6521739130434783,
+          0.8369565217391305
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 75
+          },
+          "screen": {
+            "n": 92,
+            "correct": 82
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 30,
+            "recall": 0.75
+          },
+          "right": {
+            "n": 52,
+            "correct": 45,
+            "recall": 0.8653846153846154
+          }
+        },
+        "cost": {
+          "generated_tokens": 920,
+          "input_tokens": 63696,
+          "visual_tokens": 33492,
+          "elapsed_seconds": 97.28985941875726,
+          "generation_seconds": 93.26071529090405,
+          "image_encodings": 184,
+          "action_tokens": 0,
+          "answer_tokens": 920,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339522560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/FIXED": {
+        "n": 184,
+        "correct": 151,
+        "accuracy": 0.8206521739130435,
+        "accuracy_ci95": [
+          0.7608695652173914,
+          0.875
+        ],
+        "pair_n": 92,
+        "pair_correct": 64,
+        "pair_accuracy": 0.6956521739130435,
+        "pair_ci95": [
+          0.5978260869565217,
+          0.782608695652174
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 69
+          },
+          "screen": {
+            "n": 92,
+            "correct": 82
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 34,
+            "recall": 0.85
+          },
+          "right": {
+            "n": 52,
+            "correct": 35,
+            "recall": 0.6730769230769231
+          }
+        },
+        "cost": {
+          "generated_tokens": 2392,
+          "input_tokens": 95256,
+          "visual_tokens": 55740,
+          "elapsed_seconds": 185.1961935851723,
+          "generation_seconds": 177.89761037565768,
+          "image_encodings": 296,
+          "action_tokens": 0,
+          "answer_tokens": 2392,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339522560
+        },
+        "tools": {
+          "requests": 184,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 112,
+          "unavailable": 72,
+          "failure_reasons": {
+            "detection_failed": 36,
+            "pose_missing": 2,
+            "query_unavailable": 34
+          },
+          "cache_hits": 184,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 412,
+          "historical_backend_seconds": 1939.21908165887,
+          "replay_dispatch_seconds": 4.607380947098136,
+          "called_correct": 151,
+          "unique_historical_executions": 92,
+          "unique_historical_backend_calls": 206,
+          "unique_historical_backend_seconds": 969.609540829435,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/DYNAMIC": {
+        "n": 184,
+        "correct": 158,
+        "accuracy": 0.8586956521739131,
+        "accuracy_ci95": [
+          0.7989130434782609,
+          0.9130434782608695
+        ],
+        "pair_n": 92,
+        "pair_correct": 70,
+        "pair_accuracy": 0.7608695652173914,
+        "pair_ci95": [
+          0.6739130434782609,
+          0.8478260869565217
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 74
+          },
+          "screen": {
+            "n": 92,
+            "correct": 84
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 30,
+            "recall": 0.75
+          },
+          "right": {
+            "n": 52,
+            "correct": 44,
+            "recall": 0.8461538461538461
+          }
+        },
+        "cost": {
+          "generated_tokens": 2392,
+          "input_tokens": 60384,
+          "visual_tokens": 33492,
+          "elapsed_seconds": 175.9860481377691,
+          "generation_seconds": 171.56677566561848,
+          "image_encodings": 184,
+          "action_tokens": 0,
+          "answer_tokens": 2392,
+          "decision_tokens": 2392,
+          "peak_gpu_bytes": 9339522560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/C0_FORCED_ANSWER": {
+        "n": 184,
+        "correct": 155,
+        "accuracy": 0.842391304347826,
+        "accuracy_ci95": [
+          0.782608695652174,
+          0.8967391304347826
+        ],
+        "pair_n": 92,
+        "pair_correct": 69,
+        "pair_accuracy": 0.75,
+        "pair_ci95": [
+          0.6630434782608695,
+          0.8369565217391305
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 72
+          },
+          "screen": {
+            "n": 92,
+            "correct": 83
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 27,
+            "recall": 0.675
+          },
+          "right": {
+            "n": 52,
+            "correct": 45,
+            "recall": 0.8653846153846154
+          }
+        },
+        "cost": {
+          "generated_tokens": 920,
+          "input_tokens": 63696,
+          "visual_tokens": 33492,
+          "elapsed_seconds": 96.10715875402093,
+          "generation_seconds": 92.51265886425972,
+          "image_encodings": 184,
+          "action_tokens": 0,
+          "answer_tokens": 920,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339522560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/FIXED": {
+        "n": 184,
+        "correct": 151,
+        "accuracy": 0.8206521739130435,
+        "accuracy_ci95": [
+          0.7554347826086957,
+          0.8804347826086957
+        ],
+        "pair_n": 92,
+        "pair_correct": 65,
+        "pair_accuracy": 0.7065217391304348,
+        "pair_ci95": [
+          0.6195652173913043,
+          0.7934782608695652
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 69
+          },
+          "screen": {
+            "n": 92,
+            "correct": 82
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 31,
+            "recall": 0.775
+          },
+          "right": {
+            "n": 52,
+            "correct": 38,
+            "recall": 0.7307692307692307
+          }
+        },
+        "cost": {
+          "generated_tokens": 2392,
+          "input_tokens": 95256,
+          "visual_tokens": 55740,
+          "elapsed_seconds": 183.0362071339041,
+          "generation_seconds": 176.60532797966152,
+          "image_encodings": 296,
+          "action_tokens": 0,
+          "answer_tokens": 2392,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339522560
+        },
+        "tools": {
+          "requests": 184,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 112,
+          "unavailable": 72,
+          "failure_reasons": {
+            "detection_failed": 36,
+            "pose_missing": 2,
+            "query_unavailable": 34
+          },
+          "cache_hits": 184,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 412,
+          "historical_backend_seconds": 1939.21908165887,
+          "replay_dispatch_seconds": 1.4415203677490354,
+          "called_correct": 151,
+          "unique_historical_executions": 92,
+          "unique_historical_backend_calls": 206,
+          "unique_historical_backend_seconds": 969.609540829435,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/DYNAMIC": {
+        "n": 184,
+        "correct": 154,
+        "accuracy": 0.8369565217391305,
+        "accuracy_ci95": [
+          0.7771739130434783,
+          0.8913043478260869
+        ],
+        "pair_n": 92,
+        "pair_correct": 67,
+        "pair_accuracy": 0.7282608695652174,
+        "pair_ci95": [
+          0.6413043478260869,
+          0.8152173913043478
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 71
+          },
+          "screen": {
+            "n": 92,
+            "correct": 83
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 25,
+            "recall": 0.625
+          },
+          "right": {
+            "n": 52,
+            "correct": 46,
+            "recall": 0.8846153846153846
+          }
+        },
+        "cost": {
+          "generated_tokens": 2504,
+          "input_tokens": 68139,
+          "visual_tokens": 38252,
+          "elapsed_seconds": 184.74686945788562,
+          "generation_seconds": 180.43241570703685,
+          "image_encodings": 206,
+          "action_tokens": 112,
+          "answer_tokens": 2392,
+          "decision_tokens": 2322,
+          "peak_gpu_bytes": 9339522560
+        },
+        "tools": {
+          "requests": 14,
+          "autonomous_calls": 14,
+          "call_rate": 0.07608695652173914,
+          "success": 8,
+          "unavailable": 6,
+          "failure_reasons": {
+            "detection_failed": 4,
+            "query_unavailable": 2
+          },
+          "cache_hits": 14,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 32,
+          "historical_backend_seconds": 155.35535729117692,
+          "replay_dispatch_seconds": 0.009533914737403393,
+          "called_correct": 11,
+          "unique_historical_executions": 13,
+          "unique_historical_backend_calls": 30,
+          "unique_historical_backend_seconds": 143.45628470741212,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/FIXED": {
+        "n": 184,
+        "correct": 150,
+        "accuracy": 0.8152173913043478,
+        "accuracy_ci95": [
+          0.7554347826086957,
+          0.8695652173913043
+        ],
+        "pair_n": 92,
+        "pair_correct": 63,
+        "pair_accuracy": 0.6847826086956522,
+        "pair_ci95": [
+          0.5869565217391305,
+          0.7717391304347826
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 67
+          },
+          "screen": {
+            "n": 92,
+            "correct": 83
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 34,
+            "recall": 0.85
+          },
+          "right": {
+            "n": 52,
+            "correct": 33,
+            "recall": 0.6346153846153846
+          }
+        },
+        "cost": {
+          "generated_tokens": 2392,
+          "input_tokens": 95256,
+          "visual_tokens": 55740,
+          "elapsed_seconds": 197.0475774006918,
+          "generation_seconds": 191.70994920749217,
+          "image_encodings": 296,
+          "action_tokens": 0,
+          "answer_tokens": 2392,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9340128768
+        },
+        "tools": {
+          "requests": 184,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 112,
+          "unavailable": 72,
+          "failure_reasons": {
+            "detection_failed": 36,
+            "pose_missing": 2,
+            "query_unavailable": 34
+          },
+          "cache_hits": 184,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 412,
+          "historical_backend_seconds": 1939.21908165887,
+          "replay_dispatch_seconds": 2.69942588172853,
+          "called_correct": 150,
+          "unique_historical_executions": 92,
+          "unique_historical_backend_calls": 206,
+          "unique_historical_backend_seconds": 969.609540829435,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/DYNAMIC": {
+        "n": 184,
+        "correct": 152,
+        "accuracy": 0.8260869565217391,
+        "accuracy_ci95": [
+          0.7608695652173914,
+          0.8858695652173914
+        ],
+        "pair_n": 92,
+        "pair_correct": 66,
+        "pair_accuracy": 0.717391304347826,
+        "pair_ci95": [
+          0.6195652173913043,
+          0.8043478260869565
+        ],
+        "status_counts": {
+          "answered": 184
+        },
+        "frames": {
+          "body": {
+            "n": 92,
+            "correct": 68
+          },
+          "screen": {
+            "n": 92,
+            "correct": 84
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 40,
+            "correct": 32,
+            "recall": 0.8
+          },
+          "right": {
+            "n": 52,
+            "correct": 36,
+            "recall": 0.6923076923076923
+          }
+        },
+        "cost": {
+          "generated_tokens": 2952,
+          "input_tokens": 104179,
+          "visual_tokens": 62325,
+          "elapsed_seconds": 246.3905721763149,
+          "generation_seconds": 240.10710631497204,
+          "image_encodings": 304,
+          "action_tokens": 560,
+          "answer_tokens": 2392,
+          "decision_tokens": 2042,
+          "peak_gpu_bytes": 9337628672
+        },
+        "tools": {
+          "requests": 70,
+          "autonomous_calls": 70,
+          "call_rate": 0.3804347826086957,
+          "success": 50,
+          "unavailable": 20,
+          "failure_reasons": {
+            "detection_failed": 15,
+            "query_unavailable": 5
+          },
+          "cache_hits": 70,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 178,
+          "historical_backend_seconds": 863.7750124502927,
+          "replay_dispatch_seconds": 0.10490110609680414,
+          "called_correct": 57,
+          "unique_historical_executions": 44,
+          "unique_historical_backend_calls": 113,
+          "unique_historical_backend_seconds": 546.3952737003565,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      }
+    },
+    "old_dev_original80": {
+      "Agent/C0_FORCED_ANSWER": {
+        "n": 160,
+        "correct": 122,
+        "accuracy": 0.7625,
+        "accuracy_ci95": [
+          0.7,
+          0.825
+        ],
+        "pair_n": 80,
+        "pair_correct": 46,
+        "pair_accuracy": 0.575,
+        "pair_ci95": [
+          0.4625,
+          0.6875
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 53
+          },
+          "screen": {
+            "n": 80,
+            "correct": 69
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 18,
+            "recall": 0.42857142857142855
+          },
+          "right": {
+            "n": 38,
+            "correct": 35,
+            "recall": 0.9210526315789473
+          }
+        },
+        "cost": {
+          "generated_tokens": 800,
+          "input_tokens": 54288,
+          "visual_tokens": 27554,
+          "elapsed_seconds": 85.68141165561974,
+          "generation_seconds": 81.92781141214073,
+          "image_encodings": 160,
+          "action_tokens": 0,
+          "answer_tokens": 800,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9251509760
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "V640/C0_FORCED_ANSWER": {
+        "n": 160,
+        "correct": 117,
+        "accuracy": 0.73125,
+        "accuracy_ci95": [
+          0.65625,
+          0.8
+        ],
+        "pair_n": 80,
+        "pair_correct": 45,
+        "pair_accuracy": 0.5625,
+        "pair_ci95": [
+          0.45,
+          0.675
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 50
+          },
+          "screen": {
+            "n": 80,
+            "correct": 67
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 16,
+            "recall": 0.38095238095238093
+          },
+          "right": {
+            "n": 38,
+            "correct": 34,
+            "recall": 0.8947368421052632
+          }
+        },
+        "cost": {
+          "generated_tokens": 800,
+          "input_tokens": 54288,
+          "visual_tokens": 27554,
+          "elapsed_seconds": 105.1230659885332,
+          "generation_seconds": 100.46007841080427,
+          "image_encodings": 160,
+          "action_tokens": 0,
+          "answer_tokens": 800,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9251509760
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/C0_FORCED_ANSWER": {
+        "n": 160,
+        "correct": 124,
+        "accuracy": 0.775,
+        "accuracy_ci95": [
+          0.7125,
+          0.8375
+        ],
+        "pair_n": 80,
+        "pair_correct": 47,
+        "pair_accuracy": 0.5875,
+        "pair_ci95": [
+          0.475,
+          0.6875
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 55
+          },
+          "screen": {
+            "n": 80,
+            "correct": 69
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 20,
+            "recall": 0.47619047619047616
+          },
+          "right": {
+            "n": 38,
+            "correct": 35,
+            "recall": 0.9210526315789473
+          }
+        },
+        "cost": {
+          "generated_tokens": 800,
+          "input_tokens": 54288,
+          "visual_tokens": 27554,
+          "elapsed_seconds": 85.28070165682584,
+          "generation_seconds": 81.78873800393194,
+          "image_encodings": 160,
+          "action_tokens": 0,
+          "answer_tokens": 800,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9338270208
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/FIXED": {
+        "n": 160,
+        "correct": 124,
+        "accuracy": 0.775,
+        "accuracy_ci95": [
+          0.7,
+          0.84375
+        ],
+        "pair_n": 80,
+        "pair_correct": 51,
+        "pair_accuracy": 0.6375,
+        "pair_ci95": [
+          0.525,
+          0.7375
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 54
+          },
+          "screen": {
+            "n": 80,
+            "correct": 70
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 23,
+            "recall": 0.5476190476190477
+          },
+          "right": {
+            "n": 38,
+            "correct": 31,
+            "recall": 0.8157894736842105
+          }
+        },
+        "cost": {
+          "generated_tokens": 2080,
+          "input_tokens": 80960,
+          "visual_tokens": 46116,
+          "elapsed_seconds": 160.39244231116027,
+          "generation_seconds": 154.64812064915895,
+          "image_encodings": 270,
+          "action_tokens": 0,
+          "answer_tokens": 2080,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9338270208
+        },
+        "tools": {
+          "requests": 160,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 110,
+          "unavailable": 50,
+          "failure_reasons": {
+            "detection_failed": 36,
+            "query_unavailable": 14
+          },
+          "cache_hits": 160,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 398,
+          "historical_backend_seconds": 1905.4518913757056,
+          "replay_dispatch_seconds": 4.157070668414235,
+          "called_correct": 124,
+          "unique_historical_executions": 80,
+          "unique_historical_backend_calls": 199,
+          "unique_historical_backend_seconds": 952.7259456878528,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/DYNAMIC": {
+        "n": 160,
+        "correct": 123,
+        "accuracy": 0.76875,
+        "accuracy_ci95": [
+          0.7,
+          0.83125
+        ],
+        "pair_n": 80,
+        "pair_correct": 47,
+        "pair_accuracy": 0.5875,
+        "pair_ci95": [
+          0.475,
+          0.7
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 54
+          },
+          "screen": {
+            "n": 80,
+            "correct": 69
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 18,
+            "recall": 0.42857142857142855
+          },
+          "right": {
+            "n": 38,
+            "correct": 36,
+            "recall": 0.9473684210526315
+          }
+        },
+        "cost": {
+          "generated_tokens": 2080,
+          "input_tokens": 51408,
+          "visual_tokens": 27554,
+          "elapsed_seconds": 153.4213097523898,
+          "generation_seconds": 149.8521135468036,
+          "image_encodings": 160,
+          "action_tokens": 0,
+          "answer_tokens": 2080,
+          "decision_tokens": 2080,
+          "peak_gpu_bytes": 9338270208
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/C0_FORCED_ANSWER": {
+        "n": 160,
+        "correct": 124,
+        "accuracy": 0.775,
+        "accuracy_ci95": [
+          0.71875,
+          0.83125
+        ],
+        "pair_n": 80,
+        "pair_correct": 46,
+        "pair_accuracy": 0.575,
+        "pair_ci95": [
+          0.475,
+          0.6875
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 51
+          },
+          "screen": {
+            "n": 80,
+            "correct": 73
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 20,
+            "recall": 0.47619047619047616
+          },
+          "right": {
+            "n": 38,
+            "correct": 31,
+            "recall": 0.8157894736842105
+          }
+        },
+        "cost": {
+          "generated_tokens": 800,
+          "input_tokens": 54288,
+          "visual_tokens": 27554,
+          "elapsed_seconds": 112.33987234067172,
+          "generation_seconds": 108.50151471886784,
+          "image_encodings": 160,
+          "action_tokens": 0,
+          "answer_tokens": 800,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9338270208
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/FIXED": {
+        "n": 160,
+        "correct": 131,
+        "accuracy": 0.81875,
+        "accuracy_ci95": [
+          0.75625,
+          0.875
+        ],
+        "pair_n": 80,
+        "pair_correct": 54,
+        "pair_accuracy": 0.675,
+        "pair_ci95": [
+          0.575,
+          0.775
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 57
+          },
+          "screen": {
+            "n": 80,
+            "correct": 74
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 26,
+            "recall": 0.6190476190476191
+          },
+          "right": {
+            "n": 38,
+            "correct": 31,
+            "recall": 0.8157894736842105
+          }
+        },
+        "cost": {
+          "generated_tokens": 2080,
+          "input_tokens": 80960,
+          "visual_tokens": 46116,
+          "elapsed_seconds": 208.73258392419666,
+          "generation_seconds": 203.97364124190062,
+          "image_encodings": 270,
+          "action_tokens": 0,
+          "answer_tokens": 2080,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9338270208
+        },
+        "tools": {
+          "requests": 160,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 110,
+          "unavailable": 50,
+          "failure_reasons": {
+            "detection_failed": 36,
+            "query_unavailable": 14
+          },
+          "cache_hits": 160,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 398,
+          "historical_backend_seconds": 1905.4518913757056,
+          "replay_dispatch_seconds": 1.6371766058728099,
+          "called_correct": 131,
+          "unique_historical_executions": 80,
+          "unique_historical_backend_calls": 199,
+          "unique_historical_backend_seconds": 952.7259456878528,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/DYNAMIC": {
+        "n": 160,
+        "correct": 123,
+        "accuracy": 0.76875,
+        "accuracy_ci95": [
+          0.7125,
+          0.825
+        ],
+        "pair_n": 80,
+        "pair_correct": 45,
+        "pair_accuracy": 0.5625,
+        "pair_ci95": [
+          0.4625,
+          0.675
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 50
+          },
+          "screen": {
+            "n": 80,
+            "correct": 73
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 21,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 38,
+            "correct": 29,
+            "recall": 0.7631578947368421
+          }
+        },
+        "cost": {
+          "generated_tokens": 2176,
+          "input_tokens": 57454,
+          "visual_tokens": 30981,
+          "elapsed_seconds": 212.85826715175062,
+          "generation_seconds": 208.95296556781977,
+          "image_encodings": 178,
+          "action_tokens": 96,
+          "answer_tokens": 2080,
+          "decision_tokens": 2020,
+          "peak_gpu_bytes": 9338270208
+        },
+        "tools": {
+          "requests": 12,
+          "autonomous_calls": 12,
+          "call_rate": 0.075,
+          "success": 6,
+          "unavailable": 6,
+          "failure_reasons": {
+            "detection_failed": 4,
+            "query_unavailable": 2
+          },
+          "cache_hits": 12,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 26,
+          "historical_backend_seconds": 126.78819859493524,
+          "replay_dispatch_seconds": 0.006467926315963268,
+          "called_correct": 9,
+          "unique_historical_executions": 11,
+          "unique_historical_backend_calls": 23,
+          "unique_historical_backend_seconds": 114.15251736715436,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/FIXED": {
+        "n": 160,
+        "correct": 125,
+        "accuracy": 0.78125,
+        "accuracy_ci95": [
+          0.70625,
+          0.85
+        ],
+        "pair_n": 80,
+        "pair_correct": 52,
+        "pair_accuracy": 0.65,
+        "pair_ci95": [
+          0.55,
+          0.7625
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 55
+          },
+          "screen": {
+            "n": 80,
+            "correct": 70
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 24,
+            "recall": 0.5714285714285714
+          },
+          "right": {
+            "n": 38,
+            "correct": 31,
+            "recall": 0.8157894736842105
+          }
+        },
+        "cost": {
+          "generated_tokens": 2080,
+          "input_tokens": 80960,
+          "visual_tokens": 46116,
+          "elapsed_seconds": 182.767466773279,
+          "generation_seconds": 176.8530492996797,
+          "image_encodings": 270,
+          "action_tokens": 0,
+          "answer_tokens": 2080,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9338470400
+        },
+        "tools": {
+          "requests": 160,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 110,
+          "unavailable": 50,
+          "failure_reasons": {
+            "detection_failed": 36,
+            "query_unavailable": 14
+          },
+          "cache_hits": 160,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 398,
+          "historical_backend_seconds": 1905.4518913757056,
+          "replay_dispatch_seconds": 1.9130787085741758,
+          "called_correct": 125,
+          "unique_historical_executions": 80,
+          "unique_historical_backend_calls": 199,
+          "unique_historical_backend_seconds": 952.7259456878528,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/DYNAMIC": {
+        "n": 160,
+        "correct": 123,
+        "accuracy": 0.76875,
+        "accuracy_ci95": [
+          0.7,
+          0.8375
+        ],
+        "pair_n": 80,
+        "pair_correct": 49,
+        "pair_accuracy": 0.6125,
+        "pair_ci95": [
+          0.5,
+          0.7125
+        ],
+        "status_counts": {
+          "answered": 160
+        },
+        "frames": {
+          "body": {
+            "n": 80,
+            "correct": 53
+          },
+          "screen": {
+            "n": 80,
+            "correct": 70
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 42,
+            "correct": 20,
+            "recall": 0.47619047619047616
+          },
+          "right": {
+            "n": 38,
+            "correct": 33,
+            "recall": 0.868421052631579
+          }
+        },
+        "cost": {
+          "generated_tokens": 2592,
+          "input_tokens": 90250,
+          "visual_tokens": 52548,
+          "elapsed_seconds": 230.24197572935373,
+          "generation_seconds": 223.94501848705113,
+          "image_encodings": 266,
+          "action_tokens": 512,
+          "answer_tokens": 2080,
+          "decision_tokens": 1760,
+          "peak_gpu_bytes": 9338470400
+        },
+        "tools": {
+          "requests": 64,
+          "autonomous_calls": 64,
+          "call_rate": 0.4,
+          "success": 42,
+          "unavailable": 22,
+          "failure_reasons": {
+            "detection_failed": 18,
+            "query_unavailable": 4
+          },
+          "cache_hits": 64,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 159,
+          "historical_backend_seconds": 821.505854524672,
+          "replay_dispatch_seconds": 0.06689507700502872,
+          "called_correct": 51,
+          "unique_historical_executions": 41,
+          "unique_historical_backend_calls": 100,
+          "unique_historical_backend_seconds": 516.1355403019115,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      }
+    },
+    "old_dev_added20": {
+      "Agent/C0_FORCED_ANSWER": {
+        "n": 40,
+        "correct": 28,
+        "accuracy": 0.7,
+        "accuracy_ci95": [
+          0.55,
+          0.85
+        ],
+        "pair_n": 20,
+        "pair_correct": 10,
+        "pair_accuracy": 0.5,
+        "pair_ci95": [
+          0.3,
+          0.7
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 12
+          },
+          "screen": {
+            "n": 20,
+            "correct": 16
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 10,
+            "correct": 7,
+            "recall": 0.7
+          }
+        },
+        "cost": {
+          "generated_tokens": 200,
+          "input_tokens": 14262,
+          "visual_tokens": 7520,
+          "elapsed_seconds": 20.878114820457995,
+          "generation_seconds": 20.062161625362933,
+          "image_encodings": 40,
+          "action_tokens": 0,
+          "answer_tokens": 200,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9252546560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "V640/C0_FORCED_ANSWER": {
+        "n": 40,
+        "correct": 29,
+        "accuracy": 0.725,
+        "accuracy_ci95": [
+          0.6,
+          0.85
+        ],
+        "pair_n": 20,
+        "pair_correct": 10,
+        "pair_accuracy": 0.5,
+        "pair_ci95": [
+          0.3,
+          0.7
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 14
+          },
+          "screen": {
+            "n": 20,
+            "correct": 15
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 6,
+            "recall": 0.6
+          },
+          "right": {
+            "n": 10,
+            "correct": 8,
+            "recall": 0.8
+          }
+        },
+        "cost": {
+          "generated_tokens": 200,
+          "input_tokens": 14262,
+          "visual_tokens": 7520,
+          "elapsed_seconds": 28.52578571997583,
+          "generation_seconds": 27.33742291852832,
+          "image_encodings": 40,
+          "action_tokens": 0,
+          "answer_tokens": 200,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9252546560
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/C0_FORCED_ANSWER": {
+        "n": 40,
+        "correct": 28,
+        "accuracy": 0.7,
+        "accuracy_ci95": [
+          0.55,
+          0.85
+        ],
+        "pair_n": 20,
+        "pair_correct": 10,
+        "pair_accuracy": 0.5,
+        "pair_ci95": [
+          0.3,
+          0.7
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 12
+          },
+          "screen": {
+            "n": 20,
+            "correct": 16
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 10,
+            "correct": 7,
+            "recall": 0.7
+          }
+        },
+        "cost": {
+          "generated_tokens": 200,
+          "input_tokens": 14262,
+          "visual_tokens": 7520,
+          "elapsed_seconds": 21.26837570592761,
+          "generation_seconds": 20.302212838083506,
+          "image_encodings": 40,
+          "action_tokens": 0,
+          "answer_tokens": 200,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/FIXED": {
+        "n": 40,
+        "correct": 26,
+        "accuracy": 0.65,
+        "accuracy_ci95": [
+          0.475,
+          0.8
+        ],
+        "pair_n": 20,
+        "pair_correct": 9,
+        "pair_accuracy": 0.45,
+        "pair_ci95": [
+          0.25,
+          0.65
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 10
+          },
+          "screen": {
+            "n": 20,
+            "correct": 16
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          }
+        },
+        "cost": {
+          "generated_tokens": 520,
+          "input_tokens": 22170,
+          "visual_tokens": 13402,
+          "elapsed_seconds": 40.8520073145628,
+          "generation_seconds": 39.09452824294567,
+          "image_encodings": 66,
+          "action_tokens": 0,
+          "answer_tokens": 520,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 40,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 26,
+          "unavailable": 14,
+          "failure_reasons": {
+            "query_unavailable": 6,
+            "detection_failed": 8
+          },
+          "cache_hits": 40,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 90,
+          "historical_backend_seconds": 436.3386373538524,
+          "replay_dispatch_seconds": 0.958659216761589,
+          "called_correct": 26,
+          "unique_historical_executions": 20,
+          "unique_historical_backend_calls": 45,
+          "unique_historical_backend_seconds": 218.1693186769262,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "RL/DYNAMIC": {
+        "n": 40,
+        "correct": 28,
+        "accuracy": 0.7,
+        "accuracy_ci95": [
+          0.55,
+          0.85
+        ],
+        "pair_n": 20,
+        "pair_correct": 10,
+        "pair_accuracy": 0.5,
+        "pair_ci95": [
+          0.3,
+          0.7
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 12
+          },
+          "screen": {
+            "n": 20,
+            "correct": 16
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 10,
+            "correct": 7,
+            "recall": 0.7
+          }
+        },
+        "cost": {
+          "generated_tokens": 520,
+          "input_tokens": 13542,
+          "visual_tokens": 7520,
+          "elapsed_seconds": 38.45839197654277,
+          "generation_seconds": 37.45618758443743,
+          "image_encodings": 40,
+          "action_tokens": 0,
+          "answer_tokens": 520,
+          "decision_tokens": 520,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/C0_FORCED_ANSWER": {
+        "n": 40,
+        "correct": 27,
+        "accuracy": 0.675,
+        "accuracy_ci95": [
+          0.525,
+          0.825
+        ],
+        "pair_n": 20,
+        "pair_correct": 10,
+        "pair_accuracy": 0.5,
+        "pair_ci95": [
+          0.3,
+          0.7
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 11
+          },
+          "screen": {
+            "n": 20,
+            "correct": 16
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 10,
+            "correct": 6,
+            "recall": 0.6
+          }
+        },
+        "cost": {
+          "generated_tokens": 200,
+          "input_tokens": 14262,
+          "visual_tokens": 7520,
+          "elapsed_seconds": 20.951880572363734,
+          "generation_seconds": 20.14320142287761,
+          "image_encodings": 40,
+          "action_tokens": 0,
+          "answer_tokens": 200,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 0,
+          "autonomous_calls": 0,
+          "call_rate": 0.0,
+          "success": 0,
+          "unavailable": 0,
+          "failure_reasons": {},
+          "cache_hits": 0,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 0,
+          "historical_backend_seconds": 0,
+          "replay_dispatch_seconds": 0,
+          "called_correct": 0,
+          "unique_historical_executions": 0,
+          "unique_historical_backend_calls": 0,
+          "unique_historical_backend_seconds": 0,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/FIXED": {
+        "n": 40,
+        "correct": 26,
+        "accuracy": 0.65,
+        "accuracy_ci95": [
+          0.5,
+          0.8
+        ],
+        "pair_n": 20,
+        "pair_correct": 9,
+        "pair_accuracy": 0.45,
+        "pair_ci95": [
+          0.25,
+          0.65
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 11
+          },
+          "screen": {
+            "n": 20,
+            "correct": 15
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 6,
+            "recall": 0.6
+          },
+          "right": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          }
+        },
+        "cost": {
+          "generated_tokens": 520,
+          "input_tokens": 22170,
+          "visual_tokens": 13402,
+          "elapsed_seconds": 40.12842114176601,
+          "generation_seconds": 38.7185881473124,
+          "image_encodings": 66,
+          "action_tokens": 0,
+          "answer_tokens": 520,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 40,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 26,
+          "unavailable": 14,
+          "failure_reasons": {
+            "query_unavailable": 6,
+            "detection_failed": 8
+          },
+          "cache_hits": 40,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 90,
+          "historical_backend_seconds": 436.3386373538524,
+          "replay_dispatch_seconds": 0.5217002406716347,
+          "called_correct": 26,
+          "unique_historical_executions": 20,
+          "unique_historical_backend_calls": 45,
+          "unique_historical_backend_seconds": 218.1693186769262,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "SFT/DYNAMIC": {
+        "n": 40,
+        "correct": 26,
+        "accuracy": 0.65,
+        "accuracy_ci95": [
+          0.5,
+          0.8
+        ],
+        "pair_n": 20,
+        "pair_correct": 9,
+        "pair_accuracy": 0.45,
+        "pair_ci95": [
+          0.25,
+          0.7
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 11
+          },
+          "screen": {
+            "n": 20,
+            "correct": 15
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 10,
+            "correct": 6,
+            "recall": 0.6
+          }
+        },
+        "cost": {
+          "generated_tokens": 552,
+          "input_tokens": 16070,
+          "visual_tokens": 9172,
+          "elapsed_seconds": 41.21012824587524,
+          "generation_seconds": 40.145024630241096,
+          "image_encodings": 47,
+          "action_tokens": 32,
+          "answer_tokens": 520,
+          "decision_tokens": 500,
+          "peak_gpu_bytes": 9339474432
+        },
+        "tools": {
+          "requests": 4,
+          "autonomous_calls": 4,
+          "call_rate": 0.1,
+          "success": 3,
+          "unavailable": 1,
+          "failure_reasons": {
+            "detection_failed": 1
+          },
+          "cache_hits": 4,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 11,
+          "historical_backend_seconds": 52.649916868656874,
+          "replay_dispatch_seconds": 0.00299267191439867,
+          "called_correct": 3,
+          "unique_historical_executions": 4,
+          "unique_historical_backend_calls": 11,
+          "unique_historical_backend_seconds": 52.649916868656874,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/FIXED": {
+        "n": 40,
+        "correct": 26,
+        "accuracy": 0.65,
+        "accuracy_ci95": [
+          0.475,
+          0.8
+        ],
+        "pair_n": 20,
+        "pair_correct": 9,
+        "pair_accuracy": 0.45,
+        "pair_ci95": [
+          0.25,
+          0.65
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 10
+          },
+          "screen": {
+            "n": 20,
+            "correct": 16
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          }
+        },
+        "cost": {
+          "generated_tokens": 520,
+          "input_tokens": 22170,
+          "visual_tokens": 13402,
+          "elapsed_seconds": 47.92551802843809,
+          "generation_seconds": 46.68208734691143,
+          "image_encodings": 66,
+          "action_tokens": 0,
+          "answer_tokens": 520,
+          "decision_tokens": 0,
+          "peak_gpu_bytes": 9340551680
+        },
+        "tools": {
+          "requests": 40,
+          "autonomous_calls": 0,
+          "call_rate": 1.0,
+          "success": 26,
+          "unavailable": 14,
+          "failure_reasons": {
+            "query_unavailable": 6,
+            "detection_failed": 8
+          },
+          "cache_hits": 40,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 90,
+          "historical_backend_seconds": 436.3386373538524,
+          "replay_dispatch_seconds": 0.39277050271630287,
+          "called_correct": 26,
+          "unique_historical_executions": 20,
+          "unique_historical_backend_calls": 45,
+          "unique_historical_backend_seconds": 218.1693186769262,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      },
+      "Agent/DYNAMIC": {
+        "n": 40,
+        "correct": 27,
+        "accuracy": 0.675,
+        "accuracy_ci95": [
+          0.525,
+          0.825
+        ],
+        "pair_n": 20,
+        "pair_correct": 9,
+        "pair_accuracy": 0.45,
+        "pair_ci95": [
+          0.25,
+          0.65
+        ],
+        "status_counts": {
+          "answered": 40
+        },
+        "frames": {
+          "body": {
+            "n": 20,
+            "correct": 11
+          },
+          "screen": {
+            "n": 20,
+            "correct": 16
+          }
+        },
+        "body_recall": {
+          "left": {
+            "n": 10,
+            "correct": 5,
+            "recall": 0.5
+          },
+          "right": {
+            "n": 10,
+            "correct": 6,
+            "recall": 0.6
+          }
+        },
+        "cost": {
+          "generated_tokens": 664,
+          "input_tokens": 25288,
+          "visual_tokens": 15324,
+          "elapsed_seconds": 62.49715882819146,
+          "generation_seconds": 60.91025999840349,
+          "image_encodings": 72,
+          "action_tokens": 144,
+          "answer_tokens": 520,
+          "decision_tokens": 430,
+          "peak_gpu_bytes": 9340551680
+        },
+        "tools": {
+          "requests": 18,
+          "autonomous_calls": 18,
+          "call_rate": 0.45,
+          "success": 14,
+          "unavailable": 4,
+          "failure_reasons": {
+            "query_unavailable": 2,
+            "detection_failed": 2
+          },
+          "cache_hits": 18,
+          "current_backend_calls": 0,
+          "historical_backend_calls": 46,
+          "historical_backend_seconds": 222.44924580864608,
+          "replay_dispatch_seconds": 0.015075189992785454,
+          "called_correct": 11,
+          "unique_historical_executions": 11,
+          "unique_historical_backend_calls": 29,
+          "unique_historical_backend_seconds": 139.51215686183423,
+          "historical_cost_note": "historical_backend_* sums are replay-equivalent per-request components; unique_historical_* deduplicate actual cached executions within this cell/subset"
+        },
+        "path_violations": {
+          "repeated_locate": 0,
+          "invalid_decision": 0
+        }
+      }
+    }
+  },
+  "comparisons": {
+    "calibration": {
+      "SFT/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 8,
+        "right_to_wrong": 2,
+        "both_wrong": 26,
+        "both_right": 70,
+        "net_accuracy_change": 0.05660377358490566,
+        "net_change_ci95": [
+          0.0,
+          0.11320754716981132
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_a76b2da707a710641b6c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_265bbc8ecfd85246083c_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_7297f516374bdc5db7aa_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_ca0afc3e6e30db4a02ad_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b5cbbe368141832ea900_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_1e052c4195866bb7f5b2_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e69556505777d838a3cc_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_9b6a28c5d8f2504d595d_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_c645ac1172caadc43b3e_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_80167d6ad7a5a58302b3_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 6,
+          "right_to_wrong": 2,
+          "both_wrong": 22,
+          "both_right": 23,
+          "net_accuracy_change": 0.07547169811320754,
+          "net_change_ci95": [
+            -0.018867924528301886,
+            0.18867924528301888
+          ]
+        }
+      },
+      "Agent/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 3,
+        "right_to_wrong": 2,
+        "both_wrong": 26,
+        "both_right": 75,
+        "net_accuracy_change": 0.009433962264150943,
+        "net_change_ci95": [
+          -0.02830188679245283,
+          0.05660377358490566
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_60ee72f218f972920646_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e476491a87588f5701a7_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e69556505777d838a3cc_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_c645ac1172caadc43b3e_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_81983865d888d76a505f_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 2,
+          "right_to_wrong": 2,
+          "both_wrong": 22,
+          "both_right": 27,
+          "net_accuracy_change": 0.0,
+          "net_change_ci95": [
+            -0.07547169811320754,
+            0.07547169811320754
+          ]
+        }
+      },
+      "Agent/C0_FORCED_ANSWER__Agent/DYNAMIC": {
+        "wrong_to_right": 5,
+        "right_to_wrong": 3,
+        "both_wrong": 26,
+        "both_right": 72,
+        "net_accuracy_change": 0.018867924528301886,
+        "net_change_ci95": [
+          -0.03773584905660377,
+          0.07547169811320754
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_265bbc8ecfd85246083c_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b5cbbe368141832ea900_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_60ee72f218f972920646_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e476491a87588f5701a7_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e69556505777d838a3cc_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_c645ac1172caadc43b3e_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_80167d6ad7a5a58302b3_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_81983865d888d76a505f_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 5,
+          "right_to_wrong": 2,
+          "both_wrong": 22,
+          "both_right": 24,
+          "net_accuracy_change": 0.05660377358490566,
+          "net_change_ci95": [
+            -0.03773584905660377,
+            0.1509433962264151
+          ]
+        }
+      },
+      "Agent/FIXED__Agent/DYNAMIC": {
+        "wrong_to_right": 1,
+        "right_to_wrong": 2,
+        "both_wrong": 27,
+        "both_right": 76,
+        "net_accuracy_change": -0.009433962264150943,
+        "net_change_ci95": [
+          -0.03773584905660377,
+          0.018867924528301886
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_1e052c4195866bb7f5b2_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_6494882034f810a65305_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a9d8d6cf2dfc26a31cf8_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 0,
+          "right_to_wrong": 2,
+          "both_wrong": 22,
+          "both_right": 29,
+          "net_accuracy_change": -0.03773584905660377,
+          "net_change_ci95": [
+            -0.09433962264150944,
+            0.0
+          ]
+        }
+      },
+      "RL/C0_FORCED_ANSWER__RL/DYNAMIC": {
+        "wrong_to_right": 3,
+        "right_to_wrong": 1,
+        "both_wrong": 27,
+        "both_right": 75,
+        "net_accuracy_change": 0.018867924528301886,
+        "net_change_ci95": [
+          -0.018867924528301886,
+          0.05660377358490566
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_265bbc8ecfd85246083c_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b5cbbe368141832ea900_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_80167d6ad7a5a58302b3_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_81983865d888d76a505f_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 3,
+          "right_to_wrong": 1,
+          "both_wrong": 23,
+          "both_right": 26,
+          "net_accuracy_change": 0.03773584905660377,
+          "net_change_ci95": [
+            -0.03773584905660377,
+            0.11320754716981132
+          ]
+        }
+      },
+      "RL/FIXED__RL/DYNAMIC": {
+        "wrong_to_right": 4,
+        "right_to_wrong": 3,
+        "both_wrong": 25,
+        "both_right": 74,
+        "net_accuracy_change": 0.009433962264150943,
+        "net_change_ci95": [
+          -0.03773584905660377,
+          0.0660377358490566
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_1e052c4195866bb7f5b2_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_6494882034f810a65305_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_60ee72f218f972920646_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e476491a87588f5701a7_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e69556505777d838a3cc_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_c645ac1172caadc43b3e_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_81983865d888d76a505f_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 2,
+          "right_to_wrong": 3,
+          "both_wrong": 21,
+          "both_right": 27,
+          "net_accuracy_change": -0.018867924528301886,
+          "net_change_ci95": [
+            -0.09433962264150944,
+            0.05660377358490566
+          ]
+        }
+      },
+      "SFT/C0_FORCED_ANSWER__SFT/DYNAMIC": {
+        "wrong_to_right": 1,
+        "right_to_wrong": 8,
+        "both_wrong": 26,
+        "both_right": 71,
+        "net_accuracy_change": -0.0660377358490566,
+        "net_change_ci95": [
+          -0.12264150943396226,
+          -0.018867924528301886
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_ca0afc3e6e30db4a02ad_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_1e052c4195866bb7f5b2_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_6494882034f810a65305_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_2bfaa6c278ece184c74a_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e69556505777d838a3cc_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_9b6a28c5d8f2504d595d_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_c645ac1172caadc43b3e_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_81983865d888d76a505f_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_f9ad3e03bb10309122a0_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 5,
+          "both_wrong": 23,
+          "both_right": 24,
+          "net_accuracy_change": -0.07547169811320754,
+          "net_change_ci95": [
+            -0.16981132075471697,
+            0.0
+          ]
+        }
+      },
+      "SFT/FIXED__SFT/DYNAMIC": {
+        "wrong_to_right": 0,
+        "right_to_wrong": 4,
+        "both_wrong": 30,
+        "both_right": 72,
+        "net_accuracy_change": -0.03773584905660377,
+        "net_change_ci95": [
+          -0.07547169811320754,
+          -0.009433962264150943
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_265bbc8ecfd85246083c_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_6494882034f810a65305_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a9d8d6cf2dfc26a31cf8_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_9b6a28c5d8f2504d595d_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 0,
+          "right_to_wrong": 4,
+          "both_wrong": 24,
+          "both_right": 25,
+          "net_accuracy_change": -0.07547169811320754,
+          "net_change_ci95": [
+            -0.1509433962264151,
+            -0.018867924528301886
+          ]
+        }
+      }
+    },
+    "old_dev": {
+      "SFT/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 10,
+        "right_to_wrong": 8,
+        "both_wrong": 41,
+        "both_right": 141,
+        "net_accuracy_change": 0.01,
+        "net_change_ci95": [
+          -0.025,
+          0.045
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_05206315ca35c2797159_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_be8004085ef3d22b6397_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c9714c8fbc162e0642c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_bedcc2cdf2732e8eb62e_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a84685317b069aa0003a_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_4ff69e7b21fb9505ab5e_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_31e299558b0fe6f4505c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_61f7ac0a872281537d28_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_548ab087e9debaab7872_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0c61b6d113eb15d75106_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_2118a4eacde28b8c0ed1_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_41130c2a56f7b19d6eed_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c71f4c4143c8111d717_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_504eee84abf6b4ac47e5_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 7,
+          "right_to_wrong": 4,
+          "both_wrong": 39,
+          "both_right": 50,
+          "net_accuracy_change": 0.03,
+          "net_change_ci95": [
+            -0.03,
+            0.09
+          ]
+        }
+      },
+      "Agent/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 4,
+        "right_to_wrong": 3,
+        "both_wrong": 46,
+        "both_right": 147,
+        "net_accuracy_change": 0.005,
+        "net_change_ci95": [
+          -0.02,
+          0.03
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_a97c7dd86310199f737a_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_935b89a9d856cc42fb70_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_8f7c71e0bab338660e3a_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b067fdff01f860ad9cbd_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_fc5ce5ee2db59a9a4ff8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a7f0ce69cc6369902ea2_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 2,
+          "right_to_wrong": 3,
+          "both_wrong": 40,
+          "both_right": 55,
+          "net_accuracy_change": -0.01,
+          "net_change_ci95": [
+            -0.05,
+            0.03
+          ]
+        }
+      },
+      "Agent/C0_FORCED_ANSWER__Agent/DYNAMIC": {
+        "wrong_to_right": 5,
+        "right_to_wrong": 5,
+        "both_wrong": 45,
+        "both_right": 145,
+        "net_accuracy_change": 0.0,
+        "net_change_ci95": [
+          -0.03,
+          0.03
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_3497abc19be48249ef81_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a97c7dd86310199f737a_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c9714c8fbc162e0642c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2871956011a44d7dd0c0_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_935b89a9d856cc42fb70_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_8f7c71e0bab338660e3a_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b067fdff01f860ad9cbd_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_fc5ce5ee2db59a9a4ff8_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a7f0ce69cc6369902ea2_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 5,
+          "right_to_wrong": 3,
+          "both_wrong": 39,
+          "both_right": 53,
+          "net_accuracy_change": 0.02,
+          "net_change_ci95": [
+            -0.03,
+            0.08
+          ]
+        }
+      },
+      "Agent/FIXED__Agent/DYNAMIC": {
+        "wrong_to_right": 5,
+        "right_to_wrong": 6,
+        "both_wrong": 44,
+        "both_right": 145,
+        "net_accuracy_change": -0.005,
+        "net_change_ci95": [
+          -0.035,
+          0.03
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_3497abc19be48249ef81_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_05206315ca35c2797159_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_be8004085ef3d22b6397_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c9714c8fbc162e0642c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2a5539bc6ce89aeeade3_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0ead45d2aea350a3dee7_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_6899d32522453da3a134_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a0dd3baa82c986c730f8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_31e299558b0fe6f4505c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_504eee84abf6b4ac47e5_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 3,
+          "right_to_wrong": 6,
+          "both_wrong": 36,
+          "both_right": 55,
+          "net_accuracy_change": -0.03,
+          "net_change_ci95": [
+            -0.09,
+            0.03
+          ]
+        }
+      },
+      "RL/C0_FORCED_ANSWER__RL/DYNAMIC": {
+        "wrong_to_right": 2,
+        "right_to_wrong": 3,
+        "both_wrong": 46,
+        "both_right": 149,
+        "net_accuracy_change": -0.005,
+        "net_change_ci95": [
+          -0.03,
+          0.015
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_3497abc19be48249ef81_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_be8004085ef3d22b6397_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_2a5539bc6ce89aeeade3_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b067fdff01f860ad9cbd_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_0c61b6d113eb15d75106_screen",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 2,
+          "right_to_wrong": 2,
+          "both_wrong": 41,
+          "both_right": 55,
+          "net_accuracy_change": 0.0,
+          "net_change_ci95": [
+            -0.04,
+            0.04
+          ]
+        }
+      },
+      "RL/FIXED__RL/DYNAMIC": {
+        "wrong_to_right": 10,
+        "right_to_wrong": 9,
+        "both_wrong": 40,
+        "both_right": 141,
+        "net_accuracy_change": 0.005,
+        "net_change_ci95": [
+          -0.04,
+          0.05
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_4be05c627366e12ed52e_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_3497abc19be48249ef81_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a97c7dd86310199f737a_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_05206315ca35c2797159_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_be8004085ef3d22b6397_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c9714c8fbc162e0642c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2a5539bc6ce89aeeade3_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_935b89a9d856cc42fb70_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_8f7c71e0bab338660e3a_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0ead45d2aea350a3dee7_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_6899d32522453da3a134_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b067fdff01f860ad9cbd_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a0dd3baa82c986c730f8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_31e299558b0fe6f4505c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_fc5ce5ee2db59a9a4ff8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_504eee84abf6b4ac47e5_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a7f0ce69cc6369902ea2_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 6,
+          "right_to_wrong": 9,
+          "both_wrong": 34,
+          "both_right": 51,
+          "net_accuracy_change": -0.03,
+          "net_change_ci95": [
+            -0.11,
+            0.04
+          ]
+        }
+      },
+      "SFT/C0_FORCED_ANSWER__SFT/DYNAMIC": {
+        "wrong_to_right": 1,
+        "right_to_wrong": 3,
+        "both_wrong": 48,
+        "both_right": 148,
+        "net_accuracy_change": -0.01,
+        "net_change_ci95": [
+          -0.03,
+          0.01
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_4ff69e7b21fb9505ab5e_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_50bc2e6f73201e571fee_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_31e299558b0fe6f4505c_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c71f4c4143c8111d717_screen",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 3,
+          "both_wrong": 43,
+          "both_right": 53,
+          "net_accuracy_change": -0.02,
+          "net_change_ci95": [
+            -0.06,
+            0.02
+          ]
+        }
+      },
+      "SFT/FIXED__SFT/DYNAMIC": {
+        "wrong_to_right": 2,
+        "right_to_wrong": 10,
+        "both_wrong": 41,
+        "both_right": 147,
+        "net_accuracy_change": -0.04,
+        "net_change_ci95": [
+          -0.075,
+          -0.01
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_cd66690dbc1494a908db_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_2a5539bc6ce89aeeade3_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_935b89a9d856cc42fb70_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a84685317b069aa0003a_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_099ad38d64c3089f9e19_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a0dd3baa82c986c730f8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_3ca94162024da0b50874_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_fc5ce5ee2db59a9a4ff8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0c61b6d113eb15d75106_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_0c565f1bc6f0a210287e_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a7f0ce69cc6369902ea2_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 10,
+          "both_wrong": 36,
+          "both_right": 53,
+          "net_accuracy_change": -0.09,
+          "net_change_ci95": [
+            -0.15,
+            -0.03
+          ]
+        }
+      }
+    },
+    "new_eval": {
+      "SFT/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 10,
+        "right_to_wrong": 6,
+        "both_wrong": 20,
+        "both_right": 148,
+        "net_accuracy_change": 0.021739130434782608,
+        "net_change_ci95": [
+          -0.016304347826086956,
+          0.06521739130434782
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_b73c1652d0adbabecfa6_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b73c1652d0adbabecfa6_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_926a42239e9a0ec5c8d1_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_f984651256c3cfc712eb_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_8940e46b1bade610cdf8_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_c8b19e5e54ea714f4bea_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_d552c6b84c215c63ead6_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e36aa92228e2ed3b5a54_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e341e325e42d75903f5f_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_cbc5cd6bbe6ea594b54b_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b58a335983fb29eab8f0_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b58a335983fb29eab8f0_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2c8e23f3220c17732f18_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_55b5619349e250af5c95_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_55b5619349e250af5c95_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_f03d5a1af20f902d0a93_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 6,
+          "right_to_wrong": 3,
+          "both_wrong": 19,
+          "both_right": 64,
+          "net_accuracy_change": 0.03260869565217391,
+          "net_change_ci95": [
+            -0.03260869565217391,
+            0.09782608695652174
+          ]
+        }
+      },
+      "Agent/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 10,
+        "right_to_wrong": 4,
+        "both_wrong": 22,
+        "both_right": 148,
+        "net_accuracy_change": 0.03260869565217391,
+        "net_change_ci95": [
+          -0.005434782608695652,
+          0.07608695652173914
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_9df3a4e8db6822fa464c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_72231dacfe67ca0cd5b8_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_0a0c9359fc54b97d4856_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e7010f17bfde4c4951a9_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_3bb5e0e9410dc18cef30_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b73c1652d0adbabecfa6_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_2383f2d97a267bf4cca2_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e36aa92228e2ed3b5a54_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b8c51471a395fcfe368f_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_7f6b7affeb963c8b405d_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_55b5619349e250af5c95_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_f03d5a1af20f902d0a93_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_9d9b053a2269c712f2ba_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_c10a5f98dea24c86dadf_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 8,
+          "right_to_wrong": 4,
+          "both_wrong": 18,
+          "both_right": 62,
+          "net_accuracy_change": 0.043478260869565216,
+          "net_change_ci95": [
+            -0.021739130434782608,
+            0.11956521739130435
+          ]
+        }
+      },
+      "Agent/C0_FORCED_ANSWER__Agent/DYNAMIC": {
+        "wrong_to_right": 4,
+        "right_to_wrong": 9,
+        "both_wrong": 23,
+        "both_right": 148,
+        "net_accuracy_change": -0.02717391304347826,
+        "net_change_ci95": [
+          -0.059782608695652176,
+          0.0
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_9df3a4e8db6822fa464c_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0a0c9359fc54b97d4856_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2383f2d97a267bf4cca2_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_2383f2d97a267bf4cca2_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e36aa92228e2ed3b5a54_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_cbc5cd6bbe6ea594b54b_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b8c51471a395fcfe368f_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_7f6b7affeb963c8b405d_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_55b5619349e250af5c95_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_bc102efddba3a3b4a6a0_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_bc102efddba3a3b4a6a0_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_9d9b053a2269c712f2ba_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_c10a5f98dea24c86dadf_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 2,
+          "right_to_wrong": 6,
+          "both_wrong": 20,
+          "both_right": 64,
+          "net_accuracy_change": -0.043478260869565216,
+          "net_change_ci95": [
+            -0.10869565217391304,
+            0.010869565217391304
+          ]
+        }
+      },
+      "Agent/FIXED__Agent/DYNAMIC": {
+        "wrong_to_right": 4,
+        "right_to_wrong": 2,
+        "both_wrong": 30,
+        "both_right": 148,
+        "net_accuracy_change": 0.010869565217391304,
+        "net_change_ci95": [
+          -0.016304347826086956,
+          0.03804347826086957
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_6f678f5509df3fdb1299_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b73c1652d0adbabecfa6_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_d552c6b84c215c63ead6_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_5b252329082a6eebf01c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_f03d5a1af20f902d0a93_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_62bdbbccac2e249d84b1_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 4,
+          "right_to_wrong": 1,
+          "both_wrong": 25,
+          "both_right": 62,
+          "net_accuracy_change": 0.03260869565217391,
+          "net_change_ci95": [
+            -0.010869565217391304,
+            0.08695652173913043
+          ]
+        }
+      },
+      "RL/C0_FORCED_ANSWER__RL/DYNAMIC": {
+        "wrong_to_right": 3,
+        "right_to_wrong": 2,
+        "both_wrong": 24,
+        "both_right": 155,
+        "net_accuracy_change": 0.005434782608695652,
+        "net_change_ci95": [
+          -0.010869565217391304,
+          0.02717391304347826
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_3bb5e0e9410dc18cef30_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2383f2d97a267bf4cca2_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_cbc5cd6bbe6ea594b54b_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_bc102efddba3a3b4a6a0_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_bc102efddba3a3b4a6a0_screen",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 2,
+          "right_to_wrong": 1,
+          "both_wrong": 21,
+          "both_right": 68,
+          "net_accuracy_change": 0.010869565217391304,
+          "net_change_ci95": [
+            -0.021739130434782608,
+            0.05434782608695652
+          ]
+        }
+      },
+      "RL/FIXED__RL/DYNAMIC": {
+        "wrong_to_right": 11,
+        "right_to_wrong": 4,
+        "both_wrong": 22,
+        "both_right": 147,
+        "net_accuracy_change": 0.03804347826086957,
+        "net_change_ci95": [
+          0.0,
+          0.08152173913043478
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_9df3a4e8db6822fa464c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_6f678f5509df3fdb1299_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0a0c9359fc54b97d4856_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e7010f17bfde4c4951a9_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_3bb5e0e9410dc18cef30_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b73c1652d0adbabecfa6_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b73c1652d0adbabecfa6_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2383f2d97a267bf4cca2_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_d552c6b84c215c63ead6_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e36aa92228e2ed3b5a54_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b8c51471a395fcfe368f_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_5b252329082a6eebf01c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_62bdbbccac2e249d84b1_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_9d9b053a2269c712f2ba_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_c10a5f98dea24c86dadf_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 9,
+          "right_to_wrong": 3,
+          "both_wrong": 19,
+          "both_right": 61,
+          "net_accuracy_change": 0.06521739130434782,
+          "net_change_ci95": [
+            0.0,
+            0.14130434782608695
+          ]
+        }
+      },
+      "SFT/C0_FORCED_ANSWER__SFT/DYNAMIC": {
+        "wrong_to_right": 3,
+        "right_to_wrong": 4,
+        "both_wrong": 26,
+        "both_right": 151,
+        "net_accuracy_change": -0.005434782608695652,
+        "net_change_ci95": [
+          -0.03260869565217391,
+          0.021739130434782608
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_8940e46b1bade610cdf8_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_0ab9b1fbbcc30c966d5b_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_d552c6b84c215c63ead6_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e36aa92228e2ed3b5a54_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e927aebc631e2e50d0ab_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2c8e23f3220c17732f18_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_55b5619349e250af5c95_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 2,
+          "right_to_wrong": 4,
+          "both_wrong": 21,
+          "both_right": 65,
+          "net_accuracy_change": -0.021739130434782608,
+          "net_change_ci95": [
+            -0.07608695652173914,
+            0.03260869565217391
+          ]
+        }
+      },
+      "SFT/FIXED__SFT/DYNAMIC": {
+        "wrong_to_right": 10,
+        "right_to_wrong": 7,
+        "both_wrong": 23,
+        "both_right": 144,
+        "net_accuracy_change": 0.016304347826086956,
+        "net_change_ci95": [
+          -0.02717391304347826,
+          0.059782608695652176
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_e7010f17bfde4c4951a9_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_5f6477d76c68cf2a198c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_926a42239e9a0ec5c8d1_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_61eeba53f29ece35d3d9_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_348f0fc3d3f8043a6d16_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_f984651256c3cfc712eb_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_8940e46b1bade610cdf8_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_5f6196388226c2c1b722_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_c8b19e5e54ea714f4bea_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0ab9b1fbbcc30c966d5b_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e341e325e42d75903f5f_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_cbc5cd6bbe6ea594b54b_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b8c51471a395fcfe368f_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_55b5619349e250af5c95_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_f03d5a1af20f902d0a93_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_62bdbbccac2e249d84b1_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_9d9b053a2269c712f2ba_screen",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 8,
+          "right_to_wrong": 6,
+          "both_wrong": 19,
+          "both_right": 59,
+          "net_accuracy_change": 0.021739130434782608,
+          "net_change_ci95": [
+            -0.05434782608695652,
+            0.09782608695652174
+          ]
+        }
+      }
+    },
+    "old_dev_original80": {
+      "SFT/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 7,
+        "right_to_wrong": 7,
+        "both_wrong": 30,
+        "both_right": 116,
+        "net_accuracy_change": 0.0,
+        "net_change_ci95": [
+          -0.0375,
+          0.0375
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_05206315ca35c2797159_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_be8004085ef3d22b6397_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c9714c8fbc162e0642c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_bedcc2cdf2732e8eb62e_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a84685317b069aa0003a_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_4ff69e7b21fb9505ab5e_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_31e299558b0fe6f4505c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_61f7ac0a872281537d28_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_548ab087e9debaab7872_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0c61b6d113eb15d75106_screen",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 5,
+          "right_to_wrong": 3,
+          "both_wrong": 30,
+          "both_right": 42,
+          "net_accuracy_change": 0.025,
+          "net_change_ci95": [
+            -0.0375,
+            0.1
+          ]
+        }
+      },
+      "Agent/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 3,
+        "right_to_wrong": 3,
+        "both_wrong": 34,
+        "both_right": 120,
+        "net_accuracy_change": 0.0,
+        "net_change_ci95": [
+          -0.03125,
+          0.03125
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_a97c7dd86310199f737a_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_935b89a9d856cc42fb70_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_8f7c71e0bab338660e3a_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b067fdff01f860ad9cbd_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_fc5ce5ee2db59a9a4ff8_screen",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 3,
+          "both_wrong": 30,
+          "both_right": 46,
+          "net_accuracy_change": -0.025,
+          "net_change_ci95": [
+            -0.075,
+            0.025
+          ]
+        }
+      },
+      "Agent/C0_FORCED_ANSWER__Agent/DYNAMIC": {
+        "wrong_to_right": 5,
+        "right_to_wrong": 4,
+        "both_wrong": 33,
+        "both_right": 118,
+        "net_accuracy_change": 0.00625,
+        "net_change_ci95": [
+          -0.03125,
+          0.04375
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_3497abc19be48249ef81_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a97c7dd86310199f737a_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c9714c8fbc162e0642c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2871956011a44d7dd0c0_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_935b89a9d856cc42fb70_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_8f7c71e0bab338660e3a_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b067fdff01f860ad9cbd_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_fc5ce5ee2db59a9a4ff8_screen",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 5,
+          "right_to_wrong": 2,
+          "both_wrong": 29,
+          "both_right": 44,
+          "net_accuracy_change": 0.0375,
+          "net_change_ci95": [
+            -0.025,
+            0.1
+          ]
+        }
+      },
+      "Agent/FIXED__Agent/DYNAMIC": {
+        "wrong_to_right": 4,
+        "right_to_wrong": 6,
+        "both_wrong": 31,
+        "both_right": 119,
+        "net_accuracy_change": -0.0125,
+        "net_change_ci95": [
+          -0.05,
+          0.025
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_3497abc19be48249ef81_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_05206315ca35c2797159_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_be8004085ef3d22b6397_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c9714c8fbc162e0642c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2a5539bc6ce89aeeade3_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0ead45d2aea350a3dee7_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_6899d32522453da3a134_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a0dd3baa82c986c730f8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_31e299558b0fe6f4505c_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 3,
+          "right_to_wrong": 6,
+          "both_wrong": 25,
+          "both_right": 46,
+          "net_accuracy_change": -0.0375,
+          "net_change_ci95": [
+            -0.1125,
+            0.0375
+          ]
+        }
+      },
+      "RL/C0_FORCED_ANSWER__RL/DYNAMIC": {
+        "wrong_to_right": 2,
+        "right_to_wrong": 3,
+        "both_wrong": 34,
+        "both_right": 121,
+        "net_accuracy_change": -0.00625,
+        "net_change_ci95": [
+          -0.03125,
+          0.01875
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_3497abc19be48249ef81_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_be8004085ef3d22b6397_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_2a5539bc6ce89aeeade3_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_b067fdff01f860ad9cbd_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_0c61b6d113eb15d75106_screen",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 2,
+          "right_to_wrong": 2,
+          "both_wrong": 31,
+          "both_right": 45,
+          "net_accuracy_change": 0.0,
+          "net_change_ci95": [
+            -0.05,
+            0.05
+          ]
+        }
+      },
+      "RL/FIXED__RL/DYNAMIC": {
+        "wrong_to_right": 8,
+        "right_to_wrong": 9,
+        "both_wrong": 28,
+        "both_right": 115,
+        "net_accuracy_change": -0.00625,
+        "net_change_ci95": [
+          -0.05625,
+          0.04375
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_4be05c627366e12ed52e_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_3497abc19be48249ef81_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a97c7dd86310199f737a_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_05206315ca35c2797159_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_be8004085ef3d22b6397_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c9714c8fbc162e0642c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_2a5539bc6ce89aeeade3_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_935b89a9d856cc42fb70_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_8f7c71e0bab338660e3a_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0ead45d2aea350a3dee7_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_6899d32522453da3a134_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_e11eeb3fa449c076acaf_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_b067fdff01f860ad9cbd_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a0dd3baa82c986c730f8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_31e299558b0fe6f4505c_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_fc5ce5ee2db59a9a4ff8_screen",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 5,
+          "right_to_wrong": 9,
+          "both_wrong": 24,
+          "both_right": 42,
+          "net_accuracy_change": -0.05,
+          "net_change_ci95": [
+            -0.1375,
+            0.0375
+          ]
+        }
+      },
+      "SFT/C0_FORCED_ANSWER__SFT/DYNAMIC": {
+        "wrong_to_right": 1,
+        "right_to_wrong": 2,
+        "both_wrong": 35,
+        "both_right": 122,
+        "net_accuracy_change": -0.00625,
+        "net_change_ci95": [
+          -0.03125,
+          0.0125
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_4ff69e7b21fb9505ab5e_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_50bc2e6f73201e571fee_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_31e299558b0fe6f4505c_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 2,
+          "both_wrong": 33,
+          "both_right": 44,
+          "net_accuracy_change": -0.0125,
+          "net_change_ci95": [
+            -0.0625,
+            0.025
+          ]
+        }
+      },
+      "SFT/FIXED__SFT/DYNAMIC": {
+        "wrong_to_right": 1,
+        "right_to_wrong": 9,
+        "both_wrong": 28,
+        "both_right": 122,
+        "net_accuracy_change": -0.05,
+        "net_change_ci95": [
+          -0.0875,
+          -0.0125
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_cd66690dbc1494a908db_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_631bdbd4232fcc2c4e53_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_2a5539bc6ce89aeeade3_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_935b89a9d856cc42fb70_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a84685317b069aa0003a_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_099ad38d64c3089f9e19_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a0dd3baa82c986c730f8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_3ca94162024da0b50874_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_fc5ce5ee2db59a9a4ff8_screen",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_0c61b6d113eb15d75106_screen",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 0,
+          "right_to_wrong": 9,
+          "both_wrong": 26,
+          "both_right": 45,
+          "net_accuracy_change": -0.1125,
+          "net_change_ci95": [
+            -0.1875,
+            -0.05
+          ]
+        }
+      }
+    },
+    "old_dev_added20": {
+      "SFT/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 3,
+        "right_to_wrong": 1,
+        "both_wrong": 11,
+        "both_right": 25,
+        "net_accuracy_change": 0.05,
+        "net_change_ci95": [
+          -0.05,
+          0.15
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_2118a4eacde28b8c0ed1_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_41130c2a56f7b19d6eed_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_1c71f4c4143c8111d717_screen",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_504eee84abf6b4ac47e5_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 2,
+          "right_to_wrong": 1,
+          "both_wrong": 9,
+          "both_right": 8,
+          "net_accuracy_change": 0.05,
+          "net_change_ci95": [
+            -0.1,
+            0.2
+          ]
+        }
+      },
+      "Agent/DYNAMIC__RL/DYNAMIC": {
+        "wrong_to_right": 1,
+        "right_to_wrong": 0,
+        "both_wrong": 12,
+        "both_right": 27,
+        "net_accuracy_change": 0.025,
+        "net_change_ci95": [
+          0.0,
+          0.075
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_a7f0ce69cc6369902ea2_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 0,
+          "both_wrong": 10,
+          "both_right": 9,
+          "net_accuracy_change": 0.05,
+          "net_change_ci95": [
+            0.0,
+            0.15
+          ]
+        }
+      },
+      "Agent/C0_FORCED_ANSWER__Agent/DYNAMIC": {
+        "wrong_to_right": 0,
+        "right_to_wrong": 1,
+        "both_wrong": 12,
+        "both_right": 27,
+        "net_accuracy_change": -0.025,
+        "net_change_ci95": [
+          -0.075,
+          0.0
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_a7f0ce69cc6369902ea2_body",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 0,
+          "right_to_wrong": 1,
+          "both_wrong": 10,
+          "both_right": 9,
+          "net_accuracy_change": -0.05,
+          "net_change_ci95": [
+            -0.15,
+            0.0
+          ]
+        }
+      },
+      "Agent/FIXED__Agent/DYNAMIC": {
+        "wrong_to_right": 1,
+        "right_to_wrong": 0,
+        "both_wrong": 13,
+        "both_right": 26,
+        "net_accuracy_change": 0.025,
+        "net_change_ci95": [
+          0.0,
+          0.075
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_504eee84abf6b4ac47e5_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 0,
+          "right_to_wrong": 0,
+          "both_wrong": 11,
+          "both_right": 9,
+          "net_accuracy_change": 0.0,
+          "net_change_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "RL/C0_FORCED_ANSWER__RL/DYNAMIC": {
+        "wrong_to_right": 0,
+        "right_to_wrong": 0,
+        "both_wrong": 12,
+        "both_right": 28,
+        "net_accuracy_change": 0.0,
+        "net_change_ci95": [
+          0.0,
+          0.0
+        ],
+        "cases": [],
+        "pairs": {
+          "wrong_to_right": 0,
+          "right_to_wrong": 0,
+          "both_wrong": 10,
+          "both_right": 10,
+          "net_accuracy_change": 0.0,
+          "net_change_ci95": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "RL/FIXED__RL/DYNAMIC": {
+        "wrong_to_right": 2,
+        "right_to_wrong": 0,
+        "both_wrong": 12,
+        "both_right": 26,
+        "net_accuracy_change": 0.05,
+        "net_change_ci95": [
+          0.0,
+          0.125
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_504eee84abf6b4ac47e5_body",
+            "change": "correction"
+          },
+          {
+            "sample_id": "mq_a7f0ce69cc6369902ea2_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 0,
+          "both_wrong": 10,
+          "both_right": 9,
+          "net_accuracy_change": 0.05,
+          "net_change_ci95": [
+            0.0,
+            0.15
+          ]
+        }
+      },
+      "SFT/C0_FORCED_ANSWER__SFT/DYNAMIC": {
+        "wrong_to_right": 0,
+        "right_to_wrong": 1,
+        "both_wrong": 13,
+        "both_right": 26,
+        "net_accuracy_change": -0.025,
+        "net_change_ci95": [
+          -0.075,
+          0.0
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_1c71f4c4143c8111d717_screen",
+            "change": "harm"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 0,
+          "right_to_wrong": 1,
+          "both_wrong": 10,
+          "both_right": 9,
+          "net_accuracy_change": -0.05,
+          "net_change_ci95": [
+            -0.15,
+            0.0
+          ]
+        }
+      },
+      "SFT/FIXED__SFT/DYNAMIC": {
+        "wrong_to_right": 1,
+        "right_to_wrong": 1,
+        "both_wrong": 13,
+        "both_right": 25,
+        "net_accuracy_change": 0.0,
+        "net_change_ci95": [
+          -0.075,
+          0.075
+        ],
+        "cases": [
+          {
+            "sample_id": "mq_0c565f1bc6f0a210287e_body",
+            "change": "harm"
+          },
+          {
+            "sample_id": "mq_a7f0ce69cc6369902ea2_body",
+            "change": "correction"
+          }
+        ],
+        "pairs": {
+          "wrong_to_right": 1,
+          "right_to_wrong": 1,
+          "both_wrong": 10,
+          "both_right": 8,
+          "net_accuracy_change": 0.0,
+          "net_change_ci95": [
+            -0.15,
+            0.15
+          ]
+        }
+      }
+    }
+  },
+  "bootstrap": {
+    "unit": "source_group",
+    "repetitions": 2000,
+    "seed": 20260920
+  },
+  "evidence_verified": false
+}

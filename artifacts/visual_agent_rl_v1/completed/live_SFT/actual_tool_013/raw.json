@@ -1,0 +1,49 @@
+{
+  "image_sha256": "5ff4697c352b8aa70ecbdfdb6ca5c6a7b1c02e03a44db676daa1c89c1627a781",
+  "question": "红衣男子的戴红护腕的手腕中心位于该人物双肩中点的画面左侧还是画面右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_target_category"
+      ],
+      "warnings": [],
+      "original": {
+        "owner_text": "红衣男子",
+        "target_text": "戴红护腕的手腕",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": null,
+      "draft": null
+    },
+    "error": "ValueError: unsupported_target_category",
+    "elapsed_seconds": 0.00010584387928247452,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "query_unavailable",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261024T085010Z_pengxingchen-91_pipeline_formal/live_SFT/actual_tool_013/V3.png",
+    "image_sha256": "2ae99377ea42c7ea1663954ca57010df19cb823c27775c39ff0a654e04bf2aa7",
+    "render_seconds": 0.11382691562175751
+  },
+  "evidence_verified": false
+}
