@@ -3,6 +3,16 @@
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-28。
 
 
+## 2026-10-31 公平教师与 Agent-v2：协议冻结，真实教师待启动
+
+用户授权完整公平教师、两组匹配SFT、统一评价、独立核验与交付后停止，不自动RL。新命名`agent_teacher_v2`；原始要求和冻结协议在`artifacts/agent_teacher_v2/`，说明见[本轮协议](agent_teacher_v2_protocol.md)。
+
+- checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，任务分支 `research/visual-agent-rl-v1-20261024`，主机pengxingchen-91、CIFS `//172.20.137.85/pengxingchen`。源基点5dc4cabf4d9bb21983e2790c686479620772752a，fetch远端领先/落后0/0。旧reward controller已终止，完成终态及同主机无进程核实；已有修改的finalize_console.log和未跟踪git_handoff.json原样保留，不纳入本轮提交。
+- 已验证1770题885图；train1280/calibration106/dev200/new184，source_group/pair_id/imageSHA跨划分无交叉，accepted与配对结构通过。V640真实索引及adapter SHA核验，既有V3观察精确身份可重放。pip check通过，实际导入本checkout/src；未升级环境、下载或修改原checkout。
+- 协议SHA `ff54e9b31506b725b5a9bbccba8a794e855722e6416a97111b5b1d81be79a60f`；全部训练/评价条件在读取本轮dev结果前冻结。不复用旧模型答案，只复用真实工具观察。严格排除D格式失败/unknown调用正例；无loss槽保留累计计数。
+- 当前完成资源核查、协议、教师推理入口及机会/两槽数据构建。5项针对测试通过。真实教师将通过tmux单卡启动；实际run/主机/controller/子进程/GPU与终态以`teacher_launch.json`及run/controller.json为准。尚未得到本轮教师结果，未训练/评价，不称实验完成。
+- 下一步：完成2560条教师raw并独立审计；严格正例为0则停止训练并交付，否则实现/验证两组训练smoke、正式训练，完成校准→dev→new与在线32题、页面/报告/最终全套测试及Git交付。训练源码提交与最终交付提交分别记录。历史资料保留，下方旧状态不代表本轮状态。
+
 ## 2026-10-30 准确率优先奖励对照：已完成
 
 本轮用户授权离线诊断及一次小规模R-cost/R-acc，不授权继续正式训练。controller已退出，阶段终态 `compute_complete`；各组真实完成/失败见 `/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261030T124558Z_pengxingchen-91_reward_pilot/status.json`。报告见[奖励对照报告](reward_pilot_v1_report.md)。

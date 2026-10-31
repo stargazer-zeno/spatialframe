@@ -2,6 +2,10 @@
 
 用途：规定当前研究主线、阶段交付和续接顺序，防止完成一轮后无限追加诊断。使用：先读[当前进度](progress.md)，按本页完成一个里程碑；实验来源、评价和运行要求见[实验协议](experiment_protocol.md)。更新：2026-10-24，已授权进入1C单次V3 Pipeline与同起点RL/追加SFT，当前实现及smoke状态见progress。
 
+## 2026-10-31 当前授权：公平教师重建与 Agent-v2 匹配对照
+
+按[冻结协议](agent_teacher_v2_protocol.md)完成：V640训练题公平D/T教师→严格正例门控→共同起点两组2560槽smoke/正式SFT→三模型三模式校准/旧dev/新评价→32题真实在线→独立复算、页面、中文报告和Git交付。无正例停止后续训练；有正例不另设收益门槛。只用最终checkpoint，无搜索/追加训练，完成后停止，不自动RL。当前状态只见[progress](progress.md)。
+
 ## 2026-10-30 当前授权：准确率优先小规模奖励对照
 
 顺序：旧正式结果核验→已有轨迹/旧教师离线分类→同Agent起点2步smoke→R-cost与R-acc顺序各16步→仅53对校准三模式统一评价→报告、测试、页面、Git交付并停止。具体配置以 `artifacts/reward_pilot_v1/protocol.json` 为准，实际状态见progress及launch。

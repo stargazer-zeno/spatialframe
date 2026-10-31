@@ -5,6 +5,19 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 公平教师与 Agent-v2（2026-10-31）
+
+|路径|用途、使用和输入输出|状态|
+|---|---|---|
+|src/mirrorframe/agent_teacher_v2.py|prepare冻结V640/资源隔离/完整配置；teacher/evaluate/live调度独立推理|active|
+|src/mirrorframe/agent_teacher_v2_eval.py|冻结原图/问题/模型→pipeline原样raw与成本、运行身份；由v2入口调用|active|
+|src/mirrorframe/agent_teacher_v2_data.py|完整教师raw和训练标签→严格机会表、两组共同掩码2560槽；build调用|active|
+|scripts/run_agent_teacher_v2_stage.py|tmux内运行teacher子进程；协议→GPU/host/命令/PID及终态，无重试等待器|active|
+|tests/test_agent_teacher_v2.py|unittest；对抗输出/划分→严格正例、mask和隔离断言|active|
+|docs/agent_teacher_v2_protocol.md|全流程预登记条件与结论规则；运行前冻结，读者按progress跟踪状态|active / frozen|
+|artifacts/agent_teacher_v2/|v2入口/数据构建器生成协议、资源核验、用户要求、launch及紧凑证据；原始要求为只读副本|generated / compact Git|
+|artifacts/runs/*agent_teacher_v2*/|v2阶段runner生成完整raw、source snapshot、进程日志及后续权重；按launch定位|generated / NAS|
+
 ## 2026-10-30 奖励小对照新增文件
 
 |路径|用途与输入/输出|状态|
