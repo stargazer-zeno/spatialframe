@@ -24,7 +24,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |scripts/run_agent_teacher_v2_stage.py|tmux内运行teacher子进程；协议→GPU/host/命令/PID及终态，无重试等待器|active|
 |tests/test_agent_teacher_v2.py|unittest；对抗输出/划分→严格正例、mask和隔离断言|active|
 |docs/agent_teacher_v2_protocol.md|全流程预登记条件与结论规则；运行前冻结，读者按progress跟踪状态|active / frozen|
-|artifacts/agent_teacher_v2/|v2入口/数据构建器/报告器生成协议、资源核验、用户要求、launch、两组dataset、teacher_audit页面/指标/题型×左右×可用性分层、共同初始化/源码核验及completed紧凑raw；原始要求为只读副本|generated / compact Git|
+|artifacts/agent_teacher_v2/|v2入口/数据构建器/报告器生成协议、资源核验、用户要求、launch、两组dataset、teacher_audit页面/指标/题型×左右×可用性分层、共同初始化/源码核验、两组正式训练紧凑记录及control_compact_manifest/agent_compact_manifest、completed紧凑raw；原始要求为只读副本|generated / compact Git|
 |artifacts/runs/*agent_teacher_v2*/|v2阶段runner生成完整raw、source snapshot、进程日志及后续权重；按launch定位|generated / NAS|
 
 ## 2026-10-30 奖励小对照新增文件
