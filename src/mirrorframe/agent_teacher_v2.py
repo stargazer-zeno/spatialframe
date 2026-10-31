@@ -113,11 +113,26 @@ def read_protocol():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['prepare','teacher','evaluate','live'])
+    parser.add_argument('action',choices=['prepare','teacher','evaluate','live','build','train','reload','controller'])
     parser.add_argument('--output');parser.add_argument('--gpu');parser.add_argument('--checkpoint')
     parser.add_argument('--split',choices=['calibration','old_dev','new_eval'])
+    parser.add_argument('--teacher')
+    parser.add_argument('--dataset-dir');parser.add_argument('--arm',choices=['A-Control','Agent-v2'])
+    parser.add_argument('--smoke',action='store_true')
     args=parser.parse_args()
     if args.action=='prepare':result=prepare()
+    elif args.action=='controller':
+        from .agent_teacher_v2_controller import controller
+        result=controller(args)
+    elif args.action=='build':
+        from .agent_teacher_v2_data import build
+        result=build(args.output)
+    elif args.action=='train':
+        from .agent_teacher_v2_training import train
+        result=train(args)
+    elif args.action=='reload':
+        from .agent_teacher_v2_training import reload_check
+        result=reload_check(args)
     else:
         from .agent_teacher_v2_eval import infer
         result=infer(args)

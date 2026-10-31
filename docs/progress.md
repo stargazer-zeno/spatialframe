@@ -3,14 +3,16 @@
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-28。
 
 
-## 2026-10-31 公平教师与 Agent-v2：协议冻结，真实教师待启动
+## 2026-10-31 公平教师与 Agent-v2：真实教师运行中，尚未交付
 
 用户授权完整公平教师、两组匹配SFT、统一评价、独立核验与交付后停止，不自动RL。新命名`agent_teacher_v2`；原始要求和冻结协议在`artifacts/agent_teacher_v2/`，说明见[本轮协议](agent_teacher_v2_protocol.md)。
 
 - checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，任务分支 `research/visual-agent-rl-v1-20261024`，主机pengxingchen-91、CIFS `//172.20.137.85/pengxingchen`。源基点5dc4cabf4d9bb21983e2790c686479620772752a，fetch远端领先/落后0/0。旧reward controller已终止，完成终态及同主机无进程核实；已有修改的finalize_console.log和未跟踪git_handoff.json原样保留，不纳入本轮提交。
 - 已验证1770题885图；train1280/calibration106/dev200/new184，source_group/pair_id/imageSHA跨划分无交叉，accepted与配对结构通过。V640真实索引及adapter SHA核验，既有V3观察精确身份可重放。pip check通过，实际导入本checkout/src；未升级环境、下载或修改原checkout。
 - 协议SHA `ff54e9b31506b725b5a9bbccba8a794e855722e6416a97111b5b1d81be79a60f`；全部训练/评价条件在读取本轮dev结果前冻结。不复用旧模型答案，只复用真实工具观察。严格排除D格式失败/unknown调用正例；无loss槽保留累计计数。
-- 当前完成资源核查、协议、教师推理入口及机会/两槽数据构建。5项针对测试通过。真实教师将通过tmux单卡启动；实际run/主机/controller/子进程/GPU与终态以`teacher_launch.json`及run/controller.json为准。尚未得到本轮教师结果，未训练/评价，不称实验完成。
+- 教师已于2026-10-31 02:35:35 UTC在tmux `spatialframe-agent-teacher-v2`启动，run `artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher`；controller PID2471328、worker PID2471335（仅同主机定位，不能跨机据此kill），GPU UUID72f3be6a-e5c2-ba94-bfd8-48a7658e21f2。实际推理源码提交9382dbf25f1f7a7f7ce8c685fc2049422bcfbebf，完整源码以teacher/source_snapshot和config为准。观察时141/2560 raw已完成、进程实际存活；不是完整教师结果。无GPU等待器，不重复启动/拼接。
+- 已实现独立匹配训练器、零贡献槽、保存重载及有依赖的smoke→正式→校准/dev/new/在线controller；尚未执行训练。270项完整unittest通过（见tests_training_full.log），包括全mask不调用CE且保留累计梯度、两组掩码/目标差异、格式/unknown排除与划分泄漏注入。教师完成后先独立核查机会/数据，再启动后续，不把实现写成实验完成。
+- 后续命令（须先确认teacher/status.json complete且raw SHA一致）：`PYTHONPATH=$PWD/src /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python -m mirrorframe.agent_teacher_v2 controller --teacher artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher/teacher`，仍在新tmux中运行。controller不会等待GPU或自动重试；训练源码freeze记录独立于教师源码。机会为0则仅报告，资源/阶段失败则保留并交付部分状态。报告、逐题页和独立复算仍待完成。
 - 下一步：完成2560条教师raw并独立审计；严格正例为0则停止训练并交付，否则实现/验证两组训练smoke、正式训练，完成校准→dev→new与在线32题、页面/报告/最终全套测试及Git交付。训练源码提交与最终交付提交分别记录。历史资料保留，下方旧状态不代表本轮状态。
 
 ## 2026-10-30 准确率优先奖励对照：已完成
