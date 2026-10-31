@@ -16,6 +16,8 @@
 - 发现并在真实训练前修复新trainer沿用旧`output_dir`参数名的问题，入口/资源失败测试已覆盖。冻结推理核心及协议保持原SHA，不重启教师。
 - 已实现服务器端续接脚本`continue_agent_teacher_v2.py`：核实同主机现存教师controller/child的命令、父子关系和启动身份，观察其终态；仅在完整成功后启动一个匹配controller，再报告/独立复算。它不占GPU等待、不重试失败任务；每阶段加载前重新检查空闲GPU。续接实际状态以`artifacts/agent_teacher_v2/continuation/status.json`为准，启动后不能再手动重复运行controller。训练源码在启动前提交，另由training_source_freeze绑定。
 
+- 续接已实际在tmux `spatialframe-agent-teacher-v2-follow`启动，PID2475089、主机pengxingchen-91；核实正在观察原controller PID2471328/start_ticks836550205。预定唯一matched run为`artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched`；尚未开始训练，只有教师仍占一张GPU。续接源码提交e255a8fd3a6d9e9df1170c4d61a338ca6c747c61，后续实际训练源码以run/freeze和snapshot为准。不要再次启动controller。
+- 已有Playwright可用；新增`check_agent_teacher_v2_page.py`，待真实页面生成后核验1280教师卡片、490评价卡片、全部图片解码、原文面板与筛选。临时HTTP服务仅127.0.0.1空闲端口，检查结束自动关闭；尚未执行真实页面浏览器核验。
 - 下一步：完成2560条教师raw并独立审计；严格正例为0则停止训练并交付，否则验证两组训练smoke、正式训练，完成校准→dev→new与在线32题、页面/报告/最终全套测试及Git交付。训练源码提交与最终交付提交分别记录。历史资料保留，下方旧状态不代表本轮状态。
 
 ## 2026-10-30 准确率优先奖励对照：已完成

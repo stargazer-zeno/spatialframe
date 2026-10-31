@@ -12,6 +12,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |src/mirrorframe/agent_teacher_v2.py|prepare冻结V640/资源隔离/完整配置；teacher/evaluate/live调度独立推理|active|
 |src/mirrorframe/agent_teacher_v2_eval.py|冻结原图/问题/模型→pipeline原样raw与成本、运行身份；由v2入口调用|active|
 |src/mirrorframe/agent_teacher_v2_report.py|完整教师/评价raw及标签→独立机会核验、指标/CI、紧凑归档与中文报告/逐题页；teacher-audit/report调用|active|
+|scripts/check_agent_teacher_v2_page.py|已有Chromium和真实页面→全图解码/原文/筛选核验与截图；临时127.0.0.1端口，完成关闭服务|active|
 |scripts/continue_agent_teacher_v2.py|tmux内核实/观察同任务教师进程终态→单次匹配controller、报告和独立复算；无GPU等待/重试；--teacher-controller|active|
 |scripts/audit_agent_teacher_v2.py|独立解析raw、整数/分组bootstrap及原始/最终LoRA逐张量对比→绑定核验JSON；--run|active|
 |docs/agent_teacher_v2_report.md|真实计算后由report生成的中文结论；生成前不代表已完成|generated after run|
