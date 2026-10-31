@@ -12,8 +12,11 @@
 - 协议SHA `ff54e9b31506b725b5a9bbccba8a794e855722e6416a97111b5b1d81be79a60f`；全部训练/评价条件在读取本轮dev结果前冻结。不复用旧模型答案，只复用真实工具观察。严格排除D格式失败/unknown调用正例；无loss槽保留累计计数。
 - 教师已于2026-10-31 02:35:35 UTC在tmux `spatialframe-agent-teacher-v2`启动，run `artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher`；controller PID2471328、worker PID2471335（仅同主机定位，不能跨机据此kill），GPU UUID72f3be6a-e5c2-ba94-bfd8-48a7658e21f2。实际推理源码提交9382dbf25f1f7a7f7ce8c685fc2049422bcfbebf，完整源码以teacher/source_snapshot和config为准。观察时141/2560 raw已完成、进程实际存活；不是完整教师结果。无GPU等待器，不重复启动/拼接。
 - 已实现独立匹配训练器、零贡献槽、保存重载及有依赖的smoke→正式→校准/dev/new/在线controller；尚未执行训练。270项完整unittest通过（见tests_training_full.log），包括全mask不调用CE且保留累计梯度、两组掩码/目标差异、格式/unknown排除与划分泄漏注入。教师完成后先独立核查机会/数据，再启动后续，不把实现写成实验完成。
-- 后续命令（须先确认teacher/status.json complete且raw SHA一致）：`PYTHONPATH=$PWD/src /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python -m mirrorframe.agent_teacher_v2 controller --teacher artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher/teacher`，仍在新tmux中运行。controller不会等待GPU或自动重试；训练源码freeze记录独立于教师源码。机会为0则仅报告，资源/阶段失败则保留并交付部分状态。报告、逐题页和独立复算仍待完成。
-- 下一步：完成2560条教师raw并独立审计；严格正例为0则停止训练并交付，否则实现/验证两组训练smoke、正式训练，完成校准→dev→new与在线32题、页面/报告/最终全套测试及Git交付。训练源码提交与最终交付提交分别记录。历史资料保留，下方旧状态不代表本轮状态。
+- 已补齐`agent_teacher_v2_report.py`：完成教师后从raw重新解析机会/旧162变化并核对每个训练槽；完整计算后输出三模式指标、source bootstrap、旧Agent历史参考、中文报告和原图/实际观察逐题页。独立脚本`audit_agent_teacher_v2.py`另行解析raw复算整数/CI，并逐张量比较原V640与最终adapter。272项完整unittest通过（tests_report_full.log）；当前这些核验尚未对完整新结果执行。
+- 发现并在真实训练前修复新trainer沿用旧`output_dir`参数名的问题，入口/资源失败测试已覆盖。冻结推理核心及协议保持原SHA，不重启教师。
+- 已实现服务器端续接脚本`continue_agent_teacher_v2.py`：核实同主机现存教师controller/child的命令、父子关系和启动身份，观察其终态；仅在完整成功后启动一个匹配controller，再报告/独立复算。它不占GPU等待、不重试失败任务；每阶段加载前重新检查空闲GPU。续接实际状态以`artifacts/agent_teacher_v2/continuation/status.json`为准，启动后不能再手动重复运行controller。训练源码在启动前提交，另由training_source_freeze绑定。
+
+- 下一步：完成2560条教师raw并独立审计；严格正例为0则停止训练并交付，否则验证两组训练smoke、正式训练，完成校准→dev→new与在线32题、页面/报告/最终全套测试及Git交付。训练源码提交与最终交付提交分别记录。历史资料保留，下方旧状态不代表本轮状态。
 
 ## 2026-10-30 准确率优先奖励对照：已完成
 

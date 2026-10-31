@@ -64,7 +64,7 @@ def train(args):
         selected.extend([r for r in rows if r['task']=='tool_answer'][:4])
         rows=selected
     identity.update(optimizer_steps=320)
-    output = Path(args.output_dir).resolve()
+    output = Path(args.output).resolve()
     output.mkdir(parents=True,exist_ok=False)
     write_json(output/'status.json',dict(status='starting',host=os.uname().nodename,pid=os.getpid()))
     try:
@@ -187,6 +187,7 @@ def verify(output):
     nonzero=0;contribution={}
     for i,(r,t) in enumerate(zip(rows,steps),1):
         if (t['micro_step'],t['question_id'],t['task'],t['weight'])!=(i,r['question_id'],r['task'],r['weight']):raise ValueError('step identity mismatch')
+        if t['active']!=r['active']:raise ValueError('effective mask changed')
         if t['optimizer_updated']!=(i%8==0) or t['optimizer_step']!=i//8:raise ValueError('step count')
         if i%8==0:
             lr=p['learning_rate']*lr_factor(i//8,320,8)

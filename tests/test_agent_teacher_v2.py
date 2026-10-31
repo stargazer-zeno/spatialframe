@@ -94,3 +94,39 @@ class MatchedDatasetTests(unittest.TestCase):
         b[4]['active']=True;b[4]['weight']=1
         with patch('mirrorframe.agent_teacher_v2_controller.read_jsonl',side_effect=[a,b]):
             with self.assertRaisesRegex(ValueError,'outside target'):matched_data()
+
+
+class EntryAndAuditTests(unittest.TestCase):
+    def test_training_output_argument_and_resource_failure(self):
+        import json
+        from pathlib import Path
+        import tempfile
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from mirrorframe.agent_teacher_v2_training import train
+        from mirrorframe.io import write_jsonl, sha256
+        rows=MatchedDatasetTests().rows('A-Control')
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);dataset=root/'dataset';dataset.mkdir()
+            write_jsonl(dataset/'examples.jsonl',rows)
+            (dataset/'opportunities.json').write_text(json.dumps(dict(arm='A-Control',examples_sha256=sha256(dataset/'examples.jsonl'))))
+            args=SimpleNamespace(dataset_dir=str(dataset),output=str(root/'run'),arm='A-Control',smoke=False,gpu='fake')
+            with patch('mirrorframe.agent_teacher_v2_training.protocol',return_value={}),patch('mirrorframe.agent_teacher_v2_training.claim_gpu',side_effect=RuntimeError('unavailable test GPU')):
+                with self.assertRaisesRegex(RuntimeError,'unavailable test GPU'):train(args)
+            status=json.loads((root/'run/status.json').read_text())
+            self.assertEqual(status['status'],'failed');self.assertIn('unavailable test GPU',status['error'])
+            self.assertFalse((root/'run/adapter').exists())
+
+    def test_audit_rejects_missing_denominator_and_modified_raw(self):
+        import json
+        from pathlib import Path
+        import tempfile
+        from mirrorframe.agent_teacher_v2_report import completed
+        from mirrorframe.io import sha256
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);raw=root/'raw.jsonl';raw.write_text('')
+            (root/'status.json').write_text(json.dumps(dict(status='complete',completed=1,raw_sha256=sha256(raw))))
+            (root/'config.json').write_text(json.dumps(dict(expected_records=1,modes=['DYNAMIC'])))
+            with self.assertRaisesRegex(ValueError,'denominator'):completed(root,[],['DYNAMIC'],{})
+            raw.write_text('{}\n')
+            with self.assertRaisesRegex(ValueError,'modified raw'):completed(root,[],['DYNAMIC'],{})

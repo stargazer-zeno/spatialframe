@@ -11,6 +11,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |---|---|---|
 |src/mirrorframe/agent_teacher_v2.py|prepare冻结V640/资源隔离/完整配置；teacher/evaluate/live调度独立推理|active|
 |src/mirrorframe/agent_teacher_v2_eval.py|冻结原图/问题/模型→pipeline原样raw与成本、运行身份；由v2入口调用|active|
+|src/mirrorframe/agent_teacher_v2_report.py|完整教师/评价raw及标签→独立机会核验、指标/CI、紧凑归档与中文报告/逐题页；teacher-audit/report调用|active|
+|scripts/continue_agent_teacher_v2.py|tmux内核实/观察同任务教师进程终态→单次匹配controller、报告和独立复算；无GPU等待/重试；--teacher-controller|active|
+|scripts/audit_agent_teacher_v2.py|独立解析raw、整数/分组bootstrap及原始/最终LoRA逐张量对比→绑定核验JSON；--run|active|
+|docs/agent_teacher_v2_report.md|真实计算后由report生成的中文结论；生成前不代表已完成|generated after run|
 |src/mirrorframe/agent_teacher_v2_controller.py|完整teacher→两组smoke/reload/正式SFT及校准/dev/new/在线；单卡顺序子进程、源码freeze和终态；controller调用|active|
 |src/mirrorframe/agent_teacher_v2_training.py|匹配两组2560槽→零贡献/有效目标日志、V640初始化、最终权重及保存重载验证；train/reload调用|active|
 |src/mirrorframe/agent_teacher_v2_data.py|完整教师raw和训练标签→严格机会表、两组共同掩码2560槽；build调用|active|

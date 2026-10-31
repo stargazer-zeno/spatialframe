@@ -113,7 +113,7 @@ def read_protocol():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action',choices=['prepare','teacher','evaluate','live','build','train','reload','controller'])
+    parser.add_argument('action',choices=['prepare','teacher','evaluate','live','build','train','reload','controller','report','teacher-audit'])
     parser.add_argument('--output');parser.add_argument('--gpu');parser.add_argument('--checkpoint')
     parser.add_argument('--split',choices=['calibration','old_dev','new_eval'])
     parser.add_argument('--teacher')
@@ -121,6 +121,9 @@ def main():
     parser.add_argument('--smoke',action='store_true')
     args=parser.parse_args()
     if args.action=='prepare':result=prepare()
+    elif args.action in ('report','teacher-audit'):
+        from .agent_teacher_v2_report import report, teacher_report
+        result=teacher_report(Path(args.teacher)) if args.action=='teacher-audit' else report(args)
     elif args.action=='controller':
         from .agent_teacher_v2_controller import controller
         result=controller(args)

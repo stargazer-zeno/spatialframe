@@ -41,12 +41,14 @@ def controller(args):
     if not (ART/'dataset').exists():build(teacher)
     summary=json.loads((ART/'dataset/summary.json').read_text())
     if summary['teacher_sha256']!=sha256(teacher/'raw.jsonl'):raise ValueError('dataset teacher mismatch')
+    from .agent_teacher_v2_report import teacher_report
+    teacher_report(teacher)
     match=matched_data();write_json(ART/'dataset/matched_verification.json',match)
     if summary['call_positives']==0:
         return dict(status='stopped_no_positive_signal',training_not_run=True)
     out=Path(args.output or ROOT/'artifacts/runs'/utc_id('agent_teacher_v2_matched')).resolve()
     out.mkdir(parents=True,exist_ok=False)
-    sources={str(f.relative_to(ROOT)):sha256(f) for f in (ROOT/'src/mirrorframe').glob('agent_teacher_v2*.py')}
+    sources={str(f.relative_to(ROOT)):sha256(f) for f in [ROOT/'src/mirrorframe'/(n+'.py') for n in ('agent_teacher_v2','agent_teacher_v2_eval','agent_teacher_v2_data','agent_teacher_v2_training','agent_teacher_v2_controller')]}
     freeze=dict(protocol_sha256=sha256(ART/'protocol.json'),sources=sources,
         source_commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
         datasets={arm:sha256(ART/'dataset'/arm/'examples.jsonl') for arm in p['arms']})
