@@ -1,0 +1,431 @@
+{
+  "status": "passed",
+  "utc": "2026-10-31T06:10:27.626852+00:00",
+  "host": "pengxingchen-91",
+  "branch": "research/visual-agent-rl-v1-20261024",
+  "pre_delivery_commit": "d2102493ab101c0da6bab0dcc8ac9d1b9297c2d6",
+  "training_core_commit": "b83155dd500b1f72eae05da74a62251f40613085",
+  "protocol_sha256": "ff54e9b31506b725b5a9bbccba8a794e855722e6416a97111b5b1d81be79a60f",
+  "checks": {
+    "teacher": {
+      "path": "artifacts/agent_teacher_v2/teacher_audit/independent.json",
+      "sha256": "2a5eb51703ece9c6bc0814089751cf74392ffe79c45d04a9a7010878c8be00d0",
+      "status": "passed"
+    },
+    "raw_weight_recount": {
+      "path": "artifacts/agent_teacher_v2/results/independent_recount.json",
+      "sha256": "ec8a2054a58c9f0d8c2c10985c416e7290af130dd8bb18dab4f20fbab4ffe86b",
+      "status": "passed"
+    },
+    "input_tokens": {
+      "path": "artifacts/agent_teacher_v2/results/token_input_verification.json",
+      "sha256": "999d2ab66dffc62b31ea892d52e69a6fbe74d3fe75bb3b5aa1b87db4e314a029",
+      "status": "passed"
+    },
+    "teacher_browser": {
+      "path": "artifacts/agent_teacher_v2/teacher_audit/browser_verification.json",
+      "sha256": "4255efa8a8e1a6401853a7934ebd07de80bdf0af8aa3daf7157881faa0728588",
+      "status": "passed"
+    },
+    "evaluation_browser": {
+      "path": "artifacts/agent_teacher_v2/results/browser_verification.json",
+      "sha256": "b46074bd11956adb65bdb44321eccde44e46e6632f89426eae18f033857ce1e0",
+      "status": "passed"
+    },
+    "resources_isolation": {
+      "path": "artifacts/agent_teacher_v2/resource_check.json",
+      "sha256": "b37cca574128111303a1adabc7378803e21dae55140f6c9ea0639b5906e3f677",
+      "status": "passed"
+    }
+  },
+  "completed_commands": [
+    {
+      "stage": "smoke_A-Control",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "child_pid": 2482337,
+      "seconds": 44.7590654687956
+    },
+    {
+      "stage": "reload_A-Control",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "child_pid": 2482767,
+      "seconds": 32.23273141309619
+    },
+    {
+      "stage": "smoke_Agent-v2",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "child_pid": 2483107,
+      "seconds": 45.88317314442247
+    },
+    {
+      "stage": "reload_Agent-v2",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "child_pid": 2484917,
+      "seconds": 45.52151658851653
+    },
+    {
+      "stage": "train_A-Control",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "child_pid": 2485399,
+      "seconds": 3131.6374079985544
+    },
+    {
+      "stage": "train_Agent-v2",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "child_pid": 2497629,
+      "seconds": 3082.055376115255
+    },
+    {
+      "stage": "eval_calibration_V640",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "child_pid": 2507477,
+      "seconds": 302.6840880988166
+    },
+    {
+      "stage": "eval_calibration_A-Control",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "child_pid": 2508893,
+      "seconds": 295.26225280109793
+    },
+    {
+      "stage": "eval_calibration_Agent-v2",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "child_pid": 2509974,
+      "seconds": 288.33407880272716
+    },
+    {
+      "stage": "eval_old_dev_V640",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "child_pid": 2510994,
+      "seconds": 522.6133823199198
+    },
+    {
+      "stage": "eval_old_dev_A-Control",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "child_pid": 2512717,
+      "seconds": 522.3177553992718
+    },
+    {
+      "stage": "eval_old_dev_Agent-v2",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "child_pid": 2514434,
+      "seconds": 532.9071070132777
+    },
+    {
+      "stage": "eval_new_eval_V640",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "child_pid": 2516566,
+      "seconds": 496.9774974286556
+    },
+    {
+      "stage": "eval_new_eval_A-Control",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "child_pid": 2518144,
+      "seconds": 484.08572120126337
+    },
+    {
+      "stage": "eval_new_eval_Agent-v2",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+      "child_pid": 2519733,
+      "seconds": 536.8764669205993
+    },
+    {
+      "stage": "online_Agent-v2",
+      "exit_code": 0,
+      "status": "complete",
+      "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "child_pid": 2521475,
+      "seconds": 72.31592337600887
+    }
+  ],
+  "continuation": {
+    "status": "compute_report_complete_delivery_pending",
+    "host": "pengxingchen-91",
+    "pid": 2475089,
+    "teacher_controller": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher",
+    "observed_parent": {
+      "pid": 2471328,
+      "start_ticks": "836550205",
+      "ppid": 200479,
+      "argv": [
+        "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+        "scripts/run_agent_teacher_v2_stage.py",
+        "teacher"
+      ]
+    },
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched",
+    "command": [
+      "scripts/continue_agent_teacher_v2.py",
+      "--teacher-controller",
+      "artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher"
+    ],
+    "source_commit": "e255a8fd3a6d9e9df1170c4d61a338ca6c747c61",
+    "stage": "independent",
+    "child_command": [
+      "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+      "scripts/audit_agent_teacher_v2.py",
+      "--run",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched"
+    ],
+    "completed": [
+      {
+        "stage": "matched",
+        "exit_code": 0,
+        "child_pid": 2482171
+      },
+      {
+        "stage": "report",
+        "exit_code": 0,
+        "child_pid": 2521882
+      },
+      {
+        "stage": "independent",
+        "exit_code": 0,
+        "child_pid": 2522142
+      }
+    ],
+    "ended_utc": "20261031T060655Z_pengxingchen-91_end"
+  },
+  "controller": {
+    "status": "compute_complete_audit_pending",
+    "host": "pengxingchen-91",
+    "controller_pid": 2482171,
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched",
+    "teacher": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher/teacher",
+    "source_commit": "b83155dd500b1f72eae05da74a62251f40613085",
+    "completed": [
+      {
+        "stage": "smoke_A-Control",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "child_pid": 2482337,
+        "seconds": 44.7590654687956
+      },
+      {
+        "stage": "reload_A-Control",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+        "child_pid": 2482767,
+        "seconds": 32.23273141309619
+      },
+      {
+        "stage": "smoke_Agent-v2",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "child_pid": 2483107,
+        "seconds": 45.88317314442247
+      },
+      {
+        "stage": "reload_Agent-v2",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+        "child_pid": 2484917,
+        "seconds": 45.52151658851653
+      },
+      {
+        "stage": "train_A-Control",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "child_pid": 2485399,
+        "seconds": 3131.6374079985544
+      },
+      {
+        "stage": "train_Agent-v2",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+        "child_pid": 2497629,
+        "seconds": 3082.055376115255
+      },
+      {
+        "stage": "eval_calibration_V640",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "child_pid": 2507477,
+        "seconds": 302.6840880988166
+      },
+      {
+        "stage": "eval_calibration_A-Control",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+        "child_pid": 2508893,
+        "seconds": 295.26225280109793
+      },
+      {
+        "stage": "eval_calibration_Agent-v2",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "child_pid": 2509974,
+        "seconds": 288.33407880272716
+      },
+      {
+        "stage": "eval_old_dev_V640",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+        "child_pid": 2510994,
+        "seconds": 522.6133823199198
+      },
+      {
+        "stage": "eval_old_dev_A-Control",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "child_pid": 2512717,
+        "seconds": 522.3177553992718
+      },
+      {
+        "stage": "eval_old_dev_Agent-v2",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+        "child_pid": 2514434,
+        "seconds": 532.9071070132777
+      },
+      {
+        "stage": "eval_new_eval_V640",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "child_pid": 2516566,
+        "seconds": 496.9774974286556
+      },
+      {
+        "stage": "eval_new_eval_A-Control",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+        "child_pid": 2518144,
+        "seconds": 484.08572120126337
+      },
+      {
+        "stage": "eval_new_eval_Agent-v2",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+        "child_pid": 2519733,
+        "seconds": 536.8764669205993
+      },
+      {
+        "stage": "online_Agent-v2",
+        "exit_code": 0,
+        "status": "complete",
+        "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+        "child_pid": 2521475,
+        "seconds": 72.31592337600887
+      }
+    ],
+    "started_utc": "20261031T031136Z_pengxingchen-91_start",
+    "stage": "online_Agent-v2",
+    "command": [
+      "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+      "-m",
+      "mirrorframe.agent_teacher_v2",
+      "live",
+      "--output",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched/online_Agent-v2",
+      "--gpu",
+      "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+      "--checkpoint",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched/train_Agent-v2/adapter"
+    ],
+    "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+    "ended_utc": "20261031T060535Z_pengxingchen-91_end",
+    "elapsed_seconds": 10439.088950615376
+  },
+  "teacher_controller": {
+    "status": "complete",
+    "host": "pengxingchen-91",
+    "controller_pid": 2471328,
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher",
+    "source_commit": "9382dbf25f1f7a7f7ce8c685fc2049422bcfbebf",
+    "protocol_sha256": "ff54e9b31506b725b5a9bbccba8a794e855722e6416a97111b5b1d81be79a60f",
+    "started_utc": "20261031T023535Z_pengxingchen-91_start",
+    "resume_supported": false,
+    "child_pid": 2471335,
+    "command": [
+      "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+      "-m",
+      "mirrorframe.agent_teacher_v2",
+      "teacher",
+      "--output",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher/teacher",
+      "--gpu",
+      "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+    ],
+    "gpu_uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+    "exit_code": 0,
+    "ended_utc": "20261031T031052Z_pengxingchen-91_end",
+    "elapsed_seconds": 2117.000358552672
+  },
+  "active_task_processes": [],
+  "temporary_HTTP_servers_stopped": true,
+  "compact_files_verified": 82,
+  "tests": {
+    "command": "PYTHONPATH=$PWD/src /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python -m unittest discover -s tests -v",
+    "count": 272,
+    "seconds": 21.394,
+    "log": "artifacts/agent_teacher_v2/tests_final_full.log",
+    "sha256": "e049ce68e2ba6694cc5b370ff58b4894a25fef3c475b896566054011e7ff674f"
+  },
+  "requirements": {
+    "workspace": "authorized checkout and task branch only; original/other checkouts read-only",
+    "resource": "existing environment; sequential single free GPU; tmux; no installs/downloads/retries/RL",
+    "data": "1770 questions / 885 sources; isolation by source_group,pair_id,image SHA; accepted provenance retained",
+    "teacher": "2560 new predictions; exact observation replay;105 strict positives; complete opportunities, side strata, old162 cross, nondeployable oracle",
+    "matching": "independent V640 start; 2560 slots each;1646 active/914 explicit zero slots;105 target differences; shared histories/masks/order; weights1",
+    "training": "both smokes/reloads and formal final checkpoints;320 updates/319 effective;112 tensors changed each; independent saved tensor audit",
+    "evaluation": "4410 records /9 runs; calibration before dev/new;3 models*3 modes;490 questions in every cell;old80/20;historical reference separate;2000 source-group bootstrap",
+    "online": "32 frozen train questions;actual_on_demand;0 autonomous requests/0 backend calls/0 cache hits;no forced success claim",
+    "integrity": "all7009 completion texts decoded;4062 distinct actual image histories retokenized;raw unchanged;tool histories and exact observation identities verified by report",
+    "delivery": "five Chinese answers, at most one next task, no autoRL;fullraw/weights NAS,compact Git;final push remains separate"
+  },
+  "model_index_sha256": "32c36d76cfe9a6a3096ec7e4b1bc6364b4f54651dd2005143c246dceed2b5adb",
+  "evidence_verified": false,
+  "scope": "local completed-requirement audit; final Git commit/push/remote SHA verified separately in delivery message",
+  "documents": {
+    "docs/agent_teacher_v2_report.md": "35846fd327d668361d5dbbbc846bc4802d3cabae8faf26834696cf8f60cdd50b",
+    "docs/progress.md": "0eb8f017411a855ef24728e371d096448af2526497fc3b07ab75b903e7313af7",
+    "docs/implementation_plan.md": "c58816dd6fd733983b5617893513bde94cb530858e6bca156e98044daf801be5",
+    "docs/file_index.md": "d40687e4a27ba1073dcb3f6c2661fcd176ebf6362ebc855564b7e70db2167a41",
+    "docs/method_pipeline_v1.md": "db5b90beb60b8374b5e34e7e3c628f11e1755c86c167158a092b0de586b7efe9"
+  }
+}

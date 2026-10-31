@@ -17,14 +17,14 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |scripts/check_agent_teacher_v2_page.py|已有Chromium和真实页面→全图解码/原文/筛选核验与截图；临时127.0.0.1端口，完成关闭服务|active|
 |scripts/continue_agent_teacher_v2.py|tmux内核实/观察同任务教师进程终态→单次匹配controller、报告和独立复算；无GPU等待/重试；--teacher-controller|active|
 |scripts/audit_agent_teacher_v2.py|独立解析raw、整数/分组bootstrap及原始/最终LoRA逐张量对比→绑定核验JSON；--run|active|
-|docs/agent_teacher_v2_report.md|真实计算后由report生成的中文结论；生成前不代表已完成|generated after run|
+|docs/agent_teacher_v2_report.md|真实计算后由report生成并补充五问结论、边界和验收链接的中文报告；输入为完整raw/审计|active / evidence report|
 |src/mirrorframe/agent_teacher_v2_controller.py|完整teacher→两组smoke/reload/正式SFT及校准/dev/new/在线；单卡顺序子进程、源码freeze和终态；controller调用|active|
 |src/mirrorframe/agent_teacher_v2_training.py|匹配两组2560槽→零贡献/有效目标日志、V640初始化、最终权重及保存重载验证；train/reload调用|active|
 |src/mirrorframe/agent_teacher_v2_data.py|完整教师raw和训练标签→严格机会表、两组共同掩码2560槽；build调用|active|
 |scripts/run_agent_teacher_v2_stage.py|tmux内运行teacher子进程；协议→GPU/host/命令/PID及终态，无重试等待器|active|
 |tests/test_agent_teacher_v2.py|unittest；对抗输出/划分→严格正例、mask和隔离断言|active|
 |docs/agent_teacher_v2_protocol.md|全流程预登记条件与结论规则；运行前冻结，读者按progress跟踪状态|active / frozen|
-|artifacts/agent_teacher_v2/|v2入口/数据构建器/报告器生成协议、资源核验、用户要求、launch、两组dataset、teacher_audit页面/指标/题型×左右×可用性分层、共同初始化/源码核验、两组正式训练紧凑记录及control_compact_manifest/agent_compact_manifest、completed紧凑raw；原始要求为只读副本|generated / compact Git|
+|artifacts/agent_teacher_v2/|v2入口/数据构建器/报告器生成协议、资源核验、用户要求、launch、两组dataset、teacher_audit页面/指标/题型×左右×可用性分层、共同初始化/源码核验、两组正式训练紧凑记录及control_compact_manifest/agent_compact_manifest、completed紧凑raw、results全指标/中文报告/页面/独立复算及浏览器/token审计、最终测试与交付核验；原始要求为只读副本|generated / compact Git|
 |artifacts/runs/*agent_teacher_v2*/|v2阶段runner生成完整raw、source snapshot、进程日志及后续权重；按launch定位|generated / NAS|
 
 ## 2026-10-30 奖励小对照新增文件

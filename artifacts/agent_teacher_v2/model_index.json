@@ -1,0 +1,43 @@
+{
+  "models": {
+    "V640": {
+      "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+      "sha256": {
+        "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+        "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+      }
+    },
+    "A-Control": {
+      "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched/train_A-Control/adapter",
+      "sha256": {
+        "adapter_config.json": "7bdb0f1d6c8c77ebabc9ef764bc5b497b1247bf9278d3b98adcf8ebb6e2b33ae",
+        "adapter_model.safetensors": "305f50022e9434624dece59ae85cbaab537b8f569c2388dd181f75c94485a211"
+      }
+    },
+    "Agent-v2": {
+      "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched/train_Agent-v2/adapter",
+      "sha256": {
+        "adapter_config.json": "43b428759f7116278fd702cc1d62c24d318b5ab259f5d6093d785e136cced83b",
+        "adapter_model.safetensors": "aa3c2bba532eaad205a310982c8037b78a3b523eda54189ee8c514e856a1227d"
+      }
+    }
+  },
+  "base": "/root/nas/model/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "storage": "weights/full runs NAS; compact raw/reports Git",
+  "training_source": {
+    "protocol_sha256": "ff54e9b31506b725b5a9bbccba8a794e855722e6416a97111b5b1d81be79a60f",
+    "sources": {
+      "src/mirrorframe/agent_teacher_v2.py": "7ce49203f87c1fe379373a1abb050dcf40ce8258f786ff73b8e41281bef14bb5",
+      "src/mirrorframe/agent_teacher_v2_eval.py": "0a700afc7ba54d8e4e053cad85a82a8574a3695df15335da2c62b70212376548",
+      "src/mirrorframe/agent_teacher_v2_data.py": "853d11b09d5af8bfc58a7ba0985d05cc027e4afd93f24aa159a58c6401661cf5",
+      "src/mirrorframe/agent_teacher_v2_training.py": "33c075eec2ba525f9862d53fc29274046c11be17335e01cb9087a48810e038f9",
+      "src/mirrorframe/agent_teacher_v2_controller.py": "c6eb0f494a9d0c32c0e82b53f78c44b64ec01adec980e5fff1245a43d1c53aec"
+    },
+    "source_commit": "b83155dd500b1f72eae05da74a62251f40613085",
+    "datasets": {
+      "A-Control": "6d64606f59a9c3dea920aa4f6c653403b475deff8e62c8df110b2cb8311b0c0c",
+      "Agent-v2": "d2b4c071ec7f6d4b1e4cd800a53e3dd526c0820e95affc1899737a51a6524cdc"
+    }
+  }
+}

@@ -1,9 +1,19 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-28。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-31。
 
 
-## 2026-10-31 公平教师与 Agent-v2：教师完成、匹配训练执行中，尚未交付
+## 2026-10-31 公平教师与 Agent-v2：计算与最终验收完成，交付后停止
+
+- 完整范围：教师2560条、两组各2560槽匹配训练、九组评价4410条、冻结32题在线检查全部成功结束；不重训、不追加搜索、不自动RL。完整中文五问结论见[本轮报告](agent_teacher_v2_report.md)，冻结条件见[协议](agent_teacher_v2_protocol.md)。
+- 主要结论：严格工具纠错105/1280，可用致错205；旧65条格式失败监督中10条在公平接口下仍有机会、55条移除。Agent-v2动态配对正确旧dev52/100、新评价62/92，控制55/100、64/92；自身直答51/100、62/92，没有跨两个划分成立的工具选择收益。在线实际自主调用0，不能宣称后端执行成功。下一唯一建议为工具后回答左右偏移的诊断与修复，尚未执行；本轮到此停止。
+- 最终验收：272项unittest通过（tests_final_full.log，21.394秒）；独立50单元/40比较与两组112张量核验passed；11run/7009回合/4062独有输入token重建与生成文本解码passed；教师1280卡片和评价490卡片浏览器验收passed。82份紧凑记录与NAS原件一致。证据入口`artifacts/agent_teacher_v2/results/delivery_audit.json`；不改变evidence_verified=false或历史开发暴露。
+- 主机pengxingchen-91，checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支`research/visual-agent-rl-v1-20261024`，CIFS `//172.20.137.85/pengxingchen`。匹配controller2482171、续接2475089及其全部子进程均已退出，token审计2522204也已结束；无本任务计算/GPU等待器，临时HTTP服务已关闭。真实命令、GPU UUID、各终态和结束时间见delivery_audit及continuation/status.json。没有中断或缺失资源。
+- 完整run仍NAS：`artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher`和`artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched`。最终权重位于后者`train_A-Control/adapter`、`train_Agent-v2/adapter`；safetensors SHA分别305f50022e9434624dece59ae85cbaab537b8f569c2388dd181f75c94485a211、aa3c2bba532eaad205a310982c8037b78a3b523eda54189ee8c514e856a1227d。模型/源文件索引和compact_manifest记录完整身份与存储；权重/图片/环境不是Git资源，跨非NAS服务器需转移，不静默重训。
+- 教师源码9382dbf，训练核心冻结b83155d；两组实际运行Git be6093c/59ca814，核心源SHA一致。最终交付前基点d2102493ab101c0da6bab0dcc8ac9d1b9297c2d6；交付提交与推理源码分开记录，最终远端SHA只在交付消息核实。原reward finalize_console.log/git_handoff.json保持原样、不纳入提交。最终Git动作是提交本轮成果、推送同任务分支并核实远端，不合并main。
+- 已完成的验收标准：全部固定分母、真正共同初始化及权重更新、原始输入/观察/输出一致、配对主指标和区间、五问中文结论、可用逐题页、进程收尾和资源索引。没有待运行实验；后续不得把下方历史“运行中”快照当作重启指令。
+
+### 本轮执行过程历史快照（以下不代表当前待办）
 
 用户授权完整公平教师、两组匹配SFT、统一评价、独立核验与交付后停止，不自动RL。新命名`agent_teacher_v2`；原始要求和冻结协议在`artifacts/agent_teacher_v2/`，说明见[本轮协议](agent_teacher_v2_protocol.md)。
 

@@ -1,0 +1,124 @@
+{
+  "training": {
+    "A-Control": {
+      "status": "training_complete",
+      "group": "A-Control",
+      "micro_steps": 2560,
+      "optimizer_steps": 320,
+      "nonzero_lr_updates": 319,
+      "nonzero_gradient_updates": 320,
+      "effective_updates": 319,
+      "active_records": 1646,
+      "supervised_tokens": 19752,
+      "input_tokens": 1078476,
+      "visual_tokens": 447974,
+      "training_seconds": 3103.043139039539,
+      "mean_loss": 0.023897808091523132,
+      "peak_gpu_bytes": 11528370176,
+      "initial_trainable_sha256": "77047d01161b3472ad0a05acc46c4411d875398695000458281f3559ddfe6e0e",
+      "final_trainable_sha256": "206c29e79009c10eee1beebd944c91c50088aebc458bb2083f3add744a9909fc",
+      "parameter_l1_change": 1396.7543573379517,
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "7bdb0f1d6c8c77ebabc9ef764bc5b497b1247bf9278d3b98adcf8ebb6e2b33ae",
+        "adapter/adapter_model.safetensors": "305f50022e9434624dece59ae85cbaab537b8f569c2388dd181f75c94485a211",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "examples_sha256": "6d64606f59a9c3dea920aa4f6c653403b475deff8e62c8df110b2cb8311b0c0c",
+      "steps_sha256": "27d3a4bcc9c4a0465fb08711a9b6f4b96207d1a9c3fac0825784e24f456584c4",
+      "evidence_verified": false
+    },
+    "Agent-v2": {
+      "status": "training_complete",
+      "group": "Agent-v2",
+      "micro_steps": 2560,
+      "optimizer_steps": 320,
+      "nonzero_lr_updates": 319,
+      "nonzero_gradient_updates": 320,
+      "effective_updates": 319,
+      "active_records": 1646,
+      "supervised_tokens": 19227,
+      "input_tokens": 1078476,
+      "visual_tokens": 447974,
+      "training_seconds": 3051.589585982263,
+      "mean_loss": 0.029249460997300504,
+      "peak_gpu_bytes": 11528370176,
+      "initial_trainable_sha256": "77047d01161b3472ad0a05acc46c4411d875398695000458281f3559ddfe6e0e",
+      "final_trainable_sha256": "1690188012a905286d6c825a1aa6dfc88b875a773c878bc1d77e37bc5c7943a4",
+      "parameter_l1_change": 1583.2615795135498,
+      "adapter_sha256": {
+        "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+        "adapter/adapter_config.json": "43b428759f7116278fd702cc1d62c24d318b5ab259f5d6093d785e136cced83b",
+        "adapter/adapter_model.safetensors": "aa3c2bba532eaad205a310982c8037b78a3b523eda54189ee8c514e856a1227d",
+        "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+        "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+        "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+      },
+      "examples_sha256": "d2b4c071ec7f6d4b1e4cd800a53e3dd526c0820e95affc1899737a51a6524cdc",
+      "steps_sha256": "dd89735407cbbfdcc6aaf2e3d2339aeddde4e3285b783a69a3397a086dc995d0",
+      "evidence_verified": false
+    }
+  },
+  "training_accounting": {
+    "A-Control": {
+      "active_records": 1646,
+      "zero_loss_slots": 914,
+      "effective_questions": 1280,
+      "effective_decision_questions": 366,
+      "supervised_tokens": 19752,
+      "prepared_prefix_tokens": 1078476,
+      "model_input_tokens": 799425,
+      "prepared_visual_tokens": 610706,
+      "model_visual_tokens": 447974,
+      "nonzero_gradient_updates": 320,
+      "nonzero_lr_updates": 319,
+      "effective_updates": 319,
+      "GPU_training_wall_seconds": 3103.043139039539,
+      "peak_gpu_bytes": 11528370176
+    },
+    "Agent-v2": {
+      "active_records": 1646,
+      "zero_loss_slots": 914,
+      "effective_questions": 1280,
+      "effective_decision_questions": 366,
+      "supervised_tokens": 19227,
+      "prepared_prefix_tokens": 1078476,
+      "model_input_tokens": 798900,
+      "prepared_visual_tokens": 610706,
+      "model_visual_tokens": 447974,
+      "nonzero_gradient_updates": 320,
+      "nonzero_lr_updates": 319,
+      "effective_updates": 319,
+      "GPU_training_wall_seconds": 3051.589585982263,
+      "peak_gpu_bytes": 11528370176
+    }
+  },
+  "online": {
+    "n": 32,
+    "requests": 0,
+    "actual_backend_calls": 0,
+    "success": 0,
+    "unavailable": 0,
+    "cache_hits": 0,
+    "components": {
+      "end_to_end_seconds": 30.809877928346395,
+      "decision_seconds": 30.800577227957547,
+      "generation_seconds": 30.01625995710492,
+      "generated_tokens": 416,
+      "visual_tokens": 5425,
+      "image_encodings": 32
+    },
+    "tool_components": {
+      "backend_load_seconds": 0,
+      "current_backend_seconds": 0,
+      "render_seconds": 0,
+      "dispatch_seconds": 0
+    },
+    "note": "frozen train subset, process check only; zero requests is not autonomous backend success"
+  },
+  "note": "GPU training time is measured single-GPU training-loop wall time, including preprocessing/logging; not isolated CUDA kernel time. Prepared token counts include zero-loss slots; model input/visual counts exclude those skipped forwards."
+}
