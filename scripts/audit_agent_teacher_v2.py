@@ -44,6 +44,16 @@ def ci(groups):
 
 def audit(run):
     p=json.loads((ART/'protocol.json').read_text());out=ART/'results';run=Path(run)
+    freeze=json.loads((run/'training_source_freeze.json').read_text())
+    if freeze['protocol_sha256']!=sha256(ART/'protocol.json'):raise ValueError('training freeze protocol changed')
+    stages=[path for path in run.iterdir() if path.is_dir() and path.name.startswith(('smoke_','train_','eval_','online_'))]
+    if len(stages)!=14:raise ValueError('missing completed compute stage')
+    for path in stages:
+        config=json.loads((path/'config.json').read_text())
+        for file,digest in freeze['sources'].items():
+            name=Path(file).name
+            if config['provenance']['source_sha256'][name]!=digest or sha256(path/'source_snapshot'/name)!=digest:
+                raise ValueError('runtime source differs from training freeze')
     metrics=json.loads((out/'metrics.json').read_text())
     sources=json.loads((out/'source_manifest.json').read_text());cells={}
     for key,source in sources.items():
@@ -100,6 +110,13 @@ def audit(run):
     for arm in p['arms']:
         path=run/('train_'+arm);final=load_file(str(path/'adapter/adapter_model.safetensors'))
         if set(initial)!=set(final):raise ValueError('adapter structure mismatch')
+        init=json.loads((path/'initialization.json').read_text())
+        initial_names={k.replace('.lora_A.weight','.lora_A.default.weight').replace('.lora_B.weight','.lora_B.default.weight'):v for k,v in initial.items()}
+        h=hashlib.sha256()
+        for name in init['trainable_parameter_order']:
+            h.update(name.encode());h.update(initial_names.pop(name).float().numpy().tobytes())
+        if initial_names or h.hexdigest()!=init['initial_trainable_sha256'] or h.hexdigest()!=p['initial_trainable_sha256']:
+            raise ValueError('serialized common V640 initialization mismatch')
         changed=sum(not __import__('torch').equal(initial[k],final[k]) for k in initial)
         delta=sum(float((initial[k].float()-final[k].float()).abs().sum()) for k in initial)
         info=json.loads((path/'training.json').read_text());steps=read_jsonl(path/'steps.jsonl')

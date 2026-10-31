@@ -90,6 +90,9 @@ def teacher_report(teacher):
     cfg,raw=completed(teacher,items,p['teacher_modes'],p['initial_adapter'])
     if cfg['loaded_lora_sha256']!=p['initial_trainable_sha256']:raise ValueError('teacher wrong V640 tensors')
     labels={r['question_id']:r for r in read_jsonl(p['labels'])}
+    for r in items:
+        label=labels[r['question_id']]
+        if not label['accepted'] or label['question_version']!=r['question_version']:raise ValueError('gold version/acceptance mismatch')
     gold=[dict(r,semantic_answer=labels[r['question_id']]['semantic_answer'],sample_id=r['question_id']) for r in items]
     cells={mode:{r['question_id']:r for r in raw if r['mode']==mode} for mode in p['teacher_modes']}
     stats={};details={}
@@ -176,6 +179,9 @@ def report(args):
     run=Path(args.output).resolve();state=json.loads((run/'controller.json').read_text())
     if state['status']!='compute_complete_audit_pending':raise ValueError('matched compute incomplete')
     items=read_jsonl(PARENT_ART/'inputs.jsonl');labels={r['question_id']:r for r in read_jsonl(p['labels'])}
+    for r in items:
+        label=labels[r['question_id']]
+        if not label['accepted'] or label['question_version']!=r['question_version']:raise ValueError('gold version/acceptance mismatch')
     gold=[dict(r,semantic_answer=labels[r['question_id']]['semantic_answer'],sample_id=r['question_id']) for r in items if r['split'] in p['evaluation']['split_order']]
     training={arm:json.loads((run/('train_'+arm)/'training.json').read_text()) for arm in p['arms']}
     from .agent_teacher_v2_training import verify
@@ -235,7 +241,25 @@ def report(args):
         note='frozen train subset, process check only; zero requests is not autonomous backend success')
     out=ART/'results';out.mkdir(parents=True,exist_ok=False)
     write_json(out/'metrics.json',dict(cells=results,comparisons=comparisons,bootstrap=dict(unit='source_group',repetitions=2000,seed=20260920),evidence_verified=False))
-    write_json(out/'costs.json',dict(training=training,online=online))
+    training_costs={}
+    for arm in p['arms']:
+        steps=read_jsonl(run/('train_'+arm)/'steps.jsonl')
+        rows=read_jsonl(run/('train_'+arm)/'examples.jsonl')
+        training_costs[arm]=dict(active_records=sum(r['active'] for r in rows),
+            zero_loss_slots=sum(not r['active'] for r in rows),
+            effective_questions=len({r['question_id'] for r in rows if r['active']}),
+            effective_decision_questions=sum(r['active'] and r['task']=='decision' for r in rows),
+            supervised_tokens=sum(r['supervised_tokens'] for r in steps),
+            prepared_prefix_tokens=sum(r['prefix_tokens'] for r in steps),
+            model_input_tokens=sum(r['model_input_tokens'] for r in steps),
+            prepared_visual_tokens=sum(r['prepared_visual_tokens'] for r in steps),
+            model_visual_tokens=sum(r['visual_tokens'] for r in steps),
+            nonzero_gradient_updates=sum(r['optimizer_updated'] and r['gradient_norm']>0 for r in steps),
+            nonzero_lr_updates=sum(r['optimizer_updated'] and r['learning_rate']>0 for r in steps),
+            effective_updates=sum(r['optimizer_updated'] and r['gradient_norm']>0 and r['learning_rate']>0 for r in steps),
+            GPU_training_wall_seconds=training[arm]['training_seconds'],peak_gpu_bytes=training[arm]['peak_gpu_bytes'])
+    write_json(out/'costs.json',dict(training=training,training_accounting=training_costs,online=online,
+        note='GPU training time is measured single-GPU training-loop wall time, including preprocessing/logging; not isolated CUDA kernel time. Prepared token counts include zero-loss slots; model input/visual counts exclude those skipped forwards.'))
     write_json(out/'source_manifest.json',sources)
     write_json(ART/'model_index.json',dict(models=checkpoints,base=p['model'],base_revision=p['model_revision'],storage='weights/full runs NAS; compact raw/reports Git',training_source=json.loads((run/'training_source_freeze.json').read_text())))
     copied={}
@@ -262,7 +286,11 @@ def report(args):
         for a,b in compare[:2]:eligible &= comparisons[split][a+'__'+b]['pairs']['net_accuracy_change']>0
     conclusion=('两个评价划分动态相对匹配控制及自身直答均有改善，可建议下一轮无调用惩罚RL正式对照；区间跨零仍只是候选信号。' if eligible else
         '动态没有在两个评价划分同时超过匹配控制和自身公平直答，不能据旧Agent提升归因于工具选择，本轮不默认进入RL。')
-    lines+=['',conclusion,'未按结果重训、挑checkpoint或增加种子。两组目标长度与实际成本不同，不声称纯动作token隔离。',
+    lines+=['','|训练组|有效记录/保留槽|有效监督题/决策题|目标token|模型输入/视觉token|非零梯度/LR更新|训练墙钟秒|峰值显存字节|',
+        '|---|---|---|---|---|---|---|---|']
+    for arm,c in training_costs.items():
+        lines.append(f"|{arm}|{c['active_records']}/2560|{c['effective_questions']}/{c['effective_decision_questions']}|{c['supervised_tokens']}|{c['model_input_tokens']}/{c['model_visual_tokens']}|{c['nonzero_gradient_updates']}/{c['nonzero_lr_updates']}|{c['GPU_training_wall_seconds']:.3f}|{c['peak_gpu_bytes']}|")
+    lines+=['','无loss槽不计有效监督记录，但保留在2560槽和320次名义更新中；训练墙钟包含预处理/日志，不冒称纯GPU kernel时间。',conclusion,'未按结果重训、挑checkpoint或增加种子。两组目标长度与实际成本不同，不声称纯动作token隔离。',
         f'在线冻结32题：{online}。',
         '全部题含unknown/格式失败进入分母；完整body/screen、身体左右召回、工具失败和token成本见metrics.json及costs.json。',
         '报告生成不等于最终验收；独立raw复算、浏览器与最终测试另记。']
