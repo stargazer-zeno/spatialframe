@@ -3,24 +3,28 @@
 用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-28。
 
 
-## 2026-10-31 公平教师与 Agent-v2：真实教师运行中，尚未交付
+## 2026-10-31 公平教师与 Agent-v2：教师完成、匹配训练执行中，尚未交付
 
 用户授权完整公平教师、两组匹配SFT、统一评价、独立核验与交付后停止，不自动RL。新命名`agent_teacher_v2`；原始要求和冻结协议在`artifacts/agent_teacher_v2/`，说明见[本轮协议](agent_teacher_v2_protocol.md)。
 
 - checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，任务分支 `research/visual-agent-rl-v1-20261024`，主机pengxingchen-91、CIFS `//172.20.137.85/pengxingchen`。源基点5dc4cabf4d9bb21983e2790c686479620772752a，fetch远端领先/落后0/0。旧reward controller已终止，完成终态及同主机无进程核实；已有修改的finalize_console.log和未跟踪git_handoff.json原样保留，不纳入本轮提交。
 - 已验证1770题885图；train1280/calibration106/dev200/new184，source_group/pair_id/imageSHA跨划分无交叉，accepted与配对结构通过。V640真实索引及adapter SHA核验，既有V3观察精确身份可重放。pip check通过，实际导入本checkout/src；未升级环境、下载或修改原checkout。
 - 协议SHA `ff54e9b31506b725b5a9bbccba8a794e855722e6416a97111b5b1d81be79a60f`；全部训练/评价条件在读取本轮dev结果前冻结。不复用旧模型答案，只复用真实工具观察。严格排除D格式失败/unknown调用正例；无loss槽保留累计计数。
-- 教师已于2026-10-31 02:35:35 UTC在tmux `spatialframe-agent-teacher-v2`启动，run `artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher`；controller PID2471328、worker PID2471335（仅同主机定位，不能跨机据此kill），GPU UUID72f3be6a-e5c2-ba94-bfd8-48a7658e21f2。实际推理源码提交9382dbf25f1f7a7f7ce8c685fc2049422bcfbebf，完整源码以teacher/source_snapshot和config为准。观察时141/2560 raw已完成、进程实际存活；不是完整教师结果。无GPU等待器，不重复启动/拼接。
-- 已实现独立匹配训练器、零贡献槽、保存重载及有依赖的smoke→正式→校准/dev/new/在线controller；尚未执行训练。270项完整unittest通过（见tests_training_full.log），包括全mask不调用CE且保留累计梯度、两组掩码/目标差异、格式/unknown排除与划分泄漏注入。教师完成后先独立核查机会/数据，再启动后续，不把实现写成实验完成。
-- 已补齐`agent_teacher_v2_report.py`：完成教师后从raw重新解析机会/旧162变化并核对每个训练槽；完整计算后输出三模式指标、source bootstrap、旧Agent历史参考、中文报告和原图/实际观察逐题页。独立脚本`audit_agent_teacher_v2.py`另行解析raw复算整数/CI，并逐张量比较原V640与最终adapter。272项完整unittest通过（tests_report_full.log）；当前这些核验尚未对完整新结果执行。
+- 教师run `artifacts/runs/20261031T023535Z_pengxingchen-91_agent_teacher_v2_teacher`已完整完成2560条，2026-10-31 03:10:52 UTC controller exit0，旧教师worker/controller均已退出。推理源码提交9382dbf25f1f7a7f7ce8c685fc2049422bcfbebf；raw SHA `fdc69722a3d4235c010f1a3b24a709adbbdd565df57a2f281ef76a55e8aed257`，完整源码/原始run仍NAS，紧凑raw及config/status已复制`completed/teacher`并校验字节一致，索引teacher_compact_manifest.json。
+- 独立教师审计passed：D强制直答1010/1280、396/640对；T固定工具913/1280、317/640对。工具可用题严格纠错105、致错205、均对516、均错68；不可用386。完整D/T交叉纠错164/致错261；两路径格式失败/unknown均0。严格调用正例105>0，按协议继续，不设额外收益门槛。两组2560保留槽中1646有效记录、914无loss槽，完全同掩码/历史，仅105个决策目标不同。
+- 旧162正例保留104、去掉58、新增1；旧65格式失败不是合法内容纠错证据，不能把65条都断言为无工具机会。逐题交叉、oracle（1174/1280题、538/640对；不可部署）及body/screen/左右召回见`teacher_audit/independent.json`和中文report.md。工具后body右召回明显下降只作当前机会诊断，不据此改冻结训练。
+- 教师逐题页面真实Chromium检查passed：1280卡片、1087独立图像解码、4个筛选、原文面板和零JS错误；临时127.0.0.1服务已关闭。浏览器证据在teacher_audit/browser_verification.json，页面review.html/截图review.png。
+
+- 已实现独立匹配训练器、零贡献槽、保存重载及有依赖的smoke→正式→校准/dev/new/在线controller；训练smoke已启动，正式结果尚未产生。270项完整unittest通过（见tests_training_full.log），包括全mask不调用CE且保留累计梯度、两组掩码/目标差异、格式/unknown排除与划分泄漏注入。教师完成后先独立核查机会/数据，再启动后续，不把实现写成实验完成。
+- 已补齐`agent_teacher_v2_report.py`：完成教师后从raw重新解析机会/旧162变化并核对每个训练槽；完整计算后输出三模式指标、source bootstrap、旧Agent历史参考、中文报告和原图/实际观察逐题页。独立脚本`audit_agent_teacher_v2.py`另行解析raw复算整数/CI，并逐张量比较原V640与最终adapter。272项完整unittest通过（tests_report_full.log）；教师核验已对完整结果执行，正式评价和独立全量最终核验仍未执行。
 - 发现并在真实训练前修复新trainer沿用旧`output_dir`参数名的问题，入口/资源失败测试已覆盖。冻结推理核心及协议保持原SHA，不重启教师。
 - 已实现服务器端续接脚本`continue_agent_teacher_v2.py`：核实同主机现存教师controller/child的命令、父子关系和启动身份，观察其终态；仅在完整成功后启动一个匹配controller，再报告/独立复算。它不占GPU等待、不重试失败任务；每阶段加载前重新检查空闲GPU。续接实际状态以`artifacts/agent_teacher_v2/continuation/status.json`为准，启动后不能再手动重复运行controller。训练源码在启动前提交，另由training_source_freeze绑定。
 
-- 续接已实际在tmux `spatialframe-agent-teacher-v2-follow`启动，PID2475089、主机pengxingchen-91；核实正在观察原controller PID2471328/start_ticks836550205。预定唯一matched run为`artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched`；尚未开始训练，只有教师仍占一张GPU。续接源码提交e255a8fd3a6d9e9df1170c4d61a338ca6c747c61，后续实际训练源码以run/freeze和snapshot为准。不要再次启动controller。
-- 已有Playwright可用；新增`check_agent_teacher_v2_page.py`，待真实页面生成后核验1280教师卡片、490评价卡片、全部图片解码、原文面板与筛选。临时HTTP服务仅127.0.0.1空闲端口，检查结束自动关闭；尚未执行真实页面浏览器核验。
+- 续接已实际在tmux `spatialframe-agent-teacher-v2-follow`启动，PID2475089、主机pengxingchen-91；核实正在观察原controller PID2471328/start_ticks836550205。预定唯一matched run为`artifacts/runs/20261031T024536Z_pengxingchen-91_agent_teacher_v2_matched`；教师已退出，续接启动matched controller PID2482171（同主机）。实际训练源freeze提交b83155dd500b1f72eae05da74a62251f40613085。A-Control的8槽smoke/真实保存重载均exit0，1次非零梯度/LR更新，Agent-v2 smoke正在执行；始终最多一个GPU子进程。续接源码提交e255a8fd3a6d9e9df1170c4d61a338ca6c747c61，后续实际训练源码以run/freeze和snapshot为准。不要再次启动controller。
+- 已有Playwright可用；新增`check_agent_teacher_v2_page.py`，待真实页面生成后核验1280教师卡片、490评价卡片、全部图片解码、原文面板与筛选。临时HTTP服务仅127.0.0.1空闲端口，检查结束自动关闭；教师页面已执行通过，490题最终评价页面仍待结果。
 - 前8条已生成教师train记录的CPU实际processor重建/生成token解码预检通过，证据`artifacts/agent_teacher_v2/token_smoke/`；未加载模型或产生新预测，不替代完整核验。新增`check_agent_teacher_v2_tokens.py`在全部计算完成后逐条解码raw、对所有独有实际图像历史重建input_ids；最终须另行在tmux运行并保存token_input_verification.json。
 - 报告成本区分全部保留槽的预处理token与实际执行forward的模型输入/视觉token，记录有效监督题/记录及非零梯度/LR更新；训练GPU时间明示为实测单卡训练循环墙钟，不声称纯kernel时间。独立审计同时绑定各阶段源码freeze并从V640原始adapter重建共同初始化hash。
-- 下一步：完成2560条教师raw并独立审计；严格正例为0则停止训练并交付，否则验证两组训练smoke、正式训练，完成校准→dev→new与在线32题、页面/报告/最终全套测试及Git交付。训练源码提交与最终交付提交分别记录。历史资料保留，下方旧状态不代表本轮状态。
+- 下一步：继续观察同一个matched controller完成两组smoke/正式训练、校准→dev→new与在线32题；完成最终页面、全量token输入重建、独立整数/权重核验、中文报告及最终全套测试/Git交付。不得再次启动controller或重训追分。训练源码提交与最终交付提交分别记录。历史资料保留，下方旧状态不代表本轮状态。
 
 ## 2026-10-30 准确率优先奖励对照：已完成
 
