@@ -24,6 +24,7 @@
 - 已有Playwright可用；新增`check_agent_teacher_v2_page.py`，待真实页面生成后核验1280教师卡片、490评价卡片、全部图片解码、原文面板与筛选。临时HTTP服务仅127.0.0.1空闲端口，检查结束自动关闭；教师页面已执行通过，490题最终评价页面仍待结果。
 - 前8条已生成教师train记录的CPU实际processor重建/生成token解码预检通过，证据`artifacts/agent_teacher_v2/token_smoke/`；未加载模型或产生新预测，不替代完整核验。新增`check_agent_teacher_v2_tokens.py`在全部计算完成后逐条解码raw、对所有独有实际图像历史重建input_ids；最终须另行在tmux运行并保存token_input_verification.json。
 - 报告成本区分全部保留槽的预处理token与实际执行forward的模型输入/视觉token，记录有效监督题/记录及非零梯度/LR更新；训练GPU时间明示为实测单卡训练循环墙钟，不声称纯kernel时间。独立审计同时绑定各阶段源码freeze并从V640原始adapter重建共同初始化hash。
+- 教师补充题型×gold左右×工具可用性分层已独立生成：105严格调用正例全部left（body84/screen21）；可用205致错中right200/left5。实际预测left由D497增至T906，unavailable亦出现偏移；不能仅归因于几何定位质量，工具后消息/回答接口贡献未分离。此为报告分层，不改变教师/训练方案或原始预测。页面明确区分external_forced与autonomous以及实际请求数；更新版1280卡片/1087图片浏览器复验及272项完整测试通过（tests_strata_full.log）。
 - 下一步：继续观察同一个matched controller完成两组smoke/正式训练、校准→dev→new与在线32题；完成最终页面、全量token输入重建、独立整数/权重核验、中文报告及最终全套测试/Git交付。不得再次启动controller或重训追分。训练源码提交与最终交付提交分别记录。历史资料保留，下方旧状态不代表本轮状态。
 
 ## 2026-10-30 准确率优先奖励对照：已完成

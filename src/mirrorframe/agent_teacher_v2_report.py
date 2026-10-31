@@ -97,7 +97,7 @@ def teacher_report(teacher):
     cells={mode:{r['question_id']:r for r in raw if r['mode']==mode} for mode in p['teacher_modes']}
     stats={};details={}
     for mode in p['teacher_modes']:stats[mode],details[mode]=metrics(gold,list(cells[mode].values()))
-    opportunities=[];counts=Counter();cross=Counter();formats=Counter();pairs=defaultdict(list)
+    opportunities=[];counts=Counter();cross=Counter();formats=Counter();pairs=defaultdict(list);strata={}
     old=read_jsonl(ROOT/'artifacts/reward_pilot_v1/diagnosis/teacher_classification.jsonl')
     # Old classification is read for provenance comparison, not teacher targets.
     old_byid={r['question_id']:r for r in old}
@@ -110,6 +110,10 @@ def teacher_report(teacher):
         call=da in ('left','right') and not dc and tc and ok;direct=dc and not tc
         category=('both_correct' if dc and tc else 'direct_wrong_tool_correct' if tc else 'direct_correct_tool_wrong' if dc else 'both_wrong')
         cross[category]+=1;counts[category if ok else 'tool_unavailable']+=1
+        stratum='/'.join([item['frame'],item['semantic_answer'],'ok' if ok else 'unavailable'])
+        bucket=strata.setdefault(stratum,Counter())
+        bucket.update(n=1,d_correct=int(dc),t_correct=int(tc),call_positive=int(call),direct_positive=int(direct))
+        bucket[category]+=1
         for name,value in [('d_format_failure',da is None),('t_format_failure',ta is None),('d_unknown',da=='unknown'),('t_unknown',ta=='unknown')]:formats[name]+=int(value)
         pairs[item['pair_id']].append(dc or tc)
         opportunities.append(dict(question_id=q,d_correct=dc,t_correct=tc,call=call,direct=direct,
@@ -136,6 +140,7 @@ def teacher_report(teacher):
     matching=matched_data()
     result=dict(status='passed',teacher=str(teacher),raw_sha256=sha256(Path(teacher)/'raw.jsonl'),
         cells=stats,categories=dict(counts),correctness_cross=dict(cross),formats=dict(formats),
+        strata={k:dict(v) for k,v in strata.items()},
         call_positives=sum(r['call'] for r in opportunities),direct_positives=sum(r['direct'] for r in opportunities),
         oracle=dict(question_correct=sum(r['d_correct'] or r['t_correct'] for r in opportunities),question_n=1280,
             pair_correct=sum(all(v) for v in pairs.values()),pair_n=640,deployable=False),
@@ -143,6 +148,10 @@ def teacher_report(teacher):
             pairs=pair_transition(gold,details['C0_FORCED_ANSWER'],details['FIXED'])),
         matched=matching,evidence_verified=False)
     result['old_positive_cross']=dict(Counter((str(r['old']['old_call_target'])+' -> '+str(r['call'])) for r in opportunities))
+    result['side_distribution']=dict(
+        call_positive_by_gold={side:sum(v['call_positive'] for k,v in strata.items() if k.split('/')[1]==side) for side in ('left','right')},
+        available_harm_by_gold={side:sum(v['direct_positive'] for k,v in strata.items() if k.split('/')[1]==side and k.endswith('/ok')) for side in ('left','right')},
+        predicted={mode:dict(Counter(strict(r['turns'][-1]['raw']['text'])['semantic_answer'] for r in cells[mode].values() if strict(r['turns'][-1]['raw']['text']) and strict(r['turns'][-1]['raw']['text'])['action']=='answer')) for mode in p['teacher_modes']})
     result['old_162']=dict(total=sum(r['old']['old_call_target'] for r in opportunities),
         format_failure=sum(r['old']['old_call_target'] and r['old']['category']=='direct_format_failure_fixed_correct' for r in opportunities),
         retained=sum(r['old']['old_call_target'] and r['call'] for r in opportunities),
@@ -158,9 +167,14 @@ def teacher_report(teacher):
         '|---|---|---|---|---|---|---|']
     for name,m in stats.items():
         lines.append(f"|{name}|{m['correct']}|{m['pair_correct']}|{m['frames']['body']}|{m['frames']['screen']}|{m['body_recall']['left']}|{m['body_recall']['right']}|")
+    lines += ['','|题型/标签/工具状态|题数|D正确|T正确|严格调用正例|D对T错|',
+        '|---|---|---|---|---|---|']
+    for key,m in sorted(strata.items()):
+        lines.append(f"|{key}|{m['n']}|{m['d_correct']}|{m['t_correct']}|{m['call_positive']}|{m['direct_positive']}|")
     lines += ['',f"严格纠错调用正例：{result['call_positives']}；直接回答正例：{result['direct_positives']}。",
         f"互斥五类：{result['categories']}；完整正确性交叉：{result['correctness_cross']}。",
         f"格式/unknown：{result['formats']}。",
+        f"左右分布：{result['side_distribution']}。工具后消息、回答接口与实际观察的作用尚未分离，左右偏移不能直接归因于几何定位质量；unavailable分层保留在上表。",
         f"旧162正例变化：{result['old_162']}。旧格式失败65条是缺乏合法内容错误证据的调用监督，不表示这些题都没有工具收益。",
         f"事后gold路径oracle上界：{result['oracle']}，不是可部署Agent成绩。",
         '所有题都进入分母；无正例则停止训练，否则按冻结两组方案继续，不设额外收益门槛。']
@@ -274,6 +288,7 @@ def report(args):
         '用途：报告冻结单种子开发实验；结合raw、整数复算和逐题页面阅读。历史开发暴露与evidence_verified=false不变。','',
         f"公平接口下严格工具纠错正例 {audit['call_positives']}/1280；可用性分层 {audit['categories']}。",
         f"格式/unknown：{audit['formats']}。事后gold路径oracle为 {audit['oracle']}，不可部署，不进入模型。",
+        f"教师左右分布：{audit['side_distribution']}；成功观察、失败消息与工具后回答接口的贡献未分离，不把左右偏移直接归因于定位器。",
         '旧162调用正例中65由直答格式失败造成，不能作为真实工具内容纠错；逐题变化见teacher_audit/old_new_cross.json。','',
         '|划分|模型/模式|正确/题|两题均正确/对|调用|格式失败|','|---|---|---|---|---|---|']
     for split,values in results.items():
@@ -307,7 +322,7 @@ def page(out,gold,cells):
         images=[('原图',r['image'])]
         if tool['status']=='ok':images.append(('实际V3观察（仅工具路径使用）',tool['view_path']))
         pics=''.join('<figure><figcaption>'+label+'</figcaption><img loading="lazy" src="'+quote(os.path.relpath(path,out))+'"></figure>' for label,path in images)
-        values={key:dict(action=index[q]['action'],answer=index[q]['semantic_answer'],correct=index[q]['semantic_answer']==truth,
+        values={key:dict(action=index[q]['action'],control=index[q].get('control','historical_dynamic'),answer=index[q]['semantic_answer'],correct=index[q]['semantic_answer']==truth,
             requested=index[q]['tool_requests'],tool_status=index[q]['tool']['status'] if index[q]['tool'] else 'not_called',
             raw=[t['raw']['text'] for t in index[q]['turns']]) for key,index in cells.items()}
         flags={}
@@ -330,6 +345,6 @@ def teacher_page(out,gold,cells):
         images=[('原图',item['image'])]
         if t['tool']['status']=='ok':images.append(('实际V3观察',t['tool']['view_path']))
         pics=''.join('<figure><figcaption>'+title+'</figcaption><img loading="lazy" src="'+quote(os.path.relpath(path,out))+'"></figure>' for title,path in images)
-        raw={k:dict(action=v['action'],answer=v['semantic_answer'],raw=v['turns'][-1]['raw']['text']) for k,v in [('D',d),('T',t)]}
+        raw={k:dict(action=v['action'],control=v['control'],tool_requests=v['tool_requests'],answer=v['semantic_answer'],raw=v['turns'][-1]['raw']['text']) for k,v in [('D',d),('T',t)]}
         cards.append('<article data-change="'+change+'"><h3>'+html.escape(q)+'</h3><p>'+html.escape(item['question'])+' 标签 '+truth+' 工具 '+t['tool']['status']+'</p>'+pics+'<pre>'+html.escape(json.dumps(raw,ensure_ascii=False))+'</pre></article>')
     (out/'review.html').write_text('<!doctype html><html lang="zh"><meta charset="utf-8"><title>公平教师逐题核验</title><style>img{max-width:420px;max-height:300px}figure{display:inline-block}pre{white-space:pre-wrap}article{border-top:1px solid #aaa}</style><h1>公平教师1280题核验</h1><p>evidence_verified=false；oracle不进入输入。</p><select id="change"><option value="all">全部</option><option value="improve">工具纠错</option><option value="harm">工具致错</option><option value="same">不变</option></select>'+''.join(cards)+'<script>document.getElementById("change").onchange=function(){document.querySelectorAll("article").forEach(x=>x.hidden=this.value!=="all"&&x.dataset.change!==this.value)}</script></html>')
