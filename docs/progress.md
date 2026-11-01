@@ -1,7 +1,19 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-10-31。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-11-01。
 
+
+
+## 2026-11-01 工具后左右偏移诊断：计算与验收完成，Git交付后停止
+
+- 已完成tool_response_bias_v1：四层各16源图/128题、样本外4题smoke、五条件640条记录（540次实际生成）、独立输入/评分/区间核验、中文报告、逐题页面。结论 **C：不能宣称修复**，中性提示右侧致错21→2，但旧14题左侧纠错保留0；body左召回24/32→8/32、右12/32→32/32。中性V3比原图副本多对4题（叠图解释仅限ok），整体96/128仍未超过D97/128。[中文报告](tool_response_bias_v1_report.md)。不训练、不RL，交付后停止。
+- 同主机pengxingchen-91、原CIFS，checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支research/visual-agent-rl-v1-20261024，基点be57585。原reward_pilot finalize_console.log与git_handoff.json两项dirty保留、不提交；原冻结runner/工具/协议/raw未修改。
+- 正式run `artifacts/runs/20261101T070045Z_pengxingchen-91_tool_response_bias_v1_formal`，07:00:45 UTC启动/07:09:31 UTC完整结束640/640，raw SHA d080895e57ff7c112771943c08b78d946b1b58db5dbe50223e6172e440004863。smoke `artifacts/runs/20261101T070300Z_pengxingchen-91_tool_response_bias_v1_smoke`实际06:59启动、06:59:56结束（目录误写07:03已如实保留）。tmux真实命令、配置和终态保留。
+- 推理PID2558972、smoke2558081、CPU收尾2560619全部成功结束且进程已消失；各CPU子阶段exit0，analysis_status=cpu_analysis_complete。无本任务计算/GPU等待器/临时HTTP服务；nvidia-smi compute列表为空，GPU已释放。推理GPU UUID72f3be6a-e5c2-ba94-bfd8-48a7658e21f2。不再次启动这些流程。
+- 实际Python `/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python`，PYTHONPATH=src导入本checkout，无下载/升级。V640 adapter SHA876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3，加载LoRA hash核验通过。推理基点be57585不含新入口，实际源码以run/source_snapshot及config.provenance逐文件SHA为准，当前入口与snapshot一致；报告模块源码另列delivery_audit，交付提交与推理源码分开记录。
+- 验收：277项完整unittest通过（23.164秒）；640条processor input_ids逐项重建、952次逻辑图像输入与T/O视觉token匹配passed；75分层整数/60项bootstrap区间/128迁移独立复算passed；Chromium128卡片/640原文面板/181独立图片解码passed、零页面错误。证据入口artifacts/tool_response_bias_v1/results/delivery_audit.json。evidence_verified=false和训练集开发暴露限制保留。
+- 紧凑raw/config/status/input_audit与NAS原件逐字SHA一致，随Git；完整run/snapshot、权重、原图/实际V3及环境留NAS。resource_index.json和compact_manifest.json列身份与存储。controls PNG由重建脚本和bindings确定性生成，不随Git。最终动作仅提交本轮文件、推送任务分支、核验远端；不合并main、不force。最终远端SHA在交付消息报告。
+- 下一步仅建议离线核查丢失左侧纠错及中性V3额外纠错的目标/几何；**不自动执行，等待用户检查**。
 
 ## 2026-10-31 公平教师与 Agent-v2：计算与最终验收完成，交付后停止
 

@@ -1,0 +1,83 @@
+{
+  "version": "tool_response_bias_v1",
+  "seed": 20260920,
+  "conditions": [
+    "D",
+    "T-old",
+    "T-neutral",
+    "O-old",
+    "O-neutral"
+  ],
+  "neutral": "工具调用已结束，不得再次调用。结合原图与实际返回回答当前问题。只返回一个JSON对象，包含action和semantic_answer两个字段。action必须为answer；semantic_answer只能为left、right或unknown。不得解释或使用代码围栏。",
+  "old": "工具调用已结束，不得再次调用。结合原图与实际返回回答当前问题，只返回{\"action\":\"answer\",\"semantic_answer\":\"left\"}，答案可为left、right或unknown。",
+  "stratum_order": [
+    "upper/left",
+    "upper/right",
+    "lower/left",
+    "lower/right"
+  ],
+  "selection_method": "Python random.Random(20260920), sorted source_group pools, sample min(16,n) per stratum; shortage sample sorted remaining union",
+  "pools": {
+    "upper/left": 155,
+    "upper/right": 165,
+    "lower/left": 151,
+    "lower/right": 169
+  },
+  "questions": 128,
+  "sources": 64,
+  "smoke_questions": 4,
+  "files": {
+    "selection.jsonl": "2944ad24b7d64ed9f40c6d01aac42cb90a5b97d6844be7c15ecbe8b3115f86a8",
+    "smoke.jsonl": "84266ee7a1e5ac9d4bd8408b5a8ba1d0c3b5bb990464684f6c7ce5202b793ac9",
+    "labels.jsonl": "c362756d57e142f649ccdd9df816cbfd44decbb30eac714b9c7bb1d1ede5922d",
+    "bindings.jsonl": "16b08a653dbd732fb3f91b90fb44a26870b04a37d0b18bc0b8310ec4f793d314"
+  },
+  "parent_protocol_sha256": "ff54e9b31506b725b5a9bbccba8a794e855722e6416a97111b5b1d81be79a60f",
+  "adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+    "sha256": {
+      "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+      "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+    }
+  },
+  "generation": {
+    "do_sample": false,
+    "max_pixels": 262144,
+    "max_new_tokens": 256,
+    "max_context_tokens": 8192
+  },
+  "reuse": "no historical model answers; unavailable O reuses corresponding T actual generation",
+  "bootstrap": {
+    "unit": "source_group",
+    "replicates": 2000,
+    "seed": 20260920
+  },
+  "comparisons": [
+    [
+      "T-neutral",
+      "T-old"
+    ],
+    [
+      "O-neutral",
+      "O-old"
+    ],
+    [
+      "T-old",
+      "O-old"
+    ],
+    [
+      "T-neutral",
+      "O-neutral"
+    ]
+  ],
+  "limitations": [
+    "whole final instruction replacement",
+    "first-turn template unchanged",
+    "train development stratified sample; no generalization claim",
+    "ok is not localization correctness",
+    "cache times not online end-to-end"
+  ],
+  "host": "pengxingchen-91",
+  "source_commit": "be57585f7ec2347e5fdaf4aabc0b4e2f36cd9e40",
+  "evidence_verified": false
+}

@@ -1,0 +1,47 @@
+{
+  "host": "pengxingchen-91",
+  "pid": 2560619,
+  "observed_pid": 2558972,
+  "observed_start_ticks": "846781277",
+  "run": "artifacts/runs/20261101T070045Z_pengxingchen-91_tool_response_bias_v1_formal",
+  "status": "cpu_analysis_complete",
+  "stages": [
+    {
+      "name": "input_audit",
+      "command": [
+        "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+        "scripts/audit_tool_response_bias_inputs.py",
+        "artifacts/runs/20261101T070045Z_pengxingchen-91_tool_response_bias_v1_formal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "report",
+      "command": [
+        "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+        "-m",
+        "mirrorframe.tool_response_bias_report",
+        "artifacts/runs/20261101T070045Z_pengxingchen-91_tool_response_bias_v1_formal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "independent_scores",
+      "command": [
+        "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+        "scripts/audit_tool_response_bias_scores.py",
+        "artifacts/runs/20261101T070045Z_pengxingchen-91_tool_response_bias_v1_formal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "browser",
+      "command": [
+        "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+        "scripts/check_tool_response_bias_page.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "finished_utc": "2026-11-01T07:10:04Z"
+}

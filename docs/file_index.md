@@ -530,3 +530,26 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |`artifacts/runs/*pipeline*`、`*logprob*`|generated/NAS；本轮实际smoke/失败/探针/后续正式运行的原始输出、源码快照、真实图像与权重；以各identity/config/status为准，普通Git不保存完整run。|
 |`src/mirrorframe/pipeline_accept.py`|active验收库；accept --smoke冻结实际32轨迹证据，正式启动后禁止重写freeze；accept读取完整训练/预算/报告与独立审计、浏览器、测试、进程记录，缺依赖返回not_complete，成功写acceptance。|
 |`scripts/probe_pipeline_padding.py`|active有限数值探针；固定train接口raw→相同右pad宽度/逐位置BF16输出头的逐prefix与整段概率/梯度、CPU副本单步更新比较，模型权重不变；候选未通过梯度/更新阈值，已拒绝；原始输出见artifacts/visual_agent_rl_v1/padding_probe/。|
+
+
+### 工具后左右偏移诊断（tool_response_bias_v1，已完成）
+
+- `src/mirrorframe/tool_response_bias_v1.py`：active，`python -m mirrorframe.tool_response_bias_v1 prepare|run`；输入既有V640协议、train公共输入、离线标签和真实工具缓存，输出冻结样本、人工控制图及五条件精确raw，不训练。
+- `tests/test_tool_response_bias_v1.py`：active，unittest discovery；合成输入验证五条件差异、unavailable无新增图、控制图不篡改tool和标签隔离。
+- `artifacts/tool_response_bias_v1/`：generated，入口prepare生成protocol/selection/smoke/labels/bindings与controls；execution保留tmux运行日志。控制图是输入消融，不是真实工具产物。完整run保留NAS，紧凑raw、报告与验收证据随Git。
+
+- `src/mirrorframe/tool_response_bias_report.py`：active，模块CLI接受完整RUN；离线标签与五条件raw生成总体/全部分层指标、四比较source bootstrap、逐题迁移及静态页面。
+- `scripts/audit_tool_response_bias_inputs.py`：active，接受RUN；CPU重建真实processor输入/视觉token，核验历史/图像SHA/复用/输出解码，写RUN/input_audit.json。
+- `scripts/audit_tool_response_bias_scores.py`：active，接受RUN；独立严格JSON解析复算整数分母和迁移，与results交叉核对，写independent_scores.json。
+
+- `scripts/check_tool_response_bias_page.py`：active，沿用既有Playwright/本地HTTP核查方式，验证128卡片/640原文面板/全部真实图片，生成浏览器证据与截图，关闭临时服务。
+- `scripts/rebuild_tool_response_bias_controls.py`：active，读取冻结bindings与原图，按原RGB/LANCZOS尺寸规则重建缺失控制图并核对SHA，已有文件只核验。PNG仅NAS，bindings随Git。
+
+- `scripts/finish_tool_response_bias_analysis.py`：active，核实formal_launch指定的同主机实时PID/start_ticks，仅观察该进程终态后顺序启动CPU输入审计/报告/独立复算/浏览器核查；无推理重试、GPU等待、训练或Git动作。execution/analysis_status.json保留各命令与终态。
+
+- `artifacts/tool_response_bias_v1/user_request.txt`：active，本轮用户原始要求，只作范围与交付核对；输入为用户附件，不进入模型。`.gitignore`新增本轮controls生成目录，SHA与重建命令由bindings/资源索引保存。
+
+- `docs/tool_response_bias_v1_report.md`：active，中文诊断报告；输入冻结样本与真实raw，给出C结论、四比较/区间、迁移、成本、限制和唯一建议，不授权后续实验。
+- `artifacts/tool_response_bias_v1/completed/`：generated/tracked，正式与smoke紧凑原样raw/config/status/input_audit；compact_manifest绑定NAS来源与SHA。
+- `artifacts/tool_response_bias_v1/results/`：generated/tracked，metrics/transitions、独立分数区间复算、128题静态页/截图、浏览器与交付审计，由report/audit/check脚本生成。
+- `artifacts/tool_response_bias_v1/resource_index.json`、`compact_manifest.json`：generated/tracked，Git/NAS/可下载/可重建分类、推理snapshot与模型身份、紧凑副本来源/SHA。
