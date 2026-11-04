@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/run_relational_tool_probe.py", line 50, in <module>
+    if __name__=='__main__':sys.exit(main())
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/run_relational_tool_probe.py", line 20, in main
+    available_gpu()  # Fail before creating a run if all GPUs are occupied.
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/pipeline_v1.py", line 36, in available_gpu
+    raise RuntimeError('no free GPU; no waiter started')
+RuntimeError: no free GPU; no waiter started

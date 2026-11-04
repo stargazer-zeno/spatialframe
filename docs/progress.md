@@ -4,13 +4,15 @@
 
 
 
-## 2026-11-05 关系定位工具probe：数据已冻结，准备真实smoke
+## 2026-11-05 关系定位工具probe：代码/数据冻结并验收，实际启动缺空闲GPU
 
 - 持续目标为继续修正并达到可以进入RL，用户允许适当放宽限度；目标active，尚未达到。前轮属于已完成的有效负结果，本轮不修改它。当前方案和探索门槛见[新协议](relational_tool_probe_v1_protocol.md)。
 - 同主机pengxingchen-91、原CIFS与任务checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支research/visual-agent-rl-v1-20261024；基点816ba617e17e59fb08e4ca903d0fcfc5b9aa080b，fetch后0/0。前轮交付已停止且无任务进程；原reward两项dirty和上轮未跟踪controls原样保留。
 - 新版本relational_tool_probe_v1：基础Qwen3.5-4B在关闭V640 adapter后按中文完整指称预测人物/目标框，严格失败返回不可用；随后恢复V640做OLD_D/D/O/V3/BOX/CROP六条件。无下载/安装/训练/人工框替换；工具不输出左右答案。基础工具额外推理成本必须单列。
 - 已冻结32题pilot、128题新来源train validation和8题独立smoke；正式960条、smoke48条。协议SHA42ed86d4ede207e0090a67452e8619a240c4d9ea72aa22d53d93cc3cc405cc4c。新工具核心源码已绑定协议，不再修改；测试/审计/交付脚本另列Git身份。10项针对测试与294项完整unittest通过（含真实PEFT关闭/恢复和候选门槛拒绝测试），详见tests_full.log。
-- 初次GPU检查四卡被其他任务占用，完成CPU开发后再次检查四卡已空闲；未停止他人进程、未留下等待器。尚未启动推理，实际启动前仍检查GPU。下一步完整测试、提交源码freeze，然后同一tmux controller执行smoke→formal，完成CPU输入/像素/评分审计。若smoke不可用不自动重试；若无卡只记录依赖，不记作实验完成。
+- CPU准备阶段曾观察到四卡空闲，但实际启动时四卡均被其他计算占用，preflight在加载模型/创建run前失败；20秒短复核仍无空闲卡。driver列PID3225951但本机ps无法解析，不能据此判断占用已停止。无本任务计算/GPU等待器，无smoke/正式结果，未停止他人进程。具体GPU快照与日志在preflight.json/controller_console.log。
+- 源码freeze b39cf666e49877f350589d072f4a5d71743a0d6f已推送并核实远端SHA；294项完整unittest通过（21.170秒），冻结输入/核心源SHA复核通过。当前交付是准备就绪和真实资源缺口，不是实验成功或RL就绪。目标active，首次资源阻碍不标blocked。
+- 下一步：检查同主机/checkout无其他写者及一张实际空闲GPU，保留当前controller_console.log作为preflight证据，使用新日志启动scripts/run_relational_tool_probe.py于tmux。该controller创建新UTC+host run，smoke8题/48条至少一个可用自动定位后正式160题/960条；无需重新prepare，不改冻结核心、不重做旧实验。随后执行audit_relational_tool_probe.py --run RUN并完成视觉/页面审查和结果交付。后续匹配动作学习及RL进入检查仍待真实工具机会，不能跳过或把本轮CPU测试当作替代。
 
 ## 2026-11-04 工具接口修复候选：计算与验收完成，本阶段停止
 

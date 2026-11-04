@@ -1,0 +1,47 @@
+{
+  "status": "ready_to_run_resource_unavailable",
+  "utc": "2026-11-04T16:28:26.124222+00:00",
+  "host": "pengxingchen-91",
+  "branch": "research/visual-agent-rl-v1-20261024",
+  "source_commit": "b39cf666e49877f350589d072f4a5d71743a0d6f",
+  "protocol_sha256": "42ed86d4ede207e0090a67452e8619a240c4d9ea72aa22d53d93cc3cc405cc4c",
+  "test_count": 294,
+  "test_seconds": 21.17,
+  "test_log_sha256": "54781c87e1106acd322bfccd2c3a080e73a952b00d1e1bb68a4a2afe485acdbd",
+  "gpu_snapshot": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 8982, 13\nGPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 9896, 16\nGPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 9544, 18\nGPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 8828, 14\n",
+  "driver_compute_snapshot": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 3225951, 8974\nGPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 3225951, 9888\nGPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 3225951, 9536\nGPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 3225951, 8820\n",
+  "resource_reason": "All GPUs occupied at actual launch and short recheck. Driver lists PID3225951; local ps cannot resolve that PID, not evidence it stopped. No process touched.",
+  "explicit_sleep_seconds": 20,
+  "resource_blocker_goal_turn": 1,
+  "controller_log_sha256": "0dd54c45ebd466ca42ae64bfc87b517b921ad849c91cd47c737753d8f4fbf404",
+  "run_created": false,
+  "model_loaded": false,
+  "smoke_executed": false,
+  "formal_executed": false,
+  "new_training": false,
+  "new_RL": false,
+  "task_processes": [],
+  "GPU_waiters": [],
+  "other_changes_preserved": [
+    "artifacts/reward_pilot_v1/finalize_console.log",
+    "artifacts/reward_pilot_v1/git_handoff.json",
+    "artifacts/tool_interface_repair_v1/controls/"
+  ],
+  "source_sha256": {
+    "src/mirrorframe/relational_grounding.py": "1608f613c4c50607e97d103ba2d8100f0888663b99c5c97b6a1d802aa8d9576e",
+    "src/mirrorframe/relational_tool_probe.py": "afcd231552a902a3e16c1d9eb0ac6f26228b097193db199660e04fcaaf591238",
+    "scripts/run_relational_tool_probe.py": "a430c447f65617dc360ccfec5e53360acd5899c190c4a4e852d96a9666b2c6f5",
+    "scripts/audit_relational_tool_probe.py": "7a6a6174a6194c944ffee012cbfdff31cca758455476d05b940d8ce4e13e2664",
+    "tests/test_relational_grounding.py": "09ee80c7d5afca8222ffeb8b5da07919264cf2f21c954da41176ce5c0e4376d7"
+  },
+  "next_command": "PYTHONPATH=src /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python scripts/run_relational_tool_probe.py inside tmux, only after fresh single-free-GPU check; preserve controller_console.log as preflight evidence and use a new launch log",
+  "remaining": [
+    "real smoke with usable geometry",
+    "960 formal records",
+    "independent processor/geometry/pixel/score audit",
+    "visual/browser review and actual interpretation",
+    "matched action-learning/RL-entry validation in later stage"
+  ],
+  "goal_status": "active",
+  "evidence_verified": false
+}
