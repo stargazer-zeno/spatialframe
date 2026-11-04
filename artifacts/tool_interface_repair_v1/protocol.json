@@ -1,0 +1,102 @@
+{
+  "version": "tool_interface_repair_v1",
+  "seed": 20261104,
+  "conditions": [
+    "OLD_D",
+    "OLD_T",
+    "CLEAN_D",
+    "CLEAN_T",
+    "CLEAN_O",
+    "GROUND_D",
+    "GROUND_T",
+    "GROUND_O"
+  ],
+  "prompts": {
+    "clean": "按当前问题判断身体自身左右或画面左右。可以直接回答，或请求一次自动视觉辅助。辅助图中橙框为自动预测目标，蓝框为自动预测人物，绿点为匿名关节点，不编码身体左右。自动观察可能错误或不可用。只返回一个JSON对象，不要解释或代码围栏。action只能为answer或locate；回答时semantic_answer只能为left、right或unknown。\n",
+    "ground": "判断时先根据问题定位所指人物和部位。画面左右比较目标中心与问题指定的人物中点的水平位置；身体左右依据该人物自身朝向和肢体连接关系判断，不能把画面位置直接当作身体侧别。如果辅助框指向其他人物或其他部位，不要据该框决定答案，应回到原图判断。\n",
+    "final": "工具调用已结束，不得再次调用。结合原图、当前问题和实际返回回答。只输出answer动作的JSON对象，semantic_answer只能为left、right或unknown。"
+  },
+  "adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+    "sha256": {
+      "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+      "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+    }
+  },
+  "files": {
+    "selection.jsonl": "abd8488aa1f1370890f0efcedc99807c0faae411c04b479a5589802b8f9e7220",
+    "smoke.jsonl": "24262323214935164d282061b46ed2244794c4158915114246c3eeb063b838c2",
+    "labels.jsonl": "26552b332dec5fd2d9eb2977319f71615b3f51f6fc024ae2bed6afc93c71c840",
+    "bindings.jsonl": "4238191c1fbbd3b6ac36b5e9b0db420af0dfd0c3ad75b9d9283d03209127bfb2"
+  },
+  "source_sha256": "96833f8aa39c274c2583df62a9968bec2b3b7dd3d6004249302f859c6a111b02",
+  "parent_protocol_sha256": "e3a6b641bdc12240ab029ad9e4a50cceea340952ac260edbb54eac39c155ab44",
+  "counts": {
+    "pilot_questions": 128,
+    "validation_questions": 128,
+    "smoke_questions": 4
+  },
+  "validation_pools": {
+    "upper/left": 139,
+    "upper/right": 149,
+    "lower/left": 134,
+    "lower/right": 152
+  },
+  "generation": {
+    "do_sample": false,
+    "max_pixels": 262144,
+    "max_new_tokens": 256,
+    "max_context_tokens": 8192
+  },
+  "comparisons": [
+    [
+      "CLEAN_T",
+      "CLEAN_D"
+    ],
+    [
+      "CLEAN_T",
+      "CLEAN_O"
+    ],
+    [
+      "GROUND_T",
+      "GROUND_D"
+    ],
+    [
+      "GROUND_T",
+      "GROUND_O"
+    ],
+    [
+      "CLEAN_D",
+      "OLD_D"
+    ],
+    [
+      "GROUND_D",
+      "OLD_D"
+    ],
+    [
+      "CLEAN_T",
+      "OLD_T"
+    ],
+    [
+      "GROUND_T",
+      "OLD_T"
+    ]
+  ],
+  "gate": "candidate, not Agent benefit: validation T pair_accuracy > own D and OLD_D, T correct > own D and OLD_D; tool-ok T correct > O; neither body-side recall below own D; report both candidates and all intervals. If none pass, no teacher/SFT/RL expansion.",
+  "selection_rule": "if both pass, highest validation pair gain over own D, then single gain, then CLEAN; no further prompt search",
+  "bootstrap": {
+    "unit": "source_group",
+    "replicates": 2000,
+    "seed": 20260920
+  },
+  "constraints": [
+    "train only; no calibration/dev predictions",
+    "single V640 checkpoint",
+    "two fixed candidate bundles; no prompt tuning after run",
+    "old pilot exposed; validation unseen by this diagnostic but prior teacher training-pool exposure retained",
+    "manual audit is assistant review only, no corrected geometry/gold input",
+    "unavailable O exact T reuse, no invented tool observations"
+  ],
+  "status": "frozen",
+  "evidence_verified": false
+}
