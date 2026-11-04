@@ -1,0 +1,70 @@
+{
+  "status": "complete",
+  "utc": "2026-11-04T15:43:56.476911+00:00",
+  "host": "pengxingchen-91",
+  "branch": "research/visual-agent-rl-v1-20261024",
+  "inference_source_commit": "54ddd8dba40da728bf03491e0f5f0ef9c1796b9b",
+  "protocol_sha256": "41b05b936747061e3db86dffc027d39d5283e6137f872f2763ffc63456602f4f",
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261104T151825Z_pengxingchen-91_tool_interface_repair_v1",
+  "compute": [
+    {
+      "stage": "smoke",
+      "pid": 2615505,
+      "exit_code": 0,
+      "seconds": 69.76677395775914
+    },
+    {
+      "stage": "formal",
+      "pid": 2615782,
+      "exit_code": 0,
+      "seconds": 1251.276679156348
+    }
+  ],
+  "audit_pid": 2616891,
+  "active_task_python_processes": [],
+  "task_tmux_sessions": [],
+  "task_GPU_waiters": [],
+  "temporary_HTTP_stopped": true,
+  "compute_GPU_UUID": "GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898",
+  "gpu_compute_snapshot": "",
+  "tests": {
+    "passed": 284,
+    "seconds": 28.483,
+    "reused_after_no_further_code_or_input_change": true
+  },
+  "source_files": {
+    "scripts/audit_tool_interface_repair.py": "023371466f192033c34e68f1e82e668767157ed34e44b667857e58bb3cebd79f",
+    "scripts/check_tool_interface_repair_page.py": "dc9878b1ccf578d1e3712fce6d27ec29ac94483550b6feaf555d14d5002f25f7",
+    "scripts/rebuild_tool_interface_repair_controls.py": "c8c1b77145cc174ec200a0f99deab5279bb26d459173b34491814033252ee436",
+    "tests/test_tool_interface_repair.py": "5250f51a139cacf63b1f4c89d7b5895a454b822a69b0d710d81ae9447223442e",
+    "docs/tool_interface_repair_v1_report.md": "4799b35c4e90616815eecacec3d463d9498a9c58f6dfb6c11589a75908abe34f"
+  },
+  "artifacts": {
+    "results/audit.json": "6e20a2960be535fbebcb253b5b6d8a358bd6634eb4798410390c056fa3670947",
+    "results/metrics.json": "dad3a9bd94da2dbc69a3b9280199e3d1c7829fdb915f1c4e302d18dfabd4f0e7",
+    "results/browser_verification.json": "96431bc7f28755590dfae09a2b929a5763c16ac1199d7e43743a5f0384fa1d87",
+    "results/report.md": "ef41964d3a7999c36a51fe461f377876de0957e0fea12102af23b9dc2c58c435",
+    "results/review.html": "d2e13bf1641a74359126ef0de3a93cb7315d516f5aa1b123581477a183d30bf3",
+    "results/review.png": "b5dc880844333eba4a879cb0799b55b55e010879c6a695ab2054ac0829365d66",
+    "tests_full.log": "0db820efb0c618c0dacf897cc8379256d099dc84fc3c11550c4ab2f19bf9ea75",
+    "compact_manifest.json": "657b03ab20194915a92a3341dc203a891ddb341674209531cda80242f23ac9a7",
+    "resource_index.json": "d5f3e655ff1ed4e510bf3ea162b7b54db68b5830b04d76c4c0629674354a8e5d",
+    "review/manifest.json": "21a899551bffe1f27d6fc326b93562a93d12cd549b04552c47b71389831d8d28",
+    "review/query_traces.json": "c614ef3f9655d5268307ea59e30892c969303cecf29c367a9ff12fa4971e6f72",
+    "launch.json": "c13c370bf591fa79c1545294a438f45d2691f871f5c4587b4c1f77dfbd1acbd7"
+  },
+  "compact_copies_verified": true,
+  "frozen_inputs_verified": true,
+  "review_manifest_verified": true,
+  "manual_screenshot_inspection": true,
+  "selected_candidate": null,
+  "new_SFT": false,
+  "new_RL": false,
+  "evidence_verified": false,
+  "unrelated_dirty_preserved": [
+    "artifacts/reward_pilot_v1/finalize_console.log",
+    "artifacts/reward_pilot_v1/git_handoff.json"
+  ],
+  "next_action": "建议版本化修复V3主体/目标关系与候选选择，冻结匹配D/T/O验证；尚未执行。本阶段停止。",
+  "git_handoff": "commit/push/remote SHA verification reported in delivery; inference source distinct from delivery commit"
+}

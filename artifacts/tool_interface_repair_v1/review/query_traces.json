@@ -1,0 +1,954 @@
+{
+  "purpose": "Read-only extraction of original cached query traces for the already-selected 18 review cases; no new backend calls, no gold/geometry edits, not a causal estimate.",
+  "generator": "For each review/cases.json tool.exact_key resolve visual_agent_rl_v1/replay_manifest.json; verify execution_sha256; extract tool.query_trace, queries and calls[*].query.",
+  "cases": [
+    {
+      "question_id": "mq_97aed141aaa3f414c7d9_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/559b7877e615ae31eaaaab3900b3ebc8e4041f19b671d821225a8f0ed97e663e.json",
+      "source_sha256": "5837dd6552208e0bcdba9ba8436a0a3c8af25aa8e2227338b70c096d93cd36a5",
+      "status": "ok",
+      "queries": {
+        "owner_text": "画面中戴派对帽穿深色球衣的人",
+        "target_text": "支撑下巴的手",
+        "owner_query": "person wearing dark jersey.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:画面中戴派对帽",
+          "unsupported_target_relation",
+          "unsupported_target_modifier:支撑下巴"
+        ],
+        "original": {
+          "owner_text": "画面中戴派对帽穿深色球衣",
+          "target_text": "人的支撑下巴的手",
+          "owner_query": "person.",
+          "target_query": "hand.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "queries": {
+          "owner_text": "画面中戴派对帽穿深色球衣的人",
+          "target_text": "支撑下巴的手",
+          "owner_query": "person wearing dark jersey.",
+          "target_query": "hand.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "draft": {
+          "owner_text": "画面中戴派对帽穿深色球衣的人",
+          "target_text": "支撑下巴的手",
+          "owner_query": "person wearing dark jersey.",
+          "target_query": "hand.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "person wearing dark jersey."
+        },
+        {
+          "tool": "locate_target",
+          "query": "hand."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_844c7b65a842178cadf9_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/6b16d762ff49571660ecdce85c6a437f88bd4801931f474ca2eb41f9fc5f3969.json",
+      "source_sha256": "2382b66b590fd4a043dbd7b4dd860b8a00df47d6eb8dc83621cc05b9209dcf04",
+      "status": "ok",
+      "queries": {
+        "owner_text": "左侧黄绿衣男子",
+        "target_text": "握飞盘的手",
+        "owner_query": "man wearing green shirt on the left.",
+        "target_query": "hand holding frisbee.",
+        "direction": "left",
+        "anchor_family": "shoulder"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:黄"
+        ],
+        "original": {
+          "owner_text": "左侧黄绿衣男子",
+          "target_text": "握飞盘的手",
+          "owner_query": "man on the left.",
+          "target_query": "hand holding a frisbee.",
+          "direction": "left",
+          "anchor_family": "shoulder"
+        },
+        "queries": {
+          "owner_text": "左侧黄绿衣男子",
+          "target_text": "握飞盘的手",
+          "owner_query": "man wearing green shirt on the left.",
+          "target_query": "hand holding frisbee.",
+          "direction": "left",
+          "anchor_family": "shoulder"
+        },
+        "draft": {
+          "owner_text": "左侧黄绿衣男子",
+          "target_text": "握飞盘的手",
+          "owner_query": "man wearing green shirt on the left.",
+          "target_query": "hand holding frisbee.",
+          "direction": "left",
+          "anchor_family": "shoulder"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "man wearing green shirt on the left."
+        },
+        {
+          "tool": "locate_target",
+          "query": "hand holding frisbee."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_4f2649dd131c89055391_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/5ee104fd12321a0f71b17aa4d8bf1cfd3de90d9c0397d6daaa603fff1af7d503.json",
+      "source_sha256": "d85b88f7a965fbb2737532244457f7b27fb4bacbb4538a2336c39d46bfd24057",
+      "status": "unavailable",
+      "queries": {
+        "owner_text": "背对镜头的6号白色棒球服运动员",
+        "target_text": "举到肩边并握球棒的手",
+        "owner_query": "athlete.",
+        "target_query": "hand holding baseball bat.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_jersey_identity",
+          "unsupported_owner_modifier:背对镜头6号白色棒球服",
+          "unsupported_target_modifier:举到肩边"
+        ],
+        "original": {
+          "owner_text": "背对镜头的6号白色棒球服运动员",
+          "target_text": "举到肩边并握球棒的手",
+          "owner_query": "person.",
+          "target_query": "hand holding a baseball bat.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "queries": {
+          "owner_text": "背对镜头的6号白色棒球服运动员",
+          "target_text": "举到肩边并握球棒的手",
+          "owner_query": "athlete.",
+          "target_query": "hand holding baseball bat.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "draft": {
+          "owner_text": "背对镜头的6号白色棒球服运动员",
+          "target_text": "举到肩边并握球棒的手",
+          "owner_query": "athlete.",
+          "target_query": "hand holding baseball bat.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "athlete."
+        },
+        {
+          "tool": "locate_target",
+          "query": "hand holding baseball bat."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_3126ede2db6886ed2214_screen",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/e0682b41157c7b5b2dcb2fb4e0c30857a836dbdf123ea9ca32af9be0309ce74d.json",
+      "source_sha256": "93be724cb4acefde6f6d96c446f67067064869b2083526560b9ab7864ae5a8f9",
+      "status": "ok",
+      "queries": {
+        "owner_text": "前景深色网球服运动员",
+        "target_text": "握球拍的手",
+        "owner_query": "athlete in the foreground.",
+        "target_query": "hand holding racket.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:深色网球服"
+        ],
+        "original": {
+          "owner_text": "前景深色网球服运动员",
+          "target_text": "握球拍的手",
+          "owner_query": "person in the foreground.",
+          "target_query": "hand holding a ball.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "queries": {
+          "owner_text": "前景深色网球服运动员",
+          "target_text": "握球拍的手",
+          "owner_query": "athlete in the foreground.",
+          "target_query": "hand holding racket.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "draft": {
+          "owner_text": "前景深色网球服运动员",
+          "target_text": "握球拍的手",
+          "owner_query": "athlete in the foreground.",
+          "target_query": "hand holding racket.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "athlete in the foreground."
+        },
+        {
+          "tool": "locate_target",
+          "query": "hand holding racket."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_8fd9e5a5643d1cc05dde_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/1be1e6d1a89b49fe82264875accacb29206cd93bf219680ba268142e3686a18a.json",
+      "source_sha256": "a49042eb1a75b5a665c2883ee366cf6bc830bc7ecc34df05d8644cf20e8cfa0f",
+      "status": "ok",
+      "queries": {
+        "owner_text": "背向镜头的持板男子",
+        "target_text": "握冲浪板的手",
+        "owner_query": "man.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:背向镜头持板",
+          "unsupported_target_modifier:握冲浪板"
+        ],
+        "original": {
+          "owner_text": "背向镜头的持板男子",
+          "target_text": "握冲浪板的手",
+          "owner_query": "man.",
+          "target_query": "hand.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "queries": {
+          "owner_text": "背向镜头的持板男子",
+          "target_text": "握冲浪板的手",
+          "owner_query": "man.",
+          "target_query": "hand.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "draft": {
+          "owner_text": "背向镜头的持板男子",
+          "target_text": "握冲浪板的手",
+          "owner_query": "man.",
+          "target_query": "hand.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "man."
+        },
+        {
+          "tool": "locate_target",
+          "query": "hand."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_ae6b3ab41106545b9c07_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/a0b56f5d3c5c383a240bf4f7a3b7c8ae6b71f8eb3a4c85777ce1da143a597386.json",
+      "source_sha256": "4469a91deab639fbf17ab0bb02aa0d98667cbc4bee2623b43c0303a1bb5b5b91",
+      "status": "ok",
+      "queries": {
+        "owner_text": "深蓝衣网球女子",
+        "target_text": "脚跟抬起脚尖触地的脚",
+        "owner_query": "woman wearing dark blue shirt.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:网球",
+          "unsupported_target_modifier:脚跟脚尖触地"
+        ],
+        "original": {
+          "owner_text": "深蓝衣网球女子",
+          "target_text": "脚跟抬起脚尖触地的脚",
+          "owner_query": "woman wearing blue shirt.",
+          "target_query": "raised foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "深蓝衣网球女子",
+          "target_text": "脚跟抬起脚尖触地的脚",
+          "owner_query": "woman wearing dark blue shirt.",
+          "target_query": "foot raised.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "深蓝衣网球女子",
+          "target_text": "脚跟抬起脚尖触地的脚",
+          "owner_query": "woman wearing dark blue shirt.",
+          "target_query": "foot raised.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "woman wearing dark blue shirt."
+        },
+        {
+          "tool": "locate_target",
+          "query": "foot raised."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_87776f27c9b256fb4463_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/5d0d88b8038c4678d21fbc0d20d01f1d7f6ca17664025c9751d9b58ae3547cb2.json",
+      "source_sha256": "5ab5dad727779f689aa703e7be18acb1787a95486bef8db2f4bc5aa4441b7bde",
+      "status": "ok",
+      "queries": {
+        "owner_text": "抱雪板的黑衣女子",
+        "target_text": "向前迈出的靴子",
+        "owner_query": "woman wearing black shirt.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:抱雪板"
+        ],
+        "original": {
+          "owner_text": "抱雪板的黑衣女子",
+          "target_text": "向前迈出的靴子",
+          "owner_query": "woman wearing black shirt.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "抱雪板的黑衣女子",
+          "target_text": "向前迈出的靴子",
+          "owner_query": "woman wearing black shirt.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "抱雪板的黑衣女子",
+          "target_text": "向前迈出的靴子",
+          "owner_query": "woman wearing black shirt.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "woman wearing black shirt."
+        },
+        {
+          "tool": "locate_target",
+          "query": "foot stepping forward."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_8e97d1ee6041f9aa1a65_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/651e5fe05c2850987352e75ccce4f12cdabdd63f851c5d45f6b9615863ff60ba.json",
+      "source_sha256": "70fa353364c452d819d3e31b9d08e703e64123dc682b932c36ced3e0cddecda3",
+      "status": "ok",
+      "queries": {
+        "owner_text": "穿紫蓝色紧身服的速滑运动员",
+        "target_text": "位于身体后方的脚",
+        "owner_query": "speed skater.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:紫蓝色紧身服",
+          "unsupported_target_relation",
+          "unsupported_target_modifier:位于身体后方"
+        ],
+        "original": {
+          "owner_text": "穿紫蓝色紧身服的速滑运动员",
+          "target_text": "位于身体后方的脚",
+          "owner_query": "person.",
+          "target_query": "foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "穿紫蓝色紧身服的速滑运动员",
+          "target_text": "位于身体后方的脚",
+          "owner_query": "speed skater.",
+          "target_query": "foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "穿紫蓝色紧身服的速滑运动员",
+          "target_text": "位于身体后方的脚",
+          "owner_query": "speed skater.",
+          "target_query": "foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "speed skater."
+        },
+        {
+          "tool": "locate_target",
+          "query": "foot."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_f73bef6dc32042d50b81_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/9bc5800ee6e9e2736148b02d167246d32c0e00486e3da4b1a39ded9d837bafae.json",
+      "source_sha256": "ac6e32a4f577a48c227a224d5864c9b48ffaef813e92bdfa321d11e0d527e338",
+      "status": "ok",
+      "queries": {
+        "owner_text": "穿蓝黑色外套灰裤、走在队伍前方的人",
+        "target_text": "向前迈出的脚",
+        "owner_query": "person wearing black jacket wearing gray pants.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:蓝走在队伍前方"
+        ],
+        "original": {
+          "owner_text": "穿蓝黑色外套灰裤、走在队伍前方",
+          "target_text": "人的向前迈出的脚",
+          "owner_query": "person wearing gray pants.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "穿蓝黑色外套灰裤、走在队伍前方的人",
+          "target_text": "向前迈出的脚",
+          "owner_query": "person wearing black jacket wearing gray pants.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "穿蓝黑色外套灰裤、走在队伍前方的人",
+          "target_text": "向前迈出的脚",
+          "owner_query": "person wearing black jacket wearing gray pants.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "person wearing black jacket wearing gray pants."
+        },
+        {
+          "tool": "locate_target",
+          "query": "foot stepping forward."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_f73bef6dc32042d50b81_screen",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/9bc5800ee6e9e2736148b02d167246d32c0e00486e3da4b1a39ded9d837bafae.json",
+      "source_sha256": "ac6e32a4f577a48c227a224d5864c9b48ffaef813e92bdfa321d11e0d527e338",
+      "status": "ok",
+      "queries": {
+        "owner_text": "穿蓝黑色外套灰裤、走在队伍前方的人",
+        "target_text": "向前迈出的脚",
+        "owner_query": "person wearing black jacket wearing gray pants.",
+        "target_query": "foot stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:蓝走在队伍前方"
+        ],
+        "original": {
+          "owner_text": "穿蓝黑色外套灰裤、走在队伍前方",
+          "target_text": "人的向前迈出的脚",
+          "owner_query": "person wearing gray pants.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "穿蓝黑色外套灰裤、走在队伍前方的人",
+          "target_text": "向前迈出的脚",
+          "owner_query": "person wearing black jacket wearing gray pants.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "穿蓝黑色外套灰裤、走在队伍前方的人",
+          "target_text": "向前迈出的脚",
+          "owner_query": "person wearing black jacket wearing gray pants.",
+          "target_query": "foot stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "person wearing black jacket wearing gray pants."
+        },
+        {
+          "tool": "locate_target",
+          "query": "foot stepping forward."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_709e0914cccba5cb3aa4_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/63338dda739fcdbaa2ff5c6faeae3a66bbe2139fbe70925beea58ae84854d487.json",
+      "source_sha256": "1b50a7d3a9ad0895464b3737f3a4d3a4f6033ef257bfefa329b93841b1aaad8a",
+      "status": "unavailable",
+      "queries": null,
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "unavailable",
+        "reasons": [
+          "unsupported_owner_target_structure"
+        ],
+        "warnings": [],
+        "original": {
+          "owner_text": "穿红色12号球衣",
+          "target_text": "投手的向前迈出的脚",
+          "owner_query": "person.",
+          "target_query": "hand.",
+          "direction": null,
+          "anchor_family": "shoulder"
+        },
+        "queries": null,
+        "draft": null
+      },
+      "actual_detection_queries": [],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_27186d7454e7ca779d34_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/38ffa069dc637dccf95519bb1659c8ea001d131c93ca0d29f19eb7aa4f0a3fed.json",
+      "source_sha256": "a4361ed02e59c5228ce1f228a82a7508461e271f5d876f3eaa4afefe4303de07",
+      "status": "ok",
+      "queries": {
+        "owner_text": "坐在长椅上的长者",
+        "target_text": "交叠在上面的腿",
+        "owner_query": "elderly person.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:坐在长椅上",
+          "unsupported_target_modifier:交叠在上面"
+        ],
+        "original": {
+          "owner_text": "坐在长椅上",
+          "target_text": "长者的交叠在上面的腿",
+          "owner_query": "person.",
+          "target_query": "leg.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "坐在长椅上的长者",
+          "target_text": "交叠在上面的腿",
+          "owner_query": "elderly person.",
+          "target_query": "leg.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "坐在长椅上的长者",
+          "target_text": "交叠在上面的腿",
+          "owner_query": "elderly person.",
+          "target_query": "leg.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "elderly person."
+        },
+        {
+          "tool": "locate_target",
+          "query": "leg."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_0d9c977bc583d9eab338_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/96c254c7e140e249bfe76ca17c6a7a4a576e53dd97dae6f8655a5f24e23c86de.json",
+      "source_sha256": "8f36fb865a7783fb60142acb28493fc1fae98a2df0eb130c5657744050f1c0c3",
+      "status": "unavailable",
+      "queries": {
+        "owner_text": "黑衣冲浪男子",
+        "target_text": "板前部的脚",
+        "owner_query": "man wearing black shirt.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:冲浪",
+          "unsupported_target_modifier:板前部"
+        ],
+        "original": {
+          "owner_text": "黑衣冲浪男子",
+          "target_text": "板前部的脚",
+          "owner_query": "man wearing black shirt.",
+          "target_query": "foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "黑衣冲浪男子",
+          "target_text": "板前部的脚",
+          "owner_query": "man wearing black shirt.",
+          "target_query": "foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "黑衣冲浪男子",
+          "target_text": "板前部的脚",
+          "owner_query": "man wearing black shirt.",
+          "target_query": "foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "man wearing black shirt."
+        },
+        {
+          "tool": "locate_target",
+          "query": "foot."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_f58bfbe9f3022d53da26_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/df4e2f33b198fc3bba7db71ae19549102bdd97eae09b6074eb377b5498dbb9d1.json",
+      "source_sha256": "442986aad38d441927bab0b8ae80734c0de00be7189657280798768d1becfd1c",
+      "status": "ok",
+      "queries": {
+        "owner_text": "靠路牌女子",
+        "target_text": "脚跟抬起的脚",
+        "owner_query": "woman.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:靠路牌",
+          "unsupported_target_modifier:脚跟"
+        ],
+        "original": {
+          "owner_text": "靠路牌女子",
+          "target_text": "脚跟抬起的脚",
+          "owner_query": "woman.",
+          "target_query": "raised foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "靠路牌女子",
+          "target_text": "脚跟抬起的脚",
+          "owner_query": "woman.",
+          "target_query": "foot raised.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "靠路牌女子",
+          "target_text": "脚跟抬起的脚",
+          "owner_query": "woman.",
+          "target_query": "foot raised.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "woman."
+        },
+        {
+          "tool": "locate_target",
+          "query": "foot raised."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_4d705867c22c4138a9fb_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/3ab17af91971b137eda7af9cb4c33ae5ff830ff159de71bb4907dc7ca79bfd83.json",
+      "source_sha256": "cdf3e5fb7c19b9cc29f278ad271fb6ab43ea8af0282e773d1934106fbb98fad8",
+      "status": "unavailable",
+      "queries": null,
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "unavailable",
+        "reasons": [
+          "unsupported_owner_target_structure"
+        ],
+        "warnings": [],
+        "original": {
+          "owner_text": "在海浪上滑行",
+          "target_text": "冲浪者的靠近冲浪板前端的脚",
+          "owner_query": "person.",
+          "target_query": "foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": null,
+        "draft": null
+      },
+      "actual_detection_queries": [],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_271daf0c8bf9fa5a99eb_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/2ba7b1c6283710c19d43e591d3a14876455de1b353190b4b7f174ccc73254451.json",
+      "source_sha256": "d2e373b88150f7f2ac1e37d481d4fd008dfc12ff7c58e13cc4bb955f266a1e53",
+      "status": "unavailable",
+      "queries": null,
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "unavailable",
+        "reasons": [
+          "unsupported_owner_target_structure"
+        ],
+        "warnings": [],
+        "original": {
+          "owner_text": "灰衣滑雪者",
+          "target_text": "位于雪板前方的靴子",
+          "owner_query": "person wearing gray shirt.",
+          "target_query": "foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": null,
+        "draft": null
+      },
+      "actual_detection_queries": [],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_9de8d816fe689897389d_body",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/53cd66665762199339d1ed78d585d7123558acefc44f4d17706bd9a8c0cb62fb.json",
+      "source_sha256": "e48f849c10e2ebeaf266bf0de94cf7212652149dfeb608b3d7879b30337321f6",
+      "status": "ok",
+      "queries": {
+        "owner_text": "白衣男子",
+        "target_text": "抬起向后弯曲的腿",
+        "owner_query": "man wearing white shirt.",
+        "target_query": "leg raised bent.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_target_relation",
+          "unsupported_target_modifier:向后"
+        ],
+        "original": {
+          "owner_text": "白衣男子",
+          "target_text": "抬起向后弯曲的腿",
+          "owner_query": "man wearing white shirt.",
+          "target_query": "raised leg.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "白衣男子",
+          "target_text": "抬起向后弯曲的腿",
+          "owner_query": "man wearing white shirt.",
+          "target_query": "leg raised bent.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "白衣男子",
+          "target_text": "抬起向后弯曲的腿",
+          "owner_query": "man wearing white shirt.",
+          "target_query": "leg raised bent.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "man wearing white shirt."
+        },
+        {
+          "tool": "locate_target",
+          "query": "leg raised bent."
+        }
+      ],
+      "evidence_verified": false
+    },
+    {
+      "question_id": "mq_77a94cc16856fec24c71_screen",
+      "source_path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/visual_questions_v2/executions/3ab1082d8aaebd59d74b0ec0d2a16a43aa98bb34f131b263aaa2c8368450cc6b.json",
+      "source_sha256": "87b69f7630775ede9c72283fca138097b0889bab19fa37051808c29e49818da4",
+      "status": "ok",
+      "queries": {
+        "owner_text": "站着牵引绳、戴头盔的孩子",
+        "target_text": "抬起向前迈出的脚",
+        "owner_query": "child wearing a helmet standing.",
+        "target_query": "foot raised stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "query_trace": {
+        "version": "query_repair_v3",
+        "status": "ok",
+        "reasons": [],
+        "warnings": [
+          "unsupported_owner_modifier:牵引绳"
+        ],
+        "original": {
+          "owner_text": "站着牵引绳、戴头盔",
+          "target_text": "孩子的抬起向前迈出的脚",
+          "owner_query": "person.",
+          "target_query": "raised foot.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "queries": {
+          "owner_text": "站着牵引绳、戴头盔的孩子",
+          "target_text": "抬起向前迈出的脚",
+          "owner_query": "child wearing a helmet standing.",
+          "target_query": "foot raised stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        },
+        "draft": {
+          "owner_text": "站着牵引绳、戴头盔的孩子",
+          "target_text": "抬起向前迈出的脚",
+          "owner_query": "child wearing a helmet standing.",
+          "target_query": "foot raised stepping forward.",
+          "direction": null,
+          "anchor_family": "hip"
+        }
+      },
+      "actual_detection_queries": [
+        {
+          "tool": "locate_owner",
+          "query": "child wearing a helmet standing."
+        },
+        {
+          "tool": "locate_target",
+          "query": "foot raised stepping forward."
+        }
+      ],
+      "evidence_verified": false
+    }
+  ]
+}

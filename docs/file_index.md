@@ -11,11 +11,13 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |---|---|---|
 |src/mirrorframe/tool_interface_repair.py|prepare/run：冻结原pilot及独立来源train验证集、两候选×D/T/O及旧D/T；公共图像问题/真实缓存→精确输入与生成记录|active|
 |scripts/run_tool_interface_repair.py|tmux顺序smoke/formal；冻结协议→子进程状态/日志，不重试、不等待GPU|active|
+|scripts/check_tool_interface_repair_page.py|已有Chromium+临时127.0.0.1 HTTP→256卡片/2048原文/全图像/24种过滤核验、截图；完成关闭服务|active|
+|scripts/rebuild_tool_interface_repair_controls.py|冻结bindings及原图→仅补缺失控制PNG并核SHA；不覆盖差异文件、不改实验协议|active|
 |scripts/audit_tool_interface_repair.py|完整run→CPU processor输入/图像/生成token核验、独立整数和区间、候选门槛、中文报告/逐题页/紧凑归档；--run|active|
-|docs/tool_interface_repair_v1_report.md|真实八条件推理后生成的中文候选效果、成本与后续判断；审计前不代表完成|generated after run|
+|docs/tool_interface_repair_v1_report.md|真实八条件结果及人工撰写分析、成本/失败原因/下一建议；完整run→报告，链接审计与逐题页|active / completed|
 |tests/test_tool_interface_repair.py|合成公共输入→无gold泄漏、真实不可用、匹配图像控制、确定性隔离抽样测试；unittest|active|
 |docs/tool_interface_repair_v1_protocol.md|两候选、数据隔离、成本及后续门槛预登记；对应JSON protocol运行前冻结|active / frozen after prepare|
-|artifacts/tool_interface_repair_v1/|runner准备的selection/labels/bindings/protocol、launch、后续紧凑raw与审计报告；review的18例助手观察和PIL接触图按manifest绑定，不作人工真值或模型输入|generated / compact Git|
+|artifacts/tool_interface_repair_v1/|runner准备的selection/labels/bindings/protocol、launch、后续紧凑raw与审计报告；review的18例助手观察、PIL接触图及原缓存query_traces按manifest绑定，不作人工真值或模型输入|generated / compact Git|
 |artifacts/tool_interface_repair_v1/controls/|prepare以原图RGB/LANCZOS生成等尺寸无标记副本，bindings记录SHA；人工消融非工具产物|generated / NAS regenerable|
 |artifacts/runs/*tool_interface_repair_v1*/|run与controller生成完整日志/raw/source_snapshot；launch定位；不支持推理恢复|generated / NAS|
 

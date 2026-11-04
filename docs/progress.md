@@ -4,13 +4,17 @@
 
 
 
-## 2026-11-04 工具接口修复候选：已接管，准备真实对照
+## 2026-11-04 工具接口修复候选：计算与验收完成，本阶段停止
 
-- 用户授权继续寻找改善Agent收益的方法，以达到可信RL前置条件；不承诺正结果，不通过削弱控制组/挑dev追分。当前一阶段为18例既有迁移审查及两种固定接口候选的train验证，后续SFT/RL须有实际工具收益证据。
-- 同主机pengxingchen-91、原CIFS、任务checkout/分支不变，最新基点61d2213，fetch后领先/落后0/0。11月1日诊断已完成并停止，现无该任务活动进程；原reward两项dirty保留。纠正聊天旧状态：11月1日已有中性提示诊断，不能重复当作未运行。
-- 新命名tool_interface_repair_v1。18例助手视觉复核保存在review/assistant_review.json，已知迁移结果、非盲审、human_review=null/evidence_verified=false；观察到主体/目标错配及不确定几何，不改标签、自动观察或训练输入。丢失14左纠错中13在原图副本旧提示也正确，5例工具不可用。
-- 新方案：CLEAN统一无答案示例提示/回答前缀；GROUND在同接口加入坐标和目标一致性指导。每种均D原图、T真实V3、O无标记等尺寸图，保留旧D/T强基线。旧128题pilot加不重叠64源图/128题train验证，先独立4题smoke，再256题×8条件。依据JSON协议冻结门槛，不按结果增添提示；不得把固定工具候选成绩当作Agent自主收益。
-- 已冻结256题/128源图和独立4题smoke，输入/模型身份绑定；已实现并通过针对测试，尚未运行新推理。下一动作提交源码，在tmux用一张空闲GPU顺序smoke/formal，完成独立输入/指标/浏览器审计和阶段交付。系统python无PIL，使用已有visual-agent-rl-v1-env，未安装/升级。
+- 完成tool_interface_repair_v1：18例旧迁移复核、两种固定接口候选、128题pilot+128题不重叠train验证、4题smoke、八条件共2048条正式记录。**两候选均未通过，不扩建教师、不做新SFT/RL**。[中文报告](tool_interface_repair_v1_report.md)，[冻结协议](tool_interface_repair_v1_protocol.md)。
+- 验证集旧直答103/128题、42/64对；CLEAN直答104题/44对、工具92题/33对；GROUND直答104题/44对、工具91题/32对。工具相对自身直答配对差−17.19/−18.75个百分点，bootstrap 95%区间均低于0；可用102题上真实V3正确72/73题，均低于对应无标记副本74题。身体左召回18/32、19/32均降至8/32，不能宣称修复或Agent收益。旧pilot弱改善没有迁移。全部正式格式失败/unknown为0。
+- 18例是已知结果的助手复核、非盲审，human_review=null/evidence_verified=false。原缓存query_traces按执行SHA提取：13例ok/5不可用，包含关系词丢失及保留query仍选错框的线索；未修改gold、几何或模型输入。新验证与前轮诊断源图隔离但来自历史教师train池，不能当独立泛化。
+- 主机pengxingchen-91、CIFS //172.20.137.85/pengxingchen；唯一写checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支research/visual-agent-rl-v1-20261024。基点61d2213，推理源码54ddd8dba40da728bf03491e0f5f0ef9c1796b9b；最终交付提交与推理源码分开，远端SHA在交付消息核实。原reward finalize_console.log/git_handoff.json两项dirty保留、不提交。
+- 唯一run `artifacts/runs/20261104T151825Z_pengxingchen-91_tool_interface_repair_v1`：smoke32条/28次生成、69.767秒；formal2048条/1896次生成、1251.277秒；两者exit0，2026-11-04 15:40:26 UTC计算结束。156条不可用O精确复用T，均显式记账；无新在线后端调用。controller2615500、smoke2615505、formal2615782、CPU审计2616891均退出；任务tmux/计算/GPU等待器为0，临时HTTP关闭。GPU UUID ea3e2ac8-9b2f-b745-e664-97383baeb898已释放；未停止他人进程。
+- 协议SHA41b05b936747061e3db86dffc027d39d5283e6137f872f2763ffc63456602f4f；正式raw SHA151a7ea8fb595dc507fce0d0a028d747269fa700c5beeacecb6e06392c5301cf。模型沿用Qwen3.5-4B/V640 adapter SHA876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3；实际Python `/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python`，PYTHONPATH导入本checkout。无安装、升级、下载；系统python缺PIL后使用已有env完成复核图。
+- 验收全部通过：284项完整unittest（28.483秒）、2080条processor输入/生成token核验、403独立输入图像、112整数单元/32项bootstrap独立复算；旧pilot OLD_D/OLD_T各128题输入及输出与11月1日完全一致。Chromium256卡片/2048原文/398独立页面图像/24种过滤通过，截图已查看。证据入口 `artifacts/tool_interface_repair_v1/results/delivery_audit.json`。
+- 紧凑raw/config/status、报告/指标/审计/逐题页和资源索引随Git，compact_manifest逐字SHA验证；完整run/source_snapshot、模型/原图/真实观察/环境留NAS。无标记controls PNG不入Git，由rebuild_tool_interface_repair_controls.py按bindings确定性补建，现有全部SHA核验通过。无中断工作或缺失资源，不再次启动本轮实验。
+- 下一唯一建议：版本化修复V3主体/目标关系保留及候选选择，再以冻结直答/真实工具/无标记对照验证。尚未实施；候选成立后才进入另一阶段匹配Agent动态收益实验。不能靠继续提示搜索、过滤难题或直接RL把本次失败当成功。本阶段交付后停止。
 
 ## 2026-11-01 工具后左右偏移诊断：计算与验收完成，Git交付后停止
 

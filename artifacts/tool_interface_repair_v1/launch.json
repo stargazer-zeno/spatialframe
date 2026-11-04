@@ -1,0 +1,35 @@
+{
+  "status": "compute_complete_audit_pending",
+  "host": "pengxingchen-91",
+  "pid": 2615500,
+  "command": [
+    "scripts/run_tool_interface_repair.py"
+  ],
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261104T151825Z_pengxingchen-91_tool_interface_repair_v1",
+  "source_commit": "54ddd8dba40da728bf03491e0f5f0ef9c1796b9b",
+  "protocol_sha256": "41b05b936747061e3db86dffc027d39d5283e6137f872f2763ffc63456602f4f",
+  "completed": [
+    {
+      "stage": "smoke",
+      "pid": 2615505,
+      "exit_code": 0,
+      "seconds": 69.76677395775914
+    },
+    {
+      "stage": "formal",
+      "pid": 2615782,
+      "exit_code": 0,
+      "seconds": 1251.276679156348
+    }
+  ],
+  "stage": "formal",
+  "child_command": [
+    "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+    "-m",
+    "mirrorframe.tool_interface_repair",
+    "run",
+    "--output",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261104T151825Z_pengxingchen-91_tool_interface_repair_v1/formal"
+  ],
+  "ended_utc": "20261104T154026Z_pengxingchen-91_end"
+}

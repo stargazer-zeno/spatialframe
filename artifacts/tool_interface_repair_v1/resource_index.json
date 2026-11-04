@@ -1,0 +1,46 @@
+{
+  "git_tracked": [
+    "protocol.json",
+    "selection.jsonl",
+    "smoke.jsonl",
+    "labels.jsonl",
+    "bindings.jsonl",
+    "review/*",
+    "completed/*",
+    "results/*",
+    "compact_manifest.json",
+    "resource_index.json",
+    "launch.json",
+    "*_console.log",
+    "tests_full.log"
+  ],
+  "transfer_required": {
+    "adapter": {
+      "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+      "sha256": {
+        "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+        "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+      }
+    },
+    "original_images": "selection.jsonl and smoke.jsonl bind each original path/SHA; preserve source NAS files",
+    "actual_tool_observations": "bindings.jsonl binds actual V3 paths/SHA and execution cache identities; preserve source NAS files",
+    "complete_runs": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261104T151825Z_pengxingchen-91_tool_interface_repair_v1",
+    "environment": "/root/.cache/spatialframe/visual-agent-rl-v1-env"
+  },
+  "downloadable_base": {
+    "path": "/root/nas/model/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "regenerable": {
+    "control_images": "PYTHONPATH=src python scripts/rebuild_tool_interface_repair_controls.py; exact bindings sizes/SHA; no overwrites",
+    "metrics_page": "PYTHONPATH=src python scripts/audit_tool_interface_repair.py --run RUN; fresh output destination required; do not overwrite audit evidence"
+  },
+  "inference_source": {
+    "git_commit": "54ddd8dba40da728bf03491e0f5f0ef9c1796b9b",
+    "snapshot": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261104T151825Z_pengxingchen-91_tool_interface_repair_v1/{smoke,formal}/source_snapshot",
+    "identity": "completed/{smoke,formal}/config.json provenance.source_sha256"
+  },
+  "no_new_weights": true,
+  "no_new_downloads": true,
+  "evidence_verified": false
+}
