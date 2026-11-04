@@ -4,9 +4,9 @@
 
 
 
-## 2026-11-05 关系定位工具probe：代码/数据冻结并验收，实际启动缺空闲GPU
+## 2026-11-05 关系定位工具probe：资源阻塞（三次确认），尚未开始真实推理
 
-- 持续目标为继续修正并达到可以进入RL，用户允许适当放宽限度；目标active，尚未达到。前轮属于已完成的有效负结果，本轮不修改它。当前方案和探索门槛见[新协议](relational_tool_probe_v1_protocol.md)。
+- 持续目标为继续修正并达到可以进入RL，用户允许适当放宽限度；目标未达到，第三次资源核验后标记blocked。前轮属于已完成的有效负结果，本轮不修改它。当前方案和探索门槛见[新协议](relational_tool_probe_v1_protocol.md)。
 - 同主机pengxingchen-91、原CIFS与任务checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支research/visual-agent-rl-v1-20261024；基点816ba617e17e59fb08e4ca903d0fcfc5b9aa080b，fetch后0/0。前轮交付已停止且无任务进程；原reward两项dirty和上轮未跟踪controls原样保留。
 - 新版本relational_tool_probe_v1：基础Qwen3.5-4B在关闭V640 adapter后按中文完整指称预测人物/目标框，严格失败返回不可用；随后恢复V640做OLD_D/D/O/V3/BOX/CROP六条件。无下载/安装/训练/人工框替换；工具不输出左右答案。基础工具额外推理成本必须单列。
 - 已冻结32题pilot、128题新来源train validation和8题独立smoke；正式960条、smoke48条。协议SHA42ed86d4ede207e0090a67452e8619a240c4d9ea72aa22d53d93cc3cc405cc4c。新工具核心源码已绑定协议，不再修改；测试/审计/交付脚本另列Git身份。10项针对测试与294项完整unittest通过（含真实PEFT关闭/恢复和候选门槛拒绝测试），详见tests_full.log。
@@ -17,6 +17,9 @@
 - 第二次目标续接：同主机/原mount/分支、基点fad55ea，未发现其他本任务写者或launch/run。四GPU持续被driver PID3225951占用；本轮没有重复启动controller、没有GPU等待器，资源缺口第二次出现，目标仍active。
 - 已新增并执行check_relational_probe_inputs.py（不改冻结核心/协议）：CPU实际processor编码168题/84原图/84定位描述，共588组OLD_D/D/V3/grounding输入，最长662 token，加输出256低于8192。cpu_input_preflight.json保存每组token SHA和图像grid；无模型权重加载、无生成、新BOX/CROP图像尚不可验证。此证据排除已知输入侧上下文问题，不能替代真实效果实验。
 - 新工具后294项完整unittest通过（20.484秒，tests_cpu_preflight_full.log）。冻结协议SHA不变，任务计算已退出；资源快照与第二次阻碍记录在resource_check_2.json。下一动作仍为一张空闲GPU上的原冻结smoke→formal；不重新prepare、不改旧原始记录，真实候选/Agent/RL收益均待验证。
+
+- 第三次目标续接：基点9c676b3684bf6296f003a21f5dade9e534eb00bc，同主机/原CIFS/任务分支；四卡仍被driver PID3225951占用，无launch/run或本任务进程。这是连续第三个目标回合确认同一外部资源缺口；可独立推进的当前阶段CPU工作已完成，本轮不重复测试、不新增方案以绕过推理证据。资源/完成/阻塞审计见resource_check_3.json。
+- 当前目标状态blocked（资源原因），不是completed，也不是实验负结果。解除条件：一张实际空闲GPU或可接管且资源兼容的服务器。恢复后继续原冻结smoke→formal与真实审计，不重做prepare或已通过CPU检查；Agent收益与RL进入条件仍未验证。无任务计算/GPU等待器，无停止他人进程；未完成实验不能计入已完成阶段。
 
 ## 2026-11-04 工具接口修复候选：计算与验收完成，本阶段停止
 

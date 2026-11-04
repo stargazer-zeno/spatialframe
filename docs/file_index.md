@@ -16,7 +16,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |scripts/audit_relational_tool_probe.py|完整run→CPU输入/原始位置/确定性图像核验、独立整数/区间、候选门槛和逐题页/紧凑归档；--run|active / execution pending|
 |tests/test_relational_grounding.py|合成图像/问题与真实PEFT微型模型→关系保留、严格解析、图像控制、来源隔离、adapter恢复和机会门槛验证；unittest|active|
 |docs/relational_tool_probe_v1_protocol.md|新工具机制、六条件、冻结抽样和放宽的探索门槛；说明后续RL所需证据|active / frozen|
-|artifacts/relational_tool_probe_v1/|prepare生成selection/smoke/labels/bindings/protocol；后续run/审计生成launch/compact/raw/报告；紧凑证据随Git，实际状态见progress|generated / compact Git|
+|artifacts/relational_tool_probe_v1/|prepare生成selection/smoke/labels/bindings/protocol；CPU输入预检及三次资源检查记录就绪/阻塞，后续run/审计生成launch/compact/raw/报告；紧凑证据随Git，实际状态见progress|generated / compact Git|
 |artifacts/runs/*relational_tool_probe_v1*/|runner真实定位与六条件推理、source_snapshot、自动views/旧V3规范图与完整日志；不支持推理恢复|generated / NAS|
 |src/mirrorframe/tool_interface_repair.py|prepare/run：冻结原pilot及独立来源train验证集、两候选×D/T/O及旧D/T；公共图像问题/真实缓存→精确输入与生成记录|active|
 |scripts/run_tool_interface_repair.py|tmux顺序smoke/formal；冻结协议→子进程状态/日志，不重试、不等待GPU|active|
