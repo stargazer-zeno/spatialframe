@@ -9,6 +9,14 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 |路径|用途、使用和输入输出|状态|
 |---|---|---|
+|src/mirrorframe/relational_grounding.py|公共原图/当前中文指称→严格自动位置框、标框/人物裁剪/无标记同尺寸图；由relational_tool_probe调用，无gold/侧别答案|active|
+|src/mirrorframe/relational_tool_probe.py|prepare/run：冻结32题pilot+128题validation+8题smoke，基础VLM关系定位与V640六条件对照；精确输入/输出/自动图像记录|active / frozen protocol|
+|scripts/run_relational_tool_probe.py|tmux顺序smoke/formal；协议→controller/日志；无可用定位不启动formal，不重试或等待GPU|active|
+|scripts/audit_relational_tool_probe.py|完整run→CPU输入/原始位置/确定性图像核验、独立整数/区间、候选门槛和逐题页/紧凑归档；--run|active / execution pending|
+|tests/test_relational_grounding.py|合成图像/问题与真实PEFT微型模型→关系保留、严格解析、图像控制、来源隔离、adapter恢复和机会门槛验证；unittest|active|
+|docs/relational_tool_probe_v1_protocol.md|新工具机制、六条件、冻结抽样和放宽的探索门槛；说明后续RL所需证据|active / frozen|
+|artifacts/relational_tool_probe_v1/|prepare生成selection/smoke/labels/bindings/protocol；后续run/审计生成launch/compact/raw/报告；紧凑证据随Git，实际状态见progress|generated / compact Git|
+|artifacts/runs/*relational_tool_probe_v1*/|runner真实定位与六条件推理、source_snapshot、自动views/旧V3规范图与完整日志；不支持推理恢复|generated / NAS|
 |src/mirrorframe/tool_interface_repair.py|prepare/run：冻结原pilot及独立来源train验证集、两候选×D/T/O及旧D/T；公共图像问题/真实缓存→精确输入与生成记录|active|
 |scripts/run_tool_interface_repair.py|tmux顺序smoke/formal；冻结协议→子进程状态/日志，不重试、不等待GPU|active|
 |scripts/check_tool_interface_repair_page.py|已有Chromium+临时127.0.0.1 HTTP→256卡片/2048原文/全图像/24种过滤核验、截图；完成关闭服务|active|

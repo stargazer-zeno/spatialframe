@@ -1,0 +1,62 @@
+{
+  "version": "relational_tool_probe_v1",
+  "seed": 20261105,
+  "conditions": [
+    "OLD_D",
+    "D",
+    "O",
+    "V3",
+    "BOX",
+    "CROP"
+  ],
+  "counts": {
+    "pilot": 32,
+    "validation": 128,
+    "smoke": 8
+  },
+  "files": {
+    "selection.jsonl": "682f2e51902262b446420619c47c7cde0069f1a2cd75abb67d5481195dc0b9ce",
+    "smoke.jsonl": "4e65e97940b90a91f3ea6755ce65dc99edddb655f42cfc61938bae83ec54ac84",
+    "labels.jsonl": "3e9e0bb5f90eaa019d32b78972b8fc4b5e3105167301a85fe4b47d431620f427",
+    "bindings.jsonl": "38c92d00f7193809ac0cf398f8c9b42d56991b4376fc3c6fcf032794065a7999"
+  },
+  "sources": {
+    "relational_grounding.py": "1608f613c4c50607e97d103ba2d8100f0888663b99c5c97b6a1d802aa8d9576e",
+    "relational_tool_probe.py": "afcd231552a902a3e16c1d9eb0ac6f26228b097193db199660e04fcaaf591238"
+  },
+  "grounding": {
+    "model": "/root/nas/model/Qwen3.5-4B",
+    "mode": "same frozen base with V640 adapter disabled",
+    "prompt": "请只定位图像中的人物和所描述的肢体，不回答该肢体的左右侧。完整保留人物身份、衣着、位置和动作关系，先找到人物，再找到该人物的指定部位。输出唯一JSON对象，且只能有subject_box和target_box两个字段。每个框为[x_min,y_min,x_max,y_max]，横纵坐标都按原图尺寸归一到0至1000。subject_box框住该人物全身可见范围，target_box紧贴所指部位。无法确定人物或目标时两个字段都为null。不要输出解释、侧别、置信度或其他字段。\n定位描述：",
+    "inputs": "original image + verbatim referent, suffix removed",
+    "budget": 256,
+    "greedy": true
+  },
+  "answering": {
+    "adapter": {
+      "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+      "sha256": {
+        "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+        "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+      }
+    },
+    "prompt": "根据原图和当前问题判断身体自身左右或画面左右。若有附加图，它可能是原图副本、自动标框图或人物局部放大图。蓝框表示自动预测人物，橙框表示自动预测目标，绿点仅为匿名关节点。自动定位可能错误或不可用，判断目标必须符合问题描述。只返回一个JSON对象，action只能为answer，semantic_answer只能为left、right或unknown。不要解释或代码围栏。\n当前问题：",
+    "budget": 256,
+    "greedy": true,
+    "max_pixels": 262144
+  },
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "hypothesis": "Chinese relation-preserving VLM grounding plus single-turn visual consumption; BOX/CROP vs matched O isolate pixels",
+  "candidate_gate": "validation: >=8 available T-correct/D-wrong; >=4 available T-correct/D-wrong/O-wrong, spanning both gold sides; T correct > O correct. No requirement fixed T > D. Exploratory heuristic, not statistical or RL readiness claim.",
+  "candidate_choice": "among BOX/CROP passing, more unique visual corrections then higher pair count then BOX",
+  "RL_entry": "later matched action learning and actual sampling/reward/update checks required; no new RL in this probe",
+  "bootstrap": {
+    "unit": "source_group",
+    "replicates": 2000,
+    "seed": 20260920
+  },
+  "provenance": "historically exposed train pool; pilot already used; new validation excludes two earlier diagnostic cohorts; evidence_verified=false",
+  "scope": "one source grounding per exact image+referent; no manual box substitution, no new labels, no additional prompts after freeze",
+  "status": "frozen",
+  "evidence_verified": false
+}
