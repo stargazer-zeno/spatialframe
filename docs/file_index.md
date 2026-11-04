@@ -11,6 +11,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |---|---|---|
 |src/mirrorframe/relational_grounding.py|公共原图/当前中文指称→严格自动位置框、标框/人物裁剪/无标记同尺寸图；由relational_tool_probe调用，无gold/侧别答案|active|
 |src/mirrorframe/relational_tool_probe.py|prepare/run：冻结32题pilot+128题validation+8题smoke，基础VLM关系定位与V640六条件对照；精确输入/输出/自动图像记录|active / frozen protocol|
+|scripts/check_relational_probe_inputs.py|冻结原图/历史V3与真实processor→CPU输入token/上下文预算预检JSON；--output，拒绝覆盖旧证据，不加载模型或预测新几何|active|
 |scripts/run_relational_tool_probe.py|tmux顺序smoke/formal；协议→controller/日志；无可用定位不启动formal，不重试或等待GPU|active|
 |scripts/audit_relational_tool_probe.py|完整run→CPU输入/原始位置/确定性图像核验、独立整数/区间、候选门槛和逐题页/紧凑归档；--run|active / execution pending|
 |tests/test_relational_grounding.py|合成图像/问题与真实PEFT微型模型→关系保留、严格解析、图像控制、来源隔离、adapter恢复和机会门槛验证；unittest|active|

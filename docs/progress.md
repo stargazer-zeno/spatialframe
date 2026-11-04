@@ -14,6 +14,10 @@
 - 源码freeze b39cf666e49877f350589d072f4a5d71743a0d6f已推送并核实远端SHA；294项完整unittest通过（21.170秒），冻结输入/核心源SHA复核通过。当前交付是准备就绪和真实资源缺口，不是实验成功或RL就绪。目标active，首次资源阻碍不标blocked。
 - 下一步：检查同主机/checkout无其他写者及一张实际空闲GPU，保留当前controller_console.log作为preflight证据，使用新日志启动scripts/run_relational_tool_probe.py于tmux。该controller创建新UTC+host run，smoke8题/48条至少一个可用自动定位后正式160题/960条；无需重新prepare，不改冻结核心、不重做旧实验。随后执行audit_relational_tool_probe.py --run RUN并完成视觉/页面审查和结果交付。后续匹配动作学习及RL进入检查仍待真实工具机会，不能跳过或把本轮CPU测试当作替代。
 
+- 第二次目标续接：同主机/原mount/分支、基点fad55ea，未发现其他本任务写者或launch/run。四GPU持续被driver PID3225951占用；本轮没有重复启动controller、没有GPU等待器，资源缺口第二次出现，目标仍active。
+- 已新增并执行check_relational_probe_inputs.py（不改冻结核心/协议）：CPU实际processor编码168题/84原图/84定位描述，共588组OLD_D/D/V3/grounding输入，最长662 token，加输出256低于8192。cpu_input_preflight.json保存每组token SHA和图像grid；无模型权重加载、无生成、新BOX/CROP图像尚不可验证。此证据排除已知输入侧上下文问题，不能替代真实效果实验。
+- 新工具后294项完整unittest通过（20.484秒，tests_cpu_preflight_full.log）。冻结协议SHA不变，任务计算已退出；资源快照与第二次阻碍记录在resource_check_2.json。下一动作仍为一张空闲GPU上的原冻结smoke→formal；不重新prepare、不改旧原始记录，真实候选/Agent/RL收益均待验证。
+
 ## 2026-11-04 工具接口修复候选：计算与验收完成，本阶段停止
 
 - 完成tool_interface_repair_v1：18例旧迁移复核、两种固定接口候选、128题pilot+128题不重叠train验证、4题smoke、八条件共2048条正式记录。**两候选均未通过，不扩建教师、不做新SFT/RL**。[中文报告](tool_interface_repair_v1_report.md)，[冻结协议](tool_interface_repair_v1_protocol.md)。
