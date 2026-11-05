@@ -4,6 +4,14 @@
 
 
 
+## 2026-11-05 22:14 恢复执行：v1序列化失败已核实，v2兼容修复已冻结
+
+- 用户确认空卡并要求继续目标；同主机/原CIFS/任务checkout和分支，基点d314016，前轮本任务已停止。本次GPU检查空闲，已恢复真实执行；目标尚未达到，不能把旧资源blocked或CPU通过当作当前实验结论。
+- v1 run `artifacts/runs/20261105T141244Z_pengxingchen-91_relational_tool_probe_v1`，controller2635027、smoke2635034，源码d314016；smoke实际完成4次基础定位和48条回答，exit0，95.944秒。定位4/4输出带完整json围栏，严格v1解析均不可用，controller按协议禁止formal并终态partial；真实进程已退出，原样保留，不重写v1结果。
+- v1 smoke独立重建52组输入/输出token及解析通过，紧凑原始记录在completed/smoke，索引smoke_failure_audit.json；formal未启动，不计为正式负结果。
+- 已版本化修复relational_tool_probe_v2，只解包整个输出为单个JSON代码围栏的外壳，仍使用v1全部严格坐标/字段检查，不修补任何坐标或额外文本。提示、模型、样本、六条件和门槛不改，输入JSONL与v1逐字相同，原v1核心保持冻结。协议见[兼容修订](relational_tool_probe_v2_protocol.md)，SHA686a55b1d0327dfa155e3240549cdf6b33333e539cad2cbc2254d285e47e8810。
+- 4项新针对测试及298项完整unittest通过（20.534秒，v2/tests_full.log）。下一步提交v2源码freeze后，以新controller/run执行同功能smoke→960条formal；不拼接v1生成，效果尚未验证。旧reward两项dirty和原controls保留。
+
 ## 2026-11-05 关系定位工具probe：资源阻塞（三次确认），尚未开始真实推理
 
 - 持续目标为继续修正并达到可以进入RL，用户允许适当放宽限度；目标未达到，第三次资源核验后标记blocked。前轮属于已完成的有效负结果，本轮不修改它。当前方案和探索门槛见[新协议](relational_tool_probe_v1_protocol.md)。

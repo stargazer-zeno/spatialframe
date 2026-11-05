@@ -1,0 +1,31 @@
+{
+  "status": "partial",
+  "host": "pengxingchen-91",
+  "pid": 2635027,
+  "command": [
+    "scripts/run_relational_tool_probe.py"
+  ],
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T141244Z_pengxingchen-91_relational_tool_probe_v1",
+  "source_commit": "d31401633eed81206f3517f429d7dc6190cda67f",
+  "protocol_sha256": "42ed86d4ede207e0090a67452e8619a240c4d9ea72aa22d53d93cc3cc405cc4c",
+  "completed": [
+    {
+      "stage": "smoke",
+      "pid": 2635034,
+      "exit_code": 0,
+      "seconds": 95.94363776221871
+    }
+  ],
+  "stage": "smoke",
+  "child_command": [
+    "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+    "-m",
+    "mirrorframe.relational_tool_probe",
+    "run",
+    "--output",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T141244Z_pengxingchen-91_relational_tool_probe_v1/smoke",
+    "--smoke"
+  ],
+  "error": "ValueError('smoke produced no usable automatic geometry; formal not launched')",
+  "ended_utc": "20261105T141421Z_pengxingchen-91_end"
+}

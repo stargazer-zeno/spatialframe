@@ -9,6 +9,15 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 |路径|用途、使用和输入输出|状态|
 |---|---|---|
+|src/mirrorframe/relational_grounding_v2.py|完整单一JSON围栏→原v1严格位置解析；不改坐标、拒绝额外文本和多块；v2 probe调用|active|
+|src/mirrorframe/relational_tool_probe_v2.py|prepare/run：继承v1逐字输入，冻结序列化兼容新版本，基础定位+V640六条件真实生成|active|
+|scripts/run_relational_tool_probe_v2.py|tmux内v2 smoke→formal，失败保留，不自动重试|active|
+|scripts/audit_relational_tool_probe_v2.py|v2实际run→CPU输入/位置/像素/独立评分与候选门槛/页面/紧凑归档；--run|active|
+|scripts/check_relational_tool_probe_v2_page.py|Chromium及临时127.0.0.1 HTTP→160卡片/1120原文/全部图像核验和截图；结束关闭服务|active|
+|tests/test_relational_grounding_v2.py|JSON外壳、错误保留、原v1不变和各条件提示一致性测试；unittest|active|
+|docs/relational_tool_probe_v2_protocol.md|v1 smoke序列化失败及唯一v2兼容差异，原实验/门槛不改|active / frozen|
+|artifacts/relational_tool_probe_v2/|v2 prepare冻结输入/协议，runner状态和审计报告/紧凑生成；继承v1资源身份|generated / compact Git|
+|artifacts/runs/*relational_tool_probe_v2*/|v2完整真实生成/自动视图/源码/日志，定位失败仍保存；新run，不拼接v1|generated / NAS|
 |src/mirrorframe/relational_grounding.py|公共原图/当前中文指称→严格自动位置框、标框/人物裁剪/无标记同尺寸图；由relational_tool_probe调用，无gold/侧别答案|active|
 |src/mirrorframe/relational_tool_probe.py|prepare/run：冻结32题pilot+128题validation+8题smoke，基础VLM关系定位与V640六条件对照；精确输入/输出/自动图像记录|active / frozen protocol|
 |scripts/check_relational_probe_inputs.py|冻结原图/历史V3与真实processor→CPU输入token/上下文预算预检JSON；--output，拒绝覆盖旧证据，不加载模型或预测新几何|active|
