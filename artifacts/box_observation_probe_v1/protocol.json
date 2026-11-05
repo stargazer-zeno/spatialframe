@@ -1,0 +1,41 @@
+{
+  "version": "box_observation_probe_v1",
+  "parent_protocol_sha256": "262cbcb4cae9650101262ceb2392728f0d139eb72bba798204af2785e383b968",
+  "files": {
+    "fit.jsonl": "497c92a45a96d1dec502be7c299d99920c0d70a01cfce070fe08a471f2208eb0",
+    "smoke.jsonl": "7ebace5c5bc0b3bbcb16f3c429734192f0021bf94a414d30daae7bf5a30adcbf",
+    "bindings.jsonl": "94a28b31486a6afd31fdda19c3dfa6be87ed60a76e4f3ca8552228086c7fe7b4"
+  },
+  "sources": {
+    "box_observation_probe.py": "5b0bb76b716d547ccf04f5823dfad0e39fc1bd06984618553b5eae4ce57617ea"
+  },
+  "teachers": {
+    "fit": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/collect",
+      "raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+      "config_sha256": "ae26ec450e1e661e825c404b0a0acc8a140bd87c7c0164c9b5d01d295a68a3ec"
+    },
+    "smoke": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/smoke",
+      "raw_sha256": "2f83d01a3661c4d31d3a366fed0f9bcf112aa32dd4654a076fb779f9643485a1",
+      "config_sha256": "e4f972bee62c4ee31e2755a79b7a467ff7bd0954f13d33bcaf1e631a5bf39042"
+    }
+  },
+  "selection": "first16 complete sources in each of four previously frozen fit strata;128 questions; separate8 smoke; no new label selection",
+  "candidate": "BOX_ONLY: actual selected owner/target with valid query, scores>=.25, finite in-bounds geometry and target center in subject plus10%; permit only missing/low pose anchor failure, never repair coordinates or query/detection failure",
+  "modes": [
+    "B",
+    "O"
+  ],
+  "controls": "original canonical D and V3 teachers; new availability-matched unmarked O; same canonical prompt and512 canvas",
+  "gate": "fit B strictly more correct than D and O, paired>=D/O, >=4 strict available B-correct/D-and-O-wrong opportunities spanning both gold sides; fixed observation opportunity only, not autonomous agent or RL entry",
+  "budget": {
+    "smoke": 16,
+    "fit": 256,
+    "total_new_generations": 272,
+    "max_new_tokens": 256
+  },
+  "held_evaluation": false,
+  "resume_supported": false,
+  "evidence_verified": false
+}

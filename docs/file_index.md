@@ -687,3 +687,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/audit_posttool_verifier.py`：active，--run独立CPU审计；重建图像/token/置信度，SVD复算源图CV和控制头、匹配打乱与选择，归档真实前向/旧答案复用证据，明确未完成保留/在线/RL。
 
 - `docs/posttool_verifier_v1_report.md`：active，本轮结果/审计/资源交付与下一步；输入training/audit/completed，记录未超过强起点、未进入RL。
+
+- `src/mirrorframe/box_observation_probe.py`：active，prepare/run/report CLI；输入冻结自动执行、训练来源及Control模型，输出纯框与匹配O真实回答和机会评分；不恢复非关节点失败。
+- `scripts/run_box_observation_probe.py`：active，单GPU顺序smoke/collect/report；输入冻结协议，输出唯一UTC-host run与终态，最多30秒GPU等待，无重试。
+- `tests/test_box_observation_probe.py`：active，unittest；验证自动几何、仅关节点失败解耦、不可用/不修复与渲染输入不变。
+- `docs/box_observation_probe_v1_protocol.md`：active，运行前范围、控制与机会门槛；与机器协议共同约束本轮，不代表RL准入。
+- `artifacts/box_observation_probe_v1/`：generated，box_observation_probe生成冻结清单/执行绑定/结果、独立审计和紧凑raw；完整视图/模型/教师记录留NAS。
