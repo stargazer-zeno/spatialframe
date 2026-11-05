@@ -32,3 +32,20 @@ class UtilityPolicyTests(unittest.TestCase):
         updated,info=reinforce(h,rows,{'q':'right'})
         self.assertEqual(info['accuracy_disagreement_pairs'],0)
         self.assertLess(updated['bias'],0.)
+
+    def test_independent_analytic_adam_matches_torch(self):
+        import importlib.util
+        import sys
+        from pathlib import Path
+        directory=Path(__file__).resolve().parents[1]/'scripts'
+        sys.path.insert(0,str(directory))
+        try:
+            spec=importlib.util.spec_from_file_location('utility_audit_test',directory/'audit_utility_policy.py')
+            module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        finally:sys.path.pop(0)
+        rng=np.random.default_rng(18);x=rng.normal(size=(30,39));y=rng.choice([-1.,0.,1.],size=30);h=initial(x,y)
+        for arm in ('Utility','Supervised'):
+            a,logs=train(x,y,h,arm);b,other=module.numpy_train(x,y,h,arm)
+            for step in (25,100,400):
+                self.assertLess(float(np.max(np.abs(np.r_[a[step]['weight'],a[step]['bias']]-np.r_[b[step]['weight'],b[step]['bias']]))),1e-10)
+            self.assertAlmostEqual(logs[-1]['loss'],other[-1]['loss'],places=10)

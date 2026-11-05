@@ -1,0 +1,17 @@
+{
+  "purpose": "Preserve real preflight failures; no model inference was repeated.",
+  "events": [
+    {
+      "action": "initial git commit",
+      "result": "index.lock existed while this session earlier git status was still completing; commit did not occur",
+      "recovery": "waited on own status session, verified no other git writer and lock absent; did not remove lock",
+      "fit_note": "fit ran after JSON protocol/source SHA freeze but before successful commit; source later committed 89d45ae"
+    },
+    {
+      "action": "first controller launch at 89d45ae",
+      "result": "SyntaxError at line29 before module execution, no run/model loading",
+      "recovery": "corrected placement of identical-policy skip in controller, py_compile passed, committed11ddc9e before first actual run"
+    }
+  ],
+  "evidence_verified": false
+}

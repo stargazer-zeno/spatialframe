@@ -4,6 +4,19 @@
 
 
 
+## 2026-11-06 02:49 直接收益训练选择失败，真实采样/更新/重载工程检查通过
+
+- 本轮为实质进展，目标仍未完成。[完整报告](utility_policy_v1_report.md)。同起点Utility/Supervised各400非零梯度步，但源图五折均按冻结规则选第0步；选中头与Init逐参数相同，参数delta0。Utility从0到400步：OOF净题目仍+7、调用369降235、净配对+6降+4；Supervised400步为+3/+2/226调用。未改选择排序，不把日志更新当策略改善。
+- 因三组最终策略是相同函数，不可能满足严格控制优势，保留72题/校准106题/实际在线16题明确未运行，evaluation_status=not_run_identical_selected_policies。最后36源图未暴露新答案，不能标为已验证。当前development_gain_gate=false。
+- 完成预定32fit题×2次真实Bernoulli动作采样及64次实际VLM回答，31选T/20缓存视图可用，正确55；缓存视图不冒充实际后端。1个采样对正确性不同，奖励梯度不只来自成本。一次真实REINFORCE SGD0.05更新，梯度norm0.04893538，参数L1变化0.00614095，另进程重载64预测完全一致；smoke头未进入评价，回答LoRA保持原Control。
+- 同pengxingchen-91/CIFS任务checkout/分支research/visual-agent-rl-v1-20261024。协议7499c9ea33d25db37777d580a479d93f72ced59a80d7ddae68c7747a15cf62c0，真实run `artifacts/runs/20261105T184808Z_pengxingchen-91_utility_policy_v1`，推理源码11ddc9e。controller2652995、smoke2653129、reload2653360已exit0且退出，UTC18:49:31结束，四卡空闲，无任务计算/等待器。
+- 317项完整unittest通过21.761秒；独立CPU审计5.582秒通过64生成/32特征/47种输入，NumPy复算全部Torch优化/选择最大1.22e-15，Torch反核真实NumPy采样梯度误差6.94e-18，更新误差1.08e-19。audit.json与completed保存证据。engineering_sampling_update_reload_passed=true不代表收益/目标通过。
+- 初次Git提交受本会话status短暂锁影响，未删锁，fit在JSON源码hash冻结后执行，成功提交89d45ae；首个控制器语法错误在任何run/模型加载前退出，修复提交11ddc9e后唯一实际运行。preflight_failures.json保留。紧凑证据随Git、完整hidden/视图/原冻结权重/环境NAS；原reward两项dirty和controls未改未提交。最终交付SHA在交付消息核验。
+- 下一已授权推进：将训练目标对齐配对主指标，仅训练奖励聚合同源两题，动作输入仍逐题独立；同起点监督控制、fit源图内选择，先验证配对奖励/梯度，再冻结新保留36图一次性评价。不得根据本轮已知CV追改v1选择；工程链路已证明，后续聚焦真实动态收益。仍须相对D和匹配控制的收益才能声称RL准入，目标保持active。
+
+### 以下为本轮历史记录，不代表仍在运行
+
+
 ## 2026-11-06 02:32 保守路由完成：两集合略有净增，但未超过随机路由
 
 - [完整报告](conservative_router_v1_report.md)。目标未达到，本轮实质实验已完成。fit512源图五折27候选选7维/岭0.2/阈值0，OOF净+7题/+6对；全fit一次精确岭拟合，匹配pair-shuffle控制，保存重载一致；无新VLM训练或RL。
