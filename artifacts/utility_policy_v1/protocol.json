@@ -1,0 +1,55 @@
+{
+  "version": "utility_policy_v1",
+  "seed": 20261108,
+  "files": {
+    "held.jsonl": "d4669b80f670a12d8499ee3a92f9a87419a2640d1102037f634e662d73dce5dc",
+    "calibration.jsonl": "dd32ff3e03e74664a39e90bf7c41f46a9d0fba2db1f6aa6906d4253c80757873",
+    "live.jsonl": "6aab4ed5aee9181e204a9dd970ec1dc1043254ff605bb5b659a42142f27659d8",
+    "smoke.jsonl": "fbfb8749d0d20a90dbeb902606042598db92edd900b3587ba452d2d02cc28182",
+    "bindings.jsonl": "82c917bdc3e5c36c2ee9cf885638add90ddff8a62f1f29f4146e1502288c4a98"
+  },
+  "sources": {
+    "utility_policy.py": "ec1d88b20e2ed51e22f03d00af89ba38841c531f90aee55f246ed78fca469aac",
+    "utility_policy_run.py": "50405bb2d053dc535346aff8f541ed436fdb27d23fc2fbaee90bb5065fc7dfb3"
+  },
+  "parent_protocol_sha256": "615b969bd21cc8eef1773fd55da3a270323f0f115b4b740fb01eb7f6afebc345",
+  "fit_raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+  "folds_sha256": "07d40c6b6a6c87f2ca7ac94cf6d564c89c2bfab693749a52940f0bf54b3feab0",
+  "columns": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+  ],
+  "cost": 0.005,
+  "kl": 0.01,
+  "optimizer": {
+    "name": "Adam",
+    "lr": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "clip_norm": 1.0,
+    "steps": [
+      0,
+      25,
+      100,
+      400
+    ],
+    "precision": "float64"
+  },
+  "init": "7 feature ridge penalty .2 trained on training fold only; logits=utility/.1; final full-fit init must reproduce prior Router",
+  "arms": "Utility: maximize mean p*(Tcorrect-Dcorrect-.005) minus .01 Bernoulli KL to initialization. Supervised: abs(gain)*BCE(sign(gain)) averaged over same full batch plus same KL. Ties have zero preference loss. Both same parameters/init/Adam/400 max updates; equal updates not equal compute.",
+  "selection": "fixed prior 5 source folds, independently choose each arm checkpoint0/25/100/400 by eligible question gain>0, pair gain>=0, >=4 nonnegative folds; lexicographic max pairgain, questiongain, fewer calls, earlier step; fallback0. Report all.",
+  "smoke": "first32 fit questions, each2 independent Bernoulli actions using seed20261108, actual frozen VLM answer generation; selected cached exact V3 tool, no gold input. Reward correct-.005call. One SGD .05 leave-one-out REINFORCE update from selected Utility head; save and separate-process reload. Smoke head never used for reported evaluation.",
+  "evaluation": "held72 + calibration106 seven actual modes D/T/O/INIT/UTILITY/SUPERVISED/UTILITY_O. live first16held D/UTILITY actual backend. No answer composition.",
+  "gate": "On both held/calibration: Utility correct>D, pairs>=D; Utility correct>=Supervised and pairs>=Supervised, with strictly greater correct OR fewer calls; Utility correct>=Init and pairs>=Init. On held Utility correct>=Utility_O; 0<calls<all both. >=1 actual available online call and exact live choice/status/answer reproduction. Actual sampling/logprob/reward, nonzero SGD and exact separate reload must pass. No requirement of statistical significance for exploratory RL entry; no independent final claims.",
+  "exposure": "remaining36 train sources are historically base-trained and right-body-heavy; no lower-left source remains. Old calibration exposed, no selection. Initial architecture chosen in earlier CV; current CV is development evidence, not nested final estimate.",
+  "evidence_verified": false,
+  "resume_supported": false
+}

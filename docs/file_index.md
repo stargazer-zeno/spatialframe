@@ -640,3 +640,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `docs/conservative_router_v1_report.md`：active，本阶段中文交付；输入冻结选择和完整真实生成/独立审计，报告正负迁移、对照同分、在线退化、成本/资源边界和下一动作。
 - `artifacts/conservative_router_v1/completed/`：generated/tracked，审计器从唯一NAS run复制原始评价/在线raw/config/status及实际后端raw，SHA见compact_manifest；不含权重和原hidden向量。
+
+- `src/mirrorframe/utility_policy.py`：active，prepare/fit CLI；输入已核验fit D/T反事实、分折和公开特征，输出同起点期望收益/动作监督策略、检查点选择、冻结保留来源。
+- `src/mirrorframe/utility_policy_run.py`：active，smoke/reload/evaluate/live CLI；输入冻结策略与回答模型，输出真实采样/奖励/REINFORCE更新重载证据及七条件评价/实际在线，gold只进入生成后的奖励。
+- `scripts/run_utility_policy.py`：active，顺序执行smoke→另进程reload→evaluate→live；至多一张空卡、30秒有界等待、无推理重试，输出run/controller状态。
+- `tests/test_utility_policy.py`：active，unittest；合成相反收益、采样梯度和仅成本差验证更新方向及奖励。
+- `docs/utility_policy_v1_protocol.md`：active，直接收益策略前瞻协议；定义目标、同起点控制、数据边界、真实更新与放宽的探索性RL门槛。
+- `artifacts/utility_policy_v1/`：generated，utility_policy及runner产生协议/清单/绑定、训练/OOF/策略头和真实核验证据；紧凑记录Git，完整run/特征/视图/原冻结模型NAS。
