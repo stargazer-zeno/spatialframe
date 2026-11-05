@@ -1,0 +1,147 @@
+{
+  "image_sha256": "fee50131a16f3f9a2f73726bfe660cdf765f45f6758e1c3a58840187370d3cf2",
+  "question": "穿黑色3号球衣挥棒的击球手的身后踮起脚尖的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "batter.",
+        "seconds": 8.059984227642417,
+        "candidates": [
+          {
+            "box": [
+              165.96441650390625,
+              55.39042663574219,
+              362.242431640625,
+              358.728515625
+            ],
+            "score": 0.3867475986480713,
+            "label": "batter"
+          },
+          {
+            "box": [
+              104.65485382080078,
+              55.0223388671875,
+              363.5070495605469,
+              359.3148193359375
+            ],
+            "score": 0.42720311880111694,
+            "label": "batter"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          78,
+          24,
+          390,
+          390
+        ],
+        "seconds": 6.160397073253989,
+        "candidates": [
+          {
+            "box": [
+              250.31768798828125,
+              278.213623046875,
+              282.9585876464844,
+              334.0110168457031
+            ],
+            "score": 0.3881538212299347,
+            "label": "foot"
+          },
+          {
+            "box": [
+              89.25225830078125,
+              302.4625549316406,
+              137.33993530273438,
+              330.3532409667969
+            ],
+            "score": 0.39012405276298523,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_jersey_identity",
+        "unsupported_owner_modifier:黑色3号球衣挥棒",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:身后踮起脚尖"
+      ],
+      "original": {
+        "owner_text": "穿黑色3号球衣挥棒",
+        "target_text": "击球手的身后踮起脚尖的脚",
+        "owner_query": "person.",
+        "target_query": "hand holding a ball.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "穿黑色3号球衣挥棒的击球手",
+        "target_text": "身后踮起脚尖的脚",
+        "owner_query": "batter.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿黑色3号球衣挥棒的击球手",
+        "target_text": "身后踮起脚尖的脚",
+        "owner_query": "batter.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿黑色3号球衣挥棒的击球手",
+      "target_text": "身后踮起脚尖的脚",
+      "owner_query": "batter.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        104.65485382080078,
+        55.0223388671875,
+        363.5070495605469,
+        359.3148193359375
+      ],
+      "score": 0.42720311880111694,
+      "label": "batter"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 14.220622142776847,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_048/V3.png",
+    "image_sha256": "d1a546d33ec57cd981ddde961df78dddb59b491b8386aa650e10f20a559a1ec8",
+    "render_seconds": 0.07799596711993217
+  },
+  "evidence_verified": false
+}

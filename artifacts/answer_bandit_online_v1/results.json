@@ -1,0 +1,125 @@
+{
+  "status": "complete",
+  "metrics": {
+    "Init_D": {
+      "correct": 84,
+      "pairs": 34,
+      "calls": 0,
+      "recorded_deployment_seconds": 32.26213092543185
+    },
+    "Init_R": {
+      "correct": 87,
+      "pairs": 37,
+      "calls": 77,
+      "recorded_deployment_seconds": 1034.0870074406266
+    },
+    "Init_RO": {
+      "correct": 84,
+      "pairs": 34,
+      "calls": 77,
+      "recorded_deployment_seconds": 1034.0878590345383
+    },
+    "RL_D": {
+      "correct": 83,
+      "pairs": 32,
+      "calls": 0,
+      "recorded_deployment_seconds": 32.12547361291945
+    },
+    "RL_R": {
+      "correct": 87,
+      "pairs": 36,
+      "calls": 77,
+      "recorded_deployment_seconds": 1034.4668878801167
+    },
+    "RL_RO": {
+      "correct": 84,
+      "pairs": 33,
+      "calls": 77,
+      "recorded_deployment_seconds": 1034.3181015532464
+    },
+    "SFT_D": {
+      "correct": 85,
+      "pairs": 34,
+      "calls": 0,
+      "recorded_deployment_seconds": 32.13237817212939
+    },
+    "SFT_R": {
+      "correct": 87,
+      "pairs": 36,
+      "calls": 77,
+      "recorded_deployment_seconds": 1034.484024586156
+    },
+    "SFT_RO": {
+      "correct": 84,
+      "pairs": 33,
+      "calls": 77,
+      "recorded_deployment_seconds": 1034.3320342358202
+    }
+  },
+  "source_bootstrap": {
+    "RL_D": {
+      "question_gain": 4,
+      "pair_gain": 4,
+      "question_delta_ci95": [
+        -0.009615384615384616,
+        0.09615384615384616
+      ],
+      "pair_delta_ci95": [
+        -0.019230769230769232,
+        0.19230769230769232
+      ]
+    },
+    "RL_RO": {
+      "question_gain": 3,
+      "pair_gain": 3,
+      "question_delta_ci95": [
+        -0.009615384615384616,
+        0.07692307692307693
+      ],
+      "pair_delta_ci95": [
+        -0.019230769230769232,
+        0.15384615384615385
+      ]
+    },
+    "Init_R": {
+      "question_gain": 0,
+      "pair_gain": -1,
+      "question_delta_ci95": [
+        -0.038461538461538464,
+        0.038461538461538464
+      ],
+      "pair_delta_ci95": [
+        -0.07692307692307693,
+        0.038461538461538464
+      ]
+    },
+    "SFT_R": {
+      "question_gain": 0,
+      "pair_gain": 0,
+      "question_delta_ci95": [
+        0.0,
+        0.0
+      ],
+      "pair_delta_ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "physical_tool_requests": 77,
+  "physical_backend_component_calls": 197,
+  "available_tool_requests": 55,
+  "cache_hits": 0,
+  "reproduction": {
+    "decisions_same": true,
+    "answers_same": true,
+    "feature_max_error": 0.0,
+    "logprob_max_error": 0.0,
+    "passed": true
+  },
+  "online_agent_utility_gate": true,
+  "development_rl_readiness": true,
+  "prior_rl_superiority_gate": false,
+  "independent_generalization_proven": false,
+  "evidence_verified": false
+}

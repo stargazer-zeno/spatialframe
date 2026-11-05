@@ -1,0 +1,156 @@
+{
+  "image_sha256": "512813e35f8a1ce4bb98d40fc605a2344584d245cd09d4b013a959e2528f57dc",
+  "question": "穿蓝白条纹上衣的花滑运动员的接触冰面的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "figure skater.",
+        "seconds": 5.118950983509421,
+        "candidates": [
+          {
+            "box": [
+              50.07365417480469,
+              35.92778396606445,
+              189.87060546875,
+              213.05484008789062
+            ],
+            "score": 0.8686308860778809,
+            "label": "figure skater"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot.",
+        "crop_box": [
+          36,
+          18,
+          204,
+          224
+        ],
+        "seconds": 6.251572983339429,
+        "candidates": [
+          {
+            "box": [
+              139.94622802734375,
+              101.36637115478516,
+              153.24024963378906,
+              112.5709228515625
+            ],
+            "score": 0.3686591684818268,
+            "label": "foot"
+          },
+          {
+            "box": [
+              114.65797424316406,
+              183.31231689453125,
+              128.52842712402344,
+              194.41221618652344
+            ],
+            "score": 0.367206335067749,
+            "label": "foot"
+          },
+          {
+            "box": [
+              114.51197814941406,
+              178.92250061035156,
+              128.66403198242188,
+              194.56674194335938
+            ],
+            "score": 0.2913708984851837,
+            "label": "foot"
+          },
+          {
+            "box": [
+              119.76947784423828,
+              99.5689926147461,
+              153.264892578125,
+              113.2911376953125
+            ],
+            "score": 0.2758190333843231,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:蓝白条纹上衣",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:接触冰面"
+      ],
+      "original": {
+        "owner_text": "穿蓝白条纹上衣的花滑运动员",
+        "target_text": "接触冰面的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿蓝白条纹上衣的花滑运动员",
+        "target_text": "接触冰面的脚",
+        "owner_query": "figure skater.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿蓝白条纹上衣的花滑运动员",
+        "target_text": "接触冰面的脚",
+        "owner_query": "figure skater.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿蓝白条纹上衣的花滑运动员",
+      "target_text": "接触冰面的脚",
+      "owner_query": "figure skater.",
+      "target_query": "foot.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        50.07365417480469,
+        35.92778396606445,
+        189.87060546875,
+        213.05484008789062
+      ],
+      "score": 0.8686308860778809,
+      "label": "figure skater"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.370782377198339,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_064/V3.png",
+    "image_sha256": "70f2450e2004da553e7a5fd31460ca598092420395555d2c76903c6ca2d91cfe",
+    "render_seconds": 0.024003196507692337
+  },
+  "evidence_verified": false
+}

@@ -1,0 +1,155 @@
+{
+  "image_sha256": "56088909261f34fd1d8b2a951ecefab96450e820b5389e764763d065c0de579e",
+  "question": "站立浅蓝上衣男子的托盘子的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man wearing light blue shirt.",
+        "seconds": 8.019194334745407,
+        "candidates": [
+          {
+            "box": [
+              398.05438232421875,
+              104.74226379394531,
+              529.8887329101562,
+              249.1694793701172
+            ],
+            "score": 0.3964200019836426,
+            "label": "shirt"
+          },
+          {
+            "box": [
+              377.82049560546875,
+              45.28268051147461,
+              530.2232666015625,
+              315.38690185546875
+            ],
+            "score": 0.5323197245597839,
+            "label": "man"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand.",
+        "crop_box": [
+          362,
+          18,
+          546,
+          343
+        ],
+        "seconds": 8.467552414163947,
+        "candidates": [
+          {
+            "box": [
+              58.53960418701172,
+              234.27374267578125,
+              85.5158920288086,
+              268.7559509277344
+            ],
+            "score": 0.529452383518219,
+            "label": "hand"
+          },
+          {
+            "box": [
+              15.181864738464355,
+              197.59605407714844,
+              45.95595169067383,
+              229.13865661621094
+            ],
+            "score": 0.5100314617156982,
+            "label": "hand"
+          },
+          {
+            "box": [
+              172.03512573242188,
+              283.46575927734375,
+              184.0,
+              324.9188232421875
+            ],
+            "score": 0.3339022397994995,
+            "label": "hand"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:站立",
+        "unsupported_target_modifier:托盘子"
+      ],
+      "original": {
+        "owner_text": "站立浅蓝上衣男子",
+        "target_text": "托盘子的手",
+        "owner_query": "man.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "站立浅蓝上衣男子",
+        "target_text": "托盘子的手",
+        "owner_query": "man wearing light blue shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "站立浅蓝上衣男子",
+        "target_text": "托盘子的手",
+        "owner_query": "man wearing light blue shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "站立浅蓝上衣男子",
+      "target_text": "托盘子的手",
+      "owner_query": "man wearing light blue shirt.",
+      "target_query": "hand.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        377.82049560546875,
+        45.28268051147461,
+        530.2232666015625,
+        315.38690185546875
+      ],
+      "score": 0.5323197245597839,
+      "label": "man"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 16.487026009708643,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_010/V3.png",
+    "image_sha256": "97ce766899ba202d28a3f4632fbcf35182a772ddcd699efd22dc2803f1e0316c",
+    "render_seconds": 0.07256248034536839
+  },
+  "evidence_verified": false
+}

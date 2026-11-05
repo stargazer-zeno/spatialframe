@@ -1,0 +1,154 @@
+{
+  "image_sha256": "ccf9e866386d1912f7a5146eb821bec2b75febd885830b9ed16586b187f4c103",
+  "question": "白衣网球运动员的脚跟抬起的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "tennis player wearing white shirt.",
+        "seconds": 6.261312475427985,
+        "candidates": [
+          {
+            "box": [
+              158.35040283203125,
+              54.72275161743164,
+              530.2870483398438,
+              493.350341796875
+            ],
+            "score": 0.43013790249824524,
+            "label": "tennis player"
+          },
+          {
+            "box": [
+              316.0202331542969,
+              103.90894317626953,
+              490.6043701171875,
+              296.9290771484375
+            ],
+            "score": 0.3431815207004547,
+            "label": "shirt"
+          },
+          {
+            "box": [
+              227.4781951904297,
+              56.14916229248047,
+              527.2661743164062,
+              492.52410888671875
+            ],
+            "score": 0.3585088849067688,
+            "label": "tennis player"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          121,
+          10,
+          568,
+          538
+        ],
+        "seconds": 6.149491285905242,
+        "candidates": [
+          {
+            "box": [
+              203.47903442382812,
+              436.0638427734375,
+              287.71063232421875,
+              479.84161376953125
+            ],
+            "score": 0.38214272260665894,
+            "label": "foot"
+          },
+          {
+            "box": [
+              336.588623046875,
+              434.6565856933594,
+              404.38232421875,
+              477.6207580566406
+            ],
+            "score": 0.3645610809326172,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_target_modifier:脚跟"
+      ],
+      "original": {
+        "owner_text": "白衣网球运动员",
+        "target_text": "脚跟抬起的鞋",
+        "owner_query": "person wearing white shirt.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "白衣网球运动员",
+        "target_text": "脚跟抬起的鞋",
+        "owner_query": "tennis player wearing white shirt.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "白衣网球运动员",
+        "target_text": "脚跟抬起的鞋",
+        "owner_query": "tennis player wearing white shirt.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "白衣网球运动员",
+      "target_text": "脚跟抬起的鞋",
+      "owner_query": "tennis player wearing white shirt.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        158.35040283203125,
+        54.72275161743164,
+        530.2870483398438,
+        493.350341796875
+      ],
+      "score": 0.43013790249824524,
+      "label": "tennis player"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.41109542362392,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_069/V3.png",
+    "image_sha256": "05adccad10420691f8a81b11f87cf60a7cfe909411295a759540e6c837afc6ca",
+    "render_seconds": 0.14963635616004467
+  },
+  "evidence_verified": false
+}

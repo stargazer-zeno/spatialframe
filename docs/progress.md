@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-06 完整在线审计通过，达到RL开发入口
+
+- [完整报告](answer_bandit_online_v1_report.md)：104题/52图现场运行，Init D/R/RO为84/34、87/37、84/34；RL为83/32、87/36、84/33；SFT为85/34、87/36、84/33（正确题/完整对）。RL工具相对自身D+4题/+4对、相对RO+3/+3，开发入口通过；RL未胜过Init/SFT，旧pilot_gain_gate=false保留。区间包含零、来源历史暴露、三类受限回答，不能声称稳定/独立泛化收益。
+- 实际104特征+936回答，77物理工具请求/197组件，55可用/22不可用，零缓存；每R/RO策略计77部署请求。全部104决定/936答案复现，特征/logprob误差0；独立审计236输入/2338事件通过21.452秒，完整341测试通过21.676秒。结合上轮真实128动作、8非零更新和保存重载审核，进入RL开发阶段的目标已达到，不把RL执行等同质量胜出。
+- 同pengxingchen-91/CIFS任务checkout/分支research/visual-agent-rl-v1-20261024；推理源码5204d91，协议8144249f563ba66fc11da5763a842315ffd2e238c7c7a2e1990a114caf3abf69；唯一run artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1。controller2664438、online2664446、report2665020均exit0，UTC21:34:19终态，audit2665030亦退出；同host确认无本任务计算/等待器，四卡空闲。
+- online1401.669秒，report1.678秒；raw SHA 2eea208aa264c5ed3a00d0fe234a7574b8b552f33db186fc91e02d35daa64617。紧凑原始工具/事件/概率/审计与资源索引Git；模型/独特RL和SFT adapter/完整图像hidden留NAS，路径与SHA见resource_index/protocol。原reward两项dirty与controls未改未提交；交付远端SHA另行核验。
+- 本阶段收口，无未完成运行或缺失资源；最后36源图未开放。后续按计划有预算地优化RL质量并保留Init/追加SFT/成本对照，不再重复入口诊断；独立泛化仍需新来源协议。当前不能将RL模型替换Init称作已证明改善。
+
+### 以下为历史记录，不代表仍在运行或当前目标未完成
+
 ## 2026-11-06 真实回答LoRA RL/SFT试点完成，有工具收益但无RL额外优势
 
 - [完整报告](answer_bandit_v1_report.md)。正式RL8步/32题/128真实三类动作，7题组有正确性奖励方差、8非零梯度步，LoRA L1变化104.14371417；SFT10步/40题次，L1变化118.98634362。smoke2步也通过，三个checkpoint独立重载概率误差0、参考冻结。已实际执行探索性RL，不是模拟训练或仅拟合路由头。

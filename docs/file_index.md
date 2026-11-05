@@ -721,3 +721,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_answer_bandit_online.py`：active，unittest；核验多adapter hash命名隔离与切换后完全冻结，实际权重/数值由在线运行验证。
 - `docs/answer_bandit_online_v1_protocol.md`：active，在线开发收益/工程RL入口前瞻协议；区分开发入口与旧RL额外优势失败、实际调用与控制共享、复现与独立泛化。
 - `artifacts/answer_bandit_online_v1/`：generated，answer_bandit_online生成冻结输入/模型协议、完整在线原始证据与审计/资源索引；紧凑记录Git，权重/完整图像/环境NAS。
+- `scripts/audit_answer_bandit_online.py`：active，--run独立CPU审计；重建现场特征/路由、真实原V3检测/pose/像素、事件顺序与概率/完整源图评分/区间，核验回放一致和开发RL入口，归档实际工具证据。
+
+- `docs/answer_bandit_online_v1_report.md`：active，完整104题真实在线结果及RL开发入口交付；输入原始事件/工具/概率与独立审计，报告有限工具收益、成本、RL无额外优势、资源身份和后续边界。

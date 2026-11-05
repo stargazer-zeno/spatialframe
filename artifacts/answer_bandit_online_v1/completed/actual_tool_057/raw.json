@@ -1,0 +1,49 @@
+{
+  "image_sha256": "2d8030b1987f308c4e99c00d6316e71ea08f52751ad4bf501a10f9e9ab8978e9",
+  "question": "白黑衣冲浪者的板前部脚中心位于该人物双髋中点的画面左侧还是画面右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_owner_target_structure"
+      ],
+      "warnings": [],
+      "original": {
+        "owner_text": "白黑衣冲浪者",
+        "target_text": "板前部脚",
+        "owner_query": "person wearing black shirt.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": null,
+      "draft": null
+    },
+    "error": "ValueError: unsupported_owner_target_structure",
+    "elapsed_seconds": 8.097663521766663e-05,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "query_unavailable",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_057/V3.png",
+    "image_sha256": "23f8cb78c361452edf2ce9ff05321e08c3ccbff1e155c3aee45965af5ad8abdd",
+    "render_seconds": 0.09707887843251228
+  },
+  "evidence_verified": false
+}

@@ -1,0 +1,60 @@
+{
+  "image_sha256": "be5151284412354fac09107db5e526a21ec3423a3da4db7bc4b7d7c9a3c235f6",
+  "question": "前景2号深色排球服运动员的未高举并弯在身旁的手臂中心位于该人物双肩中点的画面左侧还是画面右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_negation"
+      ],
+      "warnings": [
+        "unsupported_jersey_identity",
+        "unsupported_owner_modifier:2号深色排球服",
+        "unsupported_target_modifier:未弯在身旁"
+      ],
+      "original": {
+        "owner_text": "前景2号深色排球服运动员",
+        "target_text": "未高举并弯在身旁的手臂",
+        "owner_query": "person in the foreground.",
+        "target_query": "arm.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": null,
+      "draft": {
+        "owner_text": "前景2号深色排球服运动员",
+        "target_text": "未高举并弯在身旁的手臂",
+        "owner_query": "athlete in the foreground.",
+        "target_query": "arm raised.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "error": "ValueError: unsupported_negation",
+    "elapsed_seconds": 0.00019581802189350128,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "query_unavailable",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_016/V3.png",
+    "image_sha256": "ab323862e0cca9669528c5f174c4ee4d99f909687d6240e6fc67cf22e6653fd0",
+    "render_seconds": 0.0176029521971941
+  },
+  "evidence_verified": false
+}

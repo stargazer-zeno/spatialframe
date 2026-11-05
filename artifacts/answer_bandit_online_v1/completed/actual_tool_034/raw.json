@@ -1,0 +1,166 @@
+{
+  "image_sha256": "f178d111b2942e30520fc117503371fcb9eb8f3223afb3bff76f88f1cf979e3f",
+  "question": "穿蓝色82号比赛服的跨栏运动员的向前跨出的腿属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "athlete.",
+        "seconds": 4.954775998368859,
+        "candidates": [
+          {
+            "box": [
+              38.221099853515625,
+              4.869256973266602,
+              195.94847106933594,
+              223.82086181640625
+            ],
+            "score": 0.4713681936264038,
+            "label": "athlete"
+          },
+          {
+            "box": [
+              44.34823226928711,
+              4.932923316955566,
+              195.7753448486328,
+              204.92306518554688
+            ],
+            "score": 0.29069823026657104,
+            "label": "athlete"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "leg.",
+        "crop_box": [
+          22,
+          0,
+          212,
+          224
+        ],
+        "seconds": 6.038478601723909,
+        "candidates": [
+          {
+            "box": [
+              18.701400756835938,
+              158.44876098632812,
+              77.38987731933594,
+              224.0
+            ],
+            "score": 0.31681549549102783,
+            "label": "leg"
+          },
+          {
+            "box": [
+              87.96846771240234,
+              126.42796325683594,
+              146.6828155517578,
+              188.9951171875
+            ],
+            "score": 0.2975221276283264,
+            "label": "leg"
+          },
+          {
+            "box": [
+              16.876323699951172,
+              126.50358581542969,
+              145.9238739013672,
+              224.0
+            ],
+            "score": 0.2526557147502899,
+            "label": "leg"
+          },
+          {
+            "box": [
+              103.04655456542969,
+              126.45829772949219,
+              146.6416015625,
+              189.02713012695312
+            ],
+            "score": 0.2866455614566803,
+            "label": "leg"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_jersey_identity",
+        "unsupported_owner_modifier:蓝色82号比赛服跨栏",
+        "unsupported_target_modifier:向前跨出"
+      ],
+      "original": {
+        "owner_text": "穿蓝色82号比赛服的跨栏运动员",
+        "target_text": "向前跨出的腿",
+        "owner_query": "person.",
+        "target_query": "leg stepping forward.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿蓝色82号比赛服的跨栏运动员",
+        "target_text": "向前跨出的腿",
+        "owner_query": "athlete.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿蓝色82号比赛服的跨栏运动员",
+        "target_text": "向前跨出的腿",
+        "owner_query": "athlete.",
+        "target_query": "leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿蓝色82号比赛服的跨栏运动员",
+      "target_text": "向前跨出的腿",
+      "owner_query": "athlete.",
+      "target_query": "leg.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        38.221099853515625,
+        4.869256973266602,
+        195.94847106933594,
+        223.82086181640625
+      ],
+      "score": 0.4713681936264038,
+      "label": "athlete"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 10.993493592366576,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_034/V3.png",
+    "image_sha256": "b07ccc566bcb90191785a0f93dd6f8135aca5c308daeba552829ee0d27d3ee36",
+    "render_seconds": 0.02435780130326748
+  },
+  "evidence_verified": false
+}

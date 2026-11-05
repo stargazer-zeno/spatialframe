@@ -1,0 +1,49 @@
+{
+  "image_sha256": "ff52349766c0353b19184286ebcd7d7b8b1d8481fba925692433f6cec9d3ccf0",
+  "question": "穿牛仔裤滑板者的踩在地上的脚中心位于该人物双髋中点的画面左侧还是画面右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_owner_target_structure"
+      ],
+      "warnings": [],
+      "original": {
+        "owner_text": "穿牛仔裤滑板者",
+        "target_text": "踩在地上的脚",
+        "owner_query": "person.",
+        "target_query": "foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": null,
+      "draft": null
+    },
+    "error": "ValueError: unsupported_owner_target_structure",
+    "elapsed_seconds": 8.132867515087128e-05,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "query_unavailable",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_041/V3.png",
+    "image_sha256": "5fd41d17bb6e9152053b9e93d2b89ce917b938e315c3b90407b4639b8f602f48",
+    "render_seconds": 0.08214739151299
+  },
+  "evidence_verified": false
+}

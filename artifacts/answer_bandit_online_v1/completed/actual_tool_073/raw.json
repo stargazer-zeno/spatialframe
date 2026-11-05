@@ -1,0 +1,164 @@
+{
+  "image_sha256": "9a313437d2eab7bc5bfc5210e97f7ea830ae6d953723e222524876484139708f",
+  "question": "红裙花滑女子的高举的腿属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "woman wearing red dress.",
+        "seconds": 5.383170049637556,
+        "candidates": [
+          {
+            "box": [
+              6.085112571716309,
+              23.125076293945312,
+              202.30223083496094,
+              197.32577514648438
+            ],
+            "score": 0.3282802999019623,
+            "label": "woman"
+          },
+          {
+            "box": [
+              5.891543388366699,
+              13.85408878326416,
+              214.52371215820312,
+              199.67698669433594
+            ],
+            "score": 0.30897068977355957,
+            "label": "woman"
+          },
+          {
+            "box": [
+              70.59867858886719,
+              43.8015022277832,
+              152.3294677734375,
+              123.14209747314453
+            ],
+            "score": 0.29305675625801086,
+            "label": "dress"
+          },
+          {
+            "box": [
+              70.70806884765625,
+              42.815673828125,
+              182.57591247558594,
+              123.21176147460938
+            ],
+            "score": 0.2510485053062439,
+            "label": "dress"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "leg raised.",
+        "crop_box": [
+          0,
+          5,
+          222,
+          215
+        ],
+        "seconds": 5.657274005934596,
+        "candidates": [
+          {
+            "box": [
+              103.527099609375,
+              114.03192138671875,
+              132.9970703125,
+              193.35498046875
+            ],
+            "score": 0.3504458963871002,
+            "label": "leg"
+          },
+          {
+            "box": [
+              45.338340759277344,
+              120.55725860595703,
+              111.69013977050781,
+              174.5196990966797
+            ],
+            "score": 0.34060007333755493,
+            "label": "leg"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:花滑"
+      ],
+      "original": {
+        "owner_text": "红裙花滑女子",
+        "target_text": "高举的腿",
+        "owner_query": "woman wearing red dress.",
+        "target_query": "raised leg.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "红裙花滑女子",
+        "target_text": "高举的腿",
+        "owner_query": "woman wearing red dress.",
+        "target_query": "leg raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "红裙花滑女子",
+        "target_text": "高举的腿",
+        "owner_query": "woman wearing red dress.",
+        "target_query": "leg raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "红裙花滑女子",
+      "target_text": "高举的腿",
+      "owner_query": "woman wearing red dress.",
+      "target_query": "leg raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        6.085112571716309,
+        23.125076293945312,
+        202.30223083496094,
+        197.32577514648438
+      ],
+      "score": 0.3282802999019623,
+      "label": "woman"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 11.040677152574062,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_073/V3.png",
+    "image_sha256": "13ceb3f3a2011bc028d1db7d5dac54c130e5c30626119db697d11376046fd3d4",
+    "render_seconds": 0.02149239555001259
+  },
+  "evidence_verified": false
+}

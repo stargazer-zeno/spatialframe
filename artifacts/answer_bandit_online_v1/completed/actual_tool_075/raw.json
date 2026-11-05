@@ -1,0 +1,145 @@
+{
+  "image_sha256": "a05b0a79224bc67d4ebd72ea4ae7da59fe13c3443ad0111e2bd8e6b4e4e7f799",
+  "question": "后方穿蓝色球衣投球的人的向后抬起的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person wearing blue jersey in the background.",
+        "seconds": 7.349861854687333,
+        "candidates": [
+          {
+            "box": [
+              65.35551452636719,
+              136.14378356933594,
+              208.5330047607422,
+              310.1293640136719
+            ],
+            "score": 0.35653120279312134,
+            "label": "person"
+          },
+          {
+            "box": [
+              204.07740783691406,
+              114.23102569580078,
+              335.0431823730469,
+              257.22894287109375
+            ],
+            "score": 0.33631613850593567,
+            "label": "jersey"
+          },
+          {
+            "box": [
+              147.6096954345703,
+              161.41683959960938,
+              205.45094299316406,
+              213.5201873779297
+            ],
+            "score": 0.29633399844169617,
+            "label": "jersey"
+          },
+          {
+            "box": [
+              197.67526245117188,
+              45.52845001220703,
+              380.2906799316406,
+              357.85272216796875
+            ],
+            "score": 0.4143676459789276,
+            "label": "person"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          179,
+          14,
+          399,
+          360
+        ],
+        "seconds": 8.610611081123352,
+        "candidates": []
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:投球",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:向后"
+      ],
+      "original": {
+        "owner_text": "后方穿蓝色球衣投球",
+        "target_text": "人的向后抬起的脚",
+        "owner_query": "person.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "后方穿蓝色球衣投球的人",
+        "target_text": "向后抬起的脚",
+        "owner_query": "person wearing blue jersey in the background.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "后方穿蓝色球衣投球的人",
+        "target_text": "向后抬起的脚",
+        "owner_query": "person wearing blue jersey in the background.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "后方穿蓝色球衣投球的人",
+      "target_text": "向后抬起的脚",
+      "owner_query": "person wearing blue jersey in the background.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        197.67526245117188,
+        45.52845001220703,
+        380.2906799316406,
+        357.85272216796875
+      ],
+      "score": 0.4143676459789276,
+      "label": "person"
+    },
+    "error": "ValueError: no valid detection",
+    "elapsed_seconds": 15.960728593170643,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T211056Z_pengxingchen-91_answer_bandit_online_v1/online/actual_tool_075/V3.png",
+    "image_sha256": "52c35114525fdd4b979f272a482b047d72e69433bfcc241dcd4a38a71fc41160",
+    "render_seconds": 0.14828943647444248
+  },
+  "evidence_verified": false
+}
