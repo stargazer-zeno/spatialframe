@@ -683,3 +683,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_posttool_verifier.py`：active，unittest；验证公开置信度、候选相同处理、仅公开不同候选拟合和来源模式匹配打乱。
 - `docs/posttool_verifier_v1_protocol.md`：active，工具后校验前瞻协议；定义采集绑定、特征/候选/控制与阶段边界，不追改旧实验。
 - `artifacts/posttool_verifier_v1/`：generated，posttool_verifier与collector生成协议/清单、置信度原始数据、OOF/控制头和审计；紧凑记录Git，完整run/重建视图/原模型NAS。
+
+- `scripts/audit_posttool_verifier.py`：active，--run独立CPU审计；重建图像/token/置信度，SVD复算源图CV和控制头、匹配打乱与选择，归档真实前向/旧答案复用证据，明确未完成保留/在线/RL。
+
+- `docs/posttool_verifier_v1_report.md`：active，本轮结果/审计/资源交付与下一步；输入training/audit/completed，记录未超过强起点、未进入RL。

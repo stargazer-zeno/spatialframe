@@ -33,3 +33,17 @@ class PosttoolTests(unittest.TestCase):
         self.assertEqual(sorted(shuffled.tolist()),sorted(y.tolist()))
         self.assertTrue(np.array_equal(mask,mask[indices]))
         for i in range(0,len(y),2):self.assertEqual(indices[i+1],indices[i]+1)
+
+    def test_independent_svd_matches_ridge(self):
+        import importlib.util
+        import sys
+        from pathlib import Path
+        directory=Path(__file__).resolve().parents[1]/'scripts';sys.path.insert(0,str(directory))
+        try:
+            spec=importlib.util.spec_from_file_location('posttool_audit_test',directory/'audit_posttool_verifier.py')
+            module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        finally:sys.path.pop(0)
+        rng=np.random.default_rng(4);x=rng.normal(size=(30,4));y=rng.choice([-1,0,1],30);mask=rng.random(30)>.4
+        for columns in ([0],[0,1,2,3]):
+            a=fit_head(x,y,mask,columns,.2);b=module.svd_head(x,y,mask,columns,.2)
+            self.assertLess(float(np.max(np.abs(np.r_[a['weight'],a['bias']]-np.r_[b['weight'],b['bias']]))),1e-10)

@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-06 工具后校验完成，未超过强起点，RL目标未达到
+
+- [完整报告](posttool_verifier_v1_report.md)：1040次真实置信度前向完成，新答案生成0；复用1560个原真实候选。四候选源图CV最好418题/172对，与Init持平；D411/166、固定T417/171、置信度启发式413/166。selected=null，未训练最终头，未开展保留/校准/在线/RL，不把训练缓存组合当动态收益。
+- 独立审计通过888种输入的token/像素/模型/原记录核验，1040前向无argmax差异；置信度误差2.67e-15、独立SVD OOF误差6.33e-14。330项完整测试通过22.662秒，审计67.801秒。正式采集469.981秒、fit进程2.245秒。
+- 同pengxingchen-91/CIFS任务checkout、分支research/visual-agent-rl-v1-20261024；推理源码a4b1405，协议de371b9e84d9fdc83942c22e35ba38dce26d10cdafd80305a6bf05f3062626ec。唯一run `artifacts/runs/20261105T195214Z_pengxingchen-91_posttool_verifier_v1`；controller2657588及smoke2657600/collect2657775/fit2658143均exit0，于UTC20:00:48结束，审计2658217也已退出，无计算/等待器；四卡空闲。原reward两项dirty和controls保持不动。
+- 正式raw SHA a5bead7f89f3f797f2c0841d415076afa8f931c01f4edd65e4ec8541ab924b50；冻结LoRA未变。compact_manifest/resource_index绑定Git紧凑证据和NAS完整运行/教师记录/模型，最终远端SHA另在交付消息核验。
+- 下一：工具候选仅36/512与直答不同，优先做训练来源、有预算的观察/回答方式对照，提高真实纠错机会；保持D/同模型/匹配无标记控制，先源图内验证收益，再开放最后36图及实际episode/采样更新。不可继续追调本轮门槛，当前不是缺GPU，目标仍未完成。
+
+### 以下为历史记录，不代表仍在运行
+
 ## 2026-11-06 03:27 完整隐藏表示CV无新增优势，未启动新GPU阶段
 
 - [完整报告](hidden_router_v1_report.md)。本轮复用512个已核验hidden和真实D/T，完整2560/原投影32×四岭惩罚×两阈值共16候选，预处理和强7维起点仅训练折拟合。强起点OOF418题/172对/369调用；完整最好417/171，投影唯一同分候选380调用。selected=null、cv_added_information=false，不把未选模型当收益。

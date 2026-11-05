@@ -1,0 +1,65 @@
+{
+  "source_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T195214Z_pengxingchen-91_posttool_verifier_v1",
+  "controller": {
+    "host": "pengxingchen-91",
+    "pid": 2657588,
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T195214Z_pengxingchen-91_posttool_verifier_v1",
+    "status": "complete",
+    "stages": [
+      {
+        "stage": "smoke",
+        "pid": 2657600,
+        "exit_code": 0,
+        "seconds": 42.00289581157267
+      },
+      {
+        "stage": "collect",
+        "pid": 2657775,
+        "exit_code": 0,
+        "seconds": 469.9811997488141
+      },
+      {
+        "stage": "fit",
+        "pid": 2658143,
+        "exit_code": 0,
+        "seconds": 2.2454497646540403
+      }
+    ],
+    "child_pid": 2658143,
+    "command": [
+      "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+      "-m",
+      "mirrorframe.posttool_verifier",
+      "fit",
+      "--run",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T195214Z_pengxingchen-91_posttool_verifier_v1/collect"
+    ],
+    "finished_utc": "2026-11-05T20:00:48Z"
+  },
+  "teachers": {
+    "fit": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/collect",
+      "raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+      "config_sha256": "ae26ec450e1e661e825c404b0a0acc8a140bd87c7c0164c9b5d01d295a68a3ec"
+    },
+    "smoke": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/smoke",
+      "raw_sha256": "2f83d01a3661c4d31d3a366fed0f9bcf112aa32dd4654a076fb779f9643485a1",
+      "config_sha256": "e4f972bee62c4ee31e2755a79b7a467ff7bd0954f13d33bcaf1e631a5bf39042"
+    }
+  },
+  "answer_adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Control/adapter",
+    "sha256": {
+      "adapter_config.json": "cb2b4456d2a563e8b0a098b9c49ce2d4db4db2c7a1b56844a18e0b801a1cd6ca",
+      "adapter_model.safetensors": "8abe142a9558f09a8b4059319c8b212ca3eabc1ebc48092333f98248b5afaa19"
+    }
+  },
+  "answer_lora_sha256": "6411a46c26f9deb447f7966da1b76dc3d05c7c3cafd6c560e61a5e75817f7fee",
+  "git_tracked": "protocol/input lists, compact confidence raw/config/status, CV/heads/audit",
+  "transfer_required": "NAS original teacher runs/images/tool views, frozen model/adapter, new run views/source snapshots and environment",
+  "regenerable": "canvas views from bound tool/original pixels; CPU reports from immutable raw",
+  "new_answer_generations": 0,
+  "held_sources_unrun": 36,
+  "evidence_verified": false
+}
