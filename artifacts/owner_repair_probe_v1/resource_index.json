@@ -1,0 +1,86 @@
+{
+  "source_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T202712Z_pengxingchen-91_owner_repair_probe_v1",
+  "controller": {
+    "host": "pengxingchen-91",
+    "pid": 2660353,
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T202712Z_pengxingchen-91_owner_repair_probe_v1",
+    "status": "complete",
+    "stages": [
+      {
+        "stage": "locate",
+        "pid": 2660357,
+        "exit_code": 0,
+        "seconds": 305.30636843293905
+      },
+      {
+        "stage": "answer",
+        "pid": 2660752,
+        "exit_code": 0,
+        "seconds": 101.7828471083194
+      },
+      {
+        "stage": "report",
+        "pid": 2660933,
+        "exit_code": 0,
+        "seconds": 1.3954371232539415
+      }
+    ],
+    "child_pid": 2660933,
+    "command": [
+      "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+      "-m",
+      "mirrorframe.owner_repair_probe",
+      "report",
+      "--output",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T202712Z_pengxingchen-91_owner_repair_probe_v1"
+    ],
+    "finished_utc": "2026-11-05T20:34:01Z"
+  },
+  "teachers": {
+    "fit": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/collect",
+      "raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+      "config_sha256": "ae26ec450e1e661e825c404b0a0acc8a140bd87c7c0164c9b5d01d295a68a3ec"
+    },
+    "smoke": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/smoke",
+      "raw_sha256": "2f83d01a3661c4d31d3a366fed0f9bcf112aa32dd4654a076fb779f9643485a1",
+      "config_sha256": "e4f972bee62c4ee31e2755a79b7a467ff7bd0954f13d33bcaf1e631a5bf39042"
+    }
+  },
+  "backend": {
+    "version": "formal_question_observations_v2",
+    "source_sha256": {
+      "fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+      "query_repair_v3.py": "7f1d69aea9581e3b0ef3d18175792927fdaf47617e6a4984dc9793b71cdaa2e6",
+      "visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+    },
+    "resource_mapping_sha256": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "device": "cpu",
+    "query_equivalence": "Exact full adapt() result equality",
+    "render_prompt_sha256": "49675a5872f261dde8825b70dcfa3e0df8dd7e42aedccc736163e929da43354c"
+  },
+  "answer_adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Control/adapter",
+    "sha256": {
+      "adapter_config.json": "cb2b4456d2a563e8b0a098b9c49ce2d4db4db2c7a1b56844a18e0b801a1cd6ca",
+      "adapter_model.safetensors": "8abe142a9558f09a8b4059319c8b212ca3eabc1ebc48092333f98248b5afaa19"
+    }
+  },
+  "answer_lora_sha256": "6411a46c26f9deb447f7966da1b76dc3d05c7c3cafd6c560e61a5e75817f7fee",
+  "git_tracked": "protocol/inputs/jobs/bindings, compact real tool+answer raw, metrics/audit",
+  "transfer_required": "NAS original executions, teacher runs, models, images and environment",
+  "regenerable": "V3 and unmarked views from actual automatic geometry and original pixels",
+  "held_sources_unrun": 36
+}

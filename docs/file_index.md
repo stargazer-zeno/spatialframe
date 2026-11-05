@@ -703,3 +703,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_person_owner.py`：active，unittest；合成人物/服饰检测和pose验证完整词匹配、选择前过滤、目标不受过滤、不可用与函数恢复。
 - `docs/owner_repair_probe_v1_protocol.md`：active，人物类型修正前瞻协议；限定训练来源、公开影响筛选、实际执行、对照、门槛和未完成RL边界。
 - `artifacts/owner_repair_probe_v1/`：generated，owner_repair_probe生成协议、全量清单、执行任务/绑定、真实定位/回答、结果与审计；紧凑证据Git，模型/原图/完整视图NAS。
+- `scripts/audit_owner_repair_probe.py`：active，--run独立CPU审计；重新实现人物过滤/NMS、V3像素/token与完整分母评分，核验实际定位/pose和不变哨兵，生成审计与紧凑资源索引。
+
+- `docs/owner_repair_probe_v1_report.md`：active，人物类型修正的实际执行/完整分母结果/独立审计/资源交付；输入results/audit/assembled，记录无答案收益及后续学习实验边界。
