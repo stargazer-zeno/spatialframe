@@ -1,0 +1,42 @@
+{
+  "version": "hidden_router_v1",
+  "seed": 20261110,
+  "parent_protocol_sha256": "1a2518964690442eac7ef3f42aa93364bf450981e033e4f6ab66370d9287b07c",
+  "files": {
+    "held.jsonl": "d4669b80f670a12d8499ee3a92f9a87419a2640d1102037f634e662d73dce5dc",
+    "calibration.jsonl": "dd32ff3e03e74664a39e90bf7c41f46a9d0fba2db1f6aa6906d4253c80757873",
+    "live.jsonl": "6aab4ed5aee9181e204a9dd970ec1dc1043254ff605bb5b659a42142f27659d8",
+    "smoke.jsonl": "fbfb8749d0d20a90dbeb902606042598db92edd900b3587ba452d2d02cc28182",
+    "bindings.jsonl": "82c917bdc3e5c36c2ee9cf885638add90ddff8a62f1f29f4146e1502288c4a98",
+    "hidden_manifest.jsonl": "a2aba146a69bc604eada41b6ec81a69af4dc09052341e0b511a29102ba932ae8"
+  },
+  "sources": {
+    "hidden_router.py": "7d19909678f7b96dba809a3dbfeeb6b1d46a1973ce6e1b06b3bf141b0e3d8486",
+    "hidden_router_run.py": "89f3b799ac76d5ff3ac3034d4566a9cdbafed739416f686bf4def7c6786d9da5"
+  },
+  "fit_raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+  "folds_sha256": "07d40c6b6a6c87f2ca7ac94cf6d564c89c2bfab693749a52940f0bf54b3feab0",
+  "representations": [
+    "full",
+    "projection"
+  ],
+  "penalties": [
+    0.001,
+    0.01,
+    0.1,
+    1.0
+  ],
+  "thresholds": [
+    0.0,
+    0.02
+  ],
+  "features": "full: normalized public last hidden2560; projection: original frozen Gaussian projection32 of same normalized hidden; no gold/ID/paired-answer/tool-state features",
+  "objective": "freeze train-fold confidence7 ridge .2 anchor; residual target=Tcorrect-Dcorrect-anchor_score. Center representation and divide by RMS centered vector norm within training fold only; mean residual square + lambda*weight L2; unpenalized residual intercept. Solve dual ridge, save equivalent primal head.",
+  "selection": "same5 source folds; candidate must have correct and pairs >= strong greedy anchor, with more correct OR more pairs OR fewer calls, and >=4 nonnegative question-gain folds vs D. Rank pairs, correct, fewer calls, stronger regularization, projection tie-break. 16 candidates; else no_cv_advantage, skip all new GPU runs.",
+  "controls": "Init confidence7 strong anchor; Matched alternative representation same lambda/threshold/true residual targets; Shuffle same chosen representation/lambda/threshold but complete-pair-shuffled residual targets, shared true anchor; no separate tuning.",
+  "gate": "held/calibration Router correct>D, pairs>=D; Router correct/pairs >= Init/Matched/Shuffle, and for each control strictly more correct OR fewer calls. held Router correct>=Router_O; partial calls; >=1 real available online call with exact branch/answer/status reproduction. New-head sampling/reward/nonzero update/separate reload required. Do not claim speed from calls alone.",
+  "runtime": "if CV improves anchor: first32fit each2 actual sampled answers; residual-head-only SGD .005 clip1 using reward correct-.005call and leave-one-out baseline; smoke head not evaluated. held72+calibration106 eight actual modes D/T/O/INIT/ROUTER/MATCHED/SHUFFLE/ROUTER_O; live16 D/ROUTER actual backend.",
+  "exposure": "fit CV repeatedly used for development; held36 prior training exposure and body-right-heavy; calibration already exposed. No independent final claims.",
+  "evidence_verified": false,
+  "resume_supported": false
+}

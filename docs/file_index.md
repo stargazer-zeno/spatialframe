@@ -664,3 +664,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `docs/paired_policy_v1_report.md`：active，配对目标交付；报告选型失败/明确未跑评价、成本独有实际采样梯度、事后随机期望与强阈值对照差异、资源和下一表示检验。
 - `artifacts/paired_policy_v1/completed/`：generated/tracked，audit_paired_policy从唯一NAS run复制smoke原始记录/联合奖励更新头及另进程reload；compact_manifest绑定SHA，原hidden与权重不在Git。
+
+- `src/mirrorframe/hidden_router.py`：active，prepare/fit CLI；复用SHA绑定hidden与D/T，源图折内残差岭比较完整2560/投影32，输出冻结选择、强起点和匹配/打乱控制头。
+- `src/mirrorframe/hidden_router_run.py`：active，smoke/reload/evaluate/live CLI；真实公开hidden路由与残差头采样更新/重载、八条件及实际在线，不把gold送模型。
+- `scripts/run_hidden_router.py`：active，CV新增信息通过后顺序执行GPU采样/CPU重载/评价/在线，否则明确跳过所有新GPU阶段；单GPU、30秒有界等待。
+- `tests/test_hidden_router.py`：active，unittest；对偶与独立原始岭解一致、强基线保护与公开hidden有限性/缩放不变性。
+- `docs/hidden_router_v1_protocol.md`：active，完整隐藏表示前瞻协议；固定候选范围、折内预处理、强控制、输入隔离和入口门槛。
+- `artifacts/hidden_router_v1/`：generated，hidden_router模块/runner生成输入hidden清单、协议、OOF/小头/控制与实际结果；紧凑记录Git，原hidden/权重/图像与完整run在NAS。
