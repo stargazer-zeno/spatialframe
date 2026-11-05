@@ -1,0 +1,53 @@
+{
+  "version": "posttool_verifier_v1",
+  "seed": 20261111,
+  "parent_protocol_sha256": "3e7d662bf3922ee286d0ac746d04fdfb6c0c61e3207880274e5a9a9448aba514",
+  "files": {
+    "fit.jsonl": "d9297f242b119f2f5f4092b7eb3981d9c74335a5ccc04d334d267d9fb9508200",
+    "smoke.jsonl": "7ebace5c5bc0b3bbcb16f3c429734192f0021bf94a414d30daae7bf5a30adcbf"
+  },
+  "teachers": {
+    "fit": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/collect",
+      "raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+      "config_sha256": "ae26ec450e1e661e825c404b0a0acc8a140bd87c7c0164c9b5d01d295a68a3ec"
+    },
+    "smoke": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/smoke",
+      "raw_sha256": "2f83d01a3661c4d31d3a366fed0f9bcf112aa32dd4654a076fb779f9643485a1",
+      "config_sha256": "e4f972bee62c4ee31e2755a79b7a467ff7bd0954f13d33bcaf1e631a5bf39042"
+    }
+  },
+  "folds_sha256": "07d40c6b6a6c87f2ca7ac94cf6d564c89c2bfab693749a52940f0bf54b3feab0",
+  "sources": {
+    "posttool_verifier.py": "98a059562a2064e3c41063080c6000f693c3cd4391eb4e6381f6e7dbed64c014",
+    "posttool_collect.py": "ca565dece0aba02b46171d126865ed117f306a2b0146f9e623a3eed669afec7b"
+  },
+  "features": "four post-observation features: chosen-answer conditional log-odds(second)-log-odds(D); log side-probability-mass ratio(second/D); actual observed tool ok; public body-question flag. Never gold, IDs, candidate left/right identity as a separate feature, or other-question answers.",
+  "candidates": {
+    "columns": [
+      [
+        0
+      ],
+      [
+        0,
+        1,
+        2,
+        3
+      ]
+    ],
+    "penalties": [
+      0.2,
+      2.0
+    ],
+    "threshold": 0.0
+  },
+  "optimization": "ridge target=int(second correct)-int(D correct), fit only public semantic disagreement rows; same-answer rows deterministically retain D. Train-fold disagreement-only mean/std; clipped +/-8; no per-gold filtering. Full-batch closed form, same-source rows stay in fold.",
+  "controls": "D, fixed T, fixed O, higher-chosen-confidence heuristic, existing strong pre-call anchor; O verifier same selected columns/penalty with D/O disagreement labels; Shuffle same T features/mask/normalization and targets shuffled by source pairs within public disagreement patterns.",
+  "cv_gate": "Verifier question count strictly > max(D,T,strong pre-call anchor), pair count >= max(D,T,anchor,confidence heuristic), correct>=confidence heuristic; >=4 folds nonnegative question gains vs D. Rank pair count, question count, fewer selected second answers, fewer dimensions, stronger penalty. Else no_cv_advantage.",
+  "collection": "smoke8 and fit512: actual T/O no-cache confidence forwards; reuse original D confidence and original true D/T/O candidate generations bound by raw/config/model hashes. Exact input tokens and rebuilt image pixels must match; global first-token argmax agreement is reported, not used to exclude or relabel. Confidence forwards are features, not claims of cache-mode sampling probabilities.",
+  "scope": "This stage collects train-only observed-state evidence and freezes a candidate. No held/calibration/actual online evaluation or new RL. A selected verifier requires a separate frozen actual-episode validation with both candidates generated in episode, all compute costs, fixed D/T and matched O controls, plus actual selection sampling/update/reload before RL entry.",
+  "exposure": "fit repeatedly used for development; preserved final36 train sources not opened; historical training exposure remains; no independent final claim",
+  "evidence_verified": false,
+  "resume_supported": false
+}

@@ -676,3 +676,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `docs/hidden_router_v1_report.md`：active，完整隐藏表示交付；列出全部16候选、有效复杂度、独立核验、明确未运行GPU阶段、资源和工具后校验方向。
 - `artifacts/hidden_router_v1/completed/`：generated/tracked，audit_hidden_router复制无新GPU阶段的终态controller，compact_manifest绑定SHA；原hidden属于旧collect，不复制或伪装新生成。
+
+- `src/mirrorframe/posttool_verifier.py`：active，prepare/fit CLI；输入真实训练候选及工具后公开置信度，源图CV选择低维答案校验器，输出协议、OOF/控制和选中头；无gold/跨题信息输入策略。
+- `src/mirrorframe/posttool_collect.py`：active，--output [--smoke]；单GPU采集T/O置信度，核对原答案输入token/图像/模型身份，输出原始前向及候选复用证据，不生成新答案。
+- `scripts/run_posttool_verifier.py`：active，单GPU顺序smoke→训练来源collect→CPU fit；有界30秒等待、无推理重试，无保留集评价。
+- `tests/test_posttool_verifier.py`：active，unittest；验证公开置信度、候选相同处理、仅公开不同候选拟合和来源模式匹配打乱。
+- `docs/posttool_verifier_v1_protocol.md`：active，工具后校验前瞻协议；定义采集绑定、特征/候选/控制与阶段边界，不追改旧实验。
+- `artifacts/posttool_verifier_v1/`：generated，posttool_verifier与collector生成协议/清单、置信度原始数据、OOF/控制头和审计；紧凑记录Git，完整run/重建视图/原模型NAS。
