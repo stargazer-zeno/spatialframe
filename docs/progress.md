@@ -4,6 +4,13 @@
 
 
 
+## 2026-11-05 单回合动作教师已冻结，真实执行待启动
+
+- 续接最新已授权阶段；同主机pengxingchen-91、原CIFS与任务checkout/分支，前轮任务已完成，无其他本任务进程。基点6c2819a，原reward两项dirty和controls保留。
+- 新版本single_turn_teacher_v1，256题新诊断来源train、8题smoke、D/T/O/A四条件；V3自身可用性匹配O，允许locate的新决策提示，最终工具回答保持正向单回合接口。协议见[single_turn_teacher_v1_protocol.md](single_turn_teacher_v1_protocol.md)，SHA d99cbcda93d02cd98157870047d5ab9bd1b9467569cfb3b7811b680888808758。
+- 已完成输入/历史模型绑定检查及4项针对测试。严格D错/T对/O错调用监督与两组匹配槽、调用题4倍权重在看结果前冻结；放宽至存在真实机会即可开发匹配SFT，不改旧候选门槛、不代表RL就绪。尚无本轮结果/训练。
+- 下一动作：一张空卡顺序smoke/formal，完整输入/输出/图像与独立计分核验，生成可复查匹配训练数据；不启动已完成probe。完整run由launch.json定位，不支持resume。随后训练/真实动态收益/RL入口检查仍待执行。
+
 ## 2026-11-05 22:37 关系工具v2完成：候选未过门槛，下一阶段验证单回合V3动态选择
 
 - 用户已恢复目标执行，GPU资源障碍解除；本轮v1失败诊断及v2正式实验、独立核验均完成，持续目标仍未达到。[完整中文报告](relational_tool_probe_v2_report.md)。没有新SFT/RL，不能宣称Agent已获益。

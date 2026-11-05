@@ -5,6 +5,17 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 单回合动作教师（2026-11-05）
+
+|路径|用途、使用和输入输出|状态|
+|---|---|---|
+|src/mirrorframe/single_turn_teacher.py|prepare/run/build：公共图像问题→冻结256题D/T/O/A真实教师、严格视觉机会及两组匹配槽；gold只在离线监督|active|
+|scripts/run_single_turn_teacher.py|单卡顺序smoke/formal，UTC+host新run、进程与失败记录；无等待/自动重试|active|
+|tests/test_single_turn_teacher.py|公开输入白名单、严格机会、掩码和匹配不可用控制测试；unittest|active|
+|docs/single_turn_teacher_v1_protocol.md|教师阶段设计、预登记加权/探索门槛和后续RL证据要求|active / frozen|
+|artifacts/single_turn_teacher_v1/|prepare冻结输入/绑定/协议；build生成匹配槽与机会清单；launch、紧凑raw和核验记录，generator为上述入口|generated / compact Git|
+|artifacts/runs/*single_turn_teacher_v1*/|controller产生完整smoke/formal真实raw/图像/source_snapshot/日志；不支持推理恢复|generated / NAS|
+
 ## 工具接口修复候选（2026-11-04）
 
 |路径|用途、使用和输入输出|状态|

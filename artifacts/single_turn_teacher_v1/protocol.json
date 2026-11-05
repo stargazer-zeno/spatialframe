@@ -1,0 +1,41 @@
+{
+  "version": "single_turn_teacher_v1",
+  "seed": 20261106,
+  "files": {
+    "selection.jsonl": "eac6117772befe00c455acc9e1c04c1e1fe082f033ec609b8fddcbd1d0de3991",
+    "smoke.jsonl": "8aab1314182e54038c3dfa34f9947d4ae01e3180ca8e6e0afb35a39c01941c46",
+    "bindings.jsonl": "69bff129d1e602597d85d2e49116e3f343287306410d8d258defdbb966c48ee9",
+    "labels.jsonl": "2d2434f3ceaccda29ae59925a767fe82d1dc51d6d0f4de2fc54bf2258999cddd"
+  },
+  "sources": {
+    "single_turn_teacher.py": "7fc07fcafaa591a8001e440cc68b6b82bc27f6f47858f4f5cf2d0710bdb7b9d5",
+    "relational_tool_probe.py": "afcd231552a902a3e16c1d9eb0ac6f26228b097193db199660e04fcaaf591238",
+    "relational_grounding.py": "1608f613c4c50607e97d103ba2d8100f0888663b99c5c97b6a1d802aa8d9576e"
+  },
+  "adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+    "sha256": {
+      "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+      "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+    }
+  },
+  "decision_prompt": "根据原图和当前问题判断身体自身左右或画面左右。若有附加图，它可能是原图副本、自动标框图或人物局部放大图。蓝框表示自动预测人物，橙框表示自动预测目标，绿点仅为匿名关节点。自动定位可能错误或不可用，判断目标必须符合问题描述。可以直接回答，也可以调用一次自动定位工具查看附加图后再回答。只返回一个JSON对象：调用工具用{\"action\":\"locate\"}；回答用{\"action\":\"answer\",\"semantic_answer\":\"left或right或unknown\"}。不要解释或代码围栏。\n当前问题：",
+  "final_prompt": "根据原图和当前问题判断身体自身左右或画面左右。若有附加图，它可能是原图副本、自动标框图或人物局部放大图。蓝框表示自动预测人物，橙框表示自动预测目标，绿点仅为匿名关节点。自动定位可能错误或不可用，判断目标必须符合问题描述。只返回一个JSON对象，action只能为answer，semantic_answer只能为left、right或unknown。不要解释或代码围栏。\n当前问题：",
+  "conditions": [
+    "D",
+    "T",
+    "O",
+    "A"
+  ],
+  "teacher_questions": 256,
+  "smoke_questions": 8,
+  "parent_protocol_sha256": "ff54e9b31506b725b5a9bbccba8a794e855722e6416a97111b5b1d81be79a60f",
+  "controls": "D and A identical first-decision prompt; D forced-answer prefix; T and O identical compact single-user final prompt, own V3 availability and 512x512 letterbox; O unmarked original",
+  "inference": "greedy, 256 final tokens / 32 decision tokens, max_pixels262144, context8192",
+  "selection": "32 sources per upper/lower x body gold left/right, seed20261106, exclude prior diagnostic cohorts; historically exposed train only",
+  "supervision": "call iff valid D wrong, T correct, O wrong and V3 ok; direct iff D correct; remaining decisions masked; all final answers supervised identically; four matched copies of each positive-call pair, one of others",
+  "next_stage_gate": "at least one strict visual call opportunity; developmental matched SFT permitted without significance or both-side gate; report side imbalance and no RL-readiness claim",
+  "future_rl_gate": "same-init matched-control and own-direct dynamic benefit on frozen calibration, real autonomous online calls, exact sampling logprobs and reward, nonzero update and save/reload; no call bonus",
+  "evidence_verified": false,
+  "resume_supported": false
+}
