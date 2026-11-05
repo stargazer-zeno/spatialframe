@@ -18,14 +18,7 @@ from mirrorframe.io import write_json
 
 def free():
     for i in range(7):
-        heads={a:json.loads((ART/'heads'/(a+'.json')).read_text()) for a in ('Init','Utility','Supervised')}
-    fields=('mean','std','weight','bias')
-    if all(all(heads[a][k]==heads['Init'][k] for k in fields) for a in ('Utility','Supervised')):
-        jobs=jobs[:2]
-        state['evaluation_status']='not_run_identical_selected_policies'
-        state['evaluation_reason']='Both training arms selected step0; cannot strictly improve accuracy or calls over identical matched control. Preserve reserved sources.'
-    else:state['evaluation_status']='scheduled'
-    try:return available_gpu()
+        try:return available_gpu()
         except RuntimeError:
             if i==6:raise
             time.sleep(5)
@@ -38,6 +31,13 @@ def main():
           ('reload','mirrorframe.utility_policy_run',['reload','--smoke-run',str(out/'smoke'),'--output',str(out/'reload')]),
           ('evaluate','mirrorframe.utility_policy_run',['evaluate','--output',str(out/'evaluate')]),
           ('live','mirrorframe.utility_policy_run',['live','--output',str(out/'live')])]
+    heads={a:json.loads((ART/'heads'/(a+'.json')).read_text()) for a in ('Init','Utility','Supervised')}
+    fields=('mean','std','weight','bias')
+    if all(all(heads[a][k]==heads['Init'][k] for k in fields) for a in ('Utility','Supervised')):
+        jobs=jobs[:2]
+        state['evaluation_status']='not_run_identical_selected_policies'
+        state['evaluation_reason']='Both training arms selected step0; cannot strictly improve accuracy or calls over identical matched control. Preserve reserved sources.'
+    else:state['evaluation_status']='scheduled'
     try:
         for stage,module,args in jobs:
             if stage!='reload':free()
