@@ -659,3 +659,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_paired_policy.py`：active，unittest；枚举独立动作验证配对期望、来源配对检查、真实采样梯度和更新方向。
 - `docs/paired_policy_v1_protocol.md`：active，配对目标前瞻协议；定义奖励/监督、输入隔离、冻结选择和继承门槛。
 - `artifacts/paired_policy_v1/`：generated，paired_policy模块与runner产生协议/绑定、完整检查点/OOF/训练、真实采样与审计记录；紧凑证据Git，大模型/hidden/完整run和视图NAS。
+
+- `scripts/audit_paired_policy.py`：active，接受--run；用独立NumPy解析梯度/Adam复算全部源图折及保存检查点、Torch反核实际配对REINFORCE梯度，并校验逐题输入/视图/采样奖励/另进程重载。
+
+- `docs/paired_policy_v1_report.md`：active，配对目标交付；报告选型失败/明确未跑评价、成本独有实际采样梯度、事后随机期望与强阈值对照差异、资源和下一表示检验。
+- `artifacts/paired_policy_v1/completed/`：generated/tracked，audit_paired_policy从唯一NAS run复制smoke原始记录/联合奖励更新头及另进程reload；compact_manifest绑定SHA，原hidden与权重不在Git。

@@ -36,3 +36,19 @@ class PairedPolicyTests(unittest.TestCase):
         self.assertGreater(logs[0]['gradient_norm'],0.)
         self.assertGreater(checkpoints[25]['weight'][0],0.)
         self.assertLess(logs[-1]['loss'],logs[0]['loss'])
+
+    def test_independent_numpy_adam_matches_both_objectives(self):
+        import importlib.util
+        import sys
+        from pathlib import Path
+        directory=Path(__file__).resolve().parents[1]/'scripts';sys.path.insert(0,str(directory))
+        try:
+            spec=importlib.util.spec_from_file_location('pair_audit_test',directory/'audit_paired_policy.py')
+            module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        finally:sys.path.pop(0)
+        rng=np.random.default_rng(19);x=rng.normal(size=(30,39));d=rng.integers(0,2,30);t=rng.integers(0,2,30);h=initial(x,t-d)
+        for arm in ('Utility','Supervised'):
+            left,logs=train(x,d,t,h,arm);right,other=module.numpy_train(x,d,t,h,arm)
+            for step in (25,100,400):
+                self.assertLess(float(np.max(np.abs(np.r_[left[step]['weight'],left[step]['bias']]-np.r_[right[step]['weight'],right[step]['bias']]))),1e-10)
+            self.assertAlmostEqual(logs[-1]['loss'],other[-1]['loss'],places=10)

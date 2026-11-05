@@ -1,0 +1,50 @@
+{
+  "source_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T190407Z_pengxingchen-91_paired_policy_v1",
+  "controller": {
+    "host": "pengxingchen-91",
+    "pid": 2654656,
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T190407Z_pengxingchen-91_paired_policy_v1",
+    "status": "complete",
+    "stages": [
+      {
+        "stage": "smoke",
+        "pid": 2654729,
+        "exit_code": 0,
+        "seconds": 81.58312945626676
+      },
+      {
+        "stage": "reload",
+        "pid": 2655109,
+        "exit_code": 0,
+        "seconds": 0.6883123703300953
+      }
+    ],
+    "evaluation_status": "not_run_identical_selected_policies",
+    "evaluation_reason": "Both training arms selected step0; cannot strictly improve accuracy or calls over identical matched control. Preserve reserved sources.",
+    "child_pid": 2655109,
+    "command": [
+      "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+      "-m",
+      "mirrorframe.paired_policy_run",
+      "reload",
+      "--smoke-run",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T190407Z_pengxingchen-91_paired_policy_v1/smoke",
+      "--output",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T190407Z_pengxingchen-91_paired_policy_v1/reload"
+    ],
+    "finished_utc": "2026-11-05T19:05:29Z"
+  },
+  "answer_adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Control/adapter",
+    "sha256": {
+      "adapter_config.json": "cb2b4456d2a563e8b0a098b9c49ce2d4db4db2c7a1b56844a18e0b801a1cd6ca",
+      "adapter_model.safetensors": "8abe142a9558f09a8b4059319c8b212ca3eabc1ebc48092333f98248b5afaa19"
+    }
+  },
+  "answer_lora_sha256": "6411a46c26f9deb447f7966da1b76dc3d05c7c3cafd6c560e61a5e75817f7fee",
+  "git_tracked": "protocol/bindings/folds-reference/optimizer/OOF/heads; compact actual smoke/update/reload and audit",
+  "transfer_required": "NAS original hidden vectors, frozen Control weights, image/tool views, full source_snapshot and environment",
+  "regenerable": "derived views and CPU reports from bound raw inputs; deterministic head replay is reconstruction, not lost checkpoint resume",
+  "evaluation": "reserved72/calibration106/actual-online16 NOT RUN: selected policies identical; no new held outcomes",
+  "evidence_verified": false
+}
