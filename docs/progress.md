@@ -4,6 +4,17 @@
 
 
 
+## 2026-11-06 真实回答LoRA RL/SFT试点完成，有工具收益但无RL额外优势
+
+- [完整报告](answer_bandit_v1_report.md)。正式RL8步/32题/128真实三类动作，7题组有正确性奖励方差、8非零梯度步，LoRA L1变化104.14371417；SFT10步/40题次，L1变化118.98634362。smoke2步也通过，三个checkpoint独立重载概率误差0、参考冻结。已实际执行探索性RL，不是模拟训练或仅拟合路由头。
+- 本轮梯度隔离、历史暴露的104题：Init D84/34对、R87/37、RO84/34；RL D83/32、R87/36、RO84/33；SFT D85/34、R87/36、RO84/33。R/RO各77回放调用。RL R比自身D多4题/4对、比RO多3题/3对，但未超过Init/SFT，pilot_gain_gate=false，不能称RL学习胜出。实际在线未运行，最后36源图仍保留，总目标未完成。
+- 独立审计通过1160显式前向/498种输入、真实动作奖励/优势/损失、模型预算、FP32 LoRA变化/保存/重载、分折与完整评分。SVD误差1.89e-15、概率9.60e-7、损失7.29e-8；339完整测试通过21.346秒，审计27.677秒。RL模型工作流72.817秒，SFT80.961秒，完整步超8.143秒，明确不是等FLOPs/严格等秒。
+- 同pengxingchen-91/CIFS任务checkout/任务分支；推理源码a6b0e29，协议3af3fcd89c387a550c3f2138a8b83ff2bc1831c1292e4a82566180c4911b66bb。唯一run `artifacts/runs/20261105T204422Z_pengxingchen-91_answer_bandit_v1`，controller2661551及10子进程exit0，于UTC20:59:20终态并已确认全部退出，无计算/等待器，四卡空闲；详细进程/成本见resource_index。
+- 必需新checkpoint在上述run的train_RL/adapter和train_SFT/adapter，safetensors SHA分别9a6ee0933399b657e0d4389fcd4a7ff1638c72cebf40aca170fc539e6f5807a0、fc754eac549c6ae50b8efed295757e739657023fda27633c72570a243d88da87。NAS现存、紧凑概率/更新/重载/评价和索引Git；缺失须报告，不能重训冒充续接。原reward两项dirty与controls保留，远端交付SHA另核验。
+- 下一：冻结当前模型/路由，在完整104题现场提取原Control路由特征、决定调用后实际运行旧V3后端，复现自身D/R/同路由RO及Init/SFT控制。共享同题观察须计实际执行及每策略部署成本；不选已知正例、不训练/换模型、不冒充独立新集。前瞻验收在线Agent开发收益与已有真实RL工程链路，完整保留本轮RL额外收益失败结论；未验证前目标仍active。
+
+### 以下为历史记录，不代表仍在运行
+
 ## 2026-11-06 人物候选修正完成，定位改变但答案收益为零
 
 - [完整报告](owner_repair_probe_v1_report.md)。全512fit N417题/171对，与旧T逐题答案相同；D411/166、匹配O408/160。34题人物选择受影响，21次真实CPU定位/57组件、84新回答及956不变分支复用；5执行不可用→可用、2反向变化，仍无新增纠错。repair_gate=false、selected=null，目标未达到。
