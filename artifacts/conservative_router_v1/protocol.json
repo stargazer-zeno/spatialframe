@@ -1,0 +1,93 @@
+{
+  "version": "conservative_router_v1",
+  "seed": 20261107,
+  "files": {
+    "held.jsonl": "ca12f663d77a6d81e504ea14045277a92e670484641131c45cd69c0e4eb1cf26",
+    "calibration.jsonl": "dd32ff3e03e74664a39e90bf7c41f46a9d0fba2db1f6aa6906d4253c80757873",
+    "live.jsonl": "40b72f8f61e655507fac4bafd1e3e6c20a0d7551c1e9372cb04e34f45663c587",
+    "folds.jsonl": "07d40c6b6a6c87f2ca7ac94cf6d564c89c2bfab693749a52940f0bf54b3feab0",
+    "bindings.jsonl": "221cd7bcb40bca0c35c2bbeacf0484d638733b3385065f4e3f280c316ff728ee"
+  },
+  "source_sha256": "b4809fbeafe10e7db3087b0d9dc47116125e3d8c020fd66071b42b8e03704612",
+  "parent_protocol_sha256": "262cbcb4cae9650101262ceb2392728f0d139eb72bba798204af2785e383b968",
+  "collect_raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+  "grid": {
+    "columns": [
+      [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ],
+      [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    ],
+    "penalty": [
+      0.02,
+      0.2,
+      2.0
+    ],
+    "threshold": [
+      0.0,
+      0.02,
+      0.05
+    ]
+  },
+  "algorithm": "exact float64 ridge mean squared T-D correctness gain; unpenalized intercept; training-fold-only normalization; clip standardized features +/-8",
+  "selection": "5 source folds; eligible OOF question gain>0, pair gain>=0, >=4 folds nonnegative question gain; maximize pair gain then question gain, fewer calls, fewer dimensions, stronger penalty, larger threshold; else no-call",
+  "control": "same chosen hyperparameters/fit features; complete pair-shuffled utility targets with seed20261107; no separate control selection",
+  "held": "176 questions/88 sources unused by prior router or Control SFT; historical base training exposure remains",
+  "evaluate": "held176 and calibration106 all six actual D/T/O/ROUTER/SHUFFLE/ROUTER_O generations; live first16 held questions, not outcome-selected",
+  "gate": "held and calibration Router correct>D and Shuffle, pair>=D and Shuffle; Router correct>=Router_O on held (relaxed prospective geometry attribution, equality not proof of geometry); calls>0 and <all on both; online >=1 available autonomous call with exact selected answer/status agreement; subsequent real RL sampling/update/reload still required",
+  "evidence_verified": false,
+  "resume_supported": false
+}

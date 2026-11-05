@@ -628,3 +628,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/tool_response_bias_v1/completed/`：generated/tracked，正式与smoke紧凑原样raw/config/status/input_audit；compact_manifest绑定NAS来源与SHA。
 - `artifacts/tool_response_bias_v1/results/`：generated/tracked，metrics/transitions、独立分数区间复算、128题静态页/截图、浏览器与交付审计，由report/audit/check脚本生成。
 - `artifacts/tool_response_bias_v1/resource_index.json`、`compact_manifest.json`：generated/tracked，Git/NAS/可下载/可重建分类、推理snapshot与模型身份、紧凑副本来源/SHA。
+
+- `src/mirrorframe/conservative_router.py`：active，prepare/fit/evaluate/live CLI；输入旧fit真实反事实与冻结回答模型，输出源图交叉验证、保守岭路由和保留来源/校准/在线原始生成。
+- `tests/test_conservative_router.py`：active，unittest；合成输入检验岭最优性、训练内标准化、阈值及无收益回退。
+- `docs/conservative_router_v1_protocol.md`：active，保守路由前瞻协议；规定选择规则、来源隔离与开发门槛，不改旧实验。
+- `artifacts/conservative_router_v1/`：generated，由conservative_router模块产生协议、分折/样本清单、工具绑定、OOF结果和路由头；紧凑证据Git，完整run/特征/视图与冻结权重NAS，输出不代表独立人工证据。
+
+- `scripts/run_conservative_router.py`：active，顺序执行冻结路由保留集/校准与实际在线；每次至多一张空卡，等待至多30秒，无推理重试，输出launch/controller状态。
