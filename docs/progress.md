@@ -4,6 +4,25 @@
 
 
 
+## 2026-11-06 01:41 独立路由完成：校准/在线改善，但隔离验证退化
+
+- 本轮为真实进展，目标仍未达到，不是资源阻塞。[完整报告](decoupled_router_v1_report.md)。回答Control LoRA完全冻结，训练Router/Shuffle各40参数头、400次非零梯度更新，保存重载一致；没有新VLM/LoRA训练或RL。
+- calibration106题/53对：D78/29、固定T81/31、固定O81/31、Router83/32（64调用，37可用）、Shuffle79/30（63调用）、Router_O83/33。Router相对D纠错5/致错0，5次均可用；对D配对差+5.66pp，95%区间[0,+13.21]。校准有净改善，但Router未严格超过同选择无标记图，预登记开发门槛仍false，不追改原失败。
+- 隔离validation256题/128对：D207/80、T201/80、O203/80、Router200/79（156调用）、Shuffle208/82、Router_O201/78；Router纠错5/致错12，净−7。fit512题：D411/166、T417/171、Router423/176、Shuffle412/168、Router_O411/164，收益标签21正/15负/476零。fit/validation路由是离线反事实组合，校准六条件全真实生成；不能只挑校准正分宣称稳定泛化。
+- 预定calibration前16题/8源图的真实在线：D14题/6对，Router15题/7对，6次自主后端/5次可用/1次不可用，纠错1/致错0；全部选择/可用状态/答案与缓存评价一致，公开特征最大差0。在线是校准子集的执行复现，不增加独立样本数；evidence_verified=false。
+- 唯一run `artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1`，同pengxingchen-91/原CIFS任务checkout/分支research/visual-agent-rl-v1-20261024。源码78dd16c，协议SHA262cbcb4cae9650101262ceb2392728f0d139eb72bba798204af2785e383b968。5阶段exit0，UTC2026-11-05 17:41:19完成。controller2646141及2646216/2646454/2647589/2647730/2648043均已退出，CPU审计exit0，无计算/GPU等待器，四卡实查空闲，未干预他人进程。
+- 309项完整unittest通过22.238秒；独立审计105.678秒通过2996次生成/898特征/2391种token输入、像素与公开特征、独立NumPy Adam、路由/评分/区间和真实后端SHA。两组优化器独立复算最大误差5.55e-17/3.79e-15。成本分列特征前向及回答，离线缓存不当作在线加速。证据入口 `artifacts/decoupled_router_v1/audit.json`。
+- 原始隐藏向量/图片/权重/完整source_snapshot留NAS，紧凑raw/head/projection/核验/报告随Git；跨非NAS需转移原隐藏向量和冻结Control权重，不悄悄重算当作精确恢复。resource_index.json记录身份及存储。原reward两项dirty和controls保留；初次Git连接停滞已只停止本任务push/ssh后限时重推成功，最终交付SHA另在交付消息核验。
+- 下一唯一已授权方向：fit池内按源图做路由交叉验证，降低特征/模型容量并比较保守收益估计与不调用基线；固定选择规则后用尚未参与本轮路由的保留train来源验证，再完整开发评价。旧validation已暴露、校准不可用于个例规则或阈值选择；不重跑本轮，不忽略其负结果。真实采样概率/奖励、非零RL更新和保存重载仍待满足，不能把当前测试或局部正分当成目标完成。
+
+### 以下为本轮历史执行快照，不代表仍在运行
+
+## 2026-11-06 01:00 独立路由真实实验运行中
+
+- 源码freeze78dd16c，唯一run `artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1`，controller2646141；smoke2646216已exit0/53.061秒，实际8题特征与24条回答完成。collect2646454已完成768题×D/T/O共2304条及公开特征（raw SHA71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160）；fit2647589 exit0/5.738秒，两组400次非零梯度更新/精确保存重载。fit收益21正/15负/476零，Router/Shuffle在fit分别调用293/279次。evaluate2647730已启动106题×六条件；不要重复启动。
+- 308项完整unittest通过22.357秒，真实CPU/GPU资源正常；新独立审计器包括NumPy重算Adam，不把实现当已核验。尚未fit或校准，不按中途结果改参数。
+- 初次推送连接停滞，独立限时ls-remote确认远端仍8c14120；已核验PID/命令身份后仅停止本任务push shell2646139/git2646143/ssh2646144，启动有限时重试；compute2646141/2646454不受影响。限时重试已成功推送78dd16c；最终交付SHA仍待收尾核实。
+
 ## 2026-11-06 独立路由阶段已冻结，待执行
 
 - 上轮属于真实进展，目标仍active；本轮接续“固定回答、单独路由”。同pengxingchen-91/原CIFS/任务checkout/分支，基点8c14120，前轮进程已退出；初查两张空卡，原reward两项dirty与controls保留。

@@ -12,9 +12,11 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |src/mirrorframe/decoupled_router.py|prepare/collect/evaluate/live：公开原图/问题→固定模型特征、D/T/O及真实路由生成；模型不更新|active|
 |src/mirrorframe/router_head.py|--run：fit-only真实反事实收益→Router/Shuffle匹配小型头、优化记录、保存重载；提供路由概率|active|
 |scripts/run_decoupled_router.py|单卡顺序smoke/collect/CPU fit/校准/实际在线；新UTC+host运行，失败不重试|active|
+|scripts/audit_decoupled_router.py|完整run→CPU token/隐藏向量投影/像素/独立NumPy优化器/路由/评分/区间核验及紧凑归档；--run|active|
 |tests/test_decoupled_router.py|合成模型状态和收益→公开特征、路由概率及非零训练测试；unittest|active|
+|docs/decoupled_router_v1_report.md|完整fit/validation/校准/在线结果及归因/稳定性限制；audit/transitions/runtime复现为证据|active / completed|
 |docs/decoupled_router_v1_protocol.md|架构、fit/validation隔离、固定超参数/控制/开发门槛及RL限制预登记|active / frozen|
-|artifacts/decoupled_router_v1/|prepare生成清单/投影/绑定/协议，fit生成小型head和步骤；运行/审计生成紧凑记录及报告|generated / compact Git|
+|artifacts/decoupled_router_v1/|prepare生成清单/投影/绑定/协议，fit生成小型head和步骤；运行/审计生成紧凑记录、纠错致错、在线复现、资源索引及报告|generated / compact Git|
 |artifacts/runs/*decoupled_router_v1*/|完整raw、隐藏向量、视图、源码快照和日志；由runner生成，不支持推理恢复|generated / NAS|
 
 ## 单回合匹配动作学习

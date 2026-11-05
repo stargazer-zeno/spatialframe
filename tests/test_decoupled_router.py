@@ -26,3 +26,13 @@ class RouterTests(unittest.TestCase):
         w,b,steps=optimize(x,y,100)
         self.assertGreater(w[0],0.);self.assertGreater(steps[0]['gradient_norm'],0.)
         self.assertLess(steps[-1]['loss'],steps[0]['loss'])
+
+    def test_independent_optimizer_reproduces_weights(self):
+        import importlib.util
+        from pathlib import Path
+        path=Path(__file__).resolve().parents[1]/'scripts/audit_decoupled_router.py'
+        spec=importlib.util.spec_from_file_location('router_audit_test',path)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        rng=np.random.default_rng(7);x=rng.normal(size=(20,39));y=rng.choice([-1.,0.,1.],size=20)
+        w,b,_=optimize(x,y,400);independent=module.numpy_adam(x,y)
+        self.assertLess(float(np.max(np.abs(np.r_[w,b]-independent))),1e-8)
