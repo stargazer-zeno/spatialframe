@@ -1,0 +1,44 @@
+{
+  "version": "answer_bandit_v1",
+  "seed": 20261113,
+  "parent_protocol_sha256": "262cbcb4cae9650101262ceb2392728f0d139eb72bba798204af2785e383b968",
+  "folds_sha256": "07d40c6b6a6c87f2ca7ac94cf6d564c89c2bfab693749a52940f0bf54b3feab0",
+  "teacher_raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+  "files": {
+    "router.json": "f78cdc7ed76d8157f2a19fc2b2686e31f98cf1d71003f1cd7c95456323eb2f95",
+    "train_pool.jsonl": "1b91306e7fd9e04ca0c6623328f894d27e2b95602ee916b58f5f151818beeac7",
+    "train.jsonl": "6fa1c2c2777e91ba69c106305581c7c10824d652e1e3330246d5ca1e11c59905",
+    "held.jsonl": "22add01ec7b7da37f6470d2d89df13a7e389161d955f5c929739bdfae9e7c754",
+    "routes.jsonl": "6909e81b3c379c006559eb743b6bb007e56f831dbebac56636b7a3b757cdff4e"
+  },
+  "sources": {
+    "answer_bandit.py": "b235cfa6d49b7c4c56583ef123c0aa41c6f1aacd68ec16b6bc79059213175956"
+  },
+  "split": "original source fold0=104 held, remaining408 route fit;16 seeded complete training sources32 questions; held historically exposed and exploratory only",
+  "route": "fixed7-dimensional ridge0.2 fit only408 training rows; actual original Control public features bound by hash, replay routing, no label/ID passed into head",
+  "action_space": [
+    "left",
+    "right",
+    "unknown"
+  ],
+  "temperature": 0.8,
+  "answer_interface": "one actual no-cache model forward at forced answer prefix; categorical distribution renormalized over three real side tokens; no free text/schema generation",
+  "rl": {
+    "updates": 8,
+    "questions_per_update": 4,
+    "samples_per_question": 4,
+    "learning_rate": 1e-05,
+    "weight_decay": 0.0,
+    "clip_norm": 1.0,
+    "reward": "int(sampled side==accepted gold)",
+    "advantage": "within-question sample std correction1 +1e-4; zero variance stays zero",
+    "loss": "single on-policy clipped ratio objective eps0.2 plus exact KL(reference||current) beta0.02; no resampling",
+    "reference": "same frozen Control adapter"
+  },
+  "sft": "same initial adapter, route, question order and three-class CE+same exact KL; cycle32 questions until measured model workflow reaches RL budget at complete4-question step; max64steps, report overrun, not equal FLOPs",
+  "smoke": "first8 training questions;2 realRLupdates, independent fresh Control; require reward variance, nonzero gradient/update, immutable reference and separate-process exact checkpoint reload; formal starts fresh",
+  "evaluation": "104 historically exposed source-held questions; Init/RL/SFT each actual D, replay-routed R and same-route unmarked RO forwards; no new live backend; final checkpoints only",
+  "gate": "RL R correct strictly exceeds own D, own RO, Init R and SFT R, pairs>=all4; engineering real sampling/update/reload required; even pass requires next-stage actual online evaluation before goal complete",
+  "resume_supported": false,
+  "evidence_verified": false
+}

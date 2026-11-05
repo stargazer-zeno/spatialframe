@@ -706,3 +706,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/audit_owner_repair_probe.py`：active，--run独立CPU审计；重新实现人物过滤/NMS、V3像素/token与完整分母评分，核验实际定位/pose和不变哨兵，生成审计与紧凑资源索引。
 
 - `docs/owner_repair_probe_v1_report.md`：active，人物类型修正的实际执行/完整分母结果/独立审计/资源交付；输入results/audit/assembled，记录无答案收益及后续学习实验边界。
+
+- `src/mirrorframe/answer_bandit.py`：active，prepare/train/reload/evaluate/report CLI；冻结来源隔离和固定路由，真实三类回答动作RL及墙钟匹配SFT，输出LoRA/概率奖励/更新/重载/评价，不冒充自由文本或在线工具执行。
+- `scripts/run_answer_bandit.py`：active，单GPU工程smoke/重载→正式RL/重载→SFT/重载→三模型评价/报告；有界30秒等待，失败停止，无自动重试。
+- `tests/test_answer_bandit.py`：active，unittest；解析类别策略梯度对照autograd、零奖励方差、精确参考KL验证；实模型证据单独采集。
+- `docs/answer_bandit_v1_protocol.md`：active，三类动作RL试点前瞻协议；定义受限动作、来源隔离、真实更新与重载、预算控制和未完成在线/目标的边界。
+- `artifacts/answer_bandit_v1/`：generated，answer_bandit生成协议、清单、固定路由/公开特征、训练和评价证据、审计与索引；紧凑记录Git，LoRA权重/完整运行/图像/环境NAS。
