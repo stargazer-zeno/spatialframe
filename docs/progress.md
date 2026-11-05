@@ -4,6 +4,18 @@
 
 
 
+## 2026-11-06 03:27 完整隐藏表示CV无新增优势，未启动新GPU阶段
+
+- [完整报告](hidden_router_v1_report.md)。本轮复用512个已核验hidden和真实D/T，完整2560/原投影32×四岭惩罚×两阈值共16候选，预处理和强7维起点仅训练折拟合。强起点OOF418题/172对/369调用；完整最好417/171，投影唯一同分候选380调用。selected=null、cv_added_information=false，不把未选模型当收益。
+- Router/Matched/Shuffle回退到原起点、残差参数0；GPU采样/重载/保留72题/校准106题/在线16题全部未运行，evaluation_status=not_run_no_cv_advantage。最后36图没有新评价答案，目标未达到，也不是资源阻塞。本轮新模型生成/特征前向均0，无新RL。
+- 独立增广最小二乘/SVD核验全部折/16候选与向量/源图隔离通过：OOF差5.60e-15、起点3.33e-16、投影1.05e-15。完整表示有效自由度从约104降至0.884，各容量都未胜出；这不证明所有非线性表示无用。325项完整unittest通过22.844秒；fit2.972秒，审计3.969秒。残差RL接口仅合成测试，未冒充实际新采样。
+- 同pengxingchen-91/CIFS任务checkout/分支research/visual-agent-rl-v1-20261024。源码89e741e，协议3e7d662bf3922ee286d0ac746d04fdfb6c0c61e3207880274e5a9a9448aba514。终态run `artifacts/runs/20261105T192747Z_pengxingchen-91_hidden_router_v1`，controller2656412于UTC19:27:47完成且stages=[]；fit2656382及controller均已退出，无计算/GPU等待器。本轮GPU使用0。可选threadpoolctl探测缺失，在冻结前改用显式BLAS线程环境变量，无安装或正式失败重试。
+- 新协议/清单/OOF/小头/审计Git，原hidden绑定旧collect NAS路径/SHA，resource_index和compact_manifest已写；原reward两项dirty和controls未改未提交。交付远端SHA另在消息核验。旧数据/模型/运行均保留。
+- 下一已授权方向：停止调用前同类参数搜索，检验工具返回后的同题答案校验。固定前调用策略，只用实际观察和同题D/T预测置信度，禁止gold/跨题配对答案进入策略；fit源图内冻结低复杂度校验器，与固定选D/T及匹配无标记观察控制比较。先收集fit工具后公开特征并核对输入/权重，真正动态评价必须同episode生成候选再选择，计入双候选与工具成本。CV通过后再开放最后36图；不把缓存拼接或额外计算隐去来宣称收益。目标仍active。
+
+### 以下为本轮历史记录，不代表仍在运行
+
+
 ## 2026-11-06 03:05 配对目标训练仍回退起点，实际联合奖励更新已核验
 
 - [完整报告](paired_policy_v1_report.md)。本轮实质进展，目标仍未完成。Utility/Supervised同8参数起点、400非零梯度步，完整保存四个检查点；五折冻结选择均选0，最终三策略同函数、选中参数delta0。Utility400 OOF净+7题/+4对/232调用，起点+7/+6/369；Supervised400为+2/+1/168。未追改配对优先排序。

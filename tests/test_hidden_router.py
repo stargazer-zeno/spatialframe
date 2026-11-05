@@ -29,3 +29,20 @@ class HiddenRouterTests(unittest.TestCase):
         with self.assertRaises(ValueError):unit_hidden(np.zeros(32))
         h=dict(base=dict(mean=[0.]*7,std=[1.]*7,weight=[0.]*7,bias=.02),representation='none',threshold=.02)
         self.assertFalse(predict(h,np.zeros(39),x)['call'])
+
+    def test_residual_only_sampled_update_keeps_anchor_frozen(self):
+        import tempfile
+        from pathlib import Path
+        from mirrorframe.hidden_router_run import reinforce
+        from mirrorframe.io import sha256
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'hidden.npy';np.save(path,np.ones(2560))
+            h=dict(base=dict(mean=[0.]*7,std=[1.]*7,weight=[0.]*7,bias=0.),representation='projection',threshold=0.,
+                residual=dict(mean=[0.]*32,scale=1.,weight=[0.]*32,bias=0.))
+            feature=dict(features=[0.]*39,hidden_path=str(path),hidden_sha256=sha256(path))
+            rows=[dict(question_id='q',selected=a,semantic_answer=s,feature=feature) for a,s in [('D','left'),('T','right')]]
+            new,info=reinforce(h,rows,{'q':'right'})
+            self.assertEqual(new['base'],h['base'])
+            self.assertAlmostEqual(info['gradient_norm'],4.975)
+            self.assertAlmostEqual(new['residual']['bias'],.005)
+            self.assertEqual(h['residual']['bias'],0.)

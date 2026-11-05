@@ -671,3 +671,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_hidden_router.py`：active，unittest；对偶与独立原始岭解一致、强基线保护与公开hidden有限性/缩放不变性。
 - `docs/hidden_router_v1_protocol.md`：active，完整隐藏表示前瞻协议；固定候选范围、折内预处理、强控制、输入隔离和入口门槛。
 - `artifacts/hidden_router_v1/`：generated，hidden_router模块/runner生成输入hidden清单、协议、OOF/小头/控制与实际结果；紧凑记录Git，原hidden/权重/图像与完整run在NAS。
+
+- `scripts/audit_hidden_router.py`：active，--run CPU审计；逐向量SHA/投影/源图隔离验证，独立增广最小二乘+SVD复算全部候选、选择与强起点，输出有效复杂度和明确未运行GPU阶段证据。
+
+- `docs/hidden_router_v1_report.md`：active，完整隐藏表示交付；列出全部16候选、有效复杂度、独立核验、明确未运行GPU阶段、资源和工具后校验方向。
+- `artifacts/hidden_router_v1/completed/`：generated/tracked，audit_hidden_router复制无新GPU阶段的终态controller，compact_manifest绑定SHA；原hidden属于旧collect，不复制或伪装新生成。
