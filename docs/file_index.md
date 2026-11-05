@@ -652,3 +652,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `docs/utility_policy_v1_report.md`：active，直接收益阶段交付；报告选择失败、明确未运行评价、真实采样/奖励/非零更新/重载与下一配对目标。
 - `artifacts/utility_policy_v1/completed/`：generated/tracked，audit_utility_policy复制实际smoke原始记录/更新头/奖励与另进程reload状态，compact_manifest绑定NAS原始SHA；不含原hidden/大模型。
+
+- `src/mirrorframe/paired_policy.py`：active，prepare/fit CLI；输入已核验逐题D/T反事实和源图分折，输出配对期望收益/匹配边际动作监督训练、所有检查点和选择，不将配对信息传入策略。
+- `src/mirrorframe/paired_policy_run.py`：active，smoke/reload/evaluate/live CLI；逐题独立真实生成，生成后聚合源图奖励并验证策略梯度/重载，输出版本化原始证据。
+- `scripts/run_paired_policy.py`：active，顺序采样→重载→有条件七模式评价/在线；相同选中策略跳过效果评价并明确记录，单GPU有界等待。
+- `tests/test_paired_policy.py`：active，unittest；枚举独立动作验证配对期望、来源配对检查、真实采样梯度和更新方向。
+- `docs/paired_policy_v1_protocol.md`：active，配对目标前瞻协议；定义奖励/监督、输入隔离、冻结选择和继承门槛。
+- `artifacts/paired_policy_v1/`：generated，paired_policy模块与runner产生协议/绑定、完整检查点/OOF/训练、真实采样与审计记录；紧凑证据Git，大模型/hidden/完整run和视图NAS。
