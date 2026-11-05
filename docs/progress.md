@@ -4,6 +4,13 @@
 
 
 
+## 2026-11-06 独立路由阶段已冻结，待执行
+
+- 上轮属于真实进展，目标仍active；本轮接续“固定回答、单独路由”。同pengxingchen-91/原CIFS/任务checkout/分支，基点8c14120，前轮进程已退出；初查两张空卡，原reward两项dirty与controls保留。
+- decoupled_router_v1冻结上一轮Control回答权重（其校准表现有历史暴露），新增39维公开前答案特征和Router/Shuffle匹配收益头；512题fit、256题report-only validation、8题smoke，与上一轮追加SFT源图隔离，106题固定校准/前16题实际在线。协议SHA262cbcb4cae9650101262ceb2392728f0d139eb72bba798204af2785e383b968，详见[协议](decoupled_router_v1_protocol.md)。
+- 3项针对测试通过；不更新回答LoRA、不重跑已完成旧阶段、不按校准挑阈值。新架构门槛前瞻冻结，旧失败不追改；RL入口仍需真实收益和后续采样/更新/重载证据。
+- 下一：唯一controller顺序smoke→真实D/T/O+特征→fit-only头训练→六条件校准→按需真实在线→独立核验。尚无本轮效果或RL完成结论。
+
 ## 2026-11-06 00:35 匹配动作学习完成：真实调用已发生，动态收益门槛未通过
 
 - 持续目标仍未达到；本轮是实质进展，不是资源阻塞。[完整报告](single_turn_agent_v1_report.md)。两组各530槽/67次有效更新、同V640初始化，smoke和独立保存重载成功；未运行新RL，不追改本轮收益门槛。

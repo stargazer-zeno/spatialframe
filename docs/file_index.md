@@ -5,6 +5,18 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 冻结回答模型的独立路由
+
+|路径|用途、使用和输入输出|状态|
+|---|---|---|
+|src/mirrorframe/decoupled_router.py|prepare/collect/evaluate/live：公开原图/问题→固定模型特征、D/T/O及真实路由生成；模型不更新|active|
+|src/mirrorframe/router_head.py|--run：fit-only真实反事实收益→Router/Shuffle匹配小型头、优化记录、保存重载；提供路由概率|active|
+|scripts/run_decoupled_router.py|单卡顺序smoke/collect/CPU fit/校准/实际在线；新UTC+host运行，失败不重试|active|
+|tests/test_decoupled_router.py|合成模型状态和收益→公开特征、路由概率及非零训练测试；unittest|active|
+|docs/decoupled_router_v1_protocol.md|架构、fit/validation隔离、固定超参数/控制/开发门槛及RL限制预登记|active / frozen|
+|artifacts/decoupled_router_v1/|prepare生成清单/投影/绑定/协议，fit生成小型head和步骤；运行/审计生成紧凑记录及报告|generated / compact Git|
+|artifacts/runs/*decoupled_router_v1*/|完整raw、隐藏向量、视图、源码快照和日志；由runner生成，不支持推理恢复|generated / NAS|
+
 ## 单回合匹配动作学习
 
 |路径|用途、使用和输入输出|状态|

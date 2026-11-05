@@ -1,0 +1,64 @@
+{
+  "version": "decoupled_router_v1",
+  "seed": 20261106,
+  "files": {
+    "fit.jsonl": "d9297f242b119f2f5f4092b7eb3981d9c74335a5ccc04d334d267d9fb9508200",
+    "validation.jsonl": "754799211309fecab5e7ec7f6eab1849c256016f1b61ba3e72ad8efaea591f48",
+    "smoke.jsonl": "7ebace5c5bc0b3bbcb16f3c429734192f0021bf94a414d30daae7bf5a30adcbf",
+    "calibration.jsonl": "dd32ff3e03e74664a39e90bf7c41f46a9d0fba2db1f6aa6906d4253c80757873",
+    "live.jsonl": "29d38acae5559c4542dffa9d1b60114845cce685f148be1a781f837f98b3a96e",
+    "projection.npy": "71ef626301d0e711541b713acfeb9b8740201d1af2172ff76854a5312aa1fae5",
+    "bindings.jsonl": "f13be113e96f7ea5cac2008a09371516ed2683243d11518effccd8f588e912eb"
+  },
+  "sources": {
+    "decoupled_router.py": "678eda0ef150a0f1fd531dad01b14d4b12d3a61322be6883d4921ccf973a07a4",
+    "router_head.py": "dee0815eb71a275b77e541f722503518d5782cb0fa8c7c0c4f2d6ffd61e8b062",
+    "single_turn_teacher.py": "7fc07fcafaa591a8001e440cc68b6b82bc27f6f47858f4f5cf2d0710bdb7b9d5",
+    "relational_tool_probe.py": "afcd231552a902a3e16c1d9eb0ac6f26228b097193db199660e04fcaaf591238",
+    "relational_grounding.py": "1608f613c4c50607e97d103ba2d8100f0888663b99c5c97b6a1d802aa8d9576e",
+    "pipeline_v1.py": "e382eb9b89a4305f6727080b2f72e424e8157e1c961ab6de79a60729d3b1bda5"
+  },
+  "answer_adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Control/adapter",
+    "sha256": {
+      "adapter_config.json": "cb2b4456d2a563e8b0a098b9c49ce2d4db4db2c7a1b56844a18e0b801a1cd6ca",
+      "adapter_model.safetensors": "8abe142a9558f09a8b4059319c8b212ca3eabc1ebc48092333f98248b5afaa19"
+    }
+  },
+  "answer_lora_sha256": "6411a46c26f9deb447f7966da1b76dc3d05c7c3cafd6c560e61a5e75817f7fee",
+  "answer_choice": "previous Control checkpoint frozen prospectively; historical calibration exposure acknowledged",
+  "counts": {
+    "fit": 512,
+    "validation": 256,
+    "smoke": 8,
+    "calibration": 106,
+    "live": 16
+  },
+  "feature": "39 dimensions: normalized last hidden2560 projected32 + conditional side probabilities3 + side mass1 + entropy1 + public question flags2; before answer token, no tool/gold/ID/paired answer",
+  "fit": {
+    "steps": 400,
+    "lr": 0.01,
+    "regularization": 0.02,
+    "optimizer": "Adam full-batch float64",
+    "objective": "mean squared predicted gain vs int(T correct)-int(D correct), plus .02*sum(weight^2)",
+    "initialization": "all zero; both heads same features/order/optimizer; control labels shuffled by complete source pair with seed20261106",
+    "normalization": "fit-only mean/std, zero std floored1e-6",
+    "threshold": 0.0,
+    "temperature": 0.1,
+    "threshold_selection": false
+  },
+  "validation": "report only; no tuning, retry or checkpoint selection",
+  "calibration_modes": [
+    "D",
+    "T",
+    "O",
+    "ROUTER",
+    "SHUFFLE",
+    "ROUTER_O"
+  ],
+  "controls": "all selected final answers use canonical D/T history+forced answer prefix; same head score for ROUTER/ROUTER_O, O availability matches V3",
+  "gate": "calibration ROUTER correct strictly > D and SHUFFLE and ROUTER_O, paired count no lower than D/SHUFFLE, calls between1and95; >=1 online available autonomous call and exact selected-answer agreement with frozen replay on the online subset",
+  "rl_scope": "no formal RL; if gate passes, separate frozen sampling/update/reload entry smoke required before claiming goal complete",
+  "evidence_verified": false,
+  "resume_supported": false
+}
