@@ -1,0 +1,53 @@
+{
+  "version": "owner_repair_probe_v1",
+  "parent_protocol_sha256": "262cbcb4cae9650101262ceb2392728f0d139eb72bba798204af2785e383b968",
+  "files": {
+    "fit.jsonl": "d9297f242b119f2f5f4092b7eb3981d9c74335a5ccc04d334d267d9fb9508200",
+    "smoke.jsonl": "7ebace5c5bc0b3bbcb16f3c429734192f0021bf94a414d30daae7bf5a30adcbf",
+    "bindings.jsonl": "78c11f61bd0f751c048e898a23e31adbafa0169ba7e91ffe0996c241c029e9fa",
+    "jobs.jsonl": "83b13935c7ea8a296ec910c236c1b68d4d7a8ae6fc55bd8274388d366f07d2ce"
+  },
+  "teachers": {
+    "fit": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/collect",
+      "raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+      "config_sha256": "ae26ec450e1e661e825c404b0a0acc8a140bd87c7c0164c9b5d01d295a68a3ec"
+    },
+    "smoke": {
+      "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T165950Z_pengxingchen-91_decoupled_router_v1/smoke",
+      "raw_sha256": "2f83d01a3661c4d31d3a366fed0f9bcf112aa32dd4654a076fb779f9643485a1",
+      "config_sha256": "e4f972bee62c4ee31e2755a79b7a467ff7bd0954f13d33bcaf1e631a5bf39042"
+    }
+  },
+  "sources": {
+    "person_owner.py": "fad121d3f6d76a7a5d1f646e27f23eb430bc59fb6f7df47b0b894a3af7cd9d53",
+    "owner_repair_probe.py": "b2b623fc295dca9b68197d3e7dd43dda3f2649ad54cd7b5cec51e982c34680a2"
+  },
+  "person_words": [
+    "athlete",
+    "baby",
+    "batter",
+    "boy",
+    "child",
+    "climber",
+    "girl",
+    "man",
+    "people",
+    "person",
+    "pitcher",
+    "player",
+    "skater",
+    "woman"
+  ],
+  "selection": "all512 frozen fit and8 smoke; actual rerun iff public filtered owner differs, plus first2 unchanged available executions per cohort; no gold/answer-dependent selection",
+  "budget": {
+    "max_tool_sources": 64,
+    "actual_tool_sources": 21,
+    "new_answers": 84
+  },
+  "controls": "same frozen Control, old D/T/O hash-bound; repaired V3 N and own availability-matched O with identical canonical prompt; unchanged executions reuse exact old T/O",
+  "gate": "fit N strictly greater correct than old T and own O and D; paired>=all3; >=1 available N-correct/oldT-and-ownO-wrong opportunity. This is a tool repair gate, not autonomous/RL entry.",
+  "sources_exposure": "historical train only; no reserved36/calibration/dev",
+  "resume_supported": false,
+  "evidence_verified": false
+}

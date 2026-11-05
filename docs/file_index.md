@@ -696,3 +696,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/audit_box_observation_probe.py`：active，--run独立CPU核验；输入自动执行与真实回答，重建几何资格/像素/token/文本、源图分组指标及机会门槛，输出审计与紧凑证据归档。
 
 - `docs/box_observation_probe_v1_report.md`：active，纯框对照的完整分母结果、审计、运行交付及下一阶段；输入results/audit及owner_label_diagnostic，输出无匹配增益结论。
+
+- `src/mirrorframe/person_owner.py`：active，PersonOwnerLocator供probe/未来在线调用；只接收原图和问题，在原V3人物检测后按公开人物词过滤，保留原目标/pose及未筛选候选。
+- `src/mirrorframe/owner_repair_probe.py`：active，prepare/locate/answer/report CLI；冻结全部训练分母与公开变化执行，真实CPU定位/GPU回答、复用不变候选并评分，输出原始证据与结果。
+- `scripts/run_owner_repair_probe.py`：active，顺序CPU locate→单GPU answer→CPU report，最多30秒GPU等待、无推理重试，输出UTC-host run和进程终态。
+- `tests/test_person_owner.py`：active，unittest；合成人物/服饰检测和pose验证完整词匹配、选择前过滤、目标不受过滤、不可用与函数恢复。
+- `docs/owner_repair_probe_v1_protocol.md`：active，人物类型修正前瞻协议；限定训练来源、公开影响筛选、实际执行、对照、门槛和未完成RL边界。
+- `artifacts/owner_repair_probe_v1/`：generated，owner_repair_probe生成协议、全量清单、执行任务/绑定、真实定位/回答、结果与审计；紧凑证据Git，模型/原图/完整视图NAS。
