@@ -1,0 +1,63 @@
+{
+  "version": "single_turn_agent_v1",
+  "seed": 20261106,
+  "files": {
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/single_turn_teacher_v1/dataset/Control.jsonl": "7bce767108573f9261ecf34ab5465ae7359d432ed47ca67e2f435b89466298a8",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/single_turn_teacher_v1/dataset/Agent.jsonl": "efa6af336b0e2eabfb8fcffedcbc5978674b4efa654d5e71ac8271322f41451f",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/single_turn_agent_v1/calibration.jsonl": "ee18fbad5d06d2da50f87257c0fc6e1105da4dcd7db5e03944b5b2fa82ecc9fd",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/single_turn_agent_v1/live.jsonl": "79828c259bd3491e3746b21021f8aeaf860d8643b62ad37b1bf886109a4e9014",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/single_turn_agent_v1/order.json": "ead4664b5ae9e15e0944c3d2bd6027613bf225e0e543ca9f9ec75433a2fe796a"
+  },
+  "sources": {
+    "single_turn_agent.py": "977c86cfe1158d7a912ee940f223bddd6f3705ee5d9ebb55584579b188fb1fb7",
+    "single_turn_teacher.py": "7fc07fcafaa591a8001e440cc68b6b82bc27f6f47858f4f5cf2d0710bdb7b9d5",
+    "pipeline_training.py": "b6048bb2c1f86afcd45ddc1b80b033ee9df2b2c4a526aa8ddcd6e570de4346b5",
+    "pipeline_v1.py": "e382eb9b89a4305f6727080b2f72e424e8157e1c961ab6de79a60729d3b1bda5",
+    "trajectory_dialogue.py": "65d5b656b8e482fc3980c61e2b9a611a48eab5c47d489a5c763156bad37e2da9",
+    "relational_tool_probe.py": "afcd231552a902a3e16c1d9eb0ac6f26228b097193db199660e04fcaaf591238",
+    "relational_grounding.py": "1608f613c4c50607e97d103ba2d8100f0888663b99c5c97b6a1d802aa8d9576e"
+  },
+  "teacher_protocol_sha256": "d99cbcda93d02cd98157870047d5ab9bd1b9467569cfb3b7811b680888808758",
+  "initial_adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+    "sha256": {
+      "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+      "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+    }
+  },
+  "training": {
+    "epochs": 1,
+    "slots": 530,
+    "updates": 67,
+    "accumulation": 8,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "clip_norm": 1.0,
+    "schedule": "warmup4 then linear decay to 10%; all67updates positive; final2slots divide by2",
+    "order": "same seeded permutation of existing 530 slots; no added positive replication",
+    "smoke": "8 slots including positive/negative/masked; disposable independent V640 initialization"
+  },
+  "evaluation": {
+    "calibration": 106,
+    "models": [
+      "V640",
+      "Control",
+      "Agent"
+    ],
+    "modes": [
+      "DIRECT",
+      "FIXED",
+      "DYNAMIC"
+    ],
+    "protocol": "same decision prompt; DIRECT forced answer prefix, DYNAMIC unforced32 then compact final answer if locate; total256generatedtokens; FIXED compact final forced answer prefix",
+    "live": "16 train questions: all3 visual positives +13 seeded others; real on-demand FIXED and DYNAMIC; functional/exposed, not generalization",
+    "acceptance": "Agent calibration DYNAMIC pair count strictly above own DIRECT and Control DYNAMIC, question count no lower than either; >=1 actual autonomous online call with successful backend. Development only; sampling/update RL entry checks remain separate",
+    "stop": "final checkpoint only, no calibration selection or retry/retraining"
+  },
+  "evidence_verified": false
+}

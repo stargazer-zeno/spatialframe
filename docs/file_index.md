@@ -5,6 +5,17 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 单回合匹配动作学习
+
+|路径|用途、使用和输入输出|状态|
+|---|---|---|
+|src/mirrorframe/single_turn_agent.py|prepare/train/reload/evaluate/live：冻结教师→独立训练、保存重载、公共动态调用及校准/真实在线raw|active|
+|scripts/run_single_turn_agent.py|单卡顺序smoke/重载/两组训练/三模型校准/真实在线；UTC+host新run，失败不重试|active|
+|tests/test_single_turn_agent.py|mock公共输入→自主动作路由、预算、不可用与末步非零LR测试|active|
+|docs/single_turn_agent_v1_protocol.md|一次匹配训练预算、评价与开发收益门槛预登记|active / frozen|
+|artifacts/single_turn_agent_v1/|prepare生成固定训练顺序/校准/在线清单、协议；launch/测试/后续紧凑核验报告|generated / compact Git|
+|artifacts/runs/*single_turn_agent_v1*/|runner生成训练步骤/完整权重、实际raw/图像/source_snapshot；不支持推理恢复|generated / NAS|
+
 ## 单回合动作教师（2026-11-05）
 
 |路径|用途、使用和输入输出|状态|
