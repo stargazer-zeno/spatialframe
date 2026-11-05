@@ -1,0 +1,66 @@
+{
+  "status": "stage_complete_goal_not_achieved",
+  "utc": "2026-11-05T14:48:22.565898+00:00",
+  "host": "pengxingchen-91",
+  "branch": "research/visual-agent-rl-v1-20261024",
+  "inference_source_commit": "5485aeb2dc811ab3cbb29f2792a62e8c7ae9e565",
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T141903Z_pengxingchen-91_relational_tool_probe_v2",
+  "compute": [
+    {
+      "stage": "smoke",
+      "pid": 2635897,
+      "exit_code": 0,
+      "seconds": 79.49260895140469
+    },
+    {
+      "stage": "formal",
+      "pid": 2636144,
+      "exit_code": 0,
+      "seconds": 1023.3198644053191
+    }
+  ],
+  "audit_pid": 2636784,
+  "active_task_python_processes": [],
+  "task_tmux_sessions": [],
+  "GPU_waiters": [],
+  "temporary_HTTP_stopped": true,
+  "gpu_compute_snapshot": "",
+  "artifacts": {
+    "protocol.json": "686a55b1d0327dfa155e3240549cdf6b33333e539cad2cbc2254d285e47e8810",
+    "launch.json": "2e6b1c67480a430bc0c152f3cdf5c6a1a1f902e94034d7e84dd22361900e5ae6",
+    "compact_manifest.json": "9e3f818d6e396ec18530df423a2a175e30aff258e4c1d4c5f7f1cd309fdcc30d",
+    "resource_index.json": "e475cf3e6c36cff490be5d9a32d4835a1a6557a770a847adfc0c613eeff866ac",
+    "serialization_reproduction.json": "30ab612ebcf57529907b5c608a298ab881fec08af17137b0541c361a27f874cf",
+    "results/audit.json": "84f9c3011b67685e2c5000c312b5aad6f3db8246a0ecbf673910520b26ffdecf",
+    "results/metrics.json": "7006030754413505a8201c6f97723cf97cfb350e024f9b4f169f9d357258d2bd",
+    "results/posthoc_v3_matched.json": "ffa4fb35e8a23286189fd419d51491edfa72792a62e471e7e61077c85682eb2a",
+    "results/cost_accounting.json": "a8ee2257e1cc4e99fe0406e1a63ce4bbc0b3353068318e40ce9952a47955e84a",
+    "results/browser_verification.json": "10022776baeaedfeb6446fd0755702d85ca73041dacaaf22feaad9fed2ac2057",
+    "results/review.html": "300872eda9948aa07561d12dccb4314dc88459b98ba564886e8618d69d04e20f",
+    "results/review.png": "f7dc6be6b9e7c00059aae7076d6246471902747a702c1c0e2976e9a89ab845cf",
+    "results/report.md": "da7a24d75d5c37cc98f87a19d714c1425273315a007118a024e59fb956c5a0d1",
+    "review/manifest.json": "d071507c53bcd7a3db0fed11746ff492a05c77294e59684b5c163714ab8f75e9",
+    "tests_full.log": "eff2e091182ffda3422a1344cc6cd685687c04542d2ab12461a7bf5bad1ce7c8"
+  },
+  "source_files": {
+    "scripts/audit_relational_tool_probe_v2.py": "aea8cb150d35e96d65c973bcddeb5f096e1f2e3ec62bb4723386997ae27ab375",
+    "scripts/check_relational_tool_probe_v2_page.py": "fa3923babbb071c5c3202808a80758a3e66e79fe3397aab960ed6f5478a1eb2f",
+    "docs/relational_tool_probe_v2_report.md": "3ea1fbe9ed401fda48f3ca894c673283995b60bad96cd8f66b164e47a94486ac"
+  },
+  "compact_copies_verified": true,
+  "frozen_core_and_inputs_verified": true,
+  "manual_screenshot_inspection": true,
+  "tests_passed": 298,
+  "tests_seconds": 20.534,
+  "selected_candidate": null,
+  "new_SFT": false,
+  "new_RL": false,
+  "evidence_verified": false,
+  "remaining": "Pre-register matched single-turn V3 action-learning and actual autonomous/sampling/reward/update checks; no claim of RL readiness or achieved Agent benefit.",
+  "unrelated_dirty_preserved": [
+    "artifacts/reward_pilot_v1/finalize_console.log",
+    "artifacts/reward_pilot_v1/git_handoff.json",
+    "artifacts/tool_interface_repair_v1/controls/"
+  ],
+  "git_handoff": "Commit/push/remote SHA verified in delivery, distinct from inference source commit"
+}

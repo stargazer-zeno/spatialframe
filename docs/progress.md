@@ -4,13 +4,28 @@
 
 
 
+## 2026-11-05 22:37 关系工具v2完成：候选未过门槛，下一阶段验证单回合V3动态选择
+
+- 用户已恢复目标执行，GPU资源障碍解除；本轮v1失败诊断及v2正式实验、独立核验均完成，持续目标仍未达到。[完整中文报告](relational_tool_probe_v2_report.md)。没有新SFT/RL，不能宣称Agent已获益。
+- v2 formal160题×6条件960条、smoke8题×6条件48条，实际基础定位80+4次；正式69/80可用，11次输出数组而非对象，按冻结规则不可用。正式回答916次真实生成+44次精确复用，smoke48次生成；含定位总1092条逻辑记录、1048次真实模型生成。v1原0/4可用和48条smoke原样保留；v2四组smoke输入和生成原文与v1逐字相同，只有完整JSON外壳解析兼容改变。
+- 新验证128题/64源图：OLD_D96题/37对、D97题/36对、O95题/34对、V3单回合100题/40对、BOX90题/32对、CROP97题/35对。BOX/CROP均未通过预登记门槛；CROP有5个可用纠错，4个独有视觉纠错覆盖左右，但小于8题要求，不改写门槛。V3−D配对+6.25个百分点，95%区间[−1.56,+14.06]跨零，仅为探索线索。
+- O可用性匹配的是新定位，不能直接当作旧V3完整匹配控制。另标明为事后探索的共同可用80题：V3正确62题/25对、O60题/22对、D59题/21对；V3−O单题区间跨零，3个独有视觉机会均gold right。历史train池与pilot暴露保留，非独立泛化。
+- 预选16图助手复核未看本轮答案/gold几何：11目标看似合理、3过宽/模糊、1错目标、1不可用；human_review=null/evidence_verified=false。不改框、标签或模型输入；端盘子的手被误框成拿披萨的手等真实缺陷已记录。
+- 主机pengxingchen-91、原CIFS、checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支research/visual-agent-rl-v1-20261024。唯一v2 run `artifacts/runs/20261105T141903Z_pengxingchen-91_relational_tool_probe_v2`，源码5485aeb2dc811ab3cbb29f2792a62e8c7ae9e565；smoke79.493秒、正式1023.320秒，2026-11-05 22:37:26北京时间计算完成，均exit0。协议SHA686a55b1d0327dfa155e3240549cdf6b33333e539cad2cbc2254d285e47e8810；正式回答raw SHA cafc02afef0f03ffda522d2451ba2e9695ad11196e8badbe27ed638bc004055d，定位raw SHA cf9bfd1bd9c2f7e0026f2f6adf86c578311a3ce32f5e42aace033f25e41d8ba9。
+- v1 controller2635027/smoke2635034及v2 controller2635889/smoke2635897/formal2636144、CPU审计2636784均退出；任务tmux/计算/GPU等待器为0，临时HTTP关闭。GPU UUID72f3be6a-e5c2-ba94-bfd8-48a7658e21f2已释放；未干预他人进程。初始NAS Git检查缓慢但已完成，没有遗留检查命令。
+- 298项完整unittest通过（20.534秒），v2 1092条输入/生成token、自动位置解析/像素重建、84整数单元/24区间独立核验passed；事后V3另102组匹配输入/6整数/2区间passed。Chromium160卡片/1120原文/405图像路径解码、零页面错误，截图已查看。证据入口 `artifacts/relational_tool_probe_v2/results/delivery_audit.json`。
+- 模型/环境沿用原Qwen3.5-4B、V640（adapter SHA876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3），无安装/下载/训练；实际env `/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python`。定位额外VLM时间与回答成本分列cost_accounting，不能把离线源图复用计为在线免费工具。紧凑raw/config/status/报告和复核图随Git并逐字SHA验证，完整run/source_snapshot/权重/原图仍NAS；resource_index定位，旧reward两项dirty及原controls保留。最终交付提交与推理源码区分，远端SHA在交付消息核实。
+- 下一唯一已授权方向：冻结单回合V3匹配动作学习与RL入口验证，使用自身可用性匹配O、同起点直答/训练控制，检查真实自主调用、采样概率/奖励、非零更新与保存重载，再决定探索RL。尚未执行；不再次启动本轮已完成probe，不把固定或事后探索成绩当作Agent正收益。
+
+### 以下为本轮及资源等待的历史过程，不是待重启指令
+
 ## 2026-11-05 22:14 恢复执行：v1序列化失败已核实，v2兼容修复已冻结
 
 - 用户确认空卡并要求继续目标；同主机/原CIFS/任务checkout和分支，基点d314016，前轮本任务已停止。本次GPU检查空闲，已恢复真实执行；目标尚未达到，不能把旧资源blocked或CPU通过当作当前实验结论。
 - v1 run `artifacts/runs/20261105T141244Z_pengxingchen-91_relational_tool_probe_v1`，controller2635027、smoke2635034，源码d314016；smoke实际完成4次基础定位和48条回答，exit0，95.944秒。定位4/4输出带完整json围栏，严格v1解析均不可用，controller按协议禁止formal并终态partial；真实进程已退出，原样保留，不重写v1结果。
 - v1 smoke独立重建52组输入/输出token及解析通过，紧凑原始记录在completed/smoke，索引smoke_failure_audit.json；formal未启动，不计为正式负结果。
 - 已版本化修复relational_tool_probe_v2，只解包整个输出为单个JSON代码围栏的外壳，仍使用v1全部严格坐标/字段检查，不修补任何坐标或额外文本。提示、模型、样本、六条件和门槛不改，输入JSONL与v1逐字相同，原v1核心保持冻结。协议见[兼容修订](relational_tool_probe_v2_protocol.md)，SHA686a55b1d0327dfa155e3240549cdf6b33333e539cad2cbc2254d285e47e8810。
-- 4项新针对测试及298项完整unittest通过（20.534秒，v2/tests_full.log）。下一步提交v2源码freeze后，以新controller/run执行同功能smoke→960条formal；不拼接v1生成，效果尚未验证。旧reward两项dirty和原controls保留。
+- 4项新针对测试及298项完整unittest通过（20.534秒，v2/tests_full.log）。v2源码freeze 5485aeb2dc811ab3cbb29f2792a62e8c7ae9e565已推送，run `artifacts/runs/20261105T141903Z_pengxingchen-91_relational_tool_probe_v2` 已在tmux spatialframe-relational-tool-probe-v2启动，controller2635889/smoke2635897；不重复启动。预定48条smoke→960条formal，效果尚未验证。另预选16源图（smoke4/pilot4/validation8）作不看本轮答案的助手几何检查，非独立人工真值。旧reward两项dirty和原controls保留。
 
 ## 2026-11-05 关系定位工具probe：资源阻塞（三次确认），尚未开始真实推理
 

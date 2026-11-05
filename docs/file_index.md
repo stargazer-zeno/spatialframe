@@ -15,8 +15,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |scripts/audit_relational_tool_probe_v2.py|v2实际run→CPU输入/位置/像素/独立评分与候选门槛/页面/紧凑归档；--run|active|
 |scripts/check_relational_tool_probe_v2_page.py|Chromium及临时127.0.0.1 HTTP→160卡片/1120原文/全部图像核验和截图；结束关闭服务|active|
 |tests/test_relational_grounding_v2.py|JSON外壳、错误保留、原v1不变和各条件提示一致性测试；unittest|active|
+|docs/relational_tool_probe_v2_report.md|真实v1/v2结果、完整六条件/门槛/成本/复核/事后V3线索及下一动作学习依据；来源results与原始run|active / completed|
 |docs/relational_tool_probe_v2_protocol.md|v1 smoke序列化失败及唯一v2兼容差异，原实验/门槛不改|active / frozen|
-|artifacts/relational_tool_probe_v2/|v2 prepare冻结输入/协议，runner状态和审计报告/紧凑生成；继承v1资源身份|generated / compact Git|
+|artifacts/relational_tool_probe_v2/|v2 prepare冻结输入/协议，runner状态和审计报告/紧凑生成，预选几何复核contact图与manifest、CPU独立事后比较/成本/交付核验；继承v1资源身份|generated / compact Git|
 |artifacts/runs/*relational_tool_probe_v2*/|v2完整真实生成/自动视图/源码/日志，定位失败仍保存；新run，不拼接v1|generated / NAS|
 |src/mirrorframe/relational_grounding.py|公共原图/当前中文指称→严格自动位置框、标框/人物裁剪/无标记同尺寸图；由relational_tool_probe调用，无gold/侧别答案|active|
 |src/mirrorframe/relational_tool_probe.py|prepare/run：冻结32题pilot+128题validation+8题smoke，基础VLM关系定位与V640六条件对照；精确输入/输出/自动图像记录|active / frozen protocol|

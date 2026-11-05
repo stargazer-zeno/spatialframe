@@ -1,0 +1,72 @@
+{
+  "scope": "Actual generation and logical records separated; grounding reused once per exact source referent, not free online execution. Generation seconds are synchronized model wall time, not pure GPU kernel time.",
+  "stages": {
+    "smoke": {
+      "grounding_calls": 4,
+      "grounding_available": 4,
+      "grounding_failure_reasons": {},
+      "grounding_cost": {
+        "input_tokens": 1488,
+        "generated_tokens": 338,
+        "visual_tokens": 875,
+        "generation_seconds": 17.365868665277958,
+        "elapsed_seconds": 17.544369857758284
+      },
+      "answer_records": 48,
+      "actual_answer_calls": 48,
+      "answer_reuses": 0,
+      "actual_answer_cost": {
+        "input_tokens": 25864,
+        "generated_tokens": 240,
+        "visual_tokens": 18692,
+        "generation_seconds": 25.810254592448473,
+        "elapsed_seconds": 27.593139704316854
+      },
+      "logical_answer_cost": {
+        "input_tokens": 25864,
+        "generated_tokens": 240,
+        "visual_tokens": 18692,
+        "generation_seconds": 25.810254592448473,
+        "elapsed_seconds": 27.593139704316854
+      },
+      "format_failures": 0,
+      "unknown": 0,
+      "gpu": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+    },
+    "formal": {
+      "grounding_calls": 80,
+      "grounding_available": 69,
+      "grounding_failure_reasons": {
+        "unexpected schema": 11
+      },
+      "grounding_cost": {
+        "input_tokens": 24596,
+        "generated_tokens": 6565,
+        "visual_tokens": 12261,
+        "generation_seconds": 334.1541256606579,
+        "elapsed_seconds": 335.8500237260014
+      },
+      "answer_records": 960,
+      "actual_answer_calls": 916,
+      "answer_reuses": 44,
+      "actual_answer_cost": {
+        "input_tokens": 417544,
+        "generated_tokens": 4580,
+        "visual_tokens": 279828,
+        "generation_seconds": 523.5500200390816,
+        "elapsed_seconds": 565.7756185326725
+      },
+      "logical_answer_cost": {
+        "input_tokens": 427556,
+        "generated_tokens": 4800,
+        "visual_tokens": 283324,
+        "generation_seconds": 548.8231715597212,
+        "elapsed_seconds": 594.0265834834427
+      },
+      "format_failures": 0,
+      "unknown": 0,
+      "gpu": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+    }
+  },
+  "evidence_verified": false
+}

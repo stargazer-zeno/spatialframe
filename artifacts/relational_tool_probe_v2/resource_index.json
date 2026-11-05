@@ -9,7 +9,10 @@
     "resource_index.json",
     "launch.json",
     "completed/*",
-    "results/*"
+    "results/*",
+    "review/*",
+    "serialization_reproduction.json",
+    "*_console.log"
   ],
   "transfer_required": {
     "adapter": {
@@ -22,7 +25,7 @@
     "original_images": "selection/smoke bind path and SHA; source NAS images required",
     "old_tool": "bindings.jsonl binds historical V3 execution and pixels; source NAS artifacts required",
     "environment": "/root/.cache/spatialframe/visual-agent-rl-v1-env",
-    "full_run": "launch.json run field after launch; full logs/source snapshots on NAS"
+    "full_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T141903Z_pengxingchen-91_relational_tool_probe_v2"
   },
   "downloadable_base": {
     "path": "/root/nas/model/Qwen3.5-4B",
@@ -35,5 +38,11 @@
   "no_new_weights": true,
   "no_new_downloads": true,
   "evidence_verified": false,
-  "parent_resources": "../relational_tool_probe_v1/resource_index.json"
+  "parent_resources": "../relational_tool_probe_v1/resource_index.json",
+  "inference_source": {
+    "commit": "5485aeb2dc811ab3cbb29f2792a62e8c7ae9e565",
+    "source_snapshot": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T141903Z_pengxingchen-91_relational_tool_probe_v2/{smoke,formal}/source_snapshot",
+    "core_identity": "protocol.json sources; full config provenance in compact copies"
+  },
+  "failed_parent_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T141244Z_pengxingchen-91_relational_tool_probe_v1"
 }

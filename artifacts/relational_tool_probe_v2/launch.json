@@ -1,0 +1,35 @@
+{
+  "status": "compute_complete_audit_pending",
+  "host": "pengxingchen-91",
+  "pid": 2635889,
+  "command": [
+    "scripts/run_relational_tool_probe_v2.py"
+  ],
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T141903Z_pengxingchen-91_relational_tool_probe_v2",
+  "source_commit": "5485aeb2dc811ab3cbb29f2792a62e8c7ae9e565",
+  "protocol_sha256": "686a55b1d0327dfa155e3240549cdf6b33333e539cad2cbc2254d285e47e8810",
+  "completed": [
+    {
+      "stage": "smoke",
+      "pid": 2635897,
+      "exit_code": 0,
+      "seconds": 79.49260895140469
+    },
+    {
+      "stage": "formal",
+      "pid": 2636144,
+      "exit_code": 0,
+      "seconds": 1023.3198644053191
+    }
+  ],
+  "stage": "formal",
+  "child_command": [
+    "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+    "-m",
+    "mirrorframe.relational_tool_probe_v2",
+    "run",
+    "--output",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T141903Z_pengxingchen-91_relational_tool_probe_v2/formal"
+  ],
+  "ended_utc": "20261105T143726Z_pengxingchen-91_end"
+}
