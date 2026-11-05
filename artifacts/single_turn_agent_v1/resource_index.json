@@ -1,0 +1,124 @@
+{
+  "status": "complete",
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1",
+  "host": "pengxingchen-91",
+  "branch": "research/visual-agent-rl-v1-20261024",
+  "source_commits": [
+    "a0f01ceaa7f0031a641989c98203727b8c9abd65"
+  ],
+  "protocol_sha256": "d23a3a7c9683efe0cec553c5504edfbfdfd508a5915551dc504a2a8e345153ad",
+  "gpu_uuids": [
+    "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2"
+  ],
+  "controller": {
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1",
+    "host": "pengxingchen-91",
+    "pid": 2641019,
+    "stages": [
+      {
+        "stage": "smoke",
+        "pid": 2641031,
+        "exit_code": 0,
+        "seconds": 50.27448580227792
+      },
+      {
+        "stage": "reload",
+        "pid": 2641447,
+        "exit_code": 0,
+        "seconds": 34.11018016561866
+      },
+      {
+        "stage": "train_Control",
+        "pid": 2641686,
+        "exit_code": 0,
+        "seconds": 1021.3555200528353
+      },
+      {
+        "stage": "train_Agent",
+        "pid": 2642744,
+        "exit_code": 0,
+        "seconds": 1056.5198323931545
+      },
+      {
+        "stage": "eval_V640",
+        "pid": 2643156,
+        "exit_code": 0,
+        "seconds": 278.7562258504331
+      },
+      {
+        "stage": "eval_Control",
+        "pid": 2643440,
+        "exit_code": 0,
+        "seconds": 269.564336117357
+      },
+      {
+        "stage": "eval_Agent",
+        "pid": 2643719,
+        "exit_code": 0,
+        "seconds": 293.88525149412453
+      },
+      {
+        "stage": "live",
+        "pid": 2643993,
+        "exit_code": 0,
+        "seconds": 260.19829157181084
+      }
+    ],
+    "status": "complete",
+    "child_pid": 2643993,
+    "command": [
+      "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+      "-m",
+      "mirrorframe.single_turn_agent",
+      "live",
+      "--checkpoint",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Agent/adapter",
+      "--output",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/live"
+    ],
+    "finished_utc": "2026-11-05T16:34:47Z"
+  },
+  "initial_adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+    "sha256": {
+      "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+      "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+    }
+  },
+  "trained_adapters": {
+    "Control": {
+      "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Control/adapter",
+      "sha256": {
+        "adapter_config.json": "cb2b4456d2a563e8b0a098b9c49ce2d4db4db2c7a1b56844a18e0b801a1cd6ca",
+        "adapter_model.safetensors": "8abe142a9558f09a8b4059319c8b212ca3eabc1ebc48092333f98248b5afaa19"
+      }
+    },
+    "Agent": {
+      "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Agent/adapter",
+      "sha256": {
+        "adapter_config.json": "5ca1a06bfb9920212857fb61894d736340ccb2f0c7b9499f6001619b61321224",
+        "adapter_model.safetensors": "bdd7f1d23f601327ec87c292c925a2da3e8479b8a6ed38c2850f70f762c212fa"
+      }
+    }
+  },
+  "processes_verified_absent": [
+    2641019,
+    2641031,
+    2641447,
+    2641686,
+    2642744,
+    2643156,
+    2643440,
+    2643719,
+    2643993
+  ],
+  "no_gpu_waiter": true,
+  "audit_sha256": "1d8e0c6cc0727745feffa61e0d8ed795ddd90841aa69052ec7bd0202595d0351",
+  "storage": {
+    "git": "protocol/input manifests/order, compact training examples/steps/checks, inference raw/config/status, actual backend raw, tests/audits/reports",
+    "NAS": "full runs/source_snapshot/logs, original images, model weights, V640 and two trained adapters, environment, actual tool PNGs",
+    "regenerable": "letterbox views from retained source tool images via frozen canvas; do not rerun inference",
+    "transfer_required": "original images, base model, V640, trained adapters and actual tool source views outside NAS; do not silently retrain or claim lossless transfer"
+  },
+  "evidence_verified": false
+}

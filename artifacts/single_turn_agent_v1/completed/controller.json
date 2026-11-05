@@ -1,0 +1,68 @@
+{
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1",
+  "host": "pengxingchen-91",
+  "pid": 2641019,
+  "stages": [
+    {
+      "stage": "smoke",
+      "pid": 2641031,
+      "exit_code": 0,
+      "seconds": 50.27448580227792
+    },
+    {
+      "stage": "reload",
+      "pid": 2641447,
+      "exit_code": 0,
+      "seconds": 34.11018016561866
+    },
+    {
+      "stage": "train_Control",
+      "pid": 2641686,
+      "exit_code": 0,
+      "seconds": 1021.3555200528353
+    },
+    {
+      "stage": "train_Agent",
+      "pid": 2642744,
+      "exit_code": 0,
+      "seconds": 1056.5198323931545
+    },
+    {
+      "stage": "eval_V640",
+      "pid": 2643156,
+      "exit_code": 0,
+      "seconds": 278.7562258504331
+    },
+    {
+      "stage": "eval_Control",
+      "pid": 2643440,
+      "exit_code": 0,
+      "seconds": 269.564336117357
+    },
+    {
+      "stage": "eval_Agent",
+      "pid": 2643719,
+      "exit_code": 0,
+      "seconds": 293.88525149412453
+    },
+    {
+      "stage": "live",
+      "pid": 2643993,
+      "exit_code": 0,
+      "seconds": 260.19829157181084
+    }
+  ],
+  "status": "complete",
+  "child_pid": 2643993,
+  "command": [
+    "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+    "-m",
+    "mirrorframe.single_turn_agent",
+    "live",
+    "--checkpoint",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Agent/adapter",
+    "--output",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/live"
+  ],
+  "finished_utc": "2026-11-05T16:34:47Z"
+}

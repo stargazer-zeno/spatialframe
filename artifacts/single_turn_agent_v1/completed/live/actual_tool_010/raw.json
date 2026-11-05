@@ -1,0 +1,135 @@
+{
+  "image_sha256": "d31c3a83f293fd270c0b86add48b02ba5204774886c3c9313ab7e1532be86ae4",
+  "question": "蓝色长袖人物的托着热狗的手中心位于该人物双肩中点的画面左侧还是画面右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "person.",
+        "seconds": 7.664405237883329,
+        "candidates": [
+          {
+            "box": [
+              0.35427093505859375,
+              64.43489074707031,
+              373.35845947265625,
+              425.4220886230469
+            ],
+            "score": 0.9046111106872559,
+            "label": "person"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand.",
+        "crop_box": [
+          0,
+          28,
+          411,
+          426
+        ],
+        "seconds": 5.234593627974391,
+        "candidates": [
+          {
+            "box": [
+              0.0,
+              301.2532043457031,
+              60.164817810058594,
+              382.24066162109375
+            ],
+            "score": 0.5224151015281677,
+            "label": "hand"
+          },
+          {
+            "box": [
+              247.4056396484375,
+              249.1275177001953,
+              366.3080139160156,
+              330.3360900878906
+            ],
+            "score": 0.5247819423675537,
+            "label": "hand"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:蓝色长袖",
+        "unsupported_target_modifier:托热狗"
+      ],
+      "original": {
+        "owner_text": "蓝色长袖人物",
+        "target_text": "托着热狗的手",
+        "owner_query": "person.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "蓝色长袖人物",
+        "target_text": "托着热狗的手",
+        "owner_query": "person.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "蓝色长袖人物",
+        "target_text": "托着热狗的手",
+        "owner_query": "person.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "蓝色长袖人物",
+      "target_text": "托着热狗的手",
+      "owner_query": "person.",
+      "target_query": "hand.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        0.35427093505859375,
+        64.43489074707031,
+        373.35845947265625,
+        425.4220886230469
+      ],
+      "score": 0.9046111106872559,
+      "label": "person"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 12.899243596941233,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/live/actual_tool_010/V3.png",
+    "image_sha256": "e850bf6b4c8d08ae90d2f3a2883f369dd1888ed05bbecfe3addcdb8310e4d74d",
+    "render_seconds": 0.1374051198363304
+  },
+  "evidence_verified": false
+}

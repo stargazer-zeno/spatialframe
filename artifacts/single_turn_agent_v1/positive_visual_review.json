@@ -1,0 +1,29 @@
+{
+  "method": "posthoc assistant visual inspection of three known positive teacher examples; not blind, not independent annotation",
+  "human_review": null,
+  "evidence_verified": false,
+  "labels_or_geometry_changed": false,
+  "records": [
+    {
+      "question_id": "mq_b3c9d9c325b81b7e021b_screen",
+      "view": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/tool_views/visual_questions_v2/64b6e0f6d532dc15ac3db3caab8170738e5e1f9b835025eb98b60a4ce32bf795/V3.png",
+      "view_sha256": "920cd7a71bedd87fe45e7cb9df73f09df85715eb8c11317c196db26ae716d03b",
+      "assessment": "plausible_broad",
+      "note": "橙框覆盖弯曲手臂主体，也含衣服；蓝框包含目标男孩；目标大致相符，框不精细。"
+    },
+    {
+      "question_id": "mq_e99e4a08fdcc7dc73dc6_body",
+      "view": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/tool_views/visual_questions_v2/900efa150606468878f91ced259946e3150763681a350da0c2f94b86173c6019/V3.png",
+      "view_sha256": "6d4a4b74ea1f8ba6090563044cf41700c3b6a82e0a783727ea935b9e6b38fece",
+      "assessment": "suspected_wrong_target",
+      "note": "橙框位于图像较低的鞋/脚附近，而问题指定位置较高的脚；工具目标疑似选错。原图较小且遮挡，不能据此重标gold。"
+    },
+    {
+      "question_id": "mq_c70d7238937896568bf2_screen",
+      "view": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/tool_views/visual_questions_v2/c1ab0bbd02405d018df9106686452a3f582f3dcb4ee2ddff70353a89ef9dfe74/V3.png",
+      "view_sha256": "84dd50daab1cfcdd2b746e6d14262c7ec07a626d077b7e69d1f06039d2f62e82",
+      "assessment": "ambiguous_referent",
+      "note": "橙框围住画面左方抬起的鞋；前方脚的指称在静态姿态中有歧义，无法仅凭这次检查验证匹配。"
+    }
+  ]
+}

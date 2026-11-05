@@ -1,0 +1,50 @@
+{
+  "calibration_fixed_transitions": {
+    "fixed_corrections": 5,
+    "fixed_harms": 2
+  },
+  "calibration_disagreements": [
+    {
+      "question_id": "mq_a6c559423fb4a8148b25_body",
+      "gold": "left",
+      "direct": "left",
+      "fixed": "left",
+      "dynamic": "right",
+      "calls": 0,
+      "tool_status": null,
+      "raw_direct": "{\"action\":\"answer\",\"semantic_answer\":\"left\"}\n",
+      "raw_dynamic": "{\"action\":\"answer\",\"semantic_answer\":\"right\"}\n"
+    },
+    {
+      "question_id": "mq_6ff79755e7af6a730e06_body",
+      "gold": "left",
+      "direct": "right",
+      "fixed": "right",
+      "dynamic": "right",
+      "calls": 1,
+      "tool_status": "unavailable",
+      "raw_direct": "{\"action\":\"answer\",\"semantic_answer\":\"right\"}\n",
+      "raw_dynamic": "{\"action\":\"locate\"}\n"
+    }
+  ],
+  "live_calls": [
+    {
+      "question_id": "mq_e99e4a08fdcc7dc73dc6_body",
+      "correct": true,
+      "status": "ok",
+      "backend_calls": 3,
+      "actual_sha256": "f15551052292b10d249c65009f916761c3dd31340e31119266f5f68e47ebe76b"
+    },
+    {
+      "question_id": "mq_e99e4a08fdcc7dc73dc6_screen",
+      "correct": true,
+      "status": "ok",
+      "backend_calls": 3,
+      "actual_sha256": "c4e523f00d2d25877963adc1ba06f84f21cf3a12042b0e1690d6e85ef9d80fdb"
+    }
+  ],
+  "actual_backend_invocations": 18,
+  "actual_backend_component_calls": 43,
+  "interpretation": "one noncall forced-prefix vs free-generation disagreement; JSON spelling prefix identical, mechanism not isolated (prefill/decode numerical path or other generation details); do not assert whitespace caused it",
+  "evidence_verified": false
+}

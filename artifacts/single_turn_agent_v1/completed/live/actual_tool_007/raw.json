@@ -1,0 +1,58 @@
+{
+  "image_sha256": "f3224141c785ee552cd0647ed4f46133e531c8f766a26821afd9ed8197a07b41",
+  "question": "红衣男子的没有拿东西的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_negation"
+      ],
+      "warnings": [
+        "unsupported_target_modifier:没有拿东西"
+      ],
+      "original": {
+        "owner_text": "红衣男子",
+        "target_text": "没有拿东西的手",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": null,
+      "draft": {
+        "owner_text": "红衣男子",
+        "target_text": "没有拿东西的手",
+        "owner_query": "man wearing red shirt.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "error": "ValueError: unsupported_negation",
+    "elapsed_seconds": 0.00016767717897891998,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "query_unavailable",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/live/actual_tool_007/V3.png",
+    "image_sha256": "6785b9bae5e4aa4a2f2403c8082bf338860188dbef0302d71ee654b828023125",
+    "render_seconds": 0.13532805815339088
+  },
+  "evidence_verified": false
+}

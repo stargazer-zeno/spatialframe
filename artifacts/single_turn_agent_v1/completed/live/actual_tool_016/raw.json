@@ -1,0 +1,49 @@
+{
+  "image_sha256": "3213af1d0d8d52f617b77d306bef4ff33bae397c8d4887566141a4901bfe6a96",
+  "question": "左侧白色短袖男子的戴黑护腕并握球拍的手腕属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_target_category"
+      ],
+      "warnings": [],
+      "original": {
+        "owner_text": "左侧白色短袖男子",
+        "target_text": "戴黑护腕并握球拍的手腕",
+        "owner_query": "man on the left.",
+        "target_query": "hand holding a ball.",
+        "direction": "left",
+        "anchor_family": "shoulder"
+      },
+      "queries": null,
+      "draft": null
+    },
+    "error": "ValueError: unsupported_target_category",
+    "elapsed_seconds": 9.310618042945862e-05,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "query_unavailable",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/live/actual_tool_016/V3.png",
+    "image_sha256": "5d91869ed03b7f8c1c4e9764f5a205ae10977b100cae4fc63f734a3cf66492e8",
+    "render_seconds": 0.05822470039129257
+  },
+  "evidence_verified": false
+}
