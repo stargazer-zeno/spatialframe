@@ -1,0 +1,50 @@
+{
+  "source_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T180657Z_pengxingchen-91_conservative_router_v1",
+  "source_commit": "38adeb7198497d233eb27173ec6937c9bfa5ef33",
+  "controller": {
+    "host": "pengxingchen-91",
+    "pid": 2650134,
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T180657Z_pengxingchen-91_conservative_router_v1",
+    "status": "complete",
+    "stages": [
+      {
+        "stage": "evaluate",
+        "pid": 2650207,
+        "exit_code": 0,
+        "seconds": 1307.6659094858915
+      },
+      {
+        "stage": "live",
+        "pid": 2651042,
+        "exit_code": 0,
+        "seconds": 208.11391251161695
+      }
+    ],
+    "child_pid": 2651042,
+    "command": [
+      "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python",
+      "-m",
+      "mirrorframe.conservative_router",
+      "live",
+      "--output",
+      "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T180657Z_pengxingchen-91_conservative_router_v1/live"
+    ],
+    "finished_utc": "2026-11-05T18:32:13Z"
+  },
+  "answer_adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Control/adapter",
+    "sha256": {
+      "adapter_config.json": "cb2b4456d2a563e8b0a098b9c49ce2d4db4db2c7a1b56844a18e0b801a1cd6ca",
+      "adapter_model.safetensors": "8abe142a9558f09a8b4059319c8b212ca3eabc1ebc48092333f98248b5afaa19"
+    }
+  },
+  "answer_lora_sha256": "6411a46c26f9deb447f7966da1b76dc3d05c7c3cafd6c560e61a5e75817f7fee",
+  "tracked": "protocol, sample/fold bindings, selection/OOF/heads, compact raw/config/status and actual backend records, audit/reports",
+  "transfer_required": "NAS full runs incl original hidden vectors/source snapshots; frozen answer adapter, original images and tool views; do not regenerate as bitwise evidence",
+  "downloadable": "public base model at pinned parent revision",
+  "regenerable": "tool canvas views using bound source SHA and frozen canvas; CPU reports from immutable records",
+  "model_mutated": false,
+  "actual_answer_generations": 1724,
+  "feature_forwards": 298,
+  "evidence_verified": false
+}

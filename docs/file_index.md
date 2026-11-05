@@ -637,3 +637,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/run_conservative_router.py`：active，顺序执行冻结路由保留集/校准与实际在线；每次至多一张空卡，等待至多30秒，无推理重试，输出launch/controller状态。
 
 - `scripts/audit_conservative_router.py`：active，接受--run；独立SVD复算全部源图折/候选/选择和岭头，核对真实token/图像/特征/评分/在线后端及门槛，归档紧凑证据。
+
+- `docs/conservative_router_v1_report.md`：active，本阶段中文交付；输入冻结选择和完整真实生成/独立审计，报告正负迁移、对照同分、在线退化、成本/资源边界和下一动作。
+- `artifacts/conservative_router_v1/completed/`：generated/tracked，审计器从唯一NAS run复制原始评价/在线raw/config/status及实际后端raw，SHA见compact_manifest；不含权重和原hidden向量。

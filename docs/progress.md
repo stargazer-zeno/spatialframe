@@ -4,6 +4,19 @@
 
 
 
+## 2026-11-06 02:32 保守路由完成：两集合略有净增，但未超过随机路由
+
+- [完整报告](conservative_router_v1_report.md)。目标未达到，本轮实质实验已完成。fit512源图五折27候选选7维/岭0.2/阈值0，OOF净+7题/+6对；全fit一次精确岭拟合，匹配pair-shuffle控制，保存重载一致；无新VLM训练或RL。
+- 新保留176题/88源图：D141/56、T142/56、O139/54、Router142/56（120调用/79可用）、Shuffle142/56、Router_O139/54；Router纠错5/致错4，净+1。校准106题：D78/29、T81/31、Router80/31（64调用/33可用）、Shuffle80/31、Router_O80/31；纠错4/致错2，净+2。全部格式错误0；两集合均未超过Shuffle，预登记门槛false，不用小幅D增益宣称策略学习获益。
+- 预定保留前16题真实在线：D13/5、Router12/4；10自主调用/8可用/2不可用、28组件调用，缓存命中0。所有动作/状态/答案与离线相同，特征差0，执行复现通过但收益下降1题。在线属于保留子集，不另算独立证据。
+- 同pengxingchen-91/CIFS任务checkout/分支research/visual-agent-rl-v1-20261024。唯一run `artifacts/runs/20261105T180657Z_pengxingchen-91_conservative_router_v1`。evaluate源码38adeb7，live81d0628，核心SHA一致，协议615b969bd21cc8eef1773fd55da3a270323f0f115b4b740fb01eb7f6afebc345。controller2650134、evaluate2650207、live2651042均exit0并已退出，UTC18:32:13结束；无本任务计算/GPU等待器，四卡空闲，未干预他人任务。
+- 313项完整unittest通过21.662秒；独立CPU审计49.337秒通过1724回答/298特征/758种token输入、像素/后端、独立SVD全部CV与头，最大CV误差3.16e-15；两头误差5.55e-17/3.75e-17。audit.json、transitions和runtime_reproduction保存证据。evaluate原始SHA94f30ae0999e322ac65b07a173706eea69dc497d004915276473db9c8d8427f7；全部模型权重未变。
+- 准备原拟每层30图但剩余26/36/22/40而失败，在拟合/推理前冻结每层22图，保留其余36源图；一次提前fit因协议未生成失败，无产物。协议/报告保留事实。紧凑记录/头/分折/审计随Git，完整run/hidden/权重/图像在NAS，resource_index和compact_manifest绑定。原reward两项dirty与controls未改未提交；最后交付SHA在交付消息核验。
+- 下一动作：针对稀疏非零收益，前瞻冻结train-only动作收益优化与同起点监督控制，先做实际采样概率/奖励/非零更新/保存重载检查；不再扩展同类岭回归网格。模型选择只限fit源图交叉验证，剩余36源图仅在新协议冻结后一次性检验，已暴露集合固定报告。属于探索性方法修正，不把本轮判为RL准入；动态相对D/匹配控制净收益仍须证明，目标仍未完成。没有本轮以外后台任务。
+
+### 以下为本轮历史执行快照，不代表仍在运行
+
+
 ## 2026-11-06 保守路由已冻结，真实保留来源评价运行中
 
 - 同pengxingchen-91/CIFS任务checkout/分支，前轮已停止，未修改原reward两项dirty及controls。冻结源码38adeb7，协议SHA615b969bd21cc8eef1773fd55da3a270323f0f115b4b740fb01eb7f6afebc345，源码已推送。

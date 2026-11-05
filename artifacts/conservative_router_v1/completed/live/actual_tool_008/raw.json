@@ -1,0 +1,155 @@
+{
+  "image_sha256": "5d3a067067e60d158395545eaa4c3ea5be7a7ba572e595fdccf432262f2c1274",
+  "question": "中间格子衬衫男子的握鸡蛋的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "man.",
+        "seconds": 8.492066010832787,
+        "candidates": [
+          {
+            "box": [
+              218.8633575439453,
+              75.22332763671875,
+              463.78912353515625,
+              304.2873229980469
+            ],
+            "score": 0.4808942675590515,
+            "label": "man"
+          },
+          {
+            "box": [
+              0.9694099426269531,
+              43.44377517700195,
+              212.89907836914062,
+              399.4278564453125
+            ],
+            "score": 0.3251305818557739,
+            "label": "man"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand.",
+        "crop_box": [
+          194,
+          52,
+          489,
+          328
+        ],
+        "seconds": 5.288428543135524,
+        "candidates": [
+          {
+            "box": [
+              69.44770050048828,
+              70.1503677368164,
+              122.993896484375,
+              105.86450958251953
+            ],
+            "score": 0.48998329043388367,
+            "label": "hand"
+          },
+          {
+            "box": [
+              47.09893035888672,
+              197.8199920654297,
+              93.41814422607422,
+              248.27182006835938
+            ],
+            "score": 0.4844963252544403,
+            "label": "hand"
+          },
+          {
+            "box": [
+              216.48516845703125,
+              197.0261993408203,
+              267.6478576660156,
+              252.53903198242188
+            ],
+            "score": 0.4917602837085724,
+            "label": "hand"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:中间格子衬衫",
+        "unsupported_target_modifier:握鸡蛋"
+      ],
+      "original": {
+        "owner_text": "中间格子衬衫男子",
+        "target_text": "握鸡蛋的手",
+        "owner_query": "man.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "中间格子衬衫男子",
+        "target_text": "握鸡蛋的手",
+        "owner_query": "man.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "中间格子衬衫男子",
+        "target_text": "握鸡蛋的手",
+        "owner_query": "man.",
+        "target_query": "hand.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "中间格子衬衫男子",
+      "target_text": "握鸡蛋的手",
+      "owner_query": "man.",
+      "target_query": "hand.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        218.8633575439453,
+        75.22332763671875,
+        463.78912353515625,
+        304.2873229980469
+      ],
+      "score": 0.4808942675590515,
+      "label": "man"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 13.780766688287258,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T180657Z_pengxingchen-91_conservative_router_v1/live/actual_tool_008/V3.png",
+    "image_sha256": "b690de29ec19c8e838ad44e94beab7b150c3754ba4c38f7f65fa1415e770c270",
+    "render_seconds": 0.07607883960008621
+  },
+  "evidence_verified": false
+}
