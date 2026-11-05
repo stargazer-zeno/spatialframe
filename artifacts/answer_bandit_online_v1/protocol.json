@@ -1,0 +1,62 @@
+{
+  "version": "answer_bandit_online_v1",
+  "pilot_protocol_sha256": "3af3fcd89c387a550c3f2138a8b83ff2bc1831c1292e4a82566180c4911b66bb",
+  "pilot_audit_sha256": "14125aaed20d0a18025b6e15904284beabfeeac28a9d1d8bd8ff26962d146ba2",
+  "models": {
+    "Init": {
+      "adapter": {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Control/adapter",
+        "sha256": {
+          "adapter_config.json": "cb2b4456d2a563e8b0a098b9c49ce2d4db4db2c7a1b56844a18e0b801a1cd6ca",
+          "adapter_model.safetensors": "8abe142a9558f09a8b4059319c8b212ca3eabc1ebc48092333f98248b5afaa19"
+        }
+      },
+      "lora_sha256": "6411a46c26f9deb447f7966da1b76dc3d05c7c3cafd6c560e61a5e75817f7fee"
+    },
+    "RL": {
+      "adapter": {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T204422Z_pengxingchen-91_answer_bandit_v1/train_RL/adapter",
+        "sha256": {
+          "adapter_config.json": "c56f881ea070c0eefb990adcfb7b0847b7545e2587fefb52f4e80abd482175a6",
+          "adapter_model.safetensors": "9a6ee0933399b657e0d4389fcd4a7ff1638c72cebf40aca170fc539e6f5807a0"
+        }
+      },
+      "lora_sha256": "26d93ffda7d34d7a5867ce8dfcf4ead8e4feb8a7b0ab300c6c44d8b2469a8491"
+    },
+    "SFT": {
+      "adapter": {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T204422Z_pengxingchen-91_answer_bandit_v1/train_SFT/adapter",
+        "sha256": {
+          "adapter_config.json": "3b8cf9e1a5eb4927ea35b490bd8fed0bc17a7e8793cda28629327c183745a023",
+          "adapter_model.safetensors": "fc754eac549c6ae50b8efed295757e739657023fda27633c72570a243d88da87"
+        }
+      },
+      "lora_sha256": "e2bac201844553ff446139700b6f32adfb8721702af834a0e4496fc4c549883d"
+    }
+  },
+  "files": {
+    "held.jsonl": "22add01ec7b7da37f6470d2d89df13a7e389161d955f5c929739bdfae9e7c754",
+    "router.json": "f78cdc7ed76d8157f2a19fc2b2686e31f98cf1d71003f1cd7c95456323eb2f95"
+  },
+  "sources": {
+    "answer_bandit_online.py": "8f75b39da29d814a91f6589c64e43d8793a44fabc0490321b0aa47bf038a4813"
+  },
+  "questions": 104,
+  "runtime": "Control actual public feature forward -> fixed ridge decision -> if call, actual original V3 CPU backend -> per-model D/R/RO actual categorical forward. No replay lookup or old answer/route access during runtime.",
+  "adapters": "one base, three exact FP32 LoRAs; current adapter frozen; all actual loaded/final hashes checked",
+  "observation_sharing": "one actual tool call per selected question shared by six R/RO counterfactuals of three models; zero shared across questions; count physical calls and per-policy deployment demand separately",
+  "budget": {
+    "feature_forwards": 104,
+    "answer_forwards": 936,
+    "maximum_physical_tool_requests": 104
+  },
+  "comparison": "same full previously exposed104 questions and final models, no tuning/subselection; independent audit against immutable replay inputs/probabilities/predictions afterwards",
+  "acceptance": "online RL R correct strictly > own D and own RO, paired>=both; at least1 actual available autonomous call, no cache hits; all104 routes and936 semantic answers reproduce frozen pilot, feature/answer logprob differences<=1e-5; engineering pilot sampling/reward/nonzeroLoRA/update/reload audit passes. Development RL-readiness only; not RL superiority or independent generalization.",
+  "prior_rl_superiority_gate": "pilot_gain_gate=false remains false; compare Init and SFT completely, never relabel that failure",
+  "uncertainty": {
+    "source_bootstrap": 2000,
+    "seed": 20261114
+  },
+  "resume_supported": false,
+  "evidence_verified": false
+}
