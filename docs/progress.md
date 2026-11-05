@@ -4,6 +4,23 @@
 
 
 
+## 2026-11-05 23:29 单回合动作教师完成：3个跨左右视觉正例，匹配训练待执行
+
+- 本次续接交付教师阶段：[中文报告](single_turn_teacher_v1_report.md)。256题/128对，D203题/82对、T209/87、O203/82、自由决策A196/78；全部格式失败/unknown为0，A调用0。不是Agent收益或RL就绪。
+- V3可用164题：D136、T139、O133；不可用92题：D67、T/O70。总提升含提示差异，不能全归视觉。严格D错/T对/O错且可用3题（左1/右2），满足预登记“存在真实机会即可开发训练”；未追改旧BOX/CROP门槛。两组各530槽已生成，只有12个加权调用决策目标不同，全部历史/掩码/顺序匹配；没有新SFT/RL。
+- 同主机pengxingchen-91、原CIFS任务checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支research/visual-agent-rl-v1-20261024。推理源码92b50c6a4bd11ee557ca4dd57364c12704dc3fbc；协议SHA d99cbcda93d02cd98157870047d5ab9bd1b9467569cfb3b7811b680888808758。正式run `artifacts/runs/20261105T151516Z_pengxingchen-91_single_turn_teacher_v1_formal`，raw SHA e511974026b6ad62e4fe13edcecac817c7b85ee804a741fd46edfaee68030d17，15:28:55 UTC完成。smoke路径/原controller真实中断见下条历史及resource_index；未重跑已完成smoke。
+- 合计1056条逻辑记录/958次真实生成（正式1024/932、smoke32/26）；全部原始输入/生成token、像素重建和独立计分通过，515种训练掩码核验通过、最大670 token。302项完整unittest通过21.114秒，审计44.781秒；审计入口 `artifacts/single_turn_teacher_v1/audit.json`。运行snapshot中核心SHA与冻结协议一致。
+- controller2639076、smoke2639087、formal2639533均已退出；CPU核验命令exit0，无本任务计算/GPU等待器，未停止他人进程。GPU4f0efbd8已释放。模型/环境不变；紧凑raw/config/status、匹配数据、报告/核验随Git，完整run/图像/权重NAS，resource_index.json记录存储边界和校验。原reward两项dirty及controls保留。交付提交区别于推理源码；最终远端SHA在交付消息核验。
+- 下一唯一已授权阶段：冻结训练参数/固定校准评价，从V640独立执行匹配Control/Agent动作学习，验证真实自主调用及相对自身直答和匹配控制的收益，再做采样奖励/非零更新/保存重载的RL入口检查。教师阶段已完成，不重跑生成、不把3题训练机会当泛化证据。当前持续目标未达到。
+
+### 以下为本轮历史执行快照，不代表仍在运行
+
+## 2026-11-05 23:15 单回合动作教师正式生成进行中
+
+- 代码freeze92b50c6已推送；302项完整unittest通过（22.084秒）。smoke run `artifacts/runs/20261105T151338Z_pengxingchen-91_single_turn_teacher_v1/smoke` 已完成32条，raw SHA a8bce18faf1109faefa7d694d462204719084bd0800f82ed60f015d4ab216de8。
+- 原controller2639076在smoke2639087成功退出60.207秒后即时检查无空卡，真实终态failed保留；formal从未启动。稍后一次实查GPU4f0efbd8空闲，新建独立正式run `artifacts/runs/20261105T151516Z_pengxingchen-91_single_turn_teacher_v1_formal`，PID2639533，实际命令/主机与来源见formal_launch.json。不是重跑smoke或恢复部分推理。
+- 当前正式目标1024条，尚未完成；不要重复启动。完成后build正式目录、audit_single_turn_teacher.py分别传入正式和smoke目录，进行实际processor/像素与独立评分/匹配槽审计。没有新SFT/RL或动态收益结论。
+
 ## 2026-11-05 单回合动作教师已冻结，真实执行待启动
 
 - 续接最新已授权阶段；同主机pengxingchen-91、原CIFS与任务checkout/分支，前轮任务已完成，无其他本任务进程。基点6c2819a，原reward两项dirty和controls保留。

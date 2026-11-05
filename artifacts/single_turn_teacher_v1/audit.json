@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T151516Z_pengxingchen-91_single_turn_teacher_v1_formal",
+  "protocol_sha256": "d99cbcda93d02cd98157870047d5ab9bd1b9467569cfb3b7811b680888808758",
+  "script_sha256": "0b5cf9dff5a1e83a89473cfdbbd8d8c18c1273902d3e3767e6f9657469eb0616",
+  "records_verified": 1056,
+  "unique_histories": 958,
+  "totals": {
+    "smoke": {
+      "correct": {
+        "D": 7,
+        "T": 7,
+        "O": 7,
+        "A": 7
+      },
+      "paired_correct": {
+        "D": 3,
+        "T": 3,
+        "O": 3,
+        "A": 3
+      },
+      "format_errors": {
+        "D": 0,
+        "T": 0,
+        "O": 0,
+        "A": 0
+      },
+      "records": 32,
+      "actual_generations": 26,
+      "generation_seconds": 17.272599261254072
+    },
+    "formal": {
+      "correct": {
+        "D": 203,
+        "T": 209,
+        "O": 203,
+        "A": 196
+      },
+      "paired_correct": {
+        "D": 82,
+        "T": 87,
+        "O": 82,
+        "A": 78
+      },
+      "format_errors": {
+        "D": 0,
+        "T": 0,
+        "O": 0,
+        "A": 0
+      },
+      "records": 1024,
+      "actual_generations": 932,
+      "generation_seconds": 711.6734934672713
+    }
+  },
+  "counts": {
+    "call": 3,
+    "active": 206,
+    "correction": 6,
+    "harm": 6
+  },
+  "visual_calls": [
+    {
+      "question_id": "mq_b3c9d9c325b81b7e021b_screen",
+      "gold": "left",
+      "frame": "screen"
+    },
+    {
+      "question_id": "mq_e99e4a08fdcc7dc73dc6_body",
+      "gold": "right",
+      "frame": "body"
+    },
+    {
+      "question_id": "mq_c70d7238937896568bf2_screen",
+      "gold": "right",
+      "frame": "screen"
+    }
+  ],
+  "slots_per_arm": 530,
+  "matched_slot_audit": true,
+  "assistant_only_masks_verified": 515,
+  "max_training_tokens": 670,
+  "saved_predictions_reparsed": true,
+  "actual_processor_ids_verified": true,
+  "pixels_reconstructed": true,
+  "compact_sha256": {
+    "completed/smoke/raw.jsonl": "a8bce18faf1109faefa7d694d462204719084bd0800f82ed60f015d4ab216de8",
+    "completed/smoke/config.json": "52bb534a119226b327c441ca1fdea00ebfb44f1060e8092a6b9dc5d207f47517",
+    "completed/smoke/status.json": "ecd1ae35a2151afd00911d1bd2198112d01ff77f23789f175b4694cb77b93db6",
+    "completed/formal/raw.jsonl": "e511974026b6ad62e4fe13edcecac817c7b85ee804a741fd46edfaee68030d17",
+    "completed/formal/config.json": "4521b257ff5a2e45fdae2b2cfa67c2f0519f9cfbcccf21a14fe65099af887c99",
+    "completed/formal/status.json": "92c1679c5787c8051e7c2381beca8888602073905148eb41a70ba09b3860d9e4"
+  },
+  "CPU_seconds": 44.78055331110954,
+  "evidence_verified": false
+}

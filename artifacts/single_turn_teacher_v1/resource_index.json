@@ -1,0 +1,59 @@
+{
+  "status": "complete",
+  "host": "pengxingchen-91",
+  "branch": "research/visual-agent-rl-v1-20261024",
+  "inference_commit": "92b50c6a4bd11ee557ca4dd57364c12704dc3fbc",
+  "protocol_sha256": "d99cbcda93d02cd98157870047d5ab9bd1b9467569cfb3b7811b680888808758",
+  "formal_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T151516Z_pengxingchen-91_single_turn_teacher_v1_formal",
+  "smoke_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T151338Z_pengxingchen-91_single_turn_teacher_v1/smoke",
+  "initial_controller_status": {
+    "host": "pengxingchen-91",
+    "pid": 2639076,
+    "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T151338Z_pengxingchen-91_single_turn_teacher_v1",
+    "status": "failed",
+    "stages": [
+      {
+        "stage": "smoke",
+        "pid": 2639087,
+        "exit_code": 0,
+        "seconds": 60.20661400817335
+      }
+    ],
+    "child_pid": 2639087,
+    "error": "RuntimeError('no free GPU; no waiter started')"
+  },
+  "formal_status": {
+    "status": "complete",
+    "completed": 1024,
+    "raw_sha256": "e511974026b6ad62e4fe13edcecac817c7b85ee804a741fd46edfaee68030d17",
+    "finished_utc": "2026-11-05T15:28:55Z"
+  },
+  "adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-assistance-prep/artifacts/runs/20261023T051123Z_pengxingchen-91_visual_sft_v1/V640/training/adapter",
+    "sha256": {
+      "adapter_config.json": "2292b61dab9ee48f9212e4b7e6a44bcfc1a2d95b76205b27415cef3eacac3551",
+      "adapter_model.safetensors": "876c07f38e67ca7702f121538a7a4e540d9fdf051b3beb6c3ac46399529634d3"
+    }
+  },
+  "model_metadata_sha256": {
+    "config.json": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+    "model.safetensors.index.json": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8"
+  },
+  "storage": {
+    "git": "protocol, selected public inputs, offline labels, bindings, compact raw/config/status, matched dataset, audit, tests and reports",
+    "NAS": "full runs/source_snapshot, original images, actual V3 views, generated letterboxes, model/adapter weights and environment",
+    "regenerable": "letterbox views deterministically from frozen bindings via canvas; do not rerun inference to rebuild images",
+    "transfer_required": "non-NAS continuation requires existing original images, tool views and V640 adapter; not silently retrained"
+  },
+  "task_processes_absent": [
+    2639076,
+    2639087,
+    2639533
+  ],
+  "process_check_command": "ps -p 2639076,2639087,2639533 -o pid,stat,args returned no rows",
+  "no_gpu_waiter": true,
+  "audit_sha256": "82fd3d3ead1a9ae546a8e1ada5063bb9fe752a6be0681f135c07346db22e363b",
+  "evidence_verified": false
+}
