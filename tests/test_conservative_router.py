@@ -26,3 +26,14 @@ class ConservativeTests(unittest.TestCase):
         r=dict(gain=1,pair_gain=0,fold_gains=[1,-1,-1,1,1],calls=20,columns=[32],penalty=.2,threshold=0.)
         self.assertIsNone(select([r]));r['fold_gains']=[1,0,0,0,0]
         self.assertIs(select([r]),r)
+
+    def test_svd_independent_fit_matches_normal_equations(self):
+        import importlib.util
+        from pathlib import Path
+        path=Path(__file__).resolve().parents[1]/'scripts/audit_conservative_router.py'
+        spec=importlib.util.spec_from_file_location('conservative_audit_test',path)
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        rng=np.random.default_rng(9);x=rng.normal(size=(30,39));y=rng.choice([-1.,0.,1.],size=30)
+        for columns in ([32,33,34,35,36],list(range(39))):
+            a=ridge(x,y,columns,.2);b=module.independent_fit(x,y,columns,.2)
+            self.assertLess(float(np.max(np.abs(np.r_[a['weight'],a['bias']]-np.r_[b['weight'],b['bias']]))),1e-10)

@@ -635,3 +635,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/conservative_router_v1/`：generated，由conservative_router模块产生协议、分折/样本清单、工具绑定、OOF结果和路由头；紧凑证据Git，完整run/特征/视图与冻结权重NAS，输出不代表独立人工证据。
 
 - `scripts/run_conservative_router.py`：active，顺序执行冻结路由保留集/校准与实际在线；每次至多一张空卡，等待至多30秒，无推理重试，输出launch/controller状态。
+
+- `scripts/audit_conservative_router.py`：active，接受--run；独立SVD复算全部源图折/候选/选择和岭头，核对真实token/图像/特征/评分/在线后端及门槛，归档紧凑证据。
