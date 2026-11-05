@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-06 纯框观察完成，无匹配单题增益，目标未达到
+
+- [完整报告](box_observation_probe_v1_report.md)。272次新真实回答完成。正式128题/64图：D105题/44对，旧V3 111/49，纯框B107/46，匹配O107/45；B对O纠错2/致错2，仅1个独有视觉纠错（left），未通过前瞻机会门槛，selected=null。无新训练/在线/保留评价/RL，最后36源图未开放。
+- 94题原可用、34题原不可用，纯框解释器没有恢复额外可用观察，因此不是覆盖率改善。独立CPU重建238种输入、272生成、真实自动执行/图像/token/文本/评分全部通过；审计13.299秒，333项完整测试通过25.443秒。LoRA冻结，非独立证据属性保留。
+- 同pengxingchen-91/CIFS任务checkout/分支research/visual-agent-rl-v1-20261024；推理源码bb0de49，协议a492431cde2738cd2db95a01c2b920ad969a822990754eefe3e2f6b9a56d43f5。唯一run `artifacts/runs/20261105T201510Z_pengxingchen-91_box_observation_probe_v1`，controller2658988、smoke2659000、collect2659318、report2659713均exit0，于UTC20:19:26完成且进程已退出；审计已完成，无计算/等待器，四卡空闲。
+- 正式raw SHA 7f608e3a6405e8d9f80e711d42af9449352723d165515c20d7860d74535bb75d；smoke50.101秒、collect204.597秒、report1.707秒。compact_manifest/resource_index绑定Git紧凑原始证据和NAS资源；原reward两项dirty和controls保持不变。交付远端SHA另在消息核验。
+- 下一：只读诊断发现64正式源图中4个selected_owner标签为shirt，包含2个旧可用。优先检验人物候选类型选择，冻结公开标签/问题规则后实际定位与匹配回答对照；不从gold或已知失败选样，不把检测标签当人工真值。先证明工具新增纠错机会和源图内可学收益，再开展保留与实际episode/采样更新。停止仅改渲染/置信度头的搜索，目标仍active。
+
+### 以下为历史记录，不代表仍在运行
+
 ## 2026-11-06 工具后校验完成，未超过强起点，RL目标未达到
 
 - [完整报告](posttool_verifier_v1_report.md)：1040次真实置信度前向完成，新答案生成0；复用1560个原真实候选。四候选源图CV最好418题/172对，与Init持平；D411/166、固定T417/171、置信度启发式413/166。selected=null，未训练最终头，未开展保留/校准/在线/RL，不把训练缓存组合当动态收益。

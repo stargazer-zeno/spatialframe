@@ -693,3 +693,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_box_observation_probe.py`：active，unittest；验证自动几何、仅关节点失败解耦、不可用/不修复与渲染输入不变。
 - `docs/box_observation_probe_v1_protocol.md`：active，运行前范围、控制与机会门槛；与机器协议共同约束本轮，不代表RL准入。
 - `artifacts/box_observation_probe_v1/`：generated，box_observation_probe生成冻结清单/执行绑定/结果、独立审计和紧凑raw；完整视图/模型/教师记录留NAS。
+- `scripts/audit_box_observation_probe.py`：active，--run独立CPU核验；输入自动执行与真实回答，重建几何资格/像素/token/文本、源图分组指标及机会门槛，输出审计与紧凑证据归档。
+
+- `docs/box_observation_probe_v1_report.md`：active，纯框对照的完整分母结果、审计、运行交付及下一阶段；输入results/audit及owner_label_diagnostic，输出无匹配增益结论。

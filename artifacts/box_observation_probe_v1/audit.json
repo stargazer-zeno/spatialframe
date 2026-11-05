@@ -1,0 +1,117 @@
+{
+  "status": "passed",
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T201510Z_pengxingchen-91_box_observation_probe_v1",
+  "script_sha256": "9f3c7a5e1fbcec74d2250a90149add3276be183bef7483a9ba20790c8291bcfc",
+  "protocol_sha256": "a492431cde2738cd2db95a01c2b920ad969a822990754eefe3e2f6b9a56d43f5",
+  "new_generations": 272,
+  "unique_histories": 238,
+  "generation_seconds": {
+    "smoke": 11.49446800723672,
+    "fit": 139.75884585641325
+  },
+  "availability_transitions": {
+    "smoke:ok->ok": 8,
+    "fit:ok->ok": 94,
+    "fit:unavailable->unavailable": 34
+  },
+  "results": {
+    "smoke": {
+      "questions": 8,
+      "metrics": {
+        "D": {
+          "correct": 8,
+          "pairs": 4,
+          "format_errors": 0
+        },
+        "T": {
+          "correct": 7,
+          "pairs": 3,
+          "format_errors": 0
+        },
+        "B": {
+          "correct": 7,
+          "pairs": 3,
+          "format_errors": 0
+        },
+        "O": {
+          "correct": 7,
+          "pairs": 3,
+          "format_errors": 0
+        }
+      },
+      "available": 8,
+      "strict_opportunities": [],
+      "strict_sides": [],
+      "opportunity_gate": false,
+      "raw_sha256": "e26d3478ef5683b21f0ea452be008c4cab514cf22b8771ff7a91cba48a682e52"
+    },
+    "fit": {
+      "questions": 128,
+      "metrics": {
+        "D": {
+          "correct": 105,
+          "pairs": 44,
+          "format_errors": 0
+        },
+        "T": {
+          "correct": 111,
+          "pairs": 49,
+          "format_errors": 0
+        },
+        "B": {
+          "correct": 107,
+          "pairs": 46,
+          "format_errors": 0
+        },
+        "O": {
+          "correct": 107,
+          "pairs": 45,
+          "format_errors": 0
+        }
+      },
+      "available": 94,
+      "strict_opportunities": [
+        "mq_b5b4ef393baf47fb0cb6_body"
+      ],
+      "strict_sides": [
+        "left"
+      ],
+      "opportunity_gate": false,
+      "raw_sha256": "7f608e3a6405e8d9f80e711d42af9449352723d165515c20d7860d74535bb75d"
+    }
+  },
+  "transitions": {
+    "smoke": {
+      "D": {
+        "corrections": 0,
+        "harms": 1
+      },
+      "T": {
+        "corrections": 0,
+        "harms": 0
+      },
+      "O": {
+        "corrections": 0,
+        "harms": 0
+      }
+    },
+    "fit": {
+      "D": {
+        "corrections": 6,
+        "harms": 4
+      },
+      "T": {
+        "corrections": 2,
+        "harms": 6
+      },
+      "O": {
+        "corrections": 2,
+        "harms": 2
+      }
+    }
+  },
+  "autonomous_gain_proven": false,
+  "rl_entry": false,
+  "evidence_verified": false,
+  "seconds": 13.29939991608262
+}
