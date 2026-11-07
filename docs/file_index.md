@@ -5,6 +5,23 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 固定路由回答RL v2
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|src/mirrorframe/answer_bandit_v2.py|prepare/train/evaluate/online入口；旧资源→冻结408/104/72、配置与选择规则|active|
+|src/mirrorframe/answer_bandit_v2_train.py|入口调用；固定Init/路由→真实RL/SFT训练、轮末权重、独立重载及dev raw|active|
+|src/mirrorframe/answer_bandit_v2_online.py|online调用；六模型冻结→现场特征/工具及1512条D/R/RO回答|active|
+|src/mirrorframe/answer_bandit_v2_report.py|finish调用；真实记录→全部候选/训练曲线/三种子源图区间/中文报告和页面|active|
+|scripts/run_answer_bandit_v2.py|--output NEW_RUN；CPU四卡调度/24 GPU小时计费/选型冻结；不重试|active|
+|scripts/audit_answer_bandit_v2.py|--run；独立重建输入/概率/采样奖励/权重/计数/源图区间，输出audit|active|
+|scripts/finish_answer_bandit_v2.py|--run；计算结束后报告/审计/全测试/浏览器/文档/限时推送核验|active|
+|tests/test_answer_bandit_v2.py|unittest；分割/种子/选择/多卡成本/真实梯度和源图统计检查|active|
+|docs/answer_bandit_v2_protocol.md|用户批准科学矩阵、资源预算、选择规则和终点|active|
+|docs/answer_bandit_v2_report.md|finish生成实际结果/失败和证据边界；运行完成后生成|generated|
+|artifacts/answer_bandit_v2/|prepare/controller/finish生成协议、清单、分布、选型、冻结、紧凑raw、曲线/逐题页面、审计和资源索引；compact Git|generated|
+|artifacts/runs/*answer_bandit_v2*/|controller生成独立worker目录/源码快照/adapter/现场观察/完整日志；NAS transfer-required|generated|
+
 ## 冻结回答模型的独立路由
 
 |路径|用途、使用和输入输出|状态|

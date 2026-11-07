@@ -4,6 +4,14 @@
 
 
 
+## 2026-11-07 回答RL v2实现中，尚未启动训练
+
+用户已授权[固定路由扩大回答RL方案](answer_bandit_v2_protocol.md)：408训练/104开发/72终评，两方法对称六候选、独立三种子复验，合计24 GPU小时/最多4卡。旧RL未超过Init/SFT的结论保留。本轮不再重复工具准入。
+
+- 独立checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，branch research/visual-agent-rl-v1-20261024，host pengxingchen-91，共享NAS；起始提交a324b4b9afaedeaa457b6710bf01baa625db559a（准确源码以Git及run snapshot为准）。旧任务已完成、无GPU运行；原reward两项dirty和controls保留。
+- 新版本训练/独立重载/CPU controller/现场终评/报告/审计实现，10项相关单测及351项完整测试通过（36.255秒）；协议已冻结e1c9be8fd7f332334d52d6b804eeb6315df9d35f40516e16a8eaef9c927347eb，真实smoke待完成，尚无本轮训练结果。协议与资源索引位于artifacts/answer_bandit_v2，启动后launch.json为唯一run入口。
+- 下一：完整测试→冻结→tmux真实smoke/重载→六组双臂初筛→冻结配置三种子→一次性终评→自动CPU验收和推送；不自动追加候选。无卡或预算不足保留部分记录。第二阶段身份绑定继续保留，不启动。
+
 ## 2026-11-06 完整在线审计通过，达到RL开发入口
 
 - [完整报告](answer_bandit_online_v1_report.md)：104题/52图现场运行，Init D/R/RO为84/34、87/37、84/34；RL为83/32、87/36、84/33；SFT为85/34、87/36、84/33（正确题/完整对）。RL工具相对自身D+4题/+4对、相对RO+3/+3，开发入口通过；RL未胜过Init/SFT，旧pilot_gain_gate=false保留。区间包含零、来源历史暴露、三类受限回答，不能声称稳定/独立泛化收益。
