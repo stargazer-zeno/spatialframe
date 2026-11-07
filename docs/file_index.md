@@ -741,3 +741,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/audit_answer_bandit_online.py`：active，--run独立CPU审计；重建现场特征/路由、真实原V3检测/pose/像素、事件顺序与概率/完整源图评分/区间，核验回放一致和开发RL入口，归档实际工具证据。
 
 - `docs/answer_bandit_online_v1_report.md`：active，完整104题真实在线结果及RL开发入口交付；输入原始事件/工具/概率与独立审计，报告有限工具收益、成本、RL无额外优势、资源身份和后续边界。
+
+## 回答RL v2验收续接
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/audit_answer_bandit_v2_recovery.py|--run RUN；保留旧审计，仅兼容固定Init元数据；原始记录→独立核验与recovery_audit.json，不运行模型|active|
+|tests/test_answer_bandit_v2_recovery.py|unittest；检查固定Init身份和新epoch哈希严格读取，防止兼容修复放过新权重缺证|active|
