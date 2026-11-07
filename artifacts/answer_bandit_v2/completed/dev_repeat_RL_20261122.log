@@ -1,0 +1,25 @@
+The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d
+Traceback (most recent call last):
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/answer_bandit_v2.py", line 127, in <module>
+    if __name__=='__main__':main()
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/answer_bandit_v2.py", line 123, in main
+    result=(train if args.action=='train' else evaluate)(args)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/answer_bandit_v2_train.py", line 148, in evaluate
+    policy=load_policy(p,checkpoint['path']);actual=named_hash({n:v for n,v in policy.model.named_parameters() if 'lora_' in n})
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/pipeline_v1.py", line 157, in load_policy
+    model=HFPolicy(p['model'],adapter=adapter,max_pixels=262144,max_new_tokens=256)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/model.py", line 23, in __init__
+    self.model = AutoModelForImageTextToText.from_pretrained(model_path,
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/transformers/models/auto/auto_factory.py", line 387, in from_pretrained
+    return model_class.from_pretrained(
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4135, in from_pretrained
+    loading_info, disk_offload_index = cls._load_pretrained_model(model, state_dict, checkpoint_files, load_config)
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4215, in _load_pretrained_model
+    caching_allocator_warmup(model, expanded_device_map, load_config.hf_quantizer)
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/transformers/modeling_utils.py", line 4832, in caching_allocator_warmup
+    _ = torch.empty(int(byte_count // 2), dtype=torch.float16, device=device, requires_grad=False)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 8.46 GiB. GPU 0 has a total capacity of 23.56 GiB of which 8.35 GiB is free. Process 1718961 has 14.96 GiB memory in use. Process 1706233 has 256.00 MiB memory in use. Of the allocated memory 0 bytes is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

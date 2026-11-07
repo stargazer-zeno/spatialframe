@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/audit_answer_bandit_v2.py", line 200, in <module>
+    ap=argparse.ArgumentParser();ap.add_argument('--run',required=True);args=ap.parse_args();print(json.dumps(audit(args.run),ensure_ascii=False),flush=True)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/audit_answer_bandit_v2.py", line 125, in audit
+    assert ep['loaded_lora_sha256']==(json.loads((cp/'training.json').read_text())['final_lora_sha256'] if (cp/'training.json').exists() else c['initial_lora_sha256'])
+KeyError: 'final_lora_sha256'

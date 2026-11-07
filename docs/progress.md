@@ -4,6 +4,18 @@
 
 
 
+## 2026-11-07 回答RL v2：部分完成或验收失败，保留证据
+
+用户授权固定路由、全408题RL/SFT六候选各3轮、独立三种子复验、一次72题现场终评，总24 GPU小时。当前计算终态 `partial`；GPU墙钟合计 16.547小时。controller已退出，无本任务worker或GPU等待器；不自动追加实验。
+
+- 工作区 `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，分支research/visual-agent-rl-v1-20261024，主机pengxingchen-91；源码依据protocol.sources及各snapshot，当前交付前提交be7ac3aaad96d56727c5e5114ed3ae7fd3d5febf。
+- 唯一run `/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261107T074240Z_pengxingchen-91_answer_bandit_v2`；完整adapter和图像/hidden/源码快照保留NAS；紧凑压缩raw与来源SHA、协议和报告Git。Init未替换；复验每组从Init独立初始化。
+- 报告见[answer_bandit_v2_report](answer_bandit_v2_report.md)；开发选型见artifacts/answer_bandit_v2/selection.json；终评如完成见results/results.json与review.html。未完整终评不报告部分准确率。
+- 科学结论：观察到增益=未完整评价，可重复开发增益=未完整评价，区间更强支持=未完整评价。三类受限回答/固定路由、历史暴露及72题右侧偏斜保留，非独立泛化。
+- 验收失败项：["independent audit failed; see audit_console.log"]。完整测试及独立概率/奖励/输入/权重/原始计数审计实际日志在artifacts/answer_bandit_v2。无收益不改门槛、不追分重训。
+- Git推送及远端核验结果在本机git_handoff.json；保留原reward两项dirty和controls，未纳入本轮提交。
+
+
 ## 2026-11-07 回答RL v2真实smoke通过，正式初筛运行中
 
 用户已授权[固定路由扩大回答RL方案](answer_bandit_v2_protocol.md)：408训练/104开发/72终评，两方法对称六候选、独立三种子复验，合计24 GPU小时/最多4卡。旧RL未超过Init/SFT的结论保留。本轮不再重复工具准入。
