@@ -1,0 +1,121 @@
+{
+  "version": "answer_bandit_v2",
+  "parent_protocol_sha256": "3af3fcd89c387a550c3f2138a8b83ff2bc1831c1292e4a82566180c4911b66bb",
+  "initial_adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261105T154021Z_pengxingchen-91_single_turn_agent_v1/train_Control/adapter",
+    "sha256": {
+      "adapter_config.json": "cb2b4456d2a563e8b0a098b9c49ce2d4db4db2c7a1b56844a18e0b801a1cd6ca",
+      "adapter_model.safetensors": "8abe142a9558f09a8b4059319c8b212ca3eabc1ebc48092333f98248b5afaa19"
+    }
+  },
+  "initial_lora_sha256": "6411a46c26f9deb447f7966da1b76dc3d05c7c3cafd6c560e61a5e75817f7fee",
+  "files": {
+    "train.jsonl": "1b91306e7fd9e04ca0c6623328f894d27e2b95602ee916b58f5f151818beeac7",
+    "dev.jsonl": "22add01ec7b7da37f6470d2d89df13a7e389161d955f5c929739bdfae9e7c754",
+    "endpoint.jsonl": "d4669b80f670a12d8499ee3a92f9a87419a2640d1102037f634e662d73dce5dc",
+    "router.json": "f78cdc7ed76d8157f2a19fc2b2686e31f98cf1d71003f1cd7c95456323eb2f95",
+    "routes.jsonl": "b0e1ae9c044106e03e3d19f2c9be0da37708e158096f90d77026a6edf3dcedcf"
+  },
+  "sources": {
+    "src/mirrorframe/answer_bandit.py": "b235cfa6d49b7c4c56583ef123c0aa41c6f1aacd68ec16b6bc79059213175956",
+    "src/mirrorframe/answer_bandit_online.py": "8f75b39da29d814a91f6589c64e43d8793a44fabc0490321b0aa47bf038a4813",
+    "src/mirrorframe/pipeline_training.py": "b6048bb2c1f86afcd45ddc1b80b033ee9df2b2c4a526aa8ddcd6e570de4346b5",
+    "src/mirrorframe/pipeline_v1.py": "e382eb9b89a4305f6727080b2f72e424e8157e1c961ab6de79a60729d3b1bda5",
+    "src/mirrorframe/pipeline_resources.py": "3fe70f380390847c4152e9598b2737ec2447a1274fb505334119085a2d8db209",
+    "src/mirrorframe/decoupled_router.py": "678eda0ef150a0f1fd531dad01b14d4b12d3a61322be6883d4921ccf973a07a4",
+    "src/mirrorframe/conservative_router.py": "b4809fbeafe10e7db3087b0d9dc47116125e3d8c020fd66071b42b8e03704612",
+    "src/mirrorframe/single_turn_teacher.py": "7fc07fcafaa591a8001e440cc68b6b82bc27f6f47858f4f5cf2d0710bdb7b9d5",
+    "src/mirrorframe/trajectory_dialogue.py": "65d5b656b8e482fc3980c61e2b9a611a48eab5c47d489a5c763156bad37e2da9",
+    "src/mirrorframe/visual_training.py": "227c9e827815015c944cd33ffa6d6c4f14963fcfaec490ea26dbbf0e4ac5b672",
+    "src/mirrorframe/answer_bandit_v2.py": "cc974446305468fb91d580762d70f11cbddd0e3f0d69516f08ea43d6d7ace87c",
+    "src/mirrorframe/answer_bandit_v2_train.py": "e0e30f1a71a5c68adac16343b782f94554da55baa4abdd8d9d7b56e8c5547434",
+    "src/mirrorframe/answer_bandit_v2_online.py": "5eb513b74f6d01131ef5b30e671940a637e2f869af4ce3ce1998a23ac0db0361",
+    "src/mirrorframe/answer_bandit_v2_report.py": "29849411517f328b1c932ba08978c7459995131888bc68ad3bdf71d16194b425",
+    "scripts/run_answer_bandit_v2.py": "90cab0eaab2c5cbe7c64b5d807a834f691102ce25c88f4655a5aafe33eb69935",
+    "scripts/audit_answer_bandit_v2.py": "c60323c00c5876f88ead04b2f1fdf43fb6ace4a4ae618743e301b2f3621676f3",
+    "scripts/finish_answer_bandit_v2.py": "10b1167e3a4a46d08116db673c96484a6cc17b54fc633443ed4870fe7605c611"
+  },
+  "labels_sha256": "87d7af09e59e2f0f8e8efa54791f51a2036d6cd9c3c3a3ecdd10da88b7ee465e",
+  "teacher_raw_sha256": "71d0ee872d53913d7e24d0dbe7ea77a7fff9c0784c7947723c0a28d464bfd160",
+  "seed": 20261119,
+  "repeat_seeds": [
+    20261120,
+    20261121,
+    20261122
+  ],
+  "grid": [
+    {
+      "candidate": "b0.02_lr3e-06",
+      "lr": 3e-06,
+      "beta": 0.02
+    },
+    {
+      "candidate": "b0.02_lr1e-05",
+      "lr": 1e-05,
+      "beta": 0.02
+    },
+    {
+      "candidate": "b0.02_lr3e-05",
+      "lr": 3e-05,
+      "beta": 0.02
+    },
+    {
+      "candidate": "b0.005_lr3e-06",
+      "lr": 3e-06,
+      "beta": 0.005
+    },
+    {
+      "candidate": "b0.005_lr1e-05",
+      "lr": 1e-05,
+      "beta": 0.005
+    },
+    {
+      "candidate": "b0.005_lr3e-05",
+      "lr": 3e-05,
+      "beta": 0.005
+    }
+  ],
+  "training": {
+    "epochs": 3,
+    "questions_per_epoch": 408,
+    "questions_per_update": 4,
+    "updates": 306,
+    "samples_per_question": 8,
+    "temperature": 0.8,
+    "warmup": 8,
+    "schedule": "linear306; repeats truncate at selected epoch retaining same LR at same step",
+    "weight_decay": 0.0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "clip_norm": 1.0,
+    "clip_ratio": 0.2,
+    "reward": "int(side==gold); no action cost or call bonus",
+    "reference": "frozen Init",
+    "loss_rl": "mean clipped ratio advantage + beta KL(ref||current)",
+    "loss_sft": "3-class CE + same beta KL(ref||current)",
+    "order": "sorted question IDs shuffled by random.Random(seed+epoch*1000003); same per paired seed",
+    "smoke": "2 steps from original frozen v1 smoke8 train questions, fresh Init, 8 samples/question"
+  },
+  "selection": "complete paired six-grid runs only; max pairs, correct, earliest epoch, lower lr, higher beta; never fallback Init",
+  "budget": {
+    "total_seconds": 86400,
+    "screen_seconds": 43200,
+    "repeat_seconds": 28800,
+    "support_seconds": 14400,
+    "accounting": "sum worker elapsed wall seconds including load/save/evaluation; active workers charged continuously; no CPU audit charge",
+    "reserve_guard_seconds": 30
+  },
+  "endpoint": "72 metadata only before 6 repeat adapters frozen; no held inference/route extraction before freeze; one live observed input per selected question shared across seven models",
+  "exposure": "historically exposed development; endpoint right-body-heavy and no lower-left; not independent generalization",
+  "bootstrap": {
+    "seed": 20261123,
+    "repetitions": 2000,
+    "unit": "source_group",
+    "seed_aggregation": "average seed outcomes within source before bootstrap"
+  },
+  "resume_supported": false,
+  "evidence_verified": false
+}

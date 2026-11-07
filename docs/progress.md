@@ -4,12 +4,12 @@
 
 
 
-## 2026-11-07 验收续接：CPU审计进行中，GPU暂不可用
+## 2026-11-07 验收续接：CPU审计通过、续接协议冻结，等待空闲GPU
 
 - 用户授权继续现有验收并据最终结果决定后续方法。先保留当前选择、六个已训练模型和全部失败；不重训、不补搜第六候选，不降低增益标准。
 - pengxingchen-91上旧controller/训练/评价均结束。四张GPU当前被其他计算占用，本任务未启动GPU或等待器；剩余原预算7.452758 GPU小时。
-- 新版本scripts/audit_answer_bandit_v2_recovery.py兼容固定Init的旧训练元数据，仅使用协议绑定Init哈希；新epoch仍严格读取训练哈希。旧冻结脚本/协议不改。兼容/终评隔离检查及354项完整测试通过（22.777秒）；CPU独立审计仍在运行（PID2771490）。真实状态见artifacts/answer_bandit_v2/recovery_status.json，结果见recovery_audit_console.log。
-- 续接入口已实现：`python -m mirrorframe.answer_bandit_v2_recovery prepare`在旧审计通过后冻结；`run --output 新UTC_host目录`只补评并终评；`report --output 同run`生成独立恢复报告。现场代码只适配评价记录路径，累计原预算，不覆盖旧失败。当前尚未prepare/启动GPU，源文件与执行结果分开。
+- 新版本scripts/audit_answer_bandit_v2_recovery.py兼容固定Init的旧训练元数据，仅使用协议绑定Init哈希；新epoch仍严格读取训练哈希。旧冻结脚本/协议不改。兼容/终评隔离检查及354项完整测试通过（22.777秒）；CPU独立审计已通过并退出（原PID2771490），54316条前向/512种输入，耗时429.215秒，概率最大误差9.84e-7、损失最大误差2.37e-7。真实状态见artifacts/answer_bandit_v2/recovery_status.json，结果见recovery_audit_console.log。
+- 续接入口已实现：`python -m mirrorframe.answer_bandit_v2_recovery prepare`在旧审计通过后冻结；`run --output 新UTC_host目录`只补评并终评；`report --output 同run`生成独立恢复报告。现场代码只适配评价记录路径，累计原预算，不覆盖旧失败。恢复prepare已完成，协议位于artifacts/answer_bandit_v2_recovery/recovery_protocol.json；实际run入口返回not_started_no_free_gpu，未创建新run、未占卡、无等待器。下次空卡后在tmux新UTC_host目录启动，科学配置与选型不变。
 - 下一：完成CPU核验→空卡时新目录补repeat_RL_20261122完整评价及重载→全部冻结后原72题现场终评→综合验收。新增GPU成本须与旧59570.071349秒相加，不重置24小时预算。
 
 

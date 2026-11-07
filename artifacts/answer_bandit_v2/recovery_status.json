@@ -1,5 +1,5 @@
 {
-  "status": "cpu_audit_running_gpu_unavailable",
+  "status": "audit_passed_gpu_unavailable",
   "host": "pengxingchen-91",
   "created_utc": "2026-11-07T15:29:55.162724+00:00",
   "parent_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261107T074240Z_pengxingchen-91_answer_bandit_v2",
@@ -7,7 +7,7 @@
   "parent_gpu_seconds": 59570.071349378675,
   "remaining_gpu_seconds": 26829.928650621325,
   "selection_sha256": "b4f63112b47f606db26d62380ef67e7c8ef5dc1bf0191fcb4709ccca5fa91edd",
-  "audit_pid": 2771490,
+  "audit_pid": null,
   "pending": [
     "finish independent CPU audit",
     "reload and evaluate existing repeat_RL_20261122 checkpoint in fresh versioned directory",
@@ -20,5 +20,8 @@
   "tests_passed": 354,
   "tests_seconds": 22.777,
   "recovery_runner_implemented": true,
-  "recovery_protocol_frozen": false
+  "recovery_protocol_frozen": true,
+  "audit_passed": true,
+  "audit_records": 54316,
+  "audit_sha256": "3d7d498a0a0c05e3964d044a563a2244c083f0a0d61525ba90bdfc983624d6ad"
 }
