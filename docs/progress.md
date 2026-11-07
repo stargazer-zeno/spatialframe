@@ -4,14 +4,15 @@
 
 
 
-## 2026-11-07 回答RL v2已在tmux启动，smoke运行中
+## 2026-11-07 回答RL v2真实smoke通过，正式初筛运行中
 
 用户已授权[固定路由扩大回答RL方案](answer_bandit_v2_protocol.md)：408训练/104开发/72终评，两方法对称六候选、独立三种子复验，合计24 GPU小时/最多4卡。旧RL未超过Init/SFT的结论保留。本轮不再重复工具准入。
 
 - 独立checkout `/root/nas/spatialframe_tasks/visual-agent-rl-v1`，branch research/visual-agent-rl-v1-20261024，host pengxingchen-91，共享NAS；起始提交a324b4b9afaedeaa457b6710bf01baa625db559a（准确源码以Git及run snapshot为准）。旧任务已完成、无GPU运行；原reward两项dirty和controls保留。
-- 新版本训练/独立重载/CPU controller/现场终评/报告/审计实现，10项相关单测及351项完整测试通过（36.255秒）；协议已冻结e1c9be8fd7f332334d52d6b804eeb6315df9d35f40516e16a8eaef9c927347eb，真实smoke正在运行，正式候选/终评尚未完成。协议与资源索引位于artifacts/answer_bandit_v2，启动后launch.json为唯一run入口。
+- 新版本训练/独立重载/CPU controller/现场终评/报告/审计实现，10项相关单测及351项完整测试通过（36.255秒）；协议已冻结e1c9be8fd7f332334d52d6b804eeb6315df9d35f40516e16a8eaef9c927347eb，双臂真实2步smoke及独立重载通过，正式初筛运行中；复验/终评尚未完成。协议与资源索引位于artifacts/answer_bandit_v2，启动后launch.json为唯一run入口。
 - 运行：UTC 2026-11-07T07:42:40Z，tmux `answer-bandit-v2-20261107T074240Z`，controller PID2690354；run `artifacts/runs/20261107T074240Z_pengxingchen-91_answer_bandit_v2`。推理源码041a5bf669818a5b6d8759c5637d58abdeaeba61；双臂smoke PID2690424/2690425分别使用GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2和GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95。实时阶段/PID/累计GPU秒见run/controller.json；launch.json和tmux.json绑定身份。SSH断开不影响tmux内任务。
-- 下一：已通过完整测试与冻结→tmux真实smoke/重载→六组双臂初筛→冻结配置三种子→一次性终评→自动CPU验收和推送；不自动追加候选。无卡或预算不足保留部分记录。第二阶段身份绑定继续保留，不启动。
+- 真实smoke：RL 2步/64动作/5个奖励方差题组，LoRA L1变化8.23104441；SFT 2步/L1变化8.58061131，参考权重均未变；两个独立重载概率最大误差均0。smoke_verification.json绑定真实记录，smoke不参与正式训练。控制器已进入screen，当前进程身份以controller.json为准（smoke/reload四worker均完成并退出）。
+- 下一：已通过完整测试、冻结、真实smoke/重载→六组双臂初筛→冻结配置三种子→一次性终评→自动CPU验收和推送；不自动追加候选。无卡或预算不足保留部分记录。第二阶段身份绑定继续保留，不启动。
 
 ## 2026-11-06 完整在线审计通过，达到RL开发入口
 
