@@ -748,3 +748,14 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |---|---|---|
 |scripts/audit_answer_bandit_v2_recovery.py|--run RUN；保留旧审计，仅兼容固定Init元数据；原始记录→独立核验与recovery_audit.json，不运行模型|active|
 |tests/test_answer_bandit_v2_recovery.py|unittest；检查固定Init身份和新epoch哈希严格读取，防止兼容修复放过新权重缺证|active|
+
+### 验收恢复运行与产物
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|src/mirrorframe/answer_bandit_v2_recovery.py|prepare/run/online/report；旧已审计记录→补评、新模型冻结、累计预算终评；只读复用旧目录|active|
+|src/mirrorframe/answer_bandit_v2_recovery_online.py|recovery online调用；仅将评价状态定位改为显式新路径，其余沿用冻结现场推理|active|
+|src/mirrorframe/answer_bandit_v2_recovery_report.py|recovery report调用；沿用v2评分，输出单独恢复报告/页面/资源索引|active|
+|docs/answer_bandit_v2_recovery_report.md|恢复报告入口自动生成；对应完整或部分终评实际结果|generated|
+|artifacts/answer_bandit_v2_recovery/|prepare冻结旧输入副本和源码身份；run/report生成冻结/结果/审计；与旧失败产物隔离|generated / compact Git|
+|artifacts/runs/*answer_bandit_v2_recovery*/|新补评/终评输出，旧完成worker只读符号链接；累计成本包含原运行；完整模型仍在原NAS路径|generated / NAS|

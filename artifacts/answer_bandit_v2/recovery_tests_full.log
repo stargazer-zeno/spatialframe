@@ -26,6 +26,7 @@ test_seed_order_equal_and_complete (test_answer_bandit_v2.AnswerBanditV2Tests) .
 test_selection_not_fallback (test_answer_bandit_v2.AnswerBanditV2Tests) ... ok
 test_source_bootstrap_seed_mean_not_pseudoreplication (test_answer_bandit_v2.AnswerBanditV2Tests) ... ok
 test_zero_advantage_no_false_task_gradient (test_answer_bandit_v2.AnswerBanditV2Tests) ... ok
+test_missing_or_wrong_evaluation_cannot_open_endpoint (test_answer_bandit_v2_recovery.RecoveryFreezeTests) ... ok
 test_new_checkpoint_requires_epoch_hash (test_answer_bandit_v2_recovery.RecoveryHashTests) ... ok
 test_pinned_init_does_not_parse_incompatible_training_metadata (test_answer_bandit_v2_recovery.RecoveryHashTests) ... ok
 test_change_invalidates_and_provenance_protected (test_assisted.AssistedTests) ... ok
@@ -340,7 +341,7 @@ test_all_six_terminal_shapes_required (test_visual_sft_delivery.DeliveryTests) .
 test_parse_real_test_count_and_reject_failed_log (test_visual_sft_delivery.DeliveryTests) ... ok
 test_refuse_active_or_failed_stage (test_visual_sft_delivery.DeliveryTests) ... ok
 test_source_snapshot_hashes_not_resource_root_git_metadata (test_visual_sft_delivery.DeliveryTests) ... ok
-test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvaluationTests) ... /tmp/tmpb5f9v86a/version/revisions/cd3188e1dcb31c05159b
+test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvaluationTests) ... /tmp/tmp6c424zdo/version/revisions/dc41e2eb82624c02808a
 {
   "status": "passed",
   "scope": "all",
@@ -383,7 +384,7 @@ test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvalua
       "new_component_calls": 0,
       "new_tool_seconds": 0,
       "actual_recorded_component_calls": 0,
-      "render_seconds": 0.0023828018456697464,
+      "render_seconds": 0.00202275812625885,
       "materialization_seconds_including_render_and_load": 0,
       "questions": 2,
       "status:ok": 2,
@@ -391,8 +392,8 @@ test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvalua
       "points:3": 2
     }
   },
-  "formal_inputs_sha256": "7b45adf583deecf5d2ddef654072da2163d81f981568cd49301e0d11d46bd695",
-  "mapping_sha256": "423b7cb3678ac0ff780be76f9fd70a0ca60f85e82ffc449803a51fa47abe4f8e",
+  "formal_inputs_sha256": "31418b5304b64b2f989fbd060cc2b8068ab9cd0ae701452006884af841962e16",
+  "mapping_sha256": "d73baf06961bb9f920a7d86b928dff21a5ea856fb1a21558680acf96c3bc063c",
   "evidence_verified": false,
   "meaning": "Engineering consistency, not independent localization accuracy"
 }
@@ -412,6 +413,6 @@ test_deduplicate_paired_questions_and_count_failed_views_as_zero (test_visual_vi
 test_reject_conflicting_metadata_for_shared_execution (test_visual_view_density.ViewDensityTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 353 tests in 26.902s
+Ran 354 tests in 22.777s
 
 OK

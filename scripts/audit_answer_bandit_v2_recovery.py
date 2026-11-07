@@ -206,4 +206,6 @@ def audit(run):
 
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('--run',required=True);args=ap.parse_args();print(json.dumps(audit(args.run),ensure_ascii=False),flush=True)
+    ap=argparse.ArgumentParser();ap.add_argument('--run',required=True);ap.add_argument('--artifact-root');args=ap.parse_args();
+    if args.artifact_root:ART=Path(args.artifact_root).resolve()
+    print(json.dumps(audit(args.run),ensure_ascii=False),flush=True)

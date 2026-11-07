@@ -23,3 +23,16 @@ class RecoveryHashTests(unittest.TestCase):
             self.assertEqual(m.expected_checkpoint_hash({'path':d+'/adapter'},c),'trained')
             p.write_text(json.dumps({'final_trainable_sha256':'legacy'}))
             with self.assertRaises(KeyError):m.expected_checkpoint_hash({'path':d+'/adapter'},c)
+
+class RecoveryFreezeTests(unittest.TestCase):
+    def test_missing_or_wrong_evaluation_cannot_open_endpoint(self):
+        from mirrorframe.answer_bandit_v2_recovery import freeze_models
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d);train=root/'repeat_RL_20261120';train.mkdir()
+            (train/'training.json').write_text(json.dumps({'epochs':[{'adapter':{'path':'fixed'},'final_lora_sha256':'trained'}]}))
+            ev=root/'dev_repeat_RL_20261120';ev.mkdir();status=ev/'status.json'
+            status.write_text(json.dumps({'status':'failed'}))
+            c={'initial_adapter':{'path':'old'},'initial_lora_sha256':'init'}
+            with self.assertRaises(ValueError):freeze_models(root,c)
+            status.write_text(json.dumps({'status':'complete','epochs':[{'reload_error':0.,'checkpoint':{'path':'wrong'},'metrics':{'n':104}}]}))
+            with self.assertRaises(ValueError):freeze_models(root,c)
