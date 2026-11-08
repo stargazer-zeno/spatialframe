@@ -921,3 +921,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_1k_v1/topup_screening_03/`和`topup_screening_04/`：generated/助手首筛，后40成功图快照、10实际查看图SHA、逐项回执及6题盲包；合计6待预标注/22排除/12来源关联待审，图片留NAS。无人工确认或正式标签。
 - `artifacts/pipeline_1k_v1/topup_screening_all_audit.json`：generated，全部80首筛/20查看表和20盲题的身份、哈希及模型输入白名单核验；保留原前40审计。
 - `artifacts/pipeline_1k_v1/topup_preannotation/`：generated，20盲题、启动/主机/run/path_adapter身份、真实raw gzip、终态、独立核验及完整测试；console仅NAS。由preannotate_pipeline_1k_external.py读取v4原图、冻结DINO/RTMW生成，不是已验收标签。完整run/source在launch指向NAS目录，后续逐图助手核验使用此raw，不重复推理。
+
+- `data/annotations/pipeline_1k_sources_v4/review_batch01/`：generated/助手标签审核，20真实预标注候选的17有效（左15/右2）和3排除；含原问题、配对题、真实关节/助手框、seed抽检计划、全组审核签名及原图/raw/叠图哈希。供后续版本化来源隔离和编译使用，当前accepted=false，非人工独立证据。
+- `artifacts/pipeline_1k_v1/topup_preannotation/pose_review_resources.json`：generated，7张原图/实际姿态查看表的路径/SHA/已查看状态；`pose_review/`保存这些表及5初始/2修订审核叠图，仅NAS，最终图SHA绑定于review_batch01回执。渲染不构成新证据。
+- `artifacts/pipeline_1k_v1/topup_preannotation/review_tests.log`：generated，本次20候选标签阶段交付完整unittest结果；不同于预标注阶段tests.log。
