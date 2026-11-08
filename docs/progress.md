@@ -4,14 +4,14 @@
 
 
 
-## 2026-11-09 当前：千图数据和2600题V3已完成，交付核对中
+## 2026-11-09 当前：千图数据和2600题V3验收完成，停止本阶段
 
 - train1000/dev100/final200唯一源图，共2600题；四层分别250/25/50，输入/监督SHA未变。数据独立审计通过，来源、几何和1008助手签名证据见delivery_data_audit。evidence_verified=false、independent_final=false，助手不冒充人工。
 - 原run 20261108T200729Z_pengxingchen-91_pipeline_1k_v3_completion已complete，550条真实raw，326 ok/224 unavailable，5066.386秒，1154组件调用；pengxingchen-91 PID2938395已Zs退出、tmux会话结束，无计算/等待器，无训练。不要再次publish：已发布，bound的旧观察SHA不再适用于第二次发布。
 - 当前2600题观察身份齐全：1826 ok/774 unavailable（438 detection_failed、294 query_unavailable、42 pose_missing），旧2050复用+550新执行；14过时留档，共2614条。新增raw SHA=6e740ce4a4fa39be9715bf6df0b517df220d5f459bdfa02e08bcd7f9b9dd3f83；正式observations SHA=e71f2d8a0b0edfc914d8e4ccbb6421a3d87bc60f41ad6e15ef5cd0d6115287b7。publication_audit独立复算旧前缀、当前分母、输入身份；工具可用不保证定位正确。
 - 页面已刷新并修复外部图片路径：1300正式卡、3954图片路径全部存在、81外部源图实际加载及筛选通过，临时localhost服务关闭。完整unittest380项通过（21.672秒），见tool_completion/delivery_tests.log。中文最终数据报告见pipeline_1k_v1_report.md。
 - 分支research/visual-agent-rl-v1-20261024，交付前源基点85fa4e00e95f52b97368e5c80569b44d10b94ea2；推理基点与源码快照见run/config，不以交付SHA冒充。两份无关console dirty保留。
-- 当前剩余仅最终资源索引/交付清单核对及当前分支提交推送远端验证；不再扩数据、重跑模型或启动SFT/RL。全部交付核对完成后结束本阶段。
+- 最终资源索引逐文件SHA、数据独立审计全部bindings、新raw gzip解压550条与原SHA再次核对通过。数据与工具交付已完成；当前分支正常提交推送，远端SHA以最终交付消息为准。不再扩数据、重跑模型或启动SFT/RL，后续训练另行安排。
 
 ## 2026-11-09 当前：数据独立审计通过，原550题V3进程继续运行
 
