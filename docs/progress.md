@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-09 当前：恢复5图真实预标注和逐张标签核验完成
+
+- 对冻结恢复队列5图复用既有路径适配DINO/RTMW入口，实际在GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2运行；5/5 ok且各有真实姿态，共8人物候选。run=20261108T193003Z_pengxingchen-91_pipeline_1k_topup_recovered，主机pengxingchen-91 PID2932744/tmux已退出，GPU已释放，无训练/等待器。
+- 实际逐张查看5原图、2原图/姿态表和2修正叠图，5均标签有效：身体左3（commons_172816081、175991111、80951588）、右2（100254930、167942003）。保留原问题及明确主体/目标的中文配对题；遮挡或画面边缘不可确认的膝踝/髋/肘置空，其余点与原始预测逐条一致，没有补造坐标或按配额改变问题。
+- v4/review_batch02保存真实原图/预标注记录/叠图哈希、助手回执、seed20260920尾组计划和全5逐条签名；错误组授权仍为助手而非人工，human_review=null/evidence_verified=false。新增5均accepted=false/source_isolation_pending=true；旧25预标注不重跑，现v4累计25标签审核/22有效（左18右4）/3排除，这不是22正式新增独立源图。
+- packet SHA=4924a760c31ac6ecd06b27f20e4b3907d1f322123cc5cc16a992791569ac4156；raw SHA=b8d74f396e3be944f1985d78fcc3d277fbf42cada710c5c0aa419914eb3f4f63。紧凑run/path_adapter/status/raw gzip及原图/解压核验在topup_recovered_preannotation；准备状态保留prepared_state，实际机器终态preannotation_status.json与标签状态分开记录。完整原run/source留NAS。
+- 正式仍982/100/200、缺上肢左18、514题V3待补；inputs SHA=524aa391ba8b3d1a8bdfa09555220ea7d131dba4e74893fb054e144a5de24d50和supervision SHA=c4a7719a98050c8c8ea6a8e0d5d02245a3e30ab9d44532b62662f1b75bffcadc核验未变。已知儿童系列含相关有效备用，须来源组件选择后才计算实际缺额。
+- 源基点d519c78fc14da9fe903b43a2b457825459bb6f59，分支research/visual-agent-rl-v1-20261024，无关dirty保留。完整测试见topup_recovered_preannotation/review_tests.log；本轮恢复标签阶段完成，千图目标仍未完成。
+- 下一合并v2/v3/v4版本化来源图，保留历史代表/组件ID；将16来源组件链接与16检索关联加入组件，7cohort链接仅约束同集合，复制绘画维持排除，不能把cohort强制压成一个代表。接着适配编译v4多批签名标签，按冻结rank补配额，核对实际余缺后从未尝试44候选补位；最后真实V3与全量验收。不启动训练。
+
 ## 2026-11-09 当前：v4全80近重复检索及来源关联核验完成，恢复5候选待标注
 
 - 独立audit_pipeline_1k_topup_duplicates.py复用原SIFT/几何参数，核验5470历史+160 v2+54 v3+80 v4共5764图，80新图原图/镜像160查询，真实CPU251.746秒。run=20261108T192042Z_pengxingchen-91_pipeline_1k_topup_duplicates，主机pengxingchen-91 PID2931939/tmux已退出，无GPU/训练/等待器；原runner不改。
