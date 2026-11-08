@@ -1,0 +1,7 @@
+{
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1",
+  "session": "answer-refinement-20261108T014755Z",
+  "host": "pengxingchen-91",
+  "command": "export PYTHONPATH=/root/nas/spatialframe_tasks/visual-agent-rl-v1/src; /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python scripts/run_answer_refinement_v1.py --output /root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1 >/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/answer_refinement_v1/controller_console.log 2>&1; /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python -m mirrorframe.answer_refinement_v1 report --output /root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1 >/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/answer_refinement_v1/report_console.log 2>&1; /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python scripts/audit_answer_refinement_v1.py --run /root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1 >/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/answer_refinement_v1/audit_console.log 2>&1; /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python -m unittest discover -s tests -v >/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/answer_refinement_v1/tests_full.log 2>&1",
+  "source_commit": "51e793dc93c220f9d3617e9ed563c73d96f22117"
+}
