@@ -1,0 +1,134 @@
+{
+  "original_question": "Which leg of the woman in the picture is raised and bent backward?",
+  "prior_decision": {
+    "sample_id": "mq_bd957eca9d612d34b051",
+    "image_sha256": "bd957eca9d612d34b0512d72859c52b49930c441d0f6787b3472e33e449e4ef0",
+    "reviewer_kind": "assistant",
+    "reviewer_id": "codex",
+    "reviewed_at": "2026-11-08T16:15:37.298480+00:00",
+    "review_image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_views/pipeline_1k_v1/inspection/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full_1081_1086.jpg",
+    "review_image_sha256": "021cf7a952562df8090e26261e2991b73f3239817cc0edfee697ec5bebc6db82",
+    "proposal_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full",
+    "proposal_record_sha256": "61629d9b85b319b45cf9dbb8b05d7df5cffa736893c18745811ab0e01bb65534",
+    "human_review": null,
+    "accepted": false,
+    "evidence_verified": false,
+    "status": "excluded",
+    "visual_observation": "粉衣网球女子左腿后屈可见，但抬起的脚被腿部遮挡，不能以可见膝盖替代原题目标脚，排除。",
+    "reason": "粉衣网球女子左腿后屈可见，但抬起的脚被腿部遮挡，不能以可见膝盖替代原题目标脚，排除。",
+    "additional_review_images": [
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_detail_a.jpg",
+        "sha256": "8b5ab198d8ddda53f8758bdf18357ad183a47af39c9fac620edca4bfe1b28d51"
+      },
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_detail_b.jpg",
+        "sha256": "49cf8fa801336e9314ab179477c402637580af1f39c4aecf51c1b61d531759f3"
+      },
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_details_extra.jpg",
+        "sha256": "301541406828099fb28a27f11ec8bddb17e28200ef1ddd562dc4841abecffe8d"
+      }
+    ]
+  },
+  "revised_decision": {
+    "sample_id": "mq_bd957eca9d612d34b051",
+    "image_sha256": "bd957eca9d612d34b0512d72859c52b49930c441d0f6787b3472e33e449e4ef0",
+    "reviewer_kind": "assistant",
+    "reviewer_id": "codex",
+    "reviewed_at": "2026-11-08T16:15:37.298480+00:00",
+    "review_image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_views/pipeline_1k_v1/inspection/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full_1081_1086.jpg",
+    "review_image_sha256": "021cf7a952562df8090e26261e2991b73f3239817cc0edfee697ec5bebc6db82",
+    "proposal_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full",
+    "proposal_record_sha256": "61629d9b85b319b45cf9dbb8b05d7df5cffa736893c18745811ab0e01bb65534",
+    "human_review": null,
+    "accepted": false,
+    "evidence_verified": false,
+    "status": "verified",
+    "visual_observation": "原题问后弯的腿而非脚；粉衣网球女子左腿向后弯曲、右腿向下伸，左脚虽被遮挡但可见左大腿与后屈小腿足以对应原题。修正前次误读排除，保留真实pose0与可见腿范围，不补造遮挡部分。",
+    "additional_review_images": [
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_detail_a.jpg",
+        "sha256": "8b5ab198d8ddda53f8758bdf18357ad183a47af39c9fac620edca4bfe1b28d51"
+      },
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_detail_b.jpg",
+        "sha256": "49cf8fa801336e9314ab179477c402637580af1f39c4aecf51c1b61d531759f3"
+      },
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_details_extra.jpg",
+        "sha256": "301541406828099fb28a27f11ec8bddb17e28200ef1ddd562dc4841abecffe8d"
+      }
+    ],
+    "body_identity": "left",
+    "owner_box": [
+      76,
+      36,
+      134,
+      206
+    ],
+    "target_box": [
+      114,
+      104,
+      131,
+      155
+    ],
+    "keypoints": {
+      "left_shoulder": [
+        107.26547920703888,
+        60.03592848777771
+      ],
+      "right_shoulder": [
+        99.96969366073608,
+        67.3317140340805
+      ],
+      "left_elbow": [
+        93.48455095291138,
+        61.65721416473389
+      ],
+      "right_elbow": [
+        91.8632652759552,
+        77.87007093429565
+      ],
+      "left_wrist": [
+        82.94619405269623,
+        55.577392876148224
+      ],
+      "right_wrist": [
+        83.35151547193527,
+        76.24878525733948
+      ],
+      "left_hip": [
+        118.20915752649307,
+        111.91707015037537
+      ],
+      "right_hip": [
+        109.69740772247314,
+        114.75432008504868
+      ],
+      "left_knee": [
+        123.0730145573616,
+        149.61196213960648
+      ],
+      "right_knee": [
+        112.53465765714645,
+        149.61196213960648
+      ],
+      "left_ankle": [
+        123.88365739583969,
+        131.77781969308853
+      ],
+      "right_ankle": [
+        121.04640746116638,
+        183.6589613556862
+      ]
+    },
+    "geometry_origin": "assistant_visual_correction_with_actual_pose",
+    "pair_questions": {
+      "body": "穿粉色上衣和白色短裙的网球女子的向后抬起并弯曲的腿属于其自身的左侧还是右侧？",
+      "screen": "穿粉色上衣和白色短裙的网球女子的向后抬起并弯曲的腿中心位于该人物双髋中点的画面左侧还是画面右侧？"
+    }
+  },
+  "reason": "Correct assistant misreading leg as foot; visible bent leg can be reviewed.",
+  "evidence_verified": false
+}
