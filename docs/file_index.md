@@ -5,6 +5,14 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 千图v5五图真实预标注与助手标签
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|artifacts/pipeline_1k_v1/topup_remaining_preannotation/|既有preannotate_pipeline_1k_external入口，5题无答案packet→真实DINO/RTMW raw gzip、run/path_adapter、终态、几何预览哈希/审计及全测试；完整预览图NAS|generated|
+|data/annotations/pipeline_1k_sources_v5/review_batch01/|5原图/真实姿态/修正叠图→4有效标签/1裁切排除、全组助手回执、尾组抽查和签名审计；来源隔离/正式入库待完成，human=null/evidence=false|generated|
+|artifacts/runs/20261108T195001Z_pengxingchen-91_pipeline_1k_topup_remaining_preannotation/|终态真实预测/模型身份/源码及路径适配；NAS保留，紧凑记录镜像到上述预标注目录|generated/NAS|
+
 ## 千图v5剩余候选与筛查
 
 |路径|用途、使用与输入输出|状态|

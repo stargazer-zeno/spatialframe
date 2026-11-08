@@ -4,6 +4,15 @@
 
 
 
+## 2026-11-09 当前：v5冻结5图真实预标注与标签核验完成
+
+- 按冻结5题执行既有DINO/RTMW路径适配入口，5/5 ok、共6人物候选；run=20261108T195001Z_pengxingchen-91_pipeline_1k_topup_remaining_preannotation，GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2。pengxingchen-91 PID2935472与tmux已退出，无计算/等待器，GPU已释放。
+- 实际逐张查看5原图、2机器姿态表和2修正叠图。4有效：commons_193154183、190680240、89802826为身体左；23087838为身体右。commons_30149377目标手套被右边缘裁切而排除，原题保留，未改问另一只手凑数。遮挡/图外膝踝髋、肘腕置空，保留点逐条等于实际raw，不补造几何。身体标签为助手视觉核验，不把机器预测当独立证据。
+- v5/review_batch01保存seed20260920尾组计划、全5助手签名、原图/raw/叠图哈希和独立核验；passed_review_groups全5通过（包括已明确排除项），4有效标签仍accepted=false/source_isolation_pending=true，human_review=null/evidence_verified=false。这是4个有效候选，不是4张正式新增。
+- packet SHA=7025d8376840e680377575cda5e8a6d2338eca0ac5a480b7f55da4a941a25e8a；raw SHA=c172e68f8105ad9b0a31d216b0e0dd2cf8e57ef71050313aec94eac27664c97c，gzip SHA=964bcb0f2ef6f24f58152f3e3f60ed91b3e42ebb58cce96e37ac2ada5548cc2f。紧凑run/path_adapter/raw/status/审计见topup_remaining_preannotation，完整原run/图片/叠图留NAS。377项完整unittest通过（21.210秒）。
+- 正式仍999/100/200，缺上肢左1、548题V3待补；inputs SHA=3fcc9ca6b82766544725caf43f41f630bc3c3a0b5247d3c3961e07a98370cdd9和supervision SHA=548b73c6bb488be9c8cb6d7f88822242345e78479f222907b86b4e967e52a361未变。源基点3ec21b5a16694cffedb764b13adab9822a032c84，分支research/visual-agent-rl-v1-20261024，无关两份console dirty保留。
+- 本轮5图标注阶段完成。下一对v5下载36图与旧库做来源/近重复审查，明确14个初筛来源待核项；版本化合并v2–v5来源图，保留旧代表/组件/cohort，然后按冻结rank从合格左侧组件补最后1图。不得仅凭无精确重复或有效标签直接入库；不重跑5图预标注。之后路径适配真实V3补缺与全量验收，无SFT/RL。
+
 ## 2026-11-09 当前：剩余44候选获取及36图初筛完成
 
 - 续接原v4冻结队列未尝试rank319–362，独立v5保存；44项全尝试，36成功/8失败（thumbnail dimensions mismatch），未重试旧失败或覆盖旧资产。实际run=20261108T194330Z_pengxingchen-91_pipeline_1k_topup_remaining，pengxingchen-91 PID2934506/tmux已终止，无等待器/GPU/训练。全部135条v4队列现已尝试，不能再称还有44未尝试。
