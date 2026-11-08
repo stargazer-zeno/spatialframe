@@ -1,8 +1,16 @@
 # 当前进度与续接任务
 
-用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-11-06。
+用途：保存最新可执行状态，供人工与跨服务器Codex快速续接。旧日志仅供参考，不覆盖本页当前状态。更新日期：2026-11-08。
 
 
+
+## 2026-11-08 当前终态：全部完成，观察到平均RL增益，稳定性未证实
+
+- 原v2完整负结果保留；替代answer_refinement_v1六训练、重载、2160回答现场复评及验收全部完成。详见[综合分析](answer_refinement_v1_analysis.md)、[完整结果](answer_refinement_v1_report.md)。
+- R模式RL均值65.33/72题、29.33/36对；W及匹配追加SFT均64.33/28.33；Init63/27。observed_gain=true，但相对W仅1/3种子严格提高，repeatable_development_gain=false，区间包含零。72题适应性重复开发且右侧偏斜，不宣称独立泛化。
+- 独立审计9008前向/637输入通过；357完整测试通过（21.357秒）。累计19.335 GPU小时；主机pengxingchen-91确认本轮controller/worker/tmux均已退出，无GPU进程或等待器。页面与交付核验见 artifacts/answer_refinement_v1/delivery.json。
+- 当前run `artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1`，训练源码51e793d及协议源码快照；分支research/visual-agent-rl-v1-20261024。完整权重和图像保留NAS，紧凑证据进Git；资源路径/哈希见resource_index.json和compact_manifest.json。
+- 本阶段停止，不继续搜索；长期稳定逐阶段增益仍未证明，身体身份绑定第二阶段保留未启动。不改动原reward/answer_bandit_v2交付日志等其他dirty文件。以下日期条目仅保留历史状态，不能视为仍在运行。
 
 ## 2026-11-08 原v2验收完成：未达RL增益标准，进入已授权替代方法
 

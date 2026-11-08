@@ -1,0 +1,146 @@
+{
+  "image_sha256": "6a90837628b0ee2d42aabca1466112cdbe1896fdedc20aad98da88ea12b7c77a",
+  "question": "穿蓝色表演裙后仰的花滑运动员的向后抬起的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "figure skater.",
+        "seconds": 5.070570779964328,
+        "candidates": [
+          {
+            "box": [
+              58.84373474121094,
+              40.440185546875,
+              205.2551727294922,
+              186.76243591308594
+            ],
+            "score": 0.8754149675369263,
+            "label": "figure skater"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "foot raised.",
+        "crop_box": [
+          44,
+          25,
+          220,
+          202
+        ],
+        "seconds": 4.853926129639149,
+        "candidates": [
+          {
+            "box": [
+              59.37173080444336,
+              136.23025512695312,
+              97.54862976074219,
+              161.4131317138672
+            ],
+            "score": 0.31039801239967346,
+            "label": "foot"
+          },
+          {
+            "box": [
+              16.146774291992188,
+              122.43907165527344,
+              49.046531677246094,
+              155.4502410888672
+            ],
+            "score": 0.3283390402793884,
+            "label": "foot"
+          },
+          {
+            "box": [
+              14.694530487060547,
+              15.800483703613281,
+              160.77920532226562,
+              161.92247009277344
+            ],
+            "score": 0.29667648673057556,
+            "label": "foot"
+          }
+        ]
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:蓝色表演裙后仰",
+        "unsupported_target_relation",
+        "unsupported_target_modifier:向后"
+      ],
+      "original": {
+        "owner_text": "穿蓝色表演裙后仰的花滑运动员",
+        "target_text": "向后抬起的脚",
+        "owner_query": "person.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": {
+        "owner_text": "穿蓝色表演裙后仰的花滑运动员",
+        "target_text": "向后抬起的脚",
+        "owner_query": "figure skater.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "draft": {
+        "owner_text": "穿蓝色表演裙后仰的花滑运动员",
+        "target_text": "向后抬起的脚",
+        "owner_query": "figure skater.",
+        "target_query": "foot raised.",
+        "direction": null,
+        "anchor_family": "hip"
+      }
+    },
+    "queries": {
+      "owner_text": "穿蓝色表演裙后仰的花滑运动员",
+      "target_text": "向后抬起的脚",
+      "owner_query": "figure skater.",
+      "target_query": "foot raised.",
+      "direction": null,
+      "anchor_family": "hip"
+    },
+    "selected_owner": {
+      "box": [
+        58.84373474121094,
+        40.440185546875,
+        205.2551727294922,
+        186.76243591308594
+      ],
+      "score": 0.8754149675369263,
+      "label": "figure skater"
+    },
+    "error": "ValueError: ambiguous detections",
+    "elapsed_seconds": 9.924821492284536,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1/endpoint/actual_tool_025/V3.png",
+    "image_sha256": "0173cde42ef3478181251ccba45a41f3b97a06c0ac81fa1b94845deb86f5dca2",
+    "render_seconds": 0.023740341886878014
+  },
+  "evidence_verified": false
+}

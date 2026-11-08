@@ -1,0 +1,33 @@
+{
+  "epoch": 1,
+  "updates": 2,
+  "arm": "SFT",
+  "seed": 20261124,
+  "lr": 1e-05,
+  "beta": 0.02,
+  "smoke": true,
+  "initial_lora_sha256": "37d8c3b72314dbcbabb525396444179a2d46c35185633b792fa3ab0e8f8621c3",
+  "final_lora_sha256": "6d138afd601105d5a789831e9d91e023b3f62872a497427d60152ebad5df503e",
+  "reference_sha256": "37d8c3b72314dbcbabb525396444179a2d46c35185633b792fa3ab0e8f8621c3",
+  "parameter_l1_change": 7.535382062196732,
+  "adapter": {
+    "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1/smoke_SFT/epoch_1/adapter",
+    "sha256": {
+      "adapter_config.json": "d92479ad7be292abbcc8e35a7a5e7bbe4b47692f0b76a78e5a4eac45d220e0e7",
+      "adapter_model.safetensors": "0d480fef20096f70908434843ebc75eaff9948396738b883359d1504290d3f95"
+    }
+  },
+  "positive_gradient_steps": 2,
+  "nonzero_lr_steps": 2,
+  "correctness_signal_steps": 2,
+  "variance_groups": 0,
+  "sampled_actions": 0,
+  "model_workflow_seconds": 18.33063931018114,
+  "input_tokens_all_explicit_forwards": 5222,
+  "visual_tokens_all_explicit_forwards": 2780,
+  "effective_update": true,
+  "sampling_logprob_drift": 0.0,
+  "peak_gpu_bytes": 9665451520,
+  "probe_sha256": "230b79d3f5772ca9524a5b635d85c4894a933e5ee3810f033b27750799f5c215",
+  "evidence_verified": false
+}

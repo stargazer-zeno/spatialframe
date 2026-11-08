@@ -778,3 +778,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |docs/answer_refinement_v1_report.md|report生成的实际结果与边界，运行完成后生成|generated|
 |artifacts/answer_refinement_v1/|prepare/controller/report/audit生成配置/清单/冻结/完整结果/紧凑raw/页面和审计；compact Git|generated|
 |artifacts/runs/*answer_refinement_v1*/|独立真实训练adapter/源码快照/工具观察/完整日志；NAS transfer-required|generated|
+
+## 2026-11-08 回答RL替代方法最终交付
+
+- `docs/answer_refinement_v1_report.md`：generated；由 `python -m mirrorframe.answer_refinement_v1 report --output RUN` 从实际训练/评价raw生成完整成绩与成本。
+- `docs/answer_refinement_v1_analysis.md`：active；人工可读的综合验收，输入报告、独立审计、协议，说明平均增益与重复性/直答局限、停止边界。
+- `artifacts/answer_refinement_v1/`：generated；上述report、独立audit和浏览器核验生成的紧凑raw、SHA索引、训练记录、结果页面、测试和delivery；完整权重/run在resource_index指定NAS，非普通Git备份。

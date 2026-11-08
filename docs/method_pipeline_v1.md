@@ -2,6 +2,8 @@
 
 用途：定义本轮实际方法、模块与证据边界。使用：配合[运行手册](pipeline_runbook.md)定位代码和产物；当前执行状态只见[progress](progress.md)。本轮不写论文、不包装创新性；以下正式预算已登记，完成与否须检查实际运行记录。
 
+当前实际交付为[answer_refinement_v1](answer_refinement_v1_protocol.md)：冻结Control特征与7维路由→按需真实V3→三类回答；先SFT得到W，再固定一轮回答RL，工具/路由/视觉和参考W均不更新。六组对照及完整评价完成，RL平均高于W和追加SFT各1题/1对，但重复性标准未过、直答配对略退化；见[综合分析](answer_refinement_v1_analysis.md)。下文的无分类器生成式Agent及联合动作RL均为历史方法，不能与当前固定路由回答RL混称。
+
 当前方法增量见[回答RL v2](answer_bandit_v2_protocol.md)：固定既有7维路由与真实V3，仅语言LoRA学习三类答案；对称RL/SFT选型与三种子终评用于检验额外回答学习收益。以下旧方法和失败结论保留，当前完成状态以progress为准。
 
 本轮新增方法分支见[公平教师与Agent-v2协议](agent_teacher_v2_protocol.md)：从V640重建强制直答/固定工具机会，严格内容纠错才监督调用；匹配答案控制和Agent-v2共享掩码、工具后目标与初始化。它检验真实纠错题的直答目标替换为调用目标的增量，不是纯动作token消融。下文是保留的旧Pipeline/RL方法，不是本轮训练起点或配置。 本轮真实结果见[Agent-v2报告](agent_teacher_v2_report.md)：公平教师严格机会105，两组完成匹配训练，但动态没有超过控制组；不自动进入RL。

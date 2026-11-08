@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "epochs": [
+    {
+      "epoch": 1,
+      "updates": 102,
+      "arm": "RL",
+      "seed": 20261126,
+      "lr": 1e-05,
+      "beta": 0.02,
+      "smoke": false,
+      "initial_lora_sha256": "b8cc9273459f1bf711ce4e93aaa56d4b69af066eabff94774775ac622f16220f",
+      "final_lora_sha256": "c3acd614256cff6d4d98bf8496316382761289564fbd8d20d0994dddd6f76b35",
+      "reference_sha256": "b8cc9273459f1bf711ce4e93aaa56d4b69af066eabff94774775ac622f16220f",
+      "parameter_l1_change": 197.4246255159378,
+      "adapter": {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1/repeat_RL_20261126/epoch_1/adapter",
+        "sha256": {
+          "adapter_config.json": "d53bda1903123d9ef60cff098d293bb3736e8331c97d6736e7b60cc52319820b",
+          "adapter_model.safetensors": "7e5c15a43cb7f9106a51fb3b44f5c3d5c40c388e4e55e56933215f615e6ce4b5"
+        }
+      },
+      "positive_gradient_steps": 101,
+      "nonzero_lr_steps": 101,
+      "correctness_signal_steps": 61,
+      "variance_groups": 82,
+      "sampled_actions": 3264,
+      "model_workflow_seconds": 1020.9947903547436,
+      "input_tokens_all_explicit_forwards": 531984,
+      "visual_tokens_all_explicit_forwards": 342330,
+      "effective_update": true,
+      "sampling_logprob_drift": 0.0,
+      "peak_gpu_bytes": 9755769856,
+      "probe_sha256": "25361e2faaf49ba24c9f7ee32c09558a91b9ddf9a2460fa54afc6c3f4859bdb5",
+      "evidence_verified": false
+    }
+  ],
+  "updates": 102,
+  "wall_seconds": 1093.2869326081127,
+  "records_sha256": "faf82e82d925a1526d68d663f28c91f49b612ac81f560f1ad22d02c737cf3339",
+  "steps_sha256": "7754274b119c35b527145f225e3b9b0ddf7a0652255288a5def5a6002a2bc8f0",
+  "contexts_sha256": "faf343bb72fba9bfd87c66a584780cf9256a8f4f0a217dadeb76b113c11b95b7"
+}

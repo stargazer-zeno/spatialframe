@@ -1,0 +1,49 @@
+{
+  "image_sha256": "143942a3fa3cd6b21fdab678f888f54093acca1b9202bd20000be723ffacda18",
+  "question": "中间黄衣持球者的抬起的脚属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "unavailable",
+      "reasons": [
+        "unsupported_owner_target_structure"
+      ],
+      "warnings": [],
+      "original": {
+        "owner_text": "中间黄衣持球者",
+        "target_text": "抬起的脚",
+        "owner_query": "person wearing yellow shirt.",
+        "target_query": "raised foot.",
+        "direction": null,
+        "anchor_family": "hip"
+      },
+      "queries": null,
+      "draft": null
+    },
+    "error": "ValueError: unsupported_owner_target_structure",
+    "elapsed_seconds": 0.00011202320456504822,
+    "tool_calls": 0,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "query_unavailable"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "query_unavailable",
+    "image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1/endpoint/actual_tool_024/V3.png",
+    "image_sha256": "2e5860779a876460418476f070c918b1b06d3dae6d7f7e7d44adffea99cb6935",
+    "render_seconds": 0.02542189136147499
+  },
+  "evidence_verified": false
+}
