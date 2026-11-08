@@ -925,3 +925,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_sources_v4/review_batch01/`：generated/助手标签审核，20真实预标注候选的17有效（左15/右2）和3排除；含原问题、配对题、真实关节/助手框、seed抽检计划、全组审核签名及原图/raw/叠图哈希。供后续版本化来源隔离和编译使用，当前accepted=false，非人工独立证据。
 - `artifacts/pipeline_1k_v1/topup_preannotation/pose_review_resources.json`：generated，7张原图/实际姿态查看表的路径/SHA/已查看状态；`pose_review/`保存这些表及5初始/2修订审核叠图，仅NAS，最终图SHA绑定于review_batch01回执。渲染不构成新证据。
 - `artifacts/pipeline_1k_v1/topup_preannotation/review_tests.log`：generated，本次20候选标签阶段交付完整unittest结果；不同于预标注阶段tests.log。
+
+- `scripts/annotation/audit_pipeline_1k_topup_duplicates.py`：active，v4独立近重复检索入口，`PYTHONPATH=src python scripts/annotation/audit_pipeline_1k_topup_duplicates.py --out 新RUN`；输入历史5470及v2/v3/v4成功来源，80 v4直图/镜像查询，复用原features/geometric_match，输出真实库存/hash/config/raw候选和查看表，不改标签/划分。
+- `artifacts/pipeline_1k_v1/topup_duplicates_*`：generated，真实run启动、34候选、逐对助手决定、独立run/查看审计及完整测试；完整inventory/source/helper/查看图在launch指向NAS，console仅NAS。17卡片模板误匹配不作近重复；近似检索不证明独立性。
+- `artifacts/pipeline_1k_v1/topup_source_relations/`：generated/助手来源核验，原19待定+5额外关系共24决定、原始日期/描述/文件SHA和7实际查看图哈希；区别component（代表去重）、cohort（仅同集合）及不关联，供下一版本来源图使用，尚未正式编译。对照图片仅NAS，pending_pairs为当时待审快照，权威结论在adjudications。
+- `artifacts/pipeline_1k_v1/topup_recovered_preannotation/`：generated/准备，按已审组件及冻结rank恢复的5候选队列、无答案blind_packet及绑定输入SHA；status=prepared_not_run，下一由preannotate_pipeline_1k_external.py读取v4图片执行，不重复已有20推理或下载。
