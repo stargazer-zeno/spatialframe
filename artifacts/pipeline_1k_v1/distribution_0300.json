@@ -1,0 +1,67 @@
+{
+  "strata": [
+    {
+      "split": "dev",
+      "part": "upper",
+      "identity": "left",
+      "sources": 25,
+      "questions": 50
+    },
+    {
+      "split": "dev",
+      "part": "upper",
+      "identity": "right",
+      "sources": 25,
+      "questions": 50
+    },
+    {
+      "split": "final",
+      "part": "upper",
+      "identity": "left",
+      "sources": 50,
+      "questions": 100
+    },
+    {
+      "split": "final",
+      "part": "upper",
+      "identity": "right",
+      "sources": 50,
+      "questions": 100
+    },
+    {
+      "split": "train",
+      "part": "lower",
+      "identity": "left",
+      "sources": 67,
+      "questions": 134
+    },
+    {
+      "split": "train",
+      "part": "lower",
+      "identity": "right",
+      "sources": 78,
+      "questions": 156
+    },
+    {
+      "split": "train",
+      "part": "upper",
+      "identity": "left",
+      "sources": 106,
+      "questions": 212
+    },
+    {
+      "split": "train",
+      "part": "upper",
+      "identity": "right",
+      "sources": 120,
+      "questions": 240
+    }
+  ],
+  "inputs_sha256": "d5c8a361d11f67bcf25390218b421b804e0c1982e57e96cf8d4cd55e834d7101",
+  "actual_sources": 521,
+  "actual_questions": 1042,
+  "upper_supply_lower_bound_shortage": 47,
+  "shortage_reason": "Upper quota650; historical148 + fresh527 - excluded72 = at most603; remaining validity unverified.",
+  "unreviewed_candidates": 865,
+  "evidence_verified": false
+}
