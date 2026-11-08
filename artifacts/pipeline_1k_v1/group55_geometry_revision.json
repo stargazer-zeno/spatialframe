@@ -1,0 +1,135 @@
+{
+  "status": "resolved_by_exclusion",
+  "ordinal": 1088,
+  "prior_decision": {
+    "sample_id": "mq_dd18742c5d108171f6e0",
+    "image_sha256": "dd18742c5d108171f6e0afda24aa14c5ebcba3cb64c51ee583d707083b729fc6",
+    "reviewer_kind": "assistant",
+    "reviewer_id": "codex",
+    "reviewed_at": "2026-11-08T16:15:37.370218+00:00",
+    "review_image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_views/pipeline_1k_v1/inspection/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full_1087_1092.jpg",
+    "review_image_sha256": "f20811f59350c2f3fb7bded2fdbc99c8606698b77c433aa9970390017b4af3a8",
+    "proposal_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full",
+    "proposal_record_sha256": "d1386fefa1bd5ab9c47bbce601af159d856869f21dbb6d1786e292214545152a",
+    "human_review": null,
+    "accepted": false,
+    "evidence_verified": false,
+    "status": "verified",
+    "visual_observation": "深蓝衣曲棍球女子右脚接地、左脚抬起；原框在球杆附近，改真实鞋并修正侧别。",
+    "body_identity": "right",
+    "owner_box": [
+      29,
+      1,
+      171,
+      217
+    ],
+    "target_box": [
+      99,
+      188,
+      124,
+      210
+    ],
+    "keypoints": {
+      "left_shoulder": [
+        84.22033764887601,
+        31.947583090513945
+      ],
+      "right_shoulder": [
+        60.527639291249216,
+        59.2456920677796
+      ],
+      "left_elbow": [
+        112.54856394603848,
+        56.67039876803756
+      ],
+      "right_elbow": [
+        66.70834321063012,
+        95.81485692411661
+      ],
+      "left_wrist": [
+        94.52151084784418,
+        77.78780382592231
+      ],
+      "right_wrist": [
+        61.55775661114603,
+        121.56778992153704
+      ],
+      "left_hip": [
+        121.30456116516143,
+        93.75462228432298
+      ],
+      "right_hip": [
+        97.61186280753464,
+        100.45038486365229
+      ],
+      "left_knee": [
+        125.94008910469711,
+        149.89601621869951
+      ],
+      "right_knee": [
+        87.82574826851487,
+        153.50142683833838
+      ],
+      "left_ankle": [
+        157.87372602149844,
+        167.4080106569454
+      ],
+      "right_ankle": [
+        109.45821198634803,
+        196.2512956140563
+      ]
+    },
+    "geometry_origin": "assistant_visual_correction_with_actual_pose",
+    "pair_questions": {
+      "body": "穿深蓝色球衣的曲棍球女子的接触地面的脚属于其自身的左侧还是右侧？",
+      "screen": "穿深蓝色球衣的曲棍球女子的接触地面的脚中心位于该人物双髋中点的画面左侧还是画面右侧？"
+    },
+    "additional_review_images": [
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_detail_a.jpg",
+        "sha256": "8b5ab198d8ddda53f8758bdf18357ad183a47af39c9fac620edca4bfe1b28d51"
+      },
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_detail_b.jpg",
+        "sha256": "49cf8fa801336e9314ab179477c402637580af1f39c4aecf51c1b61d531759f3"
+      },
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_details_extra.jpg",
+        "sha256": "301541406828099fb28a27f11ec8bddb17e28200ef1ddd562dc4841abecffe8d"
+      }
+    ]
+  },
+  "revision": {
+    "sample_id": "mq_dd18742c5d108171f6e0",
+    "image_sha256": "dd18742c5d108171f6e0afda24aa14c5ebcba3cb64c51ee583d707083b729fc6",
+    "reviewer_kind": "assistant",
+    "reviewer_id": "codex",
+    "reviewed_at": "2026-11-08T16:15:37.370218+00:00",
+    "review_image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_views/pipeline_1k_v1/inspection/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full_1087_1092.jpg",
+    "review_image_sha256": "f20811f59350c2f3fb7bded2fdbc99c8606698b77c433aa9970390017b4af3a8",
+    "proposal_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full",
+    "proposal_record_sha256": "d1386fefa1bd5ab9c47bbce601af159d856869f21dbb6d1786e292214545152a",
+    "human_review": null,
+    "accepted": false,
+    "evidence_verified": false,
+    "status": "excluded",
+    "visual_observation": "深蓝衣曲棍球女子右脚接地、左脚抬起；原框在球杆附近，改真实鞋并修正侧别。 真实接地鞋中心距离双髋中线约2.04像素，小于既定2.84像素容差，画面左右不明确；不移动框以制造侧别。",
+    "additional_review_images": [
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_detail_a.jpg",
+        "sha256": "8b5ab198d8ddda53f8758bdf18357ad183a47af39c9fac620edca4bfe1b28d51"
+      },
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_detail_b.jpg",
+        "sha256": "49cf8fa801336e9314ab179477c402637580af1f39c4aecf51c1b61d531759f3"
+      },
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group55_details_extra.jpg",
+        "sha256": "301541406828099fb28a27f11ec8bddb17e28200ef1ddd562dc4841abecffe8d"
+      }
+    ],
+    "reason": "真实接地鞋中心距离双髋中线约2.04像素，小于既定2.84像素容差，画面左右不明确；不移动框以制造侧别。"
+  },
+  "failed_check": "screen_relation unknown",
+  "evidence_verified": false
+}
