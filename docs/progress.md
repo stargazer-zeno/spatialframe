@@ -4,16 +4,16 @@
 
 
 
-## 2026-11-08 当前：授权已落实，前80张复核完成，千图扩充仍进行中
+## 2026-11-08 当前：前160张复核完成，千图扩充仍进行中
 
-- 本批用户授权Codex逐张视觉复核并修正错误组，记录data/annotations/pipeline_1k_v1/review_authorization.json；不改全局AGENTS。新增记录始终assistant来源、human_review=null、evidence_verified=false，错误组仍全组检查。
-- 前80张实际复核56张有效、24张排除。第三组修正叠图复查又撤回2张肩部遮挡样本，旧决定保存在review_revisions，未用错误记录凑数。当前正式train293/dev50/final6，共349源图/698题，缺707/50/194。新增56张均为上肢，后续继续冻结队列第81张；未完成的下肢与分层配额不能略过。
-- 前60张工具补跑已完成。当前698题中670题已有身份匹配观察，新增第4组28题在tmux pipeline-1k-tools-group04执行CPU冻结V3（不新增GPU），完成后自动验证、刷新观察和页面、退出。4条后续撤回标签对应观察保留历史run，当前清单由增量工具入口投影到接收集合。真实状态以verification.json/tool_verification.json及launch指向run为准。
-- 全1165候选的语义预标注仍在tmux pipeline-1k-semantic-full单GPU生成，host pengxingchen-91；run见artifacts/pipeline_1k_v1/semantic_full_launch.json，模型PID2801548仅适用于本主机本次运行，不能跨主机复用。完成后自动渲染机器候选页并退出；它不自动产生视觉复核或接收决定。DINO/RTMW预标注已完成。
-- 新增逐题页data/annotations/pipeline_1k_v1/review.html展示原图、body/screen标签来源、真实V3观察/失败、未运行状态和5类筛选。逐项审核哈希审计见assistant_review_audit_0080.json，完整测试与浏览器结果见artifacts/pipeline_1k_v1/assistant_review_final_source_tests.log及assistant_review_browser_0080.json。
-- 另盘点217张历史开发暴露、未列为评价来源且未接收的NAS备用图（上肢87/下肢130），原几何审核70verified/147excluded。仅记录training_only_reserve_audit，未重新接收、未分入dev/final、未改冻结队列；需先解释旧拒收/未接收原因。新来源补缺仍已授权。
-- 当前分支research/visual-agent-rl-v1-20261024，源基点8dcbb67及各run源码快照；保留其他任务dirty。当前仍有上述本主机后台计算，不是跨服务器接管完成状态。没有SFT/RL或GPU等待器。
-- 下一：读取两后台真实状态→从第81张续做逐图检查/必要整组修正→按各层缺口核查NAS备用或获取新来源→补全正式V3、数据验收和完整交付。本次是审核流程及前四组进度保存，**不是千图任务完成**。
+- 本批用户已授权Codex逐张复核错误组，授权在data/annotations/pipeline_1k_v1/review_authorization.json；始终assistant来源、human_review=null、evidence_verified=false，不伪造人工确认。
+- 本轮从81至160实际逐图复核，并查看修正叠图；累计124有效、36排除（本轮新增68有效/12排除）。画面侧别临界、目标不可见和身份未消解保留排除原因及旧修订，未移动框凑标签。当前正式train293/dev50/final74，共417源图/834题，缺707/50/126；新增124均上肢。冻结分配先补dev/final上肢配额，因此训练数暂未增长。
+- 全1165候选的DINO/RTMW和基础模型语义预标注均已完成并退出；语义原始955待审提案/210未解决，不等于已验收标签。完整原文压缩与哈希见artifacts/pipeline_1k_v1/semantic_full/manifest.json，完整图像及run继续NAS保留。剩余1005候选从第161张继续审核，不重跑全量预标注。
+- 前120张对应的768题真实V3已完成（group06 run 20261108T103329720970Z_pengxingchen-91_pipeline_1k_v3）。第7—8组新增66题已在本主机tmux pipeline-1k-tools-group08补跑CPU冻结V3，不新增GPU；launch绑定834题输入SHA及源码快照。运行中不能改inputs/supervision或compile_reviews；可继续保存后续审核，待worker结束再编译。完成后自动verify/report并退出。真实覆盖以verification/tool_verification及run为准，未运行不冒充工具失败。
+- 逐题入口data/annotations/pipeline_1k_v1/review.html，支持原图、两题、标签来源、实际V3与失败/未运行、5类筛选。160条审核的原始提案、视觉图片和检查回执SHA核对通过；见assistant_review_audit_0160、distribution_0160、assistant_review_browser_0160和assistant_review_0160_tests.log。
+- 当前上肢冻结库存即便其余全部有效，最多148旧+527新−36排除=639，少于总配额650，至少还缺11张上肢；不是对剩余候选通过率的预测。217张历史暴露且非评价的训练备用库存（upper87/lower130，旧几何70verified/147excluded）仍仅盘点，须核查未接收/拒收原因，不能自动重收或用于dev/final。新来源补缺已授权。
+- 分支research/visual-agent-rl-v1-20261024，本轮源提交90a847f及各run快照，host pengxingchen-91。保留其他任务dirty；仅上述CPU工具worker活动，无本任务GPU、训练或等待器。后台未结束前不是跨主机接管完成状态。
+- 下一：从161按冻结队列继续审核→等待当前工具自然结束后编译新完整组→按真实层缺口核查NAS备用/合法新来源→正式V3和完整验收。本轮是前八组的数据续接进度，**不是1000/100/200任务完成**。
 
 ## 2026-11-08 千图扩充进行中：预标注完成，标签未接收
 

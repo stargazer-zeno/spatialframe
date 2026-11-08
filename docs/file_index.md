@@ -796,7 +796,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_v1/`：generated；pipeline_1k生成的版本化数据、候选、真实审核记录和资源索引；状态含缺口，未达标不能训练。
 - `artifacts/pipeline_1k_v1/`：generated；预标注/机器候选启动与日志、测试、首批视觉图板及两次清点错误留档；preflight不是正式训练输入，完整run由launch定位NAS。
 
-- `scripts/annotation/review_pipeline_1k_sheets.py`：active；--run/--start/--count；原图及真实候选→坐标网格视觉核验图板与索引；不生成审核决定。
+- `scripts/annotation/review_pipeline_1k_sheets.py`：active；--run/--start/--count/--reviewed；原图及真实候选或明确修订→坐标网格视觉核验图板与来源SHA索引；不生成审核决定。
 - `artifacts/tool_views/pipeline_1k_v1/inspection/`：generated/NAS；上述脚本生成的实际查看证据，逐项审核记录绑定图片SHA；保留授权、原始候选及助手修订分离。
 
-- `artifacts/pipeline_1k_v1/`审核续接产物：review_authorization引用、group01—04逐项/修正叠图统计、review_revisions旧决定、semantic_full_reviewed_prefix压缩原文前缀、assistant_review_audit_0080哈希核验、training_only_reserve_audit待核查库存，以及tmux启动记录/冻结源码快照、测试和浏览器证据；generated，紧凑证据Git，后台活动日志与完整run仅NAS。库存不是接受结果。
+- `artifacts/pipeline_1k_v1/`审核续接产物：review_authorization引用、group01—08逐项/修正叠图统计、review_revisions旧决定、semantic_full_reviewed_prefix压缩原文前缀、assistant_review_audit_0080/0160哈希核验、distribution_0160分层/库存缺口、review_visual_resources_0160视觉资源SHA、semantic_full完整机器原文压缩及哈希、training_only_reserve_audit待核查库存，以及tmux启动记录/冻结源码快照、测试和浏览器证据；generated，紧凑证据Git，后台活动日志与完整run仅NAS。库存不是接受结果。

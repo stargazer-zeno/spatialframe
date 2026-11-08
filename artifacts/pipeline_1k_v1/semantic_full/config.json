@@ -1,0 +1,21 @@
+{
+  "host": "pengxingchen-91",
+  "pid": 2801548,
+  "gpu": {
+    "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+    "before_load": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\nGPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\nGPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\nGPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n",
+    "compute_before_load": ""
+  },
+  "model": "/root/nas/model/Qwen3.5-4B",
+  "adapter": null,
+  "seed": 20260920,
+  "max_pixels": 262144,
+  "max_new_tokens": 384,
+  "prompt": "请仅依据图片和下面的问题，识别问题指向的人物与肢体，为后续审核提供候选，不要猜测遮挡的身体侧别。用中文描述人物和目标动作，不要在描述中写该肢体的身体左或右。人物描述以人物/男子/女子/男孩/女孩/运动员等名词结束；目标描述以手/手臂/脚/腿结束。框为原图坐标归一化到0至1000的[x1,y1,x2,y2]。仅输出JSON：{\"status\":\"ok或unavailable\",\"owner_description\":\"...\",\"target_description\":\"...\",\"owner_box\":[0,0,1000,1000],\"target_box\":[0,0,1000,1000],\"body_identity\":\"left或right或unknown\",\"reason\":\"可见证据或不确定原因\"}。body_identity是人物自身的解剖侧别，不是画面左右。若问题不唯一或图像不足以确定，返回unavailable。\n严格要求：target_description必须保留原问题指向的具体动作或物体，例如“握着球拍的手”“举起的手臂”，不能只写“手”“脚”“手臂”“腿”。owner_description应保留区分人物所需的服饰/位置，不能在多人图中只写“男子”。不要把身体左右答案写入任一描述。不要改选另一个更容易识别的肢体。\n原始问题：",
+  "packet_sha256": "d6aff06064511d77229bf4a52ad7248d5396dc77bcea7c05c472a18284b51db2",
+  "preannotation": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T032311Z_pengxingchen-91_pipeline_1k_preannotation",
+  "preannotation_sha256": "dcf7d79be46d53330738b8c37c8aa209252db77ecd142304aed90e392a416954",
+  "script_sha256": "fbc96a72951e8c24b31307df12259762184445fee9ca415a9a53dea01e1e1817",
+  "accepted": false,
+  "evidence_verified": false
+}
