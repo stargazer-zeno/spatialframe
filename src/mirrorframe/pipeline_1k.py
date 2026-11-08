@@ -1,6 +1,6 @@
 """Versioned thousand-image inventory and annotation handoff, without training.
 
-Usage: python -m mirrorframe.pipeline_1k prepare|verify|report.
+Usage: python -m mirrorframe.pipeline_1k prepare|verify|report|compile_reviews|tools_run.
 Reads accepted revisions, historical evaluation inputs and source inventory;
 writes separate model inputs/labels, candidate queues and honest pending status.
 """
@@ -120,6 +120,15 @@ def prepare():
     report()
 
 
+def validate_pair(pair):
+    """Reject mismatched images/splits masquerading as a complete body/screen pair."""
+    if len(pair)!=2 or {r['frame'] for r in pair}!={'body','screen'}:
+        raise ValueError('invalid pair')
+    for key in ('pair_id','source_group','image','image_sha256','split','part'):
+        if pair[0][key]!=pair[1][key]:
+            raise ValueError('paired input identity mismatch: '+key)
+
+
 def verify():
     rows=read_jsonl(ROOT/'inputs.jsonl');labels=read_jsonl(ROOT/'supervision.jsonl');lab={r['question_id']:r for r in labels}
     if len(lab)!=len(labels) or len(rows)!=len(lab):raise ValueError('label identity mismatch')
@@ -131,25 +140,50 @@ def verify():
         if r['split']=='train' and r['pair_id'] in protected:raise ValueError('evaluation leaked into train')
         groups[r['pair_id']].append(r);sources[r['source_group']].add(r['split']);hashes[r['image_sha256']].add(r['split'])
     for pair in groups.values():
-        if len(pair)!=2 or {r['frame'] for r in pair}!={'body','screen'}:raise ValueError('invalid pair')
+        validate_pair(pair)
     if any(len(s)>1 for s in list(sources.values())+list(hashes.values())):raise ValueError('cross-split source')
     status=json.loads((ROOT/'status.json').read_text())
-    result=dict(status='passed_for_actual_partial_assets',pairs=len(groups),questions=len(rows),target_complete=status['accepted']==TARGET,missing=status['missing'],evidence_verified=False)
+    actual_counts={split:sum(pair[0]['split']==split for pair in groups.values()) for split in TARGET}
+    if actual_counts!=status['accepted']:raise ValueError('status counts disagree with actual pairs')
+    result=dict(status='passed_for_actual_partial_assets',pairs=len(groups),questions=len(rows),accepted=actual_counts,target_complete=actual_counts==TARGET,missing={s:TARGET[s]-actual_counts[s] for s in TARGET},evidence_verified=False)
+    observation_file=ROOT/'observations.jsonl'
+    observed=read_jsonl(observation_file) if observation_file.exists() else []
+    observations={r['question_id']:r for r in observed}
+    if len(observations)!=len(observed):raise ValueError('duplicate observation ID')
+    valid={r['question_id'] for r in rows if r['question_id'] in observations and all(observations[r['question_id']].get(k)==r.get(k) for k in ('question_version','image_sha256','question'))}
+    result['tool_coverage']=dict(valid_questions=len(valid),missing_questions=len(rows)-len(valid),obsolete_records=len(set(observations)-set(lab)),complete=len(valid)==len(rows))
     write_json(ROOT/'verification.json',result);print(json.dumps(result));return result
 
 
 def report():
     status=json.loads((ROOT/'status.json').read_text());packet=read_jsonl(ROOT/'blind_packet.jsonl')
     cards=[]
+    accepted_ids={r['pair_id'] for r in read_jsonl(ROOT/'inputs.jsonl')}
+    review_file=ROOT/'assistant_reviews.jsonl'
+    decisions={r['sample_id']:r for r in read_jsonl(review_file)} if review_file.exists() else {}
     labels={r['question_id']:r for r in read_jsonl(ROOT/'supervision.jsonl')}
-    for r in read_jsonl(ROOT/'inputs.jsonl'):
+    inputs=read_jsonl(ROOT/'inputs.jsonl');paired=defaultdict(list)
+    for row in inputs:paired[row['pair_id']].append(row)
+    obs_file=ROOT/'observations.jsonl'
+    observations={r['question_id']:r['observation'] for r in read_jsonl(obs_file)} if obs_file.exists() else {}
+    for r in inputs:
         if r['frame']!='body':continue
         path=(Path('data/mirrorqa_dedup_v1/images')/Path(r['image']).name).resolve()
-        cards.append('<article data-state="accepted"><h3>'+html.escape(r['pair_id'])+'</h3><p>'+html.escape(r['question'])+'</p><img loading="lazy" width="400" src="'+html.escape(str(path))+'"><p>已复用接收标签：'+labels[r['question_id']]['semantic_answer']+'</p></article>')
+        details=[]
+        for q in paired[r['pair_id']]:
+            label=labels[q['question_id']];observation=observations.get(q['question_id'],{})
+            view=observation.get('view_path') or observation.get('view',{}).get('image')
+            view_html='<img loading="lazy" width="400" src="'+html.escape(str(Path(view).resolve()))+'">' if view else ''
+            details.append('<details><summary>'+html.escape(q['frame']+': '+q['question'])+'</summary><p>标签：'+html.escape(label['semantic_answer'])+'；来源：'+html.escape(label.get('label_origin','historical_accepted'))+'</p><p>V3：'+html.escape(str(observation.get('status','未运行')))+'；执行：'+html.escape(str(observation.get('execution_mode','未运行')))+'；失败原因：'+html.escape(str(observation.get('failure_kind')))+'；evidence_verified=false</p>'+view_html+'</details>')
+        cards.append('<article data-state="accepted"><h3>'+html.escape(r['pair_id'])+' / '+html.escape(r['split'])+'</h3><img loading="lazy" width="400" src="'+html.escape(str(path))+'">'+''.join(details)+'</article>')
     for r in packet:
+        if r['sample_id'] in accepted_ids:continue
+        decision=decisions.get(r['sample_id'],{})
+        state='excluded' if decision.get('status')=='excluded' else 'reviewed' if decision.get('status')=='verified' else 'pending'
+        note=decision.get('reason','已视觉核验但尚未接收' if state=='reviewed' else '待预标注与审核；不是已接受标签')
         path=(Path('data/mirrorqa_dedup_v1/images')/r['image']).resolve()
-        cards.append('<article data-state="pending"><h3>'+html.escape(r['sample_id'])+'</h3><p>'+html.escape(r['question'])+'</p><img loading="lazy" width="400" src="'+html.escape(str(path))+'"><p>待预标注与审核；不是已接受标签</p></article>')
-    (ROOT/'review.html').write_text('<!doctype html><meta charset="utf-8"><title>千图扩充候选</title><h1>千图数据：已复用与待审核</h1><select id=filter><option value=all>全部</option><option value=accepted>已接收</option><option value=pending>待审核</option></select>'+''.join(cards)+'<script>document.querySelector("select").onchange=e=>document.querySelectorAll("article").forEach(a=>a.hidden=e.target.value!=="all"&&a.dataset.state!==e.target.value)</script>')
+        cards.append('<article data-state="'+state+'"><h3>'+html.escape(r['sample_id'])+'</h3><p>'+html.escape(r['question'])+'</p><img loading="lazy" width="400" src="'+html.escape(str(path))+'"><p>'+html.escape(note)+'</p></article>')
+    (ROOT/'review.html').write_text('<!doctype html><meta charset="utf-8"><title>千图扩充候选</title><h1>千图数据：已接收、逐题观察与待审核</h1><select id=filter><option value=all>全部</option><option value=accepted>已接收</option><option value=pending>待审核</option><option value=excluded>已排除</option><option value=reviewed>已核验未接收</option></select>'+''.join(cards)+'<script>document.querySelector("select").onchange=e=>document.querySelectorAll("article").forEach(a=>a.hidden=e.target.value!=="all"&&a.dataset.state!==e.target.value)</script>')
     write_json(ROOT/'resource_index.json',dict(root=str(ROOT.resolve()),status=status,files={p.name:sha256(p) for p in ROOT.iterdir() if p.is_file() and p.name!='resource_index.json'}))
     print(json.dumps(status,ensure_ascii=False))
 
@@ -161,11 +195,19 @@ def tools_run():
     import time
     protocol=read_protocol();replay=Replay(protocol);mapping=json.loads(Path('artifacts/visual_assistance_prep_v1/resource_map.json').read_text())
     rows=read_jsonl(ROOT/'inputs.jsonl');path=ROOT/'observations.jsonl'
-    if path.exists():raise FileExistsError('preserve observations; use a versioned new run for added inputs')
+    existing={r['question_id']:r for r in read_jsonl(path)} if path.exists() else {}
+    run=Path('artifacts/runs')/(datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')+'_'+socket.gethostname()+'_pipeline_1k_v3')
+    run.mkdir(parents=True,exist_ok=False)
+    if path.exists():(run/'previous_observations.jsonl').write_bytes(path.read_bytes())
+    write_json(run/'config.json',dict(inputs_sha256=sha256(ROOT/'inputs.jsonl'),backend=protocol['backend'],source_sha256=sha256(__file__),host=socket.gethostname(),previous_records=len(existing)))
     locator=None;records=[]
     for r in rows:
         original=(Path('data/mirrorqa_dedup_v1/images')/Path(r['image']).name).resolve()
         if sha256(original)!=r['image_sha256']:raise ValueError('input image changed')
+        previous=existing.get(r['question_id'])
+        if previous is not None:
+            if any(previous[k]!=r[k] for k in ('question_version','image_sha256','question')):raise ValueError('prior observation input changed')
+            records.append(previous);continue
         value=replay(str(original),r['question'])
         if value['failure_kind']=='cache_miss':
             if locator is None:locator=DenseLocator(mapping['grounding'],mapping['pose']['path'])
@@ -175,13 +217,14 @@ def tools_run():
             value=dict(execution_mode='actual',tool=raw,view=view,current_backend_seconds=time.perf_counter()-tick,cache_hits=0,failure_kind=raw.get('failure_kind'),status=raw['status'])
         records.append(dict(question_id=r['question_id'],question_version=r['question_version'],image_sha256=r['image_sha256'],question=r['question'],observation=value,evidence_verified=False))
         if len(records)%40==0:print('tools',len(records),len(rows),flush=True)
+    write_jsonl(run/'observations.jsonl',records)
     write_jsonl(path,records)
-    write_json(ROOT/'tool_verification.json',dict(status='complete_for_current_accepted_subset',questions=len(records),modes=dict(Counter(r['observation']['execution_mode'] for r in records)),statuses=dict(Counter(r['observation']['status'] for r in records)),backend=protocol['backend'],records_sha256=sha256(path),evidence_verified=False))
-    report()
+    write_json(ROOT/'tool_verification.json',dict(status='complete_for_current_accepted_subset',questions=len(records),inputs_sha256=sha256(ROOT/'inputs.jsonl'),modes=dict(Counter(r['observation']['execution_mode'] for r in records)),statuses=dict(Counter(r['observation']['status'] for r in records)),backend=protocol['backend'],records_sha256=sha256(path),run=str(run.resolve()),evidence_verified=False))
+    verify();report()
 
 
-def passed_review_groups(groups,checks,byid,known_errors=()):
-    """An error requires actual human resolution of the whole frozen group."""
+def passed_review_groups(groups,checks,byid,known_errors=(),allow_assistant_errors=False):
+    """Require whole-group resolution; assistant review needs scoped authorization."""
     passed=set()
     for g in groups:
         expanded=any(s in known_errors or checks.get(s,{}).get('significant_error',False) for s in g['members'])
@@ -190,7 +233,7 @@ def passed_review_groups(groups,checks,byid,known_errors=()):
         for sid in required:
             c=checks.get(sid,{})
             if not c.get('resolved') or c.get('reviewer_kind') not in ('assistant','human') or not c.get('reviewer_id'):good=False;break
-            if expanded and c.get('reviewer_kind')!='human':good=False;break
+            if expanded and c.get('reviewer_kind')!='human' and not allow_assistant_errors:good=False;break
             if c.get('decision_sha256')!=sha256_receipt(byid.get(sid,{})):good=False;break
         if good:passed.update(g['members'])
     return passed
@@ -211,7 +254,10 @@ def compile_reviews():
     groups=json.loads((ROOT/'spotcheck_plan.json').read_text())['groups']
     requirements=ROOT/'group_review_requirements.json'
     known_errors={sid for r in json.loads(requirements.read_text()) for sid in r['error_ids']} if requirements.exists() else set()
-    passed=passed_review_groups(groups,checks,byid,known_errors)
+    authorization=ROOT/'review_authorization.json'
+    auth=json.loads(authorization.read_text()) if authorization.exists() else {}
+    allow_assistant_errors=auth.get('version')=='pipeline_1k_assistant_error_group_review_v1' and auth.get('scope')=='pipeline_1k_v1 only' and 'assistant' in auth.get('expanded_group_reviewer_kinds',[]) and auth.get('human_review_fabrication_prohibited') is True
+    passed=passed_review_groups(groups,checks,byid,known_errors,allow_assistant_errors)
     original=read_jsonl(REV/'inputs.jsonl');oldlabs={r['question_id']:r for r in read_jsonl(REV/'supervision.jsonl')}
     protected={r['pair_id'] for r in read_jsonl(ROOT/'exposure.jsonl') if r['protected_evaluation']}
     reuse=set(eligible_reuse(original,oldlabs,protected))
@@ -249,7 +295,7 @@ def compile_reviews():
         geo.append(dict(pair_id=sid,geometry=d,human_review=None,accepted=True,evidence_verified=False));counts[dest,part,side]+=1
         allocations.append(dict(sample_id=sid,split=dest,part=part,identity=side,decision_sha256=sha256_receipt(d)))
     write_jsonl(ROOT/'inputs.jsonl',rows);write_jsonl(ROOT/'supervision.jsonl',labels);write_jsonl(ROOT/'review_geometry.jsonl',geo);write_jsonl(ROOT/'allocation.jsonl',allocations)
-    status=json.loads((ROOT/'status.json').read_text());status['accepted']={s:sum(v for (split,part,side),v in counts.items() if split==s) for s in TARGET};status['missing']={s:TARGET[s]-status['accepted'][s] for s in TARGET};status['status']='labels_complete_tools_pending' if not any(status['missing'].values()) else 'partially_accepted_reviews_pending';write_json(ROOT/'status.json',status);verify();report()
+    status=json.loads((ROOT/'status.json').read_text());status.pop('compute_running',None);status['accepted']={s:sum(v for (split,part,side),v in counts.items() if split==s) for s in TARGET};status['missing']={s:TARGET[s]-status['accepted'][s] for s in TARGET};status['accepted_new']=len(allocations);status['reviewed_candidate_sources']=len(byid);status['excluded_candidate_sources']=sum(r.get('status')=='excluded' for r in decisions);status['status']='labels_complete_tools_pending' if not any(status['missing'].values()) else 'partially_accepted_reviews_pending';write_json(ROOT/'status.json',status);verify();report()
 
 
 def sha256_receipt(value):

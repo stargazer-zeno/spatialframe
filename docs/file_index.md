@@ -165,7 +165,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 | [artifacts/query_repair_v2/](../artifacts/query_repair_v2/) | 本阶段助手审查、CPU比较、来源库存和验收记录 | first_pass人工编写的助手视觉记录先冻结；cpu由audit_query_repair_v2.py生成；sources由prepare_query_repair_sources.py生成并单存visual_triage；delivery绑定最终文件SHA | 当前紧凑产物，随Git；human_review=null |
 | artifacts/tool_views/query_review_v2/ | 40图助手实际查看的8张并排图 | render_query_review_v2.py重建，SHA见viewed_sheets.json；只画真实自动观察 | 生成/可重建，Git忽略 |
 | artifacts/runs/20261015T151255Z_pengxingchen-91_source_inventory/ | 4张真实下载公开候选原图 | 来源库存中的URL/远端SHA1/本地SHA256可重取；输入公开图片，输出缓存 | 生成/可下载，Git忽略，0接受 |
-| [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs、SFT准备源码副本及tool-main可再生视图不随push上传 | 当前 |
+| [.gitignore](../.gitignore) | 本机缓存与私有/大型产物排除 | Git自动使用；模型/runs、SFT准备源码副本、tool-main视图及pipeline_1k复核图片不随push上传；复核图片实际哈希由review_visual_resources绑定 | 当前 |
 | [scripts/audit_tool_opportunities.py](../scripts/audit_tool_opportunities.py) | 冻结训练记录的查询语义候选问题、工具机会与成本审计 | Conda运行 --out 新目录；640题输入／工具／教师／动作→哈希汇总、逐题记录、40图盲查材料；不推理或改旧标签 | 当前 |
 | [scripts/check_query_opportunity_audit.py](../scripts/check_query_opportunity_audit.py) | 独立教师整数计数与实际Chromium盲查页验证 | --out新JSON；冻结raw／gold／manifest与8765页面→计数、40图解码、叠图和合成导出检查；不产生人工审核 | 当前 |
 | [tests/test_query_opportunity_audit.py](../tests/test_query_opportunity_audit.py) | 审计覆盖、来源、raw一致性、四格统计及盲查信息隔离测试 | unittest；合成记录→拒绝错误与检查抽样确定性，不作科研证据 | 当前 |
@@ -787,7 +787,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 ## 千图数据扩充 pipeline_1k_v1
 
-- `src/mirrorframe/pipeline_1k.py`：active；CLI prepare/verify/report/tools_run/compile_reviews；最新接收与暴露记录→隔离输入/标签/候选/审核编译及真实观察。
+- `src/mirrorframe/pipeline_1k.py`：active；CLI prepare/verify/report/tools_run/compile_reviews；最新接收与暴露记录→隔离输入/标签/候选、授权下整组助手审核、增量V3与旧观察保存、配对身份及实际观察覆盖核验、逐题可折叠V3页；不训练。
 - `scripts/annotation/preannotate_pipeline_1k.py`：active；--packet/--out/--limit；无答案候选图→真实DINO/RTMW预测，当前NAS资源映射，不接受标签。
 - `scripts/annotation/propose_pipeline_1k.py`：active；--preannotation/--out/--limit；基础VLM与实际pose→机器语义候选原文、问题、几何及失败；不自动接收。
 - `scripts/annotation/render_pipeline_1k_proposals.py`：active；--run；真实候选与图像→叠图、原文审核页和索引，不记录虚构审核。
@@ -795,3 +795,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `docs/pipeline_1k_v1_report.md`：active；执行协议、真实状态与边界，输入清点/运行日志和实际审核。
 - `data/annotations/pipeline_1k_v1/`：generated；pipeline_1k生成的版本化数据、候选、真实审核记录和资源索引；状态含缺口，未达标不能训练。
 - `artifacts/pipeline_1k_v1/`：generated；预标注/机器候选启动与日志、测试、首批视觉图板及两次清点错误留档；preflight不是正式训练输入，完整run由launch定位NAS。
+
+- `scripts/annotation/review_pipeline_1k_sheets.py`：active；--run/--start/--count；原图及真实候选→坐标网格视觉核验图板与索引；不生成审核决定。
+- `artifacts/tool_views/pipeline_1k_v1/inspection/`：generated/NAS；上述脚本生成的实际查看证据，逐项审核记录绑定图片SHA；保留授权、原始候选及助手修订分离。
+
+- `artifacts/pipeline_1k_v1/`审核续接产物：review_authorization引用、group01—04逐项/修正叠图统计、review_revisions旧决定、semantic_full_reviewed_prefix压缩原文前缀、assistant_review_audit_0080哈希核验、training_only_reserve_audit待核查库存，以及tmux启动记录/冻结源码快照、测试和浏览器证据；generated，紧凑证据Git，后台活动日志与完整run仅NAS。库存不是接受结果。

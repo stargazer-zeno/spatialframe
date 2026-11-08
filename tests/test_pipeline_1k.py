@@ -4,7 +4,7 @@ Run unittest discovery; synthetic identities exercise historical split precedenc
 and pending-label rejection without image/model resources.
 """
 import unittest
-from mirrorframe.pipeline_1k import eligible_reuse, pair_id, split_role, passed_review_groups, sha256_receipt
+from mirrorframe.pipeline_1k import eligible_reuse, pair_id, split_role, passed_review_groups, sha256_receipt, validate_pair
 
 
 class ThousandImageTests(unittest.TestCase):
@@ -40,3 +40,15 @@ class ThousandImageTests(unittest.TestCase):
         self.assertEqual(passed_review_groups(groups,{},decisions),set())
 
         self.assertEqual(passed_review_groups(groups,{'a':check('a'),'b':check('b')},decisions,known_errors={'a'}),set())
+
+        self.assertEqual(passed_review_groups(groups,{'a':check('a'),'b':check('b')},decisions,known_errors={'a'},allow_assistant_errors=True),{'a','b'})
+
+        self.assertEqual(passed_review_groups(groups,{'a':check('a')},decisions,known_errors={'a'},allow_assistant_errors=True),set())
+
+    def test_pair_cannot_mix_images_or_splits(self):
+        body=dict(pair_id='p',source_group='s',image='a.jpg',image_sha256='a',split='train',part='upper',frame='body')
+        screen=dict(body,frame='screen')
+        validate_pair([body,screen])
+        for key,value in [('image','b.jpg'),('image_sha256','b'),('split','dev'),('source_group','other')]:
+            with self.subTest(key=key),self.assertRaises(ValueError):
+                validate_pair([body,dict(screen,**{key:value})])
