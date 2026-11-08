@@ -892,3 +892,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `artifacts/pipeline_1k_v1/remaining_source_screening/`新增`launch.json`、`preannotation_run.json`、`preannotation_status.json`、`path_adapter.json`、`predictions.jsonl.gz`、`preannotation_audit.json`：generated，16盲题真实DINO/RTMW输出、权重/参数/输入身份；run为20261108T182312Z_pengxingchen-91_pipeline_1k_remaining_preannotation。`pose_review_resources.json`绑定6张实际查看预览，`preliminary_visual_flags.jsonl`列疑点，尚非最终标签。
 - `artifacts/pipeline_1k_v1/recovered_source_preannotation/`：generated，9恢复来源的盲题、launch、相同真实预标注资产/压缩raw/审计、3张实际查看预览SHA及初步疑点、完整tests.log；run为20261108T182357Z_pengxingchen-91_pipeline_1k_recovered_preannotation。由preannotate_pipeline_1k_external.py读取v2/images生成，全部未接收，预览图片/完整run仅NAS。
+
+- `data/annotations/pipeline_1k_sources_v2/review_batch05/`：generated/助手审核，恢复9图的逐张决定、原问题及修订、几何/侧别、seed20260920抽检计划与全组签名回执、状态和哈希核验；6有效3排除，尚待新版来源隔离。输入为recovered_source_preannotation真实raw与原图，非模型训练输入。
+- `artifacts/pipeline_1k_v1/recovered_source_preannotation/review_tests.log`：generated，本次标签交付完整unittest结果；`pose_review/corrected_*.jpg`和局部图仅NAS保留，回执绑定实际查看叠图SHA。
+- `data/annotations/pipeline_1k_sources_v2/review_inventory.json`：generated，汇总batch01—05的75审核/66有效/9排除，标签库存不等于正式接收量；正式成员以pipeline_1k_v1清单为准。

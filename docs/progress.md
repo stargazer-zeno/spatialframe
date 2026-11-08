@@ -4,6 +4,14 @@
 
 
 
+## 2026-11-09 当前：恢复9图逐张复核完成，6有效标签／3排除
+
+- 实际查看9张原图、局部细节及3张修正叠图，完成review_batch05：6 verified（身体左3/右3）、3 excluded。四题修正了球下方/球顶部、拉弦/持弓、后方人物弓误归前方的问题，原英文问题及修订理由全部保留。遮挡或双肩中线附近无法可靠判左右的3图排除；没有移动框强制分类，也未补造缺失关节。
+- v2累计75张标签复核，66有效（左26/右40）、9排除。此为标签库存而非正式新增：恢复6图仍accepted=false/source_isolation_pending=true；同一张蕊场景和不丹射箭场景存在组件关联，不能全部作为独立来源入库。旧source_isolation_v1尚未纳入这6条决定，下一须版本化更新。
+- 正式train970/dev100/final200不变，inputs SHA=1c680e8d435fffe25e1316fee8873f6da7624346d44aa105b06408f82b138269，仍缺上肢左30；490题真实V3待补。新回执human_review=null/evidence_verified=false，错误组9项全部助手复核并签名，不冒充人工确认。
+- 本轮复用真实预标注，没有GPU/下载/训练进程。主机pengxingchen-91，源码基点cae68c9，分支research/visual-agent-rl-v1-20261024；无关dirty保留。原图/预测签名/几何和回执审计见review_batch05/integrity_audit.json，完整测试见recovered_source_preannotation/review_tests.log。
+- 下一完成v3剩16逐张标签审核→更新新旧来源关系并按冻结rank选组件代表→补冻合法新来源填上肢左缺额→适配外部多批次编译与真实V3→完整数据验收。千图数据任务尚未完成，未启动训练。
+
 ## 2026-11-09 当前：16新候选＋9恢复候选真实预标注完成，25待逐张标签核验
 
 - 复用已验收DINO/RTMW和外部路径适配入口，在一张实际空闲GPU上顺序运行v3的16盲题及v2恢复9盲题。25记录全部ok且各有真实pose，共117人物候选（71+46）；没有新训练。ok不是标签接收，accepted=0/evidence_verified=false，机器预测不作为独立证据。
