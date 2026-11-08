@@ -5,6 +5,17 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 千图v4正式入库续接
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/merge_pipeline_1k_topup.py|PYTHONPATH=src运行；复用旧merge_groups，v2/v3/v4下载/签名标签/来源及检索决定→版本化组件/cohort图，旧代表不替换|active|
+|scripts/annotation/compile_pipeline_1k_topup.py|PYTHONPATH=src运行；v3来源图和已签名多批标签→快照、按冻结rank填训练配额、正式清单/页面/核验；无新名额时只读退出|active|
+|tests/test_pipeline_topup_cohorts.py|unittest；组件和cohort合成案例→跨组件同集合不误删代表、保留旧cohort ID、冲突拒绝检查|active|
+|data/annotations/pipeline_1k_sources_v4/source_isolation_v3.json|合并入口生成；294源/116审核的身份绑定图、96有效代表、5备用及train-only cohort；旧版本保留|generated|
+|artifacts/pipeline_1k_v1/topup_compile_*|编译/独立复算/浏览器与全测试记录，绑定999/100/200实际状态；页面截图留NAS|generated|
+|artifacts/runs/20261108T194002Z_pengxingchen-91_pipeline_1k_topup_compile/|编译器源码、原正式文件tar快照及哈希；NAS保留，用于恢复及旧记录不变审计|generated/NAS|
+
 ## 固定路由回答RL v2
 
 |路径|用途、使用与输入输出|状态|

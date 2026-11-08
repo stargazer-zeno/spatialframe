@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-09 当前：v4来源合并与正式入库完成，训练999图
+
+- 合并v2/v3/v4共294下载源、116标签审核、101有效标签；版本化source_isolation_v3保留旧组件ID/63正式外部代表，区分组件与cohort。96个有效组件代表、5个相关备用；7个新cohort链接只约束train，不压成单图。旧来源图和审核记录未改。
+- 按冻结rank及配额正式新增17上肢左图/34题；当前train999/dev100/final200，共1299源图/2598题。训练上肢左249，其余三层各250，仍缺上肢左1。外部正式源80。保留human_review=null、evidence_verified=false及历史暴露，最终评价不宣称独立。
+- compile run=20261108T194002Z_pengxingchen-91_pipeline_1k_topup_compile；快照SHA=78d7903b438d06cfc1154c750608c3736d79b8f9a5ed715be5bbc5d36efde14b。独立复算旧输入/监督/几何/分配/暴露前缀均未改，旧observations完全相同；新增图片/来源哈希、模型字段白名单、组件唯一代表/cohort同集合核验通过。第二次编译无新增，未改写结果。
+- inputs SHA=3fcc9ca6b82766544725caf43f41f630bc3c3a0b5247d3c3961e07a98370cdd9；supervision SHA=548b73c6bb488be9c8cb6d7f88822242345e78479f222907b86b4e967e52a361；来源图SHA=dc1752e11a91475238c48a39aac82a94deb64abaffc9a520421c20757e219a27。V3当前2050题有效、548题待补，14旧记录保留；旧tool_verification不能作为本版完成凭证。
+- 页面实际加载80外部图、核验3403图片路径、筛选正常；临时127.0.0.1服务已关闭。页面包含1299正式、215排除、23历史reviewed卡，不代表全部外部未接收库存。旧status中candidate_sources等历史库存字段不能解释为最新总数。
+- 代码/报告核验见artifacts/pipeline_1k_v1/topup_compile_{audit,independent_audit,browser}.json及topup_compile_tests.log。完整unittest 377项通过（26.357秒）。本轮仅CPU编译与核验，无GPU计算/训练/等待器。主机pengxingchen-91，分支research/visual-agent-rl-v1-20261024，源基点7124d24d0df38e20b688e5852de8cdf70e61ac74；两份无关历史console日志dirty保留。
+- 下一阶段：从冻结未尝试44项按原顺序继续取样，真实预标注/助手核验及来源审查后补足1张上肢左；不能重复儿童系列或挪评价图凑数。之后独立路径适配入口补真实V3缺项，保留失败，最后全量验收/报告。不要运行旧compile_reviews覆盖正式外部资产，不重跑已完成25预标注。不启动SFT/RL。
+
 ## 2026-11-09 当前：恢复5图真实预标注和逐张标签核验完成
 
 - 对冻结恢复队列5图复用既有路径适配DINO/RTMW入口，实际在GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2运行；5/5 ok且各有真实姿态，共8人物候选。run=20261108T193003Z_pengxingchen-91_pipeline_1k_topup_recovered，主机pengxingchen-91 PID2932744/tmux已退出，GPU已释放，无训练/等待器。
