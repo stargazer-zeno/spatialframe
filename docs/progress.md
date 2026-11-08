@@ -4,6 +4,15 @@
 
 
 
+## 2026-11-09 当前：80新图首筛完成，20候选真实预标注完成
+
+- 本轮实际查看后40图的10张接触表并保存逐项回执，新增6待预标注、22有效性排除、12来源关联待审；连同前40，80成功图累计20预标注候选、41排除、19关联待审。关联不等于无效或重复，尚待与旧库及本批来源核查；全部accepted=false/human_review=null/evidence_verified=false。
+- 20题盲包仅含当前问题和原图身份，不含左右答案或审核几何；原图/查看表SHA及字段白名单审计在topup_screening_all_audit.json，旧前40审计保留。复用既有外部路径适配器，以v4真实图片运行冻结DINO/RTMW：20/20 ok且各有姿态，共68人物候选。机器成功不等于标签正确，尚未逐张签署标签。
+- run_id=20261108T190943Z_pengxingchen-91_pipeline_1k_topup_preannotation，主机pengxingchen-91；真实run、path_adapter、压缩raw及独立核验在artifacts/pipeline_1k_v1/topup_preannotation。packet SHA=e1441003cd620a9c5eb783679067fee5a31c47f57a45080252df97fc0285e364；raw SHA=fc7bded3244545280f11fc02d4ad187049aac35c432dd94f6bb305129420a1de。记录逐条与20原图核对，gzip回解一致，完整原run留NAS，冻结runner未修改。
+- 指定实际记录GPU及PID见run.json，任务与tmux已退出，GPU已释放，无训练或等待器。源基点0184544ba6f7c25d84c3880fe12a61698a7a161b，当前任务分支不变，无关dirty保留。完整unittest见topup_preannotation/tests.log。
+- 正式仍982/100/200，缺上肢左18；inputs SHA=524aa391ba8b3d1a8bdfa09555220ea7d131dba4e74893fb054e144a5de24d50未变，514题V3仍待补。本轮完成首筛/真实预标注阶段，千图任务未完成。
+- 下一逐张核验20图的主体/目标/真实关节/双肩及侧别，修订题目保留原文，错误组按授权全组助手复核；随后处理19来源关联及新旧近重复，按冻结rank选代表。合格库存不足再处理冻结余44项，不重跑91旧尝试。版本化编译补18左→真实V3→最终数据验收，不启动SFT/RL。
+
 ## 2026-11-09 当前：补缺新队列135冻结，80图获取完成，前40首筛完成
 
 - 新独立acquire_pipeline_1k_topup.py按固定六主题（violin player/cello player/bass guitarist/acoustic guitarist/recurve archery/baseball catcher）、每主题25、许可/署名/尺寸过滤，排除旧227全部来源ID，再seed20260920排序。135新候选冻结rank228—362，不依据答案或模型表现排序。目录pipeline_1k_sources_v4；不是80已标注或已接收图。
