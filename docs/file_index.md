@@ -883,3 +883,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_pipeline_external_compile.py`：active，验证冻结rank/配额/续接及图像、几何、来源错误拒绝；unittest发现执行，无模型计算。
 - `data/annotations/pipeline_1k_v1/external_resources.jsonl`：generated/active，51新接收图的真实路径与SHA、来源页和元数据SHA、标签签名、组件/cohort；由外部编译器生成，模型输入另在inputs.jsonl，不读取审核几何。
 - `artifacts/pipeline_1k_v1/external_compile_*`：generated，首次编译结果、NAS旧正式快照索引/实际源码哈希、独立归档复算、371完整测试及浏览器核验。run为`artifacts/runs/20261108T180918Z_pengxingchen-91_pipeline_1k_external_compile/`，完整快照及实际源码NAS保留，页面截图仅NAS。报告只验收实际970/100/200部分资产，工具待补490题。
+
+- `scripts/annotation/acquire_pipeline_1k_remaining.py`：active，按原冻结顺序仅获取旧下载清单未尝试项；`PYTHONPATH=src python scripts/annotation/acquire_pipeline_1k_remaining.py --out 新目录`，复用thumbnail get，输入冻结候选/旧成功与失败，输出独立队列/原始元数据/真实图像/失败/终态，不重试旧项、不标接收。
+- `tests/test_pipeline_remaining_sources.py`：active，验证成功和失败均不重试、冻结顺序不改变，无网络测试，unittest发现执行。
+- `data/annotations/pipeline_1k_sources_v3/`：generated，新58冻结候选、config/runner_source快照、逐文件API metadata、downloads及summary；54成功/4尺寸失败。完整images仅NAS，紧凑记录Git；由remaining入口生成，accepted=0，尚非训练清单。
+- `artifacts/pipeline_1k_v1/remaining_sources_*`：generated，tmux/主机/run身份、独立解码/哈希/许可来源/旧队列隔离审计及完整测试；console日志仅运行记录，未替代summary。原227队列已耗尽。
+- `artifacts/pipeline_1k_v1/remaining_source_screening/`：generated/助手首筛，54成功图packet、7接触表哈希resources、逐项visual_screening理由、16无标签blind_preannotation_packet和summary；图片NAS，预标注尚未运行，21来源关系待核验。

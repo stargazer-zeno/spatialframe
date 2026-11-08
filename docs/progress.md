@@ -4,6 +4,15 @@
 
 
 
+## 2026-11-09 当前：冻结剩余58项已获取与首筛，16新图待真实预标注
+
+- 原227队列中未尝试58项按冻结rank170—227执行，新目录pipeline_1k_sources_v3，复用旧下载器的受限域名/大小/超时实现，不重试前169项；54成功、4失败（实际尺寸与API缩略图尺寸不符），完整失败和文件保留。旧v2下载清单SHA未变，原队列现227全尝试，214成功/13失败，不能再称还有58未用。
+- 54实际原图逐张核对SHA、解码尺寸、原始revision SHA1、保存的许可/作者和元数据哈希，无跨v2字节重复。7张接触表实际查看完成首筛：16ready_for_machine_preannotation、17excluded_validity、21pending_source_relation。16盲题不含答案/侧别标签；这是预标注队列，不是16有效标签。关联项不因标题相似直接判重复，后续须来源复核。
+- 首筛/盲题/查看图片SHA在artifacts/pipeline_1k_v1/remaining_source_screening；许可与来源原始记录在v3/frozen_candidates及逐项API metadata。排除包括器材、远景手部不足、多个动作曝光图版、肩部截断/归属不清等，实际逐项理由保留。没有用工具成功或答题成绩选样本，evidence_verified=false/human_review=null。
+- 获取run_id=20261108T181422Z_pengxingchen-91_pipeline_1k_remaining_sources，tmux pipeline-1k-remaining-sources、主机pengxingchen-91 PID2923562已正常退出，最后COMPLETE58，无GPU/训练/等待器。源码基点920de78，下载源码快照在v3/runner_source.py，完整测试见remaining_sources_tests.log，独立审计remaining_sources_audit.json。
+- 正式仍970/100/200，上肢左缺30，490题V3待补，inputs SHA仍1c680e8d435fffe25e1316fee8873f6da7624346d44aa105b06408f82b138269。16新候选和此前恢复9图均未真实预标注/最终标签接收，不能当补齐缺额。原来源队列已耗尽，后续若合格左侧不足，按已有授权另冻合法新来源队列，不挪评价图或改侧别凑数。
+- 下一先对v3的16盲题在实际空闲单GPU真实预标注，再逐张复核并处理来源关系；同时完成v2恢复9图/6组件的有效性及标签任务。随后补新来源缺额、扩展外部编译器支持v3（当前仅v2，不直接改旧资源清单）、新路径V3和最终验收。本轮数据获取/首筛阶段结束，千图任务继续。
+
 ## 2026-11-09 当前：外部51图正式入库，训练970，剩30上肢左侧
 
 - 新增独立compile_pipeline_1k_external.py，复核来源隔离、组审核回执签名、实际原图/查看图哈希、尺寸、双肩几何及左右标签，按冻结rank填训练配额。60有效标签去掉2同源备用后58代表，本轮入库左23/右28共51图；剩7右侧为配额外备用。原图保留新目录，不复制进旧图库。
