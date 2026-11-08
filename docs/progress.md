@@ -4,7 +4,15 @@
 
 
 
-## 2026-11-09 当前：合法新来源队列已冻结，标准图片获取运行中
+## 2026-11-09 当前：首批40张筛查与22张真实预标注完成，下载仍在运行
+
+- 在冻结Commons队列成功下载的前40图上实际查看5张接触表：22张进入机器预标注，13张因头像/器材/绘画/模糊/过小或目标不明确排除，5张与首批击剑场景疑似相关先隔离。逐项理由、图片SHA及输入见source_screening_01；这仅为有效性筛查，不是左右/几何标签验收。accepted=0，保留助手来源human_review=null/evidence_verified=false。
+- 新增路径适配入口preannotate_pipeline_1k_external.py，不修改旧冻结runner。输入为独立新图目录及22题盲包，启动前逐图SHA核验；只改运行时图片根路径，未用旧答案、文件名语义或配对标签。实际DINO/RTMW于GPU UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2运行，22/22记录ok且均有pose，103人物候选。未运行SFT/RL。
+- run=artifacts/runs/20261108T171802Z_pengxingchen-91_pipeline_1k_external_preannotation01，pengxingchen-91 PID2916121已退出、显存释放；原始预测SHA404ac5fb088d93910aa9eee01625b4f0c323497aa32907bee41a9ce982a44304。逐条输入身份和gzip解压原文一致核验通过；原始run仅NAS，压缩raw/配置/适配器身份在source_screening_01。369完整测试通过（21.818秒）。
+- 原Commons下载tmux pipeline-1k-source-thumbnails仍在pengxingchen-91 PID2915474运行，最近实际检查120成功；该数字是观察快照，终态以data/annotations/pipeline_1k_sources_v2/summary.json为准。不能因本轮预标注完成而重启下载。未生成全部资产交付，正式训练仍919图，缺上肢左53/右28。
+- 下一：确认下载真实终态并核验全部文件/许可→继续剩余图有效性和来源关联筛查→对已完成22图选择实际人物pose、逐张核验框/侧别/双肩几何、形成配对题→复用预标注处理其余候选→跨旧/新库近重复检查、编译补位与正式V3。不能用22个ok当作22个已接受新标签。
+
+## 2026-11-09 获取节点：合法新来源队列已冻结，标准图片获取运行中
 
 - NAS资源清点未发现新增可直接复用的人体关键点图库；按授权从Commons获取新来源。十个固定动作主题返回227个通过逐图许可/作者/格式/尺寸筛选的候选，pageID去重后seed20260920冻结顺序，元数据及原始API响应见data/annotations/pipeline_1k_sources_v1。尚未标注，accepted=0；不得计为训练图。
 - 原分辨率下载实际5成功/12次429后，核对本机PID2915148命令并停止，旧原图、失败与原协议完整保留。服务器建议标准缩略图；依据官方Common_thumbnail_sizes采用960像素未标记源图，独立v2目录，不冒充原分辨率、不覆盖旧失败。

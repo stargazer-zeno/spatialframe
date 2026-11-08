@@ -851,3 +851,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_sources_v1/`：generated，冻结227候选及逐图作者/许可/API原文，原图下载失败和成功记录；images仅NAS，未接收标注。
 - `data/annotations/pipeline_1k_sources_v2/`：generated，960px获取配置、逐图版本/下载/失败与图片；图片仅NAS，获取结束后提交紧凑元数据，运行中不当交付完成。
 - `artifacts/pipeline_1k_v1/source_acquisition_launch.json`、`source_thumbnails_launch.json`、`source_acquisition_status.json`、`source_acquisition_tests.log`、`source_thumbnails_tests.log`、`source_thumbnail_smoke.json`：generated，真实进程/协议、检查时数量、完整测试与首12图实际助手观察（未验收）；运行console和首图网格仅NAS。
+
+- `scripts/annotation/preannotate_pipeline_1k_external.py`：active，读独立图片目录与盲包，逐图验SHA后复用冻结DINO/RTMW入口；输出真实预测与路径适配来源，不修改旧runner。
+- `artifacts/pipeline_1k_v1/source_screening_01/`：generated/助手审核记录，前40下载图、5张网格哈希、有效性筛查、22题盲包、真实预标注压缩raw/配置/身份核验/完整测试；页图仅NAS，accepted=0。
+- `artifacts/pipeline_1k_v1/external_preannotation01_launch.json`：generated，22张真实预标注的tmux/主机/命令/run身份，原始完整run仅NAS。
