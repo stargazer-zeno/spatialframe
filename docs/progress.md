@@ -4,6 +4,15 @@
 
 
 
+## 2026-11-09 当前：16新候选＋9恢复候选真实预标注完成，25待逐张标签核验
+
+- 复用已验收DINO/RTMW和外部路径适配入口，在一张实际空闲GPU上顺序运行v3的16盲题及v2恢复9盲题。25记录全部ok且各有真实pose，共117人物候选（71+46）；没有新训练。ok不是标签接收，accepted=0/evidence_verified=false，机器预测不作为独立证据。
+- run分别为20261108T182312Z_pengxingchen-91_pipeline_1k_remaining_preannotation和20261108T182357Z_pengxingchen-91_pipeline_1k_recovered_preannotation；主机pengxingchen-91，PID2924575/2924820均已退出，指定实际使用GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2已释放。输入/模型/包/阈值/原runner及路径适配SHA均在run和紧凑preannotation_run/path_adapter记录。
+- 逐条核对packet与真实raw的ID/原图SHA/记录数及非gold标记，压缩raw回解一致。16批raw SHA=60bc2732ed4edf8c64de03339a39905b703cd9278871d748c5efd03ee5c5e66f；9批raw SHA=7030e8860f84e85cad72e51cf1865e6a705a1258997eda85acc03f4101f247f0。压缩结果、核验及实际查看9张原图/姿态接触表SHA见remaining_source_screening和recovered_source_preannotation。
+- 预览发现须优先核查的语义/几何问题，已保存preliminary_visual_flags而非假装审核完成：沙滩吉他图握琴颈动作可能不存在；米色射箭人物高举物未必是弓；球架旁张蕊图underneath限定可能不成立；投手手套遮挡、多人选人及肩部缺失等。后续依据原图细节修订题目时保留原题，无法解决则排除；不得把模型手腕点充当可见手框。
+- v3原54首筛状态仍16待标签/17排除/21来源待核查；v2恢复9也仍待标签，涉及6组件，不能全部作为独立新增来源。正式970/100/200，缺上肢左30，490题正式V3待补。先完成这25逐张标签，再来源核验和编译，不重复计算已完成预标注。
+- 本轮源码基点cd055aa，分支research/visual-agent-rl-v1-20261024，无关dirty保留；完整测试见recovered_source_preannotation/tests.log。下一逐张核验25图的主体/目标/双肩与身体侧别，扩查错误组并签回执→新旧来源关系→按左侧缺口补另冻合法来源（原227队列已耗尽）→适配多外部批次编译及V3，最后全量验收。千图目标未完成。
+
 ## 2026-11-09 当前：冻结剩余58项已获取与首筛，16新图待真实预标注
 
 - 原227队列中未尝试58项按冻结rank170—227执行，新目录pipeline_1k_sources_v3，复用旧下载器的受限域名/大小/超时实现，不重试前169项；54成功、4失败（实际尺寸与API缩略图尺寸不符），完整失败和文件保留。旧v2下载清单SHA未变，原队列现227全尝试，214成功/13失败，不能再称还有58未用。

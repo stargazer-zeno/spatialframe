@@ -889,3 +889,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_sources_v3/`：generated，新58冻结候选、config/runner_source快照、逐文件API metadata、downloads及summary；54成功/4尺寸失败。完整images仅NAS，紧凑记录Git；由remaining入口生成，accepted=0，尚非训练清单。
 - `artifacts/pipeline_1k_v1/remaining_sources_*`：generated，tmux/主机/run身份、独立解码/哈希/许可来源/旧队列隔离审计及完整测试；console日志仅运行记录，未替代summary。原227队列已耗尽。
 - `artifacts/pipeline_1k_v1/remaining_source_screening/`：generated/助手首筛，54成功图packet、7接触表哈希resources、逐项visual_screening理由、16无标签blind_preannotation_packet和summary；图片NAS，预标注尚未运行，21来源关系待核验。
+
+- `artifacts/pipeline_1k_v1/remaining_source_screening/`新增`launch.json`、`preannotation_run.json`、`preannotation_status.json`、`path_adapter.json`、`predictions.jsonl.gz`、`preannotation_audit.json`：generated，16盲题真实DINO/RTMW输出、权重/参数/输入身份；run为20261108T182312Z_pengxingchen-91_pipeline_1k_remaining_preannotation。`pose_review_resources.json`绑定6张实际查看预览，`preliminary_visual_flags.jsonl`列疑点，尚非最终标签。
+- `artifacts/pipeline_1k_v1/recovered_source_preannotation/`：generated，9恢复来源的盲题、launch、相同真实预标注资产/压缩raw/审计、3张实际查看预览SHA及初步疑点、完整tests.log；run为20261108T182357Z_pengxingchen-91_pipeline_1k_recovered_preannotation。由preannotate_pipeline_1k_external.py读取v2/images生成，全部未接收，预览图片/完整run仅NAS。
