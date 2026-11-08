@@ -9,7 +9,7 @@
 - 原72题现场终评完整完成，1512回答、30真实请求/81组件、23可用/7不可用、零缓存。Init R63题/27对；RL三种子62/27、63/27、64/28（均值63/27.33）；SFT65/29、62/26、66/30（均值64.33/28.33）。RL平均未超过SFT，positive_seeds=0、observed_gain=false，不能把dev三种子增益包装为终评增益。完整报告见answer_bandit_v2_recovery_report.md。
 - 新版交付审计按真实路径解决本地/NAS别名索引错误，55936前向/637种输入、所有保存权重及完整成绩通过，287.160秒；原阶段354测试通过，页面72卡/59图/4筛选通过。原冻结逻辑与失败日志不改，完整NAS归档517文件逐一SHA核对。
 - 原GPU累计60650.290517秒（16.8473 GPU小时），补评/终评worker均结束，CPU审计退出。原本地run与NAS归档映射见artifacts/answer_bandit_v2_recovery/nas_archive.json，紧凑raw/结果/源码身份Git。
-- 用户已授权未达预期时尝试替代方法。现冻结[answer_refinement_v1](answer_refinement_v1_protocol.md)：以已验收SFT三个checkpoint为W起点，同起点追加一轮RL或SFT，各408题/102步、固定LR1e-5/KL0.02，无搜索；新种子20261124/25/26。354旧测试+3新增测试共357通过。准备及冻结已完成，已于2026-11-08 UTC01:47:55在tmux启动真实warm-start smoke；controller 2784113，run `/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1`，源码51e793d。后续六训练和2160回答现场复评由同controller自动推进，尚无新方法成绩。
+- 用户已授权未达预期时尝试替代方法。现冻结[answer_refinement_v1](answer_refinement_v1_protocol.md)：以已验收SFT三个checkpoint为W起点，同起点追加一轮RL或SFT，各408题/102步、固定LR1e-5/KL0.02，无搜索；新种子20261124/25/26。354旧测试+3新增测试共357通过。准备及冻结已完成，已于2026-11-08 UTC01:47:55在tmux启动真实warm-start smoke；controller 2784113，run `/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T014755Z_pengxingchen-91_answer_refinement_v1`，源码51e793d。真实smoke和独立重载均已通过：RL/SFT L1变化6.7405/7.5354，RL1个奖励方差题组，两组重载误差0；正式六训练正由同controller推进，其后2160回答现场复评。尚无新方法成绩。
 - 继续累计原24 GPU小时预算。72题已被查看，后续评价明确为适应性重复开发，不能再称未见测试；不降低成功规则、不挑最佳种子。下一：真实warm-start smoke/reload→六训练/开发报告→冻结→统一真实D/R/RO→审计、报告、判断是否达到预期。
 
 
