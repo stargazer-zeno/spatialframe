@@ -1,0 +1,230 @@
+{
+  "reason": "Review actual target geometry without forcing a screen side",
+  "history": [
+    {
+      "index": 931,
+      "previous_decision": {
+        "sample_id": "mq_873fa63d232e43c436a6",
+        "image_sha256": "873fa63d232e43c436a6a15bf16110e387595ad7b34403e6c3dddc8e0022ba81",
+        "reviewer_kind": "assistant",
+        "reviewer_id": "codex",
+        "reviewed_at": "2026-11-08T15:26:48.858154+00:00",
+        "review_image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_views/pipeline_1k_v1/inspection/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full_0927_0932.jpg",
+        "review_image_sha256": "e71a1187919ad0b9a7bdc7c18b19d37c0bcc0141b33627d6f658aa7e8ac9dc4e",
+        "proposal_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full",
+        "proposal_record_sha256": "083ccd09be231ece1b1ec4fca5a0b8c2f5e6f61ffdf12ecca3be82562c18faee",
+        "human_review": null,
+        "accepted": false,
+        "evidence_verified": false,
+        "status": "verified",
+        "visual_observation": "攀岩女子右脚屈膝位置较高、左腿向下；原框膝部，改真实高脚并纠正左右。",
+        "body_identity": "right",
+        "owner_box": [
+          38,
+          50,
+          126,
+          217
+        ],
+        "target_box": [
+          92,
+          168,
+          111,
+          191
+        ],
+        "keypoints": {
+          "left_shoulder": [
+            107.44032049179077,
+            88.34757121652365
+          ],
+          "right_shoulder": [
+            119.14906775206327,
+            106.11256705969572
+          ],
+          "left_elbow": [
+            98.96157247573137,
+            73.0050748065114
+          ],
+          "right_elbow": [
+            113.49656907469034,
+            127.91506195813417
+          ],
+          "left_wrist": [
+            90.07907455414534,
+            56.047578774392605
+          ],
+          "right_wrist": null,
+          "left_hip": [
+            95.73157323151827,
+            130.74131129682064
+          ],
+          "right_hip": [
+            105.42157096415758,
+            136.7975598797202
+          ],
+          "left_knee": [
+            71.50657889991999,
+            159.0038046836853
+          ],
+          "right_knee": [
+            95.73157323151827,
+            150.92880657315254
+          ],
+          "left_ankle": [
+            60.60533145070076,
+            196.55254589766264
+          ],
+          "right_ankle": [
+            99.76907228678465,
+            172.731301471591
+          ]
+        },
+        "geometry_origin": "assistant_visual_correction_with_actual_pose",
+        "pair_questions": {
+          "body": "攀岩女子的屈膝且位置较高的脚属于其自身的左侧还是右侧？",
+          "screen": "攀岩女子的屈膝且位置较高的脚中心位于该人物双髋中点的画面左侧还是画面右侧？"
+        },
+        "additional_review_images": [
+          {
+            "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group47_detail_a.jpg",
+            "sha256": "8e53c641e85a5688d82900c810639bed8ecc2b7fd5c207b8d454dc72f3c0edf6"
+          },
+          {
+            "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group47_detail_b.jpg",
+            "sha256": "0e563ed2538afa098bb6fa7cab10e4e8a93ff241155dc0292f31672bb88adbaa"
+          },
+          {
+            "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group47_details_extra.jpg",
+            "sha256": "fe0c0e603e3d6594863a11c4e322249cbe6836c93df9a15548d1918fa4f880b3"
+          }
+        ]
+      },
+      "previous_check": {
+        "sample_id": "mq_873fa63d232e43c436a6",
+        "reviewer_kind": "assistant",
+        "reviewer_id": "codex",
+        "significant_error": true,
+        "resolved": true,
+        "resolution": "verified",
+        "decision_sha256": "330c9192b6acf0bd15e1e874cace172ce4fec5b0d89baf59d87670fdf756f155",
+        "human_review": null,
+        "evidence_verified": false
+      }
+    },
+    {
+      "index": 932,
+      "previous_decision": {
+        "sample_id": "mq_349369bc6c723c0dfbe4",
+        "image_sha256": "349369bc6c723c0dfbe4c0f6719ecd13416ba41e673c9547d6c3a4d61dd3869d",
+        "reviewer_kind": "assistant",
+        "reviewer_id": "codex",
+        "reviewed_at": "2026-11-08T15:26:48.868543+00:00",
+        "review_image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_views/pipeline_1k_v1/inspection/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full_0927_0932.jpg",
+        "review_image_sha256": "e71a1187919ad0b9a7bdc7c18b19d37c0bcc0141b33627d6f658aa7e8ac9dc4e",
+        "proposal_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full",
+        "proposal_record_sha256": "e6ad94c2e2f85e0bcfb19f240c682feb4613e9c9a588661e9cc1daf6b80520cc",
+        "human_review": null,
+        "accepted": false,
+        "evidence_verified": false,
+        "status": "verified",
+        "visual_observation": "最左红衣跑者右腿屈膝向前迈出、左腿向下；原框混含双腿下段，按完整前腿修正。",
+        "body_identity": "right",
+        "owner_box": [
+          10,
+          44,
+          78,
+          188
+        ],
+        "target_box": [
+          42,
+          104,
+          66,
+          160
+        ],
+        "keypoints": {
+          "left_shoulder": [
+            67.63665379583836,
+            67.19390910863876
+          ],
+          "right_shoulder": [
+            46.09776543080807,
+            68.93091623485088
+          ],
+          "left_elbow": [
+            71.45806947350502,
+            80.04776184260845
+          ],
+          "right_elbow": [
+            33.24391269683838,
+            78.31075471639633
+          ],
+          "left_wrist": [
+            73.54247802495956,
+            90.12240317463875
+          ],
+          "right_wrist": [
+            19.34785568714142,
+            86.30098749697208
+          ],
+          "left_hip": [
+            58.951618164777756,
+            108.88208013772964
+          ],
+          "right_hip": [
+            48.87697683274746,
+            107.49247443675995
+          ],
+          "left_knee": [
+            54.78280106186867,
+            141.19041268527508
+          ],
+          "right_knee": [
+            55.13020248711109,
+            127.64175710082054
+          ],
+          "left_ankle": [
+            51.65618823468685,
+            168.982526704669
+          ],
+          "right_ankle": [
+            46.44516685605049,
+            150.2228497415781
+          ]
+        },
+        "geometry_origin": "assistant_visual_correction_with_actual_pose",
+        "pair_questions": {
+          "body": "最左侧穿红色运动服的运动员的向前迈出的腿属于其自身的左侧还是右侧？",
+          "screen": "最左侧穿红色运动服的运动员的向前迈出的腿中心位于该人物双髋中点的画面左侧还是画面右侧？"
+        },
+        "additional_review_images": [
+          {
+            "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group47_detail_a.jpg",
+            "sha256": "8e53c641e85a5688d82900c810639bed8ecc2b7fd5c207b8d454dc72f3c0edf6"
+          },
+          {
+            "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group47_detail_b.jpg",
+            "sha256": "0e563ed2538afa098bb6fa7cab10e4e8a93ff241155dc0292f31672bb88adbaa"
+          },
+          {
+            "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group47_details_extra.jpg",
+            "sha256": "fe0c0e603e3d6594863a11c4e322249cbe6836c93df9a15548d1918fa4f880b3"
+          }
+        ]
+      },
+      "previous_check": {
+        "sample_id": "mq_349369bc6c723c0dfbe4",
+        "reviewer_kind": "assistant",
+        "reviewer_id": "codex",
+        "significant_error": true,
+        "resolved": true,
+        "resolution": "verified",
+        "decision_sha256": "e8bb34c59b3063a2427300a64a68f9eab76f856e6157cc14e47006b934eb24f0",
+        "human_review": null,
+        "evidence_verified": false
+      }
+    }
+  ],
+  "preserved_overlay": {
+    "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_views/pipeline_1k_v1/inspection/reviewed_decisions_0927_0932_pre_geometry.jpg",
+    "sha256": "78b4d5cf52fc67c844f4683f0f369d4bdaa86a8785dae3736d015c89b924c5a3"
+  }
+}
