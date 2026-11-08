@@ -4,16 +4,16 @@
 
 
 
-## 2026-11-08 当前：持续目标活动中，前200张复核完成
+## 2026-11-08 当前：持续目标活动中，前240张复核完成
 
-- 用户目标为持续完成1000训练/100开发/200最终评价图的数据与真实V3交付；目标仍active，没有将进度节点当作完成。上轮有实际数据进展，本轮继续161—200，不需要重新批准错误组助手逐图复核。human_review=null、evidence_verified=false保留。
-- 累计200张实际审核，150有效、50排除；本轮新增26有效、14排除，修正叠图全部查看。第182张真实手框近肩中线，几何检查后撤回，旧记录保留group10_screen_failure。误选成人已改回原问题孩子，恢复实际pose和原始预测SHA。
-- 正式train294/dev50/final99，共443源图/886题，缺706/50/101。新150图均上肢；固定先补dev/final，右侧超出评价配额后首次新增1训练图。另修复accepted_train_strata未随新增训练更新的问题：按实际body标签重算，verify严格核对；新增针对屏幕题和dev误计数的回归测试。
-- 全1165候选机器预标注早已完成；本轮不重跑。剩余965张从冻结队列第201张继续。当前834题真实V3均完成；第9—10组新增52题在本主机tmux pipeline-1k-tools-group10补跑CPU冻结V3，launch绑定886题与源码快照。运行中不改inputs/supervision或compile_reviews，可以追加后续审核；完成后自动verify/report并退出。无本任务GPU/训练/等待器。
-- 审核回执、原提案/实际图SHA及有效几何审计通过，证据assistant_review_audit_0200、review_visual_resources_0200、distribution_0200；页面data/annotations/pipeline_1k_v1/review.html。测试和浏览器结果见assistant_review_0200_tests.log、assistant_review_browser_0200.json。全量语义原文压缩在semantic_full/manifest.json。
-- 上肢库存理论上界148+527−50=625，距650至少缺25张，未假设剩余全部能通过。进一步核对217训练备用图：70几何verified不等于完整配对可用；全部217中没有旧valid_pending_pair，64有missing_anchors/ambiguous_screen、153无supervision；详见training_reserve_pair_audit_0200。不能直接接收旧拒收图。另600张库存在原test划分，不挪作训练，详见additional_inventory_audit_0200；本核查未打开其图片/答案。新合法来源补缺授权保留。
-- 工作区/分支不变，host pengxingchen-91，本轮基点86f47b4及run实际源码快照；其他任务dirty保留。当前CPU工具仍活动，不是跨服务器接管完成状态。
-- 下一：从201继续冻结队列审核→当前工具退出后编译新增完整组→按真实缺口补合法新来源（旧备用只有实际解决问题才能用）→完整V3、数量/隔离/几何/逐题页验收、提交推送。**1000/100/200仍未完成，持续目标不关闭。**
+- 持续完成1000训练/100开发/200最终评价图；本节点不是全量交付。已授权Codex逐张复核错误组，始终human_review=null、evidence_verified=false，不需再次请求人工批准。
+- 累计240张实际审核，181有效、59排除。本轮第201—240张31有效、9排除；查看原图、局部放大和全部修正叠图，修正身体左右、物体框代替手框、角色与目标偷换。水下不可见、错配问题、几何中线歧义不接收。
+- 正式train324/dev50/final100，共474源图/948题，缺676/50/100。训练分层upper左87/右92、lower左67/右78；开发与最终评价目前仅上肢，各侧25/50。数据仍不完整，不启动训练。
+- 全1165候选机器预标注已完成，剩余925张从冻结队列第241张继续。tools_group10已正常结束：886题真实记录634ok/252unavailable，失败完整保留。新增62题在本主机tmux `pipeline-1k-tools-group12`运行CPU冻结V3；launch绑定948题及源码快照。运行中不得compile_reviews或修改inputs/supervision，可以追加后续审核回执。结束自动verify/report并退出；无本任务GPU/训练/等待器。
+- 审核回执、原提案/实际图SHA及有效几何审计通过：assistant_review_audit_0240、review_visual_resources_0240、distribution_0240。页面data/annotations/pipeline_1k_v1/review.html；完整363项测试通过（42.501秒）；浏览器1458卡、948题详情、1958张唯一图片全部解码，5种筛选通过，临时localhost服务关闭；证据assistant_review_0240_tests.log、assistant_review_browser_0240.json。
+- 上肢库存理论上界148+527−59=616，距650至少缺34图，未假定剩余全部合格。历史217备用图无可直接复用valid_pending_pair、600原test不挪训练；见0200库存审计。合法新来源补缺已授权，尚未取得补缺资产。
+- 主机pengxingchen-91，共享NAS CIFS；分支research/visual-agent-rl-v1-20261024，当前代码基点3003fa9及run源码快照。无关dirty保留；本机工具活动中，不是跨服务器接管完成状态。
+- 下一：从241继续审核→工具退出后编译新增完整组→按真实缺口补合法来源→完整V3、数量/隔离/几何/逐题页面验收与提交推送。**1000/100/200未完成，持续目标保持活动。**
 
 ## 2026-11-08 千图扩充进行中：预标注完成，标签未接收
 
