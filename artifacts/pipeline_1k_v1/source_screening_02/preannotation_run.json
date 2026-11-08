@@ -1,0 +1,47 @@
+{
+  "host": "pengxingchen-91",
+  "pid": 2917691,
+  "created_utc": "2026-11-08T17:33:34Z",
+  "source_commit": "fb1940f829dcde2f1ae92603a1ae9865a394d2b7",
+  "script_sha256": "8d5b6eda1dbe7a24767e6f539c0955ae62bdff734ad1995481dc65fc436797e2",
+  "packet": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/source_screening_02/blind_preannotation_packet.jsonl",
+  "packet_sha256": "8f4c1d6cb0e3a6a5921937dcc32ec033046bee7f34b8a04a2b3f47183fb97a86",
+  "rows": 14,
+  "gpu": {
+    "index": "0",
+    "uuid": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+    "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 1, 0\n"
+  },
+  "packages": {
+    "rtmlib": "0.0.16",
+    "onnxruntime": "1.23.2",
+    "opencv-python": "4.12.0.88",
+    "opencv-contrib-python": "4.12.0.88",
+    "opencv-python-headless": "4.12.0.88",
+    "numpy": "2.2.6",
+    "torch": "2.5.1+cu121",
+    "torchvision": "0.20.1+cu121",
+    "transformers": "5.6.0.dev0",
+    "Pillow": "12.2.0"
+  },
+  "grounding_manifest": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+  "pose_manifest": {
+    "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+    "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+    "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+    "package": "rtmlib==0.0.16",
+    "input_size": [
+      192,
+      256
+    ]
+  },
+  "rules": {
+    "detector_threshold": 0.25,
+    "text_threshold": 0.25,
+    "person_nms": 0.7,
+    "max_pose_people": 8,
+    "joint_threshold": 0.5
+  },
+  "scope": "Machine proposals only; no source answers/options/paired labels; assistant inspection and user review still required",
+  "evidence_verified": false
+}

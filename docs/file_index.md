@@ -859,3 +859,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_sources_v2/review_batch01/`：助手逐图审核资产，22回执、20有效/2排除、双参考系问题、几何、seed20项及尾组抽检、签名；来源隔离待完成，accepted=false，不是正式训练清单。
 - `artifacts/pipeline_1k_v1/source_screening_01/pose_review_resources.json`、`review_tests.log`：generated，真实姿态网格/细节/修正叠图已查看资源SHA及标签阶段完整测试；pose_review图片仅NAS。
 - `artifacts/pipeline_1k_v1/source_download_audit.json`：generated，160成功图的原始版本/元数据/尺寸/解码/SHA核验与9失败统计；对应v2最终downloads/summary，非标签验收。
+
+- `artifacts/pipeline_1k_v1/source_screening_02/`、`source_screening_03/`、`source_screening_04/`：generated/助手筛查资产，冻结成功图41—160、21张实际查看网格及SHA（图片NAS）、逐图筛查理由、44盲题与真实预标注压缩raw/launch/身份核验；04/tests.log为本阶段完整测试。预标注复用preannotate_pipeline_1k_external.py，标签待审，accepted=0。
