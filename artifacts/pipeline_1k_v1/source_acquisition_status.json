@@ -1,0 +1,51 @@
+{
+  "observed_utc": "2026-11-08T17:14:08.116846+00:00",
+  "host": "pengxingchen-91",
+  "pid": 2915474,
+  "process_cmdline": "/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python -u scripts/annotation/acquire_pipeline_1k_thumbnails.py --out /root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_sources_v2 ",
+  "status": "running_not_complete",
+  "downloaded": 42,
+  "failed": 3,
+  "frozen": 227,
+  "accepted": 0,
+  "licenses": {
+    "CC BY 2.0": 15,
+    "CC BY-SA 4.0": 88,
+    "Public domain": 21,
+    "CC0": 27,
+    "CC BY-SA 3.0": 20,
+    "CC BY-SA 2.0": 18,
+    "CC BY 4.0": 32,
+    "CC BY 3.0": 5,
+    "CC BY 2.5 cn": 1
+  },
+  "errors": [
+    {
+      "sample_id": "commons_24173557",
+      "candidate_rank": 29,
+      "source_page": "https://commons.wikimedia.org/wiki/File:Vietnamsk%C3%BD_badminton_-_4.jpg",
+      "utc": "2026-11-08T17:12:56.210955+00:00",
+      "accepted": false,
+      "status": "failed",
+      "error": "ValueError: thumbnail dimensions mismatch"
+    },
+    {
+      "sample_id": "commons_15797401",
+      "candidate_rank": 41,
+      "source_page": "https://commons.wikimedia.org/wiki/File:Badminton.jpg",
+      "utc": "2026-11-08T17:13:45.594257+00:00",
+      "accepted": false,
+      "status": "failed",
+      "error": "ValueError: thumbnail dimensions mismatch"
+    },
+    {
+      "sample_id": "commons_192812123",
+      "candidate_rank": 42,
+      "source_page": "https://commons.wikimedia.org/wiki/File:Weng_Hongyang_Badminton_Player.jpg",
+      "utc": "2026-11-08T17:13:49.516493+00:00",
+      "accepted": false,
+      "status": "failed",
+      "error": "ValueError: thumbnail dimensions mismatch"
+    }
+  ]
+}

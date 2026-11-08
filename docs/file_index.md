@@ -844,3 +844,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_v1/source_isolation.json`：generated，显式关联组、保留/隔离身份及裁决SHA，供编译器/验证器/页面读取；不更改原标签。
 - `artifacts/pipeline_1k_v1/duplicates_adjudication_v1.jsonl`：助手实际视觉裁决，64边/14关联边，原图片SHA绑定，非人工审核。
 - `artifacts/pipeline_1k_v1/isolation_snapshot.json`、`isolation_applied.json`、`isolation_integrity_audit.json`、`isolation_tests.log`、`browser_isolation.json`：generated，旧NAS快照/逐文件哈希、移除补位、旧题与划分不变/幂等检查、完整unittest和逐题页面验收。
+
+- `scripts/annotation/acquire_pipeline_1k_sources.py`：active，固定10主题Commons元数据与原图获取入口；原图端限流后当前任务已停止，旧输出保留，不盲目重跑。
+- `scripts/annotation/acquire_pipeline_1k_thumbnails.py`：active，读取已冻结v1队列，API返回960px标准未标记图片，验证原始SHA1/实际尺寸/哈希；遇429停止，独立输出v2。
+- `tests/test_pipeline_source_acquisition.py`：active，许可/作者必须存在、媒体格式与官方主机检查；unittest discovery。
+- `data/annotations/pipeline_1k_sources_v1/`：generated，冻结227候选及逐图作者/许可/API原文，原图下载失败和成功记录；images仅NAS，未接收标注。
+- `data/annotations/pipeline_1k_sources_v2/`：generated，960px获取配置、逐图版本/下载/失败与图片；图片仅NAS，获取结束后提交紧凑元数据，运行中不当交付完成。
+- `artifacts/pipeline_1k_v1/source_acquisition_launch.json`、`source_thumbnails_launch.json`、`source_acquisition_status.json`、`source_acquisition_tests.log`、`source_thumbnails_tests.log`、`source_thumbnail_smoke.json`：generated，真实进程/协议、检查时数量、完整测试与首12图实际助手观察（未验收）；运行console和首图网格仅NAS。
