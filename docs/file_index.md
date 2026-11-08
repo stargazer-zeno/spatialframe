@@ -5,6 +5,16 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 千图v5剩余候选与筛查
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/acquire_pipeline_1k_topup_remaining.py|--out新目录；原v4冻结队列扣除已尝试91项→44项按序获取，核对版本/尺寸/跨批哈希，失败保留，不重试旧项|active|
+|data/annotations/pipeline_1k_sources_v5/|获取入口生成；冻结44队列、36成功/8失败、元数据/config/源码/summary；清单Git，图片及失败字节NAS；未接收|generated|
+|artifacts/pipeline_1k_v1/topup_remaining_sources_*|tmux启动身份、终态日志、44项独立哈希/尺寸/冻结顺序审计与测试；无GPU/训练|generated|
+|artifacts/pipeline_1k_v1/topup_remaining_screening/|36图快照及9实际查看表的哈希、助手筛查、5题无答案预标注packet/summary；表图NAS，不等于正式标签验收|generated|
+|artifacts/pipeline_1k_v1/topup_remaining_screening_tests.log|最终初筛数据阶段完整unittest结果|generated|
+
 ## 千图v4正式入库续接
 
 |路径|用途、使用与输入输出|状态|

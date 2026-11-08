@@ -4,6 +4,15 @@
 
 
 
+## 2026-11-09 当前：剩余44候选获取及36图初筛完成
+
+- 续接原v4冻结队列未尝试rank319–362，独立v5保存；44项全尝试，36成功/8失败（thumbnail dimensions mismatch），未重试旧失败或覆盖旧资产。实际run=20261108T194330Z_pengxingchen-91_pipeline_1k_topup_remaining，pengxingchen-91 PID2934506/tmux已终止，无等待器/GPU/训练。全部135条v4队列现已尝试，不能再称还有44未尝试。
+- 下载独立核验：44条与原队列扣除旧91条后的顺序完全一致；36图可读、尺寸/图片哈希/元数据哈希正确，跨批精确字节无重复。原图来源分辨率保留original_resolution=false，未伪装原始分辨率；失败尝试文件与元数据保留。v5 queue SHA=df7754d09414d6f313f200fe35e493e4a9c6c74ac059fb888014bb62590ff91f；downloads SHA=dea75efe29a3f5547a204e4151fd755d9a0d6f129b87ed74e3da5f86d38d89a1。
+- 实际查看9张联系表覆盖全部36成功图：5进入无答案预标注队列，14待来源关系，17因裁切/绘画/无主体/目标不清等排除。5图按原rank为commons_30149377、193154183、190680240、89802826、23087838。尚未执行真实预标注/左右标签/组验收，不能当5张已接收。packet SHA=7025d8376840e680377575cda5e8a6d2338eca0ac5a480b7f55da4a941a25e8a；输入字段白名单核验无答案/几何/身份字段。
+- 正式仍999/100/200、缺上肢左1、548题V3待补；inputs/supervision SHA与上一入库记录完全一致。全部新记录为助手筛查、human_review=null/evidence_verified=false/accepted=false。源基点6cfa3c7705f9ba5b5c44b5b1e887a5f979e22162，分支research/visual-agent-rl-v1-20261024；两份无关console dirty保留。
+- 本轮下载/初筛阶段完成；紧凑证据见topup_remaining_sources_audit.json及topup_remaining_screening/，全图和9联系表留NAS。测试见topup_remaining_sources_tests.log及最终topup_remaining_screening_tests.log（377项通过，21.402秒）。
+- 下一真实DINO/RTMW处理冻结5题，逐张原图/姿态核验和seed20260920尾组抽检，保留助手签名；同时对v5新源与旧图库进行来源/近重复审查。只有有效且独立组件代表、符合剩余配额才入库，不能按希望的答案改题。够1张后停止扩充，再新增路径适配入口补真实V3，保留失败并全量验收；不启动训练。
+
 ## 2026-11-09 当前：v4来源合并与正式入库完成，训练999图
 
 - 合并v2/v3/v4共294下载源、116标签审核、101有效标签；版本化source_isolation_v3保留旧组件ID/63正式外部代表，区分组件与cohort。96个有效组件代表、5个相关备用；7个新cohort链接只约束train，不压成单图。旧来源图和审核记录未改。
