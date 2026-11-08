@@ -900,3 +900,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_sources_v3/review_batch01/`：generated/助手审核，16候选原图和真实pose核验后的配对题、几何/侧别、排除理由、seed20260920计划、全组回执签名和完整性审计；13有效（左11右2）/3排除，来源隔离待完成，不能直接作正式训练输入。
 - `data/annotations/pipeline_1k_sources_v3/review_inventory.json`：generated，本批16逐图审核状态汇总；区别于54下载图首筛以及正式接收数量。
 - `artifacts/pipeline_1k_v1/remaining_source_screening/review_tests.log`：generated，本次标签交付完整unittest结果；`pose_review/corrected_01.jpg`至`corrected_04.jpg`为实际查看修正叠图，仅NAS保留，其SHA绑定于审核回执。输入真实原图和审核框点，渲染不构成新证据。
+
+- `scripts/annotation/audit_pipeline_1k_remaining_duplicates.py`：active，独立v3去重检索入口；`PYTHONPATH=src python scripts/annotation/audit_pipeline_1k_remaining_duplicates.py --out 新RUN`。输入5470历史图、160 v2和54 v3成功源图，54 v3为查询；复用旧SIFT/几何匹配，真实哈希核验、直图/镜像检索，输出候选关系与查看图，不自动判重复或接收。
+- `artifacts/pipeline_1k_v1/remaining_duplicates_*`：generated，当前去重run的启动身份、终态审计、紧凑候选/助手判定与测试；完整inventory/source/helper/查看图在launch指向的NAS run，console仅运行日志。
+- `artifacts/pipeline_1k_v1/remaining_source_relations/`：generated/助手来源核验，21待定来源与旧参考图的实际视觉及日期/来源记录，`source_adjudications.jsonl`和`summary.json`为紧凑交付；初始/修订参考对照与图片留NAS。21关联组件链接不等于21近重复或21已接收标签，供后续来源图合并；没有改写旧来源隔离。

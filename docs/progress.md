@@ -4,6 +4,15 @@
 
 
 
+## 2026-11-09 当前：v3全54图去重检索与21来源关联核查完成，待合并来源图
+
+- 新增独立audit_pipeline_1k_remaining_duplicates.py，复用原SIFT/几何匹配参数，核验5470历史＋160 v2＋54 v3共5684图哈希，54新图直图/镜像108查询，真实CPU检索245.654秒。历史runner未改；run=20261108T184118Z_pengxingchen-91_pipeline_1k_remaining_duplicates，pengxingchen-91 PID2926920已退出，tmux结束，无GPU/训练。
+- 31候选关系实际查看4张成对接触表，30条为关联来源保守分组（去掉镜像重复后27对），1条为相同蓝色网球场/KIA广告背景匹配、主体服装和动作不同，不合并。没有确认同帧近重复；检索非穷尽，不能声称新图独立性已被证明。真实匹配/助手决定/源和清单SHA见remaining_duplicates_edges/reviews/audit，完整run留NAS。
+- v3此前21个pending_source_relation已逐项与旧参考实际比较，并读取保存的拍摄日期/来源元数据：21关联组件链接，不等同21重复图或有效标签。实际查看6原对照表及1修订参考表；3初始参考配对（运动员/森林与麦田场景）改为更准确参考，初始记录保留。新决定在remaining_source_relations/source_adjudications.jsonl，human_review=null/evidence_verified=false。
+- 这些关系尚未写入新的统一来源图，旧source_isolation_v1不覆盖最新19有效标签。下一合并历史分组、27检索关系及21来源链接，按冻结rank选择首个有效代表；没有合格代表的组仍可按原队列审核备用图，不能把source_hold一概作无效排除。
+- 正式仍970/100/200，inputs SHA=1c680e8d435fffe25e1316fee8873f6da7624346d44aa105b06408f82b138269未变；缺上肢左30、490题V3待补。未将19待来源整合标签计入正式数量。源码基点adf80ed，任务分支research/visual-agent-rl-v1-20261024，无关dirty保留；完整测试见remaining_duplicates_tests.log。
+- 下一更新版本化来源隔离及外部多批次编译，接收合格代表→按实际剩余左侧缺口补冻结合法新来源→真实V3补齐与最终页面/数据验收。本轮来源核查阶段完成，千图任务未完成。
+
 ## 2026-11-09 当前：剩16图逐张审核完成，新增13有效标签，进入来源整合
 
 - v3的16张真实预标注图已全部实际查看原图、6张原始姿态接触表及4张修正叠图。13 verified（身体左11/右2）、3 excluded：commons_30928149手套被躯干遮挡，commons_136280508没有可见握琴颈动作，commons_152558530目标近处男子缺可靠右肩。没有借用旁人肩点或用预测手腕替代目标框。
