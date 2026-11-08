@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-09 当前：550题真实V3补齐已启动，尚未发布
+
+- 新增complete_pipeline_1k_tools.py独立prepare/run/publish入口，只将正式image路径/问题/身份字段送入冻结DenseLocator和V3 render，不读取监督标签/审核几何。严格核对旧raw、tool_verification、backend源码/映射、旧视图哈希、全部输入图片及实际模型文件；2050题可复用，550题新执行，14过时记录保留。运行输出仅在独立run，完整正式raw核验后才允许publish；无resume，不混入smoke结果。
+- 重要实际配置：历史冻结后端明确device=cpu（DINO与RTMW均CPU）。本轮保持相同实现/配置，没有切GPU或回退算法；此前计划中的空闲GPU检查不适用于这个冻结CPU后端，无占卡、无GPU等待器。模型只读现有本地路径，不下载/安装。
+- 真实smoke run=20261108T200328Z_pengxingchen-91_pipeline_1k_v3_completion_smoke，2题覆盖旧图库和外部来源路径，2 ok/6实际组件调用，31.385秒；已查看2实际V3图片。只证明路径和运行功能，不将自动定位当审核真值；工具输出未人工修正。smoke PID2937404已退出。新增3项身份/输入/视图检查通过，完整unittest 380项通过（22.624秒）。
+- **活动正式run**：artifacts/runs/20261108T200729Z_pengxingchen-91_pipeline_1k_v3_completion；host=pengxingchen-91，tmux=pipeline-1k-v3-completion，PID2938395（本机实际核查命令一致）。status.json当前running，目标550条，逐条写new_observations.jsonl/PNG/status，尚未正式发布。不要重复启动、改写runner/当前inputs或旧observations；观察超时不等于进程退出。实时数量以该run/status.json和实际PID为准。
+- 运行源基点4396f521e9f9398ce7999b84d47925f315a13fa4，新runner源码快照/哈希在config绑定，后续handoff commit不是推理源基点。分支research/visual-agent-rl-v1-20261024，无关两份console dirty保留。启动记录和紧凑配置/550题packet、smoke raw/审计/测试见artifacts/pipeline_1k_v1/tool_completion/。全部新raw/图片和旧观察快照留NAS，任务未停止，不作已完成交接声明。
+- 正式仍1000/100/200源图、2600题，inputs SHA=478c84871c8f4ce43482ed53721f7891cbe191319661cf7eafa4f09e9f4c2edd，supervision SHA=cd2709b697d55808c9a61fc4d2bdfc342bfa801f2a9095b511a651412b72c782未改；工具正式仍2050有效/550缺项/14过时。数据历史暴露和evidence_verified=false不变。
+- 下一先核查同一run/PID真实状态并监督至终态。complete且550题分母/raw/视图/模型配置一致后执行 `PYTHONPATH=src /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python scripts/annotation/complete_pipeline_1k_tools.py publish --out artifacts/runs/20261108T200729Z_pengxingchen-91_pipeline_1k_v3_completion`；不能提前publish。随后独立复算、刷新verify/report及外部图片路径页面、资源索引、全量数据验收和中文交付。失败保留，不自动restart同目录；不得运行旧compile_reviews或启动训练。
+
 ## 2026-11-09 当前：千图数量达标，真实V3观察补齐待执行
 
 - 正式已达train1000/dev100/final200，共1300源图/2600配对题；训练上肢左/右、下肢左/右各250。按冻结rank新增唯一commons_193154183（上肢左），没有挪评价来源、改题追分或重复相关图。停止继续扩图/预标注，保留未接收候选。此处数量达标不等于完整资产交付完成。
