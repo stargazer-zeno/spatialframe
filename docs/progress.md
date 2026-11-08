@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-09 当前：统一来源图完成，新增12上肢左图入库，训练982／缺18
+
+- 新增merge_pipeline_1k_sources.py，将214成功来源、旧来源分组、27检索关联对、21人工式助手来源链接及91签名标签审核合并。79有效标签得到75有效代表、4同源备用；已有51正式外部图全部保留。新source_isolation_v2在v3目录，旧v1不改，所有输入哈希绑定；同日Bitola观众图加入已有train-only cohort但保留不同主体组件。
+- 独立compile_pipeline_1k_remaining.py读取v2/v3真实路径、签名、实际原图、来源元数据及修正叠图，按冻结rank补配额。新增12左侧源图/24题，正式train982/dev100/final200，共1282源图/2564题；训练upper/left232，其余三层各250。仍缺上肢左18，不以右侧备用或同源左侧替换代表凑配额。
+- inputs SHA=524aa391ba8b3d1a8bdfa09555220ea7d131dba4e74893fb054e144a5de24d50；supervision SHA=c4a7719a98050c8c8ea6a8e0d5d02245a3e30ab9d44532b62662f1b75bffcadc。独立从NAS归档复算确认旧输入/标签/几何/分配/暴露逐条保持，旧observations完全不变；新模型输入字段白名单无答案或几何，仍human_review=null/evidence_verified=false。
+- 编译run=20261108T184946Z_pengxingchen-91_pipeline_1k_remaining_compile，旧正式快照previous_formal.tar.gz SHA=1cd4ba9ef3fb143e760901ceda078041e4e1dc3835325238e54c5167273004a1。实际源码SHA和资源身份见snapshot.json及remaining_compile_independent_audit。再次运行编译器无新增且不改正式清单。主机pengxingchen-91，基点0fb27dd，分支research/visual-agent-rl-v1-20261024；无GPU/下载/训练进程，无关dirty保留。
+- 页面1282接收/215排除/23旧备用，共1520卡；63外部图均浏览器实际加载、3386图片引用均存在、筛选通过，临时127.0.0.1服务已关闭。页面仍不含外部未接收候选，这些看来源审核库存；status中的candidate_sources等旧1165计数保留历史口径，不代表全部外部库存。
+- 原工具当前有效2050题、过期14保留，待补514题；历史tool_verification的complete不代表当前完成。新路径V3入口仍待适配，不调用旧compile_reviews覆盖外部数据。新增来源合并边界测试和完整unittest见remaining_compile_tests.log。
+- 下一：按冻结合法新来源队列补18张上肢左（原227队列已尝试完，75代表中未接收的12均右侧配额备用）→适配实际路径的V3，补514及后续新增题→完整页面/分布/来源/输入隔离/工具验收。数据千图目标未完成，不启动训练。
+
 ## 2026-11-09 当前：v3全54图去重检索与21来源关联核查完成，待合并来源图
 
 - 新增独立audit_pipeline_1k_remaining_duplicates.py，复用原SIFT/几何匹配参数，核验5470历史＋160 v2＋54 v3共5684图哈希，54新图直图/镜像108查询，真实CPU检索245.654秒。历史runner未改；run=20261108T184118Z_pengxingchen-91_pipeline_1k_remaining_duplicates，pengxingchen-91 PID2926920已退出，tmux结束，无GPU/训练。

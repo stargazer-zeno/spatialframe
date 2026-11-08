@@ -904,3 +904,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/annotation/audit_pipeline_1k_remaining_duplicates.py`：active，独立v3去重检索入口；`PYTHONPATH=src python scripts/annotation/audit_pipeline_1k_remaining_duplicates.py --out 新RUN`。输入5470历史图、160 v2和54 v3成功源图，54 v3为查询；复用旧SIFT/几何匹配，真实哈希核验、直图/镜像检索，输出候选关系与查看图，不自动判重复或接收。
 - `artifacts/pipeline_1k_v1/remaining_duplicates_*`：generated，当前去重run的启动身份、终态审计、紧凑候选/助手判定与测试；完整inventory/source/helper/查看图在launch指向的NAS run，console仅运行日志。
 - `artifacts/pipeline_1k_v1/remaining_source_relations/`：generated/助手来源核验，21待定来源与旧参考图的实际视觉及日期/来源记录，`source_adjudications.jsonl`和`summary.json`为紧凑交付；初始/修订参考对照与图片留NAS。21关联组件链接不等于21近重复或21已接收标签，供后续来源图合并；没有改写旧来源隔离。
+
+- `scripts/annotation/merge_pipeline_1k_sources.py`：active，一次生成v2/v3统一来源隔离；读取旧组件/已查看链接/签名标签，按冻结rank选择有效代表，拒绝未知链接、已有代表冲突；输出v3/source_isolation_v2，不写正式输入。重复运行仅允许完全相同结果，编译后状态已变化时不得覆盖冻结图。
+- `scripts/annotation/compile_pipeline_1k_remaining.py`：active，多外部批次独立编译入口；`PYTHONPATH=src python scripts/annotation/compile_pipeline_1k_remaining.py`，读取绑定来源图及v2/v3资源/标签，校验后NAS归档、仅追加配额、复用验证和页面。正式输出pipeline_1k_v1，旧runner不改，不执行工具/训练。
+- `tests/test_pipeline_source_merge.py`：active，验证传递关系、冻结rank而非偏好侧别选代表、已有代表冲突和未知节点拒绝；unittest，无模型。
+- `data/annotations/pipeline_1k_sources_v3/source_isolation_v2.json`：generated/冻结，214来源的统一组件/cohort、75有效代表/4备用、绑定输入哈希；由merge入口生成，供remaining编译器使用，非模型输入。
+- `artifacts/pipeline_1k_v1/remaining_compile_*`：generated，实际编译、独立归档复算、浏览器页面核验和完整测试；截图仅NAS。run为20261108T184946Z_pengxingchen-91_pipeline_1k_remaining_compile，保存旧正式tar/source/snapshot；新增12左图，正式982/100/200，V3待补514题。
+- `artifacts/pipeline_1k_v1/source_merge_initial_snapshot.json`：generated/历史，来源图首次生成后补充绑定冻结来源元数据之前的未编译快照；仅NAS保留，当前权威图为v3/source_isolation_v2.json。
