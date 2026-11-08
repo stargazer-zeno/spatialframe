@@ -1,6 +1,40 @@
 # 千图数据扩充：执行协议与当前状态
 
-用途：记录千图数据扩充的资源、隔离和审核边界；当前使用 `PYTHONPATH=src python scripts/annotation/compile_pipeline_1k_external.py` 追加外部来源，`python -m mirrorframe.pipeline_1k verify` 核验正式计数；旧prepare/compile_reviews不可覆盖当前清单，旧tools_run/report需要新路径适配，当前进度见progress。本阶段不训练模型。
+用途：记录千图数据最终资产、来源和验收证据。使用：按下文读取已冻结清单；不再运行历史prepare/compile_reviews/扩充入口覆盖交付数据。本阶段不训练模型。
+
+## 2026-11-09 最终数据与V3资产
+
+本轮数据扩充及真实工具观察已完成，不启动SFT/RL。所有正式样本均保留审核来源与历史暴露记录；`evidence_verified=false`、`independent_final=false`，本数据不支持独立泛化声明。
+
+| 划分 | 唯一源图 | 配对题 | 上肢左/右、下肢左/右 |
+|---|---:|---:|---|
+| train | 1000 | 2000 | 各250 |
+| dev | 100 | 200 | 各25 |
+| final | 200 | 400 | 各50 |
+
+独立数据审计核验1300个唯一像素哈希、完整配对、图像可读性、框/关节点/画面标签一致性、来源组件和cohort隔离、历史评价保护，以及1008个当前助手签名来源。147源有历史人工审核记录，1153源为助手来源（其中145有旧用户批次确认，不冒充逐图人工）。数据审计见`artifacts/pipeline_1k_v1/delivery_data_audit.json`。近重复检索及人工/助手来源记录支持当前隔离，但不是不存在漏检的证明。
+
+原候选批次1165项审核959有效、206排除；后续来源隔离与配额编译以最终清单为准，不能用这些历史数量替代当前接收数量。正式源由1219个已有本地源与81个外部源组成。外部v2–v5共362次下载尝试、330成功、32失败，冻结队列与失败均保留；121项标签审核、105有效、16排除，来源归并后100个有效代表和5个相关备用，81个代表按冻结顺序与配额接收。未接收备用不算正式训练数据。标签修订和拒收理由保留在原批次assistant_reviews/receipts、source_isolation与excluded记录中；未改变旧题来凑配额。
+
+### 冻结V3真实观察
+
+2600题均有身份匹配的工具记录，1826可用（70.23%）、774不可用（29.77%）：检测失败438、查询不可表达294、姿态缺失42。不可用题仍进入正式清单，工具可用不等于定位正确。当前记录执行来源为2016 actual、584 cache_replay；旧2050题经输入/后端/图片身份核验复用，本轮实际新增550题，326可用、224不可用。另14条过时记录留档，合并观察共2614条；训练读取须按当前inputs中的question_id关联，不能将全部观察直接当当前题目。
+
+正式run：`artifacts/runs/20261108T200729Z_pengxingchen-91_pipeline_1k_v3_completion`，pengxingchen-91，PID2938395已结束（系统暂留Zs条目，无计算）。冻结CPU后端未改设备或算法；只输入原图和当前问题，不使用审核框、身份或答案定位。550题耗时5066.386秒（84.44分钟），GPU占用0。组件调用和计时详见`tool_completion/formal_cost.json`；不把组件时间称为在线端到端延迟。完整模型/代码/配置身份在run/config及source快照，推理源基点4396f521e9f9398ce7999b84d47925f315a13fa4，运行源码哈希独立绑定，不能用交付commit替代。
+
+新增raw SHA256：`6e740ce4a4fa39be9715bf6df0b517df220d5f459bdfa02e08bcd7f9b9dd3f83`。正式observations SHA256：`e71f2d8a0b0edfc914d8e4ccbb6421a3d87bc60f41ad6e15ef5cd0d6115287b7`。旧2064条记录逐项保持原样，新增550条真实raw与冻结pending队列一一对应，所有成功视图核验哈希。详见publication_audit及formal_publication。
+
+### 读取与验收
+
+数据根目录为`data/annotations/pipeline_1k_v1/`。`inputs.jsonl`按split读取模型输入；以question_id关联独立`supervision.jsonl`和`observations.jsonl`；pair_id/source_group用于配对与来源分组。`review_geometry.jsonl`保留监督几何，不能送入自动工具；`allocation.jsonl`、`exposure.jsonl`、`external_resources.jsonl`及来源图保存划分、暴露和资源来源。完整图片与run/视图留NAS，紧凑清单、观察、raw gzip、配置与审计纳入Git；`resource_index.json`绑定当前正式文件哈希。
+
+输入SHA：`478c84871c8f4ce43482ed53721f7891cbe191319661cf7eafa4f09e9f4c2edd`；监督SHA：`cd2709b697d55808c9a61fc4d2bdfc342bfa801f2a9095b511a651412b72c782`。本轮工具补齐未改变输入、监督或划分。
+
+逐题页`data/annotations/pipeline_1k_v1/review.html`展示全部1300正式源图及2600题/观察；还保留原批次215排除、23审核未接收卡，这些不是全部外部备用库存。浏览器实际加载81外部源图，3954图片路径均存在，筛选通过；临时127.0.0.1服务已关闭。证据见delivery_browser.json。完整unittest 380项通过（21.672秒），见tool_completion/delivery_tests.log。
+
+本阶段到此停止数据扩充和工具计算。下一轮训练需要另行安排；不因工具可用率或数据规模直接声称模型性能提升。
+
+以下为保留的历史阶段记录，数量不代表当前交付。
 
 ## 最新：训练970图，外部来源51图已编译
 

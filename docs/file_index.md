@@ -993,3 +993,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `data/annotations/pipeline_1k_sources_v4/review_batch02/`：generated/助手标签审核，恢复5候选全部有效（左3/右2），包含原问题/中文配对题、真实姿态保留点、助手框、原图与叠图SHA、seed尾组计划、全组签名和完整性审计；待来源合并/编译，非人工独立证据。
 - `artifacts/pipeline_1k_v1/topup_recovered_preannotation/`：generated/已完成机器与标签阶段，先前5队列和盲包不变；新增launch/run/path_adapter、真实preannotation_status、raw gzip、完整性审计、2姿态查看表索引和review_tests.log。status分别保留初始prepared_state和当前阶段，不代表正式数据接收。完整run/source及pose_review的原始/修正图片仅NAS，SHA绑定于回执；下一直接用于来源合并，不重跑推理。
+
+- `artifacts/pipeline_1k_v1/tool_completion/formal_{status,publication,cost}.json`、`formal_raw.jsonl.gz`、`publication_audit.json`、`delivery_tests.log`：generated/最终工具交付证据；complete_pipeline_1k_tools.py生成550题真实raw并发布，独立复算2600当前题/14过时/旧前缀、成本和完整测试。完整run与PNG留NAS，compressed raw可解压复核。
+- `artifacts/pipeline_1k_v1/delivery_browser.json`、`delivery_page.png`：generated/最终页面检查，浏览器读取review.html核对1300正式卡、81外部图实际加载、3954图片路径及筛选；临时localhost服务关闭，截图仅NAS。
