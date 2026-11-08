@@ -832,3 +832,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_1k_v1/compile_1165_snapshot.json`：编译前NAS归档位置、逐文件及归档SHA；generated，保留旧正式数据和工具记录。
 - `artifacts/pipeline_1k_v1/compile_1165_audit.json`、`distribution_1165.json`：全部审核回执编译后的源图/分层/签名与旧题不变核验；输入为正式清单及63935af旧清单，generated。
 - `artifacts/pipeline_1k_v1/browser_1165.json`、`compile_1165_tests.log`：本节点逐题页面卡片、图片及筛选检查与完整unittest，generated。
+
+- `scripts/annotation/audit_pipeline_1k_duplicates.py`：active，全库局部特征裁切/镜像检索；`PYTHONPATH=src python scripts/annotation/audit_pipeline_1k_duplicates.py --out 新run`，输入audit manifest、正式清单及有效回执，输出待视觉复核边/接触表/绑定哈希；不自动修改标签。
+- `tests/test_pipeline_duplicate_audit.py`：active，合成裁切/镜像对应、无关图和无纹理拒绝测试；unittest discovery调用，无模型依赖。
+- `artifacts/pipeline_1k_v1/duplicates_scan_launch.json`、`duplicates_scan_tests.log`：generated，真实全库检索启动身份和完整测试；完整特征检索run及网格保留NAS，console运行中不当终态。
+
+- `artifacts/pipeline_1k_v1/duplicates_scan_summary.json`、`duplicates_scan_edges.jsonl`：generated，全库局部检索完成摘要及64条几何候选，含原图SHA/当前划分/历史暴露，不等于重复裁决。
+- `artifacts/pipeline_1k_v1/duplicates_preliminary_review.jsonl`、`duplicates_scan_resources.json`：generated，13条实际助手初审关系、8张已看接触表SHA及终态；尚未应用隔离，后续裁决须保留此记录。
