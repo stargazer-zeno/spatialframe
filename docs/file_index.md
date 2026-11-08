@@ -828,3 +828,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_1k_v1/group55_geometry_revision.json`：1088目标在髋中线容差内导致画面侧别unknown的原决定、失败及排除修订；generated，Git，关联修订前后叠图NAS，输入实际视觉框与真实pose，不调整框追求可接受。
 
 - `artifacts/pipeline_1k_v1/group55_target_revision_1082.json`、`assistant_review_audit_1100_pre_target_revision.json`及对应测试快照：1082原题leg误读为foot的排除决定、更正回执及修订前核验；generated，Git，修订前后叠图NAS，最终统计以assistant_review_audit_1100为准。
+
+- `artifacts/pipeline_1k_v1/compile_1165_snapshot.json`：编译前NAS归档位置、逐文件及归档SHA；generated，保留旧正式数据和工具记录。
+- `artifacts/pipeline_1k_v1/compile_1165_audit.json`、`distribution_1165.json`：全部审核回执编译后的源图/分层/签名与旧题不变核验；输入为正式清单及63935af旧清单，generated。
+- `artifacts/pipeline_1k_v1/browser_1165.json`、`compile_1165_tests.log`：本节点逐题页面卡片、图片及筛选检查与完整unittest，generated。
