@@ -4,17 +4,16 @@
 
 
 
-## 2026-11-08 当前：前500张复核并编译，695源图，V3补188题中
+## 2026-11-08 当前：前520张复核，17有效回执待编译
 
 - 目标1000训练/100开发/200最终评价图，阶段部分完成，不训练。逐张助手复核授权有效，human_review=null、evidence_verified=false。
-- 累计500张实际审核，402有效、98排除；481—500新增19有效、1因行李箱持握手被遮挡而排除。原图、局部放大及四张修正叠图已实际查看；纠正左右与物体/手混淆，保留拒收原因。证据assistant_review_audit_0500、review_visual_resources_0500和group25记录。
-- 492右侧橙衣网球运动员未被原top8姿态覆盖，使用已有RTMW和原图显式标注裁剪实际补算CPU2，双肩与目标视觉核对通过。run 20261108T124624Z_pengxingchen-91_pipeline_1k_group25_pose_recovery已退出；紧凑源码/预测/哈希见group25_pose_recovery。495/496复用原真实pose；这些属于标注，不能冒充V3观察。
-- tools_group20 PID2835381已终止（zombie、tmux会话消失、完整输出及验证通过）：1202观察880ok/322unavailable、616actual/586cache_replay，证据tools_group20_completed。原失败保留。
-- 在旧worker退出后，已编译此前94有效回执：正式train545/dev50/final100，共695源图/1390题，缺455/50/100。训练上肢左188/右212、下肢左67/右78；开发/评价下肢仍为空。划分/来源/配对及输入隔离验证通过，见distribution_0500。已审核500，未审665，从501起继续。
-- 新tmux pipeline-1k-tools-group25在pengxingchen-91运行，PID2846313，CPU冻结V3补188题；UTC/输入SHA/源码见tools_group25_launch。1390题目前仅1202观察完成，不能把旧tool_verification视为新全量完成。活动worker期间不要编译或改inputs/supervision，不重复启动。无GPU/训练/等待器。
-- 0500回执来源/原图/几何/真实pose来源审计通过；完整测试见assistant_review_0500_tests.log及编译后compiled_0500_tests.log；页面验收见browser_0500（695接受、98排除、665待审、1390题详情，临时服务关闭）。
-- 上肢乐观库存148+527−98=577，距650至少缺73图；剩余有效性未确认。合法新来源补缺已授权、尚未取得；217旧备用无直接可复用配对，600原test不转训练。
-- 分支research/visual-agent-rl-v1-20261024，本节点基点1a71553；NAS CIFS、主机pengxingchen-91，无关dirty保留。下一：501起审核→当前worker退出后编译后续完整组→新来源补缺→全量验收。整个千图阶段未完成，以下历史条目不覆盖当前状态。
+- 累计520张实际审核，419有效、101排除；501—520新增17有效、3排除。原图、局部放大、四张修正叠图实际查看；纠正身体左右、气球/轮胎/篮球被当作手、手与整臂指称。508持球手遮挡、510镜前主体双肩缺可靠锚点、520成人持杯手对应不明确，保留拒收原因，不补造几何。
+- 0520回执来源/原图/几何及既有真实pose来源审计通过，见assistant_review_audit_0520、review_visual_resources_0520、group26记录；完整测试见assistant_review_0520_tests.log。本轮没有新增模型推理或更换姿态来源。
+- 正式编译仍train545/dev50/final100，共695源图/1390题，缺455/50/100。训练上肢左188/右212、下肢左67/右78；开发/评价下肢仍为空。501—520的17有效回执未计入正式数，待worker实际退出后编译。
+- tools_group20已完成1202观察880ok/322unavailable、616actual/586cache_replay，证据tools_group20_completed。新tmux pipeline-1k-tools-group25在pengxingchen-91运行，PID2846313，复核时Rsl+约6分钟、CPU时间持续增加；冻结CPU V3补188题，未终止。UTC/输入SHA/源码见tools_group25_launch；1390题不能视为全量工具完成，禁止重复启动或改活动inputs/supervision。无GPU/训练/等待器。
+- 500节点的划分/来源/配对/输入隔离验证与browser_0500仍有效：695接受、98排除、665待审、1390题详情、2274图像资源。当前页面尚不含本批审核，不能把页面待审数当最新审核数。
+- 未审645张，从521起继续；上肢乐观库存148+527−101=574，距650至少缺76图，剩余有效性未确认。合法新来源补缺已授权、尚未取得；217旧备用无直接可复用配对，600原test不转训练。
+- 分支research/visual-agent-rl-v1-20261024，本节点基点0cd97b5；NAS CIFS、主机pengxingchen-91，无关dirty保留。下一：521起审核（528起进入下肢）→worker退出后编译完整组→合法新来源补缺→全量验收。整个千图阶段未完成，以下历史条目不覆盖当前状态。
 
 ## 2026-11-08 千图扩充进行中：预标注完成，标签未接收
 
