@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/opt/conda/envs/spatialframe/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/answer_bandit_v2_recovery.py", line 125, in <module>
+    if __name__=='__main__':main()
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/answer_bandit_v2_recovery.py", line 117, in main
+    result=report(args.output)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/answer_bandit_v2_recovery_report.py", line 83, in report
+    p,f,c=protocol();run=Path(run);state=json.loads((run/'controller.json').read_text());out=ART/'results';out.mkdir(exist_ok=True)
+  File "/opt/conda/envs/spatialframe/lib/python3.10/pathlib.py", line 1134, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/opt/conda/envs/spatialframe/lib/python3.10/pathlib.py", line 1119, in open
+    return self._accessor.open(self, mode, buffering, encoding, errors,
+FileNotFoundError: [Errno 2] No such file or directory: '/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T011751Z_pengxingchen-91_answer_bandit_v2_recovery/controller.json'

@@ -4,6 +4,15 @@
 
 
 
+## 2026-11-08 验收恢复已启动：单卡补评，随后原72题终评
+
+- 当前四卡空闲，已在pengxingchen-91通过tmux启动，只用一张空卡。controller PID2781421，补评worker PID2781519，GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2；实时状态以artifacts/answer_bandit_v2_recovery/launch.json所指controller.json为准。
+- 首次NAS运行在建立只读历史符号链接时报CIFS不支持，模型未加载、GPU预算消耗0；原失败目录和日志保留在preflight_nas_symlink_failure。改用本地独立run `/root/.cache/spatialframe/answer_bandit_v2_recovery_runs/20261108T011823Z_pengxingchen-91_answer_bandit_v2_recovery`，历史权重/记录仍只读NAS；交付时归档新增实际输出到NAS。
+- 源码8be11d1；既有恢复协议、选型、样本及算法未修改。仅重跑第三个RL完整开发评价与独立重载，全部六模型冻结后启动原72题终评；随后自动报告、独立审计与完整测试。
+- 第三个RL补评已完成：90/104题、39/52完整源图对，独立重载概率误差0。三个RL开发成绩为91/40、91/40、90/39，均超过Init87/37和匹配SFT；这是开发结果，未当作终评增益。六模型已冻结，endpoint worker PID2781933正启动原72题现场评价。
+- 已完成CPU审计及354测试仍有效，最终验收尚未完成。累计预算含旧59570.071349 GPU秒，总上限86400；不重训、不补搜第六候选、不以未完成结果定论。
+
+
 ## 2026-11-07 验收续接：CPU审计通过、续接协议冻结，等待空闲GPU
 
 - 用户授权继续现有验收并据最终结果决定后续方法。先保留当前选择、六个已训练模型和全部失败；不重训、不补搜第六候选，不降低增益标准。
