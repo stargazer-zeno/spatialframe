@@ -5,6 +5,20 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 千图最终补位与来源审查
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/audit_pipeline_1k_final_duplicates.py|--out新run；36个v5源对5800图进行原图/镜像SIFT检索，复用旧特征/几何模块，输出真实边和联系表|active|
+|scripts/annotation/merge_pipeline_1k_final.py|PYTHONPATH=src运行；v2–v5签名标签/来源/检索审查→版本化v4来源图，组件与cohort分开，旧代表保留|active|
+|scripts/annotation/compile_pipeline_1k_final.py|PYTHONPATH=src运行；当前来源图/签名标签→旧正式快照、冻结rank补额和页面核验；配额满时只读退出|active|
+|data/annotations/pipeline_1k_sources_v5/source_isolation_v4.json|最终来源图，330源/121审核、100有效组件代表/5备用，输入哈希绑定；旧图保留|generated|
+|artifacts/pipeline_1k_v1/final_source_relations/|14来源对照元数据/图像哈希及实际助手决定、审计；联系表NAS，无伪造人工确认|generated|
+|artifacts/pipeline_1k_v1/final_duplicates_*|检索启动/终态日志、25条raw边/实际视觉判定/独立审计；完整检索库存、源码、联系表在对应NAS run|generated|
+|artifacts/pipeline_1k_v1/final_compile_*|正式1000/100/200编译/独立审计/浏览器/完整测试；截图NAS，未代表V3已齐|generated|
+|artifacts/runs/20261108T195358Z_pengxingchen-91_pipeline_1k_final_duplicates/|5800图库存、源码、特征检索边/联系表/终态summary，244.748秒CPU检索|generated/NAS|
+|artifacts/runs/20261108T195835Z_pengxingchen-91_pipeline_1k_final_compile/|入库代码、旧正式文件快照和哈希，证明旧记录不改写|generated/NAS|
+
 ## 千图v5五图真实预标注与助手标签
 
 |路径|用途、使用与输入输出|状态|

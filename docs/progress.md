@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-09 当前：千图数量达标，真实V3观察补齐待执行
+
+- 正式已达train1000/dev100/final200，共1300源图/2600配对题；训练上肢左/右、下肢左/右各250。按冻结rank新增唯一commons_193154183（上肢左），没有挪评价来源、改题追分或重复相关图。停止继续扩图/预标注，保留未接收候选。此处数量达标不等于完整资产交付完成。
+- v5新36图与5800图库实际SIFT原图/镜像72查询，244.748秒，25检索关系全查看：6相关组件、3绘画复制、15卡片模板误匹配、1同活动不同主体cohort。无历史图库跨库匹配被检出，不代表独立性已被证明。另14来源疑问全实际看图/元数据：10组件、4cohort；儿童同帧裁切虽日期元数据冲突仍同组件，不重复入库。
+- 检索run=20261108T195358Z_pengxingchen-91_pipeline_1k_final_duplicates，PID2936286/tmux结束；无GPU/训练/等待器。v2–v5版本化来源图含330下载源、121标签审核、105有效、100有效组件代表/5备用，保留旧80正式外部代表，当前外部正式源81；旧来源图/回执保持原样，human_review=null/evidence_verified=false。
+- 入库run=20261108T195835Z_pengxingchen-91_pipeline_1k_final_compile；旧正式快照SHA=1eab3c6b9106b5e48464ebc22c6631250aee5b7436b326581d47599471f5975b。独立核验旧输入/标签/几何/分配/暴露前缀未改，旧观察完全相同；组件唯一代表、cohort仅train、图片/来源哈希、输入白名单通过。二次编译无新增。页面实际加载81外部图、3404图片路径可解析、筛选通过，临时服务已关闭。
+- inputs SHA=478c84871c8f4ce43482ed53721f7891cbe191319661cf7eafa4f09e9f4c2edd；supervision SHA=cd2709b697d55808c9a61fc4d2bdfc342bfa801f2a9095b511a651412b72c782；source_isolation_v4 SHA=0823d815803a9720ceaff4e95a1958e8201f50a1d65fcd3f7c800ea255a86dc2。V3仍2050题身份有效、550题缺项、14过时记录保留；旧tool_verification不能作为当前完成证明。
+- CPU阶段结果见final_duplicates_*、final_source_relations/及final_compile_*；源基点46b3debfc25cf885424f69882765a0f6efa9d5c8，分支research/visual-agent-rl-v1-20261024，主机pengxingchen-91；无关两份console dirty保留。完整unittest 377项通过（21.421秒），见final_compile_tests.log。旧status的candidate_sources等历史字段不是最新外部库存，页面215排除/23reviewed不代表全部未接收源。
+- 下一阶段仅补550题真实V3：新增独立路径适配入口读取当前inputs.image，不能运行旧compile_reviews覆盖正式数据，也不能用审核几何/答案选人或造标记。冻结模型/配置与输入身份，证明一致才复用2050题；旧14记录留档，失败样本也保留。实际加载前检查单张空闲GPU、tmux运行、无卡最多等60秒。最后完整验收2600题、分层/来源/历史暴露/监督隔离、工具raw/页面/中文报告和资源索引。不得因数量达标就标记goal完成；不启动SFT/RL。
+
 ## 2026-11-09 当前：v5冻结5图真实预标注与标签核验完成
 
 - 按冻结5题执行既有DINO/RTMW路径适配入口，5/5 ok、共6人物候选；run=20261108T195001Z_pengxingchen-91_pipeline_1k_topup_remaining_preannotation，GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2。pengxingchen-91 PID2935472与tmux已退出，无计算/等待器，GPU已释放。
