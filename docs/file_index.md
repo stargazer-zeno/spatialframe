@@ -839,3 +839,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `artifacts/pipeline_1k_v1/duplicates_scan_summary.json`、`duplicates_scan_edges.jsonl`：generated，全库局部检索完成摘要及64条几何候选，含原图SHA/当前划分/历史暴露，不等于重复裁决。
 - `artifacts/pipeline_1k_v1/duplicates_preliminary_review.jsonl`、`duplicates_scan_resources.json`：generated，13条实际助手初审关系、8张已看接触表SHA及终态；尚未应用隔离，后续裁决须保留此记录。
+
+- `scripts/annotation/compile_pipeline_1k_isolation.py`：active，读duplicates_adjudication_v1及暴露/回执，备份正式文件后应用关联组隔离并编译；保留旧划分，输出source_isolation与应用核验。
+- `data/annotations/pipeline_1k_v1/source_isolation.json`：generated，显式关联组、保留/隔离身份及裁决SHA，供编译器/验证器/页面读取；不更改原标签。
+- `artifacts/pipeline_1k_v1/duplicates_adjudication_v1.jsonl`：助手实际视觉裁决，64边/14关联边，原图片SHA绑定，非人工审核。
+- `artifacts/pipeline_1k_v1/isolation_snapshot.json`、`isolation_applied.json`、`isolation_integrity_audit.json`、`isolation_tests.log`、`browser_isolation.json`：generated，旧NAS快照/逐文件哈希、移除补位、旧题与划分不变/幂等检查、完整unittest和逐题页面验收。

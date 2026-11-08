@@ -4,10 +4,29 @@ Run unittest discovery; synthetic identities exercise historical split precedenc
 and pending-label rejection without image/model resources.
 """
 import unittest
+from collections import Counter
 from mirrorframe.pipeline_1k import eligible_reuse, pair_id, split_role, passed_review_groups, sha256_receipt, validate_pair, training_strata
+from mirrorframe.pipeline_1k import reserve_existing_splits
 
 
 class ThousandImageTests(unittest.TestCase):
+    def test_isolation_preserves_splits_and_reserves_later_rows(self):
+        candidates=[dict(sample_id=s,part='human_lower_limb') for s in ['reserve','old_train','old_final','removed']]
+        decisions={c['sample_id']:dict(status='verified',body_identity='left') for c in candidates}
+        counts=Counter()
+        result=reserve_existing_splits(candidates,decisions,set(decisions),{'removed'},
+            {'old_train':'train','old_final':'final','removed':'dev'},counts)
+        self.assertEqual(result,{'old_train':'train','old_final':'final'})
+        self.assertEqual(counts[('final','lower','left')],1)
+        self.assertEqual(counts[('train','lower','left')],1)
+        self.assertEqual(counts[('dev','lower','left')],0)
+
+    def test_retained_over_quota_is_not_silently_reshuffled(self):
+        with self.assertRaises(ValueError):
+            reserve_existing_splits([dict(sample_id='x',part='upper')],
+                {'x':dict(status='verified',body_identity='left')},{'x'},set(),{'x':'dev'},
+                Counter({('dev','upper','left'):25}))
+
     def test_later_eval_overrides_old_train(self):
         row={'split':'old_train','pair_id':'p'}
         self.assertEqual(split_role(row,'endpoint'),'evaluation')

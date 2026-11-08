@@ -135,12 +135,36 @@ def training_strata(rows, labels):
                         for r in rows if r['split']=='train' and r['frame']=='body'))
 
 
+def source_isolation():
+    """Load explicit reviewed source exclusions; no predicted duplicates here."""
+    path=ROOT/'source_isolation.json'
+    if not path.exists():return set(),{}
+    data=json.loads(path.read_text())
+    return set(data['excluded_ids']),data['source_groups']
+
+
+def reserve_existing_splits(candidates, decisions, passed, excluded, previous, counts):
+    """Reserve retained source assignments before filling holes from the frozen queue."""
+    assigned={}
+    for c in candidates:
+        sid=c['sample_id'];d=decisions.get(sid,{})
+        if sid in excluded or sid not in passed or d.get('status')!='verified' or sid not in previous:continue
+        dest=previous[sid];part='upper' if 'upper' in c['part'] else 'lower'
+        key=(dest,part,d['body_identity']);counts[key]+=1
+        if counts[key]>{'train':250,'dev':25,'final':50}[dest]:raise ValueError('retained split exceeds quota')
+        assigned[sid]=dest
+    return assigned
+
+
 def verify():
     rows=read_jsonl(ROOT/'inputs.jsonl');labels=read_jsonl(ROOT/'supervision.jsonl');lab={r['question_id']:r for r in labels}
     if len(lab)!=len(labels) or len(rows)!=len(lab):raise ValueError('label identity mismatch')
     groups=defaultdict(list);sources=defaultdict(set);hashes=defaultdict(set)
     protected={r['pair_id'] for r in read_jsonl(ROOT/'exposure.jsonl') if r['protected_evaluation']}
+    excluded,aliases=source_isolation()
     for r in rows:
+        if r['pair_id'] in excluded:raise ValueError('quarantined source in formal inputs')
+        if r['pair_id'] in aliases and r['source_group']!=aliases[r['pair_id']]:raise ValueError('source alias mismatch')
         if any(k in r for k in ['semantic_answer','body_identity','target_box','owner_box','paired_answer']):raise ValueError('input leakage')
         if r['question_id'] not in lab or not r['accepted'] or not lab[r['question_id']]['accepted']:raise ValueError('pending input')
         if r['split']=='train' and r['pair_id'] in protected:raise ValueError('evaluation leaked into train')
@@ -165,6 +189,7 @@ def verify():
 def report():
     status=json.loads((ROOT/'status.json').read_text());packet=read_jsonl(ROOT/'blind_packet.jsonl')
     cards=[]
+    isolated,_=source_isolation()
     accepted_ids={r['pair_id'] for r in read_jsonl(ROOT/'inputs.jsonl')}
     review_file=ROOT/'assistant_reviews.jsonl'
     decisions={r['sample_id']:r for r in read_jsonl(review_file)} if review_file.exists() else {}
@@ -188,6 +213,8 @@ def report():
         decision=decisions.get(r['sample_id'],{})
         state='excluded' if decision.get('status')=='excluded' else 'reviewed' if decision.get('status')=='verified' else 'pending'
         note=decision.get('reason','已视觉核验但尚未接收' if state=='reviewed' else '待预标注与审核；不是已接受标签')
+        if r['sample_id'] in isolated:
+            state='excluded';note='来源关联隔离；标签审核历史保留，见source_isolation.json'
         path=(Path('data/mirrorqa_dedup_v1/images')/r['image']).resolve()
         cards.append('<article data-state="'+state+'"><h3>'+html.escape(r['sample_id'])+'</h3><p>'+html.escape(r['question'])+'</p><img loading="lazy" width="400" src="'+html.escape(str(path))+'"><p>'+html.escape(note)+'</p></article>')
     (ROOT/'review.html').write_text('<!doctype html><meta charset="utf-8"><title>千图扩充候选</title><h1>千图数据：已接收、逐题观察与待审核</h1><select id=filter><option value=all>全部</option><option value=accepted>已接收</option><option value=pending>待审核</option><option value=excluded>已排除</option><option value=reviewed>已核验未接收</option></select>'+''.join(cards)+'<script>document.querySelector("select").onchange=e=>document.querySelectorAll("article").forEach(a=>a.hidden=e.target.value!=="all"&&a.dataset.state!==e.target.value)</script>')
@@ -267,14 +294,17 @@ def compile_reviews():
     passed=passed_review_groups(groups,checks,byid,known_errors,allow_assistant_errors)
     original=read_jsonl(REV/'inputs.jsonl');oldlabs={r['question_id']:r for r in read_jsonl(REV/'supervision.jsonl')}
     protected={r['pair_id'] for r in read_jsonl(ROOT/'exposure.jsonl') if r['protected_evaluation']}
-    reuse=set(eligible_reuse(original,oldlabs,protected))
+    isolated,aliases=source_isolation()
+    reuse=set(eligible_reuse(original,oldlabs,protected|isolated))
     rows=[dict(r,split='train',historical_split=r['split']) for r in original if r['pair_id'] in reuse]
     labels=[oldlabs[r['question_id']] for r in rows];geo=[r for r in read_jsonl(REV/'review_geometry.jsonl') if r['pair_id'] in reuse]
     counts=Counter(('train',r['part'],oldlabs[r['question_id']]['semantic_answer']) for r in rows if r['frame']=='body')
+    previous={r['pair_id']:r['split'] for r in read_jsonl(ROOT/'inputs.jsonl')} if (ROOT/'inputs.jsonl').exists() else {}
+    assigned=reserve_existing_splits(candidates,byid,passed,isolated,previous,counts)
     allocations=[]
     for candidate in candidates:
         sid=candidate['sample_id'];d=byid.get(sid)
-        if not d or d.get('status')!='verified' or sid not in passed:continue
+        if not d or d.get('status')!='verified' or sid not in passed or sid in isolated:continue
         if d.get('human_review') is not None:raise ValueError('assistant receipt cannot invent human review; use actual spotcheck receipts')
         if sha256(d['review_image'])!=d['review_image_sha256']:raise ValueError('changed review image')
         if d['image_sha256']!=candidate['sha256']:raise ValueError('wrong original image')
@@ -292,15 +322,17 @@ def compile_reviews():
         anchor=[sum(a[k] for a in anchors)/2 for k in (0,1)]
         screen=screen_relation(d['target_box'],anchor,max(2,.02*(d['owner_box'][2]-d['owner_box'][0])))
         if screen not in ('left','right'):raise ValueError('ambiguous screen label')
-        dest=next((split for split,quota in [('dev',25),('final',50),('train',250)] if counts[split,part,side]<quota),None)
+        dest=assigned.get(sid) or next((split for split,quota in [('dev',25),('final',50),('train',250)] if counts[split,part,side]<quota),None)
         if dest is None:continue
         if set(d['pair_questions'])!={'body','screen'}:raise ValueError('paired questions required')
         for frame,answer in [('body',side),('screen',screen)]:
             row=dict(question_id=sid+'_'+frame,pair_id=sid,source_group=candidate['source_group'],image=str(Path('data/mirrorqa_dedup_v1/images')/candidate['image']),image_sha256=candidate['sha256'],question=d['pair_questions'][frame],frame=frame,split=dest,part=part,accepted=True)
             row['question_version']=question_key(row);rows.append(row)
             labels.append(dict(question_id=row['question_id'],question_version=row['question_version'],semantic_answer=answer,accepted=True,label_origin='assistant_visual_supervision_group_checked',evidence_verified=False))
-        geo.append(dict(pair_id=sid,geometry=d,human_review=None,accepted=True,evidence_verified=False));counts[dest,part,side]+=1
+        geo.append(dict(pair_id=sid,geometry=d,human_review=None,accepted=True,evidence_verified=False))
+        if sid not in assigned:counts[dest,part,side]+=1
         allocations.append(dict(sample_id=sid,split=dest,part=part,identity=side,decision_sha256=sha256_receipt(d)))
+    for row in rows:row['source_group']=aliases.get(row['pair_id'],row['source_group'])
     write_jsonl(ROOT/'inputs.jsonl',rows);write_jsonl(ROOT/'supervision.jsonl',labels);write_jsonl(ROOT/'review_geometry.jsonl',geo);write_jsonl(ROOT/'allocation.jsonl',allocations)
     status=json.loads((ROOT/'status.json').read_text());status.pop('compute_running',None);status['accepted']={s:sum(v for (split,part,side),v in counts.items() if split==s) for s in TARGET};status['missing']={s:TARGET[s]-status['accepted'][s] for s in TARGET};status['accepted_train_strata']=training_strata(rows,{r['question_id']:r for r in labels});status['accepted_new']=len(allocations);status['reviewed_candidate_sources']=len(byid);status['excluded_candidate_sources']=sum(r.get('status')=='excluded' for r in decisions);status['status']='labels_complete_tools_pending' if not any(status['missing'].values()) else 'partially_accepted_reviews_pending';write_json(ROOT/'status.json',status);verify();report()
 
