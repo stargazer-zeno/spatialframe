@@ -896,3 +896,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_sources_v2/review_batch05/`：generated/助手审核，恢复9图的逐张决定、原问题及修订、几何/侧别、seed20260920抽检计划与全组签名回执、状态和哈希核验；6有效3排除，尚待新版来源隔离。输入为recovered_source_preannotation真实raw与原图，非模型训练输入。
 - `artifacts/pipeline_1k_v1/recovered_source_preannotation/review_tests.log`：generated，本次标签交付完整unittest结果；`pose_review/corrected_*.jpg`和局部图仅NAS保留，回执绑定实际查看叠图SHA。
 - `data/annotations/pipeline_1k_sources_v2/review_inventory.json`：generated，汇总batch01—05的75审核/66有效/9排除，标签库存不等于正式接收量；正式成员以pipeline_1k_v1清单为准。
+
+- `data/annotations/pipeline_1k_sources_v3/review_batch01/`：generated/助手审核，16候选原图和真实pose核验后的配对题、几何/侧别、排除理由、seed20260920计划、全组回执签名和完整性审计；13有效（左11右2）/3排除，来源隔离待完成，不能直接作正式训练输入。
+- `data/annotations/pipeline_1k_sources_v3/review_inventory.json`：generated，本批16逐图审核状态汇总；区别于54下载图首筛以及正式接收数量。
+- `artifacts/pipeline_1k_v1/remaining_source_screening/review_tests.log`：generated，本次标签交付完整unittest结果；`pose_review/corrected_01.jpg`至`corrected_04.jpg`为实际查看修正叠图，仅NAS保留，其SHA绑定于审核回执。输入真实原图和审核框点，渲染不构成新证据。
