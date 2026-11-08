@@ -4,6 +4,15 @@
 
 
 
+## 2026-11-09 当前：数据独立审计通过，原550题V3进程继续运行
+
+- 原正式run仍为artifacts/runs/20261108T200729Z_pengxingchen-91_pipeline_1k_v3_completion；pengxingchen-91实际PID2938395与命令一致，tmux=pipeline-1k-v3-completion。本轮核查已从10推进至28/550（以实时status/raw为准），无重启、无修改运行源码或输入。尚未publish，正式工具覆盖仍2050题。
+- 新增只读audit_pipeline_1k_delivery_data.py，按实际文件复算1300唯一像素源/2600题、全部配对/图像哈希/可读性/框和关节点/身体标签/画面锚点、来源组件/cohort/历史评价保护、1008个当前扩充助手签名与正式几何完全相符。结果delivery_data_audit.json=passed；训练四层250、开发四层25、评价四层50。
+- 审核来源计数：147源有实际历史human_review记录，1153为assistant_only（其中145有既有用户批次确认，但不冒充逐张人工）；全部保留evidence_verified=false。历史暴露索引是稀疏历史表，927新候选不在索引中，来源由冻结候选与当前审核记录追溯，不能据此宣称独立来源。independent_final=false。
+- 首次诊断按单一坐标数组/全覆盖暴露表假设读取，误报了145份嵌套position/available格式和927条稀疏索引缺项；已依据历史真实schema修正审计读取，保留delivery_data_audit_initial_schema_diagnostic.json。没有改写原标签、几何、输入或暴露记录，也没有把诊断误报当数据质量失败；修正后的全部几何/签名/分层检查通过。
+- 当前数据审计只证明结构/几何/来源记录一致，不替代历史视觉审查，不证明550题工具已完成。源基点70287ee6eee9639b08b64c2189a262b14ce7d404，分支research/visual-agent-rl-v1-20261024；两份无关console dirty保留。完整unittest 380项通过（22.825秒），见delivery_data_tests.log。
+- 下一继续监督同一run至终态，按下一节完整raw核验后publish，再刷新verify/report、外部图片路径、资源索引、工具独立复算和中文全量交付。不要重跑模型、提前发布或标记goal完成。本轮不启动训练。
+
 ## 2026-11-09 当前：550题真实V3补齐已启动，尚未发布
 
 - 新增complete_pipeline_1k_tools.py独立prepare/run/publish入口，只将正式image路径/问题/身份字段送入冻结DenseLocator和V3 render，不读取监督标签/审核几何。严格核对旧raw、tool_verification、backend源码/映射、旧视图哈希、全部输入图片及实际模型文件；2050题可复用，550题新执行，14过时记录保留。运行输出仅在独立run，完整正式raw核验后才允许publish；无resume，不混入smoke结果。

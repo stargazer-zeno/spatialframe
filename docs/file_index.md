@@ -5,6 +5,15 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 千图只读数据交付审计
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/audit_pipeline_1k_delivery_data.py|--out JSON；正式数据/历史两种几何schema/来源图/助手签名→独立配对、分层、几何、像素和来源记录核验；不改工具运行输入，不证明工具已齐|active|
+|artifacts/pipeline_1k_v1/delivery_data_audit.json|上述脚本的实际通过结果及完整文件哈希、审核来源计数，1300源/2600题/1008助手签名|generated|
+|artifacts/pipeline_1k_v1/delivery_data_audit_initial_schema_diagnostic.json|保留初次schema假设不匹配的诊断，非当前验收结论；145嵌套坐标与927稀疏暴露索引经真实schema适配|archive/generated|
+|artifacts/pipeline_1k_v1/delivery_data_tests.log|只读数据审计阶段完整unittest结果|generated|
+
 ## 千图V3观察缺项补齐
 
 |路径|用途、使用与输入输出|状态|
