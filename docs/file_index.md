@@ -911,3 +911,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_sources_v3/source_isolation_v2.json`：generated/冻结，214来源的统一组件/cohort、75有效代表/4备用、绑定输入哈希；由merge入口生成，供remaining编译器使用，非模型输入。
 - `artifacts/pipeline_1k_v1/remaining_compile_*`：generated，实际编译、独立归档复算、浏览器页面核验和完整测试；截图仅NAS。run为20261108T184946Z_pengxingchen-91_pipeline_1k_remaining_compile，保存旧正式tar/source/snapshot；新增12左图，正式982/100/200，V3待补514题。
 - `artifacts/pipeline_1k_v1/source_merge_initial_snapshot.json`：generated/历史，来源图首次生成后补充绑定冻结来源元数据之前的未编译快照；仅NAS保留，当前权威图为v3/source_isolation_v2.json。
+
+- `scripts/annotation/acquire_pipeline_1k_topup.py`：active，补缺第二冻结队列获取入口；`PYTHONPATH=src python scripts/annotation/acquire_pipeline_1k_topup.py --out 新目录`，六固定主题、许可筛选、排除旧来源ID、seed排序，复用标准960px下载器和许可检查，成功80后停止，429立即停止；不支持覆盖/重跑现有目录。输入旧冻结队列/下载哈希，输出元数据/图片/真实失败，不生成标签。
+- `data/annotations/pipeline_1k_sources_v4/`：generated，135冻结候选rank228—362、6搜索原响应、许可/作者、config/源码快照、91尝试逐项thumbnail元数据、downloads和summary；80成功11尺寸失败，完整images只留NAS，紧凑记录Git。后44未尝试，所有候选未接收。
+- `artifacts/pipeline_1k_v1/topup_sources_*`：generated，获取run/tmux/主机身份、独立哈希/版本/尺寸/许可及冻结顺序审计、完整unittest；console是运行记录，不替代summary，PID已退出。
+- `artifacts/pipeline_1k_v1/topup_screening_01/`和`topup_screening_02/`：generated/助手首筛，每批20成功下载快照、5实际查看表SHA、逐项状态和不含答案的盲预标注包/summary；图片仅NAS。累计14预标注候选/19排除/7关联待审，未运行预标注或接收标签。
+- `artifacts/pipeline_1k_v1/topup_screening_audit.json`：generated，前40身份唯一性、原图/查看图哈希及14模型输入字段白名单的独立核验，非标签质量验收。

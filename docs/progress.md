@@ -4,6 +4,15 @@
 
 
 
+## 2026-11-09 当前：补缺新队列135冻结，80图获取完成，前40首筛完成
+
+- 新独立acquire_pipeline_1k_topup.py按固定六主题（violin player/cello player/bass guitarist/acoustic guitarist/recurve archery/baseball catcher）、每主题25、许可/署名/尺寸过滤，排除旧227全部来源ID，再seed20260920排序。135新候选冻结rank228—362，不依据答案或模型表现排序。目录pipeline_1k_sources_v4；不是80已标注或已接收图。
+- 按序尝试91项，80成功、11失败，达到本批80成功上限后正常退出；44尚未尝试。11失败均实际尺寸与API thumbnail声明不符，实际文件/元数据保留，未当成功图。旧下载清单不改。独立核验80图真实解码/尺寸/哈希、原始SHA1版本、许可/作者、逐项API metadata以及整个冻结顺序，详见topup_sources_audit.json。
+- queue SHA=36dc6623ce655263ee74786ace37c3cf330c4dab2597951f29b1e056e7d79129；downloads SHA=ad48e9de3b9b28246884be725549f5a8c7f6861119aae5b854b3653ff8affea9。run_id=20261108T185350Z_pengxingchen-91_pipeline_1k_topup，主机pengxingchen-91，PID2929172及tmux pipeline-1k-topup均已退出；无GPU/训练/等待器。实际源码及helper SHA在config，runner_source快照留存。
+- 实际查看前40成功图的10张接触表，14 ready_for_machine_preannotation、19 excluded_validity、7 pending_source_relation。两份无左右答案blind包各7题，模型字段白名单、原图及查看表哈希核验通过；预标注尚未启动，后40成功图尚未首筛。器材特写、裁掉手/双肩、细节不足及绘画等逐项排除理由保存；相似贝斯手、吉他手、射箭场景仅记关联待审，不冒充已证重复。
+- 正式仍982/100/200、缺上肢左18、514题V3待补；inputs SHA仍524aa391ba8b3d1a8bdfa09555220ea7d131dba4e74893fb054e144a5de24d50。所有新候选accepted=false/human_review=null/evidence_verified=false。源码基点cbab1ba，分支research/visual-agent-rl-v1-20261024，无关dirty保留；完整测试见topup_sources_tests.log。
+- 下一首筛剩40成功图→复用真实DINO/RTMW对盲包预标注（首次需路径适配v4，单张实际空闲GPU）→逐图核验/错误组全查→与旧图库及本批来源去重→按冻结rank编译补18左图。库存不足再尝试冻结44余项，不重跑91旧尝试、不覆盖v4目录。随后真实V3和最终验收；本轮仅获取/首筛阶段完成，千图任务未完成。
+
 ## 2026-11-09 当前：统一来源图完成，新增12上肢左图入库，训练982／缺18
 
 - 新增merge_pipeline_1k_sources.py，将214成功来源、旧来源分组、27检索关联对、21人工式助手来源链接及91签名标签审核合并。79有效标签得到75有效代表、4同源备用；已有51正式外部图全部保留。新source_isolation_v2在v3目录，旧v1不改，所有输入哈希绑定；同日Bitola观众图加入已有train-only cohort但保留不同主体组件。
