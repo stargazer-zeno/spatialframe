@@ -129,6 +129,12 @@ def validate_pair(pair):
             raise ValueError('paired input identity mismatch: '+key)
 
 
+def training_strata(rows, labels):
+    """Count current training sources using only their body-question labels."""
+    return dict(Counter(r['part']+'/'+labels[r['question_id']]['semantic_answer']
+                        for r in rows if r['split']=='train' and r['frame']=='body'))
+
+
 def verify():
     rows=read_jsonl(ROOT/'inputs.jsonl');labels=read_jsonl(ROOT/'supervision.jsonl');lab={r['question_id']:r for r in labels}
     if len(lab)!=len(labels) or len(rows)!=len(lab):raise ValueError('label identity mismatch')
@@ -145,6 +151,7 @@ def verify():
     status=json.loads((ROOT/'status.json').read_text())
     actual_counts={split:sum(pair[0]['split']==split for pair in groups.values()) for split in TARGET}
     if actual_counts!=status['accepted']:raise ValueError('status counts disagree with actual pairs')
+    if training_strata(rows,lab)!=status['accepted_train_strata']:raise ValueError('training strata disagree with actual body labels')
     result=dict(status='passed_for_actual_partial_assets',pairs=len(groups),questions=len(rows),accepted=actual_counts,target_complete=actual_counts==TARGET,missing={s:TARGET[s]-actual_counts[s] for s in TARGET},evidence_verified=False)
     observation_file=ROOT/'observations.jsonl'
     observed=read_jsonl(observation_file) if observation_file.exists() else []
@@ -295,7 +302,7 @@ def compile_reviews():
         geo.append(dict(pair_id=sid,geometry=d,human_review=None,accepted=True,evidence_verified=False));counts[dest,part,side]+=1
         allocations.append(dict(sample_id=sid,split=dest,part=part,identity=side,decision_sha256=sha256_receipt(d)))
     write_jsonl(ROOT/'inputs.jsonl',rows);write_jsonl(ROOT/'supervision.jsonl',labels);write_jsonl(ROOT/'review_geometry.jsonl',geo);write_jsonl(ROOT/'allocation.jsonl',allocations)
-    status=json.loads((ROOT/'status.json').read_text());status.pop('compute_running',None);status['accepted']={s:sum(v for (split,part,side),v in counts.items() if split==s) for s in TARGET};status['missing']={s:TARGET[s]-status['accepted'][s] for s in TARGET};status['accepted_new']=len(allocations);status['reviewed_candidate_sources']=len(byid);status['excluded_candidate_sources']=sum(r.get('status')=='excluded' for r in decisions);status['status']='labels_complete_tools_pending' if not any(status['missing'].values()) else 'partially_accepted_reviews_pending';write_json(ROOT/'status.json',status);verify();report()
+    status=json.loads((ROOT/'status.json').read_text());status.pop('compute_running',None);status['accepted']={s:sum(v for (split,part,side),v in counts.items() if split==s) for s in TARGET};status['missing']={s:TARGET[s]-status['accepted'][s] for s in TARGET};status['accepted_train_strata']=training_strata(rows,{r['question_id']:r for r in labels});status['accepted_new']=len(allocations);status['reviewed_candidate_sources']=len(byid);status['excluded_candidate_sources']=sum(r.get('status')=='excluded' for r in decisions);status['status']='labels_complete_tools_pending' if not any(status['missing'].values()) else 'partially_accepted_reviews_pending';write_json(ROOT/'status.json',status);verify();report()
 
 
 def sha256_receipt(value):

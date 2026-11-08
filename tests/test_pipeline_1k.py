@@ -4,7 +4,7 @@ Run unittest discovery; synthetic identities exercise historical split precedenc
 and pending-label rejection without image/model resources.
 """
 import unittest
-from mirrorframe.pipeline_1k import eligible_reuse, pair_id, split_role, passed_review_groups, sha256_receipt, validate_pair
+from mirrorframe.pipeline_1k import eligible_reuse, pair_id, split_role, passed_review_groups, sha256_receipt, validate_pair, training_strata
 
 
 class ThousandImageTests(unittest.TestCase):
@@ -52,3 +52,11 @@ class ThousandImageTests(unittest.TestCase):
         for key,value in [('image','b.jpg'),('image_sha256','b'),('split','dev'),('source_group','other')]:
             with self.subTest(key=key),self.assertRaises(ValueError):
                 validate_pair([body,dict(screen,**{key:value})])
+
+    def test_training_strata_include_new_sources_not_screen_or_dev(self):
+        rows=[dict(question_id='old_body',split='train',frame='body',part='upper'),
+              dict(question_id='new_body',split='train',frame='body',part='upper'),
+              dict(question_id='new_screen',split='train',frame='screen',part='upper'),
+              dict(question_id='dev_body',split='dev',frame='body',part='lower')]
+        labels={r['question_id']:dict(semantic_answer='right' if r['frame']=='body' else 'left') for r in rows}
+        self.assertEqual(training_strata(rows,labels),{'upper/right':2})

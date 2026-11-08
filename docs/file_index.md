@@ -791,7 +791,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/annotation/preannotate_pipeline_1k.py`：active；--packet/--out/--limit；无答案候选图→真实DINO/RTMW预测，当前NAS资源映射，不接受标签。
 - `scripts/annotation/propose_pipeline_1k.py`：active；--preannotation/--out/--limit；基础VLM与实际pose→机器语义候选原文、问题、几何及失败；不自动接收。
 - `scripts/annotation/render_pipeline_1k_proposals.py`：active；--run；真实候选与图像→叠图、原文审核页和索引，不记录虚构审核。
-- `tests/test_pipeline_1k.py`：active；unittest；验证旧train被后续eval/cohort覆盖、pending标签不复用与分层上限。
+- `tests/test_pipeline_1k.py`：active；unittest；验证旧train被后续eval/cohort覆盖、pending标签不复用、分层上限与新增训练body分层计数。
 - `docs/pipeline_1k_v1_report.md`：active；执行协议、真实状态与边界，输入清点/运行日志和实际审核。
 - `data/annotations/pipeline_1k_v1/`：generated；pipeline_1k生成的版本化数据、候选、真实审核记录和资源索引；状态含缺口，未达标不能训练。
 - `artifacts/pipeline_1k_v1/`：generated；预标注/机器候选启动与日志、测试、首批视觉图板及两次清点错误留档；preflight不是正式训练输入，完整run由launch定位NAS。
@@ -799,4 +799,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/annotation/review_pipeline_1k_sheets.py`：active；--run/--start/--count/--reviewed；原图及真实候选或明确修订→坐标网格视觉核验图板与来源SHA索引；不生成审核决定。
 - `artifacts/tool_views/pipeline_1k_v1/inspection/`：generated/NAS；上述脚本生成的实际查看证据，逐项审核记录绑定图片SHA；保留授权、原始候选及助手修订分离。
 
-- `artifacts/pipeline_1k_v1/`审核续接产物：review_authorization引用、group01—08逐项/修正叠图统计、review_revisions旧决定、semantic_full_reviewed_prefix压缩原文前缀、assistant_review_audit_0080/0160哈希核验、distribution_0160分层/库存缺口、review_visual_resources_0160视觉资源SHA、semantic_full完整机器原文压缩及哈希、training_only_reserve_audit待核查库存，以及tmux启动记录/冻结源码快照、测试和浏览器证据；generated，紧凑证据Git，后台活动日志与完整run仅NAS。库存不是接受结果。
+- `artifacts/pipeline_1k_v1/`审核续接产物：review_authorization引用、group01—10逐项/修正叠图统计、review_revisions旧决定、semantic_full_reviewed_prefix压缩原文前缀、assistant_review_audit_0080/0160/0200哈希及几何核验、distribution_0160/0200分层/库存缺口、review_visual_resources_0160/0200视觉资源SHA、training_reserve_pair_audit_0200备用配对拒收原因、additional_inventory_audit_0200原test库存隔离、semantic_full完整机器原文压缩及哈希、training_only_reserve_audit待核查库存，以及tmux启动记录/冻结源码快照、测试和浏览器证据；generated，紧凑证据Git，后台活动日志与完整run仅NAS。库存不是接受结果。

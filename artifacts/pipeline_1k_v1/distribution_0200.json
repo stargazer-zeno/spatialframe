@@ -1,0 +1,67 @@
+{
+  "strata": [
+    {
+      "split": "dev",
+      "part": "upper",
+      "identity": "left",
+      "sources": 25,
+      "questions": 50
+    },
+    {
+      "split": "dev",
+      "part": "upper",
+      "identity": "right",
+      "sources": 25,
+      "questions": 50
+    },
+    {
+      "split": "final",
+      "part": "upper",
+      "identity": "left",
+      "sources": 49,
+      "questions": 98
+    },
+    {
+      "split": "final",
+      "part": "upper",
+      "identity": "right",
+      "sources": 50,
+      "questions": 100
+    },
+    {
+      "split": "train",
+      "part": "lower",
+      "identity": "left",
+      "sources": 67,
+      "questions": 134
+    },
+    {
+      "split": "train",
+      "part": "lower",
+      "identity": "right",
+      "sources": 78,
+      "questions": 156
+    },
+    {
+      "split": "train",
+      "part": "upper",
+      "identity": "left",
+      "sources": 73,
+      "questions": 146
+    },
+    {
+      "split": "train",
+      "part": "upper",
+      "identity": "right",
+      "sources": 76,
+      "questions": 152
+    }
+  ],
+  "inputs_sha256": "7d8b499b17524492260cd71ebbf336a1ddfcc1952a968fe5b2367071d54649ec",
+  "actual_sources": 443,
+  "actual_questions": 886,
+  "upper_supply_lower_bound_shortage": 25,
+  "shortage_reason": "Upper quota650; historical upper148 + fresh527 - already excluded50 = at most625; remaining validity unverified.",
+  "unreviewed_candidates": 965,
+  "evidence_verified": false
+}

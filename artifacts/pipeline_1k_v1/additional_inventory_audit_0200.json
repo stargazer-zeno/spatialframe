@@ -1,0 +1,42 @@
+{
+  "status": "inventory_only_no_new_acceptance",
+  "outside_current_reserve": 600,
+  "outside_parts": {
+    "upper": 297,
+    "lower": 303
+  },
+  "original_split_counts": {
+    "test": 600
+  },
+  "decision": "These 600 are original test identities, not additional training supply. Preserve original split; no images, answers or model evaluation opened by this audit.",
+  "training_reserve_prior_status": [
+    {
+      "part": "human_lower_limb",
+      "status": "excluded",
+      "count": 105
+    },
+    {
+      "part": "human_lower_limb",
+      "status": "verified",
+      "count": 25
+    },
+    {
+      "part": "human_upper_limb",
+      "status": "excluded",
+      "count": 42
+    },
+    {
+      "part": "human_upper_limb",
+      "status": "verified",
+      "count": 45
+    }
+  ],
+  "files": {
+    "artifacts/audit/manifest.jsonl": "5d925645b976f6564465cf2340991eea4f09bcbeb58b167a44809c9a8c40a9cc",
+    "data/annotations/expansion_v1/reserve_queue.jsonl": "448f6dae5709a4d30112bbfda3f9fba1114f8496620c6a88b32e93dc7070ad88",
+    "data/annotations/pipeline_1k_v1/exposure.jsonl": "7acb12d4994e7bf20448031b4741d39706fde793fff9cde3c996a67623a3d1bf",
+    "data/annotations/expansion_v1/near_candidates.jsonl": "f342fb9505c34a634ca682e375231f0fa37e4f433a07777a765cb4e6837151cc",
+    "artifacts/pipeline_1k_v1/training_only_reserve_audit.jsonl": "d9d1f28f3a4d19be9e43edb085c10e31df92c96599378cb4b987c0f23c4e2907"
+  },
+  "evidence_verified": false
+}
