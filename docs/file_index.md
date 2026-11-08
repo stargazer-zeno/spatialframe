@@ -870,3 +870,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `data/annotations/pipeline_1k_sources_v2/review_batch04/`、`review_inventory.json`：助手审核资产，第四批13回执/11有效2排除、原问题与几何修订/排除依据、抽检与签名，以及全部66标签库存60有效6排除；来源待隔离，非正式训练数据。
 - `artifacts/pipeline_1k_v1/source_screening_04/pose_review_resources.json`、`review_tests.log`：generated，5姿态网格/4修正叠图/2细节图实际查看SHA及完整测试；图片仅NAS。
+
+- `scripts/annotation/audit_pipeline_1k_external_duplicates.py`：active，新来源全库裁切/镜像审计，`PYTHONPATH=src python scripts/annotation/audit_pipeline_1k_external_duplicates.py --out 新run`；输入旧audit manifest、新来源downloads、正式输入及exposure；复用旧几何匹配，输出实际哈希核验、检索边和视觉复核接触表，不自动接收来源。
+- `artifacts/pipeline_1k_v1/external_duplicates_*`：generated，以上入口生成的launch、compact config/summary/edges、369测试日志；助手逐对adjudication_v1.jsonl、review_summary与resources绑定6张实际查看接触表及源码/清单SHA。完整run/图片在NAS `artifacts/runs/20261108T175255Z_pengxingchen-91_pipeline_1k_external_duplicates/`，逐对判定不等于已执行划分隔离。
+- `artifacts/pipeline_1k_v1/external_exact_hash_audit.json`：generated，5630实际文件哈希已由完成的扫描核验；无字节相同文件不代表无视觉重复，绑定run summary。
+- `artifacts/pipeline_1k_v1/external_source_relation_queue.jsonl`：generated，43首筛来源关联待审项，汇总既有来源页/作者/日期/类别和原理由；不是最终拒收或独立性证明，供下一来源分组使用。
