@@ -799,7 +799,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/annotation/review_pipeline_1k_sheets.py`：active；--run/--start/--count/--reviewed；原图及真实候选或明确修订→坐标网格视觉核验图板与来源SHA索引；不生成审核决定。
 - `artifacts/tool_views/pipeline_1k_v1/inspection/`：generated/NAS；上述脚本生成的实际查看证据，逐项审核记录绑定图片SHA；保留授权、原始候选及助手修订分离。
 
-- `artifacts/pipeline_1k_v1/`审核续接产物：review_authorization引用、group01—45逐项/修正叠图统计、group42_near_duplicate_review裁切重复排除关联、review_revisions旧决定、semantic_full_reviewed_prefix压缩原文前缀、assistant_review_audit_0080/0160/0200/0240/0280/0300/0320/0360/0380/0400/0420/0440/0460/0480/0500/0520/0540/0560/0580/0600/0620/0640/0660/0680/0700/0720/0740/0760/0780/0800/0820/0840/0860/0880/0900哈希及几何核验、distribution_0160/0200/0240/0300/0400/0500/0620/0760分层/库存缺口、review_visual_resources_0160/0200/0240/0280/0300/0320/0360/0380/0400/0420/0440/0460/0480/0500/0520/0540/0560/0580/0600/0620/0640/0660/0680/0700/0720/0740/0760/0780/0800/0820/0840/0860/0880/0900视觉资源SHA、training_reserve_pair_audit_0200备用配对拒收原因、additional_inventory_audit_0200原test库存隔离、semantic_full完整机器原文压缩及哈希、training_only_reserve_audit待核查库存，以及tmux启动记录/冻结源码快照、测试和浏览器证据；generated，紧凑证据Git，后台活动日志与完整run仅NAS。库存不是接受结果。
+- `artifacts/pipeline_1k_v1/`审核续接产物：review_authorization引用、group01—45逐项/修正叠图统计、group42_near_duplicate_review裁切重复排除关联、review_revisions旧决定、semantic_full_reviewed_prefix压缩原文前缀、assistant_review_audit_0080/0160/0200/0240/0280/0300/0320/0360/0380/0400/0420/0440/0460/0480/0500/0520/0540/0560/0580/0600/0620/0640/0660/0680/0700/0720/0740/0760/0780/0800/0820/0840/0860/0880/0900哈希及几何核验、distribution_0160/0200/0240/0300/0400/0500/0620/0760/0900分层/库存缺口、review_visual_resources_0160/0200/0240/0280/0300/0320/0360/0380/0400/0420/0440/0460/0480/0500/0520/0540/0560/0580/0600/0620/0640/0660/0680/0700/0720/0740/0760/0780/0800/0820/0840/0860/0880/0900视觉资源SHA、training_reserve_pair_audit_0200备用配对拒收原因、additional_inventory_audit_0200原test库存隔离、semantic_full完整机器原文压缩及哈希、training_only_reserve_audit待核查库存，以及tmux启动记录/冻结源码快照、测试和浏览器证据；generated，紧凑证据Git，后台活动日志与完整run仅NAS。库存不是接受结果。
 
 - `artifacts/pipeline_1k_v1/group23_pose_recovery/`：generated；group23_pose_recovery_launch定位独立CPU2真实RTMW补算；source.py为本次执行快照（原图及显式标注裁剪→两条真实pose），run/predictions/manifest绑定来源与SHA；仅标注使用，不是冻结V3输出。原预标注失败保持不变，完整run与补算叠图保留NAS。
 
@@ -816,3 +816,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_1k_v1/browser_0620.json`、`compile_0620_tests.log`：generated；编译后798图/1596题页面、2462图片与363测试验收；启动临时localhost服务已关闭。
 
 - `artifacts/pipeline_1k_v1/tools_group38_completed.json`、`tools_group38_raw_audit.json`、`tools_group38_console.log`、`browser_tools_group38.json`、`browser_tools_group38_initial_check.json`：冻结1832题工具终态、逐项输入身份/run原文核验与更新页面浏览器检查；由tools_run及交付审计生成，输入冻结清单与真实V3记录，输出统计/哈希/失败保留证明；generated，紧凑证据Git，完整run与图片NAS。
+
+- `artifacts/pipeline_1k_v1/compile_0900_audit.json`、`compile_0900_console.log`、`compile_0900_tests.log`、`browser_0900.json`：900张复核编译后的新增训练、旧题/标签不变、配额/精确身份/签名审计和全量测试、页面解码记录；输入当前清单与8b6a340旧清单，输出核验及分层证据；generated，Git。
+- `artifacts/pipeline_1k_v1/tools_group45_launch.json`、`tools_group45_launch_source.py`：冻结2064题清单只补232题正式V3的tmux启动身份/源码快照；generated，Git，活动日志及完整run仅NAS。
