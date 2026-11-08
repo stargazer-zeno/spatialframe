@@ -878,3 +878,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `data/annotations/pipeline_1k_sources_v2/source_isolation_v1.json`：active/derived，160新来源组件、同日/人物/事件cohort约束、58已验标签有效代表和2关联备用；输入外部检索判定、逐张来源复核、冻结rank及既有标签。供新来源编译器读取，尚未改变正式清单；cohort仅可train，不将来源审核冒充标签接收。
 - `artifacts/pipeline_1k_v1/external_source_review/`：generated/助手来源审核，73图packet、10张实际查看网格哈希resources、source_adjudications逐图理由、43项resolved_queue、summary、integrity_audit及完整tests.log；网格图片只在NAS。输入保存的Commons元数据和原图、此前检索关系；9项仍需标签审核，原hold记录保留历史。
+
+- `scripts/annotation/compile_pipeline_1k_external.py`：active，外部已审来源增量编译入口；`PYTHONPATH=src python scripts/annotation/compile_pipeline_1k_external.py`，输入外部隔离/组签名/标签/实际图片，快照原正式目录后按剩余训练配额追加，不重建旧划分；复用页面并适配新图路径，输出审计/状态/资源索引，不运行工具或模型。
+- `tests/test_pipeline_external_compile.py`：active，验证冻结rank/配额/续接及图像、几何、来源错误拒绝；unittest发现执行，无模型计算。
+- `data/annotations/pipeline_1k_v1/external_resources.jsonl`：generated/active，51新接收图的真实路径与SHA、来源页和元数据SHA、标签签名、组件/cohort；由外部编译器生成，模型输入另在inputs.jsonl，不读取审核几何。
+- `artifacts/pipeline_1k_v1/external_compile_*`：generated，首次编译结果、NAS旧正式快照索引/实际源码哈希、独立归档复算、371完整测试及浏览器核验。run为`artifacts/runs/20261108T180918Z_pengxingchen-91_pipeline_1k_external_compile/`，完整快照及实际源码NAS保留，页面截图仅NAS。报告只验收实际970/100/200部分资产，工具待补490题。

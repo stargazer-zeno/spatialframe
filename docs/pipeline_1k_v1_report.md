@@ -1,6 +1,14 @@
 # 千图数据扩充：执行协议与当前状态
 
-用途：记录千图数据扩充的资源、隔离和审核边界；使用 `PYTHONPATH=src python -m mirrorframe.pipeline_1k prepare|verify|report|tools_run|compile_reviews`，当前进度见progress。本阶段不训练模型。
+用途：记录千图数据扩充的资源、隔离和审核边界；当前使用 `PYTHONPATH=src python scripts/annotation/compile_pipeline_1k_external.py` 追加外部来源，`python -m mirrorframe.pipeline_1k verify` 核验正式计数；旧prepare/compile_reviews不可覆盖当前清单，旧tools_run/report需要新路径适配，当前进度见progress。本阶段不训练模型。
+
+## 最新：训练970图，外部来源51图已编译
+
+正式970/100/200图，共1270图/2540题。四个训练层为上肢左220、上肢右250、下肢左250、下肢右250，仅缺上肢左30。外部来源先完成逐张标签审核及来源组件/cohort核查，再按冻结rank与剩余配额接收；不以工具成功率或模型成绩筛选。58有效来源代表中51接收、7右侧配额外备用，另2有效标签同源备用。
+
+独立外部编译保留全部旧题目、监督、几何和划分，新增102题图像来自pipeline_1k_sources_v2/images。新external_resources.jsonl绑定实际文件和来源元数据哈希，标签与输入分离。原正式文件快照及独立复算见artifacts/pipeline_1k_v1/external_compile_snapshot.json、external_compile_independent_audit.json；实际编译源码与最终入口版本分别留痕。
+
+当前V3有效2050题、待补490题；本轮未运行工具或训练，不将旧tool_verification完成状态用于新清单。页面新增51图浏览器实际加载和筛选通过，371完整测试通过。接下来按冻结候选继续补左侧，适配V3真实图片路径后补观察并最终验收；历史曝光与助手标注边界不变。以下为历史节点。
 
 ## 最新：关联来源已隔离，训练缺口81图
 

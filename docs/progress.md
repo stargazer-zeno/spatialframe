@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-09 当前：外部51图正式入库，训练970，剩30上肢左侧
+
+- 新增独立compile_pipeline_1k_external.py，复核来源隔离、组审核回执签名、实际原图/查看图哈希、尺寸、双肩几何及左右标签，按冻结rank填训练配额。60有效标签去掉2同源备用后58代表，本轮入库左23/右28共51图；剩7右侧为配额外备用。原图保留新目录，不复制进旧图库。
+- 正式train970/dev100/final200，共1270源图/2540题；训练上肢左220/右250、下肢左右各250，仅缺上肢左30。inputs SHA=1c680e8d435fffe25e1316fee8873f6da7624346d44aa105b06408f82b138269；supervision SHA=498f3b1d436714df8d809ee99c4553b9048886a586f7a6ad706213cc217f91fa。
+- 编译前全部正式文件已NAS快照，run为20261108T180918Z_pengxingchen-91_pipeline_1k_external_compile；snapshot/实际源码SHA及独立审计在external_compile_*。独立从归档复算确认旧inputs/supervision/geometry/allocation/exposure逐条保留、旧observations完全不变。最终入口增加metadata哈希预检，实际首次源码另存run/source.py，不混淆两版本。
+- 新external_resources.jsonl绑定51图的真实路径、来源页、许可元数据、标签回执签名、来源组件和cohort。同源/cohort限制保持train，模型输入字段白名单不含标签或几何。新human_review=null/evidence_verified=false，旧历史来源不改，independent_final仍false。
+- 原工具当前有效2050题、过期14条原文保留，待补490题（原388+新102）。旧tool_verification的complete不代表当前完成。旧pipeline_1k tools_run/report对外部路径有旧库假设，不能直接运行；不得调用旧compile_reviews覆盖外部新增。下次工具入口必须读取实际输入image路径，仅以原图和当前问题调用V3。
+- 页面已复用刷新，1270接收卡/215排除/23旧备用，总1508卡；新51图片浏览器全部实际加载、3374图片引用路径均存在、筛选通过，临时127.0.0.1服务已关闭。页面不含外部未接收候选，它们见来源review_inventory/隔离和审核资产，不能用页面计数概括全候选。371完整测试通过27.818秒，最终入口复跑无新增且清单不变。
+- 主机pengxingchen-91、基点b57b282、任务分支research/visual-agent-rl-v1-20261024，本轮无GPU/训练/下载进程，无关dirty保留。下一审核恢复9图/6来源组件并按冻结未用58来源补不足左侧→新路径V3入口补全部490及后续新增题→完整页面/来源/配额验收。千图交付仍未完成。
+
 ## 2026-11-09 当前：43来源待审项已解决，58有效来源代表可编译
 
 - 本轮实际查看73张相关来源图的10张接触表，逐项结合保存的作者/拍摄时间/来源页记录完成来源判定；43旧hold全部有新处置：34关联来源备用、7来源解决但仍需标签有效性复核、2撤回原关联假设后恢复标签审核。不是43张新接收，原首筛和标签回执不改。最新决策在external_source_review/resolved_queue.jsonl。
