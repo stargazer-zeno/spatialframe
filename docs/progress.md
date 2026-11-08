@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-08 千图扩充进行中：预标注完成，标签未接收
+
+- 用户授权1000训练/100开发/200最终评价图；只处理数据、不训练。正式目录data/annotations/pipeline_1k_v1，报告[pipeline_1k](pipeline_1k_v1_report.md)。
+- 历史split与cohort隔离后复用293训练图/586题；1165张未用于上述历史开发的候选已核验像素、冻结、全部完成真实DINO/RTMW预标注。新接收0，仍缺707训练、100开发、200评价图；候选不等于训练资产完成。
+- 586条复用真实V3记录中400ok/186unavailable；新候选仅预标注，未运行正式问题V3。所有predictions已压缩并逐字核验，来源见artifacts/pipeline_1k_v1/compact_manifest.json。
+- 基础模型语义smoke第一版目标指称丢失，已保留失败；第二版8题看图发现至少4个身体侧别错误。首组20张完整审核材料已生成（17待视觉审核、3未解决），入口artifacts/pipeline_1k_v1/group01_review.html。当前规则要求错误组整组人工复核，已询问是否明确改为Codex逐张视觉复核并保留助手来源；未获答复不能伪造组通过。
+- 主机pengxingchen-91、任务分支research/visual-agent-rl-v1-20261024，源基点bbd17c7与各run脚本快照。预标注及首组语义/渲染进程均已退出，GPU已释放；曾在tmux单卡执行，run身份见对应launch。旧无关dirty保留。没有训练或GPU等待器。
+- 最终361完整测试通过（27.539秒）；库存页1458卡/3筛选及首组20卡/40图/3筛选通过，浏览器临时服务已关闭。两次清点错误与语义失败不覆写。下一：根据实际审核要求完成首组核验及剩余标注，再按配额接收/补来源，最后正式V3与完整交付；当前是部分完成。
+
+
 ## 2026-11-08 当前终态：全部完成，观察到平均RL增益，稳定性未证实
 
 - 原v2完整负结果保留；替代answer_refinement_v1六训练、重载、2160回答现场复评及验收全部完成。详见[综合分析](answer_refinement_v1_analysis.md)、[完整结果](answer_refinement_v1_report.md)。

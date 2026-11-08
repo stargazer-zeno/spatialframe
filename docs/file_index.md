@@ -784,3 +784,14 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `docs/answer_refinement_v1_report.md`：generated；由 `python -m mirrorframe.answer_refinement_v1 report --output RUN` 从实际训练/评价raw生成完整成绩与成本。
 - `docs/answer_refinement_v1_analysis.md`：active；人工可读的综合验收，输入报告、独立审计、协议，说明平均增益与重复性/直答局限、停止边界。
 - `artifacts/answer_refinement_v1/`：generated；上述report、独立audit和浏览器核验生成的紧凑raw、SHA索引、训练记录、结果页面、测试和delivery；完整权重/run在resource_index指定NAS，非普通Git备份。
+
+## 千图数据扩充 pipeline_1k_v1
+
+- `src/mirrorframe/pipeline_1k.py`：active；CLI prepare/verify/report/tools_run/compile_reviews；最新接收与暴露记录→隔离输入/标签/候选/审核编译及真实观察。
+- `scripts/annotation/preannotate_pipeline_1k.py`：active；--packet/--out/--limit；无答案候选图→真实DINO/RTMW预测，当前NAS资源映射，不接受标签。
+- `scripts/annotation/propose_pipeline_1k.py`：active；--preannotation/--out/--limit；基础VLM与实际pose→机器语义候选原文、问题、几何及失败；不自动接收。
+- `scripts/annotation/render_pipeline_1k_proposals.py`：active；--run；真实候选与图像→叠图、原文审核页和索引，不记录虚构审核。
+- `tests/test_pipeline_1k.py`：active；unittest；验证旧train被后续eval/cohort覆盖、pending标签不复用与分层上限。
+- `docs/pipeline_1k_v1_report.md`：active；执行协议、真实状态与边界，输入清点/运行日志和实际审核。
+- `data/annotations/pipeline_1k_v1/`：generated；pipeline_1k生成的版本化数据、候选、真实审核记录和资源索引；状态含缺口，未达标不能训练。
+- `artifacts/pipeline_1k_v1/`：generated；预标注/机器候选启动与日志、测试、首批视觉图板及两次清点错误留档；preflight不是正式训练输入，完整run由launch定位NAS。

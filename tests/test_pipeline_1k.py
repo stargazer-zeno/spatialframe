@@ -1,0 +1,42 @@
+"""Check thousand-image reuse never launders later evaluation into training.
+
+Run unittest discovery; synthetic identities exercise historical split precedence
+and pending-label rejection without image/model resources.
+"""
+import unittest
+from mirrorframe.pipeline_1k import eligible_reuse, pair_id, split_role, passed_review_groups, sha256_receipt
+
+
+class ThousandImageTests(unittest.TestCase):
+    def test_later_eval_overrides_old_train(self):
+        row={'split':'old_train','pair_id':'p'}
+        self.assertEqual(split_role(row,'endpoint'),'evaluation')
+        self.assertEqual(split_role({'split':'new_eval'},'inputs'),'evaluation')
+        self.assertEqual(split_role(row,'inputs'),'observed')
+        self.assertEqual(split_role(dict(row,cohort='validation'),'selection'),'evaluation')
+
+    def test_protected_pending_and_quota(self):
+        rows=[];labels={}
+        for i in range(255):
+            r=dict(question_id=f'p{i}_body',pair_id=f'p{i}',frame='body',split='old_train',accepted=True,part='upper');rows.append(r)
+            labels[r['question_id']]=dict(accepted=True,semantic_answer='left')
+        labels['p1_body']['accepted']=False
+        result=eligible_reuse(rows,labels,{'p0'})
+        self.assertEqual(len(result),250)
+        self.assertNotIn('p0',result);self.assertNotIn('p1',result)
+
+    def test_frame_suffix_identity_only(self):
+        self.assertEqual(pair_id({'question_id':'mq_x_body'}),'mq_x')
+        self.assertEqual(pair_id({'pair_id':'mq_x','sample_id':'mq_other'}),'mq_x')
+
+    def test_error_requires_whole_group_real_human_checks(self):
+        groups=[dict(members=['a','b'],sampled_id='a')]
+        decisions={'a':{'status':'verified'},'b':{'status':'verified'}}
+        def check(s,kind='assistant',error=False):
+            return dict(resolved=True,reviewer_kind=kind,reviewer_id='reviewer',significant_error=error,decision_sha256=sha256_receipt(decisions[s]))
+        self.assertEqual(passed_review_groups(groups,{'a':check('a')},decisions),{'a','b'})
+        self.assertEqual(passed_review_groups(groups,{'a':check('a',error=True),'b':check('b')},decisions),set())
+        self.assertEqual(passed_review_groups(groups,{'a':check('a','human',True),'b':check('b','human')},decisions),{'a','b'})
+        self.assertEqual(passed_review_groups(groups,{},decisions),set())
+
+        self.assertEqual(passed_review_groups(groups,{'a':check('a'),'b':check('b')},decisions,known_errors={'a'}),set())
