@@ -1,0 +1,124 @@
+{
+  "image_sha256": "a126c51d8fd66a2ee1f90e6281ea5e4d4150d1b0616ffc78de8ceb3c2ec6072e",
+  "question": "侧卧在地毯上的绿衣女子的垫在头后方的手臂属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "woman wearing green shirt.",
+        "seconds": 7.752750858664513,
+        "candidates": [
+          {
+            "box": [
+              1.9132232666015625,
+              1.5364551544189453,
+              559.5538330078125,
+              465.76239013671875
+            ],
+            "score": 0.5682182312011719,
+            "label": "woman"
+          },
+          {
+            "box": [
+              1.696319580078125,
+              0.9076023101806641,
+              508.45281982421875,
+              408.9932861328125
+            ],
+            "score": 0.3818559944629669,
+            "label": "shirt"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "arm.",
+        "crop_box": [
+          0,
+          0,
+          616,
+          480
+        ],
+        "seconds": 7.127800442278385,
+        "candidates": []
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:侧卧在地毯上",
+        "unsupported_target_modifier:垫在头后方"
+      ],
+      "original": {
+        "owner_text": "侧卧在地毯上的绿衣女子",
+        "target_text": "垫在头后方的手臂",
+        "owner_query": "woman.",
+        "target_query": "arm.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "侧卧在地毯上的绿衣女子",
+        "target_text": "垫在头后方的手臂",
+        "owner_query": "woman wearing green shirt.",
+        "target_query": "arm.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "侧卧在地毯上的绿衣女子",
+        "target_text": "垫在头后方的手臂",
+        "owner_query": "woman wearing green shirt.",
+        "target_query": "arm.",
+        "direction": null,
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "侧卧在地毯上的绿衣女子",
+      "target_text": "垫在头后方的手臂",
+      "owner_query": "woman wearing green shirt.",
+      "target_query": "arm.",
+      "direction": null,
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        1.9132232666015625,
+        1.5364551544189453,
+        559.5538330078125,
+        465.76239013671875
+      ],
+      "score": 0.5682182312011719,
+      "label": "woman"
+    },
+    "error": "ValueError: no valid detection",
+    "elapsed_seconds": 14.880788661539555,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/.cache/spatialframe/answer_bandit_v2_recovery_runs/20261108T011823Z_pengxingchen-91_answer_bandit_v2_recovery/endpoint/actual_tool_014/V3.png",
+    "image_sha256": "6af0b8467ad673fd4d22cb4563dc2adbebb62e6d17f33d1c7b98f99ff96c140d",
+    "render_seconds": 0.06126660853624344
+  },
+  "evidence_verified": false
+}

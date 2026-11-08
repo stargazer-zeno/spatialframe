@@ -1,0 +1,124 @@
+{
+  "image_sha256": "041b27480c8bad0cc0fbde446cebee221329a4280bc5869aa3c04da80d403b14",
+  "question": "右侧黄绿背心女子的扶着马背的手属于其自身的左侧还是右侧？",
+  "tool": {
+    "status": "unavailable",
+    "observations": {},
+    "calls": [
+      {
+        "tool": "locate_owner",
+        "status": "ok",
+        "query": "woman wearing green tank top on the right.",
+        "seconds": 6.69895870052278,
+        "candidates": [
+          {
+            "box": [
+              311.9168701171875,
+              78.15278625488281,
+              604.7885131835938,
+              477.44317626953125
+            ],
+            "score": 0.603892982006073,
+            "label": "woman"
+          },
+          {
+            "box": [
+              443.420654296875,
+              185.1260986328125,
+              547.7008666992188,
+              349.7452392578125
+            ],
+            "score": 0.3448086977005005,
+            "label": "tank top"
+          }
+        ]
+      },
+      {
+        "tool": "locate_target",
+        "status": "ok",
+        "query": "hand.",
+        "crop_box": [
+          432,
+          168,
+          559,
+          367
+        ],
+        "seconds": 8.005241630598903,
+        "candidates": []
+      }
+    ],
+    "is_gold": false,
+    "backend": "Grounding DINO tiny + RTMW; CPU; deterministic fixed flow",
+    "query_trace": {
+      "version": "query_repair_v3",
+      "status": "ok",
+      "reasons": [],
+      "warnings": [
+        "unsupported_owner_modifier:黄",
+        "unsupported_target_modifier:扶马背"
+      ],
+      "original": {
+        "owner_text": "右侧黄绿背心女子",
+        "target_text": "扶着马背的手",
+        "owner_query": "woman on the right.",
+        "target_query": "hand.",
+        "direction": "right",
+        "anchor_family": "shoulder"
+      },
+      "queries": {
+        "owner_text": "右侧黄绿背心女子",
+        "target_text": "扶着马背的手",
+        "owner_query": "woman wearing green tank top on the right.",
+        "target_query": "hand.",
+        "direction": "right",
+        "anchor_family": "shoulder"
+      },
+      "draft": {
+        "owner_text": "右侧黄绿背心女子",
+        "target_text": "扶着马背的手",
+        "owner_query": "woman wearing green tank top on the right.",
+        "target_query": "hand.",
+        "direction": "right",
+        "anchor_family": "shoulder"
+      }
+    },
+    "queries": {
+      "owner_text": "右侧黄绿背心女子",
+      "target_text": "扶着马背的手",
+      "owner_query": "woman wearing green tank top on the right.",
+      "target_query": "hand.",
+      "direction": "right",
+      "anchor_family": "shoulder"
+    },
+    "selected_owner": {
+      "box": [
+        443.420654296875,
+        185.1260986328125,
+        547.7008666992188,
+        349.7452392578125
+      ],
+      "score": 0.3448086977005005,
+      "label": "tank top"
+    },
+    "error": "ValueError: no valid detection",
+    "elapsed_seconds": 14.70468758419156,
+    "tool_calls": 2,
+    "version": "visual_assistance_v1",
+    "evidence_verified": false,
+    "dense_points": [],
+    "edges": [],
+    "failure_kind": "detection_failed"
+  },
+  "view": {
+    "variant": "V3",
+    "fallback": true,
+    "coordinates": "",
+    "point_positions": [],
+    "edges": [],
+    "failure_kind": "detection_failed",
+    "image": "/root/.cache/spatialframe/answer_bandit_v2_recovery_runs/20261108T011823Z_pengxingchen-91_answer_bandit_v2_recovery/endpoint/actual_tool_002/V3.png",
+    "image_sha256": "a16f3999b01dcb4949c385d29484a0ebc388ed65fb2efd422a0b9676aa165c71",
+    "render_seconds": 0.11044559068977833
+  },
+  "evidence_verified": false
+}

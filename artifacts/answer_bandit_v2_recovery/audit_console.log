@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/audit_answer_bandit_v2_recovery.py", line 211, in <module>
+    print(json.dumps(audit(args.run),ensure_ascii=False),flush=True)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/audit_answer_bandit_v2_recovery.py", line 151, in audit
+    assert all_eval[str(Path(v['evaluation'])/f"epoch_{v['epoch']}")]['correct']==v['correct']
+KeyError: '/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261107T074240Z_pengxingchen-91_answer_bandit_v2/dev_screen_b0.02_lr3e-06_RL/epoch_1'

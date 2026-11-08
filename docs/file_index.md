@@ -761,3 +761,20 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |artifacts/runs/*answer_bandit_v2_recovery*/|新补评/终评输出，旧完成worker只读符号链接；累计成本包含原运行；完整模型仍在原NAS路径|generated / NAS|
 
 恢复运行存储适配（2026-11-08）：CIFS不支持符号链接，`/root/.cache/spatialframe/answer_bandit_v2_recovery_runs/*/`为服务器本地独立运行目录，历史worker只读链接NAS；新增补评/终评/源码快照在交付时复制到NAS任务专属归档，资源索引记录两处路径和SHA。`artifacts/answer_bandit_v2_recovery/preflight_nas_symlink_failure/`保留模型加载前失败日志，GPU成本0。
+
+## 验收交付审计与SFT后RL替代实验
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/audit_answer_bandit_v2_delivery.py|--run/--artifact-root；真实路径规范化后完整复核旧训练/新终评，输出delivery_audit，不修改冻结runner|active|
+|src/mirrorframe/answer_refinement_v1.py|prepare/train/evaluate/online/report入口；固定W起点/数据→一轮精化协议及身份绑定|active|
+|src/mirrorframe/answer_refinement_v1_train.py|entry调用；完全复用v2损失/采样/更新/重载，改为每种子W起点与102步日程|active|
+|src/mirrorframe/answer_refinement_v1_online.py|entry online调用；Init原路由及实际V3→Init/W/RL/追加SFT十模型三模式2160回答|active|
+|src/mirrorframe/answer_refinement_v1_report.py|entry report调用；真实raw→W/RL/追加SFT三种子完整成绩、源图区间和页面|active|
+|scripts/run_answer_refinement_v1.py|--output NEW_RUN；四卡控制器/旧成本继承/固定六训练和终评，无追加搜索|active|
+|scripts/audit_answer_refinement_v1.py|--run；独立输入/奖励/优势/每种子W权重/102步/现场评分审计|active|
+|tests/test_answer_refinement_v1.py|unittest；固定日程、配对样本顺序、沿用损失及真实梯度测试|active|
+|docs/answer_refinement_v1_protocol.md|替代假设、固定配置、已暴露评价及成功规则|active|
+|docs/answer_refinement_v1_report.md|report生成的实际结果与边界，运行完成后生成|generated|
+|artifacts/answer_refinement_v1/|prepare/controller/report/audit生成配置/清单/冻结/完整结果/紧凑raw/页面和审计；compact Git|generated|
+|artifacts/runs/*answer_refinement_v1*/|独立真实训练adapter/源码快照/工具观察/完整日志；NAS transfer-required|generated|
