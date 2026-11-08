@@ -8,7 +8,7 @@
 
 - 目标1000训练/100开发/200最终评价图，阶段部分完成，不训练。逐张助手复核授权有效，human_review=null、evidence_verified=false。
 - 累计520张实际审核，419有效、101排除；501—520新增17有效、3排除。原图、局部放大、四张修正叠图实际查看；纠正身体左右、气球/轮胎/篮球被当作手、手与整臂指称。508持球手遮挡、510镜前主体双肩缺可靠锚点、520成人持杯手对应不明确，保留拒收原因，不补造几何。
-- 0520回执来源/原图/几何及既有真实pose来源审计通过，见assistant_review_audit_0520、review_visual_resources_0520、group26记录；完整测试见assistant_review_0520_tests.log。本轮没有新增模型推理或更换姿态来源。
+- 0520回执来源/原图/几何及既有真实pose来源审计通过，见assistant_review_audit_0520、review_visual_resources_0520、group26记录；完整测试见assistant_review_0520_tests.log。第512张补看原图发现原框是固定器，已修正至板尖旁实际右手；旧决定在review_revisions/group26_0512_before_geometry_correction，最终视觉图group26_0512_corrected_v2，重验测试assistant_review_0520_revision_tests.log。本轮没有新增模型推理或更换姿态来源。
 - 正式编译仍train545/dev50/final100，共695源图/1390题，缺455/50/100。训练上肢左188/右212、下肢左67/右78；开发/评价下肢仍为空。501—520的17有效回执未计入正式数，待worker实际退出后编译。
 - tools_group20已完成1202观察880ok/322unavailable、616actual/586cache_replay，证据tools_group20_completed。新tmux pipeline-1k-tools-group25在pengxingchen-91运行，PID2846313，复核时Rsl+约6分钟、CPU时间持续增加；冻结CPU V3补188题，未终止。UTC/输入SHA/源码见tools_group25_launch；1390题不能视为全量工具完成，禁止重复启动或改活动inputs/supervision。无GPU/训练/等待器。
 - 500节点的划分/来源/配对/输入隔离验证与browser_0500仍有效：695接受、98排除、665待审、1390题详情、2274图像资源。当前页面尚不含本批审核，不能把页面待审数当最新审核数。

@@ -804,3 +804,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_1k_v1/group23_pose_recovery/`：generated；group23_pose_recovery_launch定位独立CPU2真实RTMW补算；source.py为本次执行快照（原图及显式标注裁剪→两条真实pose），run/predictions/manifest绑定来源与SHA；仅标注使用，不是冻结V3输出。原预标注失败保持不变，完整run与补算叠图保留NAS。
 
 - `artifacts/pipeline_1k_v1/group25_pose_recovery/`：generated；原图＋显式标注裁剪＋既有RTMW→492真实姿态；source.py执行快照、run/predictions/manifest来源哈希；仅标注不作V3。group25_pose_recovery_launch定位完整NAS run，已退出。
+
+- `artifacts/pipeline_1k_v1/review_revisions/group26_0512_before_geometry_correction.json`：generated；512固定器误框纠正前的回执与签名，最终手框见当前assistant_reviews；group26_corrected_overlays绑定实际复看图SHA，保留旧决定而不伪造历史。

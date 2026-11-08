@@ -1,0 +1,107 @@
+{
+  "receipt": {
+    "sample_id": "mq_3a920fa9b3231c67c8f3",
+    "image_sha256": "3a920fa9b3231c67c8f3cb092a68098b4b5460d7c05c2bfb9ba3b4c517c4788b",
+    "reviewer_kind": "assistant",
+    "reviewer_id": "codex",
+    "reviewed_at": "2026-11-08T12:55:18.502965+00:00",
+    "review_image": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_views/pipeline_1k_v1/inspection/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full_0507_0512.jpg",
+    "review_image_sha256": "5f72c14fc66fa6dc57b107089df7ed25a7ff191a6f9e8fc2084ae8b1099c0986",
+    "proposal_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261108T044844Z_pengxingchen-91_pipeline_1k_semantic_full",
+    "proposal_record_sha256": "ee5e0808ce1d108ad53f55b667007dd347ac294527ec8880bba53d4701e7be5a",
+    "human_review": null,
+    "accepted": false,
+    "evidence_verified": false,
+    "status": "verified",
+    "visual_observation": "滑雪者右手在身体右侧抓滑雪板，左臂张开；纠正身份。",
+    "body_identity": "right",
+    "owner_box": [
+      49.959,
+      108.8,
+      389.424,
+      510.72
+    ],
+    "target_box": [
+      93.513,
+      318.08,
+      120.841,
+      367.36
+    ],
+    "keypoints": {
+      "left_shoulder": [
+        262.78754568099976,
+        172.61341401934624
+      ],
+      "right_shoulder": [
+        177.60879492759705,
+        192.84336732327938
+      ],
+      "left_elbow": [
+        319.21846805512905,
+        175.80761717259884
+      ],
+      "right_elbow": [
+        136.08415393531322,
+        225.85013324022293
+      ],
+      "left_wrist": [
+        349.03103081882,
+        194.97283609211445
+      ],
+      "right_wrist": [
+        91.3653097897768,
+        247.1448209285736
+      ],
+      "left_hip": [
+        256.39913937449455,
+        297.1873369961977
+      ],
+      "right_hip": [
+        205.29188892245293,
+        282.2810556143522
+      ],
+      "left_knee": [
+        229.7807797640562,
+        384.4955565184355
+      ],
+      "right_knee": [
+        192.51507630944252,
+        337.647243604064
+      ],
+      "left_ankle": [
+        183.99720123410225,
+        453.7032915055752
+      ],
+      "right_ankle": [
+        127.56627885997295,
+        331.2588372975588
+      ]
+    },
+    "geometry_origin": "assistant_visual_correction_with_actual_pose",
+    "pair_questions": {
+      "body": "穿着红色裤子和黑色夹克的男子的握着滑雪板的手属于其自身的左侧还是右侧？",
+      "screen": "穿着红色裤子和黑色夹克的男子的握着滑雪板的手中心位于该人物双肩中点的画面左侧还是画面右侧？"
+    },
+    "additional_review_images": [
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group26_detail.jpg",
+        "sha256": "6abdbabc3633f367f623cbb6307bff2d7d1a6822eb826197c7271ff4489a3fca"
+      },
+      {
+        "path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_1k_v1/group26_target_zoom.jpg",
+        "sha256": "2349bc669bf179826be6c5097740d9190820e8f4c7c1658c7d14b890ccf0fe40"
+      }
+    ]
+  },
+  "check": {
+    "sample_id": "mq_3a920fa9b3231c67c8f3",
+    "reviewer_kind": "assistant",
+    "reviewer_id": "codex",
+    "significant_error": true,
+    "resolved": true,
+    "resolution": "verified",
+    "decision_sha256": "41358711f18a2aadc6c478b6f1a965c205a3d950250e0d724b63f7a7fdd4a3e6",
+    "human_review": null,
+    "evidence_verified": false
+  }
+}
