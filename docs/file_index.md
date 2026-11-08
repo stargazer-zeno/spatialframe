@@ -875,3 +875,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_1k_v1/external_duplicates_*`：generated，以上入口生成的launch、compact config/summary/edges、369测试日志；助手逐对adjudication_v1.jsonl、review_summary与resources绑定6张实际查看接触表及源码/清单SHA。完整run/图片在NAS `artifacts/runs/20261108T175255Z_pengxingchen-91_pipeline_1k_external_duplicates/`，逐对判定不等于已执行划分隔离。
 - `artifacts/pipeline_1k_v1/external_exact_hash_audit.json`：generated，5630实际文件哈希已由完成的扫描核验；无字节相同文件不代表无视觉重复，绑定run summary。
 - `artifacts/pipeline_1k_v1/external_source_relation_queue.jsonl`：generated，43首筛来源关联待审项，汇总既有来源页/作者/日期/类别和原理由；不是最终拒收或独立性证明，供下一来源分组使用。
+
+- `data/annotations/pipeline_1k_sources_v2/source_isolation_v1.json`：active/derived，160新来源组件、同日/人物/事件cohort约束、58已验标签有效代表和2关联备用；输入外部检索判定、逐张来源复核、冻结rank及既有标签。供新来源编译器读取，尚未改变正式清单；cohort仅可train，不将来源审核冒充标签接收。
+- `artifacts/pipeline_1k_v1/external_source_review/`：generated/助手来源审核，73图packet、10张实际查看网格哈希resources、source_adjudications逐图理由、43项resolved_queue、summary、integrity_audit及完整tests.log；网格图片只在NAS。输入保存的Commons元数据和原图、此前检索关系；9项仍需标签审核，原hold记录保留历史。
