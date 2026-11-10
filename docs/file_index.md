@@ -1057,4 +1057,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `artifacts/tool_recovery_v7/delivery_resource_index.json`、`process_exit_check.json`：generated，最终紧凑证据/页面及NAS图片哈希与存储边界、本任务进程结束核验。
 
-- `reports/导师进度汇报_20261111.md`：active，面向导师的精简进度汇报，核对SFT/在线Agent/回答RL收益与千图资产，保留评价口径与后续计划；交付副本位于用户指定的`/root/nas/spatialframe/reports/root/nas/spatialframe/reports/`。
+- `reports/导师进度汇报_20261111.md`：active，面向导师的精简进度汇报，保留用户精简后的SFT/Agent/RL流程结果，后续计划更新为全量数据标注与统一主干实验；交付副本位于用户指定的`/root/nas/spatialframe/reports/root/nas/spatialframe/reports/`。
