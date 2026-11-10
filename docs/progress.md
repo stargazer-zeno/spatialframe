@@ -6,6 +6,8 @@
 
 ## 2026-11-10 当前：全量774题V7修复正在运行，目标未完成
 
+- 06:19 UTC：首轮固定39样本实际视觉核查完成（base_visual_check/assistant_checks.jsonl），group31抽样发现错脚，已扩查全组20题（group31_visual_check/assistant_checks.jsonl）。确认3条错目标：mq_8d3c002889ea5f2051c3_screen、mq_1c305bf8e3c9f139519c_body/screen；必须从最终采用清单撤回，不改标签、不伪造修复。目前仅记录，尚未发布撤回。补偿run=20261110T061412Z_pengxingchen-91_tool_recovery_v7_technical_completion，PID3048589实际存活，16/41；operations_v3 PID3048056运行。补偿结束后对最终39抽查视图核验身份，变化样本重新看；最终发布需纳入三条撤回，并完成页面/报告/测试/推送。
+
 - 首轮发布现已完成：2600题保持完整、1826原成功保留，774失败中485通过API审核、289仍不可用（138未选择、55不确定、83拒绝、8姿态不足、5审核技术错误）。这是技术补偿和最终抽查前计数，不能作最终验收。operations_v3 controller PID3048056正在独立导出审计；原API/render/audit均已结束，无重复调用。完整测试398项通过32.315秒。
 
 - 06:12 UTC：628审核全部完成，初次report发现generated.jsonl第261行569字节NUL损坏，停止发布，operations_v2也按失败退出。已用真实候选/选择和完整视图元数据重建，整文件SHA精确等于原render_status的bffc3fdd…，未更改预期哈希；损坏gzip/失败状态/证明保留在integrity_recovery。只重启report/publish（不重跑任何API或工具），report774已完成；收尾权威路径改为operations_v3/status.json、tmux tool-recovery-v7-finalize-v3。最终任务仍未完成。

@@ -1042,3 +1042,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/annotation/restore_tool_recovery_raw.py`：active，重建NUL损坏的渲染记录，仅当整文件匹配原始SHA时恢复；输入原候选/选择/视图，输出损坏备份与恢复证明，不调用API。
 - `artifacts/tool_recovery_v7/integrity_recovery/`：generated，原损坏JSONL gzip、原失败状态、逐字节恢复证明与仅report/publish续接日志；完整原run保留。
 - `artifacts/tool_recovery_v7/operations_v3/`：generated，恢复原始字节后重新启动的收尾controller，来源快照/配置、事件和补偿run指针；operations及operations_v2保留失败状态。
+
+- `scripts/annotation/prepare_tool_recovery_group_review.py`：active，发现固定抽样错误后生成指定20题整组原图/标记/局部图与pending记录；不调用API、不自动批准。
+- `artifacts/tool_recovery_v7/base_visual_check/`：generated，冻结39样本首轮对照图与Codex实际检查记录；补偿后按图像/观察身份复用或重查，不冒充最终验收。
+- `artifacts/tool_recovery_v7/group31_visual_check/`：generated，抽查发现错误后的整组20题扩查证据，3条明确错误待最终撤回，保留助手来源。
