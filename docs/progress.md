@@ -4,14 +4,13 @@
 
 
 
-## 2026-11-10 当前续接：剩余271题V8 GPU修复运行中
+## 2026-11-10 当前交付：V8剩余271题修复完成
 
-- 用户资源恢复后明确授权继续未修复数据。上一轮V7完成但271工具观察仍回退，本轮独立V8尝试GPU DINO主体/部位＋RTMW候选＋第三方API选择/独立审核；保留2329已可用及全部标签/划分，不重跑774、不训练。协议tool_recovery_v8_protocol.md。
-- 四卡现场空闲，使用GPU UUID GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2，加载前入口检查无占用；现有环境PYTHONPATH指向本checkout，不升级依赖。
-- 固定6题train真实smoke完成：4API通过/1不确定/1拒绝，4通过图已实际查看，真实几何/哈希独立重建通过。run=20261110T091615Z_pengxingchen-91_tool_recovery_v8_smoke，紧凑证据artifacts/tool_recovery_v8/smoke及smoke_visual_checks.json。399完整测试通过22.648秒。
-- 正式271题run=artifacts/runs/20261110T091840Z_pengxingchen-91_tool_recovery_v8_full，host=pengxingchen-91，tmux=tool-recovery-v8-full，候选PID3063771现场存活，当前90/271（实时以status/命令核验）；候选→select→render→audit→report串接，尚未发布。源基点be0a728及run源码快照，不将后续Git提交冒充推理源码。不要改绑定源码或重复启动。
-- 下一：完整report结束后运行scripts/annotation/audit_remaining_tools_v8.py --run <上述run> --out artifacts/tool_recovery_v8/full；实际查看冻结14组样本，出现已采用错误须扩查对应整组；独立新版本发布且保留旧2329记录，核验全部2600与原输入/标签，页面/中文报告/最终测试及提交推送。当前尚未交付修复数量，不把候选或API通过直接称最终完成。
-- 分支research/visual-agent-rl-v1-20261024；无关旧两份console dirty保留。API主工作偏好继续有效；不以gold辅助工具定位或为凑数量反复请求。
+- 最终权威清单：`data/annotations/pipeline_1k_tool_recovery_v8_final/manifest.json`。本轮271全处理，165新增采用、106原图回退；全量2600题中2494可用（95.92%），原2329成功逐条不变，输入/标签/划分不变。详见[报告](tool_recovery_v8_report.md)。
+- GPU真实候选→API选择→实际V3→独立API审核全部结束。14冻结抽样及已知错例回看触发group11整组20题检查，共33题实际助手检查；167初审通过中2条错脚撤回。`v8_reviewed`中间版本保留但已被`v8_final`替代，不作为最终入口。
+- host pengxingchen-91，run `artifacts/runs/20261110T091840Z_pengxingchen-91_tool_recovery_v8_full`；源基点be0a728＋run绑定源码，checkpoint交接2c0ebfa，最终交付SHA另见Git。任务tmux/计算已退出，无GPU占用/等待器。
+- 独立几何/原始记录/整数/输入哈希、页面及399项完整测试通过；资源/成本/最终检查见artifacts/tool_recovery_v8。实际助手来源，evidence_verified=false，不将工具可用当回答提分。
+- 当前分支research/visual-agent-rl-v1-20261024；两份无关历史console改动保持。阶段已结束，不自动训练/扩图/重复API；下一阶段需以最终清单开展授权实验。本轮不足为106实际失败，非未启动任务。
 
 ## 2026-11-10：V7全量修复交付完成
 

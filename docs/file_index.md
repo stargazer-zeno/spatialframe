@@ -1064,3 +1064,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/tool_recovery_v8/`：generated，V8启动/协议索引、测试与最终紧凑证据；实际图像/run仍在NAS的artifacts/runs。
 
 - `scripts/annotation/audit_remaining_tools_v8.py`：active，独立复算V8各阶段哈希/候选几何/审核判定，导出压缩raw、全部逐题页、冻结抽样待审图；不调用API或自动publish。
+
+- `scripts/annotation/publish_remaining_tools_v8.py`：active，检查V8全阶段/实际抽样及错误组签名，独立发布全2600观察，逐条保留旧2329成功，不改输入/监督；输入run/review，输出新数据manifest、压缩观察及分层计数。
+
+- `docs/tool_recovery_v8_report.md`：active；V8实际修复、撤回、成本、验收和后续边界，输入真实raw/最终清单，输出中文结论。
+- `data/annotations/pipeline_1k_tool_recovery_v8_final/`：active generated；由publish_remaining_tools_v8.py以final_qc检查发布，manifest绑定2600题最终观察（2494可用）。完整观察NAS，压缩副本artifacts/tool_recovery_v8/final_qc/final_observations.jsonl.gz。
+- `data/annotations/pipeline_1k_tool_recovery_v8_reviewed/`：archive generated；167初审通过中间发布，已被v8_final替代，保留审计。
+- `artifacts/tool_recovery_v8/final_qc/`：active generated；最终33助手检查、撤回2条、整数复算、清单及逐题页面，输入full真实raw/视图；group11_qc图片NAS保存。

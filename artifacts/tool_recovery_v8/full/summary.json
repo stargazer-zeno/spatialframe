@@ -1,0 +1,71 @@
+{
+  "scope": "full",
+  "queries": 271,
+  "operational_ok": 263,
+  "outcomes": {
+    "api_passed": 167,
+    "api_uncertain": 43,
+    "api_reject": 52,
+    "no_selected_candidate": 5,
+    "pose_missing": 3,
+    "audit_error": 1
+  },
+  "by_split": {
+    "train": {
+      "api_passed": 140,
+      "api_uncertain": 36,
+      "api_reject": 43,
+      "no_selected_candidate": 2,
+      "pose_missing": 2,
+      "audit_error": 1
+    },
+    "dev": {
+      "api_passed": 10,
+      "api_reject": 6,
+      "api_uncertain": 4
+    },
+    "final": {
+      "api_passed": 17,
+      "api_uncertain": 3,
+      "api_reject": 3,
+      "no_selected_candidate": 3,
+      "pose_missing": 1
+    }
+  },
+  "by_frame": {
+    "body": {
+      "api_passed": 77,
+      "api_uncertain": 20,
+      "api_reject": 28,
+      "no_selected_candidate": 3,
+      "pose_missing": 2
+    },
+    "screen": {
+      "api_reject": 24,
+      "api_passed": 90,
+      "api_uncertain": 23,
+      "no_selected_candidate": 2,
+      "pose_missing": 1,
+      "audit_error": 1
+    }
+  },
+  "api_requests": 548,
+  "api_errors": 16,
+  "reported_tokens": 1176735,
+  "api_seconds": 8463.72978532128,
+  "physical_component_calls": 1520,
+  "deployment_component_calls": 2067,
+  "gpu_status": {
+    "status": "complete",
+    "host": "pengxingchen-91",
+    "pid": 3063771,
+    "utc": "2026-11-10T09:21:46.400043+00:00",
+    "records": 271,
+    "unique_computations": 199,
+    "worker_seconds": 180.5756635274738,
+    "sha256": "77e3e44a3e3214cba4830c6f5bdd71d8b1d10acb973dfbd83a3702592ccc60bd"
+  },
+  "evidence_verified": false,
+  "independent_final": false,
+  "note": "API-assisted quality-gated tool; API pass is not human truth or measured answer gain. All original questions retained."
+}
