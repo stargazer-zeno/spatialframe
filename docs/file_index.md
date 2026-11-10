@@ -1038,3 +1038,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `scripts/annotation/finalize_tool_recovery_v7.py`：active，tmux中核验现有V7任务句柄，结束后顺序执行独立导出、唯一技术补偿、完整发布审计及待审对照图；失败即停，不重启原任务、不宣称目标完成。
 - `artifacts/tool_recovery_v7/operations/`、`artifacts/tool_recovery_v7/operations_v2/`：generated，自动收尾控制器源码/哈希、事件、实际补偿run指针和阶段状态；最终仍需Codex视觉核查与交付。
+
+- `scripts/annotation/restore_tool_recovery_raw.py`：active，重建NUL损坏的渲染记录，仅当整文件匹配原始SHA时恢复；输入原候选/选择/视图，输出损坏备份与恢复证明，不调用API。
+- `artifacts/tool_recovery_v7/integrity_recovery/`：generated，原损坏JSONL gzip、原失败状态、逐字节恢复证明与仅report/publish续接日志；完整原run保留。
+- `artifacts/tool_recovery_v7/operations_v3/`：generated，恢复原始字节后重新启动的收尾controller，来源快照/配置、事件和补偿run指针；operations及operations_v2保留失败状态。

@@ -6,6 +6,10 @@
 
 ## 2026-11-10 当前：全量774题V7修复正在运行，目标未完成
 
+- 首轮发布现已完成：2600题保持完整、1826原成功保留，774失败中485通过API审核、289仍不可用（138未选择、55不确定、83拒绝、8姿态不足、5审核技术错误）。这是技术补偿和最终抽查前计数，不能作最终验收。operations_v3 controller PID3048056正在独立导出审计；原API/render/audit均已结束，无重复调用。完整测试398项通过32.315秒。
+
+- 06:12 UTC：628审核全部完成，初次report发现generated.jsonl第261行569字节NUL损坏，停止发布，operations_v2也按失败退出。已用真实候选/选择和完整视图元数据重建，整文件SHA精确等于原render_status的bffc3fdd…，未更改预期哈希；损坏gzip/失败状态/证明保留在integrity_recovery。只重启report/publish（不重跑任何API或工具），report774已完成；收尾权威路径改为operations_v3/status.json、tmux tool-recovery-v7-finalize-v3。最终任务仍未完成。
+
 - 05:54 UTC修复收尾监控读取竞争：旧controller 3037083因读取半写入JSON退出，失败记录保留，主audit PID3040407一直正常。新增短暂JSON读取重试及回归测试；在tmux tool-recovery-v7-finalize-v2重新启动纯收尾controller，PID3044406，权威状态改为artifacts/tool_recovery_v7/operations_v2/status.json。旧operations只作失败档案；不要重复执行其步骤，API审核没有重跑。修复后完整unittest 398项通过（33.199秒），日志已更新。
 
 - 05:51 UTC现场核验：candidates/select/render均完成774条；生成628条待审核观察，audit已292/628，PID3040407命令与run一致，自动收尾PID3037083仍运行。当前源码完整unittest 397项通过（27.975秒），日志artifacts/tool_recovery_v7/tests.log；最终数据及视觉抽查尚未完成，不能将生成数当修复通过数。
