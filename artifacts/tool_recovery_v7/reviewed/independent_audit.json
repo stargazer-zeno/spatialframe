@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "questions": 774,
+  "total_questions": 2600,
+  "original_success_preserved": 1826,
+  "adopted_recoveries": 503,
+  "remaining_unavailable": 271,
+  "sampled_groups": 39,
+  "unique_visual_checks": 58,
+  "withdrawn": [
+    "mq_1c305bf8e3c9f139519c_screen",
+    "mq_1c305bf8e3c9f139519c_body",
+    "mq_8d3c002889ea5f2051c3_screen"
+  ],
+  "outcomes": {
+    "no_selected_candidate": 102,
+    "api_passed": 503,
+    "api_uncertain": 56,
+    "api_reject": 83,
+    "pose_missing": 8,
+    "audit_api_error": 5,
+    "selection_api_error": 8,
+    "assistant_rejected_wrong_target": 3,
+    "localization_not_recovered": 6
+  },
+  "by_split": {
+    "train": {
+      "no_selected_candidate": 74,
+      "api_passed": 386,
+      "api_uncertain": 49,
+      "api_reject": 73,
+      "pose_missing": 6,
+      "audit_api_error": 5,
+      "selection_api_error": 8,
+      "assistant_rejected_wrong_target": 3,
+      "localization_not_recovered": 6
+    },
+    "dev": {
+      "api_passed": 44,
+      "api_reject": 5,
+      "pose_missing": 1,
+      "no_selected_candidate": 11,
+      "api_uncertain": 3
+    },
+    "final": {
+      "api_passed": 73,
+      "api_reject": 5,
+      "no_selected_candidate": 17,
+      "api_uncertain": 4,
+      "pose_missing": 1
+    }
+  },
+  "bindings": {
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_recovery_v7/base_visual_check/assistant_checks.jsonl": "0794b0c53a566ce613c4e50a8f6f98649484d48237f68edcbfe3f20e55c3e5c1",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_recovery_v7/group31_visual_check/assistant_checks.jsonl": "213bd8111f48b2cee74eadc5063f62d16ba467c1551c83bc59e00114795066a7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_recovery_v7/final_check/assistant_rechecks.jsonl": "96c624453015bd31b1082ef84634cc95bc676f47dca1ea94cad0c384d3948a1d",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_recovery_v7/final_check_plan.json": "ae8f00a3c5ad4fd3dbfc7ed9441ab42b0abc12e86d0ea4e68786bd7c0ea1343c",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_tool_recovery_v7_completed/manifest.json": "a5042e809606fbcfaa337e04c2e93a694928f3ee65c0449341a27cfd455e85e2",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_recovery_v7/completed/independent_audit.json": "228877f40bca5c1a2769b1ba29e3bfc9f246fe7eb863a92fe0629e42f3775ef8"
+  },
+  "evidence_verified": false
+}

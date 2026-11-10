@@ -1,0 +1,56 @@
+{
+  "version": "tool_recovery_v7_technical_completion_v1",
+  "base": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full",
+  "created_utc": "2026-11-10T06:14:14.179802+00:00",
+  "host": "pengxingchen-91",
+  "model": "claude-fable-5",
+  "base_url": "https://api.mixrouter.com/v1",
+  "pose": {
+    "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+    "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+    "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+    "package": "rtmlib==0.0.16",
+    "input_size": [
+      192,
+      256
+    ]
+  },
+  "prompt": "Locate ONLY the person specified by the current question, not its answer.\nThis supplied image is exactly 1000 by 1000 pixels, including white letterbox\npadding. Return a bounding box in THIS SQUARE IMAGE's pixel coordinates, each\nnumber between 0 and 1000: [xmin,ymin,xmax,ymax]. Enclose the visible specified\nperson. Respect clothes, position and object/action descriptions. Do not return\nbody-part coordinates, keypoints, anatomical identity or a left/right answer.\nIf the person cannot be confidently identified, supported=false, owner_box=null.\nReturn ONLY JSON with exact fields: {\"supported\":true,\"owner_box\":[0,0,1000,1000],\n\"reason\":\"at most 40 English words\"}. These are machine predictions.",
+  "timeout_seconds": 120,
+  "attempts_per_failed_component": 1,
+  "workers": 4,
+  "parent_bindings": {
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/recover_pipeline_tools.py": "0f92e8511dc0d2a75d6b506a8532f67604e55d710d572aa7c6da08af6d6c1fcd",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/tool_recovery_v5.py": "41275e4f527766208ba47b9ab204b493734cb4c4e0bbfd327a9a6800e7357519",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/tool_recovery_v4.py": "f91441631459d401db16e53dbd9922d7fafe007b9d45b3480d8d1165f657c7a0",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/vlm_review_api.py": "4e4e36cc737bb2b82febad15470196e611ba22d40993055f1093ca883a7e96ae",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/recover_pipeline_tools_api_pose.py": "d5d5d44c8fb08e1406673305716305932dbd1c0f0ba32ec5427e4de967cdafd7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/api_grounding_recovery.py": "4cfaeeed2494cb14d1c081d72c261b1b2af253c1a48b1dea869c0dcc80820f69",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/api_pose_recovery.py": "4107c8c6d2d29cb1cb3660d0cb29629c3dd9455f76e13ec7341764417d943b31",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/inputs.jsonl": "478c84871c8f4ce43482ed53721f7891cbe191319661cf7eafa4f09e9f4c2edd",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/observations.jsonl": "e71f2d8a0b0edfc914d8e4ccbb6421a3d87bc60f41ad6e15ef5cd0d6115287b7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/supervision.jsonl": "cd2709b697d55808c9a61fc4d2bdfc342bfa801f2a9095b511a651412b72c782",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full/packet.jsonl": "f913e8a875aa544944ac5ba76e3f8684622951cb9f2ab629a4cd0e6d818734f7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035150Z_pengxingchen-91_tool_recovery_v7_smoke/config.json": "a5243b83ebcf3e5088547d9133dd7e22358e8539be21a1d9497ac0abe6174c0f",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035150Z_pengxingchen-91_tool_recovery_v7_smoke/packet.jsonl": "85e54be051057ab55005b2bec10b9810ea390a2df36e089430693879c710c663",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035150Z_pengxingchen-91_tool_recovery_v7_smoke/localizations.jsonl": "2c8dcfc5f5e478df576f987b4404d95de68239f64ddcc0e3953cdd4cbd019521"
+  },
+  "bindings": {
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full/config.json": "037ff310105f378ef5a2ce92f8b7eeab2bbcd33791c3cabfb3043f9ca0036fbd",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full/packet.jsonl": "f913e8a875aa544944ac5ba76e3f8684622951cb9f2ab629a4cd0e6d818734f7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full/localizations.jsonl": "1a528970bbf5299da107add04e58e65b128483d829db0972b07d3f140e5849e8",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full/candidates.jsonl": "305b1b5643860f579b1277fadbefb42a32aa2fb002dd5572a5321f0f07c17bc1",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full/selections.jsonl": "0e0a3d2d8a68a1c0b8341c6b0fa443948431512949669eda888e25c522216ea2",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full/generated.jsonl": "bffc3fdd8c260e91a1de6b087be3ae22b7da5c09c70772ef98782f57e6f5a496",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full/audits.jsonl": "b7d784c14ebb9c78a5f8258c550e169ca88216b26e9038cf7650a2023c151647",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full/decisions.jsonl": "1a03d9fa4e1802f35552f8ce01bafbf1270ddb8f475c387cfcea6ae132396d36",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/repair_tool_recovery_technical_failures.py": "b02109ea3cf459100383f4f9bdf91db0e0b93822599a288798c91e168c6ddcbe",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T061412Z_pengxingchen-91_tool_recovery_v7_technical_completion/packet.jsonl": "084b668cf398e5447129c512cdb9e95ea9ffea6818da06aa948506bfa124cba7"
+  },
+  "eligible": 41,
+  "eligibility": "API status error only; no retry of null, unsupported, pose failure, reject or uncertain",
+  "evidence_verified": false
+}

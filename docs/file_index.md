@@ -1046,3 +1046,13 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/annotation/prepare_tool_recovery_group_review.py`：active，发现固定抽样错误后生成指定20题整组原图/标记/局部图与pending记录；不调用API、不自动批准。
 - `artifacts/tool_recovery_v7/base_visual_check/`：generated，冻结39样本首轮对照图与Codex实际检查记录；补偿后按图像/观察身份复用或重查，不冒充最终验收。
 - `artifacts/tool_recovery_v7/group31_visual_check/`：generated，抽查发现错误后的整组20题扩查证据，3条明确错误待最终撤回，保留助手来源。
+
+- `scripts/annotation/publish_tool_recovery_reviewed.py`：active，核对冻结抽样/扩查与最终图像身份后发布独立reviewed数据和774题页面；错目标只撤回观察，不改标签/原成功。
+- `tests/test_tool_recovery_visual_publish.py`：active，验证撤回保留标签、其他记录和原成功保护，无模型调用。
+- `data/annotations/pipeline_1k_tool_recovery_v7_reviewed/`、`artifacts/tool_recovery_v7/reviewed/`：generated，最终助手抽查后的工具清单、审计、真实检查与页面；由publish_tool_recovery_reviewed.py生成，只有完成发布才可采用。
+
+- `docs/tool_recovery_v7_report.md`：active，774全量修复最终中文报告，方法、数量、抽查撤回、失败/成本和NAS/Git资源边界。
+- `artifacts/tool_recovery_v7/full/`、`completed/`、`final_check/`：generated，首轮与技术补偿全量压缩raw、独立几何审计、最终抽查对照及变化样本实际复核；由收尾controller生成。
+- `data/annotations/pipeline_1k_tool_recovery_v7_api_pose/`、`data/annotations/pipeline_1k_tool_recovery_v7_completed/`：generated，修复与补偿历史发布版本，仅manifest入Git；最终采用reviewed，完整观察NAS保留。
+
+- `artifacts/tool_recovery_v7/delivery_resource_index.json`、`process_exit_check.json`：generated，最终紧凑证据/页面及NAS图片哈希与存储边界、本任务进程结束核验。

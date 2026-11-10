@@ -1,0 +1,83 @@
+{
+  "scope": "full",
+  "queries": 774,
+  "operational_ok": 628,
+  "outcomes": {
+    "no_selected_candidate": 138,
+    "api_passed": 485,
+    "api_uncertain": 55,
+    "api_reject": 83,
+    "pose_missing": 8,
+    "audit_error": 5
+  },
+  "by_split": {
+    "train": {
+      "no_selected_candidate": 107,
+      "api_passed": 371,
+      "api_uncertain": 48,
+      "api_reject": 73,
+      "pose_missing": 6,
+      "audit_error": 5
+    },
+    "dev": {
+      "api_passed": 43,
+      "api_reject": 5,
+      "pose_missing": 1,
+      "no_selected_candidate": 12,
+      "api_uncertain": 3
+    },
+    "final": {
+      "api_passed": 71,
+      "no_selected_candidate": 19,
+      "api_reject": 5,
+      "api_uncertain": 4,
+      "pose_missing": 1
+    }
+  },
+  "by_frame": {
+    "body": {
+      "no_selected_candidate": 67,
+      "api_uncertain": 26,
+      "api_reject": 38,
+      "api_passed": 223,
+      "pose_missing": 3,
+      "audit_error": 2
+    },
+    "screen": {
+      "api_passed": 262,
+      "api_uncertain": 29,
+      "api_reject": 45,
+      "no_selected_candidate": 71,
+      "pose_missing": 5,
+      "audit_error": 3
+    }
+  },
+  "api_requests": 1329,
+  "api_errors": 38,
+  "reported_tokens": 1999308,
+  "api_seconds": 17361.962239205837,
+  "physical_component_calls": 818,
+  "deployment_component_calls": 818,
+  "evidence_verified": false,
+  "independent_final": false,
+  "note": "API-assisted quality-gated tool; API pass is not human truth or measured answer gain. All original questions retained.",
+  "localization_and_cpu_pose_status": {
+    "status": "complete",
+    "host": "pengxingchen-91",
+    "pid": 3024595,
+    "utc": "2026-11-10T04:53:59.097215+00:00",
+    "records": 774,
+    "unique_computations": 774,
+    "worker_seconds": 3649.2498721200973,
+    "cpu_pose_seconds": 145.1817216053605,
+    "gpu_used": false,
+    "sha256": "305b1b5643860f579b1277fadbefb42a32aa2fb002dd5572a5321f0f07c17bc1",
+    "localizations_sha256": "1a528970bbf5299da107add04e58e65b128483d829db0972b07d3f140e5849e8"
+  },
+  "version": "tool_recovery_v7_api_pose",
+  "gpu_used": false,
+  "localization_api_requests": 857,
+  "reused_localizations": 8,
+  "physical_api_requests": 2175,
+  "physical_reported_tokens": 2994474
+}

@@ -295,6 +295,7 @@ test_api_can_only_choose_existing_ids_and_receives_no_paths (test_tool_recovery_
 test_boxes_enclose_real_confident_joints_only (test_tool_recovery_v5.RecoveryV5Tests) ... ok
 test_last_target_kind_and_negation_kept_for_visual_selection (test_tool_recovery_v5.RecoveryV5Tests) ... ok
 test_missing_pose_never_becomes_available (test_tool_recovery_v5.RecoveryV5Tests) ... ok
+test_withdrawal_is_fallback_preserving_other_rows (test_tool_recovery_visual_publish.VisualPublishTests) ... ok
 test_factorial (test_tool_response_bias_v1.BiasInputs) ... ok
 test_gold_isolation (test_tool_response_bias_v1.BiasInputs) ... ok
 test_unavailable (test_tool_response_bias_v1.BiasInputs) ... ok
@@ -383,7 +384,7 @@ test_all_six_terminal_shapes_required (test_visual_sft_delivery.DeliveryTests) .
 test_parse_real_test_count_and_reject_failed_log (test_visual_sft_delivery.DeliveryTests) ... ok
 test_refuse_active_or_failed_stage (test_visual_sft_delivery.DeliveryTests) ... ok
 test_source_snapshot_hashes_not_resource_root_git_metadata (test_visual_sft_delivery.DeliveryTests) ... ok
-test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvaluationTests) ... /tmp/tmpldv9rd1w/version/revisions/7c63264ae6acb1a89fbf
+test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvaluationTests) ... /tmp/tmpg44xvkey/version/revisions/c8549103df695b73d986
 {
   "status": "passed",
   "scope": "all",
@@ -426,7 +427,7 @@ test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvalua
       "new_component_calls": 0,
       "new_tool_seconds": 0,
       "actual_recorded_component_calls": 0,
-      "render_seconds": 0.005644438788294792,
+      "render_seconds": 0.0020175445824861526,
       "materialization_seconds_including_render_and_load": 0,
       "questions": 2,
       "status:ok": 2,
@@ -434,8 +435,8 @@ test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvalua
       "points:3": 2
     }
   },
-  "formal_inputs_sha256": "f777dc65cd5a7feb88ea1a102dc94ba53fb4385d301834bda3b69c1d07fc45bc",
-  "mapping_sha256": "056e060bd1e02ca7155cee894e7f63387dae845d739a1f3be36a79a23da59204",
+  "formal_inputs_sha256": "938b36ea2a53849bc84e6573cf7c29293b8821a844c91b5a3777bccfac58073e",
+  "mapping_sha256": "260aac0c3569aa4fc8d8483284141ed5d505b9a667a04a353b840c340a6bb77c",
   "evidence_verified": false,
   "meaning": "Engineering consistency, not independent localization accuracy"
 }
@@ -457,6 +458,6 @@ test_invalid_geometry_and_uncertainty (test_vlm_review_api.ReviewTests) ... ok
 test_public_payload (test_vlm_review_api.ReviewTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 398 tests in 32.315s
+Ran 399 tests in 29.044s
 
 OK

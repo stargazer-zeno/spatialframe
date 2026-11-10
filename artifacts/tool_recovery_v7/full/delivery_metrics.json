@@ -1,0 +1,168 @@
+{
+  "questions": 774,
+  "adopted_api_passed": 485,
+  "remaining": 289,
+  "reason_counts": {
+    "referent_unresolved": 32,
+    "api_passed": 485,
+    "api_uncertain": 55,
+    "api_reject": 83,
+    "no_confident_pose_part_candidate": 67,
+    "pose_missing": 8,
+    "localization_api_error": 35,
+    "localization_unsupported": 3,
+    "audit_error": 5,
+    "selection_api_error": 1
+  },
+  "by_old_failure": {
+    "pose_missing": {
+      "no_selected_candidate": 10,
+      "api_passed": 22,
+      "pose_missing": 2,
+      "api_uncertain": 5,
+      "api_reject": 3
+    },
+    "detection_failed": {
+      "api_uncertain": 33,
+      "api_reject": 55,
+      "no_selected_candidate": 79,
+      "api_passed": 262,
+      "pose_missing": 4,
+      "audit_error": 5
+    },
+    "query_unavailable": {
+      "api_passed": 201,
+      "no_selected_candidate": 49,
+      "api_reject": 25,
+      "api_uncertain": 17,
+      "pose_missing": 2
+    }
+  },
+  "by_split": {
+    "train": {
+      "referent_unresolved": 21,
+      "api_passed": 371,
+      "api_uncertain": 48,
+      "api_reject": 73,
+      "no_confident_pose_part_candidate": 50,
+      "pose_missing": 6,
+      "localization_api_error": 32,
+      "localization_unsupported": 3,
+      "audit_error": 5,
+      "selection_api_error": 1
+    },
+    "dev": {
+      "api_passed": 43,
+      "api_reject": 5,
+      "pose_missing": 1,
+      "referent_unresolved": 3,
+      "no_confident_pose_part_candidate": 8,
+      "localization_api_error": 1,
+      "api_uncertain": 3
+    },
+    "final": {
+      "api_passed": 71,
+      "localization_api_error": 2,
+      "api_reject": 5,
+      "referent_unresolved": 8,
+      "no_confident_pose_part_candidate": 9,
+      "api_uncertain": 4,
+      "pose_missing": 1
+    }
+  },
+  "by_target_kind": {
+    "foot": {
+      "referent_unresolved": 10,
+      "api_passed": 188,
+      "api_reject": 37,
+      "no_confident_pose_part_candidate": 46,
+      "localization_api_error": 4,
+      "api_uncertain": 30,
+      "localization_unsupported": 3
+    },
+    "leg": {
+      "api_uncertain": 11,
+      "api_passed": 55,
+      "no_confident_pose_part_candidate": 10,
+      "localization_api_error": 1,
+      "referent_unresolved": 5,
+      "api_reject": 13,
+      "audit_error": 1
+    },
+    "hand": {
+      "api_reject": 21,
+      "referent_unresolved": 11,
+      "api_passed": 180,
+      "pose_missing": 6,
+      "api_uncertain": 10,
+      "no_confident_pose_part_candidate": 7,
+      "localization_api_error": 30,
+      "audit_error": 3
+    },
+    "wrist": {
+      "api_passed": 32,
+      "referent_unresolved": 5,
+      "api_reject": 3,
+      "no_confident_pose_part_candidate": 3,
+      "api_uncertain": 3,
+      "pose_missing": 1,
+      "selection_api_error": 1
+    },
+    "arm": {
+      "api_passed": 26,
+      "no_confident_pose_part_candidate": 1,
+      "referent_unresolved": 1,
+      "api_uncertain": 1,
+      "api_reject": 4,
+      "audit_error": 1
+    },
+    "knee": {
+      "api_reject": 5,
+      "pose_missing": 1,
+      "api_passed": 2
+    },
+    "shoulder": {
+      "api_passed": 2
+    }
+  },
+  "new_physical_api_usage": {
+    "localization": {
+      "requests": 846,
+      "errors": 115,
+      "request_seconds": 13877.389847220853,
+      "reported_tokens": 995166,
+      "missing_usage_records": 69
+    },
+    "selection": {
+      "requests": 689,
+      "errors": 21,
+      "request_seconds": 8343.643273752183,
+      "reported_tokens": 1015811,
+      "missing_usage_records": 19
+    },
+    "audit": {
+      "requests": 640,
+      "errors": 17,
+      "request_seconds": 9018.318965453655,
+      "reported_tokens": 983497,
+      "missing_usage_records": 16
+    }
+  },
+  "reused_localizations": 8,
+  "associated_reused_attempts": 11,
+  "returned_model_strings": {
+    "claude-fable-5": 2071,
+    "not_returned": 104
+  },
+  "raw_sha256": {
+    "packet.jsonl": "f913e8a875aa544944ac5ba76e3f8684622951cb9f2ab629a4cd0e6d818734f7",
+    "localizations.jsonl": "1a528970bbf5299da107add04e58e65b128483d829db0972b07d3f140e5849e8",
+    "candidates.jsonl": "305b1b5643860f579b1277fadbefb42a32aa2fb002dd5572a5321f0f07c17bc1",
+    "selections.jsonl": "0e0a3d2d8a68a1c0b8341c6b0fa443948431512949669eda888e25c522216ea2",
+    "generated.jsonl": "bffc3fdd8c260e91a1de6b087be3ae22b7da5c09c70772ef98782f57e6f5a496",
+    "audits.jsonl": "b7d784c14ebb9c78a5f8258c550e169ca88216b26e9038cf7650a2023c151647",
+    "decisions.jsonl": "1a03d9fa4e1802f35552f8ce01bafbf1270ddb8f475c387cfcea6ae132396d36"
+  },
+  "evidence_verified": false,
+  "note": "API pass is machine review, not human accuracy. Missing usage is unknown, not zero billed cost; no currency amount inferred."
+}

@@ -4,7 +4,11 @@
 
 
 
-## 2026-11-10 当前：全量774题V7修复正在运行，目标未完成
+## 2026-11-10：V7全量修复交付完成
+
+- 当前权威最终版本：data/annotations/pipeline_1k_tool_recovery_v7_reviewed/。774旧失败全部处理，503采用修复/271原图回退，全量2600题、2329工具可用、1826原成功保留。train/dev/final恢复386/44/73；标签与划分不变。详见tool_recovery_v7_report.md。
+- 全部41技术补偿完成，增加21通过；冻结39抽样＋错误组20题扩查共58唯一题，补偿变化2题复看，3条错目标已实际撤回。无需继续重跑任何API或补偿。399完整测试通过，页面及独立整数复算通过。工具可用不等于答题提分，evidence_verified=false。
+- 所有API/CPU计算与自动收尾已结束，数据、页面、资源及最终测试核验通过，提交推送当前任务分支；不启动训练或下一轮搜索。历史下述运行状态仅保留作时间线，不是当前指令。
 
 - 06:19 UTC：首轮固定39样本实际视觉核查完成（base_visual_check/assistant_checks.jsonl），group31抽样发现错脚，已扩查全组20题（group31_visual_check/assistant_checks.jsonl）。确认3条错目标：mq_8d3c002889ea5f2051c3_screen、mq_1c305bf8e3c9f139519c_body/screen；必须从最终采用清单撤回，不改标签、不伪造修复。目前仅记录，尚未发布撤回。补偿run=20261110T061412Z_pengxingchen-91_tool_recovery_v7_technical_completion，PID3048589实际存活，16/41；operations_v3 PID3048056运行。补偿结束后对最终39抽查视图核验身份，变化样本重新看；最终发布需纳入三条撤回，并完成页面/报告/测试/推送。
 
