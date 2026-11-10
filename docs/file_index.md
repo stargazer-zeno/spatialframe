@@ -1026,3 +1026,15 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/annotation/recover_pipeline_tools_api_pose.py`：active，当前全量V7入口，API主体预测＋CPU RTMW实际候选＋API选择/检查；严格API响应复用及独立物理成本。
 - `artifacts/tool_recovery_v5/smoke/`：generated，V5完成38题真实候选小试raw gzip、身份、统计、几何审计和页面检查；未作全量发布。
 - `artifacts/tool_recovery_v7/`：generated/当前任务证据；V6拒绝方案和Codex实际误框检查、V7固定8题smoke及独立重建、V5无GPU/V6加载失败归档、394测试；完整run/图留NAS，full目录在全量完成后生成。
+
+- `scripts/annotation/prepare_tool_recovery_final_check.py`：active，完成全量后按预冻结39组抽样生成原图/标记/局部三列对照与pending检查清单；不自动判正确、不读标签、不修改API决定。
+- `artifacts/tool_recovery_v7/final_check_plan.json`：generated/已冻结，seed20260920，每连续20题抽1题及尾组，39组覆盖774题；最终抽查发现接受错误则扩查该组，计划生成不代表已审查。
+
+- `scripts/annotation/summarize_tool_recovery_delivery.py`：active，完成全量后从raw重算774结果、失败阶段/旧原因/分层/部位，以及物理API请求、复用和缺失usage；不估造账单、不更改决定。
+
+- `scripts/annotation/repair_tool_recovery_technical_failures.py`：active，完整V7之后唯一一次技术补偿；API错误资格、1000像素主体坐标适配、真实RTMW目标、一次组件重试、独立新观察发布；不重试语义负结果。
+- `scripts/annotation/audit_tool_recovery_completion.py`：active，独立核对技术补偿资格/实际几何/坐标映射/调用和完整2600条发布，导出原始压缩记录及774题有效结果页。
+- `tests/test_tool_recovery_completion.py`：active，技术错误资格与语义拒绝隔离、方形画布映射和越界拒绝、保留全部原成功的发布测试。
+
+- `scripts/annotation/finalize_tool_recovery_v7.py`：active，tmux中核验现有V7任务句柄，结束后顺序执行独立导出、唯一技术补偿、完整发布审计及待审对照图；失败即停，不重启原任务、不宣称目标完成。
+- `artifacts/tool_recovery_v7/operations/`：generated，自动收尾控制器源码/哈希、事件、实际补偿run指针和阶段状态；最终仍需Codex视觉核查与交付。

@@ -6,8 +6,11 @@
 
 ## 2026-11-10 当前：全量774题V7修复正在运行，目标未完成
 
+- 新增自动收尾控制器已在tmux `tool-recovery-v7-finalize`运行，host pengxingchen-91，PID3037083；权威阶段看`artifacts/tool_recovery_v7/operations/status.json`及实际句柄。它等待原V7正常publish并退出后，自动独立导出、执行唯一一次技术错误补偿、发布`pipeline_1k_tool_recovery_v7_completed`、独立审计和生成39组固定抽查图。不要手动重复启动补偿或publish；未发生语义拒绝重试。最终仍需Codex实际查看抽查图，错误组扩查，测试/报告/推送后才可完成goal。
+- 已确认774条定位响应完整：739结构有效，35技术失败（15超时、1连接关闭、19主体框越界）。候选774条已完成（669有候选，105无候选），API选择阶段仍运行。技术补偿只针对error，用一次120秒请求及1000像素方形坐标适配，不猜测越界旧框、不放宽实际点/审核标准；方案预登记在protocol末尾。
+- 最终抽查计划`artifacts/tool_recovery_v7/final_check_plan.json`已在全量结果前冻结：seed20260920，每连续20题随机1题及尾组，共39组。控制器仅生成pending图片，不自动写已核验；补偿后的有效观察进入抽查。新增交付统计/抽查/补偿测试已通过相关检查；全量完成后再运行一次完整unittest。
 - 用户明确要求持续推进全部数据修正，主要工作交第三方API，不能以小试作为终点。当前采用[冻结协议](tool_recovery_v5_protocol.md)末尾V7：新API主体框→RTMW真实部位候选→API选择ID→独立API质量检查。无GPU、不读gold、不改原标签/划分/V3；API target_box不进入目标几何。
-- 全量run `artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full`，host pengxingchen-91，tmux `tool-recovery-v7-full`，启动候选阶段PID3024595，当前进行774题API定位；后续CPU姿态/选择/渲染/审核/report/publish已在同tmux串接。源基点928db324a4f986881b862c0bd3773bc9edbb8b37，新增源码由run绑定快照；交付提交不冒充推理源基点。
+- 全量run `artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full`，host pengxingchen-91，tmux `tool-recovery-v7-full`，原候选阶段PID3024595已退出并完成774条，当前API选择运行中（后续PID以各阶段status与实际命令核验）；渲染/审核/report/publish已在同tmux串接。源基点928db324a4f986881b862c0bd3773bc9edbb8b37，新增源码由run绑定快照；交付提交不冒充推理源基点。
 - 不重启活进程，不并发改绑定源码；先看run阶段status并核验实际PID/tmux。全部结束后独立导出：`PYTHONPATH=src /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python scripts/annotation/report_tool_recovery_v5.py --out <上述run> --artifacts artifacts/tool_recovery_v7/full`。新发布路径`data/annotations/pipeline_1k_tool_recovery_v7_api_pose/`，应有2600题、1826旧成功完全保留、774逐题决定；当前尚未发布，不标完成。
 - V5候选小试38题30API通过，但全量加载前四卡被他人占用（先约14.4GB，后22.8GB），run 20261110T034040Z保留资源失败，无抢占/等待器。为避免资源阻塞完成CPU/API后端。V6直接API目标框虽8题中6API通过，实际抽查冰鞋框明显上偏，方法拒绝，原记录保留，未发布。
 - 当前V7固定前8题功能/质量小试完成：5通过、3无真实可选候选，实际看白衣男子手腕标记合理；API错误冰鞋框不采用。8条旧新API定位响应身份严格匹配后复用（不重复付费），物理调用与部署调用分开。首次V6加载关键字兼容失败保留原raw，修复后新run，不伪造续跑。
