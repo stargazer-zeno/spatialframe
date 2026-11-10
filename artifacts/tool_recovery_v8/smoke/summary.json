@@ -1,0 +1,46 @@
+{
+  "scope": "smoke",
+  "queries": 6,
+  "operational_ok": 6,
+  "outcomes": {
+    "api_passed": 4,
+    "api_uncertain": 1,
+    "api_reject": 1
+  },
+  "by_split": {
+    "train": {
+      "api_passed": 4,
+      "api_uncertain": 1,
+      "api_reject": 1
+    }
+  },
+  "by_frame": {
+    "body": {
+      "api_passed": 3,
+      "api_uncertain": 1
+    },
+    "screen": {
+      "api_reject": 1,
+      "api_passed": 1
+    }
+  },
+  "api_requests": 12,
+  "api_errors": 0,
+  "reported_tokens": 23504,
+  "api_seconds": 191.13251063227654,
+  "physical_component_calls": 36,
+  "deployment_component_calls": 51,
+  "gpu_status": {
+    "status": "complete",
+    "host": "pengxingchen-91",
+    "pid": 3063486,
+    "utc": "2026-11-10T09:16:35.511749+00:00",
+    "records": 6,
+    "unique_computations": 4,
+    "worker_seconds": 12.558404373005033,
+    "sha256": "c1a67051cb2938421e6daa6c8aab1db021319a31b62d03739853451322a5c948"
+  },
+  "evidence_verified": false,
+  "independent_final": false,
+  "note": "API-assisted quality-gated tool; API pass is not human truth or measured answer gain. All original questions retained."
+}

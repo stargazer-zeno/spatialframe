@@ -1058,3 +1058,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/tool_recovery_v7/delivery_resource_index.json`、`process_exit_check.json`：generated，最终紧凑证据/页面及NAS图片哈希与存储边界、本任务进程结束核验。
 
 - `reports/导师进度汇报_20261111.md`：active，面向导师的精简进度汇报，保留用户精简后的SFT/Agent/RL流程结果，后续计划更新为全量数据标注与统一主干实验；交付副本位于用户指定的`/root/nas/spatialframe/reports/root/nas/spatialframe/reports/`。
+
+- `scripts/annotation/recover_remaining_tools_v8.py`：active，准备271残余失败并运行GPU候选/API选择/实际渲染/审核/报告，冻结父清单和源码，不直接publish。
+- `docs/tool_recovery_v8_protocol.md`：active，资源恢复后的剩余271观察修复协议、单GPU与固定抽查规则。
+- `artifacts/tool_recovery_v8/`：generated，V8启动/协议索引、测试与最终紧凑证据；实际图像/run仍在NAS的artifacts/runs。
+
+- `scripts/annotation/audit_remaining_tools_v8.py`：active，独立复算V8各阶段哈希/候选几何/审核判定，导出压缩raw、全部逐题页、冻结抽样待审图；不调用API或自动publish。
