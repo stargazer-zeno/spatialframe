@@ -996,3 +996,11 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `artifacts/pipeline_1k_v1/tool_completion/formal_{status,publication,cost}.json`、`formal_raw.jsonl.gz`、`publication_audit.json`、`delivery_tests.log`：generated/最终工具交付证据；complete_pipeline_1k_tools.py生成550题真实raw并发布，独立复算2600当前题/14过时/旧前缀、成本和完整测试。完整run与PNG留NAS，compressed raw可解压复核。
 - `artifacts/pipeline_1k_v1/delivery_browser.json`、`delivery_page.png`：generated/最终页面检查，浏览器读取review.html核对1300正式卡、81外部图实际加载、3954图片路径及筛选；临时localhost服务关闭，截图仅NAS。
+
+- `src/mirrorframe/vlm_review_api.py`：active，本地.env配置的API图像审核客户端，供pilot_tool_repair_v4调用；只发送像素/当前问题，保留原始响应、用量、真实模型与错误，严格校验结构/框，密钥脱敏，输出不自动接收。
+- `scripts/annotation/pilot_tool_repair_v4.py`：active，prepare/run/report入口；清点774失败并固定24张训练源图48题API盲审，报告与旧助手标签的一致性；禁止混入dev/final或覆盖正式标签/工具。
+- `tests/test_vlm_review_api.py`：active，测试API消息输入隔离、uncertain和非法/NaN框及置信度拒绝，无网络。
+- `docs/tool_repair_v4_plan.md`：active，用户授权的V4修复与API标注审核阶段计划；明确失败分布、训练开发/冻结全量恢复、真实性、离线审核及停止边界。
+- `artifacts/tool_repair_v4_pilot/`：generated，固定packet/selection/failures、config/prompt、训练查询诊断、首次截断失败记录、run指针、真实API raw/比较/报告及测试；来源完整run在artifacts/runs的UTC/host目录，密钥不入库。
+
+- `docs/tool_repair_v4_pilot_report.md`：active，774题失败清点和24图48题真实API审核小试结论、失败/成本/证据边界与下一步；不代表V4已修复。

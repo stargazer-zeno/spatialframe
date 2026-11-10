@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-10 当前：V4失败诊断/API审核小试完成，真实工具修复待执行
+
+- 用户新授权：尽可能修复774题工具失败；主要图像标注/审核使用/root/nas/spatialframe/.env模型，Codex负责最终核查。按tool_repair_v4_plan.md续接，不要求人工逐图审批，不扩数据/训练。
+- 原正式数据与V3均未变。774失败=训练610、开发64、评价100；训练查询失败原因主体结构185、目标类别50、否定22（重叠），优先角色/手腕膝盖解析。检测细分尚需真实raw核查。
+- API小试固定24训练源组/48独立题，claude-fable-5，全部HTTP成功且可解析；与旧标签body13/24、screen23/24、配对13/24，总36/48，uncertain1。不是独立准确率，不能让API自动重写身体左右；Codex已看2张分歧原图确认真实错误。API承担初审和离线质量建议，身体分歧保留供最终核查。
+- 首次700token截断3条保留失败run 20261110T022800Z_pengxingchen-91_tool_repair_v4_pilot；相同队列2200token/短英文格式的新run 20261110T023200Z_pengxingchen-91_tool_repair_v4_pilot完成48条，raw SHA=6e7322c1985e9bc840131219a0d08d2d6afd5525bf1af2ebb10e012f090d92c6。原始响应/usage、packet/config/prompt、比较、独立审计、页面与测试见artifacts/tool_repair_v4_pilot。
+- 最终API报告61184tokens、请求时间合计590.577秒，不含失败/未知在途费用；未返回账单金额。pengxingchen-91 PID3015676/3015940均退出，无GPU/训练/等待器。382项完整unittest通过（43.267秒），页面48图片/36一致/12分歧筛选核验。
+- 分支research/visual-agent-rl-v1-20261024，源基点3f080095af0bd50facd74ae1b0055ee690887ccd，实际新增源码由run快照绑定。两份无关console dirty保留。完整结果见tool_repair_v4_pilot_report.md。
+- 下一已授权阶段：独立V4仅作旧失败回退，补训练查询词汇、细分检测失败、真实姿态有限回退及小型真实工具smoke；保持旧成功1826条不变、渲染仍V3。冻结后才跑全部774题及API离线观察质量审核。不把本次API审核当工具恢复：当前恢复工具题数仍0，V4尚未运行。
+
 ## 2026-11-09 当前：千图数据和2600题V3验收完成，停止本阶段
 
 - train1000/dev100/final200唯一源图，共2600题；四层分别250/25/50，输入/监督SHA未变。数据独立审计通过，来源、几何和1008助手签名证据见delivery_data_audit。evidence_verified=false、independent_final=false，助手不冒充人工。

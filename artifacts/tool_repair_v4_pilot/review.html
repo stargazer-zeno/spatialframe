@@ -1,0 +1,867 @@
+<!doctype html><meta charset="utf-8"><title>V4 API审核小试</title><h1>24训练图48独立问题：API建议与旧助手标签</h1><p>不是独立准确率；未修改标签；尚未运行V4工具。</p><select id="filter"><option value="all">全部</option><option value="agreement">一致</option><option value="disagreement">不一致/不确定</option></select><article data-state="agreement"><h3>commons_133983925_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_sources_v2/images/commons_133983925.png"><p>穿绿色兜帽服装、站在岩石上的持弓人物的握着弓柄的手属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.8</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.8,
+  &quot;owner_description&quot;: &quot;elf archer in green hood standing on rocks&quot;,
+  &quot;target_description&quot;: &quot;hand with ring gripping bow handle, green bracer on forearm&quot;,
+  &quot;owner_box&quot;: [
+    280,
+    100,
+    870,
+    970
+  ],
+  &quot;target_box&quot;: [
+    470,
+    520,
+    560,
+    600
+  ],
+  &quot;reason&quot;: &quot;The archer faces the camera; the gripping hand&#x27;s forearm (green vambrace) traces to his screen-right shoulder, which is anatomically his left arm.&quot;
+}</pre></article><article data-state="agreement"><h3>commons_133983925_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_sources_v2/images/commons_133983925.png"><p>以穿绿色兜帽服装、站在岩石上的持弓人物双肩中点为参照，握着弓柄的手的中心位于画面的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.85</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.85,
+  &quot;owner_description&quot;: &quot;elf archer in green hood standing on rocks&quot;,
+  &quot;target_description&quot;: &quot;hand gripping bow handle, with green bracer arm&quot;,
+  &quot;owner_box&quot;: [
+    280,
+    100,
+    870,
+    960
+  ],
+  &quot;target_box&quot;: [
+    470,
+    510,
+    560,
+    600
+  ],
+  &quot;reason&quot;: &quot;Shoulder midpoint is around x≈560; the bow-grip hand center is around x≈510, which is to the screen-left of that midpoint.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_5c3e3805938ace81782f_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0694.jpg"><p>穿蓝色夹克和黄色裤子的单板滑雪者的位于滑雪板前端的脚属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: left / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;snowboarder in blue jacket and yellow pants on rail&quot;,
+  &quot;target_description&quot;: &quot;foot at front (downhill) end of snowboard&quot;,
+  &quot;owner_box&quot;: [
+    195,
+    85,
+    390,
+    400
+  ],
+  &quot;target_box&quot;: [
+    165,
+    300,
+    235,
+    350
+  ],
+  &quot;reason&quot;: &quot;Rider&#x27;s chest faces the camera, so his anatomical right side is on screen-left. The board&#x27;s front end points screen-left/downhill, so the leading foot is his right foot.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_5c3e3805938ace81782f_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0694.jpg"><p>穿蓝色夹克和黄色裤子的单板滑雪者的位于滑雪板前端的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.55</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.55,
+  &quot;owner_description&quot;: &quot;snowboarder in blue jacket and yellow pants on rail&quot;,
+  &quot;target_description&quot;: &quot;front (downhill) foot on snowboard&#x27;s lower end&quot;,
+  &quot;owner_box&quot;: [
+    180,
+    80,
+    400,
+    420
+  ],
+  &quot;target_box&quot;: [
+    280,
+    310,
+    345,
+    400
+  ],
+  &quot;reason&quot;: &quot;Board tilts downhill toward screen right (right tip lower), so the front/nose is the right end; that foot (~x310) is screen right of hips midpoint (~x265). Rider&#x27;s leftward gaze adds some switch-stance ambiguity.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_3213af1d0d8d52f617b7_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0672.jpg"><p>左侧白色短袖男子的戴黑护腕并握球拍的手腕属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.9</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.9,
+  &quot;owner_description&quot;: &quot;older man in white polo shirt, screen left&quot;,
+  &quot;target_description&quot;: &quot;wrist with black wristband gripping racket handle&quot;,
+  &quot;owner_box&quot;: [
+    195,
+    85,
+    355,
+    345
+  ],
+  &quot;target_box&quot;: [
+    218,
+    275,
+    268,
+    320
+  ],
+  &quot;reason&quot;: &quot;Man faces camera; the wristband hand holding the racket is on his screen-left side, which corresponds to his anatomical right arm.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_3213af1d0d8d52f617b7_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0672.jpg"><p>左侧白色短袖男子的戴黑护腕并握球拍的手腕中心位于该人物双肩中点的画面左侧还是画面右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;older man in white polo holding racket with black wristband&quot;,
+  &quot;target_description&quot;: &quot;wrist with black wristband gripping racket handle&quot;,
+  &quot;owner_box&quot;: [
+    180,
+    85,
+    350,
+    345
+  ],
+  &quot;target_box&quot;: [
+    222,
+    270,
+    262,
+    310
+  ],
+  &quot;reason&quot;: &quot;The black-wristbanded hand gripping the racket is at roughly x≈240, while the shoulder midpoint is near x≈270, placing the wrist slightly to the screen left of the midpoint.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_dadab2f42774bdcff717_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0153.jpg"><p>穿浅蓝色上衣的投手的向后抬起的脚属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.8</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.8,
+  &quot;owner_description&quot;: &quot;pitcher in light blue/white jersey finishing a pitch&quot;,
+  &quot;target_description&quot;: &quot;back leg lifted behind body after delivery&quot;,
+  &quot;owner_box&quot;: [
+    195,
+    55,
+    430,
+    440
+  ],
+  &quot;target_box&quot;: [
+    195,
+    330,
+    290,
+    440
+  ],
+  &quot;reason&quot;: &quot;Pitcher faces camera with glove on his left hand, indicating right-handed thrower; the trailing lifted push-off leg is on screen left, his anatomical right side.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_dadab2f42774bdcff717_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0153.jpg"><p>穿浅蓝色上衣的投手的向后抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.85</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.85,
+  &quot;owner_description&quot;: &quot;pitcher in light blue/white jersey throwing ball&quot;,
+  &quot;target_description&quot;: &quot;raised back foot with black shoe behind body&quot;,
+  &quot;owner_box&quot;: [
+    204,
+    55,
+    435,
+    445
+  ],
+  &quot;target_box&quot;: [
+    210,
+    370,
+    280,
+    445
+  ],
+  &quot;reason&quot;: &quot;The lifted trailing foot (black cleat) is visible at roughly x≈245, while the hip midpoint is near x≈320, so the foot center lies on the screen-left side.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_bef9fea6ad80f76bd764_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0083.jpg"><p>穿黑色短袖蓝裤的飞盘参与者的向后抬起的脚属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: right / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;woman in black t-shirt and blue jeans running&quot;,
+  &quot;target_description&quot;: &quot;foot raised backward behind her&quot;,
+  &quot;owner_box&quot;: [
+    310,
+    150,
+    430,
+    445
+  ],
+  &quot;target_box&quot;: [
+    375,
+    340,
+    420,
+    390
+  ],
+  &quot;reason&quot;: &quot;She faces the camera while running; the lifted trailing foot appears on screen-right of her body, which corresponds to her anatomical left side.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_bef9fea6ad80f76bd764_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0083.jpg"><p>穿黑色短袖蓝裤的飞盘参与者的向后抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;woman in black t-shirt and blue jeans running&quot;,
+  &quot;target_description&quot;: &quot;her rear lifted foot bent behind her&quot;,
+  &quot;owner_box&quot;: [
+    300,
+    286,
+    425,
+    443
+  ],
+  &quot;target_box&quot;: [
+    373,
+    368,
+    414,
+    401
+  ],
+  &quot;reason&quot;: &quot;Her rear foot is raised behind her bent knee, appearing at roughly x≈395, to the screen right of her hips midpoint near x≈355.&quot;
+}</pre></article><article data-state="agreement"><h3>commons_46423462_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_sources_v2/images/commons_46423462.jpg"><p>穿红色上衣跃起的手球男子的握着球的手属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.85</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.85,
+  &quot;owner_description&quot;: &quot;jumping handball player in red shirt&quot;,
+  &quot;target_description&quot;: &quot;hand gripping handball above head&quot;,
+  &quot;owner_box&quot;: [
+    280,
+    40,
+    480,
+    370
+  ],
+  &quot;target_box&quot;: [
+    290,
+    80,
+    345,
+    140
+  ],
+  &quot;reason&quot;: &quot;Player faces the camera; the ball-holding arm appears on screen left of his head, which corresponds to his anatomical right arm cocked for a throw.&quot;
+}</pre></article><article data-state="agreement"><h3>commons_46423462_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_sources_v2/images/commons_46423462.jpg"><p>以穿红色上衣跃起的手球男子双肩中点为参照，握着球的手的中心位于画面的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.9</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.9,
+  &quot;owner_description&quot;: &quot;jumping handball player in red shirt&quot;,
+  &quot;target_description&quot;: &quot;hand gripping the ball&quot;,
+  &quot;owner_box&quot;: [
+    280,
+    40,
+    480,
+    360
+  ],
+  &quot;target_box&quot;: [
+    290,
+    85,
+    345,
+    140
+  ],
+  &quot;reason&quot;: &quot;The ball-holding hand is at ~x=315, clearly left of the shoulder midpoint (~x=430) in screen coordinates.&quot;
+}</pre></article><article data-state="agreement"><h3>commons_30081758_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_sources_v2/images/commons_30081758.jpg"><p>穿红色33号球衣蓝色短裤、跃起的女子的举在头上握着球的手属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.85</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.85,
+  &quot;owner_description&quot;: &quot;Jumping player in red #33 jersey, blue shorts&quot;,
+  &quot;target_description&quot;: &quot;Raised hand gripping ball above her head&quot;,
+  &quot;owner_box&quot;: [
+    330,
+    70,
+    560,
+    410
+  ],
+  &quot;target_box&quot;: [
+    315,
+    60,
+    370,
+    120
+  ],
+  &quot;reason&quot;: &quot;Her back (number 33) faces the camera, so her anatomical left matches screen left; the ball-holding arm rises from her screen-left shoulder, making it her left hand.&quot;
+}</pre></article><article data-state="agreement"><h3>commons_30081758_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_sources_v2/images/commons_30081758.jpg"><p>以穿红色33号球衣蓝色短裤、跃起的女子双肩中点为参照，举在头上握着球的手的中心位于画面的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.92</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.92,
+  &quot;owner_description&quot;: &quot;jumping woman in red #33 jersey, blue shorts&quot;,
+  &quot;target_description&quot;: &quot;hand holding ball raised above her head&quot;,
+  &quot;owner_box&quot;: [
+    330,
+    60,
+    540,
+    410
+  ],
+  &quot;target_box&quot;: [
+    310,
+    55,
+    370,
+    115
+  ],
+  &quot;reason&quot;: &quot;The ball-holding hand (~x=340) is clearly to the screen-left of her shoulder midpoint (~x=445).&quot;
+}</pre></article><article data-state="agreement"><h3>mq_049ee0c0aeacf93fb51f_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb1187.jpg"><p>穿蓝色滑雪裤和红色格子上衣的单板滑雪者的位于滑雪板前端的脚属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.6</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.6,
+  &quot;owner_description&quot;: &quot;snowboarder in blue pants and red plaid jacket&quot;,
+  &quot;target_description&quot;: &quot;foot at the front end of the snowboard&quot;,
+  &quot;owner_box&quot;: [
+    310,
+    230,
+    690,
+    940
+  ],
+  &quot;target_box&quot;: [
+    330,
+    840,
+    470,
+    950
+  ],
+  &quot;owner_box_note&quot;: null,
+  &quot;reason&quot;: &quot;Rider faces the camera moving toward screen-left; the board&#x27;s leading end is on screen left, so the leading foot (screen-left) is the rider&#x27;s anatomical right foot.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_049ee0c0aeacf93fb51f_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb1187.jpg"><p>穿蓝色滑雪裤和红色格子上衣的单板滑雪者的位于滑雪板前端的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;snowboarder in blue pants and red plaid jacket&quot;,
+  &quot;target_description&quot;: &quot;front foot on snowboard nose side&quot;,
+  &quot;owner_box&quot;: [
+    380,
+    290,
+    650,
+    880
+  ],
+  &quot;target_box&quot;: [
+    390,
+    790,
+    470,
+    870
+  ],
+  &quot;reason&quot;: &quot;The board&#x27;s nose points toward screen lower-left; the lead foot sits near x≈430, while the hips midpoint is around x≈550, so the front foot is screen-left of the hips.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_f2b321ee3c5fdf0754bb_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb1209.jpg"><p>穿白色18号球衣的运动员的向前举起的手属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;female soccer player in white jersey number 18&quot;,
+  &quot;target_description&quot;: &quot;raised fist/hand lifted forward near shoulder&quot;,
+  &quot;owner_box&quot;: [
+    230,
+    130,
+    560,
+    920
+  ],
+  &quot;target_box&quot;: [
+    240,
+    140,
+    350,
+    280
+  ],
+  &quot;reason&quot;: &quot;Player faces the camera; the raised hand is on screen-left of her body, which corresponds to her anatomical right side.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_f2b321ee3c5fdf0754bb_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb1209.jpg"><p>穿白色18号球衣的运动员的向前举起的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.85</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.85,
+  &quot;owner_description&quot;: &quot;female soccer player in white jersey number 18&quot;,
+  &quot;target_description&quot;: &quot;her raised hand (clenched fist) in front/up&quot;,
+  &quot;owner_box&quot;: [
+    230,
+    130,
+    520,
+    980
+  ],
+  &quot;target_box&quot;: [
+    210,
+    160,
+    290,
+    260
+  ],
+  &quot;reason&quot;: &quot;The raised fist is visibly positioned at roughly x≈240, clearly to the screen-left of her shoulder midpoint (≈x 360).&quot;
+}</pre></article><article data-state="agreement"><h3>mq_c654cbe8d96324d01630_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0134.jpg"><p>男子的持红酒杯的手属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.9</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.9,
+  &quot;owner_description&quot;: &quot;man in checked shirt smiling at table&quot;,
+  &quot;target_description&quot;: &quot;hand holding red wine glass with watch on wrist&quot;,
+  &quot;owner_box&quot;: [
+    310,
+    80,
+    630,
+    350
+  ],
+  &quot;target_box&quot;: [
+    480,
+    170,
+    590,
+    280
+  ],
+  &quot;reason&quot;: &quot;The man faces the camera; the raised hand with the red wine glass is on the viewer&#x27;s right, which corresponds to his anatomical left side.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_c654cbe8d96324d01630_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0134.jpg"><p>男子的持红酒杯的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.85</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.85,
+  &quot;owner_description&quot;: &quot;man in checkered shirt holding red wine glass&quot;,
+  &quot;target_description&quot;: &quot;man&#x27;s hand gripping red wine glass stem&quot;,
+  &quot;owner_box&quot;: [
+    290,
+    80,
+    620,
+    330
+  ],
+  &quot;target_box&quot;: [
+    480,
+    180,
+    570,
+    260
+  ],
+  &quot;reason&quot;: &quot;The man&#x27;s red wine glass hand is at roughly x≈520, while his shoulder midpoint is near x≈400, so the hand lies on the screen-right side of the shoulder midpoint.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_17ef23e397e1bdac2b52_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb1466.jpg"><p>穿着红色上衣的女子的握着飞盘的手属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: right / confidence: 0.55</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.55,
+  &quot;owner_description&quot;: &quot;Woman in red top and cap bending on beach&quot;,
+  &quot;target_description&quot;: &quot;Hand holding green frisbee at knee level&quot;,
+  &quot;owner_box&quot;: [
+    290,
+    200,
+    350,
+    315
+  ],
+  &quot;target_box&quot;: [
+    320,
+    250,
+    345,
+    280
+  ],
+  &quot;reason&quot;: &quot;She bends facing screen-right toward the man, so her left side faces the camera; the visible near-side arm holding the green frisbee is her left hand. Low resolution reduces certainty.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_17ef23e397e1bdac2b52_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb1466.jpg"><p>穿着红色上衣的女子的握着飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;woman in red top bending forward holding green frisbee&quot;,
+  &quot;target_description&quot;: &quot;hand holding green frisbee&quot;,
+  &quot;owner_box&quot;: [
+    285,
+    195,
+    355,
+    315
+  ],
+  &quot;target_box&quot;: [
+    325,
+    250,
+    350,
+    275
+  ],
+  &quot;reason&quot;: &quot;The woman bends forward; her shoulder midpoint is around x≈315 while the hand with the green frisbee is at x≈337, placing it to the screen right of her shoulder midpoint.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_6a5e9fd97db87d8aa34c_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0154.jpg"><p>后景投球者的向后抬起的鞋属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.8</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.8,
+  &quot;owner_description&quot;: &quot;pitcher in black jersey delivering pitch&quot;,
+  &quot;target_description&quot;: &quot;back lifted shoe behind pitcher&quot;,
+  &quot;owner_box&quot;: [
+    380,
+    190,
+    620,
+    520
+  ],
+  &quot;target_box&quot;: [
+    565,
+    400,
+    620,
+    465
+  ],
+  &quot;reason&quot;: &quot;Pitcher faces camera; ball is in his screen-right (anatomical left) hand, glove on right hand, indicating a lefty. Push-off/lifted back leg matches throwing side, so the raised shoe is his left.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_6a5e9fd97db87d8aa34c_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0154.jpg"><p>后景投球者的向后抬起的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.9</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.9,
+  &quot;owner_description&quot;: &quot;background pitcher in black jersey and red cap&quot;,
+  &quot;target_description&quot;: &quot;pitcher&#x27;s lifted rear shoe behind his body&quot;,
+  &quot;owner_box&quot;: [
+    380,
+    110,
+    615,
+    520
+  ],
+  &quot;target_box&quot;: [
+    560,
+    415,
+    615,
+    470
+  ],
+  &quot;reason&quot;: &quot;The pitcher&#x27;s trailing lifted shoe is at roughly x≈590, clearly to the screen right of his hip midpoint at roughly x≈505.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_c2c2a85a1c16c0c59e6f_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0112.jpg"><p>左边的女子的拿着罐子的手属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.85</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.85,
+  &quot;owner_description&quot;: &quot;woman in dark sleeveless top on screen left&quot;,
+  &quot;target_description&quot;: &quot;hand holding ceramic pot at lower center&quot;,
+  &quot;owner_box&quot;: [
+    120,
+    60,
+    360,
+    430
+  ],
+  &quot;target_box&quot;: [
+    280,
+    300,
+    370,
+    420
+  ],
+  &quot;reason&quot;: &quot;She faces the camera; her screen-left arm (anatomical right) holds the phone, while her screen-right arm (anatomical left) supports the pot below.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_c2c2a85a1c16c0c59e6f_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0112.jpg"><p>左边的女子的拿着罐子的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.8</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.8,
+  &quot;owner_description&quot;: &quot;left woman in dark sleeveless top holding clay pot&quot;,
+  &quot;target_description&quot;: &quot;her hand gripping the clay pot&quot;,
+  &quot;owner_box&quot;: [
+    120,
+    60,
+    360,
+    435
+  ],
+  &quot;target_box&quot;: [
+    300,
+    350,
+    370,
+    420
+  ],
+  &quot;reason&quot;: &quot;Her shoulder midpoint is around x≈220; the hand holding the pot is at x≈330, clearly on the screen-right side of that midpoint.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_dff9493ea0ae59c5409d_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0426.jpg"><p>女子的拿着盘子的手属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;blonde woman in black top, facing camera&quot;,
+  &quot;target_description&quot;: &quot;hand supporting paper plate from underneath&quot;,
+  &quot;owner_box&quot;: [
+    420,
+    60,
+    720,
+    480
+  ],
+  &quot;target_box&quot;: [
+    460,
+    290,
+    545,
+    350
+  ],
+  &quot;reason&quot;: &quot;Woman faces camera, so her anatomical left is screen right. The plate-supporting hand emerges on the screen-right side, while her other (right) hand holds the pizza slice, indicating the plate hand is her left.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_dff9493ea0ae59c5409d_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0426.jpg"><p>女子的拿着盘子的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;blonde woman in black top holding pizza plate&quot;,
+  &quot;target_description&quot;: &quot;her hand supporting white paper plate&quot;,
+  &quot;owner_box&quot;: [
+    420,
+    60,
+    660,
+    480
+  ],
+  &quot;target_box&quot;: [
+    440,
+    280,
+    520,
+    350
+  ],
+  &quot;reason&quot;: &quot;Her hand under the plate is around x≈480, while her shoulder midpoint is roughly x≈540, so the plate-holding hand is on the screen-left of her shoulder midpoint.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_d669e4483541499ec0d7_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb1620.jpg"><p>穿短裤的赤膊男子的接触地面的脚属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: right / confidence: 0.5</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.5,
+  &quot;owner_description&quot;: &quot;shirtless man in shorts throwing frisbee on beach&quot;,
+  &quot;target_description&quot;: &quot;foot touching the sand under his body&quot;,
+  &quot;owner_box&quot;: [
+    280,
+    220,
+    640,
+    870
+  ],
+  &quot;target_box&quot;: [
+    400,
+    780,
+    490,
+    870
+  ],
+  &quot;reason&quot;: &quot;Man faces screen right with chest turned toward camera, so his left side leads; the forward planted foot is his left, rear lifted leg his right. Low resolution makes torso orientation somewhat uncertain.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_d669e4483541499ec0d7_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb1620.jpg"><p>穿短裤的赤膊男子的接触地面的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: left / 旧助手标签: right / confidence: 0.7</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.7,
+  &quot;owner_description&quot;: &quot;shirtless man in maroon shorts throwing a frisbee&quot;,
+  &quot;target_description&quot;: &quot;his grounded foot on the wet sand&quot;,
+  &quot;owner_box&quot;: [
+    200,
+    230,
+    480,
+    930
+  ],
+  &quot;target_box&quot;: [
+    230,
+    840,
+    300,
+    930
+  ],
+  &quot;reason&quot;: &quot;The man leans forward; his planted front foot is below-left of his hip midpoint (~[300,560]), while the rear foot is lifted. Thus the grounded foot lies to the screen left of the hip midpoint.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_408d4c78090f29733ad2_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0246.jpg"><p>绿色13号球员的准备踢球的脚属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;Soccer player in green #13 jersey dribbling ball&quot;,
+  &quot;target_description&quot;: &quot;Foot nearest the ball, screen-left, with red-white cleat&quot;,
+  &quot;owner_box&quot;: [
+    240,
+    45,
+    470,
+    405
+  ],
+  &quot;target_box&quot;: [
+    262,
+    350,
+    315,
+    392
+  ],
+  &quot;reason&quot;: &quot;Player faces the camera, so his screen-left side is his anatomical right. The foot closest to the ball, positioned to strike it, is on screen left, thus his right foot.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_408d4c78090f29733ad2_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0246.jpg"><p>绿色13号球员的准备踢球的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.75</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.75,
+  &quot;owner_description&quot;: &quot;Green #13 player dribbling the ball&quot;,
+  &quot;target_description&quot;: &quot;Foot nearest the ball, poised to kick&quot;,
+  &quot;owner_box&quot;: [
+    240,
+    55,
+    470,
+    415
+  ],
+  &quot;target_box&quot;: [
+    262,
+    355,
+    315,
+    395
+  ],
+  &quot;reason&quot;: &quot;The foot nearest the ball (white cleat at screen x≈285) lies left of the hips midpoint (x≈325) in the image frame.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_000f5eaff92ea5fb2665_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb1383.jpg"><p>画面最右侧穿黑色球衣和白色短裤的长曲棍球运动员的接触地面的脚属于其自身的左侧还是右侧？</p><p>API: uncertain / 旧助手标签: left / confidence: 0.35</p><pre>{
+  &quot;answer&quot;: &quot;uncertain&quot;,
+  &quot;confidence&quot;: 0.35,
+  &quot;owner_description&quot;: &quot;rightmost player, black jersey with yellow trim, white shorts&quot;,
+  &quot;target_description&quot;: &quot;foot touching ground behind the lunging player&quot;,
+  &quot;owner_box&quot;: [
+    480,
+    300,
+    820,
+    990
+  ],
+  &quot;target_box&quot;: [
+    650,
+    850,
+    820,
+    990
+  ],
+  &quot;reason&quot;: &quot;Low resolution and body lean obscure hip orientation; cannot reliably tell which anatomical leg (left or right) is the planted trailing one.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_000f5eaff92ea5fb2665_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb1383.jpg"><p>画面最右侧穿黑色球衣和白色短裤的长曲棍球运动员的接触地面的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.7</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.7,
+  &quot;owner_description&quot;: &quot;rightmost player in black jersey and white shorts&quot;,
+  &quot;target_description&quot;: &quot;his grounded foot at lower right&quot;,
+  &quot;owner_box&quot;: [
+    120,
+    60,
+    215,
+    215
+  ],
+  &quot;target_box&quot;: [
+    165,
+    190,
+    205,
+    220
+  ],
+  &quot;reason&quot;: &quot;The black-jersey player lunges leftward; his hips are near x~155 while his planted foot trails lower-right near x~185, placing the grounded foot screen-right of the hip midpoint.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_27343f9ee1c6d08a95e7_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0015.jpg"><p>画面左侧戴墨镜穿黑色衣服的女子的拿着手机的手属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: left / confidence: 0.55</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.55,
+  &quot;owner_description&quot;: &quot;screen-left woman in black top with sunglasses&quot;,
+  &quot;target_description&quot;: &quot;hand holding small red phone near center&quot;,
+  &quot;owner_box&quot;: [
+    150,
+    160,
+    390,
+    480
+  ],
+  &quot;target_box&quot;: [
+    260,
+    270,
+    330,
+    340
+  ],
+  &quot;reason&quot;: &quot;The forearm rises from the black-shirt woman&#x27;s screen-left (her anatomical right) side across her chest, so the phone-holding hand is her right hand, though partial occlusion lowers certainty.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_27343f9ee1c6d08a95e7_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0015.jpg"><p>画面左侧戴墨镜穿黑色衣服的女子的拿着手机的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.6</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.6,
+  &quot;owner_description&quot;: &quot;woman in black shirt and sunglasses, screen left&quot;,
+  &quot;target_description&quot;: &quot;hand holding small red phone near her chin&quot;,
+  &quot;owner_box&quot;: [
+    140,
+    140,
+    370,
+    480
+  ],
+  &quot;target_box&quot;: [
+    262,
+    262,
+    330,
+    340
+  ],
+  &quot;reason&quot;: &quot;Her hand holding the phone is at about x≈295, while her shoulder midpoint is near x≈255 (right shoulder partly occluded), placing the hand slightly to screen right of the midpoint.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_e624d5f2771dc0807b77_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0759.jpg"><p>穿灰色西装的男子的握着酒杯的手属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.85</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.85,
+  &quot;owner_description&quot;: &quot;man in gray suit with maroon tie and boutonniere&quot;,
+  &quot;target_description&quot;: &quot;hand holding red wine glass at image right&quot;,
+  &quot;owner_box&quot;: [
+    130,
+    30,
+    660,
+    660
+  ],
+  &quot;target_box&quot;: [
+    415,
+    190,
+    520,
+    350
+  ],
+  &quot;owner_description_note&quot;: null,
+  &quot;reason&quot;: &quot;The man faces the camera looking down; the wine glass hand appears on screen right, which corresponds to his anatomical left. His other (right) hand holds a phone.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_e624d5f2771dc0807b77_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0759.jpg"><p>穿灰色西装的男子的握着酒杯的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.9</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.9,
+  &quot;owner_description&quot;: &quot;man in gray suit with maroon tie and boutonniere&quot;,
+  &quot;target_description&quot;: &quot;his hand holding red wine glass, upper right&quot;,
+  &quot;owner_box&quot;: [
+    120,
+    40,
+    1000,
+    660
+  ],
+  &quot;target_box&quot;: [
+    820,
+    230,
+    1000,
+    420
+  ],
+  &quot;reason&quot;: &quot;Shoulders midpoint is around x≈400; the wine-glass hand is at x≈900, clearly to the screen right of the shoulder midpoint.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_cd219ca579b7a1fe0e15_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb1877.jpg"><p>蓝黑服装滑冰者的向后抬起的冰鞋属于其自身的左侧还是右侧？</p><p>API: left / 旧助手标签: right / confidence: 0.6</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.6,
+  &quot;owner_description&quot;: &quot;figure skater in blue-black costume leaning forward&quot;,
+  &quot;target_description&quot;: &quot;raised black skate extended behind, upper right&quot;,
+  &quot;owner_box&quot;: [
+    350,
+    250,
+    700,
+    900
+  ],
+  &quot;target_box&quot;: [
+    700,
+    180,
+    870,
+    350
+  ],
+  &quot;reason&quot;: &quot;Skater&#x27;s face and chest appear oriented toward viewer; thus screen-right lifted leg corresponds to his anatomical left. Some torso twist makes this slightly uncertain.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_cd219ca579b7a1fe0e15_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb1877.jpg"><p>蓝黑服装滑冰者的向后抬起的冰鞋中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.9</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.9,
+  &quot;owner_description&quot;: &quot;figure skater in blue-black costume gliding on one leg&quot;,
+  &quot;target_description&quot;: &quot;raised rear skate boot, upper right area&quot;,
+  &quot;owner_box&quot;: [
+    300,
+    150,
+    650,
+    850
+  ],
+  &quot;target_box&quot;: [
+    640,
+    100,
+    790,
+    280
+  ],
+  &quot;reason&quot;: &quot;The lifted skate appears clearly to the screen right of the skater&#x27;s hip midpoint, which sits near image center while the skate is in the upper-right region.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_bfca5319f78347bb7bb2_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0416.jpg"><p>穿白色网球服的运动员的身后脚跟抬起的脚属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: left / confidence: 0.8</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.8,
+  &quot;owner_description&quot;: &quot;tennis player in white outfit swinging racket&quot;,
+  &quot;target_description&quot;: &quot;rear foot with heel raised, extended behind&quot;,
+  &quot;owner_box&quot;: [
+    48,
+    60,
+    760,
+    957
+  ],
+  &quot;target_box&quot;: [
+    48,
+    733,
+    205,
+    890
+  ],
+  &quot;reason&quot;: &quot;Player&#x27;s torso and face are toward the camera; the trailing raised-heel foot is on screen-left, which corresponds to his anatomical right leg given his frontal orientation.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_bfca5319f78347bb7bb2_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0416.jpg"><p>穿白色网球服的运动员的身后脚跟抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.9</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.9,
+  &quot;owner_description&quot;: &quot;tennis player in white outfit lunging&quot;,
+  &quot;target_description&quot;: &quot;rear foot with raised heel, white shoe&quot;,
+  &quot;owner_box&quot;: [
+    47,
+    55,
+    545,
+    629
+  ],
+  &quot;target_box&quot;: [
+    42,
+    466,
+    142,
+    562
+  ],
+  &quot;reason&quot;: &quot;The rear heel-raised foot is at image left (~x90), clearly left of the hip midpoint (~x300) in screen frame.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_08db0719f789c8f9b154_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0433.jpg"><p>骑马女子的握缰绳的手属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: left / confidence: 0.7</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.7,
+  &quot;owner_description&quot;: &quot;woman in blue shirt and black hat riding horse&quot;,
+  &quot;target_description&quot;: &quot;raised hand gripping reins near horse&#x27;s neck&quot;,
+  &quot;owner_box&quot;: [
+    150,
+    80,
+    340,
+    590
+  ],
+  &quot;target_box&quot;: [
+    280,
+    280,
+    330,
+    320
+  ],
+  &quot;reason&quot;: &quot;Rider faces screen right; her near-side (left) arm hangs down visibly, while the rein-holding hand extends from the far side, indicating her right hand holds the reins.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_08db0719f789c8f9b154_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_upper_limb0433.jpg"><p>骑马女子的握缰绳的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.85</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.85,
+  &quot;owner_description&quot;: &quot;woman in blue shirt and black hat riding horse&quot;,
+  &quot;target_description&quot;: &quot;her rein-holding hand near saddle horn&quot;,
+  &quot;owner_box&quot;: [
+    280,
+    130,
+    670,
+    590
+  ],
+  &quot;target_box&quot;: [
+    570,
+    275,
+    650,
+    330
+  ],
+  &quot;reason&quot;: &quot;The rider faces screen right; her hand gripping the reins extends forward near the saddle horn, clearly to the screen right of her shoulder midpoint.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_f37ef727b16107464000_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0157.jpg"><p>画面最左侧穿黑色运动服的男子的向前迈出的脚属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: left / confidence: 0.6</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.6,
+  &quot;owner_description&quot;: &quot;leftmost person in black top and shorts&quot;,
+  &quot;target_description&quot;: &quot;forward stepping foot of leftmost player&quot;,
+  &quot;owner_box&quot;: [
+    28,
+    210,
+    110,
+    350
+  ],
+  &quot;target_box&quot;: [
+    32,
+    320,
+    65,
+    348
+  ],
+  &quot;reason&quot;: &quot;The player faces roughly toward the camera/right; the forward foot is on screen-left of their body, which corresponds to their anatomical right foot. Slight uncertainty from body rotation.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_f37ef727b16107464000_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0157.jpg"><p>画面最左侧穿黑色运动服的男子的向前迈出的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: left / 旧助手标签: left / confidence: 0.6</p><pre>{
+  &quot;answer&quot;: &quot;left&quot;,
+  &quot;confidence&quot;: 0.6,
+  &quot;owner_description&quot;: &quot;woman in black shirt and shorts at far left, running&quot;,
+  &quot;target_description&quot;: &quot;her forward extended foot with white shoe&quot;,
+  &quot;owner_box&quot;: [
+    30,
+    490,
+    110,
+    790
+  ],
+  &quot;target_box&quot;: [
+    30,
+    760,
+    60,
+    790
+  ],
+  &quot;reason&quot;: &quot;The extended stepping foot with white shoe lies toward the lower-left, clearly screen-left of her hip midpoint; the other foot is beneath/behind her. Some ambiguity in which foot is &#x27;forward&#x27; lowers confidence.&quot;
+}</pre></article><article data-state="disagreement"><h3>mq_5c0e2d9c2eb40ced2eda_body</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0165.jpg"><p>蓝衣棒球运动员的直立承重的腿属于其自身的左侧还是右侧？</p><p>API: right / 旧助手标签: left / confidence: 0.7</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.7,
+  &quot;owner_description&quot;: &quot;baseball player in blue jersey leaning on bat&quot;,
+  &quot;target_description&quot;: &quot;straight weight-bearing leg with planted blue shoe&quot;,
+  &quot;owner_box&quot;: [
+    230,
+    55,
+    410,
+    615
+  ],
+  &quot;target_box&quot;: [
+    280,
+    290,
+    400,
+    615
+  ],
+  &quot;reason&quot;: &quot;Player faces screen-left in profile, so his left side faces camera; the near leg crosses over to rest on the bat, meaning the far, straight weight-bearing leg is his anatomical right leg.&quot;
+}</pre></article><article data-state="agreement"><h3>mq_5c0e2d9c2eb40ced2eda_screen</h3><img width="450" loading="lazy" src="/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/mirrorqa_dedup_v1/images/human_lower_limb0165.jpg"><p>蓝衣棒球运动员的直立承重的腿中心位于该人物双髋中点的画面左侧还是画面右侧？</p><p>API: right / 旧助手标签: right / confidence: 0.6</p><pre>{
+  &quot;answer&quot;: &quot;right&quot;,
+  &quot;confidence&quot;: 0.6,
+  &quot;owner_description&quot;: &quot;baseball player in blue Mets jersey leaning on a bat&quot;,
+  &quot;target_description&quot;: &quot;straight weight-bearing right-side leg in white pants&quot;,
+  &quot;owner_box&quot;: [
+    228,
+    30,
+    409,
+    614
+  ],
+  &quot;target_box&quot;: [
+    300,
+    310,
+    380,
+    610
+  ],
+  &quot;reason&quot;: &quot;The straight supporting leg runs nearly vertical from hips to the blue shoe at screen right, while the other leg crosses toward the bat on screen left; its center lies slightly screen-right of the hip midpoint.&quot;
+}</pre></article><script>document.querySelector("select").onchange=e=>document.querySelectorAll("article").forEach(a=>a.hidden=e.target.value!=="all"&&a.dataset.state!==e.target.value)</script>

@@ -1,0 +1,12 @@
+Review the original image and answer ONLY the current question.
+Distinguish anatomical left/right from screen left/right. Do not infer anatomy
+from screen position alone. If the target, owner or anatomical connection is
+ambiguous, return uncertain. Never invent hidden keypoints.
+Return a JSON object (no markdown):
+{"answer":"left|right|uncertain", "confidence":0.0,
+ "owner_description":"short visible description",
+ "target_description":"short visible description",
+ "owner_box":[x1,y1,x2,y2], "target_box":[x1,y1,x2,y2],
+ "reason":"brief visible evidence; explain uncertainty if any"}.
+Boxes use normalized coordinates 0..1000, origin top-left; use null if uncertain.
+Answer in the reference frame explicitly asked by the question.

@@ -1,0 +1,33 @@
+{
+  "created_utc": "2026-11-10T02:29:33.601083+00:00",
+  "host": "pengxingchen-91",
+  "model": "claude-fable-5",
+  "base_url": "https://api.mixrouter.com/v1",
+  "seed": 20260920,
+  "questions": 48,
+  "sources": 24,
+  "max_tokens": 700,
+  "temperature": 0,
+  "timeout": "60",
+  "bindings": {
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/inputs.jsonl": "478c84871c8f4ce43482ed53721f7891cbe191319661cf7eafa4f09e9f4c2edd",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/supervision.jsonl": "cd2709b697d55808c9a61fc4d2bdfc342bfa801f2a9095b511a651412b72c782",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/observations.jsonl": "e71f2d8a0b0edfc914d8e4ccbb6421a3d87bc60f41ad6e15ef5cd0d6115287b7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/pilot_tool_repair_v4.py": "96dd175826f47638d900cddb71c4d86c48d5cc72b65019493d4073950884255d",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/vlm_review_api.py": "9026e28d15dbfd03e4ce37893898135118d2f9a7ca8ccacb5d0cfe9797ad7d77",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T022800Z_pengxingchen-91_tool_repair_v4_pilot/packet.jsonl": "0867026e7a7d835e5141b47bc47ab03ad583ee0ccac717f17eb9dd79122bcfd7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T022800Z_pengxingchen-91_tool_repair_v4_pilot/prompt.txt": "336a8a0bbb96c585a29188bae53ca6fda099a7d3e4af116b453a8f8bfd1ccbf2"
+  },
+  "scope": "train-only API reviewer calibration; no V4 tool recovery yet",
+  "denominator": {
+    "train/pose_missing": 28,
+    "train/detection_failed": 330,
+    "train/query_unavailable": 252,
+    "dev/detection_failed": 48,
+    "dev/pose_missing": 4,
+    "dev/query_unavailable": 12,
+    "final/detection_failed": 60,
+    "final/query_unavailable": 30,
+    "final/pose_missing": 10
+  }
+}
