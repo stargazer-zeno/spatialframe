@@ -6,6 +6,10 @@
 
 ## 2026-11-10 当前：全量774题V7修复正在运行，目标未完成
 
+- 05:51 UTC现场核验：candidates/select/render均完成774条；生成628条待审核观察，audit已292/628，PID3040407命令与run一致，自动收尾PID3037083仍运行。当前源码完整unittest 397项通过（27.975秒），日志artifacts/tool_recovery_v7/tests.log；最终数据及视觉抽查尚未完成，不能将生成数当修复通过数。
+
+- 用户对GPU资源询问回复“暂不共用，保留进度”；已按不共用GPU执行。当前全量及自动收尾采用第三方API＋CPU，没有GPU依赖，进度与原始记录持续保存；未启动任何GPU共享任务。
+
 - 新增自动收尾控制器已在tmux `tool-recovery-v7-finalize`运行，host pengxingchen-91，PID3037083；权威阶段看`artifacts/tool_recovery_v7/operations/status.json`及实际句柄。它等待原V7正常publish并退出后，自动独立导出、执行唯一一次技术错误补偿、发布`pipeline_1k_tool_recovery_v7_completed`、独立审计和生成39组固定抽查图。不要手动重复启动补偿或publish；未发生语义拒绝重试。最终仍需Codex实际查看抽查图，错误组扩查，测试/报告/推送后才可完成goal。
 - 已确认774条定位响应完整：739结构有效，35技术失败（15超时、1连接关闭、19主体框越界）。候选774条已完成（669有候选，105无候选），API选择阶段仍运行。技术补偿只针对error，用一次120秒请求及1000像素方形坐标适配，不猜测越界旧框、不放宽实际点/审核标准；方案预登记在protocol末尾。
 - 最终抽查计划`artifacts/tool_recovery_v7/final_check_plan.json`已在全量结果前冻结：seed20260920，每连续20题随机1题及尾组，共39组。控制器仅生成pending图片，不自动写已核验；补偿后的有效观察进入抽查。新增交付统计/抽查/补偿测试已通过相关检查；全量完成后再运行一次完整unittest。

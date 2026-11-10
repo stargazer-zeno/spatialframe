@@ -283,6 +283,9 @@ test_only_second_image_changes_in_control (test_tool_interface_repair.RepairTest
 test_public_inputs_only (test_tool_interface_repair.RepairTests) ... ok
 test_selection_is_disjoint_and_deterministic (test_tool_interface_repair.RepairTests) ... ok
 test_unavailable_same_input_no_extra_image (test_tool_interface_repair.RepairTests) ... ok
+test_only_technical_errors_are_eligible (test_tool_recovery_completion.CompletionTests) ... ok
+test_publish_only_adds_passed_technical_repairs (test_tool_recovery_completion.CompletionTests) ... ok
+test_square_mapping_does_not_guess_invalid_units (test_tool_recovery_completion.CompletionTests) ... ok
 test_ambiguous_owner_is_not_forced (test_tool_recovery_v4.RecoveryTests) ... ok
 test_geometry_comes_from_detectors_and_bounded_pose_retry (test_tool_recovery_v4.RecoveryTests) ... ok
 test_no_gold_or_negation_in_query (test_tool_recovery_v4.RecoveryTests) ... ok
@@ -379,7 +382,7 @@ test_all_six_terminal_shapes_required (test_visual_sft_delivery.DeliveryTests) .
 test_parse_real_test_count_and_reject_failed_log (test_visual_sft_delivery.DeliveryTests) ... ok
 test_refuse_active_or_failed_stage (test_visual_sft_delivery.DeliveryTests) ... ok
 test_source_snapshot_hashes_not_resource_root_git_metadata (test_visual_sft_delivery.DeliveryTests) ... ok
-test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvaluationTests) ... /tmp/tmpkmbixakt/version/revisions/2278d1a2d642399c243f
+test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvaluationTests) ... /tmp/tmph_ztdtk3/version/revisions/48c91f9992b2203aff13
 {
   "status": "passed",
   "scope": "all",
@@ -422,7 +425,7 @@ test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvalua
       "new_component_calls": 0,
       "new_tool_seconds": 0,
       "actual_recorded_component_calls": 0,
-      "render_seconds": 0.0065171197056770325,
+      "render_seconds": 0.0032392051070928574,
       "materialization_seconds_including_render_and_load": 0,
       "questions": 2,
       "status:ok": 2,
@@ -430,8 +433,8 @@ test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvalua
       "points:3": 2
     }
   },
-  "formal_inputs_sha256": "ad078d4bb414d3dfab6822382d4f9d1dd4d13eefd71c523e560529ed94feb549",
-  "mapping_sha256": "21f4cd29f9a32ac248b924ff02ef369d544a932e2d98fb1f112dd47a2948e2b5",
+  "formal_inputs_sha256": "07b1cdbd4416a4eba68d9716734de858358a0e53135cf91350aeef8f34f02e4f",
+  "mapping_sha256": "6301bed3748200a94f87e769176fbadaf1d7decc33774c81dc4d4be1c59b596d",
   "evidence_verified": false,
   "meaning": "Engineering consistency, not independent localization accuracy"
 }
@@ -453,6 +456,6 @@ test_invalid_geometry_and_uncertainty (test_vlm_review_api.ReviewTests) ... ok
 test_public_payload (test_vlm_review_api.ReviewTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 394 tests in 43.622s
+Ran 397 tests in 27.975s
 
 OK
