@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/recover_pipeline_tools.py", line 203, in <module>
+    if a.action=='candidates':candidate_run(out,c)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/recover_pipeline_tools.py", line 79, in candidate_run
+    if len(found)!=1 or found[0]>200 or any(x.split(',')[0].strip()==c['gpu'] for x in apps.splitlines()):raise RuntimeError('GPU unavailable; no waiter/substitution')
+RuntimeError: GPU unavailable; no waiter/substitution

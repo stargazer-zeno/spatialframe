@@ -1010,3 +1010,19 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_tool_recovery_v4.py`：active，检查计划字段/否定/方向隔离、真实检测返回几何和有限姿态重试、歧义拒绝。
 - `docs/tool_recovery_v4_smoke_report.md`：active，本轮真实恢复、API质量审核、失败、成本、核验与下一阶段说明。
 - `artifacts/tool_recovery_v4_smoke/`：generated，runner产生raw/身份/成本，export_snapshot.py.txt记录导出过程，含gzip原始记录、48题页面、独立复算、浏览器检查和385测试；完整run/PNG位于resources.json索引的NAS路径，不入普通Git。
+
+- `src/mirrorframe/tool_recovery_v5.py`：active，真实DINO/RTMW候选、公开问题部位解析、匿名候选图、API选择及真实几何编译；由全量恢复runner调用，不读gold。
+- `scripts/annotation/recover_pipeline_tools.py`：active，prepare/candidates/select/render/audit/report/publish；固定38训练小试或全部774队列，API四并发、完整失败记录、独立新观察集，不改V3。
+- `scripts/annotation/report_tool_recovery_v5.py`：active，读取完整run并独立重算候选几何/分母/发布，生成raw压缩/索引/逐题HTML；原图与派生图留NAS。
+- `tests/test_tool_recovery_v5.py`：active，候选真实点约束、输入无路径/答案、API只能选实际ID、缺姿态失败与2600题发布/1826旧成功不变。
+- `docs/tool_recovery_v5_protocol.md`：active，774题持续修复冻结流程、API质量控制成本、资源和全量验收标准。
+
+- `src/mirrorframe/api_grounding_recovery.py`：active，V6新的原图/当前问题API定位请求与规范坐标校验；返回机器预测，独立于旧审核，不补造关键点。
+- `scripts/annotation/recover_pipeline_tools_api.py`：active，V6 API定位＋真实RTMW CPU＋API质量检查，全量774冻结/发布入口；无GPU，无DINO CPU长推理；复用V5 IO与检查。
+- `tests/test_api_grounding_recovery.py`：active，API定位框有限值/范围/顺序、禁止身份字段、输入无文件名/审核和显式后端来源测试。
+- `scripts/annotation/report_tool_recovery_v5.py`同时审计V6：逐条校对API预测坐标与实际框、CPU姿态及新观察发布；不把API通过当人工证据。
+
+- `src/mirrorframe/api_pose_recovery.py`：active，V7真实姿态候选编译，显式后端来源；API目标框不能进入工具几何。
+- `scripts/annotation/recover_pipeline_tools_api_pose.py`：active，当前全量V7入口，API主体预测＋CPU RTMW实际候选＋API选择/检查；严格API响应复用及独立物理成本。
+- `artifacts/tool_recovery_v5/smoke/`：generated，V5完成38题真实候选小试raw gzip、身份、统计、几何审计和页面检查；未作全量发布。
+- `artifacts/tool_recovery_v7/`：generated/当前任务证据；V6拒绝方案和Codex实际误框检查、V7固定8题smoke及独立重建、V5无GPU/V6加载失败归档、394测试；完整run/图留NAS，full目录在全量完成后生成。

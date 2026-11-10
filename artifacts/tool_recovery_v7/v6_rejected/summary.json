@@ -1,0 +1,52 @@
+{
+  "scope": "smoke",
+  "queries": 8,
+  "operational_ok": 6,
+  "outcomes": {
+    "api_passed": 6,
+    "pose_missing": 2
+  },
+  "by_split": {
+    "train": {
+      "api_passed": 6,
+      "pose_missing": 2
+    }
+  },
+  "by_frame": {
+    "body": {
+      "api_passed": 3,
+      "pose_missing": 1
+    },
+    "screen": {
+      "api_passed": 3,
+      "pose_missing": 1
+    }
+  },
+  "api_requests": 17,
+  "api_errors": 3,
+  "reported_tokens": 15196,
+  "api_seconds": 411.4860698245466,
+  "physical_component_calls": 12,
+  "deployment_component_calls": 12,
+  "evidence_verified": false,
+  "independent_final": false,
+  "note": "API-assisted quality-gated tool; API pass is not human truth or measured answer gain. All original questions retained.",
+  "localization_and_cpu_pose_status": {
+    "status": "complete",
+    "host": "pengxingchen-91",
+    "pid": 3023510,
+    "utc": "2026-11-10T03:50:04.917689+00:00",
+    "records": 8,
+    "unique_computations": 8,
+    "worker_seconds": 5.29863409884274,
+    "cpu_pose_seconds": 2.682501956820488,
+    "gpu_used": false,
+    "sha256": "1e14811cbc53a87aa6f25cbb0abee57f0229ce671bed6d334f27431aed790fc0",
+    "localizations_sha256": "c8456fc2e3c5f01d53684e11f1df682ebd3a51518807c64aa15c3075678527eb"
+  },
+  "version": "tool_recovery_v6_api",
+  "gpu_used": false,
+  "reused_localizations": 8,
+  "physical_api_requests": 6,
+  "physical_reported_tokens": 7058
+}

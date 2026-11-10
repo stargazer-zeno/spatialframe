@@ -1,0 +1,136 @@
+<!doctype html><meta charset="utf-8"><title>工具修复逐题核验</title><style>body{font-family:sans-serif}article{border:1px solid #bbb;margin:12px;padding:12px}img{max-width:31%;max-height:500px}pre{white-space:pre-wrap}</style><h1>真实候选＋API选择与检查</h1><p>通过仅指API检查通过，不是人工真值或答题增益。拒绝/存疑/失败保留原图回退。依次显示原图、候选图、生成标记（不代表已采用）。</p><select onchange="document.querySelectorAll('article').forEach(e=>e.hidden=this.value!=='all'&&e.dataset.kind!==this.value)"><option value="all">全部</option>
+<option value="api_passed">api_passed 6</option>
+<option value="pose_missing">pose_missing 2</option>
+</select>
+<article data-kind="api_passed"><h3>mq_cd219ca579b7a1fe0e15_body train api_passed</h3><p>蓝黑服装滑冰者的向后抬起的冰鞋属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1877.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/candidates/sheet_mq_cd219ca579b7a1fe0e15_body.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/views/mq_cd219ca579b7a1fe0e15_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Actual fresh API grounding prediction; original errors/unsupported retained in localizations&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the single skater. Orange box sits at the top-right where the backward-raised skate boot/blade extends, matching the target. Green joints align with visible shoulders, hips, and the raised leg&#x27;s knee/ankle.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_cd219ca579b7a1fe0e15_screen train api_passed</h3><p>蓝黑服装滑冰者的向后抬起的冰鞋中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1877.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/candidates/sheet_mq_cd219ca579b7a1fe0e15_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/views/mq_cd219ca579b7a1fe0e15_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Actual fresh API grounding prediction; original errors/unsupported retained in localizations&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box encloses the sole skater in blue-black attire. Orange box sits on the raised skate at upper right, matching the backward-lifted leg. Green joint dots mark shoulders and hips plausibly on the torso. Localization and anchors are consistent.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="pose_missing"><h3>mq_6a5e9fd97db87d8aa34c_body train pose_missing</h3><p>后景投球者的向后抬起的鞋属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0154.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/candidates/sheet_mq_6a5e9fd97db87d8aa34c_body.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/views/mq_6a5e9fd97db87d8aa34c_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Actual fresh API grounding prediction; original errors/unsupported retained in localizations&quot;
+  },
+  &quot;audit&quot;: null,
+  &quot;outcome&quot;: &quot;pose_missing&quot;
+}</pre></article>
+<article data-kind="pose_missing"><h3>mq_6a5e9fd97db87d8aa34c_screen train pose_missing</h3><p>后景投球者的向后抬起的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0154.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/candidates/sheet_mq_6a5e9fd97db87d8aa34c_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/views/mq_6a5e9fd97db87d8aa34c_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Actual fresh API grounding prediction; original errors/unsupported retained in localizations&quot;
+  },
+  &quot;audit&quot;: null,
+  &quot;outcome&quot;: &quot;pose_missing&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_3213af1d0d8d52f617b7_body train api_passed</h3><p>左侧白色短袖男子的戴黑护腕并握球拍的手腕属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0672.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/candidates/sheet_mq_3213af1d0d8d52f617b7_body.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/views/mq_3213af1d0d8d52f617b7_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Actual fresh API grounding prediction; original errors/unsupported retained in localizations&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the white-shirt man on the left. Orange box sits on his wristband-wearing wrist gripping the racket handle. Green shoulder/hip anchor dots fall on plausible joint positions of the same person.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_3213af1d0d8d52f617b7_screen train api_passed</h3><p>左侧白色短袖男子的戴黑护腕并握球拍的手腕中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0672.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/candidates/sheet_mq_3213af1d0d8d52f617b7_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/views/mq_3213af1d0d8d52f617b7_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Actual fresh API grounding prediction; original errors/unsupported retained in localizations&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box encloses the white-shirted man on the left; orange box sits on his black-wristband wrist gripping the racket handle; green shoulder/hip joint dots align with his visible shoulders and hips.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_bef9fea6ad80f76bd764_body train api_passed</h3><p>穿黑色短袖蓝裤的飞盘参与者的向后抬起的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0083.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/candidates/sheet_mq_bef9fea6ad80f76bd764_body.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/views/mq_bef9fea6ad80f76bd764_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Actual fresh API grounding prediction; original errors/unsupported retained in localizations&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the black-shirt, blue-jeans frisbee player (woman on right). Orange box sits on her backward-raised foot/ankle of the lifted leg. Shoulder and hip joint dots align with her visible anatomy.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_bef9fea6ad80f76bd764_screen train api_passed</h3><p>穿黑色短袖蓝裤的飞盘参与者的向后抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0083.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/candidates/sheet_mq_bef9fea6ad80f76bd764_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T034950Z_pengxingchen-91_tool_recovery_v6_api_smoke/views/mq_bef9fea6ad80f76bd764_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Actual fresh API grounding prediction; original errors/unsupported retained in localizations&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the woman in black short-sleeve top and blue jeans. Orange box sits on her backward-raised foot/ankle, which is visibly lifted. Green joint dots at shoulders and hips align plausibly with her body.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>

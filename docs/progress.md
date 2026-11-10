@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-10 当前：全量774题V7修复正在运行，目标未完成
+
+- 用户明确要求持续推进全部数据修正，主要工作交第三方API，不能以小试作为终点。当前采用[冻结协议](tool_recovery_v5_protocol.md)末尾V7：新API主体框→RTMW真实部位候选→API选择ID→独立API质量检查。无GPU、不读gold、不改原标签/划分/V3；API target_box不进入目标几何。
+- 全量run `artifacts/runs/20261110T035307Z_pengxingchen-91_tool_recovery_v7_full`，host pengxingchen-91，tmux `tool-recovery-v7-full`，启动候选阶段PID3024595，当前进行774题API定位；后续CPU姿态/选择/渲染/审核/report/publish已在同tmux串接。源基点928db324a4f986881b862c0bd3773bc9edbb8b37，新增源码由run绑定快照；交付提交不冒充推理源基点。
+- 不重启活进程，不并发改绑定源码；先看run阶段status并核验实际PID/tmux。全部结束后独立导出：`PYTHONPATH=src /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python scripts/annotation/report_tool_recovery_v5.py --out <上述run> --artifacts artifacts/tool_recovery_v7/full`。新发布路径`data/annotations/pipeline_1k_tool_recovery_v7_api_pose/`，应有2600题、1826旧成功完全保留、774逐题决定；当前尚未发布，不标完成。
+- V5候选小试38题30API通过，但全量加载前四卡被他人占用（先约14.4GB，后22.8GB），run 20261110T034040Z保留资源失败，无抢占/等待器。为避免资源阻塞完成CPU/API后端。V6直接API目标框虽8题中6API通过，实际抽查冰鞋框明显上偏，方法拒绝，原记录保留，未发布。
+- 当前V7固定前8题功能/质量小试完成：5通过、3无真实可选候选，实际看白衣男子手腕标记合理；API错误冰鞋框不采用。8条旧新API定位响应身份严格匹配后复用（不重复付费），物理调用与部署调用分开。首次V6加载关键字兼容失败保留原raw，修复后新run，不伪造续跑。
+- 394完整unittest通过43.622秒；V5页面38卡114图与30通过筛选已核验。V6/V7紧凑raw、几何独立重建及失败归档见artifacts/tool_recovery_v7；完整run/图片仅NAS。最终全量质量抽查、页面/发布审计、报告、文档、提交推送仍待完成。
+- 当前分支research/visual-agent-rl-v1-20261024；旧两份console dirty及历史未跟踪产物保留。任务仍active；无需回答此前GPU共用问题，当前流水线不占GPU。禁止标774已完成或将API通过称人工真值/答题提分。
+
 ## 2026-11-10 当前：V4真实恢复小试完成，质量不足，未推广全量
 
 - 本轮按用户偏好由.env第三方API完成主要解析/审核，Codex实现隔离与最终核验；报告见[真实恢复小试](tool_recovery_v4_smoke_report.md)。固定48训练题：38旧失败/10旧成功（纠正口头40/8）；旧成功完全保留，38尝试生成23标记、15不可用，API仅3通过/20反对。不可将23生成数当可靠修复数。

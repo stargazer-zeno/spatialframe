@@ -1,0 +1,18 @@
+ground 1 ok
+ground 2 ok
+ground 3 ok
+ground 4 ok
+ground 5 ok
+ground 6 ok
+ground 7 ok
+ground 8 ok
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/recover_pipeline_tools_api.py", line 136, in <module>
+    if a.action=='candidates':candidates(out,c,cfg)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/recover_pipeline_tools_api.py", line 62, in candidates
+    try:pose=RTMPose(c['pose']['path'],model_input_size=(192,256),to_openpose=False,backend='onnxruntime',device='cpu')
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/rtmlib/tools/pose_estimation/rtmpose.py", line 20, in __init__
+    super().__init__(onnx_model, model_input_size, mean, std, backend,
+  File "/opt/conda/envs/spatialframe/lib/python3.10/site-packages/rtmlib/tools/base.py", line 85, in __init__
+    self.session = ort.InferenceSession(path_or_bytes=onnx_model,
+TypeError: candidates.<locals>.limited() missing 1 required positional argument: 'path'

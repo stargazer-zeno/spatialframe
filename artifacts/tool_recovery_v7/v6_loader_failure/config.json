@@ -1,0 +1,51 @@
+{
+  "version": "tool_recovery_v6_api",
+  "scope": "smoke",
+  "queries": 8,
+  "created_utc": "2026-11-10T03:46:51.496712+00:00",
+  "host": "pengxingchen-91",
+  "source_commit": "928db324a4f986881b862c0bd3773bc9edbb8b37",
+  "bindings": {
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/recover_pipeline_tools.py": "0f92e8511dc0d2a75d6b506a8532f67604e55d710d572aa7c6da08af6d6c1fcd",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/tool_recovery_v5.py": "41275e4f527766208ba47b9ab204b493734cb4c4e0bbfd327a9a6800e7357519",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/tool_recovery_v4.py": "f91441631459d401db16e53dbd9922d7fafe007b9d45b3480d8d1165f657c7a0",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/vlm_review_api.py": "4e4e36cc737bb2b82febad15470196e611ba22d40993055f1093ca883a7e96ae",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/geometry.py": "986f72bdcc3ecd7e2fa07dfac544ab2cc5e220b0d09bf5940a55afa623334ef7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/recover_pipeline_tools_api.py": "75de26b3fc149a2e94ef2d5ec774531b3834f0724dcb4423f2c73e0b3209a88c",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/api_grounding_recovery.py": "4cfaeeed2494cb14d1c081d72c261b1b2af253c1a48b1dea869c0dcc80820f69",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/inputs.jsonl": "478c84871c8f4ce43482ed53721f7891cbe191319661cf7eafa4f09e9f4c2edd",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/observations.jsonl": "e71f2d8a0b0edfc914d8e4ccbb6421a3d87bc60f41ad6e15ef5cd0d6115287b7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/supervision.jsonl": "cd2709b697d55808c9a61fc4d2bdfc342bfa801f2a9095b511a651412b72c782",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T034649Z_pengxingchen-91_tool_recovery_v6_api_smoke/packet.jsonl": "85e54be051057ab55005b2bec10b9810ea390a2df36e089430693879c710c663"
+  },
+  "model": "claude-fable-5",
+  "base_url": "https://api.mixrouter.com/v1",
+  "gpu": null,
+  "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+  "pose": {
+    "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+    "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+    "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+    "package": "rtmlib==0.0.16",
+    "input_size": [
+      192,
+      256
+    ]
+  },
+  "api_workers": 4,
+  "api_attempts": 2,
+  "selector_prompt": "Select the exact visual referent of the current question, NOT its answer.\nImage 1 is the original. Image 2 is a contact sheet of automatic candidates.\nEach card shows a blue person box, an orange target box, and an opaque candidate ID.\nUse only visible pixels and the question to select the specified person's specified\nbody part. Respect clothes, actions, objects, raised/planted/front/rear relations,\nand negation. Ignore the final anatomical/screen left-versus-right answer request.\nDo not infer an answer, invent coordinates, or assume any ID encodes anatomical side.\nChoose the tightest correct candidate enclosing the requested part, not an entire\nperson. A wrist/knee/shoulder may be a small joint-centered region. If none is\ncorrect or visibility/identity is ambiguous, return null. Output JSON exactly:\n{\"candidate_id\":\"C001 or null\", \"reason\":\"at most 45 English words\"}.\nUse JSON null, not the string null. No other fields.",
+  "audit_prompt": "You are an offline visual tool reviewer, NOT an answer labeler.\nYou see the original image and a tool-rendered version, plus the current question.\nThe blue box should identify its specified person, the orange box its exact target\nbody part/object, green dots are automatic joints. Judge only localization and\nvisible geometry; do NOT answer anatomical or screen left/right questions.\nReturn only JSON: {\"verdict\":\"pass|reject|uncertain\", \"owner_ok\":true,\n\"target_ok\":true,\"anchors_ok\":true,\"reason\":\"at most 50 English words\"}.\nUse null for uncertain booleans. Pass only if person, target and relevant visible\nshoulder/hip reference anchors are correct. A plausible box on the wrong limb or\non a held object when a hand is asked is reject. Occluded/unclear is uncertain.\nThese are machine proposals, not verified annotations. Do not invent coordinates.\n",
+  "temperature": 0,
+  "api_max_tokens": 1800,
+  "method": "fresh API-only grounding + real RTMW CPU + independent API rendered-output check",
+  "evidence_verified": false,
+  "independent_final": false,
+  "labels_unchanged": true,
+  "device": "RTMW CPU; localization at configured API",
+  "grounding_prompt": "You are an actual visual grounding TOOL, not an answer labeler.\nGiven the original image and current question, locate the specified person and the\nexact requested body part. Respect clothes, actions, object associations, positions\nand negation. Ignore the final question asking anatomical/screen left or right:\nDO NOT answer it or output body_identity. No other answers or annotation boxes\nare provided. Return your own predicted axis-aligned bounding boxes, normalized\n0..1000 over the ORIGINAL image, [xmin,ymin,xmax,ymax]. The person box encloses the\nspecified visible person; target box tightly encloses the exact requested hand,\nfoot/shoe, wrist, arm, leg, knee or shoulder, not the held object or entire person.\nFor a joint use a small visible joint region. If identity/target is ambiguous or\nnot visible enough to localize, supported=false and both boxes=null. Output only\nJSON with these fields: {\"supported\":true,\"owner_box\":[0,0,1000,1000],\n\"target_box\":[0,0,100,100],\"reason\":\"at most 40 English words describing the referent\"}.\nThese are machine predictions, not verified evidence. Do not invent keypoints.",
+  "resource_reason": "All four GPUs occupied; no shared GPU authorization assumed; no DINO CPU fallback",
+  "scope_change": "Fresh tool inference boxes, NOT old annotation/review geometry; not comparable to DINO-only V3 as an isolated query change"
+}

@@ -1,0 +1,673 @@
+<!doctype html><meta charset="utf-8"><title>工具修复逐题核验</title><style>body{font-family:sans-serif}article{border:1px solid #bbb;margin:12px;padding:12px}img{max-width:31%;max-height:500px}pre{white-space:pre-wrap}</style><h1>真实候选＋API选择与检查</h1><p>通过仅指API检查通过，不是人工真值或答题增益。拒绝/存疑/失败保留原图回退。依次显示原图、候选图、生成标记（不代表已采用）。</p><select onchange="document.querySelectorAll('article').forEach(e=>e.hidden=this.value!=='all'&&e.dataset.kind!==this.value)"><option value="all">全部</option>
+<option value="api_passed">api_passed 30</option>
+<option value="audit_error">audit_error 1</option>
+<option value="api_reject">api_reject 3</option>
+<option value="api_uncertain">api_uncertain 2</option>
+<option value="pose_missing">pose_missing 2</option>
+</select>
+<article data-kind="api_passed"><h3>mq_cd219ca579b7a1fe0e15_body train api_passed</h3><p>蓝黑服装滑冰者的向后抬起的冰鞋属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1877.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_cd219ca579b7a1fe0e15_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_cd219ca579b7a1fe0e15_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C003&quot;,
+    &quot;reason&quot;: &quot;The question asks for the backward-raised skate of the blue-black skater, which is the boot at the top-right of the pose. C003 tightly encloses that raised skate; C001/C002 mark the planted foot; C004/C005 are offset, partially missing the boot.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the single skater in blue-black attire; orange box sits on the backward-raised skate at upper right; green joint dots align with visible shoulders, hips and limbs. Localization and anchors look consistent.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_cd219ca579b7a1fe0e15_screen train api_passed</h3><p>蓝黑服装滑冰者的向后抬起的冰鞋中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1877.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_cd219ca579b7a1fe0e15_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_cd219ca579b7a1fe0e15_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C005&quot;,
+    &quot;reason&quot;: &quot;The question asks for the backward-raised skate of the blue-black skater. C001/C002 mark the planted skate. Among C003–C005 marking the raised skate, C005 is the tightest box enclosing the lifted boot in the upper right.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box tightly encloses the single skater in dark attire. Orange box sits on the raised rear skate at the top of the extended leg. Green joints mark shoulders and hips plausibly, giving valid hip-midpoint reference.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_6a5e9fd97db87d8aa34c_body train api_passed</h3><p>后景投球者的向后抬起的鞋属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0154.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_6a5e9fd97db87d8aa34c_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_6a5e9fd97db87d8aa34c_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C005&quot;,
+    &quot;reason&quot;: &quot;The question asks for the pitcher&#x27;s rearward raised shoe, which is the lifted foot behind him. C005 tightly encloses that raised shoe, whereas C001/C002 mark the planted foot and other candidates are offset or looser around the raised shoe.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the background pitcher. Orange box sits on the raised trailing shoe lifted behind him, not the planted foot. Shoulder and hip joint dots align with the pitcher&#x27;s visible pose.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_6a5e9fd97db87d8aa34c_screen train api_passed</h3><p>后景投球者的向后抬起的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0154.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_6a5e9fd97db87d8aa34c_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_6a5e9fd97db87d8aa34c_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C005&quot;,
+    &quot;reason&quot;: &quot;The pitcher&#x27;s rear leg is lifted behind him; C005&#x27;s orange box tightly encloses that raised cleat in the air. C001/C002 mark the planted front shoe instead, and C003/C004 boxes sit offset from the raised shoe.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the background pitcher. Orange box sits on the raised trailing shoe, not the planted foot. Shoulder and hip joint dots align with the pitcher&#x27;s visible torso.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="audit_error"><h3>mq_3213af1d0d8d52f617b7_body train audit_error</h3><p>左侧白色短袖男子的戴黑护腕并握球拍的手腕属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0672.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_3213af1d0d8d52f617b7_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_3213af1d0d8d52f617b7_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;The question asks for the white-shirt man&#x27;s wrist wearing the black wristband and gripping the racket. C001&#x27;s blue box selects the white-shirt man on the left, and its orange box tightly encloses the black-wristband wrist holding the racket handle.&quot;
+  },
+  &quot;audit&quot;: null,
+  &quot;outcome&quot;: &quot;audit_error&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_3213af1d0d8d52f617b7_screen train api_passed</h3><p>左侧白色短袖男子的戴黑护腕并握球拍的手腕中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0672.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_3213af1d0d8d52f617b7_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_3213af1d0d8d52f617b7_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;The white-shirt man on the left wears a black wristband on the hand gripping the racket; C001&#x27;s orange box tightly encloses that black-wristband wrist region on the correct person, unlike other candidates targeting the other man or wrong spots.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the white-shirted man on the left. Orange box sits on his black-wristband hand gripping the racket handle. Green joint dots align with his visible shoulders and hip region. Localization consistent with the question.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_bef9fea6ad80f76bd764_body train api_passed</h3><p>穿黑色短袖蓝裤的飞盘参与者的向后抬起的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0083.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_bef9fea6ad80f76bd764_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_bef9fea6ad80f76bd764_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C008&quot;,
+    &quot;reason&quot;: &quot;The frisbee player in black short sleeves and blue jeans is the woman. Her rear raised foot (shoe lifted behind while running) is tightly enclosed by C008&#x27;s orange box; other candidates mark her planted foot, thigh, or belong to the man in khaki pants.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the woman in black short sleeves and blue jeans. Orange box sits on her raised rear foot/ankle lifted backward. Shoulder and hip joint dots align with her visible body. Localization is consistent.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_bef9fea6ad80f76bd764_screen train api_passed</h3><p>穿黑色短袖蓝裤的飞盘参与者的向后抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0083.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_bef9fea6ad80f76bd764_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_bef9fea6ad80f76bd764_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C008&quot;,
+    &quot;reason&quot;: &quot;The black-shirt, blue-jeans player is the woman; her rear leg is bent with the foot raised behind her. C008 tightly encloses that raised shoe, while C004/C005/C006 mark the planted foot and C007/C009 miss or poorly fit the raised foot.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the woman in black short sleeves and blue jeans; orange box sits on her backward-raised rear foot; shoulder and hip joint dots are plausibly placed on her torso.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_408d4c78090f29733ad2_body train api_passed</h3><p>绿色13号球员的准备踢球的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0246.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_408d4c78090f29733ad2_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_408d4c78090f29733ad2_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C006&quot;,
+    &quot;reason&quot;: &quot;Player #13&#x27;s kicking foot is the one beside the ball. C006 tightly boxes that shoe touching the ball; C008/C009 mark the trailing planted foot, and C001–C005 target the referee.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses player #13. Orange box is on the foot adjacent to the ball, the plausible kicking foot. Green joint dots on shoulders, hips and knees align with visible anatomy.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_408d4c78090f29733ad2_screen train api_passed</h3><p>绿色13号球员的准备踢球的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0246.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_408d4c78090f29733ad2_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_408d4c78090f29733ad2_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C007&quot;,
+    &quot;reason&quot;: &quot;Player #13 dribbles; the foot about to kick is the one beside the ball (image-left foot). C007 tightly boxes that shoe next to the ball; C006 is looser; C008/C009 mark the trailing planted foot instead.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the green #13 player. Orange box sits on the foot adjacent to the ball, the plausible kicking foot. Green joint dots appear at hips and knees consistent with pose; localization looks correct.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_c654cbe8d96324d01630_body train api_passed</h3><p>男子的持红酒杯的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0134.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_c654cbe8d96324d01630_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_c654cbe8d96324d01630_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C008&quot;,
+    &quot;reason&quot;: &quot;The question asks for the man&#x27;s hand holding the red wine glass. C008 tightly encloses his raised hand gripping the glass of red wine, within the man&#x27;s person box. Other candidates target the woman, empty glasses, or table items.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the man. Orange box sits on his hand gripping the red wine glass, which is the asked target. Visible shoulder and hip joint dots align plausibly with his body.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_c654cbe8d96324d01630_screen train api_passed</h3><p>男子的持红酒杯的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0134.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_c654cbe8d96324d01630_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_c654cbe8d96324d01630_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C008&quot;,
+    &quot;reason&quot;: &quot;The man (blue box) raises a glass of red wine; C008 tightly encloses his hand gripping that red-wine glass. C007 is offset toward the glass bowl, and C003/C005/C006 mark other glasses, while C001/C002/C004 belong to the woman.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the man. Orange box sits on his hand gripping the red wine glass (ring visible on fingers), overlapping hand and glass as expected. Green joint dots on shoulders and body are plausibly placed.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_dff9493ea0ae59c5409d_body train api_passed</h3><p>女子的拿着盘子的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0426.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_dff9493ea0ae59c5409d_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_dff9493ea0ae59c5409d_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C005&quot;,
+    &quot;reason&quot;: &quot;The woman holds the plate with the hand gripping its rim; C005&#x27;s orange box tightly covers that hand at the plate edge. C003/C004 mark the pizza-holding hand, and C001/C002 belong to the man.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the woman on the right. Orange box sits on her hand gripping the paper plate, not the pizza-holding hand or the plate alone. Green joint dots align plausibly with her shoulders and torso.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_dff9493ea0ae59c5409d_screen train api_passed</h3><p>女子的拿着盘子的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0426.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_dff9493ea0ae59c5409d_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_dff9493ea0ae59c5409d_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C005&quot;,
+    &quot;reason&quot;: &quot;The woman holds the plate with the hand whose fingers grip the plate&#x27;s right edge; C005&#x27;s orange box tightly centers that plate-holding hand. C003/C004 mark her pizza-holding hand; C001/C002 are the man.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the woman on the right. Orange box encloses her hand gripping the plate edge, which is the asked target. Green joint dots near her shoulders and hip align with visible anatomy.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_c2c2a85a1c16c0c59e6f_body train api_passed</h3><p>左边的女子的拿着罐子的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0112.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_c2c2a85a1c16c0c59e6f_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_c2c2a85a1c16c0c59e6f_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C003&quot;,
+    &quot;reason&quot;: &quot;The left woman (dark sleeveless top) holds the clay pot with the hand visible at the pot&#x27;s lower side; C003 tightly encloses that gripping hand within her person box, unlike C001/C002 (phone hand) or C004 (offset toward pot edge).&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the left woman. Orange box sits on the hand gripping the clay pot she is holding, consistent with her arm line. Green anchor dots mark her shoulders and hips plausibly within the box.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_c2c2a85a1c16c0c59e6f_screen train api_passed</h3><p>左边的女子的拿着罐子的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0112.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_c2c2a85a1c16c0c59e6f_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_c2c2a85a1c16c0c59e6f_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C003&quot;,
+    &quot;reason&quot;: &quot;The left woman holds the phone in one hand; her other hand grips the clay jar at its lower right. C003 tightly encloses those visible fingers on the jar. C001/C002 mark the phone hand; C005–C010 belong to the right woman.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box covers the left woman. Orange box sits on her hand gripping the ceramic pot&#x27;s lower edge, which matches the asked target. Green shoulder and hip anchor dots align with her visible shoulders/hips. Geometry is consistent with the question.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_reject"><h3>mq_27343f9ee1c6d08a95e7_body train api_reject</h3><p>画面左侧戴墨镜穿黑色衣服的女子的拿着手机的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0015.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_27343f9ee1c6d08a95e7_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_27343f9ee1c6d08a95e7_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C002&quot;,
+    &quot;reason&quot;: &quot;The question targets the black-clad, sunglasses-wearing woman on the screen left and her phone-holding hand. C002&#x27;s blue box encloses that left woman and its orange box tightly covers the raised hand gripping the phone; C001 is looser and C003 attributes the hand to the blue-top woman.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: null,
+    &quot;reason&quot;: &quot;Blue box correctly frames the left woman in black with sunglasses, but the orange-boxed hand holding the phone appears to belong to the right woman in blue (her raised arm, hand against her own cheek), not the specified person. Anchor joints near the boundary are ambiguous.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_reject&quot;
+}</pre></article>
+<article data-kind="api_uncertain"><h3>mq_27343f9ee1c6d08a95e7_screen train api_uncertain</h3><p>画面左侧戴墨镜穿黑色衣服的女子的拿着手机的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0015.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_27343f9ee1c6d08a95e7_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_27343f9ee1c6d08a95e7_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C002&quot;,
+    &quot;reason&quot;: &quot;The left woman in black with sunglasses holds the red phone near the other woman&#x27;s face. C002&#x27;s person box encloses her and its orange box tightly covers her phone-holding hand; C003 marks the wrong (blue-shirted) person, and C001&#x27;s boxes are looser.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;uncertain&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: null,
+    &quot;anchors_ok&quot;: null,
+    &quot;reason&quot;: &quot;Blue box correctly covers the left woman in black with sunglasses. Orange box sits on the hand holding the red phone, but the arm emerges between both women and could belong to either; ownership of that hand is visually ambiguous. Her right shoulder anchor is occluded/estimated.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_uncertain&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_17ef23e397e1bdac2b52_body train api_passed</h3><p>穿着红色上衣的女子的握着飞盘的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1466.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_17ef23e397e1bdac2b52_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_17ef23e397e1bdac2b52_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C002&quot;,
+    &quot;reason&quot;: &quot;The woman in the red top bends holding a green frisbee; C002&#x27;s orange box tightly marks her hand at the top of the frisbee. C001 marks her hip area, and C003 marks the frisbee disc itself rather than the hand.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the bent-over woman in the red top. Orange target sits on the hand gripping the green frisbee, which coincides with the hand itself. Green joint dots on shoulders, hips and legs look plausibly placed.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_17ef23e397e1bdac2b52_screen train api_passed</h3><p>穿着红色上衣的女子的握着飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1466.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_17ef23e397e1bdac2b52_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_17ef23e397e1bdac2b52_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C003&quot;,
+    &quot;reason&quot;: &quot;The red-topped woman bends holding the green frisbee; C003&#x27;s orange box tightly centers on her hand gripping the frisbee, unlike C001 (waist area) or C002 (slightly off the grip point). C004–C006 mark the man in white.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the bending woman in the red top. Orange box sits at her lowered hand gripping the green frisbee; hand and disc coincide here. Shoulder joint dots are visible and plausibly placed on both shoulders.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_f2b321ee3c5fdf0754bb_body train api_passed</h3><p>穿白色18号球衣的运动员的向前举起的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1209.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_f2b321ee3c5fdf0754bb_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_f2b321ee3c5fdf0754bb_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Player #18 raises one hand (fist up at her upper-left in the frame). C001&#x27;s orange box tightly encloses that raised hand; C003 and C005 mark the lowered hand, and C004 marks the background person.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the white #18 player; orange box sits on her single raised hand/fist at upper image-left; green joint dots align with visible shoulders, hips and limbs. Localization consistent.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_f2b321ee3c5fdf0754bb_screen train api_passed</h3><p>穿白色18号球衣的运动员的向前举起的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb1209.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_f2b321ee3c5fdf0754bb_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_f2b321ee3c5fdf0754bb_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;Player #18&#x27;s raised forward hand is the clenched fist at upper screen-left near head level. C001 tightly encloses that fist within the person box; C003/C005 mark the lowered hand, C004 marks the background player.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the #18 white-jersey player. Orange box sits on her raised fist at upper left, matching the forward-raised hand. Green joint dots appear on both shoulders and hips, providing valid midpoint reference anchors.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="pose_missing"><h3>mq_e624d5f2771dc0807b77_body train pose_missing</h3><p>穿灰色西装的男子的握着酒杯的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0759.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_e624d5f2771dc0807b77_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_e624d5f2771dc0807b77_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C008&quot;,
+    &quot;reason&quot;: &quot;The gray-suited man holds the wine glass at the upper right; C008 tightly encloses his hand gripping the glass, unlike C001–C003 (the woman&#x27;s glass) or boxes on his phone-holding hand.&quot;
+  },
+  &quot;audit&quot;: null,
+  &quot;outcome&quot;: &quot;pose_missing&quot;
+}</pre></article>
+<article data-kind="pose_missing"><h3>mq_e624d5f2771dc0807b77_screen train pose_missing</h3><p>穿灰色西装的男子的握着酒杯的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_upper_limb0759.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_e624d5f2771dc0807b77_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_e624d5f2771dc0807b77_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C009&quot;,
+    &quot;reason&quot;: &quot;The grey-suited man holds a wine glass in his upper-right hand; C009 tightly encloses the visible fingers gripping the glass bowl, unlike C008/C010 which cover mostly glass or an edge sliver, and other candidates target the phone hand or the woman&#x27;s glass.&quot;
+  },
+  &quot;audit&quot;: null,
+  &quot;outcome&quot;: &quot;pose_missing&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_d669e4483541499ec0d7_body train api_passed</h3><p>穿短裤的赤膊男子的接触地面的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1620.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_d669e4483541499ec0d7_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_d669e4483541499ec0d7_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C003&quot;,
+    &quot;reason&quot;: &quot;The shirtless man in shorts has one foot planted on the sand beneath his body while the other trails raised behind (C001/C002). C003 tightly encloses the grounded foot at the bottom of the person box; C004/C005 are looser or extend into sand/shadow.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the sole shirtless man in shorts. Orange box sits on the lower foot contacting the sand, not the raised trailing foot. Green joint dots align plausibly with shoulders, hips, knees and ankles.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_d669e4483541499ec0d7_screen train api_passed</h3><p>穿短裤的赤膊男子的接触地面的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1620.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_d669e4483541499ec0d7_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_d669e4483541499ec0d7_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C003&quot;,
+    &quot;reason&quot;: &quot;The shirtless man in shorts has one foot planted on the sand at the bottom of his bounding box; C003 tightly encloses that grounded foot. C001/C002 mark the raised rear foot, and C004/C005 lie off the planted foot, over shadow/sand.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the shirtless man in shorts. Orange box sits on the lower foot contacting the sand, matching the grounded foot request. Green joint dots mark visible shoulders and hips plausibly. Localization geometry is consistent.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_dadab2f42774bdcff717_body train api_passed</h3><p>穿浅蓝色上衣的投手的向后抬起的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0153.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_dadab2f42774bdcff717_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_dadab2f42774bdcff717_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;The light-blue-shirted pitcher&#x27;s rear raised foot is the lifted black cleat behind him; C001 tightly encloses that raised foot, while C002 covers the lower leg/shin area rather than the foot itself.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the light-blue-shirted pitcher. Orange box sits on the raised, bent trailing foot behind him, matching the asked target. Green joint dots align plausibly with shoulders, hips, and limbs.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_dadab2f42774bdcff717_screen train api_passed</h3><p>穿浅蓝色上衣的投手的向后抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0153.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_dadab2f42774bdcff717_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_dadab2f42774bdcff717_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;The question targets the light-blue-shirted pitcher&#x27;s lifted rear foot. C001&#x27;s orange box tightly encloses the raised black cleat behind him, while C002&#x27;s box is misaligned, covering mostly lower leg rather than the foot itself.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the light-blue-shirted pitcher. Orange box sits on the raised trailing foot with cleat visible, matching the requested back lifted foot. Green joint dots including hip anchors align plausibly with the torso and legs.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_5c3e3805938ace81782f_body train api_passed</h3><p>穿蓝色夹克和黄色裤子的单板滑雪者的位于滑雪板前端的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0694.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_5c3e3805938ace81782f_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_5c3e3805938ace81782f_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C002&quot;,
+    &quot;reason&quot;: &quot;The board descends the rail toward the image left, so its front end is downhill-left; the forward foot there is the referent. C002 tightly encloses that front boot, unlike C003/C004 (rear foot) or C005–C007 (other person).&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the snowboarder in blue jacket and yellow pants. Orange box marks the foot nearest the board&#x27;s visible front tip (image-left end). Shoulder and hip joint dots are plausibly placed on the correct person.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_5c3e3805938ace81782f_screen train api_passed</h3><p>穿蓝色夹克和黄色裤子的单板滑雪者的位于滑雪板前端的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb0694.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_5c3e3805938ace81782f_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_5c3e3805938ace81782f_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C002&quot;,
+    &quot;reason&quot;: &quot;The snowboarder slides down the rail toward the lower-left, so the board&#x27;s front end is the lower-left tip; the foot nearest it is the screen-left boot. C002 is the tightest box around that front foot (C001 is looser; C003/C004 mark the rear foot).&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the snowboarder in blue jacket and yellow pants. Orange box sits on the boot nearest the board&#x27;s leading (downhill) end. Green joints on shoulders and hips look reasonably placed.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_reject"><h3>mq_000f5eaff92ea5fb2665_body train api_reject</h3><p>画面最右侧穿黑色球衣和白色短裤的长曲棍球运动员的接触地面的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1383.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_000f5eaff92ea5fb2665_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_000f5eaff92ea5fb2665_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C013&quot;,
+    &quot;reason&quot;: &quot;The rightmost player in black jersey and white shorts is the defender; his grounded foot is at the bottom-right where C013&#x27;s orange box tightly encloses the foot touching the turf, unlike C008/C009 which mark knee/shin regions.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the rightmost black-jersey player, and joint dots align with his shoulders/hips. However, the orange box sits near his head/upper body area, not on the foot contacting the ground at the bottom of the frame.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_reject&quot;
+}</pre></article>
+<article data-kind="api_reject"><h3>mq_000f5eaff92ea5fb2665_screen train api_reject</h3><p>画面最右侧穿黑色球衣和白色短裤的长曲棍球运动员的接触地面的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1383.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_000f5eaff92ea5fb2665_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_000f5eaff92ea5fb2665_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C013&quot;,
+    &quot;reason&quot;: &quot;The rightmost player wears a black jersey and white shorts; his grounded foot is the one planted at the bottom right. C013 tightly encloses that foot touching the ground, unlike C008/C009 which mark the raised/mid-air leg.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the rightmost black-jersey player, and green joint dots on hips/legs look plausible, but the orange box sits around the head/helmet region, not on the ground-contacting foot requested by the question.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_reject&quot;
+}</pre></article>
+<article data-kind="api_uncertain"><h3>mq_049ee0c0aeacf93fb51f_body train api_uncertain</h3><p>穿蓝色滑雪裤和红色格子上衣的单板滑雪者的位于滑雪板前端的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1187.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_049ee0c0aeacf93fb51f_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_049ee0c0aeacf93fb51f_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C005&quot;,
+    &quot;reason&quot;: &quot;The snowboard&#x27;s front (nose) points to the screen-left; the foot nearest that end is the rider&#x27;s screen-left boot. C005 tightly encloses that boot, whereas C001/C002 sit on the board nose, C004 marks the rear foot, and C003 covers board, not a foot.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;uncertain&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: null,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the snowboarder and shoulder/hip anchor dots look plausible. However, the two boots are nearly adjacent on the board and the image resolution makes it unclear whether the orange box sits on the front (nose-side) boot or the rear boot.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_uncertain&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>mq_049ee0c0aeacf93fb51f_screen train api_passed</h3><p>穿蓝色滑雪裤和红色格子上衣的单板滑雪者的位于滑雪板前端的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../../data/mirrorqa_dedup_v1/images/human_lower_limb1187.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_mq_049ee0c0aeacf93fb51f_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/mq_049ee0c0aeacf93fb51f_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C001&quot;,
+    &quot;reason&quot;: &quot;The snowboard&#x27;s front (nose) points to the screen-left; the foot nearest that front end is the screen-left boot. C001 tightly encloses that front foot, unlike C004 (rear foot) or C003 (whole board).&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the snowboarder in blue pants and plaid top. Orange box sits on the visible boot at the leading end of the snowboard. Green joint dots align plausibly with shoulders and hips. Geometry looks consistent.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>commons_30081758_body train api_passed</h3><p>穿红色33号球衣蓝色短裤、跃起的女子的举在头上握着球的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/annotations/pipeline_1k_sources_v2/images/commons_30081758.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_commons_30081758_body.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/commons_30081758_body.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C009&quot;,
+    &quot;reason&quot;: &quot;The jumping #33 player in red jersey and blue shorts holds the ball overhead; the orange box in C009 tightly covers her raised hand gripping the ball above her head, matching the requested part.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses jumping #33 in red/blue. Orange box sits on the raised hand gripping the ball overhead, not merely the ball. Green shoulder and hip anchors align with the player&#x27;s visible joints.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>commons_30081758_screen train api_passed</h3><p>以穿红色33号球衣蓝色短裤、跃起的女子双肩中点为参照，举在头上握着球的手的中心位于画面的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/annotations/pipeline_1k_sources_v2/images/commons_30081758.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_commons_30081758_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/commons_30081758_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C009&quot;,
+    &quot;reason&quot;: &quot;The orange box in C009 tightly encloses the raised hand gripping the ball above the head of the jumping player in red #33 jersey and blue shorts, matching the requested body part.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the jumping #33 player in red jersey. Orange box sits on the raised hand gripping the ball above her head, matching the requested target. Shoulder anchor joints are visibly placed on both shoulders.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>commons_133983925_screen train api_passed</h3><p>以穿绿色兜帽服装、站在岩石上的持弓人物双肩中点为参照，握着弓柄的手的中心位于画面的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/annotations/pipeline_1k_sources_v2/images/commons_133983925.png">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_commons_133983925_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/commons_133983925_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C005&quot;,
+    &quot;reason&quot;: &quot;The hand gripping the bow handle is the lower hand clasping the bow&#x27;s center riser; C005 tightly encloses that hand. Other candidates mark the arrow-holding hand, forearm bracer, or larger regions, not the bow-grip hand.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the green-hooded archer on the rocks. Orange box sits on the hand gripping the bow handle at mid-bow. Shoulder and hip joint dots align with visible anatomy.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
+<article data-kind="api_passed"><h3>commons_46423462_screen train api_passed</h3><p>以穿红色上衣跃起的手球男子双肩中点为参照，握着球的手的中心位于画面的左侧还是右侧？</p>
+<img loading="lazy" src="../../../data/annotations/pipeline_1k_sources_v2/images/commons_46423462.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/candidates/sheet_commons_46423462_screen.jpg">
+<img loading="lazy" src="../../runs/20261110T033429Z_pengxingchen-91_tool_recovery_v5_smoke/views/commons_46423462_screen.png">
+<pre>{
+  &quot;selection&quot;: {
+    &quot;candidate_id&quot;: &quot;C002&quot;,
+    &quot;reason&quot;: &quot;The question targets the hand holding the ball. C002 tightly frames the hand gripping the ball&#x27;s near edge. C001 covers the whole ball, C003/C004/C005 mark shoulder or head regions, not the hand.&quot;
+  },
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the jumping man in red. Orange box sits on the hand gripping the ball, not merely on the ball. Both shoulder joints are visible and plausibly placed as midpoint reference anchors.&quot;
+  },
+  &quot;outcome&quot;: &quot;api_passed&quot;
+}</pre></article>
