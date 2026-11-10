@@ -1037,4 +1037,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_tool_recovery_completion.py`：active，技术错误资格与语义拒绝隔离、方形画布映射和越界拒绝、保留全部原成功的发布测试。
 
 - `scripts/annotation/finalize_tool_recovery_v7.py`：active，tmux中核验现有V7任务句柄，结束后顺序执行独立导出、唯一技术补偿、完整发布审计及待审对照图；失败即停，不重启原任务、不宣称目标完成。
-- `artifacts/tool_recovery_v7/operations/`：generated，自动收尾控制器源码/哈希、事件、实际补偿run指针和阶段状态；最终仍需Codex视觉核查与交付。
+- `artifacts/tool_recovery_v7/operations/`、`artifacts/tool_recovery_v7/operations_v2/`：generated，自动收尾控制器源码/哈希、事件、实际补偿run指针和阶段状态；最终仍需Codex视觉核查与交付。

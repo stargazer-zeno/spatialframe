@@ -16,8 +16,19 @@ import time
 from mirrorframe.io import write_json,sha256
 
 
-def main(parent):
-    parent=Path(parent).resolve();ops=Path('artifacts/tool_recovery_v7/operations');ops.mkdir(exist_ok=False)
+def read_states(parent):
+    """Retry a non-atomic writer's transient empty/partial JSON without restarting it."""
+    for attempt in range(3):
+        try:
+            return [json.loads(p.read_text()) for p in parent.glob('*_status.json')]
+        except json.JSONDecodeError:
+            if attempt == 2:
+                raise
+            time.sleep(0.2)
+
+
+def main(parent, operations='artifacts/tool_recovery_v7/operations'):
+    parent=Path(parent).resolve();ops=Path(operations);ops.mkdir(exist_ok=False)
     sources=[Path('scripts/annotation')/name for name in ['finalize_tool_recovery_v7.py','repair_tool_recovery_technical_failures.py','audit_tool_recovery_completion.py','prepare_tool_recovery_final_check.py','summarize_tool_recovery_delivery.py','report_tool_recovery_v5.py']]
     bindings={str(p.resolve()):sha256(p) for p in sources}
     write_json(ops/'config.json',dict(base=str(parent),host=socket.gethostname(),bindings=bindings,created_utc=datetime.now(timezone.utc).isoformat()))
@@ -35,7 +46,15 @@ def main(parent):
     try:
         status('waiting_for_identified_live_base')
         while True:
-            states=[json.loads(p.read_text()) for p in parent.glob('*_status.json')]
+            try:
+                states=read_states(parent)
+            except json.JSONDecodeError:
+                live=subprocess.run(['tmux','has-session','-t','tool-recovery-v7-full'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
+                if not live:
+                    raise
+                status('waiting_after_transient_status_read')
+                time.sleep(30)
+                continue
             if any(s.get('status')=='failed' for s in states):raise RuntimeError('base task recorded a failure; no automatic restart')
             live=subprocess.run(['tmux','has-session','-t','tool-recovery-v7-full'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0
             published=parent/'publish_status.json'
@@ -57,4 +76,4 @@ def main(parent):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--base',required=True);a=p.parse_args();main(a.base)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--base',required=True);p.add_argument('--operations',default='artifacts/tool_recovery_v7/operations');a=p.parse_args();main(a.base,a.operations)

@@ -10,14 +10,25 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from mirrorframe.io import read_jsonl,write_jsonl,write_json,sha256
 
 DIRECTORY=Path(__file__).resolve().parents[1]/'scripts/annotation'
 sys.path.insert(0,str(DIRECTORY))
 import repair_tool_recovery_technical_failures as repair
+import finalize_tool_recovery_v7 as finalizer
 sys.path.pop(0)
 
 class CompletionTests(unittest.TestCase):
+    def test_controller_retries_partial_status_and_preserves_failure(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);(root/'audit_status.json').write_text('{}')
+            with patch.object(Path, 'read_text', side_effect=['', '{"status":"failed"}']), patch.object(finalizer.time, 'sleep'):
+                self.assertEqual(finalizer.read_states(root), [{'status':'failed'}])
+            with patch.object(Path, 'read_text', return_value=''), patch.object(finalizer.time, 'sleep'):
+                with self.assertRaises(json.JSONDecodeError):
+                    finalizer.read_states(root)
+
     def test_only_technical_errors_are_eligible(self):
         ok={'result':{'status':'ok'}};err={'result':{'status':'error'}}
         self.assertIsNone(repair.eligible(ok,ok,{'result':{'status':'ok','value':{'verdict':'reject'}}}))
