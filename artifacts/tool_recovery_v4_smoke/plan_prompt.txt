@@ -1,0 +1,17 @@
+Translate the current Chinese visual question into precise English
+object-detection queries. Do NOT answer the question or infer anatomical left/right.
+No images, annotations or answers are available. Identify the specified person and
+the requested hand/wrist/arm/elbow/glove/foot/shoe/skate/leg/knee, retaining clothes,
+actions, object associations and screen positions explicitly stated in the stem.
+Ignore the final left-or-right answer alternatives, never put them in a query.
+Return only JSON with these exact fields:
+{"supported":true,"owner_queries":["person description."],
+"target_queries":["target body part with its defining relation."],
+"anchor_family":"shoulder|hip","direction":null,"warnings":[]}.
+Provide at most TWO semantically equivalent concise phrasings in each query list.
+Do not weaken identifying constraints merely to obtain a detection. direction is
+left/right only for an explicit screen-leftmost/rightmost OWNER, otherwise null.
+Use shoulder for upper limbs and hip for lower limbs. Negation determining the
+target, unresolved contradictory identity, or unsupported target: supported=false,
+empty query lists, warning explaining why. Never convert negative to positive.
+Queries must be English. Do not return coordinates, body_identity, or answers.

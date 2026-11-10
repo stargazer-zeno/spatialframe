@@ -1,0 +1,517 @@
+<!doctype html><meta charset="utf-8"><title>V4真实工具恢复小试</title><style>body{font-family:sans-serif}article{border:1px solid #aaa;padding:12px;margin:12px}img{max-width:45%;max-height:420px}pre{white-space:pre-wrap}</style><h1>V4训练小试：原图与真实观察</h1><p>API审核不是人工真值；全部48题保留。原成功观察未修改。</p><select onchange="document.querySelectorAll('article').forEach(e=>e.hidden=this.value!=='all'&&e.dataset.kind!==this.value)"><option value="all">全部</option><option>pass</option><option>reject</option><option>uncertain</option><option>unavailable</option><option>preserved</option></select>
+<article data-kind="preserved"><h3>commons_133983925_body preserved</h3><p>穿绿色兜帽服装、站在岩石上的持弓人物的握着弓柄的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/annotations/pipeline_1k_sources_v2/images/commons_133983925.png">
+<img loading="lazy" src="../runs/20261108T200729Z_pengxingchen-91_pipeline_1k_v3_completion/views/commons_133983925_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="pass"><h3>commons_133983925_screen pass</h3><p>以穿绿色兜帽服装、站在岩石上的持弓人物双肩中点为参照，握着弓柄的手的中心位于画面的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/annotations/pipeline_1k_sources_v2/images/commons_133983925.png">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/commons_133983925_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box encloses the green-hooded archer on the rocks. Orange box sits on the hand gripping the bow at its handle midsection. Green shoulder and hip anchor dots align with visible joints, enabling the mid-shoulder reference comparison.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_5c3e3805938ace81782f_body reject</h3><p>穿蓝色夹克和黄色裤子的单板滑雪者的位于滑雪板前端的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0694.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_5c3e3805938ace81782f_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: null,
+    &quot;reason&quot;: &quot;The orange box covers the entire snowboarder&#x27;s body instead of the specific foot at the front of the snowboard; target localization fails although the correct person is enclosed.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_5c3e3805938ace81782f_screen reject</h3><p>穿蓝色夹克和黄色裤子的单板滑雪者的位于滑雪板前端的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0694.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_5c3e3805938ace81782f_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the snowboarder in blue jacket and yellow pants, and hip/joint dots look plausible, but the orange box spans the whole person instead of localizing the front foot on the snowboard, so the target is not identified.&quot;
+  }
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_3213af1d0d8d52f617b7_body unavailable</h3><p>左侧白色短袖男子的戴黑护腕并握球拍的手腕属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0672.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_3213af1d0d8d52f617b7_body.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;pose_missing&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_3213af1d0d8d52f617b7_screen unavailable</h3><p>左侧白色短袖男子的戴黑护腕并握球拍的手腕中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0672.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_3213af1d0d8d52f617b7_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;target_detection_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="reject"><h3>mq_dadab2f42774bdcff717_body reject</h3><p>穿浅蓝色上衣的投手的向后抬起的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0153.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_dadab2f42774bdcff717_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: null,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;The orange box encloses the entire pitcher rather than the lifted-back foot; no distinct blue owner box or foot-specific target box is present, so the target body part is not localized. Joint dots on shoulders/hips appear plausible.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_dadab2f42774bdcff717_screen reject</h3><p>穿浅蓝色上衣的投手的向后抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0153.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_dadab2f42774bdcff717_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the light-blue-shirted pitcher and hip/shoulder anchors look plausible, but the orange box spans the whole body instead of isolating the lifted back foot, failing to localize the asked target.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_bef9fea6ad80f76bd764_body reject</h3><p>穿黑色短袖蓝裤的飞盘参与者的向后抬起的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0083.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_bef9fea6ad80f76bd764_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: null,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Orange box encloses the entire woman instead of her backward-raised foot; no blue owner box is rendered. Joint dots on shoulders/hips look plausible, but the target part is not localized.&quot;
+  }
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_bef9fea6ad80f76bd764_screen unavailable</h3><p>穿黑色短袖蓝裤的飞盘参与者的向后抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0083.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_bef9fea6ad80f76bd764_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;owner_detection_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="preserved"><h3>commons_46423462_body preserved</h3><p>穿红色上衣跃起的手球男子的握着球的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/annotations/pipeline_1k_sources_v2/images/commons_46423462.jpg">
+<img loading="lazy" src="../runs/20261108T200729Z_pengxingchen-91_pipeline_1k_v3_completion/views/commons_46423462_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>commons_46423462_screen unavailable</h3><p>以穿红色上衣跃起的手球男子双肩中点为参照，握着球的手的中心位于画面的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/annotations/pipeline_1k_sources_v2/images/commons_46423462.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/commons_46423462_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;target_detection_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="pass"><h3>commons_30081758_body pass</h3><p>穿红色33号球衣蓝色短裤、跃起的女子的举在头上握着球的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/annotations/pipeline_1k_sources_v2/images/commons_30081758.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/commons_30081758_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the airborne #33 red-jersey player. Orange box sits on the raised ball-holding hand/ball overhead, overlapping the gripping fingers, not merely a separate held object. Green joint dots on shoulders and hips align with the correct player.&quot;
+  }
+}</pre></article>
+<article data-kind="pass"><h3>commons_30081758_screen pass</h3><p>以穿红色33号球衣蓝色短裤、跃起的女子双肩中点为参照，举在头上握着球的手的中心位于画面的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/annotations/pipeline_1k_sources_v2/images/commons_30081758.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/commons_30081758_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;pass&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: true,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses jumping player #33 in red jersey. Orange box sits on the ball-holding hand raised above her head. Green joint dots align with her shoulders and hips as reference anchors.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_049ee0c0aeacf93fb51f_body reject</h3><p>穿蓝色滑雪裤和红色格子上衣的单板滑雪者的位于滑雪板前端的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb1187.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_049ee0c0aeacf93fb51f_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the snowboarder and green joints mark shoulders, hips, knees and feet plausibly. However the orange box spans nearly the whole body instead of the specific front foot on the snowboard, so the target is not localized.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_049ee0c0aeacf93fb51f_screen reject</h3><p>穿蓝色滑雪裤和红色格子上衣的单板滑雪者的位于滑雪板前端的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb1187.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_049ee0c0aeacf93fb51f_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly bounds the snowboarder in red plaid and blue pants; joint dots on shoulders, hips, knees, feet look plausible. However the orange box spans nearly the entire person instead of tightly localizing the front foot on the snowboard, so the target is not correctly identified.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_f2b321ee3c5fdf0754bb_body reject</h3><p>穿白色18号球衣的运动员的向前举起的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb1209.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_f2b321ee3c5fdf0754bb_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: null,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;No distinct blue person box visible; the orange target box spans the entire player&#x27;s body instead of localizing the raised forward hand. Joint dots on shoulders/hips look plausible, but the target is not isolated, so localization fails.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_f2b321ee3c5fdf0754bb_screen reject</h3><p>穿白色18号球衣的运动员的向前举起的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb1209.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_f2b321ee3c5fdf0754bb_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Orange box covers the entire player&#x27;s body instead of localizing the raised forward hand of #18; the hand itself (upper-left, raised) is not specifically boxed. Joint dots on shoulders/hips look plausible, but the target part is wrong.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_c654cbe8d96324d01630_body reject</h3><p>男子的持红酒杯的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0134.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_c654cbe8d96324d01630_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: null,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: null,
+    &quot;reason&quot;: &quot;No blue person box present; the orange box spans the man&#x27;s entire upper body instead of tightly localizing the hand holding the red wine glass. Target localization fails despite joints appearing roughly on the man.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_c654cbe8d96324d01630_screen reject</h3><p>男子的持红酒杯的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0134.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_c654cbe8d96324d01630_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: false,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;No blue person box; the orange box encloses the man&#x27;s entire upper body rather than the hand holding the red wine glass, so the target part is not localized. Joint dots on shoulders/wrist look plausible, but box roles violate the spec.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_17ef23e397e1bdac2b52_body reject</h3><p>穿着红色上衣的女子的握着飞盘的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb1466.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_17ef23e397e1bdac2b52_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: null,
+    &quot;reason&quot;: &quot;Blue box correctly selects the woman in red, but the orange box spans her entire body instead of isolating the specific hand holding the frisbee, so the target localization fails. Joint dots cluster on the figure but shoulder/hip anchors are hard to verify at this scale.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_17ef23e397e1bdac2b52_screen reject</h3><p>穿着红色上衣的女子的握着飞盘的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb1466.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_17ef23e397e1bdac2b52_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: null,
+    &quot;reason&quot;: &quot;Blue box correctly selects the woman in the red top, but the orange box spans her whole body instead of tightly localizing the frisbee-holding hand near the green disc. Target localization fails; anchors partly obscured.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_6a5e9fd97db87d8aa34c_body reject</h3><p>后景投球者的向后抬起的鞋属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0154.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_6a5e9fd97db87d8aa34c_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the background pitcher, and joint dots on shoulders/hips look reasonable. However, the orange box spans the entire pitcher instead of isolating the lifted rear shoe (visible near the right edge, mid-height), so the target is not localized.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_6a5e9fd97db87d8aa34c_screen reject</h3><p>后景投球者的向后抬起的鞋中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0154.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_6a5e9fd97db87d8aa34c_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly covers the background pitcher and hip/shoulder joints look plausible, but the orange box sits along the top of the frame, not on the raised back shoe located at the right near the pitcher&#x27;s lifted trailing foot.&quot;
+  }
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_c2c2a85a1c16c0c59e6f_body unavailable</h3><p>左边的女子的拿着罐子的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0112.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_c2c2a85a1c16c0c59e6f_body.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;api_plan_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_c2c2a85a1c16c0c59e6f_screen unavailable</h3><p>左边的女子的拿着罐子的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0112.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_c2c2a85a1c16c0c59e6f_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;api_plan_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="reject"><h3>mq_dff9493ea0ae59c5409d_body reject</h3><p>女子的拿着盘子的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0426.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_dff9493ea0ae59c5409d_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Orange target box spans the woman&#x27;s entire upper body instead of isolating the specific hand holding the plate; the plate-holding hand is at the plate&#x27;s underside and not distinctly localized. Owner selection (woman) and visible shoulder anchors look acceptable.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_dff9493ea0ae59c5409d_screen reject</h3><p>女子的拿着盘子的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0426.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_dff9493ea0ae59c5409d_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: null,
+    &quot;reason&quot;: &quot;Blue box correctly covers the woman, but the orange box spans nearly her entire body instead of localizing the plate-holding hand. Target is not specific, so the rendering cannot support the left/right judgment.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_d669e4483541499ec0d7_body reject</h3><p>穿短裤的赤膊男子的接触地面的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb1620.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_d669e4483541499ec0d7_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: null,
+    &quot;reason&quot;: &quot;The orange target box spans the entire person instead of isolating the grounded foot; no tight box on the foot touching the sand. Person identification appears correct, but target localization fails.&quot;
+  }
+}</pre></article>
+<article data-kind="reject"><h3>mq_d669e4483541499ec0d7_screen reject</h3><p>穿短裤的赤膊男子的接触地面的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb1620.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_d669e4483541499ec0d7_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;The orange box spans the entire man rather than isolating his grounded foot; no tight target box on the contact foot. Person identity and shoulder/hip joint dots look plausible, but the target localization fails.&quot;
+  }
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_408d4c78090f29733ad2_body unavailable</h3><p>绿色13号球员的准备踢球的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0246.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_408d4c78090f29733ad2_body.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;target_detection_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_408d4c78090f29733ad2_screen unavailable</h3><p>绿色13号球员的准备踢球的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0246.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_408d4c78090f29733ad2_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;target_detection_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_000f5eaff92ea5fb2665_body unavailable</h3><p>画面最右侧穿黑色球衣和白色短裤的长曲棍球运动员的接触地面的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb1383.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_000f5eaff92ea5fb2665_body.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;api_plan_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_000f5eaff92ea5fb2665_screen unavailable</h3><p>画面最右侧穿黑色球衣和白色短裤的长曲棍球运动员的接触地面的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb1383.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_000f5eaff92ea5fb2665_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;pose_missing&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_27343f9ee1c6d08a95e7_body unavailable</h3><p>画面左侧戴墨镜穿黑色衣服的女子的拿着手机的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0015.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_27343f9ee1c6d08a95e7_body.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;pose_missing&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_27343f9ee1c6d08a95e7_screen unavailable</h3><p>画面左侧戴墨镜穿黑色衣服的女子的拿着手机的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0015.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_27343f9ee1c6d08a95e7_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;target_detection_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_e624d5f2771dc0807b77_body unavailable</h3><p>穿灰色西装的男子的握着酒杯的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0759.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_e624d5f2771dc0807b77_body.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;target_detection_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_e624d5f2771dc0807b77_screen unavailable</h3><p>穿灰色西装的男子的握着酒杯的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0759.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_e624d5f2771dc0807b77_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;target_detection_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="reject"><h3>mq_cd219ca579b7a1fe0e15_body reject</h3><p>蓝黑服装滑冰者的向后抬起的冰鞋属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb1877.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_cd219ca579b7a1fe0e15_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: {
+    &quot;verdict&quot;: &quot;reject&quot;,
+    &quot;owner_ok&quot;: true,
+    &quot;target_ok&quot;: false,
+    &quot;anchors_ok&quot;: true,
+    &quot;reason&quot;: &quot;Blue box correctly encloses the blue-black clad skater. However, the orange box spans the entire body instead of localizing the raised skate/boot at upper right, failing to identify the specific target. Joint dots on shoulders/hips look plausible.&quot;
+  }
+}</pre></article>
+<article data-kind="unavailable"><h3>mq_cd219ca579b7a1fe0e15_screen unavailable</h3><p>蓝黑服装滑冰者的向后抬起的冰鞋中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb1877.jpg">
+<img loading="lazy" src="../runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/views/mq_cd219ca579b7a1fe0e15_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;unavailable&quot;,
+  &quot;failure&quot;: &quot;target_detection_failed&quot;,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="preserved"><h3>mq_bfca5319f78347bb7bb2_body preserved</h3><p>穿白色网球服的运动员的身后脚跟抬起的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0416.jpg">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="preserved"><h3>mq_bfca5319f78347bb7bb2_screen preserved</h3><p>穿白色网球服的运动员的身后脚跟抬起的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0416.jpg">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="preserved"><h3>mq_08db0719f789c8f9b154_body preserved</h3><p>骑马女子的握缰绳的手属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0433.jpg">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="preserved"><h3>mq_08db0719f789c8f9b154_screen preserved</h3><p>骑马女子的握缰绳的手中心位于该人物双肩中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_upper_limb0433.jpg">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="preserved"><h3>mq_f37ef727b16107464000_body preserved</h3><p>画面最左侧穿黑色运动服的男子的向前迈出的脚属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0157.jpg">
+<img loading="lazy" src="../tool_views/pipeline_1k_v1/mq_f37ef727b16107464000_body.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="preserved"><h3>mq_f37ef727b16107464000_screen preserved</h3><p>画面最左侧穿黑色运动服的男子的向前迈出的脚中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0157.jpg">
+<img loading="lazy" src="../tool_views/pipeline_1k_v1/mq_f37ef727b16107464000_screen.png">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="preserved"><h3>mq_5c0e2d9c2eb40ced2eda_body preserved</h3><p>蓝衣棒球运动员的直立承重的腿属于其自身的左侧还是右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0165.jpg">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>
+<article data-kind="preserved"><h3>mq_5c0e2d9c2eb40ced2eda_screen preserved</h3><p>蓝衣棒球运动员的直立承重的腿中心位于该人物双髋中点的画面左侧还是画面右侧？</p>
+<img loading="lazy" src="../../data/mirrorqa_dedup_v1/images/human_lower_limb0165.jpg">
+<pre>{
+  &quot;status&quot;: &quot;ok&quot;,
+  &quot;failure&quot;: null,
+  &quot;audit&quot;: null
+}</pre></article>

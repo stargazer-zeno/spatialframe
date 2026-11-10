@@ -1,0 +1,41 @@
+{
+  "version": "tool_recovery_v4_train_smoke",
+  "created_utc": "2026-11-10T03:00:43.526251+00:00",
+  "host": "pengxingchen-91",
+  "model": "claude-fable-5",
+  "base_url": "https://api.mixrouter.com/v1",
+  "gpu": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+  "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+  "pose": {
+    "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+    "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+    "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+    "package": "rtmlib==0.0.16",
+    "input_size": [
+      192,
+      256
+    ]
+  },
+  "device": "DINO CUDA; RTMW CPU",
+  "seed": 20260920,
+  "queries": 48,
+  "failed_questions": 38,
+  "render_variant": "V3",
+  "bindings": {
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/inputs.jsonl": "478c84871c8f4ce43482ed53721f7891cbe191319661cf7eafa4f09e9f4c2edd",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/pipeline_1k_v1/observations.jsonl": "e71f2d8a0b0edfc914d8e4ccbb6421a3d87bc60f41ad6e15ef5cd0d6115287b7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/tool_repair_v4_pilot/packet.jsonl": "0867026e7a7d835e5141b47bc47ab03ad583ee0ccac717f17eb9dd79122bcfd7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/packet.jsonl": "0867026e7a7d835e5141b47bc47ab03ad583ee0ccac717f17eb9dd79122bcfd7",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4/old_observations.jsonl": "2cfa0126b81e8996d3c40cb05b08c46411d7fc1f799caacd0223c75f329caff4",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/run_tool_recovery_v4.py": "49e8144534491268aa0e6974c220567b97185ad02e33eea75bb0e7479b831666",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/tool_recovery_v4.py": "f91441631459d401db16e53dbd9922d7fafe007b9d45b3480d8d1165f657c7a0",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/vlm_review_api.py": "4e4e36cc737bb2b82febad15470196e611ba22d40993055f1093ca883a7e96ae",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/visual_assistance.py": "107c8e04d60b331e1f989bb01c510f42a4dcd26c0dfd723ce78c6d7b50cdf475"
+  },
+  "api_temperature": 0,
+  "api_max_tokens": 1800,
+  "api_timeout": "60",
+  "evidence_verified": false,
+  "no_label_inputs": true
+}

@@ -1,0 +1,25 @@
+import json,gzip,shutil,html,os
+from pathlib import Path
+from mirrorframe.io import read_jsonl,write_json,sha256
+run=Path('/tmp/spatialframe_v4_run').read_text().strip();r=Path(run).resolve();d=Path('artifacts/tool_recovery_v4_smoke');d.mkdir(exist_ok=True)
+summary=json.loads((r/'summary.json').read_text())
+for name in ['summary.json','config.json','packet.jsonl','old_observations.jsonl','plan_prompt.txt','audit_prompt.txt','translate_status.json','tools_status.json','audit_status.json','model_identity.json','tests.log']:
+ shutil.copyfile(r/name,d/name)
+for name in ['translations.jsonl','observations.jsonl','audits.jsonl']:
+ with gzip.open(d/(name+'.gz'),'wb') as f:f.write((r/name).read_bytes())
+write_json(d/'resources.json',{'run':str(r),'files':{p.name:{'sha256':sha256(p),'bytes':p.stat().st_size} for p in r.iterdir() if p.is_file()},'images':'NAS only; views indexed in observations','evidence_verified':False})
+obs=read_jsonl(r/'observations.jsonl');pack=read_jsonl(r/'packet.jsonl');aud={x['question_id']:x['audit'] for x in read_jsonl(r/'audits.jsonl')}
+page=['<!doctype html><meta charset="utf-8"><title>V4真实工具恢复小试</title><style>body{font-family:sans-serif}article{border:1px solid #aaa;padding:12px;margin:12px}img{max-width:45%;max-height:420px}pre{white-space:pre-wrap}</style><h1>V4训练小试：原图与真实观察</h1><p>API审核不是人工真值；全部48题保留。原成功观察未修改。</p><select onchange="document.querySelectorAll(\'article\').forEach(e=>e.hidden=this.value!==\'all\'&&e.dataset.kind!==this.value)"><option value="all">全部</option><option>pass</option><option>reject</option><option>uncertain</option><option>unavailable</option><option>preserved</option></select>']
+image_paths=[]
+for p,o in zip(pack,obs):
+ a=aud.get(p['question_id'],{});kind=a.get('value',{}).get('verdict', 'preserved' if o['recovery_action']=='preserved_original' else 'unavailable')
+ view=o['observation'].get('view',{}).get('image')
+ page.append('<article data-kind="'+html.escape(kind)+'"><h3>'+html.escape(p['question_id']+' '+kind)+'</h3><p>'+html.escape(p['question'])+'</p>')
+ for path in [p['image'],view]:
+  if path and Path(path).exists():
+   image_paths.append(str(Path(path).resolve()));page.append('<img loading="lazy" src="'+html.escape(os.path.relpath(Path(path).resolve(),d.resolve()))+'">')
+ page.append('<pre>'+html.escape(json.dumps({'status':o['observation']['status'],'failure':o['observation'].get('failure_kind'),'audit':a.get('value')},ensure_ascii=False,indent=2))+'</pre></article>')
+(d/'review.html').write_text('\n'.join(page))
+assert len(obs)==48 and len(set(x['question_id'] for x in obs))==48
+write_json(d/'independent_check.json',{'records':48,'unique_ids':48,'preserved':sum(x['recovery_action']=='preserved_original' for x in obs),'attempted_ok':sum(x['recovery_action']=='attempted' and x['observation']['status']=='ok' for x in obs),'api_audits':len(aud),'page_cards':48,'page_existing_image_paths':len(image_paths),'source_hashes_unchanged':all(sha256(p)==h for p,h in json.loads((r/'config.json').read_text())['bindings'].items())})
+print(json.dumps(summary,ensure_ascii=False))

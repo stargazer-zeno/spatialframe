@@ -4,6 +4,14 @@
 
 
 
+## 2026-11-10 当前：V4真实恢复小试完成，质量不足，未推广全量
+
+- 本轮按用户偏好由.env第三方API完成主要解析/审核，Codex实现隔离与最终核验；报告见[真实恢复小试](tool_recovery_v4_smoke_report.md)。固定48训练题：38旧失败/10旧成功（纠正口头40/8）；旧成功完全保留，38尝试生成23标记、15不可用，API仅3通过/20反对。不可将23生成数当可靠修复数。
+- 主要问题：长关系目标查询会匹配整个人；Codex抽查滑雪者脚目标确认整人误框。另2题“左边”被校验误拒绝、1次API SSL EOF保留。原标签/划分/V3均未变，正式774失败仍未发布修复，不启动训练。
+- run artifacts/runs/20261110T030042Z_pengxingchen-91_tool_recovery_v4，host pengxingchen-91，源基点53a16566faacfd0566bc6abb338ba6470e74eef3与新增快照绑定。translate PID3018295/tools PID3018623及后续审核已退出，tmux结束，无占卡/等待器。
+- 61次API调用报告57963tokens/387.112秒；100本地组件调用/GPU worker29.970秒。385完整测试通过22.550秒，48卡90图页面与20条拒绝筛选通过；raw与独立审计见artifacts/tool_recovery_v4_smoke。完整PNG/run仅NAS，压缩raw/资源哈希入Git。
+- 分支research/visual-agent-rl-v1-20261024，无关console与旧未跟踪产物保留；交付远端SHA以最终消息为准。下一阶段仍训练集：修复部位候选检测/关系消歧与方向校验，再验证定位质量；质量未解决前不冻结推广774，不增加人工审批。
+
 ## 2026-11-10 当前：V4失败诊断/API审核小试完成，真实工具修复待执行
 
 - 用户新授权：尽可能修复774题工具失败；主要图像标注/审核使用/root/nas/spatialframe/.env模型，Codex负责最终核查。按tool_repair_v4_plan.md续接，不要求人工逐图审批，不扩数据/训练。

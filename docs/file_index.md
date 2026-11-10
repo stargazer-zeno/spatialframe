@@ -1004,3 +1004,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/tool_repair_v4_pilot/`：generated，固定packet/selection/failures、config/prompt、训练查询诊断、首次截断失败记录、run指针、真实API raw/比较/报告及测试；来源完整run在artifacts/runs的UTC/host目录，密钥不入库。
 
 - `docs/tool_repair_v4_pilot_report.md`：active，774题失败清点和24图48题真实API审核小试结论、失败/成本/证据边界与下一步；不代表V4已修复。
+
+- `src/mirrorframe/tool_recovery_v4.py`：active实验实现，run_tool_recovery_v4调用；问题限定的API检测计划、真实DINO/RTMW有限回退与离线API图像审核；不读监督，无人工证据声明，尚不适合全量冻结。
+- `scripts/annotation/run_tool_recovery_v4.py`：active，prepare/translate/tools/audit/report；固定48训练题与版本化run绑定、单GPU检查、逐题raw及报告，禁止隐式覆盖续跑。
+- `tests/test_tool_recovery_v4.py`：active，检查计划字段/否定/方向隔离、真实检测返回几何和有限姿态重试、歧义拒绝。
+- `docs/tool_recovery_v4_smoke_report.md`：active，本轮真实恢复、API质量审核、失败、成本、核验与下一阶段说明。
+- `artifacts/tool_recovery_v4_smoke/`：generated，runner产生raw/身份/成本，export_snapshot.py.txt记录导出过程，含gzip原始记录、48题页面、独立复算、浏览器检查和385测试；完整run/PNG位于resources.json索引的NAS路径，不入普通Git。
