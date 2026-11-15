@@ -28,3 +28,7 @@ tmux ls
 恢复也应放入新的独立tmux会话并保存stdout；不要重复执行prepare/new-run，不改旧raw，不在运行中改绑定源码。源码/API模型身份变化需新版本迁移，不能绕过身份校验。若GPU阶段resource_blocked，API成果保留，确认空卡后同controller恢复即可；不留等待器。
 
 全部自动阶段完成后按required_reviews.json和冻结spotcheck_plan实际查看；错误组扩查；记录assistant_checks.jsonl真实签名，再publish。新数据分人物、动物原题、动物新生成题；旧1300图及V8目录保持原样。近重复候选和历史评价训练禁用。负结果/未解决/原图回退不删除。
+
+当前正式run：`/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261115T062944Z_pengxingchen-91_pipeline_full_v1`；tmux：`pipeline-full-v1-20261115`。源提交`253845f2e46dc14acc0d9f1c0f88d4e64512747f`，不要将后续文档提交当推理起点。
+
+最终复核额外复看smoke分歧案例mq_b5bc200d55338c5aee44和mq_c78e75902c0cc4ab6caa，防止不同请求重新误收；额外检查同样保留真实来源，若发现错误仍扩查对应组。
