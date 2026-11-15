@@ -1071,3 +1071,13 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `data/annotations/pipeline_1k_tool_recovery_v8_final/`：active generated；由publish_remaining_tools_v8.py以final_qc检查发布，manifest绑定2600题最终观察（2494可用）。完整观察NAS，压缩副本artifacts/tool_recovery_v8/final_qc/final_observations.jsonl.gz。
 - `data/annotations/pipeline_1k_tool_recovery_v8_reviewed/`：archive generated；167初审通过中间发布，已被v8_final替代，保留审计。
 - `artifacts/tool_recovery_v8/final_qc/`：active generated；最终33助手检查、撤回2条、整数复算、清单及逐题页面，输入full真实raw/视图；group11_qc图片NAS保存。
+
+- `src/mirrorframe/pipeline_full.py`：active；全库存人物配对/动物原题API标注、独立审核、恢复、真实观察及受检发布库；由pipeline_full CLI调用，输入冻结清单和.env，输出分项raw/provisional/review。
+- `scripts/annotation/pipeline_full.py`：active；prepare/new-run/controller及分阶段命令，tmux可断线执行；只生成数据，不训练。
+- `scripts/annotation/audit_full_inventory.py`：active；真实图片身份与保守镜像/近重复候选扫描，输出审计、指纹、训练隔离候选，不修改历史划分。
+- `tests/test_pipeline_full.py`：active；原题四类映射、隐藏目标、标签隔离、有限重试、缓存恢复及独占写入测试；mock API，无实际费用。
+- `docs/pipeline_full_v1_protocol.md`：active；用户授权全库存标注、人物/动物标准、API优先、实际抽检、tmux与停止边界。
+- `data/annotations/pipeline_full_v1/`：generated；由pipeline_full prepare编译库存/别名/模型公开队列及单独旧答案；正式接收需实际review receipts，保留历史数据不覆盖。
+- `artifacts/pipeline_full_v1/`：generated；启动索引、smoke、库存审计、测试及交付报告；完整raw及图片在索引指定的NAS run目录。
+
+- `docs/pipeline_full_v1_handoff.md`：active；tmux状态、故障恢复与最终验收操作；读取full_launch/run状态，不执行训练。

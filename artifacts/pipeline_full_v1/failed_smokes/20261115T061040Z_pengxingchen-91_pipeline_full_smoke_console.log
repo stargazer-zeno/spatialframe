@@ -1,0 +1,26 @@
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/pipeline_full.py", line 39, in <module>
+    if __name__=='__main__':main()
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/pipeline_full.py", line 21, in main
+    elif a.action=='labels':m.execute(a.run,a.env)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/pipeline_full.py", line 432, in execute
+    key=futures.pop(f);f.result();done+=1;print(phase,done,len(pending),key,flush=True);submit()
+  File "/opt/conda/envs/spatialframe/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/opt/conda/envs/spatialframe/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/opt/conda/envs/spatialframe/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/pipeline_full.py", line 335, in annotate
+    a=api.call(key,'label',p,LABEL_PROMPT)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/pipeline_full.py", line 205, in call
+    if self.stop.is_set():raise RuntimeError('API authentication/service circuit open; raw attempts saved')
+RuntimeError: API authentication/service circuit open; raw attempts saved
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/pipeline_full.py", line 39, in <module>
+    if __name__=='__main__':main()
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/pipeline_full.py", line 33, in main
+    subprocess.run([sys.executable,__file__,phase,'--run',str(run),'--env',a.env],check=True)
+  File "/opt/conda/envs/spatialframe/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python', '/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/pipeline_full.py', 'labels', '--run', '/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261115T061040Z_pengxingchen-91_pipeline_full_smoke', '--env', '/root/nas/spatialframe/.env']' returned non-zero exit status 1.

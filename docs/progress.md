@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-15 当前任务：全库存smoke验收通过，准备tmux全量运行
+
+- 用户授权全部现有项目原图，动物独立原题二/四选项流水线，API优先，保留历史划分，新增来源70/10/20。不训练、不下载、不开展标记效果消融。协议见[pipeline_full_v1_protocol.md](pipeline_full_v1_protocol.md)。
+- 主机pengxingchen-91，分支research/visual-agent-rl-v1-20261024，开发基点87fe296＋新版源码；旧V8已结束，旧两份console无关dirty保留。无其他本任务写入者。
+- 实际库存5837唯一原图：1893复用历史接收、3944待处理（人物2086/动物1858）。data/annotations/pipeline_full_v1/status.json。额外近重复审计发现11对/19图，保守训练禁用而不改旧划分；历史评价保持隔离。
+- 首次smoke 13次非JSON输出触发熔断退出；v2遇length空输出，核验本任务PID后停止，原始失败/in-flight成本未知均保留。v3显式用户JSON要求、8192输出上限、至少120秒timeout，6图完成：4候选标签/2未解决，6采用工具视图已实际看；隐藏眼睛无虚构目标框，马腿工具拒收。smoke原图六张已看，记录在smoke_v3/assistant_smoke_checks.jsonl。
+- 真实resume labels后请求数/所有raw哈希完全不变，零新增API调用。核心/恢复测试通过，最终完整测试日志artifacts/pipeline_full_v1/tests.log。smoke全部进程已退出，GPU已释放。全量尚未发布接收结果。
+- 新入口scripts/annotation/pipeline_full.py controller四并发/原子保存/有限重试/身份冻结，阶段串接至awaiting_actual_assistant_review，不自动final。全量run启动后以artifacts/pipeline_full_v1/full_launch.json、run/controller_status.json和实际host/PID为准，不重复启动。
+- 下一：tmux全量完成后实际抽样及错误组扩查，核对最终输入/标签/工具/隔离，publish与中文报告/提交。用户已授权全部队列，不需再次确认；不得把后台任务或API provisional称最终完成。源图在NAS，紧凑库存/失败/测试证据入Git。
+
 ## 2026-11-10 当前交付：V8剩余271题修复完成
 
 - 最终权威清单：`data/annotations/pipeline_1k_tool_recovery_v8_final/manifest.json`。本轮271全处理，165新增采用、106原图回退；全量2600题中2494可用（95.92%），原2329成功逐条不变，输入/标签/划分不变。详见[报告](tool_recovery_v8_report.md)。

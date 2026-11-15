@@ -1,0 +1,34 @@
+{
+  "created": "2026-11-15T06:10:10.992919+00:00",
+  "host": "pengxingchen-91",
+  "seed": 20260920,
+  "model": "claude-fable-5",
+  "base_url": "https://api.mixrouter.com/v1",
+  "workers": 4,
+  "technical_retries": 2,
+  "semantic_resolution_passes": 1,
+  "source_commit": "87fe2965a1d4db8e3b76ac37167e8f813d061d81",
+  "bindings": {
+    "artifacts/audit/manifest.jsonl": "5d925645b976f6564465cf2340991eea4f09bcbeb58b167a44809c9a8c40a9cc",
+    "data/mirrorqa_dedup_v1/vqa_files/all.jsonl": "c13355727d5599fc5a90f755d87cb535e6c4dc14ffaaa6f6fb4cb1e6f4c201cc",
+    "data/annotations/pipeline_1k_v1/inputs.jsonl": "478c84871c8f4ce43482ed53721f7891cbe191319661cf7eafa4f09e9f4c2edd",
+    "data/annotations/pipeline_1k_v1/supervision.jsonl": "cd2709b697d55808c9a61fc4d2bdfc342bfa801f2a9095b511a651412b72c782",
+    "data/annotations/pipeline_1k_tool_recovery_v8_final/observations.jsonl": "beda3ecb638fa5f1110f5750e19f6539d5396f3786761a9cd70dbe6e9aff5b8c",
+    "data/annotations/expansion_v1/near_candidates.jsonl": "f342fb9505c34a634ca682e375231f0fa37e4f433a07777a765cb4e6837151cc",
+    "data/annotations/pipeline_1k_v1/source_isolation.json": "0c691de9be9cd81787fe453fd224fa5502b3d0b0bd7fb97654232f1b54bef421",
+    "data/annotations/visual_questions_v2/revisions/user_confirmed_20261023/inputs.jsonl": "84c9d2d2cd58742e8eee32beaef1d74f1e56fd6a58836a9353c2f810e2cf7c5c",
+    "data/annotations/visual_questions_v2/revisions/user_confirmed_20261023/supervision.jsonl": "87d7af09e59e2f0f8e8efa54791f51a2036d6cd9c3c3a3ecdd10da88b7ee465e",
+    "artifacts/pipeline_full_v1/inventory_audit/audit.json": "3d1db4202da68fb5f891c568fb3a04f1662773b1bc4a249d6b7f913765b55aa8"
+  },
+  "inventory_sha256": "79005f0383594f7f7a288aa793a8c031d81f92063f27c40ae602fc7c4f3d2fca",
+  "queue_sha256": "59e294afd65d285a4460b1a6e98e17a00b7ca541193c85177352b877f30856a7",
+  "scan_roots": [
+    "data/mirrorqa_dedup_v1/images",
+    "data/annotations/pipeline_1k_sources_v*/images"
+  ],
+  "scope": "project original images and recorded external resources, not unrelated NAS projects",
+  "evidence_verified": false,
+  "additional_near_duplicate_guard": "artifacts/pipeline_full_v1/inventory_audit/audit.json",
+  "max_tokens": 8192,
+  "minimum_timeout_seconds": 120
+}
