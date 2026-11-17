@@ -1,0 +1,86 @@
+{
+  "id": "mq_3386569d650d02f68195",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which leg of the roller skater in the picture is straight?",
+    "semantic_answer": "right",
+    "owner_description": "画面中央身穿黑红相间紧身服、戴黑色头盔的轮滑速滑运动员，正面朝镜头低姿滑行，身后有其他戴头盔的选手",
+    "target_description": "伸直的那条腿",
+    "owner_box": [
+      0,
+      40,
+      1000,
+      985
+    ],
+    "target_box": [
+      5,
+      535,
+      455,
+      960
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "hips",
+    "anchor_points": [
+      [
+        424.10714285714283,
+        535.7142857142857
+      ],
+      [
+        535.7142857142857,
+        526.7857142857143
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "extended leg knee",
+        "xy": [
+          245,
+          705
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "extended leg skate",
+        "xy": [
+          95,
+          895
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "bent leg knee",
+        "xy": [
+          580,
+          600
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      401.7857142857143,
+      178.57142857142858,
+      535.7142857142857,
+      321.42857142857144
+    ],
+    "reason": "正面轮滑者画面左侧腿向外伸直，对应解剖右腿；另一条画面右侧腿屈膝。助手修正错误侧别与目标几何。"
+  },
+  "question": "Which leg of the roller skater in the picture is straight?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_3386569d650d02f68195/annotation.json",
+    "source_sha256": "f70022a3ec52ba9189ee157bd69d7acc80399248d20007e07eb01b169948f3e6",
+    "image_sha256": "3386569d650d02f68195cbbc2bb5f625ec62e65ea44f31ac674ba0f09188db98",
+    "reviewed_at": "2026-11-17T12:41:53.256354+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

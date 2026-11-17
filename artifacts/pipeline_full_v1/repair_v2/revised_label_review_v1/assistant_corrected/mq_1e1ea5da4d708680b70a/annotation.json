@@ -1,0 +1,86 @@
+{
+  "id": "mq_1e1ea5da4d708680b70a",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which hand of the person standing at the podium in the picture is holding the remote control?",
+    "semantic_answer": "right",
+    "owner_description": "站在讲台后的深色短发男子，穿深色上衣，面前有笔记本电脑，举起一只手拿着白色遥控器",
+    "target_description": "握着遥控器的那只手",
+    "owner_box": [
+      578.125,
+      333.3333333333333,
+      812.5,
+      645.8333333333334
+    ],
+    "target_box": [
+      585.9375,
+      343.75,
+      625.0,
+      427.0833333333333
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "far",
+    "anchor_kind": "shoulders",
+    "anchor_points": [
+      [
+        651.5625,
+        475.0
+      ],
+      [
+        753.125,
+        483.3333333333333
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "right hand holding remote",
+        "xy": [
+          604.6875,
+          385.4166666666667
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "right elbow",
+        "xy": [
+          621.875,
+          468.75
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "head",
+        "xy": [
+          706.25,
+          395.8333333333333
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      671.875,
+      343.75,
+      746.875,
+      447.9166666666667
+    ],
+    "reason": "The man at the podium faces the camera. His raised arm holding the white remote is on the viewer's left side of his torso, which anatomically corresponds to his right arm since he faces us. The arm attaches to his screen-left shoulder, confirming it is his right hand."
+  },
+  "question": "Which hand of the person standing at the podium in the picture is holding the remote control?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_1e1ea5da4d708680b70a/annotation.json",
+    "source_sha256": "5d4bdd4cae4f5e01f83bcaa3adc020b45720b95515677bcc02010d5fd1ba0bbe",
+    "image_sha256": "1e1ea5da4d708680b70acf7a3055c82e51b26c7a3c23ec6d6c91af3c3592c85d",
+    "reviewed_at": "2026-11-17T12:44:14.065782+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "unchanged_api_estimate"
+  }
+}

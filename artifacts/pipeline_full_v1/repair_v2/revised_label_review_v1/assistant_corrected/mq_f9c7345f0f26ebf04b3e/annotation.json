@@ -1,0 +1,66 @@
+{
+  "id": "mq_f9c7345f0f26ebf04b3e",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the man is shown in the picture?",
+    "semantic_answer": "left",
+    "owner_description": "穿黑色立领衬衫的男子，短黑发，低头看向画面左侧",
+    "target_description": "画面中可见的那只耳朵",
+    "owner_box": [
+      65.359477124183,
+      45.59270516717325,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      520,
+      240,
+      605,
+      375
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_left",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        400,
+        290
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible left ear",
+        "xy": [
+          565,
+          305
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      180,
+      30,
+      620,
+      550
+    ],
+    "reason": "可见耳位于面部画面右侧，为左耳；助手重新估计耳廓、头框与中心，避免框落在脸颊。"
+  },
+  "question": "Which ear of the man is shown in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_f9c7345f0f26ebf04b3e/annotation.json",
+    "source_sha256": "752cacb6c7b0f3ec9c8936aa6a8c3e7e1b2c743945f2ef53df17fc4155612841",
+    "image_sha256": "f9c7345f0f26ebf04b3e2968a1562436c934684c59622bbee409bdc87a5d2a4c",
+    "reviewed_at": "2026-11-17T12:28:39.632676+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "mq_bb82d8c57d4250585951",
+  "status": "provisional",
+  "reason": "assistant_geometry_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the man is shown in the picture?",
+    "semantic_answer": "right",
+    "owner_description": "画面中穿红黑色背心、长发凌乱的男子，面部朝向镜头并略微侧转",
+    "target_description": "画面中露出的那只耳朵",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      210,
+      250,
+      335,
+      385
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        540.0,
+        285.0
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          272.5,
+          317.5
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      180,
+      0,
+      900,
+      570
+    ],
+    "reason": "右耳侧别相容，旧耳框落脸颊，修正为头发外可见耳廓。"
+  },
+  "question": "Which ear of the man is shown in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_bb82d8c57d4250585951/annotation.json",
+    "source_sha256": "54716f31e0270113c700060d3087abcfabbd28b862f4fbf3b2163ce42de69f4c",
+    "image_sha256": "bb82d8c57d425058595199ed64f2e05a63d89bf5c28979563ae3e392c138c6ca",
+    "reviewed_at": "2026-11-17T12:42:54.795910+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

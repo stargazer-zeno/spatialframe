@@ -1,0 +1,67 @@
+{
+  "id": "mq_ebed229dd7a267fe0c11",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman in the picture is wearing an earring?",
+    "semantic_answer": "left",
+    "owner_description": "戴墨镜、盘发、穿酒红色丝绒上衣的女子，双手合十抱着购物袋，头转向画面左侧微笑",
+    "target_description": "佩戴圆环耳饰的耳朵",
+    "owner_box": [
+      162.60162601626016,
+      18.726591760299627,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      570,
+      170,
+      650,
+      300
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_left",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        514.9051490514905,
+        262.17228464419475
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          610.0,
+          235.0
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      346.88346883468836,
+      29.9625468164794,
+      677.5067750677507,
+      430.7116104868914
+    ],
+    "reason": "左耳侧别相容，旧框落耳环而非耳廓，纠正耳框。",
+    "status_extra": null
+  },
+  "question": "Which ear of the woman in the picture is wearing an earring?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_ebed229dd7a267fe0c11/annotation.json",
+    "source_sha256": "a1b20a7942d1096eda66bf46aba99900dde7364270feb456b9b123c6958787f0",
+    "image_sha256": "ebed229dd7a267fe0c11d088830f1483d5f3c8b82770a37f8857f0970c1ff4fc",
+    "reviewed_at": "2026-11-17T12:48:52.782416+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

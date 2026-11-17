@@ -1,0 +1,82 @@
+{
+  "id": "mq_c21cca9fae804bc2afb6",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman in the picture has an earring?",
+    "semantic_answer": "left",
+    "owner_description": "画面中留着黑色长卷发、涂红色口红、身穿白色上衣的年轻女子，头部向一侧倾斜摆姿势",
+    "target_description": "戴着圆形心形图案耳环的耳朵",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      590,
+      345,
+      720,
+      455
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        518.9873417721519,
+        283.7837837837838
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          652,
+          392
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "nose",
+        "xy": [
+          455.69620253164555,
+          256.7567567567568
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "mouth",
+        "xy": [
+          417.72151898734177,
+          324.3243243243243
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      291.1392405063291,
+      27.027027027027028,
+      759.493670886076,
+      540.5405405405405
+    ],
+    "reason": "人物面朝镜头略转，佩饰耳在画面右为解剖左耳；助手将目标几何限定到可见耳廓，不以耳环代替耳。"
+  },
+  "question": "Which ear of the woman in the picture has an earring?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_c21cca9fae804bc2afb6/annotation.json",
+    "source_sha256": "2cc8be1aa7bfb1686e70ecf480496e5fd1693ae9740bf72376be074662ec8052",
+    "image_sha256": "c21cca9fae804bc2afb6a00258b1fedfedf7786b87ee8f204826692c3366acd2",
+    "reviewed_at": "2026-11-17T12:21:42.790715+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

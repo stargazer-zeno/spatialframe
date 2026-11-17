@@ -1,0 +1,102 @@
+{
+  "id": "mq_f6c7373daa3711712b5f",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which foot of the surfer in the picture is in front of the surfboard?",
+    "semantic_answer": "left",
+    "owner_description": "身穿橙色上衣和黑色潜水裤的冲浪者，正站在冲浪板上冲浪，面朝镜头",
+    "target_description": "冲浪者站在冲浪板前端（靠近板头）的那只脚",
+    "owner_box": [
+      200.0,
+      182.66978922716626,
+      390.625,
+      737.7049180327868
+    ],
+    "target_box": [
+      315,
+      675,
+      375,
+      740
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "hips",
+    "anchor_points": [
+      [
+        301.5625,
+        463.7002341920375
+      ],
+      [
+        346.875,
+        463.7002341920375
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "front foot",
+        "xy": [
+          345,
+          715
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "back foot",
+        "xy": [
+          270,
+          665
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "head",
+        "xy": [
+          317.1875,
+          229.50819672131146
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "right shoulder",
+        "xy": [
+          262.5,
+          299.76580796252927
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "left shoulder",
+        "xy": [
+          367.1875,
+          285.7142857142857
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      293.75,
+      187.3536299765808,
+      346.875,
+      269.3208430913349
+    ],
+    "reason": "板头尖端位于画面右侧，靠近板头的脚在画面右侧，可追踪至人物左腿，故前脚为左脚。"
+  },
+  "question": "Which foot of the surfer in the picture is in front of the surfboard?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_f6c7373daa3711712b5f/annotation.json",
+    "source_sha256": "d676ca305eb0e5103014a568dc769f5e45a75252d812340d12c85b6d975c3707",
+    "image_sha256": "f6c7373daa3711712b5f552a77b2c77bba6d7f841b3c2c2d27d49d6e3bde9023",
+    "reviewed_at": "2026-11-17T12:19:28.076766+00:00",
+    "geometry_origin": "assistant_visual_estimate",
+    "evidence_verified": false,
+    "human_review": false
+  }
+}

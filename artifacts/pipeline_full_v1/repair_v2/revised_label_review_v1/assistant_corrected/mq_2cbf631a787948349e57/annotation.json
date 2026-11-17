@@ -1,0 +1,101 @@
+{
+  "id": "mq_2cbf631a787948349e57",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which hind leg is the horse raising in the picture?",
+    "semantic_answer": "left_hind",
+    "owner_description": "A brown-and-white dappled roan horse standing in snow, facing the right side of the frame, with a dark tail and snowy field background",
+    "target_description": "the raised hind leg of the horse",
+    "owner_box": [
+      104.0,
+      87.5,
+      856.0,
+      887.5
+    ],
+    "target_box": [
+      410.0,
+      575.0,
+      536.0,
+      795.0
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "hind",
+    "head_direction": "screen_right",
+    "near_far": "far",
+    "anchor_kind": "not_applicable",
+    "anchor_points": [],
+    "visible_points": [
+      {
+        "name": "raised hind hoof",
+        "xy": [
+          500.0,
+          770.0
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "raised hind hock",
+        "xy": [
+          444.0,
+          637.5
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "grounded hind hoof",
+        "xy": [
+          392.0,
+          830.0
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "near front hoof",
+        "xy": [
+          670.0,
+          862.5
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "eye",
+        "xy": [
+          776.0,
+          220.0
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "tail base",
+        "xy": [
+          300.0,
+          325.0
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      710.0,
+      87.5,
+      856.0,
+      337.5
+    ],
+    "reason": "抬起的左后腿为远侧腿，近侧右后腿承重；答案相容但近远侧及解释错误，修正为far。"
+  },
+  "question": "Which hind leg is the horse raising in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T050049Z_pengxingchen-91_full_coordinate_verification_v1/items/mq_2cbf631a787948349e57/annotation.json",
+    "source_sha256": "7831274f856ed6082740bd083ddef531f675034aff22c816297e087f07f61265",
+    "image_sha256": "2cbf631a787948349e5749b4d12c6a3ca1a6c5793d7c8291d2aace1ca6bab598",
+    "reviewed_at": "2026-11-17T12:59:07.569188+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "unchanged_api_estimate"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "mq_a64762e433a8929fcba1",
+  "status": "provisional",
+  "reason": "assistant_visual_geometry_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman in the picture has an earring?",
+    "semantic_answer": "left",
+    "owner_description": "穿红色连衣裙、黑色短发坐在台阶上的女子",
+    "target_description": "戴着垂坠珍珠耳环的耳朵",
+    "owner_box": [
+      53.333333333333336,
+      41.928721174004195,
+      853.3333333333334,
+      1000.0
+    ],
+    "target_box": [
+      595,
+      195,
+      680,
+      280
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_left",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        520.0,
+        209.64360587002096
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible left ear",
+        "xy": [
+          640,
+          235
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      360.0,
+      62.893081761006286,
+      706.6666666666666,
+      356.39412997903565
+    ],
+    "reason": "助手实际查看原图后保留左耳侧别，重新估计可见耳廓框，不将耳坠作为耳目标。"
+  },
+  "question": "Which ear of the woman in the picture has an earring?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_a64762e433a8929fcba1/annotation.json",
+    "source_sha256": "12263d39cd9c23a4a10ae082989e87636db87ecf0c4772a0aaf68ac3089ea093",
+    "image_sha256": "a64762e433a8929fcba186793bf900c1164762d0cc4657348e76cadb3979a82e",
+    "reviewed_at": "2026-11-17T12:35:38.556248+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

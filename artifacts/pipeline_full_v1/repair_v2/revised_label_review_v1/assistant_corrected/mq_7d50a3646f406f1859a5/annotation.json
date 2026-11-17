@@ -1,0 +1,66 @@
+{
+  "id": "mq_7d50a3646f406f1859a5",
+  "status": "provisional",
+  "reason": "assistant_geometry_correction",
+  "label": {
+    "status": "ok",
+    "question": "In the picture, which eye of the woman is closed?",
+    "semantic_answer": "right",
+    "owner_description": "戴着白色婚纱头纱的年轻女子，面向镜头眨眼并做飞吻动作",
+    "target_description": "女子闭着的那只眼睛",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      340,
+      175,
+      465,
+      235
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        570.2479338842975,
+        291.6666666666667
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "closed eye",
+        "xy": [
+          402.5,
+          205.0
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      363.6363636363636,
+      83.33333333333333,
+      818.1818181818181,
+      472.22222222222223
+    ],
+    "reason": "右眼闭合相容，旧框偏下落眼下皮肤，修正闭眼框。"
+  },
+  "question": "In the picture, which eye of the woman is closed?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_7d50a3646f406f1859a5/annotation.json",
+    "source_sha256": "5f14134fdbfa49124b49fe568cf54ef67bb0e9505607565acadbe98c4dfb9371",
+    "image_sha256": "7d50a3646f406f1859a5e449f6f7199ce5d7f0e3564dc145b27caa59afb8b592",
+    "reviewed_at": "2026-11-17T12:49:54.437186+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

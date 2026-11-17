@@ -1,0 +1,78 @@
+{
+  "id": "ext_d5898cf15e931d50cc36",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "图中背对镜头、穿红色13号球衣正在抛球准备发球的排球运动员，戴白色护腕的那只手腕是她的左手腕还是右手腕？",
+    "semantic_answer": "left",
+    "owner_description": "背对镜头、穿红色13号球衣、金色马尾辫的排球运动员，正抛球准备发球",
+    "target_description": "戴白色护腕、向上抛球的那只手腕",
+    "owner_box": [
+      187.5,
+      160.3905160390516,
+      864.5833333333334,
+      1000.0
+    ],
+    "target_box": [
+      625.0,
+      324.26778242677824,
+      723.9583333333334,
+      400.97629009762903
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "front",
+    "head_direction": "away",
+    "near_far": "near",
+    "anchor_kind": "shoulders",
+    "anchor_points": [
+      [
+        312.5,
+        585.7740585774059
+      ],
+      [
+        562.5,
+        592.7475592747559
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "戴护腕的手腕",
+        "xy": [
+          671.875,
+          359.1352859135286
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "抛球手的手掌",
+        "xy": [
+          718.75,
+          278.9400278940028
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      250.0,
+      334.72803347280336,
+      489.5833333333333,
+      529.9860529986053
+    ],
+    "reason": "近侧右臂从绿白袖口向上伸出且无白护腕；白护腕属于身体另一侧伸向球下方的左臂。"
+  },
+  "question": "图中背对镜头、穿红色13号球衣正在抛球准备发球的排球运动员，戴白色护腕的那只手腕是她的左手腕还是右手腕？",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/ext_d5898cf15e931d50cc36/annotation.json",
+    "source_sha256": "797cf8818290ab4f289ff8634dc69f18b982f928cbc19a48d437f782ef7dac75",
+    "image_sha256": "d7746c7e5ab0b653c664e5db6ed3f355677f706374cfd3000ec08c3bf0a05983",
+    "reviewed_at": "2026-11-17T12:24:01.972157+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "unchanged_api_estimate"
+  }
+}

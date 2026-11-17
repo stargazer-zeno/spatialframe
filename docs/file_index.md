@@ -1266,3 +1266,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_full_v1/repair_v2/revised_label_review_v1/correction_compilation_audit_v3.json`：生成当前有效审核审计，按绑定的后续修订覆盖旧处置，验证52个原图/标签身份、10份修订及14题编译；含1项配对不合格，非全量验收。
 
 - `artifacts/pipeline_full_v1/repair_v2/verification_20261117T1215Z/`：生成审核检查点完整测试日志及哈希，445项通过；非最终数据验收。
+
+- `artifacts/pipeline_full_v1/repair_v2/revised_label_review_v1/correction_compilation_audit_v4.json`：生成249图审核身份与修订编译审计，绑定原图/父标签/修订/队列，验证原题不变；不覆盖v3，不代表最终接受。
+
+- `artifacts/pipeline_full_v1/repair_v2/verification_20261117T1302Z/`：生成249图核查检查点完整unittest日志与结果哈希，445项通过；非全量最终验收。

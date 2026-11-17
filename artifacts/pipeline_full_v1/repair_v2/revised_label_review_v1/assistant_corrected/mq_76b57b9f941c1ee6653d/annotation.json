@@ -1,0 +1,66 @@
+{
+  "id": "mq_76b57b9f941c1ee6653d",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "On which ear of the man is shown in the picture?",
+    "semantic_answer": "right",
+    "owner_description": "一名留着及肩长发、蓄胡须、穿深色西装和浅蓝色衬衫的男子，头部略微转向一侧",
+    "target_description": "画面中朝向镜头一侧所显示的耳朵",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      125,
+      310,
+      315,
+      535
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_right",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        475,
+        415
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          220,
+          420
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      0,
+      0,
+      950,
+      830
+    ],
+    "reason": "男子实际朝画面右侧，右耳清楚可见；原左耳且遮挡判断错误，修正为可见右耳及几何。"
+  },
+  "question": "On which ear of the man is shown in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T050049Z_pengxingchen-91_full_coordinate_verification_v1/items/mq_76b57b9f941c1ee6653d/annotation.json",
+    "source_sha256": "ffcdb2e52c2f026f0dd08ea0836193e5f3684ac242a304e67a7b7a181794a26c",
+    "image_sha256": "76b57b9f941c1ee6653d09c18e6bcbd733b5fe7db465c71c1a3db937776ae358",
+    "reviewed_at": "2026-11-17T12:57:59.117643+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "id": "mq_59da380b5ef45349b111",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman is shown in the picture?",
+    "semantic_answer": "right",
+    "owner_description": "短发（精灵短发）的年轻女性，身穿深色上衣，头部微微偏转面向镜头",
+    "target_description": "画面中露出的那只耳朵",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      160,
+      445,
+      345,
+      560
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        542.4528301886793,
+        393.7947494033413
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          252.5,
+          502.5
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      165.0943396226415,
+      143.1980906921241,
+      943.3962264150944,
+      656.3245823389021
+    ],
+    "reason": "右耳侧别相容，修正偏内且漏下部的耳框。"
+  },
+  "question": "Which ear of the woman is shown in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_59da380b5ef45349b111/annotation.json",
+    "source_sha256": "f04dff374d10679795ec33936206805f3c6e1af41d3369724376cc6a6eb22370",
+    "image_sha256": "59da380b5ef45349b1112d4477707e55ace6e00acaff339b2ab5b2c181cd278a",
+    "reviewed_at": "2026-11-17T12:48:52.782416+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "mq_51460160d69c3c81d4da",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which eye of the man in the picture is closed?",
+    "semantic_answer": "right",
+    "owner_description": "卷发留八字胡的男子，穿条纹衬衫和针织马甲，一只手从画面右侧伸入捻他的胡须，他正眨眼（眯起一只眼）",
+    "target_description": "闭着的那只眼睛",
+    "owner_box": [
+      61.919504643962846,
+      27.3224043715847,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      440,
+      245,
+      570,
+      295
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        532.5077399380805,
+        300.5464480874317
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "closed right eye",
+        "xy": [
+          505,
+          273
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "open left eye",
+        "xy": [
+          642,
+          267
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      325.07739938080493,
+      68.30601092896175,
+      758.5139318885449,
+      560.1092896174863
+    ],
+    "reason": "男子面向镜头，画面左侧眼睑闭合而画面右侧眼睛睁开，故闭合的是解剖右眼；原侧别和眼框错误。"
+  },
+  "question": "Which eye of the man in the picture is closed?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_51460160d69c3c81d4da/annotation.json",
+    "source_sha256": "27eafaf2e39554fcc05825bc1932b6f7eaf9519690efaedd4d745ca2076cfc06",
+    "image_sha256": "51460160d69c3c81d4da6d90cae8cc2d116b18d2b26549eaa535b49eea713327",
+    "reviewed_at": "2026-11-17T12:28:39.632676+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

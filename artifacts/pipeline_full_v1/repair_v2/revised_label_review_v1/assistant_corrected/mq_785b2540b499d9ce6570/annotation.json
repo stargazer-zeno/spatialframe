@@ -1,0 +1,66 @@
+{
+  "id": "mq_785b2540b499d9ce6570",
+  "status": "provisional",
+  "reason": "assistant_geometry_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which eye of the woman in the picture is closed?",
+    "semantic_answer": "right",
+    "owner_description": "自拍中微笑眨眼的年轻金发女子，穿紫色花纹上衣和灰色开衫",
+    "target_description": "闭着的那只眼睛",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      450,
+      310,
+      550,
+      395
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        566.0377358490566,
+        325.4437869822485
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "closed eye",
+        "xy": [
+          500.0,
+          352.5
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      400.9433962264151,
+      59.171597633136095,
+      742.9245283018868,
+      562.1301775147929
+    ],
+    "reason": "女子右眼闭合，旧框偏上落眉部，修正到实际闭眼。"
+  },
+  "question": "Which eye of the woman in the picture is closed?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_785b2540b499d9ce6570/annotation.json",
+    "source_sha256": "73e33d496fcd80a791c14503265d4fdf3bde8308bc9f99c83c841a70594bcd9b",
+    "image_sha256": "785b2540b499d9ce657018c1aeb5cdbf5e8f2945365764fac5c171cb9f22de9f",
+    "reviewed_at": "2026-11-17T12:46:50.649743+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

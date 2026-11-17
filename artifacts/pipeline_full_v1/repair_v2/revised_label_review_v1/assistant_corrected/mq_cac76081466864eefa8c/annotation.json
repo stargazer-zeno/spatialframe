@@ -1,0 +1,90 @@
+{
+  "id": "mq_cac76081466864eefa8c",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which eye of the woman in the picture is open?",
+    "semantic_answer": "right",
+    "owner_description": "黑白照片中长发女子，身体侧转，抬起一只手做手枪手势，面向镜头眨眼",
+    "target_description": "睁开的那只眼睛",
+    "owner_box": [
+      57.47126436781609,
+      101.80995475113122,
+      948.2758620689655,
+      1000.0
+    ],
+    "target_box": [
+      500,
+      280,
+      565,
+      320
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        637.9310344827586,
+        339.3665158371041
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "open right eye",
+        "xy": [
+          533,
+          300
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "closed left eye",
+        "xy": [
+          625,
+          312
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "nose tip",
+        "xy": [
+          609.1954022988506,
+          373.3031674208145
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "mouth",
+        "xy": [
+          612.0689655172414,
+          414.02714932126696
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      517.2413793103449,
+      203.61990950226243,
+      770.1149425287356,
+      452.4886877828054
+    ],
+    "reason": "女子面朝镜头略转向画面左，画面左侧眼睛可见瞳孔而右侧眼睛闭合，睁开的是解剖右眼。"
+  },
+  "question": "Which eye of the woman in the picture is open?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_cac76081466864eefa8c/annotation.json",
+    "source_sha256": "6b7f7fba56febdec0aefa1fcbb7cbf886cb7076c95e466ff3aba7cddf312e922",
+    "image_sha256": "cac76081466864eefa8c876e3309e425aa3320497b3b692fe29e2fa29009c85e",
+    "reviewed_at": "2026-11-17T12:19:28.076766+00:00",
+    "geometry_origin": "assistant_visual_estimate",
+    "evidence_verified": false,
+    "human_review": false
+  }
+}

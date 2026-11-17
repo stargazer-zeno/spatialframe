@@ -1,0 +1,66 @@
+{
+  "id": "mq_503524f5d49802d386ff",
+  "status": "provisional",
+  "reason": "assistant_geometry_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman in the picture is wearing an earring?",
+    "semantic_answer": "right",
+    "owner_description": "一位黑人女性，梳着盘发，身穿饰有金色亮片刺绣的红色上衣，佩戴项链，头部略微转向一侧面对镜头",
+    "target_description": "佩戴耳环的耳朵",
+    "owner_box": [
+      77.72020725388602,
+      29.673590504451038,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      345,
+      325,
+      425,
+      490
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        531.0880829015545,
+        370.919881305638
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          385.0,
+          407.5
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      310.88082901554407,
+      74.1839762611276,
+      764.2487046632124,
+      682.4925816023739
+    ],
+    "reason": "右耳侧别相容，旧框主要覆盖耳饰，修正为可见耳廓。"
+  },
+  "question": "Which ear of the woman in the picture is wearing an earring?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_503524f5d49802d386ff/annotation.json",
+    "source_sha256": "03a4041f1d6aec07aeff283b30fbdd9c06ee05bfc638486fcfc938b598ca56ef",
+    "image_sha256": "503524f5d49802d386ff27fef88cb41c7656a32a96b1ac3b974972ce9443b4fa",
+    "reviewed_at": "2026-11-17T12:46:50.649743+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

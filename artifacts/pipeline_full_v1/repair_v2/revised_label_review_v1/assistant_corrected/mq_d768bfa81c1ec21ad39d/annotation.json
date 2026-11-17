@@ -1,0 +1,74 @@
+{
+  "id": "mq_d768bfa81c1ec21ad39d",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which eye of the woman in the picture is closed?",
+    "semantic_answer": "left",
+    "owner_description": "身穿粉红色条纹连衣裙的女子，双臂高举抓着两侧垂下的花藤，站在霓虹灯标语前，面向镜头大笑并眨眼",
+    "target_description": "闭着的那只眼睛",
+    "owner_box": [
+      174.9271137026239,
+      458.01526717557255,
+      874.6355685131196,
+      1000.0
+    ],
+    "target_box": [
+      580,
+      540,
+      650,
+      575
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        591.8367346938776,
+        562.9770992366413
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "closed left eye",
+        "xy": [
+          615,
+          555
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "open right eye",
+        "xy": [
+          530,
+          550
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      489.7959183673469,
+      477.09923664122135,
+      699.7084548104956,
+      648.8549618320611
+    ],
+    "reason": "女子面对镜头，画面右侧眼睛闭合而左侧睁开，闭眼为解剖左眼；助手纠正原侧别和目标几何。"
+  },
+  "question": "Which eye of the woman in the picture is closed?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_d768bfa81c1ec21ad39d/annotation.json",
+    "source_sha256": "b4de920f1769e83e64532b992054455f25853a4f21347423f7ecd25fe6544291",
+    "image_sha256": "d768bfa81c1ec21ad39dc07558376e62209d7adeca788e6c1c83bb3bec8ea3ac",
+    "reviewed_at": "2026-11-17T12:31:06.793750+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

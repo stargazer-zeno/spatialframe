@@ -1,0 +1,61 @@
+{
+  "id": "mq_518c87beb9b35f2d51c2",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which leg of the elephant in the picture is the furthest back of its body?",
+    "semantic_answer": "right_hind",
+    "owner_description": "Adult elephant walking across grassland in profile, trunk raised, facing screen right under blue sky",
+    "target_description": "the leg positioned furthest toward the rear of the elephant's body",
+    "owner_box": [
+      53.333333333333336,
+      244.44444444444446,
+      893.3333333333334,
+      871.1111111111111
+    ],
+    "target_box": [
+      40,
+      620,
+      140,
+      930
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "hind",
+    "head_direction": "screen_right",
+    "near_far": "near",
+    "anchor_kind": "not_applicable",
+    "anchor_points": [],
+    "visible_points": [
+      {
+        "name": "rearmost hind foot",
+        "xy": [
+          85,
+          890
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      566.6666666666666,
+      311.1111111111111,
+      833.3333333333334,
+      577.7777777777778
+    ],
+    "reason": "象面朝画面右方，最靠后腿为画面最左侧、从可见近侧后臀连续下接的右后腿；修正原先框住另一后腿的几何。"
+  },
+  "question": "Which leg of the elephant in the picture is the furthest back of its body?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T050049Z_pengxingchen-91_full_coordinate_verification_v1/items/mq_518c87beb9b35f2d51c2/annotation.json",
+    "source_sha256": "599650ac48b10c7575f1679f30baef261271f1e980592ba10dbeaf701979a38a",
+    "image_sha256": "518c87beb9b35f2d51c28ad378ee08ab75cf2d904ae66bee4ed5f90323fee619",
+    "reviewed_at": "2026-11-17T12:44:14.065782+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

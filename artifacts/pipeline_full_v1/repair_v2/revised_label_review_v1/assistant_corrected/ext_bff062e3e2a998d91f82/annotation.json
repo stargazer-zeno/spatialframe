@@ -1,0 +1,94 @@
+{
+  "id": "ext_bff062e3e2a998d91f82",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "背对镜头的女子用哪只手拿着话筒？",
+    "semantic_answer": "left",
+    "owner_description": "画面右侧背对镜头的女子，扎着发髻，穿灰色T恤和深色裤子，正面向身披德国国旗的男运动员",
+    "target_description": "拿着话筒的那只手",
+    "owner_box": [
+      588.5416666666666,
+      143.75,
+      947.9166666666666,
+      1000.0
+    ],
+    "target_box": [
+      598.9583333333334,
+      775.0,
+      692.7083333333334,
+      931.25
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "away",
+    "near_far": "near",
+    "anchor_kind": "shoulders",
+    "anchor_points": [
+      [
+        682.2916666666666,
+        418.75
+      ],
+      [
+        833.3333333333334,
+        412.5
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "左手",
+        "xy": [
+          637.5,
+          840.0
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "话筒",
+        "xy": [
+          598.9583333333334,
+          793.75
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "左肩",
+        "xy": [
+          682.2916666666666,
+          418.75
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "右肩",
+        "xy": [
+          833.3333333333334,
+          412.5
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      682.2916666666666,
+      143.75,
+      822.9166666666666,
+      387.5
+    ],
+    "reason": "背对镜头女子画面左侧持话筒手为解剖左手，原右手及肩名颠倒，纠正侧别。"
+  },
+  "question": "背对镜头的女子用哪只手拿着话筒？",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/ext_bff062e3e2a998d91f82/annotation.json",
+    "source_sha256": "b74ea3a3b84aa74b1b5198f2cb71e5e709ac3016da416808f8fb6226fd56f7ae",
+    "image_sha256": "512f15e9ca805b3c19765655b7a32896f239b599e727e395175291af70e00d14",
+    "reviewed_at": "2026-11-17T12:52:49.647338+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "unchanged_api_estimate"
+  }
+}

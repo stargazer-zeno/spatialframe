@@ -1,0 +1,66 @@
+{
+  "id": "mq_3ea8a3167e92e3aa8160",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman is shown in the picture?",
+    "semantic_answer": "left",
+    "owner_description": "一位短发年轻女性，穿绿色上衣和牛仔背心，面向镜头微笑",
+    "target_description": "画面中露出的戴耳钉的耳朵",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      600,
+      310,
+      680,
+      435
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        390,
+        362.5
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible left ear",
+        "xy": [
+          640,
+          375
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      80,
+      115,
+      700,
+      610
+    ],
+    "reason": "面朝镜头略转，画面右侧可见左耳；助手修订框覆盖耳廓而非仅耳垂耳饰，并据头框更新参考中心。"
+  },
+  "question": "Which ear of the woman is shown in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_3ea8a3167e92e3aa8160/annotation.json",
+    "source_sha256": "365d7201a7b7c32da6b87dd3325bc9f83dd34c7fcf7ae5f88922b15927bcfb2b",
+    "image_sha256": "3ea8a3167e92e3aa81606a562e8376fd4203c85f0469aaaeeb094c2477051cdf",
+    "reviewed_at": "2026-11-17T12:27:08.477982+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

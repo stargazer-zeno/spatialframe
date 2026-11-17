@@ -1,0 +1,85 @@
+{
+  "id": "mq_dc02ae8d8c1bba134134",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which hoof is the antelope raising in the picture?",
+    "semantic_answer": "right_front",
+    "owner_description": "A male blackbuck antelope with long spiral horns, dark brown and white coat, walking on grass facing screen right",
+    "target_description": "the hoof the antelope is raising off the ground",
+    "owner_box": [
+      255.859375,
+      140.9691629955947,
+      726.5625,
+      822.3201174743025
+    ],
+    "target_box": [
+      451.171875,
+      646.1086637298091,
+      546.875,
+      819.3832599118942
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "front",
+    "head_direction": "screen_right",
+    "near_far": "far",
+    "anchor_kind": "not_applicable",
+    "anchor_points": [],
+    "visible_points": [
+      {
+        "name": "raised front hoof",
+        "xy": [
+          475.5859375,
+          800.2936857562408
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "bent front knee of raised leg",
+        "xy": [
+          527.34375,
+          690.1615271659324
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "nose",
+        "xy": [
+          715.8203125,
+          425.8443465491924
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "grounded hind hoof",
+        "xy": [
+          343.75,
+          804.6989720998531
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      582.03125,
+      287.8120411160059,
+      726.5625,
+      455.2129221732746
+    ],
+    "reason": "羚羊头朝画面右，近侧左前腿向下支撑，抬起弯曲白色前腿位于其远侧，为解剖右前腿；此前near及可见侧解释错误。"
+  },
+  "question": "Which hoof is the antelope raising in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T050049Z_pengxingchen-91_full_coordinate_verification_v1/items/mq_dc02ae8d8c1bba134134/annotation.json",
+    "source_sha256": "5d21bc9c1329e3799fef7e038f2b09a6fc6ec2d8218bdcaa98e57e1094677d77",
+    "image_sha256": "dc02ae8d8c1bba134134a074405371c00eb72f57617b03c0639410e714fd6254",
+    "reviewed_at": "2026-11-17T12:25:32.574720+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "unchanged_api_estimate"
+  }
+}

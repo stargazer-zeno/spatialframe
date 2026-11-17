@@ -1,0 +1,66 @@
+{
+  "id": "mq_3c06aed9a8b9c73937fa",
+  "status": "provisional",
+  "reason": "assistant_geometry_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman is shown in the picture?",
+    "semantic_answer": "right",
+    "owner_description": "身穿红色上衣的年轻女子，长黑发，额头有红点，闭眼侧头",
+    "target_description": "画面中可见的佩戴耳环的耳朵",
+    "owner_box": [
+      0.0,
+      18.69158878504673,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      210,
+      210,
+      315,
+      325
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_right",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        489.4179894179894,
+        242.99065420560748
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          260,
+          265
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      224.86772486772486,
+      37.38317757009346,
+      767.1957671957672,
+      429.9065420560748
+    ],
+    "reason": "右耳侧别相容，旧框覆盖耳饰且漏上耳廓，修正耳框。"
+  },
+  "question": "Which ear of the woman is shown in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T050049Z_pengxingchen-91_full_coordinate_verification_v1/items/mq_3c06aed9a8b9c73937fa/annotation.json",
+    "source_sha256": "66e26b2e20a2a706e9f207e5dfa14f509c01584e6e4af3fefb2419bff81341f9",
+    "image_sha256": "3c06aed9a8b9c73937faaae768674faece3479f1862dcc638d65944593d269ea",
+    "reviewed_at": "2026-11-17T12:54:36.566896+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

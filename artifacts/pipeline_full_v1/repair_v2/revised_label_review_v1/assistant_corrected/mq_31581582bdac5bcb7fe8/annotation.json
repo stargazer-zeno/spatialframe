@@ -1,0 +1,66 @@
+{
+  "id": "mq_31581582bdac5bcb7fe8",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which eye of the woman in the picture is open?",
+    "semantic_answer": "right",
+    "owner_description": "身穿白色衬衫、长黑发的年轻女子，面向镜头微笑并眨单眼",
+    "target_description": "睁开的那只眼睛",
+    "owner_box": [
+      142.3728813559322,
+      72.28915662650603,
+      908.4745762711865,
+      1000.0
+    ],
+    "target_box": [
+      435,
+      220,
+      500,
+      280
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        508.47457627118644,
+        281.12449799196787
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "open eye",
+        "xy": [
+          470,
+          250
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      383.0508474576271,
+      112.44979919678715,
+      650.8474576271186,
+      449.7991967871486
+    ],
+    "reason": "女子画面左侧眼睁开、右侧闭合，原左眼答案与框错误，纠正为右眼及对应框。"
+  },
+  "question": "Which eye of the woman in the picture is open?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T050049Z_pengxingchen-91_full_coordinate_verification_v1/items/mq_31581582bdac5bcb7fe8/annotation.json",
+    "source_sha256": "1468f4766d20d4284be87cc4d20cd8339ffc19c6b378c79bb19e079d76bac092",
+    "image_sha256": "31581582bdac5bcb7fe8632e10c6c2d549d738b713ea25436b759864c861c7ee",
+    "reviewed_at": "2026-11-17T12:51:48.750665+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

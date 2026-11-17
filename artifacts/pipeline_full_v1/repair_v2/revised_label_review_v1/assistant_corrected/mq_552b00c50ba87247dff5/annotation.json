@@ -1,0 +1,66 @@
+{
+  "id": "mq_552b00c50ba87247dff5",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman in the picture is wearing an earring?",
+    "semantic_answer": "right",
+    "owner_description": "戴草帽的红发女子，侧脸朝向画面右侧",
+    "target_description": "佩戴红色吊坠耳环的耳朵",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      360,
+      240,
+      490,
+      550
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_right",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        651.7094017094017,
+        404.98442367601245
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          425.0,
+          395.0
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      320.5128205128205,
+      0.0,
+      1000.0,
+      934.5794392523364
+    ],
+    "reason": "侧脸朝画面右方，露出解剖右耳；原左耳标注错误且框落耳饰，纠正答案与耳框。"
+  },
+  "question": "Which ear of the woman in the picture is wearing an earring?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_552b00c50ba87247dff5/annotation.json",
+    "source_sha256": "4ea55546576d4c556909e2ad437108f0bcb766c5893fb7e14a8be54458e0b518",
+    "image_sha256": "552b00c50ba87247dff52276d81a3391ff833a0ec40b227d1dfdc7752d66f5bf",
+    "reviewed_at": "2026-11-17T12:48:52.782416+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

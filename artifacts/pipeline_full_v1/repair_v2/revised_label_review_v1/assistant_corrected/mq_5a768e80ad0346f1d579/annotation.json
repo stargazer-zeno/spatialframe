@@ -1,0 +1,66 @@
+{
+  "id": "mq_5a768e80ad0346f1d579",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the man is shown in the picture?",
+    "semantic_answer": "left",
+    "owner_description": "短发年轻男子的面部特写，头部略微转向画面左侧，佩戴耳钉",
+    "target_description": "画面中可见的那只耳朵",
+    "owner_box": [
+      24.63054187192118,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      785,
+      335,
+      975,
+      650
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_left",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        504.9261083743842,
+        496.27791563275434
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          880.0,
+          492.5
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      36.94581280788177,
+      0.0,
+      985.2216748768473,
+      1000.0
+    ],
+    "reason": "左耳侧别相容，修正漏上外耳廓的框。"
+  },
+  "question": "Which ear of the man is shown in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_5a768e80ad0346f1d579/annotation.json",
+    "source_sha256": "259b9d0bd80081ade4010d336ff0ed0eefea43b48cf6e5a9ac11268776b0dd02",
+    "image_sha256": "5a768e80ad0346f1d579953471186a3c080ab87f8f68e8ca2c2ff8e160e85b50",
+    "reviewed_at": "2026-11-17T12:48:52.782416+00:00",
+    "human_review": false,
+    "evidence_verified": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "id": "mq_8229b253122d6ab7d096",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman in the picture is wearing an earring?",
+    "semantic_answer": "left",
+    "owner_description": "侧面朝向画面左侧的女性，佩戴华丽的金色绿珠新娘头饰、鼻环和项圈，发髻上插有黄色和红色花朵",
+    "target_description": "佩戴大型绿金色耳坠的耳朵",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      475,
+      395,
+      650,
+      575
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_left",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        383.81742738589213,
+        349.2647058823529
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          565,
+          485
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      20.74688796680498,
+      36.76470588235294,
+      746.8879668049792,
+      680.1470588235294
+    ],
+    "reason": "助手查看原图后保留耳侧别，重新估计耳廓框，避免框到脸颊或耳坠；几何为助手估计。",
+    "owner_box_note": null
+  },
+  "question": "Which ear of the woman in the picture is wearing an earring?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_8229b253122d6ab7d096/annotation.json",
+    "source_sha256": "2021054cff47562a81265c54b52aec913c61e9eecbe07d76b4d4adf00798e43a",
+    "image_sha256": "8229b253122d6ab7d096f14d10c629fab94614c6898b3dfd94118662cbca34a7",
+    "reviewed_at": "2026-11-17T12:34:32.988836+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}
