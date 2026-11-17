@@ -18,8 +18,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 |路径|用途、使用与输入输出|状态|
 |---|---|---|
-|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计1155张真实原图（batch01—124，148/198固定样本；重复检查单列；含389项队列预检及剩余固定抽样清单）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15及201公共题有限重核计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
-|artifacts/runs/*_assistant_review_retry_v1/、*_assistant_review_retry_v2/|复用verify_full_coordinate_labels.py，冻结原题公共队列/源码→后续独立API标签；v1已启动四并发独立盲核、v2准备完成未执行，NAS保存|generated/NAS|
+|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计1281张真实原图（batch01—148，160/198固定样本；重复检查单列；含389项既有队列及627项新增队列预检、剩余固定抽样清单）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15、201及627公共题有限重核计划、33既有生成题独立来源及修订计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
+|artifacts/runs/*_assistant_review_retry_v1/、*_assistant_review_retry_v2/|复用verify_full_coordinate_labels.py，冻结原题公共队列/源码→后续独立API标签；v1已完成15项、v2已启动201项四并发独立盲核，NAS保存|generated/NAS|
 
 
 ## 后续修复覆盖层汇总
