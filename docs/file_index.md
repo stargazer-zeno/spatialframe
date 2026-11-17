@@ -5,6 +5,16 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 全量标注汇总修复与原因诊断
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/reconcile_full_tools.py|--run RUN --out NEW_DIR；读取冻结原始缓存，校验实际视图/审核哈希，生成166缺失人物汇总覆盖层及全量失败原因；不调用模型、不发布标签|active|
+|tests/test_full_reconciliation.py|unittest；成功清除旧哨兵、拒绝不升级、审核失败不通过|active|
+|docs/pipeline_full_reconciliation_v1_report.md|真实计数、修复边界和下一阶段执行顺序|active|
+|artifacts/pipeline_full_v1/reconciliation_v1/|上述脚本生成的紧凑汇总、逐图诊断、技术补偿候选和测试日志；完整图片/raw仍在原NAS run；覆盖层待最终发布显式合入|generated|
+
+
 ## 千图只读数据交付审计
 
 |路径|用途、使用与输入输出|状态|
