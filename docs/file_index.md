@@ -18,7 +18,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 |路径|用途、使用与输入输出|状态|
 |---|---|---|
-|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计953张真实原图（batch01—80，124/198固定样本；重复检查单列；含389项队列预检及剩余固定抽样清单）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15及201公共题有限重核计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
+|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计953张真实原图（batch01—81，128/198固定样本；重复检查单列；含389项队列预检及剩余固定抽样清单）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15及201公共题有限重核计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
 |artifacts/runs/*_assistant_review_retry_v1/、*_assistant_review_retry_v2/|复用verify_full_coordinate_labels.py，冻结原题公共队列/源码→后续独立API标签；当前准备完成未执行，NAS保存|generated/NAS|
 
 
@@ -349,7 +349,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 | [docs/archive/implementation_plan_through_20261003.md](../docs/archive/implementation_plan_through_20261003.md) | 原研究路线及调整记录 | 历史对照；现行计划在docs根目录 | 归档 |
 | [docs/archive/implementation_plan_through_20261019.md](../docs/archive/implementation_plan_through_20261019.md) | 89d4b69时点的实施计划与独立裁剪建议；仅迁移相对链接 | 历史对照，不作为当前执行顺序；现行计划见docs根目录 | 归档 |
 | [docs/archive/progress_through_20261003.md](../docs/archive/progress_through_20261003.md) | 完整旧进度台账 | 按需复查历史命令/失败，不作为当前待办 | 归档 |
-| [docs/archive/reports/项目进展汇报_20260953.md](../docs/archive/reports/项目进展汇报_20260953.md) | 旧汇报与实验案例 | 历史阅读；配图在同目录assets | 归档 |
+| [docs/archive/reports/项目进展汇报_20260922.md](../docs/archive/reports/项目进展汇报_20260922.md) | 旧汇报与实验案例 | 历史阅读；配图在同目录assets | 归档 |
 | [docs/experiment_protocol.md](../docs/experiment_protocol.md) | 防泄漏、比较和研究结论规则，含当前Agent/RL与历史协议适用范围 | 实验设计及评分时查阅，旧阶段门槛不覆盖当前范围 | 当前 |
 | [docs/file_index.md](../docs/file_index.md) | 本索引；手写文件逐项与批量数据分组介绍 | 新增/移动/删除文件时同一提交维护 | 当前 |
 | [docs/final_collection.md](../docs/final_collection.md) | 新源独立final采集方案 | 进入final阶段再使用 | 当前 |
@@ -1181,3 +1181,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_full_v1/`：generated；启动索引、smoke、库存审计、测试及交付报告；完整raw及图片在索引指定的NAS run目录。
 
 - `docs/pipeline_full_v1_handoff.md`：active；tmux状态、故障恢复与最终验收操作；读取full_launch/run状态，不执行训练。
+
+- `artifacts/pipeline_full_v1/repair_v2/coordinate_launch.json`：173项冻结坐标盲核的真实tmux/进程/run交接记录；输入为已准备队列，输出位于独立NAS run；generated，运行中不代表验收。
+
+- `artifacts/pipeline_full_v1/repair_v2/human_completion_audit.json`：888项人物工具结果独立核验汇总；输入为API run队列/结果/图片/审核，输出计数及失败分类；generated，最终视觉验收未完成。
