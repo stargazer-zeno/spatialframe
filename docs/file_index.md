@@ -18,7 +18,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 |路径|用途、使用与输入输出|状态|
 |---|---|---|
-|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计1547张真实原图（batch01—174，198/198固定样本；重复检查单列；含389项既有队列及627项新增队列预检、剩余固定抽样清单）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15/201完成核验与627公共题后台重核计划、33既有生成题独立来源及修订计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
+|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计1830张真实原图（batch01—189，198/198固定样本；重复检查单列；含389项既有队列及627项新增队列预检、剩余固定抽样清单）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15/201完成核验与627公共题后台重核计划、33既有生成题独立来源及修订计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
 |artifacts/runs/*_assistant_review_retry_v1/、*_assistant_review_retry_v2/|复用verify_full_coordinate_labels.py，冻结原题公共队列/源码→后续独立API标签；v1已完成15项、v2已启动201项四并发独立盲核，NAS保存|generated/NAS|
 
 
@@ -1198,3 +1198,38 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/retry_v2_completion_audit.json`：生成审计；201项盲核终态、逐项标签哈希及进程退出证据，非视觉最终接收。
 - `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/retry_v3_launch.json`：生成运行索引；627项冻结队列tmux启动身份，实时状态读取对应run。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch175_*`：生成记录；动物70组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch176_*`：生成记录；动物73组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch177_*`：生成记录；动物74组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch178_*`：生成记录；动物75组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch179_*`：生成记录；动物76组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch180_*`：生成记录；动物77组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch181_*`：生成记录；动物79组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch182_*`：生成记录；动物80组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch183_*`：生成记录；动物82组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch184_labels.jsonl`、`batch184_summary.json`：生成记录，动物83组19张全帧助手复核及计数；输入绑定原图和旧标签哈希，供修订与最终验收使用，不代表接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch185_labels.jsonl`、`batch185_summary.json`：生成记录，动物86组19张全帧助手复核及计数；输入绑定原图和旧标签哈希，供修订与最终验收使用，不代表接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch186_labels.jsonl`、`batch186_summary.json`：生成记录，动物88组19张全帧助手复核及计数；输入绑定原图和旧标签哈希，供修订与最终验收使用，不代表接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch187_labels.jsonl`、`batch187_summary.json`：生成记录，动物89组19张全帧助手复核及计数；输入绑定原图和旧标签哈希，供修订与最终验收使用，不代表接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch188_labels.jsonl`、`batch188_summary.json`：生成记录，动物90组19张全帧助手复核及计数；输入绑定原图和旧标签哈希，供修订与最终验收使用，不代表接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch189_labels.jsonl`、`batch189_summary.json`：生成记录，动物93组17张全帧助手复核及计数；输入绑定原图和旧标签哈希，供修订与最终验收使用，不代表接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch149_189_retry_*`：生成资产，549条扩查记录的409项去重盲核队列、来源绑定、处置和冻结计划；供verify_full_coordinate_labels.py prepare/run读取，排除既有队列，不向API提供审核答案。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/generated1_retry_*`：生成资产，1项既有API生成问题的冻结队列、来源及计划；供独立盲核，不含监督答案，不计原题成绩。
+- `artifacts/runs/20261117T113726Z_pengxingchen-91_assistant_review_retry_v4/`及`artifacts/runs/20261117T113800Z_pengxingchen-91_generated_question_retry_v2/`：生成运行目录，verify_full_coordinate_labels.py prepare产生冻结队列、配置与源码快照，分别409原题及1生成题，尚未运行。
