@@ -1233,3 +1233,21 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/generated1_retry_*`：生成资产，1项既有API生成问题的冻结队列、来源及计划；供独立盲核，不含监督答案，不计原题成绩。
 - `artifacts/runs/20261117T113726Z_pengxingchen-91_assistant_review_retry_v4/`及`artifacts/runs/20261117T113800Z_pengxingchen-91_generated_question_retry_v2/`：生成运行目录，verify_full_coordinate_labels.py prepare产生冻结队列、配置与源码快照，分别409原题及1生成题，尚未运行。
+
+- `artifacts/pipeline_full_v1/repair_v2/overlay_merge_diagnostic_20261117T1141Z.json`：生成诊断，记录已完成标签合并时唯一生成题来源冲突及后续核验动作；无发布输出。
+
+- `scripts/annotation/assemble_full_repair.py`：活动合并入口，新增空原题的哈希绑定前序修订来源支持，拒绝无来源/不同题；`tests/test_full_repair_assembly.py`包含对应来源链与原题优先回归检查。
+
+- `artifacts/pipeline_full_v1/repair_v2/overlay_completed_20261117T1144Z/`：生成候选快照，由assemble_full_repair.py合并已完成修订，含输入/监督/工具/审核绑定、342题缺项清单及alignment_audit.json；不代表最终验收，运行中的627项未纳入。
+
+- `artifacts/pipeline_full_v1/repair_v2/missing_tools_20261117T1148Z/`：生成公共工具缺项队列和计划，来自已完成覆盖层的342题，176肢体/166头部；绑定快照及排除队列哈希，不含审核几何，尚未运行。
+
+- `scripts/annotation/prepare_missing_human_tools.py`：活动CLI，--queue-dir/--template/--out，验证并准备仅缺失的公共工具问题，输出兼容历史候选/API入口的独立run，无API/GPU调用。
+- `tests/test_missing_human_tools.py`：活动测试，核对缺项集合、输入身份及监督泄漏拒绝。
+- `artifacts/runs/20261117T114900Z_pengxingchen-91_full_missing_human_tools_v1/`：生成资产，342题缺项配置/源码及候选后台启动日志，176肢体/166头部；非最终验收。
+
+- `artifacts/runs/20261117T114900Z_pengxingchen-91_full_missing_human_tools_v1/candidate_partial_audit.json`：生成部分核验记录，候选身份、哈希及检测来源检查；不表示运行完成或视觉验收。
+
+- `artifacts/pipeline_full_v1/repair_v2/verification_20261117T1152Z/`：生成验证日志及源码绑定，445项完整unittest通过；不代表最终标注验收。
+
+- `artifacts/runs/20261117T114900Z_pengxingchen-91_full_missing_human_tools_v1/candidate_completion_audit.json`：生成完整候选记录审计，176身份/图像哈希/复用来源/检测来源和API绑定核验；候选图与完整run留NAS，非最终工具验收。

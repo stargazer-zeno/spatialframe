@@ -12,6 +12,18 @@ class AssemblyTests(unittest.TestCase):
         m.verify_label_identity(row,packet,ann,dict(question=packet['question']))
         with self.assertRaises(AssertionError):m.verify_label_identity(row,packet,dict(ann,question='easier question'),dict(question=packet['question']))
         with self.assertRaises(AssertionError):m.verify_label_identity(row,dict(packet,image_sha256='other'),ann,dict(question=packet['question']))
+    def test_generated_question_requires_bound_prior_source(self):
+        row=dict(id='s',image_sha256='im',category='human',options=[],question='')
+        packet=dict(row,question='previous repair generated question')
+        ann=dict(id='s',question=packet['question'],evidence_verified=False)
+        original=dict(question='')
+        with self.assertRaises(AssertionError):
+            m.verify_label_identity(row,packet,ann,original)
+        m.verify_label_identity(row,packet,ann,original,dict(question=packet['question']))
+        with self.assertRaises(AssertionError):
+            m.verify_label_identity(row,packet,ann,original,dict(question='different question'))
+        with self.assertRaises(AssertionError):
+            m.verify_label_identity(dict(row,question='original question'),packet,ann,original,dict(question=packet['question']))
     def test_tool_overlay_is_bound_to_exact_request(self):
         p=dict(id='q',question='raised arm',image_sha256='im');q=dict(question_id='q',question=p['question'],image_sha256='im')
         r=dict(question_id='q',status='unavailable',input_identity=q)

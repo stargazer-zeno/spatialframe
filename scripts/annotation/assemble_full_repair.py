@@ -54,10 +54,12 @@ def load_overlay(run,base,kind,preview):
     return {r['id']:(run,r) for r in rows},dict(run=str(run),kind=kind,state=state,config_sha256=sha256(run/'config.json'),queue_sha256=cfg['queue_sha256'])
 
 
-def verify_label_identity(row,packet,annotation,old_annotation):
+def verify_label_identity(row,packet,annotation,old_annotation,prior_annotation=None):
+    """Allow a generated question only from an already hash-bound prior annotation."""
     assert packet['id']==row['id'] and packet['image_sha256']==row['image_sha256']
     assert packet['category']==row['category'] and packet.get('options',[])==row.get('options',[])
-    expected=row['question'] or old_annotation['question']
+    expected=row['question'] or old_annotation['question'] or (prior_annotation or {}).get('question','')
+    assert expected,'missing bound question provenance'
     assert packet['question']==expected and annotation['question']==expected,'label overlay changed original/frozen question'
     assert annotation['id']==row['id'] and annotation.get('evidence_verified') is False
 
@@ -101,7 +103,7 @@ def assemble(args):
             if sid in label_overlays:
                 overlay,packet=label_overlays[sid];op=overlay/'items'/sid/'annotation.json'
                 if op.exists():
-                    candidate=bound(op);verify_label_identity(row,packet,candidate,old_ann);ann=candidate;ann_path=op;label_pending=False
+                    candidate=bound(op);verify_label_identity(row,packet,candidate,old_ann,ann);ann=candidate;ann_path=op;label_pending=False
                 else:label_pending=True
             pairs=core.make_pairs(row,ann);old_pairs={q['question_id']:q for q in core.make_pairs(row,old_ann)}
             gold={q['question_id']:dict(question_id=q['question_id'],semantic_answer=q['semantic_answer'],accepted=False,evidence_verified=False) for q in pairs};native={}
