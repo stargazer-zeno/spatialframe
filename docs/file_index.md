@@ -18,7 +18,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 |路径|用途、使用与输入输出|状态|
 |---|---|---|
-|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计1281张真实原图（batch01—148，160/198固定样本；重复检查单列；含389项既有队列及627项新增队列预检、剩余固定抽样清单）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15、201及627公共题有限重核计划、33既有生成题独立来源及修订计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
+|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计1547张真实原图（batch01—174，198/198固定样本；重复检查单列；含389项既有队列及627项新增队列预检、剩余固定抽样清单）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15/201完成核验与627公共题后台重核计划、33既有生成题独立来源及修订计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
 |artifacts/runs/*_assistant_review_retry_v1/、*_assistant_review_retry_v2/|复用verify_full_coordinate_labels.py，冻结原题公共队列/源码→后续独立API标签；v1已完成15项、v2已启动201项四并发独立盲核，NAS保存|generated/NAS|
 
 
@@ -1187,3 +1187,14 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_full_v1/repair_v2/human_completion_audit.json`：888项人物工具结果独立核验汇总；输入为API run队列/结果/图片/审核，输出计数及失败分类；generated，最终视觉验收未完成。
 
 - `artifacts/pipeline_full_v1/repair_v2/coordinate_completion_audit.json`：generated，173项盲核完成核验记录；输入冻结队列、源码、图片及逐项annotation，输出身份/哈希/数量核验，非视觉最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch171_*`：生成记录；人物11组剩余10图助手视觉核查，输入冻结图像/标签及其哈希，输出逐项结果与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch172_*`：生成记录；动物67组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch173_*`：生成记录；动物68组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch174_*`：生成记录；动物69组剩余19图助手视觉核查，输入冻结图像/标签及哈希，输出逐项问题与计数，非最终接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/retry_v2_completion_audit.json`：生成审计；201项盲核终态、逐项标签哈希及进程退出证据，非视觉最终接收。
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/retry_v3_launch.json`：生成运行索引；627项冻结队列tmux启动身份，实时状态读取对应run。
