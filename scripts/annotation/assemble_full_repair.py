@@ -1,6 +1,6 @@
 """Read-only merge of frozen full annotation and versioned repair evidence.
 
-Usage: --base RUN --repair RUN --reconciliation DIR --out NEW_DIR [--preview].
+Usage: --base RUN --repair RUN --reconciliation DIR --out NEW_DIR [--preview] [--label-overlay RUN] [--human-tools API_RUN].
 Writes candidate inputs, separate labels, observation references, public missing-
 tool queue and review bindings. Never publishes acceptance or writes input runs.
 """
@@ -39,6 +39,36 @@ def historical_observation(record,question):
     return dict(status=status,image=str(Path(image).resolve()),failure=inner.get('v8_recovery_failure',inner.get('recovery_failure',inner.get('failure_kind'))),historical_record=record,evidence_verified=False)
 
 
+def load_overlay(run,base,kind,preview):
+    """Bind optional derived records to their frozen public queue, never just IDs."""
+    run=Path(run).resolve();cfg=read(run/'config.json')
+    assert sha256(run/'queue.jsonl')==cfg['queue_sha256']
+    if kind=='labels':assert Path(cfg['source']).resolve()==base
+    else:
+        parent=Path(cfg['parent']);assert sha256(parent/'config.json')==cfg['parent_config_sha256']
+        assert Path(read(parent/'config.json')['base']).resolve()==base
+    status_path=run/('labels_status.json' if kind=='labels' else 'full_status.json')
+    state=read(status_path) if status_path.exists() else {'status':'not_started'}
+    if not preview:assert state['status']=='complete','overlay not complete'
+    rows=read_jsonl(run/'queue.jsonl');assert len(rows)==len({r['id'] for r in rows})
+    return {r['id']:(run,r) for r in rows},dict(run=str(run),kind=kind,state=state,config_sha256=sha256(run/'config.json'),queue_sha256=cfg['queue_sha256'])
+
+
+def verify_label_identity(row,packet,annotation,old_annotation):
+    assert packet['id']==row['id'] and packet['image_sha256']==row['image_sha256']
+    assert packet['category']==row['category'] and packet.get('options',[])==row.get('options',[])
+    expected=row['question'] or old_annotation['question']
+    assert packet['question']==expected and annotation['question']==expected,'label overlay changed original/frozen question'
+    assert annotation['id']==row['id'] and annotation.get('evidence_verified') is False
+
+
+def tool_overlay_identity(question,packet,result):
+    expected=dict(question_id=packet['id'],question=packet['question'],image_sha256=packet['image_sha256'])
+    assert result['input_identity']==expected,'result does not match frozen tool request'
+    assert result['question_id']==packet['id'] and result['status'] in ('ok','unavailable')
+    return same_question(question,expected)
+
+
 def assemble(args):
     base=Path(args.base).resolve();repair=Path(args.repair).resolve();rec=Path(args.reconciliation).resolve();out=Path(args.out).resolve()
     assert not out.exists(),'preserve previous snapshots'
@@ -47,6 +77,12 @@ def assemble(args):
     states={p:read(repair/(p+'_status.json')) if (repair/(p+'_status.json')).exists() else {'status':'not_started'} for p in ('labels','tools')}
     if not args.preview:assert all(v['status']=='complete' for v in states.values()),'repair still active; use preview'
     for p,h in rc['queue_bindings'].items():assert sha256(repair/p)==h
+    label_overlays={};human_overlays={};overlay_states=[]
+    for kind,paths,target in [('labels',getattr(args,'label_overlay',[]) or [],label_overlays),('human_tools',getattr(args,'human_tools',[]) or [],human_overlays)]:
+        for path in paths:
+            entries,state=load_overlay(path,base,kind,args.preview)
+            assert not (set(entries)&set(target)),'overlapping overlays require explicit reconciliation'
+            target.update(entries);overlay_states.append(state)
     data=Path(config['data']);inventory=read_jsonl(data/'inventory.jsonl');label_ids={r['id'] for r in read_jsonl(repair/'labels_queue.jsonl')};tool_ids={r['id'] for r in read_jsonl(repair/'tools_queue.jsonl')}
     reconciliation=read(rec/'reconciliation.json');assert Path(reconciliation['run'])==base and reconciliation['status']=='complete'
     def process(row):
@@ -62,6 +98,11 @@ def assemble(args):
             newpath=repair/'items'/sid/'annotation.json';ann_path=newpath if sid in label_ids and newpath.exists() else oldpath
             ann=bound(ann_path) if ann_path!=oldpath else old_ann
             label_pending=sid in label_ids and not newpath.exists()
+            if sid in label_overlays:
+                overlay,packet=label_overlays[sid];op=overlay/'items'/sid/'annotation.json'
+                if op.exists():
+                    candidate=bound(op);verify_label_identity(row,packet,candidate,old_ann);ann=candidate;ann_path=op;label_pending=False
+                else:label_pending=True
             pairs=core.make_pairs(row,ann);old_pairs={q['question_id']:q for q in core.make_pairs(row,old_ann)}
             gold={q['question_id']:dict(question_id=q['question_id'],semantic_answer=q['semantic_answer'],accepted=False,evidence_verified=False) for q in pairs};native={}
         else:
@@ -85,6 +126,15 @@ def assemble(args):
                 historical=dict(q,question=request_question,image_sha256=row['image_sha256'])
                 observation,reason=select_observation(q,historical,tool)
             else:observation,reason=select_observation(q,old_pairs.get(qid),tools.get(qid))
+            if qid in human_overlays:
+                overlay,packet=human_overlays[qid];op=overlay/'items'/qid/'result.json'
+                if op.exists():
+                    candidate=bound(op)
+                    if tool_overlay_identity(q,packet,candidate):
+                        observation=candidate;reason=None
+                        if candidate['status']=='ok':
+                            assert sha256(candidate['image'])==candidate['proposed_image_sha256'],'tool image changed'
+                else:tool_pending=True
             if observation is None:
                 required.append(dict(question_id=qid,pair_id=sid,image=row['image'],image_sha256=row['image_sha256'],question=q['question'],category=row['category'],options=q.get('options',[]),width=row['width'],height=row['height'],reason=reason))
                 observation=dict(status='not_run',image=row['image'],failure=reason,evidence_verified=False)
@@ -102,13 +152,14 @@ def assemble(args):
     ids=[q['question_id'] for r in records for q in r['inputs']];assert len(ids)==len(set(ids))
     assert set(ids)=={q['question_id'] for r in records for q in r['supervision']}
     assert set(ids)=={q['question_id'] for r in records for q in r['observations']}
-    summary=dict(status='preview_not_final' if args.preview else 'awaiting_actual_review',created=core.now(),host=socket.gethostname(),base=str(base),repair=str(repair),reconciliation=str(rec),source_sha256=sha256(__file__),inventory_sha256=sha256(data/'inventory.jsonl'),repair_states=states,inventory_images=len(records),questions=len(ids),candidate_sources=sum(bool(r['inputs']) for r in records),annotation_status=Counter(r['review']['annotation_status'] for r in records if r['review']),missing_tool_questions=sum(len(r['required_tools']) for r in records),missing_tool_categories=Counter(x['category'] for r in records for x in r['required_tools']),required_review_groups=len(samples),stable_sample_groups=sum(not any(g['record'][k] for k in ('label_repair_pending','tool_repair_pending','missing_tool_questions')) for g in samples),final_acceptance=False,training_started=False)
+    summary=dict(status='preview_not_final' if args.preview else 'awaiting_actual_review',created=core.now(),host=socket.gethostname(),base=str(base),repair=str(repair),reconciliation=str(rec),source_sha256=sha256(__file__),inventory_sha256=sha256(data/'inventory.jsonl'),repair_states=states,overlay_states=overlay_states,inventory_images=len(records),questions=len(ids),candidate_sources=sum(bool(r['inputs']) for r in records),annotation_status=Counter(r['review']['annotation_status'] for r in records if r['review']),missing_tool_questions=sum(len(r['required_tools']) for r in records),missing_tool_categories=Counter(x['category'] for r in records for x in r['required_tools']),required_review_groups=len(samples),stable_sample_groups=sum(not any(g['record'][k] for k in ('label_repair_pending','tool_repair_pending','missing_tool_questions')) for g in samples),final_acceptance=False,training_started=False)
     core.atom(out/'summary.json',summary);print(json.dumps(summary,ensure_ascii=False),flush=True)
 
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     for n in ('base','repair','reconciliation','out'):p.add_argument('--'+n,required=True)
+    p.add_argument('--label-overlay',action='append',default=[]);p.add_argument('--human-tools',action='append',default=[])
     p.add_argument('--preview',action='store_true');assemble(p.parse_args())
 
 

@@ -5,6 +5,16 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 后续修复覆盖层汇总
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/assemble_full_repair.py（扩展）|--label-overlay RUN与--human-tools API_RUN可重复；冻结队列/配置、图片/原题身份核对后合入独立标签和真实工具，未完成仅允许preview，不写旧run|active|
+|tests/test_full_repair_assembly.py（扩展）|验证修订标签不得改原题、工具结果绑定同一图片/问题、真实失败保留|active|
+|artifacts/pipeline_full_v1/repair_v2/overlay_preview_audit.json、overlay_assembly_tests.log|5837库存/7089题/173待盲核/236工具缺项真实检查，443完整测试记录|generated|
+|artifacts/pipeline_full_v1/repair_v2/overlay_preview_20261117T0514Z/|运行中逐项只读预览、监督分离、198组绑定；非最终发布，完整文件NAS保存|generated/NAS|
+
+
 ## 人物工具API接续与坐标冲突独立盲核
 
 |路径|用途、使用与输入输出|状态|
