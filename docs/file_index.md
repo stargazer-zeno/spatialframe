@@ -5,12 +5,21 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 动物补偿收口与人物全量接续
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|artifacts/pipeline_full_v1/repair_v2/animal_completion_audit.json、animal_completed_results.jsonl|冻结1124工具队列/逐项结果/实际渲染哈希→完整计数、失败分类及NAS结果索引；只证明计算与记录核对，不代表最终视觉验收|generated|
+|artifacts/pipeline_full_v1/repair_v2/human_smoke_review.json、human_full_launch.json|四题原图/实际观察助手检查、身份哈希→888题全量接续决定、tmux/主机/PID/源码配置追溯；不伪造人工来源|generated|
+|artifacts/runs/20261117T043343Z_pengxingchen-91_full_human_tool_repair_v1/api_v1/launch_full.sh、full_status.json、full_console.log、items/、views/|冻结公共题和真实候选→四并发API选择/实际渲染审核与失败回退；tmux运行，完整图像与原始响应保留NAS，compact入口见human_full_launch.json|generated/NAS|
+
+
 ## 全库存实际助手视觉抽查
 
 |路径|用途、使用与输入输出|状态|
 |---|---|---|
-|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计411张真实原图（batch01—21，88/198固定样本）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15及201公共题有限重核计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
-|artifacts/runs/*_assistant_review_retry_v1/|复用verify_full_coordinate_labels.py，冻结原题公共队列/源码→后续独立API标签；当前准备完成未执行，NAS保存|generated/NAS|
+|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计430张真实原图（batch01—22，88/198固定样本）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15及201公共题有限重核计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
+|artifacts/runs/*_assistant_review_retry_v1/、*_assistant_review_retry_v2/|复用verify_full_coordinate_labels.py，冻结原题公共队列/源码→后续独立API标签；当前准备完成未执行，NAS保存|generated/NAS|
 
 
 ## 后续修复覆盖层汇总

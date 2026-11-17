@@ -1,0 +1,56 @@
+{
+  "created": "2026-11-17T06:32:19.960118+00:00",
+  "reviewer": "codex_assistant",
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T043343Z_pengxingchen-91_full_human_tool_repair_v1",
+  "smoke_status_sha256": "004793310b47f411602e3391fa642a120875d6da42c456153f4939851aaf439c",
+  "cases": [
+    {
+      "id": "mq_bdac34911166c564f4d0_body",
+      "status": "unavailable",
+      "failure": "audit_rejected_or_uncertain",
+      "result_sha256": "bfe2cbb0958445c1844ca11c3c5b8ae96ee679510cbf856bc0baca6da4aa0902",
+      "original_sha256": "bdac34911166c564f4d03ea849a9af26a606ecf2730ca30bf44f82de7e5c6e5a",
+      "proposed_sha256": "9d0a4a241d723f4dbc061c3c0cb5b49e7e18798aa05dc0673056bfe9f264c4b6",
+      "actual_visual_review": "actual wrong trailing foot; independent audit correctly rejected; original fallback",
+      "human_review": false,
+      "evidence_verified": false
+    },
+    {
+      "id": "mq_bdac34911166c564f4d0_screen",
+      "status": "ok",
+      "failure": null,
+      "result_sha256": "53a13bc64d0c8f7e50ab994955babedd55478aacef802625f85bcd2b91583f4e",
+      "original_sha256": "bdac34911166c564f4d03ea849a9af26a606ecf2730ca30bf44f82de7e5c6e5a",
+      "proposed_sha256": "c97b3a14c03b9c5d864e56e88e749cb8ba2c9a809380233e3afffca92b544be2",
+      "actual_visual_review": "lead foot observation visually consistent; success preserved",
+      "human_review": false,
+      "evidence_verified": false
+    },
+    {
+      "id": "mq_1c5ee044a23699681141_screen",
+      "status": "unavailable",
+      "failure": "invalid_geometry:AssertionError()",
+      "result_sha256": "d40e0fbacb155d0bab54ac787eb53da494d8758bb7b0a5ec750d5f6ba9125f8a",
+      "original_sha256": "1c5ee044a2369968114146052c7320bb8664b848e6e96386aa7891fddb3af077",
+      "proposed_sha256": null,
+      "actual_visual_review": "occluded ear inferred from earring; non-visible target box correctly rejected; no guessed hidden geometry accepted",
+      "human_review": false,
+      "evidence_verified": false
+    },
+    {
+      "id": "mq_2e19d82ab33d4149516d_screen",
+      "status": "ok",
+      "failure": null,
+      "result_sha256": "db11716d0e3143ffbbaecf57273a8ed1175e5927fe51ad688e06723e1e4f7dca",
+      "original_sha256": "2e19d82ab33d4149516d3d4561973e2ee04d23e22bd9ea6e9f194a546d019f4e",
+      "proposed_sha256": "6e429f3c231cf3b0df6a2500c739fdd5f61b675815c029a521977e80883a2c74",
+      "actual_visual_review": "closed eye observation visually consistent; success preserved",
+      "human_review": false,
+      "evidence_verified": false
+    }
+  ],
+  "functional_smoke_complete": true,
+  "final_quality_acceptance": false,
+  "decision": "execute frozen full queue, reuse all four smoke results including failures; no code or scientific configuration change",
+  "api_calls_in_this_review": 0
+}
