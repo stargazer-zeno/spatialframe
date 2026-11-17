@@ -5,6 +5,21 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 坐标分歧诊断与人物工具补齐准备
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/diagnose_label_coordinate_conflicts.py|--run ORIGINAL --out NEW_JSON；旧独立标注→严格有界单位换算假设、来源绑定；不改标签、不自动接收|active|
+|tests/test_label_coordinate_conflicts.py|unittest；单位假设不是接收，不消除答案分歧|active|
+|scripts/annotation/prepare_full_human_tool_repairs.py|prepare --preview DIR --base RUN --out NEW；candidates --out RUN；标签收口后冻结公共人物题，按实际模型/图像/类别复用候选，必要时一张空闲GPU生成V3候选；无API/训练|active|
+|tests/test_full_human_tool_repair.py|unittest；候选池图像/目标类别/实际模型来源匹配，禁止审核几何冒充检测结果|active|
+|artifacts/pipeline_full_v1/repair_v2/coordinate_verification_queue.jsonl、coordinate_verification_plan.json|177单位冲突假设扣除4个已恢复候选→173冻结公共题；原题/既有生成题不变，source与队列哈希绑定；API未启动|generated|
+|artifacts/pipeline_full_v1/repair_v2/coordinate_conflict_diagnosis.json|177个旧单位混用假设及原始阶段哈希，0自动接受；需用明确像素协议盲核|generated|
+|artifacts/pipeline_full_v1/repair_v2/human_tool_repair_*.json、human_preparation_tests.log、human_candidate_audit.json、human_candidates_complete_status.json、labels_complete_*.json|人物候选132条实际完整性核验、队列运行指针/配置、435项完整测试及275标签完成状态/全库存预览摘要|generated|
+|artifacts/runs/*_full_human_tool_repair_v1/|冻结公共题队列/源码快照、真实肢体候选和contact sheets、运行状态；NAS保留；头部API只列队未运行|generated/NAS|
+|artifacts/pipeline_full_v1/repair_v2/labels_complete_preview_20261117T0431Z/|标签阶段完成后的候选/监督/缺项/198组绑定预览；动物工具仍在更新，不作为最终发布|generated/NAS|
+
+
 ## 全库存候选输入隔离与训练资格检查
 
 |路径|用途、使用与输入输出|状态|
