@@ -5,6 +5,18 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 全库存修复后的逐题身份核对与验收预览
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/assemble_full_repair.py|--base RUN --repair RUN --reconciliation DIR --out NEW [--preview]；原库存/旧run/166覆盖层/修复raw→分离候选输入、标签、观察引用、仅公共信息的缺工具队列及198组核查绑定；只读，不发布接收|active|
+|tests/test_full_repair_assembly.py|unittest；同ID改题/改图拒绝复用，真实失败保持，历史嵌套status及view_path兼容|active|
+|artifacts/pipeline_full_v1/repair_v2/review_preview*/|版本化全库存候选快照及资源哈希，NAS生成资产，正在运行时仅preview；v1为旧schema诊断，v3为当前预览；全部需在修复结束后重建|generated/NAS|
+|artifacts/pipeline_full_v1/repair_v2/assembly_preview_audit.json|最新预览引用、整数计数与历史2600题的2494/106核对，非最终验收|generated|
+|artifacts/pipeline_full_v1/repair_v2/assembly_initial_schema_failure.log|首次旧缓存view_path格式未适配的失败，保留真实诊断，后续已修复|archive/generated|
+|artifacts/pipeline_full_v1/repair_v2/assembly_tests.log|428项完整unittest通过日志|generated|
+
+
 ## 全库存明确坐标与技术失败修复
 
 |路径|用途、使用与输入输出|状态|

@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/assemble_full_repair.py", line 115, in <module>
+    if __name__=='__main__':main()
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/assemble_full_repair.py", line 112, in main
+    p.add_argument('--preview',action='store_true');assemble(p.parse_args())
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/assemble_full_repair.py", line 94, in assemble
+    with ThreadPoolExecutor(max_workers=12) as pool:records=list(pool.map(process,inventory))
+  File "/opt/conda/envs/spatialframe/lib/python3.10/concurrent/futures/_base.py", line 621, in result_iterator
+    yield _result_or_cancel(fs.pop())
+  File "/opt/conda/envs/spatialframe/lib/python3.10/concurrent/futures/_base.py", line 319, in _result_or_cancel
+    return fut.result(timeout)
+  File "/opt/conda/envs/spatialframe/lib/python3.10/concurrent/futures/_base.py", line 451, in result
+    return self.__get_result()
+  File "/opt/conda/envs/spatialframe/lib/python3.10/concurrent/futures/_base.py", line 403, in __get_result
+    raise self._exception
+  File "/opt/conda/envs/spatialframe/lib/python3.10/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/assemble_full_repair.py", line 82, in process
+    observation=historical_observation(native[qid],q);reason=None
+  File "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/assemble_full_repair.py", line 38, in historical_observation
+    assert image,'missing legacy tool view'
+AssertionError: missing legacy tool view

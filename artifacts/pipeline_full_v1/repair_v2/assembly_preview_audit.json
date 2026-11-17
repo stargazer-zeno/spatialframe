@@ -1,0 +1,84 @@
+{
+  "preview": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_full_v1/repair_v2/review_preview_v3_20261117T0404Z",
+  "summary": {
+    "status": "preview_not_final",
+    "created": "2026-11-17T04:04:33.834804+00:00",
+    "host": "pengxingchen-91",
+    "base": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261115T062944Z_pengxingchen-91_pipeline_full_v1",
+    "repair": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T035005Z_pengxingchen-91_full_repair_v2",
+    "reconciliation": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/pipeline_full_v1/reconciliation_v1",
+    "source_sha256": "6375b551b5599c4c2049b7cf3bb28cfc5a1dfdc5b27403b7392ab396308b5562",
+    "inventory_sha256": "79005f0383594f7f7a288aa793a8c031d81f92063f27c40ae602fc7c4f3d2fca",
+    "repair_states": {
+      "labels": {
+        "status": "running",
+        "updated": "2026-11-17T04:03:12.166704+00:00",
+        "total": 275,
+        "completed": 83,
+        "outcomes": {
+          "provisional": 59,
+          "unresolved": 24
+        },
+        "error": null,
+        "pid": 3277894,
+        "host": "pengxingchen-91"
+      },
+      "tools": {
+        "status": "not_started"
+      }
+    },
+    "inventory_images": 5837,
+    "questions": 6868,
+    "candidate_sources": 4066,
+    "annotation_status": {
+      "provisional": 2489,
+      "unresolved": 1455,
+      "historically_accepted": 1893
+    },
+    "missing_tool_questions": 50,
+    "missing_tool_categories": {
+      "human": 50
+    },
+    "required_review_groups": 198,
+    "stable_sample_groups": 136,
+    "final_acceptance": false,
+    "training_started": false
+  },
+  "legacy_schema_counts": {
+    "unavailable": 106,
+    "ok": 2494
+  },
+  "human_observation_counts": {
+    "head:ok": 212,
+    "head:unavailable": 652,
+    "upper:ok": 2384,
+    "lower:unavailable": 178,
+    "lower:ok": 1986,
+    "lower:not_run": 12,
+    "upper:unavailable": 142,
+    "upper:not_run": 24,
+    "head:not_run": 14
+  },
+  "human_failure_counts": {
+    "head:audit_rejected_or_uncertain": 623,
+    "lower:api_uncertain": 35,
+    "lower:audit_rejected_or_uncertain": 86,
+    "lower:missing_observation": 12,
+    "lower:no_selected_candidate": 15,
+    "upper:api_reject": 20,
+    "upper:missing_observation": 24,
+    "upper:audit_rejected_or_uncertain": 63,
+    "upper:pose_missing": 20,
+    "lower:api_reject": 32,
+    "head:missing_observation": 14,
+    "upper:api_uncertain": 8,
+    "head:invalid_geometry:": 29,
+    "upper:no_selected_candidate": 30,
+    "lower:pose_missing": 8,
+    "upper:audit_error": 1,
+    "lower:assistant_rejected_wrong_target": 2
+  },
+  "legacy_expected_counts_match": true,
+  "resource_index_sha256": "3ae4c197cb033ec34266551b7cd53f35977565c90d2f66932428589e6c65c245",
+  "note": "Snapshot while repair running, not final acceptance. Bindings record actual per-item versions; regenerate at completion."
+}
