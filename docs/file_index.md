@@ -5,6 +5,15 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 全库存候选输入隔离与训练资格检查
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/audit_full_candidate_inputs.py|--preview DIR --inventory JSONL --isolation JSON --out NEW；候选输入/标签/原库存→嵌套监督字段排查、配对/原题选项核验、来源训练资格及解剖措辞待复核队列；不接收或改写标签|active|
+|tests/test_full_candidate_input_audit.py|unittest；嵌套标签泄漏、原题选项例外、评价和近重复来源隔离|active|
+|artifacts/pipeline_full_v1/repair_v2/input_audit_v1/|6868题预览的输入审计、3题措辞复核队列、训练资格预览及431项完整测试；非最终训练清单，生成器为上述脚本|generated|
+
+
 ## 全库存修复后的逐题身份核对与验收预览
 
 |路径|用途、使用与输入输出|状态|
