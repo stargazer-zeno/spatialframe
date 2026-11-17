@@ -1,0 +1,66 @@
+{
+  "id": "mq_722ff92bbe67d4b48be4",
+  "status": "provisional",
+  "reason": "assistant_visual_geometry_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the woman in the picture is wearing an earring?",
+    "semantic_answer": "left",
+    "owner_description": "一位黑人女性的特写侧面像，眼部有绿色和金色眼影，一只手放在脸侧，佩戴绿色宝石耳环",
+    "target_description": "佩戴耳环的耳朵",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      840,
+      195,
+      1000,
+      495
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_left",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        550.0,
+        475.0
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          930,
+          350
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      100,
+      0,
+      1000,
+      950
+    ],
+    "reason": "助手实际查看原图后确认可见耳侧别，并以0..1000坐标重新估计耳廓框和可见头部框；耳饰不作为目标耳廓。"
+  },
+  "question": "Which ear of the woman in the picture is wearing an earring?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T051746Z_pengxingchen-91_assistant_review_retry_v1/items/mq_722ff92bbe67d4b48be4/annotation.json",
+    "source_sha256": "3aeeab9defb9bcb29ad482239aca85318ef6952662930826ee1b88aeee0efeaa",
+    "image_sha256": "722ff92bbe67d4b48be4e09049f477e56f3c711cee2cb8be3e275d03e66dc8c0",
+    "reviewed_at": "2026-11-17T12:14:27.997873+00:00",
+    "geometry_origin": "assistant_visual_estimate",
+    "evidence_verified": false,
+    "human_review": false
+  }
+}

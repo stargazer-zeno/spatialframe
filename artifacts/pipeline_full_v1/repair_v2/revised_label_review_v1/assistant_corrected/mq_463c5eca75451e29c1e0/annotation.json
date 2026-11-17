@@ -1,0 +1,66 @@
+{
+  "id": "mq_463c5eca75451e29c1e0",
+  "status": "provisional",
+  "reason": "assistant_visual_geometry_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the man in the picture is wearing an earring?",
+    "semantic_answer": "left",
+    "owner_description": "短黑发、留胡茬、穿黑色T恤并戴项链的微笑男子",
+    "target_description": "戴着耳钉的耳朵",
+    "owner_box": [
+      58.309037900874635,
+      29.239766081871345,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      695,
+      505,
+      860,
+      710
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_left",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        570.0,
+        450.0
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          770,
+          605
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      190,
+      0,
+      950,
+      900
+    ],
+    "reason": "助手实际查看原图后确认可见耳侧别，并以0..1000坐标重新估计耳廓框和可见头部框；耳饰不作为目标耳廓。"
+  },
+  "question": "Which ear of the man in the picture is wearing an earring?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T051746Z_pengxingchen-91_assistant_review_retry_v1/items/mq_463c5eca75451e29c1e0/annotation.json",
+    "source_sha256": "d4011edcb5050cd209adccc5d35b7ee4297398af8d859a61b225401756277f00",
+    "image_sha256": "463c5eca75451e29c1e02866a55e588b7404a5955144a087996cb1c88a40d803",
+    "reviewed_at": "2026-11-17T12:14:27.997873+00:00",
+    "geometry_origin": "assistant_visual_estimate",
+    "evidence_verified": false,
+    "human_review": false
+  }
+}

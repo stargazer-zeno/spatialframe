@@ -1251,3 +1251,18 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_full_v1/repair_v2/verification_20261117T1152Z/`：生成验证日志及源码绑定，445项完整unittest通过；不代表最终标注验收。
 
 - `artifacts/runs/20261117T114900Z_pengxingchen-91_full_missing_human_tools_v1/candidate_completion_audit.json`：生成完整候选记录审计，176身份/图像哈希/复用来源/检测来源和API绑定核验；候选图与完整run留NAS，非最终工具验收。
+
+- `artifacts/pipeline_full_v1/repair_v2/review_alignment_20261117T1155Z/`：生成审核来源对齐，绑定完成覆盖层及batch审核哈希，列270变化标签供最终复核；旧审核不能批准变化标签，非最终接受清单。
+
+- `artifacts/pipeline_full_v1/repair_v2/revised_label_review_v1/`：生成修订后实际视觉复核，按batch记录当前标签/原图哈希、真实助手来源及最终候选处置；summary为部分进度，不是全量接收。
+
+- `artifacts/pipeline_full_v1/repair_v2/revised_label_review_v1/assistant_corrected/`：生成助手视觉修订标签，父标签和原图哈希可追溯；不覆盖API原始结果，不代表最终接受。
+
+- `artifacts/pipeline_full_v1/repair_v2/revised_label_review_v1/correction_compilation_audit.json`：生成审计，验证4份助手修订父来源/哈希、标签格式及6题编译，比较公共问题是否变化；含监督答案，仅供验收，禁止作为工具输入。
+
+- `artifacts/pipeline_full_v1/repair_v2/revised_label_review_v1/geometry_resolutions001.jsonl`及`effective_review_summary.json`：生成后续几何纠正与有效处置统计，输入已看原图和绑定标签，保留旧batch未解决记录，3项修订编译6题；非最终接收。
+- `artifacts/pipeline_full_v1/repair_v2/revised_label_review_v1/correction_compilation_audit_v2.json`：生成5项修订编译审计，明确闭眼题配对门槛未通过，保留旧4项审计。
+
+- `artifacts/pipeline_full_v1/repair_v2/revised_label_review_v1/correction_compilation_audit_v3.json`：生成当前有效审核审计，按绑定的后续修订覆盖旧处置，验证52个原图/标签身份、10份修订及14题编译；含1项配对不合格，非全量验收。
+
+- `artifacts/pipeline_full_v1/repair_v2/verification_20261117T1215Z/`：生成审核检查点完整测试日志及哈希，445项通过；非最终数据验收。

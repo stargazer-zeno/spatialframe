@@ -1,0 +1,76 @@
+{
+  "id": "mq_2935ced850668113c0c3",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Only one eye of the eagle is shown in the picture. Which eye is missing?",
+    "semantic_answer": "left",
+    "owner_description": "Bald eagle with white head and yellow hooked beak, shown in close-up profile against a dark background",
+    "target_description": "the eye of the eagle that is not visible in the picture",
+    "owner_box": [
+      0.0,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": null,
+    "target_visibility": "occluded",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_right",
+    "near_far": "far",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        527.7044854881267,
+        418.2509505703422
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible eye (right eye)",
+        "xy": [
+          501.3192612137203,
+          361.21673003802283
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "beak tip",
+        "xy": [
+          844.3271767810027,
+          570.3422053231939
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "nostril",
+        "xy": [
+          712.4010554089709,
+          399.23954372623575
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      158.31134564643799,
+      38.02281368821293,
+      910.2902374670184,
+      798.4790874524715
+    ],
+    "reason": "鹰右向侧面可见右眼，因此隐藏眼为左眼；保留隐藏目标空框，纠正答案和可见点侧别。"
+  },
+  "question": "Only one eye of the eagle is shown in the picture. Which eye is missing?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_2935ced850668113c0c3/annotation.json",
+    "source_sha256": "4aefb8ec961a5594783677ea36c38acb0d455e78f793251391a79a3339c2e4b6",
+    "image_sha256": "2935ced850668113c0c32b6a0350351eb3303630898cccd8925e77f7a7318d15",
+    "reviewed_at": "2026-11-17T11:58:44.710688+00:00",
+    "evidence_verified": false,
+    "human_review": false
+  }
+}

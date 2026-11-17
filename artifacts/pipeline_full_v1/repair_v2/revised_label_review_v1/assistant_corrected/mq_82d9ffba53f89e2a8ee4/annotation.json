@@ -1,0 +1,98 @@
+{
+  "id": "mq_82d9ffba53f89e2a8ee4",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the man in the picture is wearing an earring?",
+    "semantic_answer": "right",
+    "owner_description": "留着络腮胡、头发向后梳的男子，仰头望向画面右上方",
+    "target_description": "佩戴圆环耳饰的那只耳朵",
+    "owner_box": [
+      50.12531328320802,
+      65.93406593406593,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      125,
+      480,
+      320,
+      700
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_right",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        488.7218045112782,
+        461.53846153846155
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "right ear",
+        "xy": [
+          275.6892230576441,
+          582.4175824175824
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "earring",
+        "xy": [
+          300.7518796992481,
+          648.3516483516484
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "nose tip",
+        "xy": [
+          664.1604010025063,
+          362.6373626373626
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "right eye",
+        "xy": [
+          476.1904761904762,
+          318.68131868131866
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "left eye",
+        "xy": [
+          701.7543859649123,
+          285.7142857142857
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      150.37593984962405,
+      98.9010989010989,
+      839.5989974937344,
+      857.1428571428571
+    ],
+    "reason": "男子画面左侧耳对应右耳，纠正耳/眼侧别名称及耳框，点框仍为助手估计，不作人工真值。"
+  },
+  "question": "Which ear of the man in the picture is wearing an earring?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T051746Z_pengxingchen-91_assistant_review_retry_v1/items/mq_82d9ffba53f89e2a8ee4/annotation.json",
+    "source_sha256": "1870053b9c93b2595f609454a24f7e30adb3e1bf749481aa24d72073e20c462f",
+    "image_sha256": "82d9ffba53f89e2a8ee4fff8276535dc41b95564c08f5e812e397ddddd4cf134",
+    "reviewed_at": "2026-11-17T12:00:50.457893+00:00",
+    "geometry_origin": "assistant_visual_estimate",
+    "evidence_verified": false,
+    "human_review": false
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "mq_67520f2c54246276fedb",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which ear of the man is shown in the picture?",
+    "semantic_answer": "right",
+    "owner_description": "留着短卷发和络腮胡的年轻男子，穿深色外套和带白点的深色衬衫，站在砖墙旁，头转向画面右侧",
+    "target_description": "画面中可见的那只耳朵",
+    "owner_box": [
+      80.32128514056225,
+      108.84353741496598,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      385.5421686746988,
+      353.74149659863946,
+      465.86345381526104,
+      448.9795918367347
+    ],
+    "target_visibility": "visible",
+    "body_side": "right",
+    "limb_region": "not_applicable",
+    "head_direction": "screen_right",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        602.4096385542168,
+        367.3469387755102
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "visible ear",
+        "xy": [
+          421.68674698795184,
+          401.36054421768705
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "nose tip",
+        "xy": [
+          779.1164658634539,
+          448.9795918367347
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "visible eye",
+        "xy": [
+          692.7710843373494,
+          360.5442176870748
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      351.40562248995985,
+      129.2517006802721,
+      873.4939759036145,
+      639.4557823129252
+    ],
+    "reason": "人物朝画面右、可见右耳，旧左耳答案反转；按原图纠正右耳，几何保持。"
+  },
+  "question": "Which ear of the man is shown in the picture?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T061633Z_pengxingchen-91_assistant_review_retry_v2/items/mq_67520f2c54246276fedb/annotation.json",
+    "source_sha256": "df52895a6d32e03d7012049c443c81bd71eee7848817006f323ff3e8d53be6af",
+    "image_sha256": "67520f2c54246276fedb4003c63aaa07e5b22ff699a8de02dd0fe3ec761aa73e",
+    "reviewed_at": "2026-11-17T11:58:44.710688+00:00",
+    "evidence_verified": false,
+    "human_review": false
+  }
+}

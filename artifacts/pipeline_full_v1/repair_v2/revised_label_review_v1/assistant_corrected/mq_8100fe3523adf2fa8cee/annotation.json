@@ -1,0 +1,90 @@
+{
+  "id": "mq_8100fe3523adf2fa8cee",
+  "status": "provisional",
+  "reason": "assistant_visual_correction",
+  "label": {
+    "status": "ok",
+    "question": "Which eye of the woman in the picture is closed?",
+    "semantic_answer": "left",
+    "owner_description": "一位短白发的年长女性，穿着红白花纹衬衫，面向镜头微笑并眨眼",
+    "target_description": "闭着的那只眼睛",
+    "owner_box": [
+      40.345821325648416,
+      0.0,
+      1000.0,
+      1000.0
+    ],
+    "target_box": [
+      400,
+      330,
+      590,
+      435
+    ],
+    "target_visibility": "visible",
+    "body_side": "left",
+    "limb_region": "not_applicable",
+    "head_direction": "toward_camera",
+    "near_far": "near",
+    "anchor_kind": "head_center",
+    "anchor_points": [
+      [
+        495.6772334293948,
+        396.8253968253968
+      ]
+    ],
+    "visible_points": [
+      {
+        "name": "closed left eye",
+        "xy": [
+          480,
+          390
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "open right eye",
+        "xy": [
+          290,
+          355
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "nose tip",
+        "xy": [
+          432.27665706051874,
+          515.8730158730159
+        ],
+        "visibility": "visible"
+      },
+      {
+        "name": "mouth",
+        "xy": [
+          414.98559077809796,
+          621.6931216931217
+        ],
+        "visibility": "visible"
+      }
+    ],
+    "head_box": [
+      178.67435158501442,
+      52.91005291005291,
+      772.3342939481269,
+      727.5132275132275
+    ],
+    "reason": "画面右侧眼睑闭合，画面左侧眼睛可见瞳孔；面向相机时闭合的是解剖左眼。"
+  },
+  "question": "Which eye of the woman in the picture is closed?",
+  "evidence_verified": false,
+  "human_review": false,
+  "revision_provenance": {
+    "reviewer": "codex_assistant",
+    "source_path": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261117T051746Z_pengxingchen-91_assistant_review_retry_v1/items/mq_8100fe3523adf2fa8cee/annotation.json",
+    "source_sha256": "9597e11340ba5085c12767dd209e9b0c95cce44e7d8d51e4de60496d50ec744f",
+    "image_sha256": "8100fe3523adf2fa8ceec366e1142966e9dd721c43f33261ad41838f0e693a58",
+    "reviewed_at": "2026-11-17T12:06:48.109181+00:00",
+    "evidence_verified": false,
+    "human_review": false,
+    "geometry_origin": "assistant_visual_estimate"
+  }
+}
