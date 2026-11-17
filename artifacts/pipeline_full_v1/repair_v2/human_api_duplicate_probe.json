@@ -1,0 +1,13 @@
+{
+  "returncode": 1,
+  "rejected": true,
+  "active_owner": {
+    "host": "pengxingchen-91",
+    "pid": 3289817,
+    "started": "2026-11-17T04:53:32.821678+00:00"
+  },
+  "new_api_calls": 0,
+  "status": "passed",
+  "actual_error": "Traceback (most recent call last):\n  File \"/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/run_full_human_tool_repairs.py\", line 165, in <module>\n    if __name__=='__main__':main()\n  File \"/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/run_full_human_tool_repairs.py\", line 162, in main\n    prepare(parent) if a.command=='prepare' else sequence(parent,a.after) if a.command=='sequence' else run(parent,a.scope)\n  File \"/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/run_full_human_tool_repairs.py\", line 156, in sequence\n    with core.exclusive(parent/'api_v1'/'scheduler'):\n  File \"/opt/conda/envs/spatialframe/lib/python3.10/contextlib.py\", line 135, in __enter__\n    return next(self.gen)\n  File \"/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/pipeline_full.py\", line 219, in exclusive\n    try:fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB)\nPermissionError: [Errno 13] Permission denied\n",
+  "note": "CIFS reports EACCES on conflicting flock; initial probe expected only BlockingIOError-derived wording. No worker or annotation logic changed."
+}

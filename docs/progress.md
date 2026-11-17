@@ -4,6 +4,16 @@
 
 
 
+## 2026-11-17 13:10 人物API串行调度与173项盲核准备
+
+- 动物1124观察补偿PID3285425现场存活，最近398完成（377可用/21回退）；完整计数以同run/tools_status.json为准。没有新增并行API或GPU工作。
+- tmux `full-human-api-sequence-20261117`、PID3289817在核对同机前序真实进程；前序完成且退出后自动执行4道人物smoke（2肢体/2头部），随后退出。当前waiting_for_active_predecessor、0新API调用。run为`artifacts/runs/20261117T043343Z_pengxingchen-91_full_human_tool_repair_v1/api_v1`。后台不会自动跳过实际小批检查启动888题。
+- 下一会话查看四题实际渲染图和raw后，在tmux运行 `PYTHONPATH=src /root/.cache/spatialframe/visual-agent-rl-v1-env/bin/python scripts/annotation/run_full_human_tool_repairs.py run --run artifacts/runs/20261117T043343Z_pengxingchen-91_full_human_tool_repair_v1 --scope full`；已有授权，不再要求人工审批。总API并发保持4，复用同身份smoke输出。
+- 173项坐标冲突盲核已准备冻结队列、配置和源码：`artifacts/runs/20261117T050049Z_pengxingchen-91_full_coordinate_verification_v1`；尚未运行。人物完成后以 `verify_full_coordinate_labels.py run --out RUN`执行；两次独立新标注和最多一次语义复核，不读取旧答案/换算猜测，不复用旧标签请求。新产生工具缺项需继续补齐。
+- 人物API配置在零请求前作revision2，原准备配置/源码保存在preexecution_revision；当前运行绑定不再改写。真实重复调度启动被CIFS文件锁拒绝（EACCES），原进程未变且无新增API；证据human_api_duplicate_probe.json。该行为不冒充正常完成。
+- 最终441完整unittest通过40.359秒，日志followup_api_tests.log；源基点9feff8d及run源码哈希，当前提交另记Git。保留两个历史console无关变更。后续仍需合入人物/盲核结果、198组实际抽查/错误组扩查、最终数据发布；不启动训练，未验收完成。
+
+
 ## 2026-11-17 12:35 标签补偿完成，动物工具与人物候选并行
 
 - 275标签正式结束：194候选、81未解决，原275均为旧未解决记录；不是最终接收。全库存原1893复用另计，新标注候选2623/未解决1321；其中4194源形成7089题，另322候选未编译为完整任务。198组实际抽查仍未完成。

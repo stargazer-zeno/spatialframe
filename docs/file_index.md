@@ -5,6 +5,19 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 人物工具API接续与坐标冲突独立盲核
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|scripts/annotation/run_full_human_tool_repairs.py|prepare/run/sequence --run HUMAN_RUN；公共题和真实候选→独立选择、像素头部定位、实际渲染审核；前序终态与真实进程核对后小批接续|active|
+|tests/test_full_human_api_repair.py|unittest；候选身份、全字段审核、前序完成且退出、远端归属检查|active|
+|scripts/annotation/verify_full_coordinate_labels.py|prepare --plan PLAN --queue QUEUE --out NEW；run --out RUN；173冻结公共题→两次新盲核及有限裁决，不复用旧标签|active|
+|tests/test_fresh_coordinate_verification.py|unittest；图像尺寸/像素提示和禁止旧标签缓存复用|active|
+|artifacts/pipeline_full_v1/repair_v2/human_api_config.json、fresh_coordinate_config.json、followup_api_handoff.json、human_api_duplicate_probe.json、followup_api_tests.log|冻结配置/后续run指针、真实重复启动拒绝记录、441项完整测试；无密钥|generated|
+|artifacts/runs/*_full_human_tool_repair_v1/api_v1/|API原始响应、归一化几何、实际渲染与审核、输入身份、状态/唯一调度锁；preexecution_revision保留零请求前配置修改|generated/NAS|
+|artifacts/runs/*_full_coordinate_verification_v1/|独立盲核冻结公共队列、配置和源码；后续标签/状态原子保存；不接收旧答案或审核几何|generated/NAS|
+
+
 ## 坐标分歧诊断与人物工具补齐准备
 
 |路径|用途、使用与输入输出|状态|
