@@ -5,6 +5,14 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 全库存实际助手视觉抽查
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查23张真实原图→绑定标签与图片哈希的助手检查记录、错误/待核分类、15公共题有限重核计划与配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列|generated|
+|artifacts/runs/*_assistant_review_retry_v1/|复用verify_full_coordinate_labels.py，冻结原题公共队列/源码→后续独立API标签；当前准备完成未执行，NAS保存|generated/NAS|
+
+
 ## 后续修复覆盖层汇总
 
 |路径|用途、使用与输入输出|状态|
