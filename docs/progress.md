@@ -4,6 +4,23 @@
 
 
 
+## 2026-11-17 11:52 全量定向修复已在tmux运行
+
+- 已定位并处理三类可修复原因：API像素坐标被当归一化坐标；大图传输HTTP400（10.3/13.5MB两例压缩后均成功）；标注结构点schema及无序双点比较。新实现不改原图/旧run/旧答案，不猜测旧坐标单位。标签与工具新请求都明确发送图尺寸及像素单位，保留转换来源。
+- 最终小批`20261117T034856Z_pengxingchen-91_full_repair_smoke_v3`：12工具中11可用/1回退，12实际叠图已检查（前10记录复用、2大图查看实际API传输图）；8标签5候选/3未解决，非最终接收。前两版功能失败及HTTP400原始记录保留。421完整unittest通过38.073秒；真实恢复所有item记录哈希不变、新API=0。
+- 全量run=`artifacts/runs/20261117T035005Z_pengxingchen-91_full_repair_v2`，host=pengxingchen-91，tmux=full-repair-v2-20261117，labels启动PID3277894；现场进程和tmux均存活。先275标签（268技术/格式失败＋7点序问题），后1124动物失败工具，四并发API，不占GPU、不训练。完整小批8/12结果已复用，包括失败。实时看labels_status.json/tools_status.json，不以历史PID判断。
+- 实现基点6058ee9＋run绑定的源码哈希/快照；本轮交接提交另记Git。运行/紧凑证据见artifacts/pipeline_full_v1/repair_v2/launch.json与smoke_cost.json，旧166汇总覆盖层保留。未使用或打印API密钥，未改共享依赖。两个历史console等无关改动保留。
+- 后续不重复启动：监控同一run，失败先定位；代码/配置/输入相同才用`repair_full_annotations.py run --out RUN --phase labels|tools`恢复。补偿完成后核验剩余标签/人物缺项、冻结198组抽查与错误组扩查，完整数据发布后停止。当前不是全库存验收完成，不启动训练。
+
+
+## 2026-11-17 定向修复小批正在运行
+
+- 用户新目标为尽可能完成全库存标注，API优先。冻结原run不改，旧任务已退出且本机无并发写入者；修复基点6058ee9，host pengxingchen-91。同任务分支不变，原有两个console和未跟踪产物保留。
+- 发现坐标单位不遵从实例：dog046 API给出像素位置，旧渲染当归一化坐标导致偏位；部分标签失败仅因anchor_points对象/数组格式。不能据此把所有失败自动改成功。
+- 新入口/方案见[pipeline_full_repair_v2_plan.md](pipeline_full_repair_v2_plan.md)。固定8标签/12动物工具小批run=`artifacts/runs/20261117T033456Z_pengxingchen-91_full_repair_smoke`，tmux=full-repair-smoke-20261117；tools PID3274786，仅API四并发，无GPU/训练。先tools后labels，当前真实进展读各phase_status.json和实际进程。
+- 下一：核验小批实际视图与恢复，再冻结全量补偿；不可将API审核或本轮小批称全库存验收完成。旧166覆盖层与原始资产保留。
+
+
 ## 2026-11-17 汇总修复完成，最终数据验收仍待执行
 
 - 独立离线核验166缺失源图，重建332题汇总：217可用/115真实回退；原2513+166=2679源汇总齐全。新API/GPU调用均0，旧raw/状态未改，覆盖层artifacts/pipeline_full_v1/reconciliation_v1必须由后续发布显式读取，不能继续把旧pending166当真实未执行。

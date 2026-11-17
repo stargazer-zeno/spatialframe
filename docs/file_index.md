@@ -5,6 +5,20 @@
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
 
+## 全库存明确坐标与技术失败修复
+
+|路径|用途、使用与输入输出|状态|
+|---|---|---|
+|src/mirrorframe/annotation_transport.py|原图→有哈希来源的压缩JPEG传输副本及真实发送尺寸；不裁剪、不改原图；供API修复入口调用|active|
+|tests/test_annotation_transport.py|unittest；小图复用、大图等比压缩、原图不变、恢复缓存|active|
+|artifacts/pipeline_full_v1/repair_v2/|紧凑smoke配置、阶段结果、实际助手工具检查、最终测试、全量启动/恢复指针；原始API和图片保留run目录|generated|
+|artifacts/pipeline_full_v1/anchor_order_diagnosis.json|416几何分歧的旧缓存独立核查；7项仅双点顺序不一致，不自动接收标签|generated|
+|scripts/annotation/repair_full_annotations.py|prepare/run --source OLD --out NEW --phase labels或tools；原缓存/公共图片问题→schema修复、有限API补偿、显式像素定位与独立审核；不改冻结runner|active|
+|tests/test_full_annotation_repair.py|unittest；坐标单位/尺寸/越界、隐藏目标、schema无损转换|active|
+|docs/pipeline_full_repair_v2_plan.md|证据、固定小批、全量顺序、API边界及验收要求|active|
+|artifacts/runs/*_full_repair_smoke/及*_full_repair_v2/|修复入口生成的版本化raw/队列/配置/状态/视图/快照；NAS保留，紧凑交接另入Git；不代表最终接收|generated|
+
+
 ## 全量标注汇总修复与原因诊断
 
 |路径|用途、使用与输入输出|状态|
