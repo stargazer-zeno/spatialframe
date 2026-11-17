@@ -18,7 +18,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 |路径|用途、使用与输入输出|状态|
 |---|---|---|
-|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计506张真实原图（batch01—26，88/198固定样本）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15及201公共题有限重核计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
+|artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/|固定组样本/扩查累计526张真实原图（batch01—27，108/198固定样本）→绑定标签与图片哈希的助手检查记录、错误/待核分类、15及201公共题有限重核计划、去重排除记录、配置/指针、443测试；不伪造人工确认，不发旧答案给API；保留准备失败的缺id队列；open_findings待修订项和partial_review_audit真实哈希检查，不是最终接收|generated|
 |artifacts/runs/*_assistant_review_retry_v1/、*_assistant_review_retry_v2/|复用verify_full_coordinate_labels.py，冻结原题公共队列/源码→后续独立API标签；当前准备完成未执行，NAS保存|generated/NAS|
 
 
