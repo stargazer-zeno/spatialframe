@@ -1,5 +1,9 @@
 # 当前进度与续接任务
 
+## 下一轮评价口径（2026-11-18）
+
+已更新[实施计划](implementation_plan.md)。人物原题准确率可独立支持该任务的增益结论，下一步从正式发布来源中核对可评分人物原题。本次未启动训练或评价。
+
 ## 全库存数据集正式发布（2026-11-18）
 
 库存 5837 张，最终保留 4500 张、7414 题，排除 1337 张。人物 5828 题、动物 1586 题。终验抽查 246 张、扩查 1234 张。原始回执、全库文件检查、正式清单复算、浏览器检查及完整 unittest 已核验。对应主机 pengxingchen-91，发布器源码提交 ca56ad1a。见[中文交付报告](../data/annotations/pipeline_full_release_v1/report_zh.md)和[核验记录](../data/annotations/pipeline_full_release_v1/verification.json)。全量数据标注阶段结束，等待结果检查。
