@@ -1,5 +1,9 @@
 # 文件介绍与目录索引
 
+## 全库存最终数据集（2026-11-18）
+
+`data/annotations/pipeline_full_release_v1/` 包含按人物与动物分开的公共输入、监督、工具观察、来源、排除理由和文件哈希。以 [README](../data/annotations/pipeline_full_release_v1/README.md) 和中文 report_zh.md 为读取入口；review.html 提供逐题页面，verification.json 保存独立核验摘要。图像及详细 API 回执保存在 NAS，位置见 manifest.json。
+
 ## 全库存发布入口
 
 - `scripts/annotation/audit_full_release_api.py` 根据候选清单冻结抽查队列并调用第三方 API 独立作答，保存逐项回执、分歧扩查与剔除决定。

@@ -1,5 +1,9 @@
 # 当前进度与续接任务
 
+## 全库存数据集正式发布（2026-11-18）
+
+库存 5837 张，最终保留 4500 张、7414 题，排除 1337 张。人物 5828 题、动物 1586 题。终验抽查 246 张、扩查 1234 张。原始回执、全库文件检查、正式清单复算、浏览器检查及完整 unittest 已核验。对应主机 pengxingchen-91，发布器源码提交 ca56ad1a。见[中文交付报告](../data/annotations/pipeline_full_release_v1/report_zh.md)和[核验记录](../data/annotations/pipeline_full_release_v1/verification.json)。全量数据标注阶段结束，等待结果检查。
+
 ## 2026-11-18 最后一轮标注和发布清单
 
 209 张有题疑难图完成 API 裁定与盲复核，33 张获得暂定标签，其中 22 张通过编题和已有隔离检查，产生 14 道动物题和 16 道人物题。新增人物工具 run `20261118T062717Z_pengxingchen-91_last_retry_human_tools` 已完成 16/16，13 条有标记，3 条回退原图。完整 unittest 在该 run 的 `release_unittest.log` 中记录 464 项通过。全库发布数量读取完成验收后的 manifest。观察合并器和候选发布器对应 tmux 会话 `sf-last-retry-reconcile` 和 `sf-release-build`，运行日志在同一 run 目录。

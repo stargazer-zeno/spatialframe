@@ -1,0 +1,88 @@
+{
+  "asset_validation": {
+    "candidate_sha256": "ae50c99e39bca6dbe6e12c2b72cea628ad735f08d0859d2f5ba9f9a2bfaf5800",
+    "verified_files": 15287,
+    "decoded_images": 12259,
+    "separate_annotation_files": 3028,
+    "historic_sources_verified_via_inventory": 1887,
+    "historical_questions": 3774,
+    "asset_verification_record": "candidate_asset_audit.json",
+    "historic_verification_record": "historical_release_binding_audit.json",
+    "missing_required_assets": 0
+  },
+  "release_validation": {
+    "retained": 4500,
+    "excluded": 1337,
+    "questions": 7414,
+    "questions_by_category_split": {
+      "human/train": 3052,
+      "human/final": 1348,
+      "human/protected_evaluation": 616,
+      "human/dev": 542,
+      "human/calibration": 98,
+      "human/new_eval": 172,
+      "animal/final": 317,
+      "animal/train": 1113,
+      "animal/dev": 156
+    },
+    "exclusion_reasons": {
+      "provisional_without_compiled_question": 472,
+      "open_review_visibility_and_identity_unresolved": 1,
+      "open_review_target_and_identity_unresolved": 2,
+      "adjudication_or_blind_verifier_not_valid": 166,
+      "open_review_identity_unresolved": 4,
+      "unresolved_without_compiled_question": 31,
+      "open_review_subject_ambiguity": 1,
+      "training_split_exclusion": 51,
+      "open_review_assistant_corrected": 3,
+      "open_review_inconsistent_auxiliary_identity": 1,
+      "open_review_question_validity_review": 28,
+      "open_review_corrected_provisional": 49,
+      "open_review_unresolved": 77,
+      "did_not_meet_pair_compilation_requirements": 8,
+      "adjudication_blind_semantic_disagreement": 10,
+      "prior_expanded_review_quarantine": 3,
+      "open_review_question_ambiguity": 3,
+      "open_review_question_validity_error": 12,
+      "final_blind_review_disagreement": 411,
+      "cross_split_source_group": 4
+    },
+    "blind_review": {
+      "sample": {
+        "agrees": 181,
+        "different_answer": 55,
+        "includes_unknown": 10
+      },
+      "expanded": {
+        "agrees": 888,
+        "different_answer": 305,
+        "includes_unknown": 41
+      }
+    },
+    "manifest_sha256": "b84657ae800660139e7efe28221f80592c237bf9147efc7f03a91f26f8886e1d"
+  },
+  "browser": [
+    [
+      "",
+      "7414 题 · 第 2 页",
+      20
+    ],
+    [
+      "animal",
+      "1586 题 · 第 2 页",
+      20
+    ],
+    [
+      "unavailable",
+      "478 题 · 第 2 页",
+      20
+    ]
+  ],
+  "unittest": [
+    "Ran 465 tests in 37.810s",
+    "",
+    "OK"
+  ],
+  "acceptance_protocol_sha256": "3bae780634273cb52d73ac8ded2d795c5b0840b5a3caf83f1e38c348a4282af8",
+  "audit_source": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/20261118T062717Z_pengxingchen-91_last_retry_human_tools"
+}
