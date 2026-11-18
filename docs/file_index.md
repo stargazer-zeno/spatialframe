@@ -1,5 +1,9 @@
 # 文件介绍与目录索引
 
+## 实验前最终清点资产（2026-11-18）
+
+`scripts/annotation/prepare_native_inventory.py` 从发布表、冻结库存、原题库及绑定标注生成原题清单。在任务 checkout 执行 `PYTHONPATH=src python scripts/annotation/prepare_native_inventory.py 新目录`。活动目录 `data/annotations/experiment_inventory_v1/` 按用途分为输入、监督、逐图处置、哈希清单与中文 README；原图和审核明细保留在 NAS。
+
 ## 全库存最终数据集（2026-11-18）
 
 `data/annotations/pipeline_full_release_v1/` 包含按人物与动物分开的公共输入、监督、工具观察、来源、排除理由和文件哈希。以 [README](../data/annotations/pipeline_full_release_v1/README.md) 和中文 report_zh.md 为读取入口；review.html 提供逐题页面，verification.json 保存独立核验摘要。图像及详细 API 回执保存在 NAS，位置见 manifest.json。
