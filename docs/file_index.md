@@ -1,5 +1,19 @@
 # 文件介绍与目录索引
 
+## 全库存发布入口
+
+- `scripts/annotation/audit_full_release_api.py` 根据候选清单冻结抽查队列并调用第三方 API 独立作答，保存逐项回执、分歧扩查与剔除决定。
+- `scripts/annotation/publish_full_release.py` 根据候选表、API 原始回执和跨划分来源检查发布数据表、README 和逐题查看页面。
+- `tests/test_publish_full_release.py` 用小型验收夹具检查剔除操作在题目、监督、观察三表一致生效，以及历史回执发生变化时的拒绝行为。
+
+- `scripts/annotation/compile_last_retry.py` 从冻结库存与最后一轮双请求结果编译新增题目、监督及处置记录。
+- `scripts/annotation/reconcile_release_observations.py` 从已审核快照、新增题和真实工具 run 生成带哈希的逐题观察表，应用与当前图像匹配的撤回记录。
+- `scripts/annotation/build_full_release.py` 从库存、编题结果、观察索引和审查记录构建按人物／动物分开的发布候选表。
+- `scripts/annotation/render_full_release.py` 读取发布目录，检查清单哈希、库存覆盖与题目对应关系，生成本地逐题页面。
+- `scripts/annotation/compile_human_tool_expansion_review.py` 按完整组将视觉检查决定绑定到实际观察。回归测试为 `tests/test_human_tool_expansion_review.py`。
+- `scripts/annotation/finalize_full_human_tool_review.py` 根据组内盲核与扩查移除问题对、撤回错位观察，输出候选快照。回归测试为 `tests/test_finalize_full_human_tool_review.py`。
+- `artifacts/pipeline_full_v1/repair_v2/last_retry_compiled_v1/` 保存最后一轮编题记录。对应新增人物工具资产位于 `artifacts/runs/20261118T062717Z_pengxingchen-91_last_retry_human_tools/`。
+
 用途：人工快速定位文件及其作用。使用方式：按路径查表；每次新增、移动、删除或改变文件职责时同一提交更新。手写代码/配置/文档逐项登记，数据与自动产物按目录分组，避免逐图维护。历史文件头按后续修改逐步补齐。
 
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
@@ -30,6 +44,23 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 |tests/test_full_repair_assembly.py（扩展）|验证修订标签不得改原题、工具结果绑定同一图片/问题、真实失败保留|active|
 |artifacts/pipeline_full_v1/repair_v2/overlay_preview_audit.json、overlay_assembly_tests.log|5837库存/7089题/173待盲核/236工具缺项真实检查，443完整测试记录|generated|
 |artifacts/pipeline_full_v1/repair_v2/overlay_preview_20261117T0514Z/|运行中逐项只读预览、监督分离、198组绑定；非最终发布，完整文件NAS保存|generated/NAS|
+|artifacts/pipeline_full_v1/repair_v2/overlay_completed_20261118T0600Z/|5837张权威候选快照：5600张可用语义标签、237张未解决、8454题；含输入/监督/观察隔离、alignment audit和按绑定annotation复算的未解决拆解；尚非最终接收|generated/NAS|
+|scripts/annotation/build_missing_human_tools_queue.py|从候选快照的公共输入和缺项清单冻结人物工具队列；拒绝答案字段、重复ID、错图及非缺项，不读取监督标签|active|
+|artifacts/pipeline_full_v1/repair_v2/missing_tools_20261118T0615Z/|1450道当前人物工具缺项的冻结队列、路由计数和来源绑定；880肢体、570面部|generated|
+|artifacts/runs/20261117T221500Z_pengxingchen-91_full_missing_human_tools_v2/|880条完整实际检测候选、候选哈希和1450题API工具观察run；4题smoke完成，全量API在独立tmux运行，原始响应/渲染/失败保留NAS|generated/NAS|
+|scripts/annotation/freeze_human_tool_review_plan.py|--run RUN；仅从冻结公共队列按源图去重，种子20260920每连续20张抽1张且尾组必抽，两道配对观察共同核查；写入review_plan.json|active|
+|tests/test_human_tool_review_plan.py|验证源图配对共同抽样、20张分组、尾组和不完整配对拒绝|active|
+|artifacts/runs/20261117T221500Z_pengxingchen-91_full_missing_human_tools_v2/review_plan.json|725张/1450题冻结视觉检查计划，37组，绑定队列哈希；助手来源、未验收|generated|
+|artifacts/runs/20261117T221500Z_pengxingchen-91_full_missing_human_tools_v2/visual_review_assistant.json|冻结计划的增量助手视觉核验记录，绑定plan/result/实际观察哈希；明确非人工、evidence_verified=false，错误组才扩查|generated/active|
+|scripts/annotation/audit_human_tool_api_run.py|--run RUN；终态只读核对1450题结果全集、输入身份、原图/渲染哈希、失败回退及汇总计数，写completion_audit.json；不调用模型或接受标签|active|
+|tests/test_human_tool_api_audit.py|验证成功渲染、真实不可用、错题身份和伪造回退的审计边界|active|
+|scripts/annotation/prepare_human_tool_review_expansion.py|--run TOOL_RUN --out NEW --group N；仅从冻结公共队列展开发生错误的20张源图/配对问题，不读取答案、监督或几何|active|
+|tests/test_human_tool_review_expansion.py|验证扩查成员全集、每图两题和不完整配对拒绝|active|
+|artifacts/pipeline_full_v1/repair_v2/tool_review_expansion_20261118T0701Z/|第8组题目有效性错误触发的20张/40题冻结扩查公共队列，绑定原队列、抽查计划和助手决定哈希；待主API退出后独立盲核|generated|
+|scripts/annotation/run_human_tool_validity_review.py|prepare/run；原图＋两道公共问题→第三方API盲核主体/动作/目标是否唯一对应，不询问答案、不读取监督/旧几何；4并发、机器证据不自动接收|active|
+|tests/test_human_tool_validity_review.py|验证valid必须三项均真且无issue，invalid/uncertain保留原因，拒绝答案等额外字段|active|
+|artifacts/runs/20261117T230400Z_pengxingchen-91_human_tool_validity_group8_v1/|第8组20张独立题目有效性盲核run；已prepare并冻结模型/提示/源码，launch_after_main_audit.sh只在主任务完整审计通过后启动，无并发API|generated/queued|
+|artifacts/runs/20261117T221500Z_pengxingchen-91_full_missing_human_tools_v2/launch_post_api_audit.sh|当前run专属后台接续器；每30秒只读检查full_status，只有原PID终态complete并退出后执行completion audit；失败不重启、不改结果|generated/active|
 
 
 ## 人物工具API接续与坐标冲突独立盲核
@@ -1232,13 +1263,23 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/batch149_189_retry_*`：生成资产，549条扩查记录的409项去重盲核队列、来源绑定、处置和冻结计划；供verify_full_coordinate_labels.py prepare/run读取，排除既有队列，不向API提供审核答案。
 
 - `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/generated1_retry_*`：生成资产，1项既有API生成问题的冻结队列、来源及计划；供独立盲核，不含监督答案，不计原题成绩。
-- `artifacts/runs/20261117T113726Z_pengxingchen-91_assistant_review_retry_v4/`及`artifacts/runs/20261117T113800Z_pengxingchen-91_generated_question_retry_v2/`：生成运行目录，verify_full_coordinate_labels.py prepare产生冻结队列、配置与源码快照，分别409原题及1生成题，尚未运行。
+- `artifacts/runs/20261117T113726Z_pengxingchen-91_assistant_review_retry_v4/`及`artifacts/runs/20261117T113800Z_pengxingchen-91_generated_question_retry_v2/`：生成运行目录；冻结409原题及1既有生成题的盲核输入、逐项raw、终态和完成审计。前者360暂定/49未解决，后者1未解决；均非最终接收且未训练。
 
 - `artifacts/pipeline_full_v1/repair_v2/overlay_merge_diagnostic_20261117T1141Z.json`：生成诊断，记录已完成标签合并时唯一生成题来源冲突及后续核验动作；无发布输出。
 
 - `scripts/annotation/assemble_full_repair.py`：活动合并入口，新增空原题的哈希绑定前序修订来源支持，拒绝无来源/不同题；`tests/test_full_repair_assembly.py`包含对应来源链与原题优先回归检查。
 
 - `artifacts/pipeline_full_v1/repair_v2/overlay_completed_20261117T1144Z/`：生成候选快照，由assemble_full_repair.py合并已完成修订，含输入/监督/工具/审核绑定、342题缺项清单及alignment_audit.json；不代表最终验收，运行中的627项未纳入。
+
+- `artifacts/pipeline_full_v1/repair_v2/overlay_completed_20261117T1545Z/`：生成候选快照；逐项合并全部已完成标签覆盖和888题人物工具覆盖，提供5837库存的去重权威状态（1893历史复用、2889暂定、1055未解决）及800题动态工具缺项；不是最终验收。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/full_unresolved_legacy796_retry_*`：生成冻结队列与计划；输入为最新覆盖层中仍绑定旧base/首轮repair且已有问题的796条未解决记录，排除31张无题图并验证与先前覆盖队列无交集；不含旧答案，供新版像素坐标盲重试。
+
+- `artifacts/runs/20261117T155026Z_pengxingchen-91_full_unresolved_legacy_retry_v5/`：生成运行目录；796条旧未解决标签的第三方API盲重试、冻结源码/配置、原子状态和逐项raw，tmux可恢复；运行中，不代表接收。
+
+- `scripts/annotation/generate_full_coordinate_labels.py`：活动CLI；为没有原题的库存图先盲生成问题，再固定生成问题进行独立像素坐标复核；输入冻结空问题队列/计划，输出独立provisional/unresolved run，不读取旧答案、不训练。
+
+- `artifacts/pipeline_full_v1/repair_v2/assistant_review_v1/full_unresolved_blank31_*`及`artifacts/runs/20261117T155500Z_pengxingchen-91_blank_question_generation_v1/`：生成资产；31张无原题/无既有生成题库存的独立生成计划、冻结队列和prepared run，须在796条任务完成后顺序运行，当前无API结果。
 
 - `artifacts/pipeline_full_v1/repair_v2/missing_tools_20261117T1148Z/`：生成公共工具缺项队列和计划，来自已完成覆盖层的342题，176肢体/166头部；绑定快照及排除队列哈希，不含审核几何，尚未运行。
 
@@ -1270,3 +1311,16 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/pipeline_full_v1/repair_v2/revised_label_review_v1/correction_compilation_audit_v4.json`：生成249图审核身份与修订编译审计，绑定原图/父标签/修订/队列，验证原题不变；不覆盖v3，不代表最终接受。
 
 - `artifacts/pipeline_full_v1/repair_v2/verification_20261117T1302Z/`：生成249图核查检查点完整unittest日志与结果哈希，445项通过；非全量最终验收。
+
+- `artifacts/pipeline_full_v1/repair_v2/tool_visual_review_v1/`：生成实际原图/工具渲染核查记录，绑定公共问题与图像哈希；固定组错误触发扩查队列；fixed_sample_ledger_*覆盖全部198组，保留缺题/缺观察状态；撤回清单供最终发布原图回退，禁止改写旧工具结果。
+
+- `artifacts/pipeline_full_v1/repair_v2/overlay_completed_20261118T0400Z/`：生成候选快照；合并全部终态标签覆盖，提供5837库存的最新去重状态（1893历史复用、3362暂定、582未解决）、8064题及1198题人物工具缺项；不是最终验收。
+- `scripts/annotation/adjudicate_full_consensus_geometry.py`：活动CLI；prepare从最新覆盖层选择至少两次独立有效盲审语义一致的未解决项，run在不暴露共识答案的条件下调用第三方API重标像素几何，仅在新答案匹配冻结共识且schema有效时生成版本化暂定覆盖；不训练、不改写历史。
+- `artifacts/runs/20261117T200600Z_pengxingchen-91_consensus_geometry_smoke_v1/`：生成真实smoke；4项共识几何重标终态3暂定/1答案冲突未解决，逐项raw和状态留NAS，非最终接收。
+- `artifacts/runs/20261117T200100Z_pengxingchen-91_consensus_geometry_v2/`：生成终态运行；377项共识几何第三方API任务、冻结队列/源码/配置、逐项raw、完成审计和恢复脚本，263恢复/114未解决，非人工真值。
+
+- `artifacts/pipeline_full_v1/repair_v2/overlay_completed_20261118T0500Z/`：生成候选快照；有序合并全部终态标签覆盖，最新去重状态为5837库存中1893历史复用、3639机器暂定、305未解决，8397题；alignment_audit验证集合、历史接受来源及输入监督隔离，非最终人工验收。
+- `artifacts/runs/20261117T200100Z_pengxingchen-91_consensus_geometry_v2/`及`artifacts/runs/20261117T205200Z_pengxingchen-91_consensus_geometry_retry_v3/`：生成终态运行；前者377项中263恢复/114未解决，后者19项格式/不确定尾部中14恢复/5未解决；completion_audit绑定逐项结果、共识及源码，均非人工真值。
+- `scripts/annotation/adjudicate_full_semantic_conflicts.py`：活动CLI；为有冻结问题的未解决库存生成匿名候选机器判断，第三方API裁定读取候选、独立盲复核不读取候选，仅两者有效且语义一致时输出机器暂定标签；保留无题及冲突项，不训练。
+- `artifacts/runs/20261117T210000Z_pengxingchen-91_semantic_adjudication_smoke_v1/`及`artifacts/runs/20261117T210500Z_pengxingchen-91_semantic_adjudication_stratified_smoke_v1/`：生成真实smoke；首批4项0恢复，五类分层10项1恢复，证明困难尾部低收益但流程可保守拒绝。
+- `artifacts/runs/20261117T211000Z_pengxingchen-91_semantic_adjudication_v1/`：生成运行目录；274项最终机器语义裁定＋候选不可见盲复核的冻结队列、源码、恢复脚本和原子状态，当前tmux运行中；31张无题图不入队，不代表最终接收。

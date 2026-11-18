@@ -2,7 +2,8 @@
 
 Usage: --base RUN --repair RUN --reconciliation DIR --out NEW_DIR [--preview] [--label-overlay RUN] [--human-tools API_RUN].
 Writes candidate inputs, separate labels, observation references, public missing-
-tool queue and review bindings. Never publishes acceptance or writes input runs.
+tool queue and review bindings. Repeated human-tool IDs form an ordered,
+identity-checked repair chain. Never publishes acceptance or writes input runs.
 """
 import argparse
 from collections import Counter
@@ -55,11 +56,20 @@ def load_overlay(run,base,kind,preview):
 
 
 def verify_label_identity(row,packet,annotation,old_annotation,prior_annotation=None):
-    """Allow a generated question only from an already hash-bound prior annotation."""
+    """Allow a generated question only from an already hash-bound prior annotation.
+
+    An inventory image can legitimately remain questionless after a blind generation
+    attempt.  Such a record may be carried forward only as unresolved; it must not
+    acquire a question or become a trainable provisional label through this path.
+    """
     assert packet['id']==row['id'] and packet['image_sha256']==row['image_sha256']
     assert packet['category']==row['category'] and packet.get('options',[])==row.get('options',[])
     expected=row['question'] or old_annotation['question'] or (prior_annotation or {}).get('question','')
-    assert expected,'missing bound question provenance'
+    if not expected:
+        assert not packet.get('question') and not annotation.get('question'),'questionless overlay invented a question'
+        assert annotation.get('status')=='unresolved','questionless overlay cannot become trainable'
+        assert annotation['id']==row['id'] and annotation.get('evidence_verified') is False
+        return
     assert packet['question']==expected and annotation['question']==expected,'label overlay changed original/frozen question'
     assert annotation['id']==row['id'] and annotation.get('evidence_verified') is False
 
@@ -69,6 +79,19 @@ def tool_overlay_identity(question,packet,result):
     assert result['input_identity']==expected,'result does not match frozen tool request'
     assert result['question_id']==packet['id'] and result['status'] in ('ok','unavailable')
     return same_question(question,expected)
+
+
+def latest_matching_tool_overlay(question,candidates):
+    """Return only the latest real execution bound to the exact current request."""
+    selected=None
+    for packet,result in candidates:
+        if tool_overlay_identity(question,packet,result):selected=result
+    return selected
+
+
+def unresolved_question_state(review):
+    """Classify retained source questions independently of trainable compilation."""
+    return 'with_question' if review.get('annotation_has_question') else 'questionless'
 
 
 def assemble(args):
@@ -83,8 +106,17 @@ def assemble(args):
     for kind,paths,target in [('labels',getattr(args,'label_overlay',[]) or [],label_overlays),('human_tools',getattr(args,'human_tools',[]) or [],human_overlays)]:
         for path in paths:
             entries,state=load_overlay(path,base,kind,args.preview)
-            assert not (set(entries)&set(target)),'overlapping overlays require explicit reconciliation'
-            target.update(entries);overlay_states.append(state)
+            if kind=='labels':
+                # Label repairs are an ordered, identity-checked chain.  A later
+                # overlay may supersede an earlier record only after verification
+                # against the currently bound annotation below.
+                for sid,entry in entries.items():target.setdefault(sid,[]).append(entry)
+            else:
+                # Later complete executions may supersede an older result for the
+                # same ID, but only after exact request identity verification in
+                # latest_matching_tool_overlay below.
+                for qid,entry in entries.items():target.setdefault(qid,[]).append(entry)
+            overlay_states.append(state)
     data=Path(config['data']);inventory=read_jsonl(data/'inventory.jsonl');label_ids={r['id'] for r in read_jsonl(repair/'labels_queue.jsonl')};tool_ids={r['id'] for r in read_jsonl(repair/'tools_queue.jsonl')}
     reconciliation=read(rec/'reconciliation.json');assert Path(reconciliation['run'])==base and reconciliation['status']=='complete'
     def process(row):
@@ -101,10 +133,11 @@ def assemble(args):
             ann=bound(ann_path) if ann_path!=oldpath else old_ann
             label_pending=sid in label_ids and not newpath.exists()
             if sid in label_overlays:
-                overlay,packet=label_overlays[sid];op=overlay/'items'/sid/'annotation.json'
-                if op.exists():
-                    candidate=bound(op);verify_label_identity(row,packet,candidate,old_ann,ann);ann=candidate;ann_path=op;label_pending=False
-                else:label_pending=True
+                for overlay,packet in label_overlays[sid]:
+                    op=overlay/'items'/sid/'annotation.json'
+                    if op.exists():
+                        candidate=bound(op);verify_label_identity(row,packet,candidate,old_ann,ann);ann=candidate;ann_path=op;label_pending=False
+                    else:label_pending=True
             pairs=core.make_pairs(row,ann);old_pairs={q['question_id']:q for q in core.make_pairs(row,old_ann)}
             gold={q['question_id']:dict(question_id=q['question_id'],semantic_answer=q['semantic_answer'],accepted=False,evidence_verified=False) for q in pairs};native={}
         else:
@@ -129,19 +162,22 @@ def assemble(args):
                 observation,reason=select_observation(q,historical,tool)
             else:observation,reason=select_observation(q,old_pairs.get(qid),tools.get(qid))
             if qid in human_overlays:
-                overlay,packet=human_overlays[qid];op=overlay/'items'/qid/'result.json'
-                if op.exists():
-                    candidate=bound(op)
-                    if tool_overlay_identity(q,packet,candidate):
-                        observation=candidate;reason=None
-                        if candidate['status']=='ok':
-                            assert sha256(candidate['image'])==candidate['proposed_image_sha256'],'tool image changed'
-                else:tool_pending=True
+                candidates=[];missing_overlay_result=False
+                for overlay,packet in human_overlays[qid]:
+                    op=overlay/'items'/qid/'result.json'
+                    if op.exists():candidates.append((packet,bound(op)))
+                    else:missing_overlay_result=True
+                candidate=latest_matching_tool_overlay(q,candidates)
+                if candidate is not None:
+                    observation=candidate;reason=None
+                    if candidate['status']=='ok':
+                        assert sha256(candidate['image'])==candidate['proposed_image_sha256'],'tool image changed'
+                elif missing_overlay_result:tool_pending=True
             if observation is None:
                 required.append(dict(question_id=qid,pair_id=sid,image=row['image'],image_sha256=row['image_sha256'],question=q['question'],category=row['category'],options=q.get('options',[]),width=row['width'],height=row['height'],reason=reason))
                 observation=dict(status='not_run',image=row['image'],failure=reason,evidence_verified=False)
             obs.append(dict(question_id=qid,observation=observation,repair_pending=tool_pending))
-        review=dict(id=sid,category=row['category'],annotation_path=str(ann_path) if ann_path else None,annotation_status=ann['status'] if ann else 'historically_accepted',source_image=row['image'],image_sha256=row['image_sha256'],label_repair_pending=label_pending,tool_repair_pending=tool_pending,missing_tool_questions=len(required),question_ids=[q['question_id'] for q in pairs],bindings=bindings,accepted=False,evidence_verified=False)
+        review=dict(id=sid,category=row['category'],annotation_path=str(ann_path) if ann_path else None,annotation_status=ann['status'] if ann else 'historically_accepted',annotation_has_question=bool(ann.get('question')) if ann else bool(pairs),source_image=row['image'],image_sha256=row['image_sha256'],label_repair_pending=label_pending,tool_repair_pending=tool_pending,missing_tool_questions=len(required),question_ids=[q['question_id'] for q in pairs],bindings=bindings,accepted=False,evidence_verified=False)
         return dict(id=sid,category=row['category'],disposition=row['disposition'],inputs=inputs,supervision=list(gold.values()),observations=obs,required_tools=required,bindings=bindings,review=review)
     with ThreadPoolExecutor(max_workers=12) as pool:records=list(pool.map(process,inventory))
     out.mkdir(parents=True)
@@ -154,7 +190,8 @@ def assemble(args):
     ids=[q['question_id'] for r in records for q in r['inputs']];assert len(ids)==len(set(ids))
     assert set(ids)=={q['question_id'] for r in records for q in r['supervision']}
     assert set(ids)=={q['question_id'] for r in records for q in r['observations']}
-    summary=dict(status='preview_not_final' if args.preview else 'awaiting_actual_review',created=core.now(),host=socket.gethostname(),base=str(base),repair=str(repair),reconciliation=str(rec),source_sha256=sha256(__file__),inventory_sha256=sha256(data/'inventory.jsonl'),repair_states=states,overlay_states=overlay_states,inventory_images=len(records),questions=len(ids),candidate_sources=sum(bool(r['inputs']) for r in records),annotation_status=Counter(r['review']['annotation_status'] for r in records if r['review']),missing_tool_questions=sum(len(r['required_tools']) for r in records),missing_tool_categories=Counter(x['category'] for r in records for x in r['required_tools']),required_review_groups=len(samples),stable_sample_groups=sum(not any(g['record'][k] for k in ('label_repair_pending','tool_repair_pending','missing_tool_questions')) for g in samples),final_acceptance=False,training_started=False)
+    unresolved=[r['review'] for r in records if r['review'] and r['review']['annotation_status']=='unresolved']
+    summary=dict(status='preview_not_final' if args.preview else 'awaiting_actual_review',created=core.now(),host=socket.gethostname(),base=str(base),repair=str(repair),reconciliation=str(rec),source_sha256=sha256(__file__),inventory_sha256=sha256(data/'inventory.jsonl'),repair_states=states,overlay_states=overlay_states,inventory_images=len(records),questions=len(ids),candidate_sources=sum(bool(r['inputs']) for r in records),annotation_status=Counter(r['review']['annotation_status'] for r in records if r['review']),unresolved_question_state=Counter(unresolved_question_state(r) for r in unresolved),missing_tool_questions=sum(len(r['required_tools']) for r in records),missing_tool_categories=Counter(x['category'] for r in records for x in r['required_tools']),required_review_groups=len(samples),stable_sample_groups=sum(not any(g['record'][k] for k in ('label_repair_pending','tool_repair_pending','missing_tool_questions')) for g in samples),final_acceptance=False,training_started=False)
     core.atom(out/'summary.json',summary);print(json.dumps(summary,ensure_ascii=False),flush=True)
 
 
