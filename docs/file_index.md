@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 官方训练原题复标 v3
+
+[官方训练池与复标队列](../data/annotations/native_official_v3/README.md)：scripts/annotation/extend_official_pool.py（活动）从官方三份题表、v2 与隔离记录生成训练输入、官方金标和逐图处置；relabel 子命令生成独立 NAS 视觉复核记录。
+
 ## 已标注图上的官方原题扩充（v2）
 
 [扩充版原题清单](../data/annotations/native_official_v2/README.md)（活动）：已发布训练图上的官方原题输入、独立监督、来源、排除表和文件哈希。scripts/annotation/native_official.py 的 expand 子命令从库存及官方题库生成此目录，旧 freeze/score 入口保留。

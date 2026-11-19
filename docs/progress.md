@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 官方训练原题复标 v3
+
+[官方训练池与复标队列](../data/annotations/native_official_v3/README.md)已生成：官方金标训练池 2152 题，新 446 题视觉重标已在 pengxingchen-91 的 sf-native-original-relabel-v3 tmux 启动；不可把准备完成当作复核完成。源基点 4cb006eb，466项测试通过。运行目录及恢复说明见链接。
+
 ## 已标注图上的官方原题扩充（v2）
 
 [扩充版原题清单](../data/annotations/native_official_v2/README.md)已完成：1153→1706，人物365→918，动物788不变。556道验证和1107道测试不变；主机 pengxingchen-91，基点 fa7e9d13，完整测试466项通过，无训练或驻留进程。下一步用 v2 做原图基线与 SFT。
