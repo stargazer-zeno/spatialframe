@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 原题清单与评分器（活动）
+
+[生成及评分入口](../scripts/annotation/native_official.py)从官方题库及项目保护记录生成分离的输入、金标、来源及排除表，并读取逐题预测评分；[评分测试](../tests/test_native_official.py)覆盖换序、无效、重复与缺失预测。生成文件按目录登记，命令、来源和校验见[冻结清单与验收报告](../data/annotations/native_official_v1/README.md)。
+
 ## 论文任务选择调研（2026-11-19）
 
 [docs/mirrorqa_native_pipeline_research.md](mirrorqa_native_pipeline_research.md)（现行研究设计）：供下一阶段建立原题清单、评分器及安排主实验时使用。输入为官方 MirrorQA 题表与评分实现、项目发布/训练清单、历史实测报告及相关论文；输出为任务决策、来源重叠证据、主比较与停止条件。
