@@ -1,5 +1,11 @@
 # 文件介绍与目录索引
 
+用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
+
+## 论文任务选择调研（2026-11-19）
+
+[docs/mirrorqa_native_pipeline_research.md](mirrorqa_native_pipeline_research.md)（现行研究设计）：供下一阶段建立原题清单、评分器及安排主实验时使用。输入为官方 MirrorQA 题表与评分实现、项目发布/训练清单、历史实测报告及相关论文；输出为任务决策、来源重叠证据、主比较与停止条件。
+
 ## 实验前最终清点资产（2026-11-18）
 
 `scripts/annotation/prepare_native_inventory.py` 从发布表、冻结库存、原题库及绑定标注生成原题清单。在任务 checkout 执行 `PYTHONPATH=src python scripts/annotation/prepare_native_inventory.py 新目录`。活动目录 `data/annotations/experiment_inventory_v1/` 按用途分为输入、监督、逐图处置、哈希清单与中文 README；原图和审核明细保留在 NAS。
@@ -22,7 +28,6 @@
 - `scripts/annotation/finalize_full_human_tool_review.py` 根据组内盲核与扩查移除问题对、撤回错位观察，输出候选快照。回归测试为 `tests/test_finalize_full_human_tool_review.py`。
 - `artifacts/pipeline_full_v1/repair_v2/last_retry_compiled_v1/` 保存最后一轮编题记录。对应新增人物工具资产位于 `artifacts/runs/20261118T062717Z_pengxingchen-91_last_retry_human_tools/`。
 
-用途：人工快速定位文件及其作用。使用方式：按路径查表；每次新增、移动、删除或改变文件职责时同一提交更新。手写代码/配置/文档逐项登记，数据与自动产物按目录分组，避免逐图维护。历史文件头按后续修改逐步补齐。
 
 GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留主机／进程／GPU UUID、脚本校验值及实际终态（Git跟踪；用户已取消驻留，不自动重启）；`artifacts/runs/*gpu0_hold*/`（含早期20261015_gpu0_hold_pengxingchen-91目录）包含一次性驻留脚本与实时状态；当前run由gpu_hold.json指向，历史异常退出身份及重启记录保存在同一trajectory_sft_v1目录（NAS运行产物），输入固定GPU UUID，输出状态JSON，供后续同卡交接，不是系统独占锁。
 
