@@ -61,7 +61,7 @@ def score(gold, predictions, circular=False):
             'by_family_total': dict(Counter(r['family'] for r in gold))}
 
 
-def freeze(dest):
+def freeze(dest, expand=False):
     if dest.exists():
         raise FileExistsError(dest)
     files = {}
@@ -79,6 +79,8 @@ def freeze(dest):
     q = {r['question_id']:r for p in [rel/'animal_inputs.jsonl',native/'human_native_inputs.jsonl'] for r in rows(bind(p))}
     sup = {r['question_id']:r for p in [rel/'supervision.jsonl',native/'human_native_supervision.jsonl'] for r in rows(bind(p))}
     human = {r['source_id']:r['native_question_id'] for r in rows(bind(native/'human_native_dispositions.jsonl')) if r['status']=='scorable'}
+    paired = {r['source_id'] for r in rows(native/'human_native_dispositions.jsonl') if r['status']=='paired_label_only'}
+    inventory = {r['id']:r for r in inv}
     dec = {r['image']:r for r in csv.DictReader(bind(ROOT/'data/mirrorqa_dedup_v1/dedup_decisions.csv').read_text().splitlines())}
     snapshot = json.loads(bind(ROOT/'data/mirrorqa_dedup_v1/build_summary.json').read_text())
     parent = {}
@@ -122,23 +124,28 @@ def freeze(dest):
             reason = 'outside_official_train'
         elif oldroles[dec[n]['source_group']]!={'train'}:
             reason = 'official_group_overlap'
-        elif not qid:
+        elif not qid and not (expand and sid in paired):
             reason = 'no_reviewed_native_question'
         else:
             _, orig = official[n]
             assert dec[n]['sha256']==r['image_sha256']
-            assert (q[qid]['question'],q[qid]['options'])==(orig['question'],orig['options'])
+            binding = q[qid] if qid else inventory[sid]
+            assert (binding['question'],binding['options'])==(orig['question'],orig['options'])
             candidates[r['category']]+=1
             g = find(r['image_sha256'])
             if roles[g]!={'train'} or g in protected:
                 reason = 'linked_holdout_or_historical_exclusion'
+            elif not qid:
+                assert inventory[sid]['image_sha256']==dec[n]['sha256']
+                allowed[n] = dict(source_id=sid, annotation_question=None, reviewed_answer=None,
+                                  annotation_scope='paired_only', evidence_verified=False)
             else:
                 ans = sup[qid]
                 idx = ans['option_index'] if 'option_index' in ans else next(int(i) for i,v in q[qid]['option_mapping'].items() if v==ans['semantic_answer'])
                 allowed[n] = dict(source_id=sid, annotation_question=qid, reviewed_answer=LETTERS[idx], evidence_verified=False)
         if reason:
             excluded.append(dict(source_id=sid,image=n,reason=reason))
-    assert candidates=={'human':365,'animal':788}
+    assert candidates=={'human':918 if expand else 365,'animal':788}
     buckets=defaultdict(list)
     images={}
     for n,(s,r) in official.items():
@@ -164,6 +171,13 @@ def freeze(dest):
         out=Path(tmp)/'release';out.mkdir()
         for k,v in buckets.items(): write(out/(k+'.jsonl'),v)
         manifest=dict(candidates=candidates,counts={s:dict(Counter(r['family'] for r in buckets[s+'_gold'])) for s in ('train','val','test')}, inputs=files, outputs={p.name:digest(p.read_bytes()) for p in sorted(out.iterdir())})
+        if expand:
+            prior = A/'native_official_v1'
+            for split in ('val','test'):
+                for kind in ('inputs','gold'):
+                    name=f'{split}_{kind}.jsonl'
+                    assert (out/name).read_bytes()==(prior/name).read_bytes()
+            manifest['training_policy']='released_train_images_with_official_original'
         (out/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
         out.rename(dest)
     print(json.dumps(manifest['counts']))
@@ -172,7 +186,8 @@ def freeze(dest):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__); subs=cli.add_subparsers(dest='cmd',required=True)
     subs.add_parser('freeze').add_argument('dest',type=Path)
+    subs.add_parser('expand').add_argument('dest',type=Path)
     sc=subs.add_parser('score');sc.add_argument('gold',type=Path);sc.add_argument('predictions',type=Path);sc.add_argument('--circular',action='store_true')
     args=cli.parse_args()
-    if args.cmd=='freeze': freeze(args.dest)
+    if args.cmd in ('freeze','expand'): freeze(args.dest, args.cmd=='expand')
     else: print(json.dumps(score(rows(args.gold),rows(args.predictions),args.circular)))

@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 已标注图上的官方原题扩充（v2）
+
+[扩充版原题清单](../data/annotations/native_official_v2/README.md)（活动）：已发布训练图上的官方原题输入、独立监督、来源、排除表和文件哈希。scripts/annotation/native_official.py 的 expand 子命令从库存及官方题库生成此目录，旧 freeze/score 入口保留。
+
 ## 原题清单与评分器（活动）
 
 [生成及评分入口](../scripts/annotation/native_official.py)从官方题库及项目保护记录生成分离的输入、金标、来源及排除表，并读取逐题预测评分；[评分测试](../tests/test_native_official.py)覆盖换序、无效、重复与缺失预测。生成文件按目录登记，命令、来源和校验见[冻结清单与验收报告](../data/annotations/native_official_v1/README.md)。
