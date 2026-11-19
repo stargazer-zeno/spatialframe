@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 全官方训练集覆盖标注
+
+[全覆盖复标协议](../data/annotations/native_official_full_review_v1/README.md)已冻结 3880 道处置名单（1153 复用、446 处理中、2281 自动接续）；源 3e2c8d63，主机 pengxingchen-91，双 tmux 与接续锁已核验，详见链接。当前为后台运行中，非最终验收。
+
 ## 官方训练原题复标 v3
 
 [官方训练池与复标队列](../data/annotations/native_official_v3/README.md)已生成：官方金标训练池 2152 题，新 446 题视觉重标已在 pengxingchen-91 的 sf-native-original-relabel-v3 tmux 启动；不可把准备完成当作复核完成。源基点 4cb006eb，466项测试通过。运行目录及恢复说明见链接。

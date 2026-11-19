@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 全官方训练集覆盖标注
+
+[全覆盖复标协议](../data/annotations/native_official_full_review_v1/README.md)：scripts/annotation/relabel_official_all.py 提供 prepare/follow/report，输入官方原题和 v2/v3，输出互斥覆盖表、补标队列及 NAS 逐题处置。
+
 ## 官方训练原题复标 v3
 
 [官方训练池与复标队列](../data/annotations/native_official_v3/README.md)：scripts/annotation/extend_official_pool.py（活动）从官方三份题表、v2 与隔离记录生成训练输入、官方金标和逐图处置；relabel 子命令生成独立 NAS 视觉复核记录。

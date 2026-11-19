@@ -2,6 +2,10 @@
 
 用途：规定当前研究主线、里程碑及顺序；续接前核对[当前进度](progress.md)。
 
+## 全官方训练集覆盖标注
+
+[全覆盖复标协议](../data/annotations/native_official_full_review_v1/README.md)优先完成两批 API 复标及终验。对官方 train 原题不因历史划分跳过标注，实验隔离规则独立保存。
+
 ## 官方训练原题复标 v3
 
 使用[官方训练池与复标队列](../data/annotations/native_official_v3/README.md)的 2152 道官方原题做后续原图 SFT；视觉复标独立处理 446 个新增源，先核查后台产物和抽查，再使用视觉监督。下方 v2 为历史。
