@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 2026-11-20 原题最后一轮复标
+
+scripts/annotation/native_last_review.py（活动）读取已完成两批原题回执与冻结输入，用第三方 API 做最后一轮像素标注、独立审核、分组验收，输出处置与训练子集；运行及恢复见[最后一轮复标与验收](../data/annotations/native_official_full_review_v1/README.md)。
+
 ## 全官方训练集覆盖标注
 
 [全覆盖复标协议](../data/annotations/native_official_full_review_v1/README.md)：scripts/annotation/relabel_official_all.py 提供 prepare/follow/report，输入官方原题和 v2/v3，输出互斥覆盖表、补标队列及 NAS 逐题处置。

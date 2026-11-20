@@ -2,6 +2,10 @@
 
 用途：规定当前研究主线、里程碑及顺序；续接前核对[当前进度](progress.md)。
 
+## 2026-11-20 原题最后一轮复标
+
+[最后一轮复标与验收](../data/annotations/native_official_full_review_v1/README.md)仅做一次语义复标；完成后台计算后复算抽查/扩查、逐题结果、训练/评测隔离和真实通过数，再发布验收后训练清单。不自动训练。
+
 ## 全官方训练集覆盖标注
 
 [全覆盖复标协议](../data/annotations/native_official_full_review_v1/README.md)优先完成两批 API 复标及终验。对官方 train 原题不因历史划分跳过标注，实验隔离规则独立保存。

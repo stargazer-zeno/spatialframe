@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 2026-11-20 原题最后一轮复标
+
+[最后一轮复标与验收](../data/annotations/native_official_full_review_v1/README.md)已启动（源基点 7b31ab0c，主机 pengxingchen-91，tmux sf-native-last-review）。1253 条重审、训练合格 466 条优先；之后统一验收既有 1474 条暂定标签与本轮恢复项。当前运行中，尚无最终通过数。完整 unittest 466 项通过。
+
 ## 全官方训练集覆盖标注
 
 [全覆盖复标协议](../data/annotations/native_official_full_review_v1/README.md)已冻结 3880 道处置名单（1153 复用、446 处理中、2281 自动接续）；源 3e2c8d63，主机 pengxingchen-91，双 tmux 与接续锁已核验，详见链接。当前为后台运行中，非最终验收。
