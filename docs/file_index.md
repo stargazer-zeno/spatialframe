@@ -2,6 +2,11 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 冻结原题训练集并启动 SFT
+
+- [原题 SFT 入口](../scripts/train_native_sft_v1.py)（现行）：使用 spatialframe 环境及本 checkout 的 PYTHONPATH=src，参数为新的输出目录，可加 --smoke；核验固定清单与图像，训练语言 LoRA，输出协议、逐步记录、最终权重和哈希。
+- `artifacts/runs/native_sft_v1_20261120T145921Z_pengxingchen-91/`（生成，NAS）：含运行脚本快照、console.log、unittest.log 及独立的 smoke、train 目录。
+
 ## 内部划分复查：新版训练清单
 
 scripts/annotation/reaudit_native_train.py（活动）从官方原题、来源分组、保护记录和 v1 验收表生成[858题复查与新版训练清单](../data/annotations/native_final_review_v2/README.md)；新目录批量索引输入、金标、标注索引、来源、逐题复查及哈希。
