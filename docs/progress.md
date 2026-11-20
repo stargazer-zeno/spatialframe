@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 2026-11-20 原题最终验收完成
+
+[最终复标验收与可训练清单](../data/annotations/native_final_review_v1/README.md)已交付。3880 道闭合，2547 道标注验收通过，1627 道可训练（825 人物、802 动物）。本次最后一轮挽回 226 道可训练原题。主机 pengxingchen-91，后台任务已退出；NAS 运行和哈希在发布 manifest，发布前基点 a8f7f5e2。终验、清单复算与 466 项测试通过。1 个耗尽技术重试的非训练来源、10 个不合规响应未接收。未启动训练。
+
 ## 2026-11-20 原题最后一轮复标
 
 [最后一轮复标与验收](../data/annotations/native_official_full_review_v1/README.md)已启动（源基点 7b31ab0c，主机 pengxingchen-91，tmux sf-native-last-review）。1253 条重审、训练合格 466 条优先；之后统一验收既有 1474 条暂定标签与本轮恢复项。当前运行中，尚无最终通过数。完整 unittest 466 项通过。
