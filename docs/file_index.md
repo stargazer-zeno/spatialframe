@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 最后一轮原题复标的独立核验入口
+
+[scripts/annotation/check_native_last_review.py](../scripts/annotation/check_native_last_review.py)：在任务环境传入真实 run 目录；运行中从已落盘回执核对恢复候选数，结束后独立复算抽查与扩查、分母、官方金标与可训练交集。只读，不重发 API。
+
 ## 2026-11-20 原题最后一轮复标
 
 scripts/annotation/native_last_review.py（活动）读取已完成两批原题回执与冻结输入，用第三方 API 做最后一轮像素标注、独立审核、分组验收，输出处置与训练子集；运行及恢复见[最后一轮复标与验收](../data/annotations/native_official_full_review_v1/README.md)。
