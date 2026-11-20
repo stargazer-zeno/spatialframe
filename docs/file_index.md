@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 内部划分复查：新版训练清单
+
+scripts/annotation/reaudit_native_train.py（活动）从官方原题、来源分组、保护记录和 v1 验收表生成[858题复查与新版训练清单](../data/annotations/native_final_review_v2/README.md)；新目录批量索引输入、金标、标注索引、来源、逐题复查及哈希。
+
 ## 2026-11-20 原题最终验收完成
 
 [发布入口](../scripts/annotation/publish_native_last_review.py)读取冻结上游、NAS 回执和完整验收 run，经独立复算、按题绑定标注与官方金标后输出[最终复标验收与可训练清单](../data/annotations/native_final_review_v1/README.md)。目录按批包含通过索引、监督与输入、全库处置、分组和哈希；历史版本保留。
