@@ -88,8 +88,8 @@ def train(run,arm,seed,smoke=False):
     out=run/('smoke' if smoke else f'{arm}_{seed}')
     out.mkdir()
     gold={r['id']:g['answer'] for r,g,_ in frozen_rows()}
-    set_seed(seed)
     m,proc=model_and_processor(INIT,True)
+    set_seed(seed)
     named={n:p for n,p in m.named_parameters() if p.requires_grad}
     assert named and all('language_model' in n and 'lora_' in n for n in named)
     name=next(n for n in named if 'lora_B' in n)
