@@ -4,7 +4,7 @@
 
 ## 原题回答 RL 和匹配追加 SFT 进行中
 
-主机 pengxingchen-91，启动基点 4dab2a85。NAS 运行目录 `artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91`。native-answer-assets 在 tmux 计算全部 2247 道训练原题的冻结路由并为达到阈值的训练题生成工具记录。native-answer-compare 负责绑定、smoke、训练与逐模型验证。真实状态见 routes.jsonl、results、各组 steps.jsonl 和 score.json。各组从同一最终原图 SFT 适配器加载。一组完整交付以六个模型的 556 题分数、独立核查、metrics.json 为准。
+主机 pengxingchen-91，启动基点 4dab2a85。NAS 运行目录 `artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91`。native-answer-assets 在 tmux 计算全部 2247 道训练原题的冻结路由并为达到阈值的训练题生成工具记录。native-answer-compare 负责绑定、smoke、训练与逐模型验证。真实状态见 routes.jsonl、results、各组 steps.jsonl 和 score.json。截至首次 API 中断，2247 题路由已全部确定，677 题请求工具，573 道人体肢体候选全部生成。410 道工具请求已落盘，第三方服务连续读取超时后停止；在原目录恢复，单个 native-answer-resume 会话串联剩余 API 和比较阶段，日志为 api_recovery1.log、compare_recovery1.log；首次中断的 compare.log 为已保存失败记录。各组从同一最终原图 SFT 适配器加载。一组完整交付以六个模型的 556 题分数、独立核查、metrics.json 为准。
 
 ## 原题工具路由验证已完成（2026-11-21）
 

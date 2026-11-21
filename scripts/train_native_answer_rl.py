@@ -32,9 +32,12 @@ def bind(run):
     import torch
     from PIL import Image
     protocol=read(run/'protocol.json')
-    m,proc=model_and_processor(INIT)
     labels=frozen_rows()
     routes=index(run/'routes.jsonl')
+    missing=[k for k,r in routes.items() if r['requested'] and not (run/'results'/(k+'.json')).is_file()]
+    if missing:
+        raise ValueError(f'{len(missing)} requested tool observations pending')
+    m,proc=model_and_processor(INIT)
     views=[]
     for row,_,source in labels:
         ident=row['id']
