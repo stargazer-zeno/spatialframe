@@ -6,6 +6,7 @@
 
 - [训练路由与观察](../scripts/native_answer_rl.py)（现行）由控制脚本调用，使用冻结的原题 SFT 和既有工具，输出训练题的路由、API 记录、候选和标记。
 - [训练和评价](../scripts/train_native_answer_rl.py)（现行）读取冻结原题视图，用 bind、smoke、train、eval、report 依次生成资产绑定、真实权重、逐题轨迹及比较成绩。
+- [报告与权重复核](../scripts/report_native_answer_rl.py)（现行）读取完整运行的模型、轨迹与逐题字母，在指定新目录写入中文比较报告及哈希。
 - [运行入口](../scripts/run_native_answer_rl.sh)（现行）从任务 checkout 传入 NAS 运行目录和 assets 或 compare；顺序执行，输出位于各个独立任务目录。
 - `artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91/`（NAS 生成资产）含协议、候选、逐题路由、模型和验证输出；权重与运行状态按训练种子和方法分开。
 

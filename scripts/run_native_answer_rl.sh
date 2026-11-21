@@ -30,6 +30,7 @@ compare)
         done
     done
     "$py" scripts/train_native_answer_rl.py "$run" report
+    "$py" scripts/report_native_answer_rl.py "$run" "$run/delivery"
     ;;
 *) exit 2 ;;
 esac
