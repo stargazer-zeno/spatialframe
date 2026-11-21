@@ -2,6 +2,12 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 原图 SFT 验证
+
+- [验证推理入口](../scripts/eval_native_sft_v1.py)（现行）读取冻结的验证原题、原图和最终 LoRA，生成两组逐题选项分数和官方评分。用法见模块说明。
+- [逐题复算入口](../scripts/report_native_sft_val.py)（现行）读取已完成的推理目录，以逐题分数复算成绩、纠错、致错和按来源抽样的差值区间。
+- [验证交付目录](../reports/native_sft_val_v1/)（生成记录、现行报告）收录运行协议、逐题预测、官方成绩、复算结果与中文解读；运行命令与 NAS 路径见目录说明。
+
 ## 冻结原题训练集并启动 SFT
 
 - [原题 SFT 入口](../scripts/train_native_sft_v1.py)（现行）：使用 spatialframe 环境及本 checkout 的 PYTHONPATH=src，参数为新的输出目录，可加 --smoke；核验固定清单与图像，训练语言 LoRA，输出协议、逐步记录、最终权重和哈希。

@@ -1,0 +1,33 @@
+{
+  "gpu": "GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2",
+  "before_load": "0, GPU-72f3be6a-e5c2-ba94-bfd8-48a7658e21f2, 1, 0\n1, GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95, 1, 0\n2, GPU-ea3e2ac8-9b2f-b745-e664-97383baeb898, 1, 0\n3, GPU-4f0efbd8-2ae8-d283-ad54-0f4f36e34004, 19288, 0\n",
+  "train": "artifacts/runs/native_sft_v1_20261120T145921Z_pengxingchen-91/train",
+  "adapter": {
+    "steps": 281,
+    "samples": 2247,
+    "smoke": false,
+    "weights_sha256": "05e923c764fa0027bc39f9734f07c0b2803a1e377860fdc784780293877fb07c"
+  },
+  "evaluation": {
+    "val_inputs.jsonl": "03cba9029f4c856e9f44306901edbcd94023fd43bf279063341cf2344c226261",
+    "val_gold.jsonl": "86f69889b719238bfc9323793b2bab341dd835d33f0e25cbffffd524076aa162"
+  },
+  "runner_sha256": "81ce40ecc738d4410f6ec31a293a49a7f5c5eecf192121a78a4a89aa1879ba04",
+  "base": "/root/nas/model/Qwen3.5-4B",
+  "token_ids": [
+    [
+      32
+    ],
+    [
+      33
+    ],
+    [
+      34
+    ],
+    [
+      35
+    ]
+  ],
+  "max_pixels": 262144,
+  "readout": "highest valid letter logit; first on ties"
+}
