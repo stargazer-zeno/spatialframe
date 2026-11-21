@@ -2,11 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## 原题回答 RL 和匹配追加 SFT 进行中
+## 原题回答 RL 与匹配追加 SFT 已完成（2026-11-21）
 
-训练资产已完成。运行目录 `artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91/`（pengxingchen-91，数据基点 4dab2a85），路由 2247/2247。请求 677 次，569 道用已核验的标记裁剪，108 道请求失败按原图回退，1570 道直接使用原图。训练与验证输入及冻结参考分数分别保存在 train_views.jsonl、val_views.jsonl，哈希见 bindings.json。实际保存的 API 超时失败及恢复日志保留。
-
-8 题 smoke 的两次更新与独立重载通过。正式训练已启动；三种子各一组 RL 与追加 SFT，独立初始化。tmux 会话 native-answer-resume 串联训练、验证、评分和最终报告，实时记录见各组 steps.jsonl、score.json 和 compare_recovery1.log。全部完成后读 delivery/README.md 并核查 metrics.json，尚无完整对照时以正式组已完成记录为准。468 项测试通过。
+[三种子验证报告及逐题交付](../reports/native_answer_rl_v1/README.md)。相同路由、冻结 SFT 起点 382/556。三个种子 RL 为 383、376、381；追加 SFT 为 389、384、385。全部适配器独立重载，奖励与逐题成绩复算，468 项单测通过。677 次工具请求产生 569 个可用训练观察，全部 2247 题进入各组训练。NAS 运行 ID 为 native_answer_rl_20261121T060227Z_pengxingchen-91，训练与报告代码见 7b5ce2ac，计算、后台监控均已结束。各组权重、预测与轨迹哈希见 audit.json。下一步冻结选择性工具和追加 SFT 作为最终候选，按方案准备最终训练及官方测试。
 
 ## 原题工具路由验证已完成（2026-11-21）
 

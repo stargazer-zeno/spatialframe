@@ -4,6 +4,8 @@
 
 ## 原题固定路由回答训练
 
+- [三种子验证交付](../reports/native_answer_rl_v1/README.md)（现行）：方法结论、六组原始分数与逐题对照，审计文件绑定 NAS 权重和轨迹。由训练评分及报告入口生成。
+
 - [训练路由与观察](../scripts/native_answer_rl.py)（现行）由控制脚本调用，使用冻结的原题 SFT 和既有工具，输出训练题的路由、API 记录、候选和标记。
 - [训练和评价](../scripts/train_native_answer_rl.py)（现行）读取冻结原题视图，用 bind、smoke、train、eval、report 依次生成资产绑定、真实权重、逐题轨迹及比较成绩。
 - [报告与权重复核](../scripts/report_native_answer_rl.py)（现行）读取完整运行的模型、轨迹与逐题字母，在指定新目录写入中文比较报告及哈希。
