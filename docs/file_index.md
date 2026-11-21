@@ -4,6 +4,8 @@
 
 ## 原题工具路由验证
 
+- [验证交付](../reports/native_tool_val_v1/README.md)（现行）：包含逐题选项分数、使用记录、成绩、成本和 NAS 观察索引。由观察、推理及评分入口生成。
+
 - [观察入口](../scripts/annotation/native_tool_val.py)（现行）：以选定目录依次运行 prepare、candidates、api；读取冻结验证输入，输出真实候选、匿名标记、审查与调用记录。
 - [路由与裁剪测试](../tests/test_native_tool_validation.py)（现行）：用合成选项与不可见目标几何校验归一化路由分数和裁剪范围。
 - [推理及评分](../scripts/eval_native_tool_val.py)（现行）：同一运行目录使用 infer、score；生成同裁剪双视图回答，和已保存的 SFT 直答合并，输出逐题数据、选型、成绩与成本。

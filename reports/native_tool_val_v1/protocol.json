@@ -1,0 +1,57 @@
+{
+  "thresholds": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "selection": "max correct then fewest requests then highest threshold",
+  "entropy": "natural-log softmax entropy divided by log(option count)",
+  "crop": "union of owner and target/evidence; 15% context",
+  "packet_sha256": "e66b83cf64795cd39cd1afdab053e1c58654699ced09a6e006d34c96437e1bf0",
+  "direct_sha256": "8046444f9321c0fa951e7d4f37bdcfe3b4cc3531cf9f9374626263c386991e96",
+  "model": "claude-fable-5",
+  "base_url": "https://api.mixrouter.com/v1",
+  "source_commit": "ad315ecbd0438bff566503615d06660724a2b25d",
+  "routes": {
+    "animal": 193,
+    "limb_v3": 297,
+    "face_pixel_api": 64,
+    "unsupported": 2
+  },
+  "runner_sha256": "6ae67f48fec4427aa21aced4e0df616bab2bb68ccb7366992e4092acb9f980ca",
+  "resources": {
+    "version": "visual_assistance_prep_v1",
+    "checkout": "/root/nas/spatialframe_tasks/visual-assistance-prep",
+    "source_baseline": "901bb16ab01e908b9df365de28ea193fd5bcf9a5",
+    "images": "/root/nas/spatialframe_tasks/visual-assistance-prep/data/mirrorqa_dedup_v1/images",
+    "grounding": "/root/nas/model/grounding-dino-tiny-a2bb814d",
+    "pose": {
+      "url": "https://download.openmmlab.com/mmpose/v1/projects/rtmw/onnx_sdk/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.zip",
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "package": "rtmlib==0.0.16",
+      "input_size": [
+        192,
+        256
+      ]
+    },
+    "base_model": "/root/nas/model/Qwen3.5-4B",
+    "parent_protocol_sha256": "0c3bccb6360907e03ceed9a9918a4976f9ec3811a9ca7b230b1673317d0d88ef",
+    "environment": "spatialframe",
+    "old_checkouts": "read_only",
+    "evidence_verified": false,
+    "smoke_adapter": "/root/nas/spatialframe/artifacts/runs/20261014T143346Z_pengxingchen-91_assisted_sft_cbe09391/adapter",
+    "adapter_sha256": {
+      "adapter/README.md": "455d449b78dae983f9037f763b0d1ca7c4a9a3bce5d144e4827a9f9e1480be16",
+      "adapter/adapter_config.json": "c4e13eae2de764b7f1c425a55279c4cd178671bbd20c7123166cb6664de66161",
+      "adapter/adapter_model.safetensors": "77100593af2ebf0e2622962c68d3183d4cc8a6d19663eb33e3e5b8cb81afdf8f",
+      "adapter/chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "adapter/processor_config.json": "c9a1abbf6daaf835c1be9ac041fbd7731523dbad723cf633825511526fc8f749",
+      "adapter/tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "adapter/tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182"
+    },
+    "selection_basis": "Previously accepted initial assisted checkpoint; not selected on dev"
+  },
+  "animal_control_prompt": "Answer the original multiple-choice question from the original image. Return JSON {\"prediction\":\"one of the supplied option letters\"}.",
+  "workers": 4
+}

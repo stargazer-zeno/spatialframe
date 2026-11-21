@@ -1,0 +1,187 @@
+{
+  "threshold_candidates": [
+    {
+      "threshold": 0.25,
+      "requests": 413,
+      "correct": 375
+    },
+    {
+      "threshold": 0.5,
+      "requests": 331,
+      "correct": 380
+    },
+    {
+      "threshold": 0.75,
+      "requests": 228,
+      "correct": 382
+    }
+  ],
+  "selected": {
+    "threshold": 0.75,
+    "requests": 228,
+    "correct": 382
+  },
+  "scores": {
+    "D": {
+      "correct": 372,
+      "total": 556,
+      "by_family_correct": {
+        "animal4": 79,
+        "animal2": 49,
+        "human2": 244
+      },
+      "by_family_total": {
+        "animal4": 140,
+        "animal2": 53,
+        "human2": 363
+      }
+    },
+    "F": {
+      "correct": 363,
+      "total": 556,
+      "by_family_correct": {
+        "animal4": 78,
+        "animal2": 41,
+        "human2": 244
+      },
+      "by_family_total": {
+        "animal4": 140,
+        "animal2": 53,
+        "human2": 363
+      }
+    },
+    "R": {
+      "correct": 382,
+      "total": 556,
+      "by_family_correct": {
+        "animal4": 80,
+        "animal2": 47,
+        "human2": 255
+      },
+      "by_family_total": {
+        "animal4": 140,
+        "animal2": 53,
+        "human2": 363
+      }
+    },
+    "RO": {
+      "correct": 374,
+      "total": 556,
+      "by_family_correct": {
+        "animal4": 78,
+        "animal2": 50,
+        "human2": 246
+      },
+      "by_family_total": {
+        "animal4": 140,
+        "animal2": 53,
+        "human2": 363
+      }
+    }
+  },
+  "comparisons": {
+    "R-D": {
+      "fixed": 27,
+      "broken": 17,
+      "ci95": [
+        -0.005366726296958855,
+        0.04136690647482014
+      ]
+    },
+    "R-RO": {
+      "fixed": 23,
+      "broken": 15,
+      "ci95": [
+        -0.005405405405405406,
+        0.03590664272890485
+      ]
+    },
+    "F-D": {
+      "fixed": 40,
+      "broken": 49,
+      "ci95": [
+        -0.04864864864864865,
+        0.01618705035971223
+      ]
+    },
+    "R-F": {
+      "fixed": 32,
+      "broken": 13,
+      "ci95": [
+        0.010771992818671455,
+        0.05776173285198556
+      ]
+    }
+  },
+  "available": 479,
+  "requested_available": 175,
+  "fallback_reasons": {
+    "audit_rejected_or_uncertain": 36,
+    "invalid_geometry:AssertionError()": 1,
+    "invalid_geometry:KeyError('coordinate_space')": 7,
+    "api_error": 1,
+    "render_fallback": 26,
+    "unsupported_referent": 2,
+    "invalid_selection_or_api_error": 2,
+    "no_detector_candidates": 2
+  },
+  "deployment": {
+    "D": {
+      "original_sft_forwards": 556
+    },
+    "R": {
+      "tool_requests": 228,
+      "unavailable": 53,
+      "second_sft_forwards": 175,
+      "api_stages": 428,
+      "reported_api_tokens": 901661,
+      "detector_pose_component_calls": 1632,
+      "original_sft_forwards": 556
+    },
+    "RO": {
+      "tool_requests": 228,
+      "unavailable": 53,
+      "second_sft_forwards": 175,
+      "api_stages": 428,
+      "reported_api_tokens": 901661,
+      "detector_pose_component_calls": 1632,
+      "original_sft_forwards": 556
+    },
+    "F": {
+      "tool_requests": 556,
+      "unavailable": 77,
+      "second_sft_forwards": 479,
+      "api_stages": 1067,
+      "reported_api_tokens": 2118654,
+      "detector_pose_component_calls": 2267,
+      "original_sft_forwards": 556
+    }
+  },
+  "animal_api_control": {
+    "correct": 121,
+    "total": 193,
+    "by_family_correct": {
+      "animal4": 73,
+      "animal2": 48
+    },
+    "by_family_total": {
+      "animal4": 140,
+      "animal2": 53
+    }
+  },
+  "costs": {
+    "physical_localization_and_audit": {
+      "calls": 893,
+      "seconds": 14325.053959516808,
+      "tokens": 1684179
+    },
+    "animal_direct": {
+      "calls": 205,
+      "seconds": 2561.155204607174,
+      "tokens": 154815
+    }
+  },
+  "cached_api_responses": 223,
+  "crop_inference_seconds": 241.56419023498893,
+  "crop_prefill_tokens": 174232
+}
