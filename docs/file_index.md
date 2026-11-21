@@ -2,6 +2,13 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 原题工具路由验证
+
+- [观察入口](../scripts/annotation/native_tool_val.py)（现行）：以选定目录依次运行 prepare、candidates、api；读取冻结验证输入，输出真实候选、匿名标记、审查与调用记录。
+- [路由与裁剪测试](../tests/test_native_tool_validation.py)（现行）：用合成选项与不可见目标几何校验归一化路由分数和裁剪范围。
+- [推理及评分](../scripts/eval_native_tool_val.py)（现行）：同一运行目录使用 infer、score；生成同裁剪双视图回答，和已保存的 SFT 直答合并，输出逐题数据、选型、成绩与成本。
+- `artifacts/runs/native_tool_val_20261121T024424Z_pengxingchen-91/`（生成，NAS）：本次运行协议、图像与工具记录、评价及测试日志。
+
 ## 原图 SFT 验证
 
 - [验证推理入口](../scripts/eval_native_sft_v1.py)（现行）读取冻结的验证原题、原图和最终 LoRA，生成两组逐题选项分数和官方评分。用法见模块说明。
