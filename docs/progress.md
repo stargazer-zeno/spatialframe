@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 原题回答 RL 和匹配追加 SFT 进行中
+
+主机 pengxingchen-91，启动基点 4dab2a85。NAS 运行目录 `artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91`。native-answer-assets 在 tmux 计算全部 2247 道训练原题的冻结路由并为达到阈值的训练题生成工具记录。native-answer-compare 负责绑定、smoke、训练与逐模型验证。真实状态见 routes.jsonl、results、各组 steps.jsonl 和 score.json。各组从同一最终原图 SFT 适配器加载。一组完整交付以六个模型的 556 题分数、独立核查、metrics.json 为准。
+
 ## 原题工具路由验证已完成（2026-11-21）
 
 [完整报告与逐题交付](../reports/native_tool_val_v1/README.md)。556 题全分母，固定 SFT 原图 D 372，选择性标记 R 382，同路由无标记 RO 374，全调用 F 363。验证选定阈值 0.75，228 次请求，175 次有可用观察。NAS 目录 `artifacts/runs/native_tool_val_20261121T024424Z_pengxingchen-91/`，执行代码提交 8e7abc3c；TLS 中断后同端点直连续跑，保留尝试日志。两阶段已退出；权重、观察、源图及程序哈希见报告索引。原始分数独立复算通过，468 项单测通过。下一阶段冻结路由和回答起点，比对 RL／匹配追加 SFT。

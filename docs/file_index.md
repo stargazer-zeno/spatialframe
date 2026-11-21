@@ -2,6 +2,13 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 原题固定路由回答训练
+
+- [训练路由与观察](../scripts/native_answer_rl.py)（现行）由控制脚本调用，使用冻结的原题 SFT 和既有工具，输出训练题的路由、API 记录、候选和标记。
+- [训练和评价](../scripts/train_native_answer_rl.py)（现行）读取冻结原题视图，用 bind、smoke、train、eval、report 依次生成资产绑定、真实权重、逐题轨迹及比较成绩。
+- [运行入口](../scripts/run_native_answer_rl.sh)（现行）从任务 checkout 传入 NAS 运行目录和 assets 或 compare；顺序执行，输出位于各个独立任务目录。
+- `artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91/`（NAS 生成资产）含协议、候选、逐题路由、模型和验证输出；权重与运行状态按训练种子和方法分开。
+
 ## 原题工具路由验证
 
 - [验证交付](../reports/native_tool_val_v1/README.md)（现行）：包含逐题选项分数、使用记录、成绩、成本和 NAS 观察索引。由观察、推理及评分入口生成。
