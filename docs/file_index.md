@@ -1414,3 +1414,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - reports/native_rl_improvement_v1/README.md：当前原题 RL 改进实验报告。specialist/、domain/、orders/ 分别保存六组专用训练、人物动物分流和选项换序的生成记录，输入为冻结验证视图及各模型权重，复算方法和 NAS 位置见报告。
 - reports/native_rl_improvement_v1/specialist/check_delivery.py 与 orders/check_delivery.py：独立复算脚本，前者从命令行接收完整 NAS 专用训练目录，后者置于 NAS 换序运行目录后执行；读取训练或换序原始记录，写出 audit.json。
+
+- scripts/native_human_pose_policy.py：活动训练入口，读取冻结人物回答分数、真实工具记录及训练正确动作，输出精确奖励与交叉熵头、验证预测。
+- scripts/audit_native_human_pose.py：活动复算入口，重载策略核对来源隔离、人物逐题表现、配对区间及动物组合成绩。
+- tests/test_native_human_pose_policy.py：活动单测，验证关节侧别、可见性回退及选项换序。
+- reports/native_human_pose_rl_v1/README.md：当前人物姿态策略报告；同目录生成记录包含策略参数、预测、几何与输入绑定、审计统计。完整 NAS 记录位置及命令见报告。
