@@ -1,0 +1,134 @@
+{
+  "counts": {
+    "20261120": {
+      "init": 382,
+      "old_rl": 383,
+      "sft": 389,
+      "rl_init_mix": 383,
+      "rl_sft_mix": 384,
+      "four_rl_init": 385,
+      "four_rl_sft": 389,
+      "four_mix_sft": 390,
+      "new_rl": 387,
+      "new_ce": 388
+    },
+    "20261121": {
+      "init": 382,
+      "old_rl": 376,
+      "sft": 384,
+      "rl_init_mix": 378,
+      "rl_sft_mix": 379,
+      "four_rl_init": 384,
+      "four_rl_sft": 384,
+      "four_mix_sft": 382,
+      "new_rl": 383,
+      "new_ce": 382
+    },
+    "20261122": {
+      "init": 382,
+      "old_rl": 381,
+      "sft": 385,
+      "rl_init_mix": 379,
+      "rl_sft_mix": 380,
+      "four_rl_init": 386,
+      "four_rl_sft": 387,
+      "four_mix_sft": 386,
+      "new_rl": 386,
+      "new_ce": 386
+    }
+  },
+  "changes": {
+    "new_rl-old_rl": {
+      "20261120": {
+        "fixed": 27,
+        "broken": 23
+      },
+      "20261121": {
+        "fixed": 24,
+        "broken": 17
+      },
+      "20261122": {
+        "fixed": 21,
+        "broken": 16
+      }
+    },
+    "new_rl-sft": {
+      "20261120": {
+        "fixed": 6,
+        "broken": 8
+      },
+      "20261121": {
+        "fixed": 5,
+        "broken": 6
+      },
+      "20261122": {
+        "fixed": 6,
+        "broken": 5
+      }
+    },
+    "new_rl-new_ce": {
+      "20261120": {
+        "fixed": 6,
+        "broken": 7
+      },
+      "20261121": {
+        "fixed": 6,
+        "broken": 5
+      },
+      "20261122": {
+        "fixed": 7,
+        "broken": 7
+      }
+    },
+    "four_rl_sft-sft": {
+      "20261120": {
+        "fixed": 5,
+        "broken": 5
+      },
+      "20261121": {
+        "fixed": 4,
+        "broken": 4
+      },
+      "20261122": {
+        "fixed": 4,
+        "broken": 2
+      }
+    },
+    "four_rl_init-init": {
+      "20261120": {
+        "fixed": 11,
+        "broken": 8
+      },
+      "20261121": {
+        "fixed": 11,
+        "broken": 9
+      },
+      "20261122": {
+        "fixed": 10,
+        "broken": 6
+      }
+    }
+  },
+  "ci95": {
+    "new_rl-old_rl": [
+      -0.009009009009009004,
+      0.02927120669056151
+    ],
+    "new_rl-sft": [
+      -0.010228640192539109,
+      0.00842358604091456
+    ],
+    "new_rl-new_ce": [
+      -0.010228640192539109,
+      0.011432009626955477
+    ],
+    "four_rl_sft-sft": [
+      -0.0060168471720818285,
+      0.008960573476702507
+    ],
+    "four_rl_init-init": [
+      -0.007194244604316547,
+      0.019253910950661854
+    ]
+  }
+}

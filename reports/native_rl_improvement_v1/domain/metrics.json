@@ -1,0 +1,103 @@
+{
+  "counts": {
+    "20261120": {
+      "init": 382,
+      "rl": 383,
+      "sft": 389,
+      "animal_rl_init": 386,
+      "animal_sft_init": 387,
+      "animal_rl_human_sft": 388
+    },
+    "20261121": {
+      "init": 382,
+      "rl": 376,
+      "sft": 384,
+      "animal_rl_init": 385,
+      "animal_sft_init": 385,
+      "animal_rl_human_sft": 384
+    },
+    "20261122": {
+      "init": 382,
+      "rl": 381,
+      "sft": 385,
+      "animal_rl_init": 387,
+      "animal_sft_init": 386,
+      "animal_rl_human_sft": 386
+    }
+  },
+  "changes": {
+    "20261120": {
+      "animal_rl_init-init": {
+        "fixed": 12,
+        "broken": 8
+      },
+      "animal_rl_init-rl": {
+        "fixed": 13,
+        "broken": 10
+      },
+      "animal_rl_init-animal_sft_init": {
+        "fixed": 6,
+        "broken": 7
+      },
+      "animal_rl_human_sft-sft": {
+        "fixed": 6,
+        "broken": 7
+      }
+    },
+    "20261121": {
+      "animal_rl_init-init": {
+        "fixed": 12,
+        "broken": 9
+      },
+      "animal_rl_init-rl": {
+        "fixed": 15,
+        "broken": 6
+      },
+      "animal_rl_init-animal_sft_init": {
+        "fixed": 5,
+        "broken": 5
+      },
+      "animal_rl_human_sft-sft": {
+        "fixed": 5,
+        "broken": 5
+      }
+    },
+    "20261122": {
+      "animal_rl_init-init": {
+        "fixed": 11,
+        "broken": 6
+      },
+      "animal_rl_init-rl": {
+        "fixed": 13,
+        "broken": 7
+      },
+      "animal_rl_init-animal_sft_init": {
+        "fixed": 5,
+        "broken": 4
+      },
+      "animal_rl_human_sft-sft": {
+        "fixed": 5,
+        "broken": 4
+      }
+    }
+  },
+  "ci95": {
+    "animal_rl_init-init": [
+      -0.005405405405405406,
+      0.021505376344086023
+    ],
+    "animal_rl_init-rl": [
+      -0.0024110910186859553,
+      0.02633153800119689
+    ],
+    "animal_rl_init-animal_sft_init": [
+      -0.008976660682226212,
+      0.008976660682226212
+    ],
+    "animal_rl_human_sft-sft": [
+      -0.008976660682226212,
+      0.008976660682226212
+    ]
+  },
+  "packet_sha256": "e66b83cf64795cd39cd1afdab053e1c58654699ced09a6e006d34c96437e1bf0"
+}

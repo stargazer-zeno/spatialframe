@@ -1411,3 +1411,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/annotation/adjudicate_full_semantic_conflicts.py`：活动CLI；为有冻结问题的未解决库存生成匿名候选机器判断，第三方API裁定读取候选、独立盲复核不读取候选，仅两者有效且语义一致时输出机器暂定标签；保留无题及冲突项，不训练。
 - `artifacts/runs/20261117T210000Z_pengxingchen-91_semantic_adjudication_smoke_v1/`及`artifacts/runs/20261117T210500Z_pengxingchen-91_semantic_adjudication_stratified_smoke_v1/`：生成真实smoke；首批4项0恢复，五类分层10项1恢复，证明困难尾部低收益但流程可保守拒绝。
 - `artifacts/runs/20261117T211000Z_pengxingchen-91_semantic_adjudication_v1/`：生成运行目录；274项最终机器语义裁定＋候选不可见盲复核的冻结队列、源码、恢复脚本和原子状态，当前tmux运行中；31张无题图不入队，不代表最终接收。
+
+- reports/native_rl_improvement_v1/README.md：当前原题 RL 改进实验报告。specialist/、domain/、orders/ 分别保存六组专用训练、人物动物分流和选项换序的生成记录，输入为冻结验证视图及各模型权重，复算方法和 NAS 位置见报告。
+- reports/native_rl_improvement_v1/specialist/check_delivery.py 与 orders/check_delivery.py：独立复算脚本，前者从命令行接收完整 NAS 专用训练目录，后者置于 NAS 换序运行目录后执行；读取训练或换序原始记录，写出 audit.json。

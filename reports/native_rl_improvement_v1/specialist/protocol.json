@@ -1,0 +1,23 @@
+{
+  "train_sha256": "43fd5c57db354452ac1b9ecccdc57e968e9fa7dfb2b68d5a8a8396f974e51ed2",
+  "val_sha256": "f931819e8ea875a79180cc366485b156cc8e8e30008b01bfdda5ff899d86ad48",
+  "route": "len(options)==4; otherwise retain same-seed additional SFT",
+  "seeds": [
+    20261120,
+    20261121,
+    20261122
+  ],
+  "train_examples": 674,
+  "epoch": 1,
+  "group_size": 4,
+  "warmup_steps": 8,
+  "updates": 169,
+  "lr": 1e-05,
+  "temperature": 1.0,
+  "rl_objective": "negative expected official correctness summed over four actions",
+  "ce_objective": "negative log probability of official letter",
+  "reference_penalty": 0,
+  "threshold": 0.75,
+  "runner_sha256": "3e147df53f181a97fd42d5e0331aff1e68c3d1cacd30b26f0b52c9c0dc5db452",
+  "selection": "final checkpoint for every seed and method"
+}
