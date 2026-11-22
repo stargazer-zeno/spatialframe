@@ -1419,3 +1419,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - scripts/audit_native_human_pose.py：活动复算入口，重载策略核对来源隔离、人物逐题表现、配对区间及动物组合成绩。
 - tests/test_native_human_pose_policy.py：活动单测，验证关节侧别、可见性回退及选项换序。
 - reports/native_human_pose_rl_v1/README.md：当前人物姿态策略报告；同目录生成记录包含策略参数、预测、几何与输入绑定、审计统计。完整 NAS 记录位置及命令见报告。
+
+- scripts/native_official_endpoint.py：官方终评入口，冻结发布权重，运行原图、真实工具、各策略与换序，完整提交后读取官方测试答案；运行目录见 progress。
