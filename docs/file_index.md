@@ -2,6 +2,11 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 原题四选一 RL
+
+- [四选一 RL 和监督对照](../scripts/native_four_choice_rl.py)（现行）：prepare 冻结方案，train、evaluate 从匹配种子 SFT 训练和重载回答器，report 在完整验证集复算各方案。
+- `artifacts/runs/native_four_choice_rl_20261122T060620Z_pengxingchen-91/`（NAS 生成资产）：协议、分组轨迹、步骤记录、权重、分数和报告输入。
+
 ## 原题固定路由回答训练
 
 - [三种子验证交付](../reports/native_answer_rl_v1/README.md)（现行）：方法结论、六组原始分数与逐题对照，审计文件绑定 NAS 权重和轨迹。由训练评分及报告入口生成。
