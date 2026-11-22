@@ -1,0 +1,36 @@
+{
+  "model": "claude-fable-5",
+  "base_url": "https://api.mixrouter.com/v1",
+  "threshold": 0.75,
+  "bound": {
+    "reports/native_human_pose_rl_v1/heads.json": "27db29e8a764d133c8bb279984dfe9277d8e770b83f2d59ad8ca60151b233b2e",
+    "data/mirrorqa_dedup_v1/dedup_decisions.csv": "bdf9a6abb6c9bf078afaa3607b6d29324bac0e0090abfb54bf61d6c582e661df",
+    "data/annotations/native_official_v3/sources.jsonl": "f96a6cf169c92dc523e30e224092f797d4c4aba8486c58ee60903ca3167c27d1",
+    "data/annotations/native_final_review_v2/sources.jsonl": "af893ee8cb81794f1e4ef1e67bf4c0d3419f40f2828dff556e061494fd0c023d",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/native_official_endpoint.py": "200b8d716b4f6c8ff7fbecb73139b39596e1eebacfe9f363afcb0b195a999bde",
+    "artifacts/runs/native_sft_v1_20261120T145921Z_pengxingchen-91/train/adapter/adapter_model.safetensors": "05e923c764fa0027bc39f9734f07c0b2803a1e377860fdc784780293877fb07c",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91/RL_20261120/adapter/adapter_model.safetensors": "69fa16c6dc2606688a24b58b070309dd445f2e736d3128fae63f1dd6a637f77c",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91/SFT_20261120/adapter/adapter_model.safetensors": "8ccd1def3159b94b8f7ad8dc86f8554037faea6f7dc14f127ea0f5420a5e69bf",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91/RL_20261121/adapter/adapter_model.safetensors": "339f8dd2a4005265317a804b12ccf9dcbb73920a6ff1d46ed33eb3e161d05907",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91/SFT_20261121/adapter/adapter_model.safetensors": "740afacf25605bb376a3e1fcc2225d614a1eb9c00d14d2d9c60c73263f8816b2",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91/RL_20261122/adapter/adapter_model.safetensors": "054c77ca4b5772d98124e419a4b231f5cb4c4c694ba60db4c46a1a04a97a7302",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/native_answer_rl_20261121T060227Z_pengxingchen-91/SFT_20261122/adapter/adapter_model.safetensors": "434495d9553c2202a4a5f0c167a2f7010caf4c3dced567ac61884bfc8ff0d7d5"
+  },
+  "held": {
+    "val_inputs.jsonl": "03cba9029f4c856e9f44306901edbcd94023fd43bf279063341cf2344c226261",
+    "val_gold.jsonl": "86f69889b719238bfc9323793b2bab341dd835d33f0e25cbffffd524076aa162",
+    "test_inputs.jsonl": "ddfaf5b9b12173be70945f15abab0c110b12e82bb1be4b6d0ff0acdc3bd76083",
+    "test_gold.jsonl": "7e19a96ba2289c468e732acadcff025598d49fdfb96c1228ee0bd7002727a016"
+  },
+  "denominator": 1107,
+  "seeds": [
+    20261120,
+    20261121,
+    20261122
+  ],
+  "primary": "original order, mean across paired animal seeds; RL vs Init and matched supervision",
+  "circular": "all rotations correct; same original-order route and pixels; same policy",
+  "arms": "D raw SFT; Init routed SFT; RL human pose head + animal RL; CE matched pose head + animal SFT",
+  "failures": "genuine unavailable falls back to raw view; systemic transport outage stops evaluation",
+  "training": "reuse released weights without refitting or adding validation to training"
+}
