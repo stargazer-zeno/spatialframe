@@ -1421,3 +1421,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - reports/native_human_pose_rl_v1/README.md：当前人物姿态策略报告；同目录生成记录包含策略参数、预测、几何与输入绑定、审计统计。完整 NAS 记录位置及命令见报告。
 
 - scripts/native_official_endpoint.py：官方终评入口，冻结发布权重，运行原图、真实工具、各策略与换序，完整提交后读取官方测试答案；运行目录见 progress。
+- scripts/audit_official_endpoint.py：完整终评后独立按语义选项复算各分组，检查原始分数、全分母并汇总配对区间与逐题对照。
