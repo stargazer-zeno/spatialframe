@@ -4,9 +4,13 @@
 
 ## 原题四选一 RL
 
+- [动物域路由复算](../scripts/audit_native_animal_route.py)（现行）：读取冻结公开类别、两组逐题 logits 和评分清单，输出单模型切换的完整全题成绩、纠错与配对区间。
+- [实际回答器重放](../scripts/replay_native_domain_policy.py)（现行）：在冻结的工具视图上用真实权重执行人物起点／动物 RL，核对逐题预测与缓存复算。
+
 - [四选一 RL 和监督对照](../scripts/native_four_choice_rl.py)（现行）：prepare 冻结方案，train、evaluate 从匹配种子 SFT 训练和重载回答器，report 在完整验证集复算各方案。
 - `artifacts/runs/native_four_choice_rl_20261122T060620Z_pengxingchen-91/`（NAS 生成资产）：协议、分组轨迹、步骤记录、权重、分数和报告输入。
 
+- [换序一致性的起点对照](../scripts/native_domain_order_control.py)（现行）：真实计算起点的换序选项分数，复算全题与动物 RL、匹配 SFT 在全部顺序均正确的题数。
 - [换序推理与汇总](../scripts/native_rl_option_order.py)（现行）：prepare、infer、report 读取冻结视图与历史权重，在 native_order_rl 运行目录生成真实换序 logits、全对率与平均分数。
 - [选项对齐测试](../tests/test_native_order_pooling.py)（现行）：在二选一和四选一的所有循环偏移中验证语义对齐。
 
