@@ -7,6 +7,9 @@
 - [四选一 RL 和监督对照](../scripts/native_four_choice_rl.py)（现行）：prepare 冻结方案，train、evaluate 从匹配种子 SFT 训练和重载回答器，report 在完整验证集复算各方案。
 - `artifacts/runs/native_four_choice_rl_20261122T060620Z_pengxingchen-91/`（NAS 生成资产）：协议、分组轨迹、步骤记录、权重、分数和报告输入。
 
+- [换序推理与汇总](../scripts/native_rl_option_order.py)（现行）：prepare、infer、report 读取冻结视图与历史权重，在 native_order_rl 运行目录生成真实换序 logits、全对率与平均分数。
+- [选项对齐测试](../tests/test_native_order_pooling.py)（现行）：在二选一和四选一的所有循环偏移中验证语义对齐。
+
 ## 原题固定路由回答训练
 
 - [三种子验证交付](../reports/native_answer_rl_v1/README.md)（现行）：方法结论、六组原始分数与逐题对照，审计文件绑定 NAS 权重和轨迹。由训练评分及报告入口生成。

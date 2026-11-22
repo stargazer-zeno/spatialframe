@@ -6,6 +6,8 @@
 
 运行目录 `artifacts/runs/native_four_choice_rl_20261122T060620Z_pengxingchen-91/`，主机 pengxingchen-91，源基点 6a6851a6，tmux 会话 native-four-rl 顺序运行六组训练与重载验证。上一轮的三种子、训练和验证来源、工具裁剪沿用。二选一由同种子追加 SFT 回答，四选一从该 SFT 启动精确期望奖励 RL 或等步数 CE。
 
+另已在任何换序成绩产生前冻结全题 RL 的换序推理对照；native-order-rl 等待同一张卡的前序任务结束，然后对旧 RL 和旧追加 SFT 的六份权重进行等预算评测。运行目录为 `artifacts/runs/native_order_rl_20261122T062926Z_pengxingchen-91/`。
+
 ## 原题回答 RL 与匹配追加 SFT 已完成（2026-11-21）
 
 [三种子验证报告及逐题交付](../reports/native_answer_rl_v1/README.md)。相同路由、冻结 SFT 起点 382/556。三个种子 RL 为 383、376、381；追加 SFT 为 389、384、385。全部适配器独立重载，奖励与逐题成绩复算，468 项单测通过。677 次工具请求产生 569 个可用训练观察，全部 2247 题进入各组训练。NAS 运行 ID 为 native_answer_rl_20261121T060227Z_pengxingchen-91，训练与报告代码见 7b5ce2ac，计算、后台监控均已结束。各组权重、预测与轨迹哈希见 audit.json。下一步冻结选择性工具和追加 SFT 作为最终候选，按方案准备最终训练及官方测试。
