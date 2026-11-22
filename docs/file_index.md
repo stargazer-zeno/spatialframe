@@ -1422,3 +1422,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - scripts/native_official_endpoint.py：官方终评入口，冻结发布权重，运行原图、真实工具、各策略与换序，完整提交后读取官方测试答案；运行目录见 progress。
 - scripts/audit_official_endpoint.py：完整终评后独立按语义选项复算各分组，检查原始分数、全分母并汇总配对区间与逐题对照。
+- tests/test_native_official_endpoint.py：终评回归测试，覆盖工具未请求或失败的原图回退，以及缺预测时评分程序拒绝读取答案。
