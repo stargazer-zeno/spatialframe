@@ -1437,3 +1437,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - scripts/run_native_agent_trajectories.sh：验收小批、顺序执行全量并复算交付，参数为已冻结的运行目录。
 
 - reports/unified_agent_trajectories_v1/：阶段一版本化交付；smoke/ 保存固定小批的输入、监督、难题、逐题状态及成本复算，full/ 在全量核验完成后产生。完整证据与队列保留 NAS。
+- tests/test_native_agent_trace_supervision.py：阶段一清单回归，覆盖调用来源误标、遗漏的调用示范及双正确题的动作掩码。

@@ -11,6 +11,27 @@ from pathlib import Path
 from native_agent_trajectories import DATA, INIT, atom, read, read_jsonl, sha256
 
 
+def verify_supervision(demo, difficult, teacher, a, b, y, available):
+    """Check that all and only supported actions enter the training manifests."""
+    fixed = a != y and b == y
+    assert bool(difficult) == (a != y or a != b)
+    if difficult:
+        assert difficult['answer'] == y
+    assert bool(demo) == (fixed or a == y)
+    if fixed:
+        assert available and demo['action'] == 'tool' and demo['answer'] == b
+        expected = 'teacher' if teacher['action'] == 'tool' and teacher['answer'] == y else 'forced_student'
+        assert demo['source'] == expected
+    elif demo:
+        assert demo['action'] == 'answer' and demo['answer'] == a
+        assert demo['mask_action'] == (available and b == y)
+    if fixed:
+        return 'fixed'
+    if a == y:
+        return 'both_right' if b == y else 'broken'
+    return 'both_wrong'
+
+
 def audit(run,stage,out):
     protocol=read(run/'protocol.json')
     assert sha256(INIT/'adapter_model.safetensors')==protocol['init']
@@ -22,7 +43,7 @@ def audit(run,stage,out):
     assert set(queue)==set(gold) and len(ids)==(12 if stage=='smoke' else 2247)
     ledger,inputs,demos,hard=[{r['id']:r for r in data[k]} for k in data]
     assert all(len(m)==len(v) for m,v in zip([ledger,inputs,demos,hard],data.values()))
-    assert ledger.keys()==inputs.keys()==ids
+    assert ledger.keys()==inputs.keys()==ids and demos.keys()<=ids and hard.keys()<=ids
     counts=defaultdict(Counter); cost=Counter();statuses=Counter()
     for k in sorted(ids):
         row=queue[k]; x=ledger[k]; inp=inputs[k];teacher=x['teacher']
@@ -38,11 +59,10 @@ def audit(run,stage,out):
         else:assert inp['observation'] is None and a==b
         y=gold[k]; z['direct_correct']+=a==y;z['forced_correct']+=b==y
         z['fixed']+=a!=y and b==y;z['broken']+=a==y and b!=y
-        assert (k in hard)==(a!=y or a!=b)
-        if k in demos:
-            assert demos[k]['answer']==y
-            if demos[k]['action']=='tool':assert a!=y and b==y and obs['status']=='ok'
-            else:assert a==y
+        state=verify_supervision(demos.get(k),hard.get(k),teacher,a,b,y,obs['status']=='ok')
+        assert state==x['state'] and x['status']==obs['status']
+        assert row['question']==inp['question'] and row['options']==inp['options']
+        assert row['image']==inp['image'] and row['category']==x['category']
         first=read(run/'items'/k/'teacher_action.json')
         v=first.get('value') or {}
         act=v.get('action') if isinstance(v,dict) else None
