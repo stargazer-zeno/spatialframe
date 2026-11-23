@@ -2,9 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## 统一 Agent 训练轨迹阶段进行中（2026-11-23）
+## 统一 Agent 全量训练轨迹正在执行（2026-11-23）
 
-运行目录 artifacts/runs/unified_traj_20261123T053423Z_pengxingchen-91，主机 pengxingchen-91，基点 64375df7。冻结 2247 道训练原题及直答分数，逐图校验内容哈希，核验训练与验证／测试来源隔离；复用 573 项定位候选。Gemini 工具观察需按新的服务身份生成。固定小批 12 题（三类各 4），启动会话 unified-traj-smoke；验收先读 smoke/summary.json 与独立 audit，再运行 full。部分 API 原始记录及调用尝试在 items/，账本在 inventory.jsonl。本页下方为历史记录。
+[12 道小批审计](../reports/unified_agent_trajectories_v1/smoke/README.md)已完成：10 个可用观察、12 个有效教师直答、0 次自主请求；学生 0 纠错、1 致错。真实学生观察及失败回退已验证；小批结果不代表全量工具收益。2247 题的图像、来源、冻结直答已对齐，573 份候选复用，旧路由请求过 677 题。全量已在 pengxingchen-91 的 tmux unified-traj-full 运行，NAS 目录 artifacts/runs/unified_traj_20261123T053423Z_pengxingchen-91，源基点 64375df7，小批／全量代码及调度修订见 protocol.json 和 full_execution.json。472 项单测通过。若中断，先检查该会话、owner 与 full.console.log，再按匹配绑定在同目录执行 bash scripts/run_native_agent_trajectories.sh RUN。阶段完成需 full_delivery 审计及完整训练清单；后续 SFT 尚未启动。
 
 ## 2026-11-23 统一视觉 Agent 已完成规划，待启动训练轨迹阶段
 
