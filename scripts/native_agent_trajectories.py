@@ -7,6 +7,8 @@ import argparse
 import json
 import random
 import shutil
+import subprocess
+import sys
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -57,10 +59,13 @@ def prepare(run):
 def execute(run,stage):
     import torch
     cfg=read(run/'protocol.json')
-    assert cfg['runner']==sha256(__file__) and cfg['queue']==sha256(run/'queue.jsonl')
+    expected=read(run/'full_execution.json')['runner'] if stage=='full' and (run/'full_execution.json').exists() else cfg['runner']
+    assert expected==sha256(__file__) and cfg['queue']==sha256(run/'queue.jsonl')
     rows=[r for r in read_jsonl(run/'queue.jsonl') if stage=='full' or r['id'] in cfg['smoke']]
     write_jsonl(run/'packet.jsonl',rows)
-    tools_stage(run,'candidates')
+    if any(r['route']=='limb_v3' and not (run/'human_candidates'/(r['id']+'.json')).exists() for r in rows):
+        # Release all CUDA contexts and detector allocations before the long API phase.
+        subprocess.run([sys.executable,__file__,str(run),'detect'],check=True)
     tools_stage(run,'api')
     api=T.CachedTransport(T.core.load_config(T.core.ENV),run)
     def teacher(r):
@@ -113,7 +118,8 @@ def execute(run,stage):
 
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path);p.add_argument('stage',choices=['prepare','smoke','full']);a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('run',type=Path);p.add_argument('stage',choices=['prepare','smoke','full','detect']);a=p.parse_args()
     if a.stage=='prepare':prepare(a.run.resolve())
+    elif a.stage=='detect':tools_stage(a.run.resolve(),'candidates')
     else:
         with T.core.exclusive(a.run):execute(a.run.resolve(),a.stage)

@@ -1434,3 +1434,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - scripts/native_agent_trajectories.py：从冻结原题及原图 SFT 分数生成缓存缺口、真实 Gemini 示范、学生双路径以及分离的训练输入、示范和难题清单；prepare/smoke/full 使用独立 NAS run。
 - scripts/audit_native_agent_trajectories.py：复核训练轨迹、原始调用成本、分类指标与清单，生成紧凑 gzip 记录和审计 JSON。
+- scripts/run_native_agent_trajectories.sh：验收小批、顺序执行全量并复算交付，参数为已冻结的运行目录。
