@@ -2,9 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## 统一 Agent 全量训练轨迹正在执行（2026-11-23）
+## 统一 Agent 训练轨迹阶段完成
 
-[12 道小批审计](../reports/unified_agent_trajectories_v1/smoke/README.md)已完成：10 个可用观察、12 个有效教师直答、0 次自主请求；学生 0 纠错、1 致错。真实学生观察及失败回退已验证；小批结果不代表全量工具收益。2247 题的图像、来源、冻结直答已对齐，573 份候选复用，旧路由请求过 677 题。全量已在 pengxingchen-91 的 tmux unified-traj-full 运行，NAS 目录 artifacts/runs/unified_traj_20261123T053423Z_pengxingchen-91，源基点 64375df7，小批／全量代码及调度修订见 protocol.json 和 full_execution.json。472 项单测通过。若中断，先检查该会话、owner 与 full.console.log，再按匹配绑定在同目录执行 bash scripts/run_native_agent_trajectories.sh RUN。阶段完成需 full_delivery 审计及完整训练清单；后续 SFT 尚未启动。
+[全量报告与独立复算](../reports/unified_agent_trajectories_v1/full/README.md)。2247 道训练原题已处置，SFT 示范 1842 条，困难题 725 道；学生双路径计数为 {'both_wrong': 405, 'both_right': 1522, 'broken': 212, 'fixed': 108}。Gemini 自主动作与程序指定调用分别记录。完整 NAS 证据位于 artifacts/runs/unified_traj_20261123T053423Z_pengxingchen-91，训练清单与压缩交付按 ID 联结，472 项单测通过。下一阶段先检查两域调用正例和负例，再按实施计划训练统一 Agent SFT。本轮止于数据交付。
 
 ## 2026-11-23 统一视觉 Agent 已完成规划，待启动训练轨迹阶段
 

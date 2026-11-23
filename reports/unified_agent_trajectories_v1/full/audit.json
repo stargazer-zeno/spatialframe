@@ -1,0 +1,88 @@
+{
+  "stage": "full",
+  "run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/unified_traj_20261123T053423Z_pengxingchen-91",
+  "groups": {
+    "animal4": {
+      "questions": 674,
+      "available": 524,
+      "direct_correct": 445,
+      "forced_correct": 410,
+      "fixed": 37,
+      "broken": 72,
+      "unavailable": 150,
+      "teacher_valid": 671,
+      "teacher_called": 47,
+      "teacher_correct": 564,
+      "teacher_direct_student_needs_tool": 32
+    },
+    "human2": {
+      "questions": 1260,
+      "direct_correct": 997,
+      "forced_correct": 960,
+      "fixed": 64,
+      "broken": 101,
+      "unavailable": 189,
+      "teacher_valid": 1250,
+      "teacher_called": 68,
+      "teacher_correct": 1090,
+      "teacher_direct_student_needs_tool": 61,
+      "available": 1071
+    },
+    "animal2": {
+      "questions": 313,
+      "available": 286,
+      "direct_correct": 292,
+      "forced_correct": 260,
+      "fixed": 7,
+      "broken": 39,
+      "unavailable": 27,
+      "teacher_valid": 313,
+      "teacher_called": 6,
+      "teacher_correct": 289,
+      "teacher_direct_student_needs_tool": 6
+    }
+  },
+  "api_cost": {
+    "physical_attempts": 6960,
+    "prompt_tokens": 44697194,
+    "completion_tokens": 739019,
+    "total_tokens": 45436194,
+    "seconds_sum": 117461.56161244959
+  },
+  "status": {
+    "ok": 6578,
+    "error": 382
+  },
+  "estimates_full_attempts": 6960,
+  "price": "billing unavailable",
+  "frozen_protocol": {
+    "model": "gemini-3.8-flash",
+    "base_url": "https://api.mixrouter.com/v1",
+    "smoke": [
+      "86408e74092c7858b4e8",
+      "f1b00a470a917f5b3aa8",
+      "065ddb44d5fd1d344415",
+      "6547553c6fcf841660a9",
+      "75abdc856f16685fd359",
+      "80cfadb28d37ec544d74",
+      "93adb902239bffbfa741",
+      "693ab365d5d77487019c",
+      "17ff8b2695b1051c1e53",
+      "cc8e88802aaa9f1f3715",
+      "a231900b0ef4dd1af0d8",
+      "ec4d7e5b35a8c1f6c69e"
+    ],
+    "queue": "8a63353b140c3e3b50f8574319cd9da86150200c86fa6e7d70e7ce1ecae997b7",
+    "runner": "69a617b290a1c5f4da88afe416b66ca3a9e8a5cd2f907c285ea316915d3efafd",
+    "old_routes": "49b329907d466f1059e553aea6a33dcd425cfd2590e7e72ee7af6f9c8785aa88",
+    "init": "05e923c764fa0027bc39f9734f07c0b2803a1e377860fdc784780293877fb07c",
+    "first": "Choose your action for this image question. If confident return {\"action\":\"answer\",\"answer\":\"OPTION_LETTER\"}. If a marked view of the target would help return {\"action\":\"tool\"}.",
+    "last": "After requesting one target observation, answer the original question. Return {\"answer\":\"OPTION_LETTER\"}."
+  },
+  "input_bindings": {
+    "ledger": "bd09659fb5e15de285a7d5889386f2cc0b928905fdd031b0003f871e256a3c09",
+    "inputs": "b5333adc2683a8cba64f00015d764b0c0a991dd497842d2162a5033b3e841db8",
+    "demos": "a8250abd8d3756b348a5be2c373b63c47255f4229f444b7c4261b4353d39e19d",
+    "hard": "ce2aba10a8a2ffb7a240221f00ea7654c8ed8fdb971a315546a1cd26cf036852"
+  }
+}
