@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 统一 Agent 训练轨迹阶段进行中（2026-11-23）
+
+运行目录 artifacts/runs/unified_traj_20261123T053423Z_pengxingchen-91，主机 pengxingchen-91，基点 64375df7。冻结 2247 道训练原题及直答分数，逐图校验内容哈希，核验训练与验证／测试来源隔离；复用 573 项定位候选。Gemini 工具观察需按新的服务身份生成。固定小批 12 题（三类各 4），启动会话 unified-traj-smoke；验收先读 smoke/summary.json 与独立 audit，再运行 full。部分 API 原始记录及调用尝试在 items/，账本在 inventory.jsonl。本页下方为历史记录。
+
 ## 2026-11-23 统一视觉 Agent 已完成规划，待启动训练轨迹阶段
 
 当前接手位置是[实施计划顶部的阶段 1](implementation_plan.md)，科学口径见[统一训练与评价协议](experiment_protocol.md#统一视觉-agent-的训练与评价)。旧系统官方终评已经完成；统一策略尚未构造新轨迹、训练或评测。本次为文档交接，主机 pengxingchen-91，任务分支 research/visual-agent-rl-v1-20261024，规划基点 f7a5bc70；无本轮运行 ID 或计算进程。历史产物及未提交日志仍在原位置。

@@ -1431,3 +1431,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - tests/test_native_official_endpoint.py：终评回归测试，覆盖工具未请求或失败的原图回退，以及缺预测时评分程序拒绝读取答案。
 
 - reports/native_official_endpoint_v1/README.md：完成的官方原题终评，附冻结协议、两类评分、来源配对区间、逐题压缩记录与 NAS 资源索引，由 audit_official_endpoint.py 生成。
+
+- scripts/native_agent_trajectories.py：从冻结原题及原图 SFT 分数生成缓存缺口、真实 Gemini 示范、学生双路径以及分离的训练输入、示范和难题清单；prepare/smoke/full 使用独立 NAS run。
+- scripts/audit_native_agent_trajectories.py：复核训练轨迹、原始调用成本、分类指标与清单，生成紧凑 gzip 记录和审计 JSON。
