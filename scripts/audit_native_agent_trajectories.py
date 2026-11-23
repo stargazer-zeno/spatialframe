@@ -43,6 +43,15 @@ def audit(run,stage,out):
             assert demos[k]['answer']==y
             if demos[k]['action']=='tool':assert a!=y and b==y and obs['status']=='ok'
             else:assert a==y
+        first=read(run/'items'/k/'teacher_action.json')
+        v=first.get('value') or {}
+        act=v.get('action') if isinstance(v,dict) else None
+        assert act==teacher['action']
+        last=read(run/'items'/k/'teacher_final.json') if act=='tool' else first
+        if teacher['valid']:
+            assert last['status']=='ok' and last['value']['answer']==teacher['answer']
+            assert last['raw']['model']==protocol['model']
+        z['unavailable']+=obs['status']!='ok'
         z['teacher_valid']+=teacher['valid']; z['teacher_called']+=teacher['action']=='tool'
         z['teacher_correct']+=teacher['answer']==y
         z['teacher_direct_student_needs_tool']+=teacher['action']=='answer' and a!=y and b==y
@@ -58,6 +67,11 @@ def audit(run,stage,out):
          frozen_protocol=protocol,input_bindings={n:sha256(run/stage/(n+'.jsonl')) for n in data}))
     for name in data:
         (out/(name+'.jsonl.gz')).write_bytes(gzip.compress((run/stage/(name+'.jsonl')).read_bytes(),mtime=0))
+    header=['# 统一 Agent 训练轨迹交付','用途：读取本阶段生成的训练输入、示范、困难题和逐题核验记录。',f'范围 {stage}，共 {len(ids)} 题；SFT 示范 {len(demos)} 条，困难题 {len(hard)} 道。','|类型|题数|工具可用|直答正确|工具后正确|纠错|致错|教师调用|有效终答|','|---|---:|---:|---:|---:|---:|---:|---:|---:|']
+    for family,z in sorted(counts.items()):
+        header.append('| '+' | '.join([family,*[str(z[k]) for k in ('questions','available','direct_correct','forced_correct','fixed','broken','teacher_called','teacher_valid')]])+' |')
+    body='\n'.join(header[3:])
+    (out/'README.md').write_text('\n\n'.join(header[:3]+[body,f"实际 API 尝试 {cost['physical_attempts']} 次，返回用量合计 {cost['total_tokens']} tokens，金额缺少账单。按小批样本均值外推时三类占比与全量不同，估算只作参考。", 'inputs.jsonl.gz 提供原始输入与条件观察及裁剪框；demos.jsonl.gz 和 hard.jsonl.gz 为训练监督，按 ID 联结。工具图仅在请求后提供。ledger.jsonl.gz 保存处置、教师及学生逐题结果。失败项和技术错误详见 NAS 的 results/ 与 items/。',f'运行目录 {run.resolve()}。本阶段未训练模型。'])+'\n')
     print(json.dumps(dict(groups=counts,cost=cost)))
 
 
