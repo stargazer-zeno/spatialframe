@@ -1483,3 +1483,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `scripts/animal_pose_development.py`（公开开发工具观察）运行 prepare/collect/audit，将 556 个公共输入的已验证问题框与真实无题干足端请求组合，生成无标签、无模型分数的全分母证据、冻结哈希和实际成本。
 - `tests/test_animal_pose_development.py`（当前测试）验证四解剖选项触发、缺失回退和公开足端语义映射及字段隔离。
+
+- `reports/animal_pose_development_v1/`（增强工具链开发阶段的无答案观察）包括全556公开状态、已冻结足端语义与点、按策略逻辑/实际物理成本、执行回执和源身份。以冻结 JSON 供后续正式评价读取。
