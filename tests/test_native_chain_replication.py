@@ -4,6 +4,9 @@ Run with unittest discovery. The synthetic fixtures exercise separate seed bindi
 unavailable observations, ties, group resampling and mismatched rows without GPU or API.
 """
 from copy import deepcopy
+import csv
+import hashlib
+import subprocess
 from pathlib import Path
 import json
 import os
@@ -116,6 +119,30 @@ class ReplicatedGrading(unittest.TestCase):
         self.assertTrue(result["stable_development"])
         self.assertFalse(result["matched_readout_tool_gain"])
         self.assertFalse(result["stable_with_attributable_tool"])
+
+
+class PublishedQuestions(unittest.TestCase):
+    def test_empty_final_side_survives_git_whitespace_checks(self):
+        from publish_native_chain_replication import export_questions
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(["git","init","-q",str(root)],check=True)
+            source = root/"nas.tsv"
+            published = root/"published.tsv"
+            cells=[["seed","group","side"],["20261125",'image "x"\tnear',""],["20261126","源图","left"]]
+            with source.open("w",encoding="utf-8",newline="") as stream:
+                csv.writer(stream,delimiter="\t",lineterminator="\n").writerows(cells)
+            original=source.read_bytes()
+            self.assertIn(b"\t\n",original)
+            receipt=export_questions(source,published)
+            self.assertEqual(source.read_bytes(),original)
+            self.assertEqual(receipt,dict(source_sha256=hashlib.sha256(original).hexdigest(),
+                                         published_sha256=hashlib.sha256(published.read_bytes()).hexdigest(),data_rows=2))
+            with published.open(encoding="utf-8",newline="") as stream:
+                self.assertEqual(list(csv.reader(stream,delimiter="\t")),cells)
+            subprocess.run(["git","add",published.name],cwd=root,check=True)
+            subprocess.run(["git","diff","--cached","--check"],cwd=root,check=True)
 
 
 class UpstreamEvent(unittest.TestCase):

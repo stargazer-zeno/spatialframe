@@ -1,11 +1,13 @@
 """Publish a completed independent-chain run on its dedicated Git research branch.
 
 Run with an absolute RUN after the controller and its complete unittest finish.
-Replay the report and copy compact raw predictions, trained head records and NAS
-checksums. Update the existing progress page and push only this research branch.
+Replay the report, quote the compact TSV without changing its cells, and record
+separate NAS/publication checksums with the raw predictions and trained heads. Update the existing progress page and push only this research branch.
 """
 import argparse
+import csv
 import gzip
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -28,6 +30,18 @@ def write_json(path,obj):
     _write(path,(json.dumps(obj,ensure_ascii=False,indent=2,allow_nan=False)+"\n").encode())
 
 
+def export_questions(source, destination):
+    """Publish a cell-identical TSV with quoted empty fields; keep the NAS table intact."""
+    with source.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.reader(stream, delimiter="\t", strict=True))
+    output = io.StringIO(newline="")
+    csv.writer(output, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_ALL).writerows(rows)
+    _write(destination, output.getvalue().encode("utf-8"))
+    with destination.open(encoding="utf-8", newline="") as stream:
+        check(list(csv.reader(stream, delimiter="\t", strict=True)) == rows, "Published TSV changed cells")
+    return dict(source_sha256=sha(source), published_sha256=sha(destination), data_rows=len(rows)-1)
+
+
 def publish(run):
     check(git("branch","--show-current")==BRANCH,"Wrong publishing branch")
     check(load(run/"status.json")["status"]=="complete","Computation is incomplete")
@@ -35,8 +49,9 @@ def publish(run):
     check("\nOK\n" in tests[-150:] and "Ran " in tests[-150:],"Unverified final unittest")
     summary=analysis.final_report(run)
     DEST.mkdir(parents=True,exist_ok=True)
-    for name in ("README.md","metrics.json","dev_questions.tsv"):
+    for name in ("README.md","metrics.json"):
         _write(DEST/name,(run/"delivery"/name).read_bytes())
+    table = export_questions(run/"delivery"/"dev_questions.tsv", DEST/"dev_questions.tsv")
     for name in ("protocol.json","all_chains_frozen.json","predictions_frozen.json",
                  "train_score_identities.json","dev_score_identities.json"):
         _write(DEST/name,(run/name).read_bytes())
@@ -55,7 +70,7 @@ def publish(run):
                         "dev_predictions.json","RL/trace.jsonl.gz","CE/trace.jsonl.gz")}
     write_json(DEST/"resources.json",dict(run=str(run),upstream=load(run/"protocol.json")["weights"]["upstream"],
                   raw_files=files,unittest_sha256=sha(run/"final_unittest.log"),unittest_summary=tests.strip().splitlines()[-3:],
-                  report_sha256=sha(DEST/"metrics.json")))
+                  report_sha256=sha(DEST/"metrics.json"), dev_questions_tsv=table))
     doc=Path("docs/progress.md")
     body=doc.read_text()
     if HEADING not in body:

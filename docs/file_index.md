@@ -8,7 +8,7 @@
 - [门控、回答头与开发复算](../scripts/native_chain_analysis.py)（现行）。从各自的训练分数拟合父策略和 RL/CE，预测冻结后输出分层计数、逐题表及来源组配对区间。
 - [完整实验控制器](../scripts/run_native_chain_replication.py)（现行）。从本 checkout 运行 `prepare / smoke / run` 并传入结果目录和既有视觉资源目录；正式阶段再指定上游 SFT 目录。保存阶段状态、物理前向与权重回执。
 - [有界进程交接](../scripts/handoff_native_chain_replication.py)（现行）。输入三个目录及上游实际 PID，在 tmux 中监听内核进程句柄，核对三份冻结权重后调度顺序单卡计算；无卡或超时保存退出。
-- [最终结果发布](../scripts/publish_native_chain_replication.py)（现行）。读取完成的 RUN，再次核验冻结预测、逐题成绩及单元测试，保存紧凑交付到本研究分支并核实远端 SHA。
+- [最终结果发布](../scripts/publish_native_chain_replication.py)（现行）。读取完成的 RUN，再次核验冻结预测、逐题成绩及单元测试，保存紧凑交付到本研究分支并核实远端 SHA。Git 的逐题 TSV 引用全部字段，发布前复核所有单元格与 NAS 表一致，资源索引列出两份哈希。
 - [独立链回归测试](../tests/test_native_chain_replication.py)（现行）。检查跨种子缓存混用、PEFT 配置、选项换序、失败回退、错误 PID 和综合稳定判据。
 - `artifacts/runs/native_chain_replication_*/`（NAS生成）。上列程序产出的公开图像索引、逐权重原始打分、训练轨迹和冻结模型；早期功能 smoke 与正式 run 分目录。正式目录见进度。
 - `reports/native_chain_replication_v1/`（Git紧凑交付）。准备阶段的 `preparation/` 保存协议、实样烟测、测试与进程句柄；正式结果完成后由发布入口添加指标、逐题记录和 NAS 内容哈希。
