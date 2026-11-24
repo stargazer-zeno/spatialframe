@@ -4,6 +4,8 @@
 
 ## 统一视觉 Agent 闭环运行中（2026-11-24）
 
+**首个正式 RL 种子训练完成。** 从配平 Agent 权重独立初始化，725 道冻结训练难题、182 步、5800 条轨迹。630 道题同时出现两种动作，452 道题同时出现正确与错误奖励；路线与答案各 5800 次抽样已按种子全部精确复现。RL 权重 SHA-256 为 5b3f6e05479700c11a6f404c1d499935141563c7f1ee34e0256d213689184720，NAS 的 formal_rl_completion_check.json 与 real_rl_checkpoint_replay.json 分别记录全量和真实断点的核查。配对追加监督已在同一台服务器接续，逐步读取实际 RL 视图；验证集与官方复评分数仍待完整评价。
+
 **配平 Agent SFT 已完成。** 实际从原图 SFT 独立初始化；231 步、1842 条训练输入及答案顺序逐条复算一致。动作目标为调用 108、直答 486，另 1248 条屏蔽动作损失。耗时 83.6 分钟（正式训练循环），峰值分配显存 8.88 GiB；最终 adapter SHA-256 为 3d291dc0138e964d67b8c251ed8045e391da6d0e674a980668a60e89a6e770e4。NAS 核验为 run 下 balanced_completion_check.json。服务器已接续从该权重计算 725 道难题的策略参考分数，正式 RL 与匹配监督、开发准确率及官方复评仍待后续阶段。
 
 按[配平、交互 RL、匹配监督与终评顺序](implementation_plan.md)推进；已核对轨迹及实际权重，原图 SFT 和上一轮零调用模型保留。配平 SFT 两次真实 smoke 更新通过，正式 231 步训练已开始并有实际梯度。首段训练源码 2d708e33，主机 pengxingchen-91，NAS run 为 artifacts/runs/unified_loop_20261124T060052Z_pengxingchen-91，首段 tmux spatial-unified-loop，训练控制日志在同名 .launch.log。后续控制器由 tmux spatial-loop-endpoint 按首段进程的内核句柄接续，状态写入 run/controller/status.json。开发成绩、RL 与终评分数待各阶段实际完成。运行时使用单张空闲卡，保留旧日志及无关修改。独立逐步权重、真实轨迹和故障回执按 run 路径核对。首次接续尝试发现当前 Conda 没有 Python pidfd_open 包装；已改用系统 libc 同一内核接口，重新绑定首段真实进程，首次失败回执保存在 controller/initial_attach_failure.json。
