@@ -2,6 +2,12 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 换序原图读出和双阶段工具门控
+
+训练侧首次留源核查已完成。在原顺序的全体 2247 道训练原题中，原图直答 1734，强制工具 1630，折外门控 1733，相对同权重直答纠正 0、致错 1。这是单顺序训练诊断。训练、开发小批共 10 个历史分数已用冻结的原图 SFT 实际重放，最大绝对差 0，argmax 全部一致。主候选还需全选项换序分数。
+
+主机 pengxingchen-91，任务分支 research/visual-agent-rl-v1-20261024，方案 63d33fd3，执行源 9e2261ab，tmux 会话 spatial-gain-gate-v1。NAS 运行目录为 `artifacts/runs/native_gain_gate_20261124T154544Z_pengxingchen-91`。同路径后缀 .status 和 .log 保存阶段与日志，gate 下保存拟合、开发原始预测和分数。556 道历史开发题用于预登记的一次验收，旧官方测试封存。额外调用和标记前向单独计入成本。[实施步骤](implementation_plan.md)
+
 ## 统一视觉 Agent 闭环与官方原题复评已交付
 
 [统一实验报告及逐题结果](../reports/unified_closed_loop_v1/README.md)。开发集 556 道，原图 SFT 与配平 Agent 自主分别答对 372、374。官方原顺序 1107 道，原图 SFT 为 763，配平 Agent 为 762，RL 种子 [20261124] 为 [770]，同输入监督为 [766]。同权重直答、工具纠错／致错与来源配对区间见报告。官方测试曾有历史暴露。完整 480 项 unittest 通过；主机 pengxingchen-91，NAS 运行目录 artifacts/runs/unified_loop_20261124T060052Z_pengxingchen-91，权重和协议哈希见 audit.json。预登记闭环结束。
