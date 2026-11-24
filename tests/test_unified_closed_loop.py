@@ -1,5 +1,7 @@
 """Check action balancing, online joint rewards and exact same-view supervised replay."""
 import sys
+from contextlib import ExitStack
+from tempfile import TemporaryDirectory
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -65,3 +67,59 @@ class ClosedLoopTest(unittest.TestCase):
         self.assertEqual(score(gold,pred,circular=True)["correct"],1)
         pred[1]["prediction"]="A"
         self.assertEqual(score(gold,pred,circular=True)["correct"],0)
+
+class CheckpointReplayTest(unittest.TestCase):
+    def test_real_trainer_recovers_next_sampled_update_on_cpu(self):
+        # Exercise the production optimizer, checkpoint, sampler and batch cursor.
+        # A tiny deterministic CPU model isolates restoration from GPU BF16 kernel variation.
+        class Tiny(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.language_model=torch.nn.Module()
+                self.language_model.lora_B=torch.nn.Parameter(torch.zeros(2))
+            def save_pretrained(self,dest):
+                dest.mkdir(exist_ok=True)
+                torch.save(self.state_dict(),dest/"adapter_model.safetensors")
+        def tiny_forward(model,proc,x):
+            return model.language_model.lora_B + torch.tensor([0.,.2] if x["image"]=="raw" else [.25,0.])
+        class Interrupted(Exception):pass
+        with TemporaryDirectory() as temp, ExitStack() as stack:
+            root=Path(temp)
+            init=root/"parent";init.mkdir()
+            (init/"adapter_model.safetensors").write_bytes(b"deterministic test fixture")
+            cfg=dict(temperature=.8,draws=8,beta=.02,paired_lr=3e-6,warmup=8,paired_batch=4)
+            for key,fn in [("prepared",lambda r:cfg),("checked_parent",lambda r:init),
+                           ("start_model",lambda *a:(Tiny(),None)),("forward",tiny_forward)]:
+                stack.enter_context(patch.object(trainer,key,fn))
+            stack.enter_context(patch.object(torch.cuda,"get_rng_state",lambda:torch.get_rng_state()))
+            stack.enter_context(patch.object(torch.cuda,"set_rng_state",lambda v:None))
+            stack.enter_context(patch.object(torch.cuda,"max_memory_allocated",lambda:0))
+            seed=trainer.FIRST_SEED
+            dirs=[root/"continuous",root/"resumed"]
+            rows=[dict(input=dict(id=str(i),image="raw",observation="marked",crop=None,question="Which?",options=["A. L","B. R"]),
+                       answer="AB"[i%2],action=None) for i in range(8)]
+            for run in dirs:
+                run.mkdir()
+                trainer.atom(run/"protocol.json",cfg)
+                trainer.write_jsonl(run/"hard.jsonl",rows)
+                trainer.atom(run/"references.json",dict(parent=trainer.sha256(init/"adapter_model.safetensors"),
+                    protocol=trainer.sha256(run/"protocol.json"),rows=[dict(id=r["input"]["id"],logits=[[0.,0.]]*3) for r in rows]))
+            trainer.train(dirs[0],"rl",seed,smoke=True)
+            original_atom=trainer.atom
+            def interrupt_on_second_batch(path,value):
+                if path.name=="0002.json":raise Interrupted()
+                return original_atom(path,value)
+            with patch.object(trainer,"atom",interrupt_on_second_batch), self.assertRaises(Interrupted):
+                trainer.train(dirs[1],"rl",seed,smoke=True)
+            finish=[r/f"smoke_rl_{seed}" for r in dirs]
+            first=torch.load(finish[1]/"resume.pt",weights_only=False)
+            self.assertEqual(first["step"],1)
+            trainer.train(dirs[1],"rl",seed,smoke=True)
+            logs=[trainer.read(r/"steps/0002.json") for r in finish]
+            self.assertEqual(logs[0],logs[1])
+            a,b=[torch.load(r/"resume.pt",weights_only=False) for r in finish]
+            self.assertTrue(torch.equal(a["rng"],b["rng"]))
+            for k in a["weights"]:self.assertTrue(torch.equal(a["weights"][k],b["weights"][k]))
+            for k in a["opt"]["state"]:
+                for v in a["opt"]["state"][k]:
+                    self.assertTrue(torch.equal(a["opt"]["state"][k][v],b["opt"]["state"][k][v]))
