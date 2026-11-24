@@ -1468,3 +1468,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - tests/test_unified_native_sft.py：验证路由使用原图无目标裁剪、共享动作、已发布示范的动作掩码与调用数。
 
 - reports/unified_native_agent_sft_v1/README.md：已完成的统一 SFT 阶段二交付；同目录含训练协议、逐步训练和验证预测、来源配对区间、全工具诊断、核验及 NAS 权重位置。
+
+- `scripts/animal_blind_pose.py`（当前实验入口）载入已冻结的训练输入、真实问题定位和 SFT/Agent 原预测，按 prepare / collect / score 冻结清单、独立向现用网关请求图像姿态并评分；完整请求与结果在任务专属 NAS 运行目录。
+- `tests/test_animal_blind_pose.py`（当前测试）检验四足盲定位响应、唯一匹配、来源去重与先冻预测后评分。使用 unittest 单独发现或随全套执行。
