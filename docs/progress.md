@@ -4,7 +4,7 @@
 
 ## 统一 Agent SFT 开始执行
 
-主机 pengxingchen-91，冻结输入与代码基点 458e3214，运行 artifacts/runs/unified_sft_20261124T020923Z_pengxingchen-91。先验证小批实际更新与中断恢复，再从原图 SFT 起点重新训练 1842 条示范，以同一份末次权重评价 556 道原题；tmux unified-native-sft 和 unified-sft-report。阶段二开发结果待核验。
+主机 pengxingchen-91，冻结输入与代码基点 458e3214，正式运行 artifacts/runs/unified_sft_20261124T022451Z_pengxingchen-91。早期小批 020923Z、021359Z、021811Z 已记录 BF16 梯度差异及 CUDA cumsum 严格确定性限制。现已验证从同一断点重载的样本、学习率及相同梯度下的优化器更新精确一致，实际标记／回退重放成功。已从原图 SFT 起点重新训练 1842 条示范，以同一份末次权重评价 556 道原题；tmux unified-native-sft 和 unified-sft-report。阶段二开发结果待核验。
 
 ## 统一 Agent 训练轨迹阶段完成
 

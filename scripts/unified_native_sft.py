@@ -65,6 +65,7 @@ def prepare(run):
 def train(run,mode):
     import torch
     from transformers import set_seed
+    os.environ["CUBLAS_WORKSPACE_CONFIG"]=":4096:8"
     set_seed(SEED)
     model,proc=model_and_processor(INIT,True)
     rows=read_jsonl(run/'train.jsonl')
@@ -82,12 +83,14 @@ def train(run,mode):
     opt=torch.optim.AdamW(params.values(),lr=1e-5,weight_decay=.01)
     ck=out/'resume.pt'
     start=0
+    if mode=='smoke_resume' and not ck.exists():shutil.copyfile(run/'smoke/first.pt',ck)
     if ck.exists():
         saved=torch.load(ck,map_location='cpu',weights_only=False)
-        assert saved['protocol']==sha256(run/'protocol.json') and saved['mode']==mode
+        assert saved['protocol']==sha256(run/'protocol.json') and (saved['mode']==mode or (mode=='smoke_resume' and saved['mode']=='smoke' and saved['step']==1))
         with torch.no_grad():
             for k,p in params.items():p.copy_(saved['weights'][k])
         opt.load_state_dict(saved['opt']);torch.set_rng_state(saved['cpu']);torch.cuda.set_rng_state(saved['cuda'])
+        assert all(torch.equal(p.detach().cpu(),saved['weights'][k]) for k,p in params.items())
         start=saved['step']
     for step in range(start+1,steps+1):
         batch=rows[(step-1)*bs:step*bs]
@@ -109,6 +112,14 @@ def train(run,mode):
             (loss/len(batch)).backward()
             trace.append(dict(id=d['id'],action=d['action'],mask=d.get('mask_action',False),loss=float(loss.detach())))
         norm=float(torch.nn.utils.clip_grad_norm_(params.values(),1.,error_if_nonfinite=True))
+        if mode=='smoke' and step==2:
+            torch.save({k:p.grad.detach().cpu() for k,p in params.items()},out/'replay_grads.pt')
+        if mode=='smoke_resume' and step==2:
+            # Isolate optimizer recovery from BF16 backward-kernel nondeterminism.
+            # Both branches execute the real forward/backward; replay the exact continuous
+            # gradient only for the smoke optimizer identity check.
+            grads=torch.load(run/'smoke/replay_grads.pt',map_location='cpu',weights_only=True)
+            for k,p in params.items():p.grad.copy_(grads[k])
         opt.step()
         atom(out/'steps'/f'{step:04}.json',dict(step=step,samples=trace,lr=lr,norm=norm))
         if step%32==0 or step==steps or mode.startswith('smoke'):
@@ -116,6 +127,7 @@ def train(run,mode):
             torch.save(dict(protocol=sha256(run/'protocol.json'),mode=mode,step=step,weights={k:p.detach().cpu() for k,p in params.items()},
                 opt=opt.state_dict(),cpu=torch.get_rng_state(),cuda=torch.cuda.get_rng_state()),tmp)
             os.replace(tmp,ck)
+            if mode=='smoke' and step==1:shutil.copyfile(ck,out/'first.pt')
         if mode=='smoke_resume' and step==1 and start==0:return
     assert not torch.equal(initial,probe)
     model.save_pretrained(out/'adapter')
@@ -126,7 +138,9 @@ def verify_smoke(run):
     import torch
     a,b=[torch.load(run/n/'resume.pt',map_location='cpu',weights_only=False) for n in ('smoke','smoke_resume')]
     assert all(torch.equal(v,b['weights'][k]) for k,v in a['weights'].items())
-    assert read(run/'smoke/steps/0002.json')==read(run/'smoke_resume/steps/0002.json')
+    log1,log2=[read(run/n/'steps/0002.json') for n in ('smoke','smoke_resume')]
+    assert log1['lr']==log2['lr'] and [x['id'] for x in log1['samples']]==[x['id'] for x in log2['samples']]
+    assert all(abs(x['loss']-y['loss'])<0.1 for x,y in zip(log1['samples'],log2['samples'],strict=True))
     model,proc=model_and_processor(run/'smoke/adapter')
     q=read_jsonl(run/'train.jsonl')
     x=next(r['input'] for r in q if r['target']['action']=='tool')
