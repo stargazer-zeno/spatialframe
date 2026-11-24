@@ -36,6 +36,32 @@ def intervals(rows,diff):
     return dict(delta_pp=float(100*values.sum()/sizes.sum()),ci95_pp=np.quantile(boots,[.025,.975]).tolist())
 
 
+def original_sft_evidence():
+    """Replay the published base and raw-SFT development submissions without model inference."""
+    protocol=read(BASE/"protocol.json")
+    published=read(BASE/"paired.json")
+    for name in ("val_inputs.jsonl","val_gold.jsonl"):
+        assert sha256(DATA/name)==protocol["evaluation"][name]
+    assert protocol["adapter"]["weights_sha256"]==read(PREVIOUS/"protocol.json")["init"]
+    gold=keyed(read_jsonl(DATA/"val_gold.jsonl"))
+    correct={}
+    for name in ("base","sft"):
+        path=BASE/(name+".jsonl")
+        assert sha256(path)==published["hashes"][path.name]
+        responses=keyed(read_jsonl(path))
+        assert responses.keys()==gold.keys()
+        correct[name]={}
+        for k,r in responses.items():
+            assert r["shift"]==0 and r["prediction"]==prediction(r["logits"])
+            correct[name][k]=r["prediction"]==gold[k]["answer"]
+    counts=dict(total=len(gold),base=sum(correct["base"].values()),sft=sum(correct["sft"].values()),
+                fixed=sum(correct["sft"][k] and not correct["base"][k] for k in gold),
+                broken=sum(correct["base"][k] and not correct["sft"][k] for k in gold))
+    assert counts==published["counts"]["all"]
+    return dict(counts=counts,source=str(BASE),inputs_sha256=protocol["evaluation"]["val_inputs.jsonl"],
+                weights_sha256=protocol["adapter"]["weights_sha256"],paired_sha256=sha256(BASE/"paired.json"))
+
+
 def audit_training(run,out,seeds):
     gold=keyed(read_jsonl(SUPERVISION/"train_gold.jsonl"))
     cfg=prepared(run)
@@ -188,6 +214,7 @@ def report(run,out):
     f=check_freeze(run)
     seeds=f["seeds"]
     out.mkdir(parents=True,exist_ok=True)
+    base=original_sft_evidence()
     train=audit_training(run,out,seeds)
     data={s:compare(run,out,s,seeds) for s in ("val","test")}
     for name in ("protocol.json","endpoint_freeze.json","dev_decision.json"):
@@ -198,10 +225,12 @@ def report(run,out):
         costs.update(attempts=1,tokens=u.get("total_tokens") or 0)
     costs["statuses"]=dict(Counter(read(p)["status"] for p in (run/"test/tools/items").glob("*/*_attempts/*.json")))
     costs["physical_items"]=len(read_jsonl(run/"test/tools/packet.jsonl"))
-    atom(out/"audit.json",dict(run=str(run),training=train,results=data,official_tool_cost=costs,model_readout="argmax over valid letters; raw and requested pixels only",
+    atom(out/"audit.json",dict(run=str(run),initial_sft_development=base,training=train,results=data,official_tool_cost=costs,model_readout="argmax over valid letters; raw and requested pixels only",
          training_protocol_sha=sha256(run/"protocol.json"),reference_logits_sha=sha256(run/"references.json")))
     lines=["# 统一视觉 Agent 训练与官方原题复评",
         "本报告用于核查配平 SFT、交互 RL 及同输入追加监督。人物与动物共享模型，按官方原题计分。"]
+    prev=base["counts"]
+    lines.append(f"原图 SFT 阶段复用已发布的同题原始回答。开发集基座答对 {prev['base']}/{prev['total']}，原图 SFT 答对 {prev['sft']}/{prev['total']}，纠错 {prev['fixed']} 道、致错 {prev['broken']} 道。后续各阶段从该 SFT 权重出发。")
     for split,title in (("val","开发集"),("test","官方测试集复评")):
         scores=data[split]["scores"]
         table=["| 方法 | 正确／题数 | 人物正确 | 动物二选一 | 动物四选一 | 自主请求／可用 | 相对同权重直答纠错／致错 | 循环全对 |",
