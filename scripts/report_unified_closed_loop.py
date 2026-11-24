@@ -230,7 +230,7 @@ def compare(run,out,split,seeds):
         for j,stat in enumerate(["original","circular"] if split=="test" else ["original"]):
             comparisons["RL mean minus "+target+" "+stat]=intervals(paired,lambda r:delta(r,j))
     with (out/(split+"_questions.tsv")).open("w",newline="") as stream:
-        writer=csv.writer(stream,delimiter="\t")
+        writer=csv.writer(stream,delimiter="\t",lineterminator="\n")
         writer.writerow(["id","family","official_answer","raw_sft",*[n+"_"+f for n in names for f in ("direct","autonomous","requested","used")]])
         for item in paired:
             k=item["id"]
