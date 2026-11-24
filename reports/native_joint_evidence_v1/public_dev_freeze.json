@@ -1,0 +1,88 @@
+{
+  "evidence": "d405a91b4fc31d4298b972000baac7e371723fecced2d8d747efcdfb6faedc82",
+  "upstream": "ebace15bb0d6684cee6b13fe2c24801d56a0492df04facfa4e6317f97ad63015",
+  "source_hashes": {
+    "20261125": "d991b99ffd046c0e015564d3047fc6ed4bd66fc31e7e5f52e4ae5d07ecb47fcc",
+    "20261126": "15dfd05730899d81c9dddea88ac7483baaa9f0b9d1b41b4411f7e2e455c7ff68",
+    "20261127": "0b9d8d01cf4834ae73a158ccb8a04e17e01a93d47b9ae27887b67d54dd920d11"
+  },
+  "cost": {
+    "physical_gpu_forwards_by_this_study": 0,
+    "api_calls_by_this_study": 0,
+    "upstream_collection": {
+      "evidence_sha256": "d405a91b4fc31d4298b972000baac7e371723fecced2d8d747efcdfb6faedc82",
+      "protocol_sha256": "26184be8492ff6a8d4db5fba27256298bd777511989914425e45cb7c9fe60a40",
+      "rows": 556,
+      "eligible": 114,
+      "animal4": 140,
+      "utc": "2026-11-24T17:53:13.669844+00:00"
+    },
+    "deployment_first": 140,
+    "deployment_blind_pose": 114,
+    "train_historical_pose_receipts": 525,
+    "train_logical_target": 674,
+    "train_logical_pose": 504,
+    "development_collection": {
+      "logical_target_requests": 140,
+      "logical_pose_requests": 114,
+      "new_physical_target_requests": 0,
+      "new_physical_pose_images": 114,
+      "physical_pose_attempts": 120,
+      "http_statuses": {
+        "200": 112,
+        "503": 8
+      },
+      "usage": {
+        "prompt_tokens": 542659,
+        "completion_tokens": 7130,
+        "total_tokens": 549789,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "claude_cache_creation_5_m_tokens": 0,
+        "claude_cache_creation_1_h_tokens": 0
+      },
+      "request_component_seconds": 1209.7099100667983
+    },
+    "development_collection_sha256": "d82ceb4f62d1e9983a3703c389d8c2570a83acf9e2088f7b16a453d00de737db",
+    "train_collector": {
+      "pilot": {
+        "attempts": 78,
+        "usage": {
+          "prompt_tokens": 327102,
+          "completion_tokens": 3903,
+          "total_tokens": 331005,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "component_request_seconds": 797.1013776324689
+      },
+      "replication": {
+        "unique_request_images": 461,
+        "attempts": 469,
+        "status_codes": {
+          "200": 461,
+          "503": 8
+        },
+        "usage": {
+          "prompt_tokens": 2148322,
+          "completion_tokens": 29524,
+          "total_tokens": 2177846,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "claude_cache_creation_5_m_tokens": 0,
+          "claude_cache_creation_1_h_tokens": 0
+        },
+        "component_request_seconds": 5297.251778613776
+      },
+      "unique_pose_images": 525,
+      "attempts": 547,
+      "source_hashes": [
+        "2af026aa3227efec95f0c703402846911b2b570baa02597ff31cb80539ca0c9a",
+        "11d6ff577060c4ad66db1821d0d36616c9771c265eac524ee9c076dd7719609a"
+      ]
+    },
+    "train_preexisting_first_views": 674
+  }
+}
