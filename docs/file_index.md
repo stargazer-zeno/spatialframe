@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 统一原题闭环
+
+- [配平训练与交互优化入口](../scripts/unified_closed_loop_train.py)（现行）：以训练示范、困难题及真实观察为输入；prepare 固定身份，balanced、references、rl、ce 生成原题共享模型、逐步轨迹和可恢复状态。输出独立 NAS run。
+
 ## 统一视觉 Agent 主线（现行规划）
 
 - [实施计划](implementation_plan.md)：从既有训练资产推进轨迹构造、统一 SFT、交互 RL 和冻结复评；含每阶段交付、恢复及下一会话入口。
