@@ -1442,3 +1442,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - scripts/unified_native_sft.py：从已绑定示范训练共享语言适配器，保存优化器断点、逐步记录，评估开发集真实自主路由和同权重直答。
 - scripts/report_unified_native_sft.py：根据冻结触发条件执行额外强制工具诊断，复核训练动作监督、开发分母和来源配对区间，输出逐题发布文件。
 - tests/test_unified_native_sft.py：验证路由使用原图无目标裁剪、共享动作、已发布示范的动作掩码与调用数。
+
+- reports/unified_native_agent_sft_v1/README.md：已完成的统一 SFT 阶段二交付；同目录含训练协议、逐步训练和验证预测、来源配对区间、全工具诊断、核验及 NAS 权重位置。

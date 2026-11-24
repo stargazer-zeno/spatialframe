@@ -2,9 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## 统一 Agent SFT 开始执行
+## 统一 Agent SFT 开发评估完成（2026-11-24）
 
-主机 pengxingchen-91，冻结输入与代码基点 458e3214，正式运行 artifacts/runs/unified_sft_20261124T022451Z_pengxingchen-91。早期小批 020923Z、021359Z、021811Z 已记录 BF16 梯度差异及 CUDA cumsum 严格确定性限制。现已验证从同一断点重载的样本、学习率及相同梯度下的优化器更新精确一致，实际标记／回退重放成功。已从原图 SFT 起点重新训练 1842 条示范，以同一份末次权重评价 556 道原题；tmux unified-native-sft 和 unified-sft-report。阶段二开发结果待核验。
+[训练、逐题评分及强制工具诊断](../reports/unified_native_agent_sft_v1/README.md)。一份 LoRA 混训 1842 条，1 轮 231 步。556 题旧 SFT 372、新权重直答 375、自主 375，自主请求 0；全量强制工具 358，纠错 32、致错 49。判定：回答变化带来小幅开发差异，自主路由退化；下一步优先处理动作监督，不直接启动 RL。正式 run 为 artifacts/runs/unified_sft_20261124T022451Z_pengxingchen-91，训练入口版本 2616aa91、报告版本 22dd0929。权重、断点及复算记录见报告，任务会话已退出；476 项测试通过。
 
 ## 统一 Agent 训练轨迹阶段完成
 

@@ -1,0 +1,20 @@
+{
+  "seed": 20260920,
+  "model": "gemini-3.8-flash",
+  "base_url": "https://api.mixrouter.com/v1",
+  "train": "44593b7feee5c16a637a2e5f2f83861a17413fa001df7a6fb16a13acd8bc17aa",
+  "dev": "e66b83cf64795cd39cd1afdab053e1c58654699ced09a6e006d34c96437e1bf0",
+  "runner": "78fac024cf54462b8ab2ba4075bc92b3612058f7a3907f530fb59a74cbbaf6b3",
+  "init": "05e923c764fa0027bc39f9734f07c0b2803a1e377860fdc784780293877fb07c",
+  "lr": 1e-05,
+  "batch": 8,
+  "warmup": 8,
+  "epochs": 1,
+  "route": [
+    "A. Answer from the original image",
+    "B. Request one marked target observation"
+  ],
+  "decision": "argmax, first on ties; tool failure returns original answer",
+  "objective": "per-example mean CE over unmasked actions and final answer; no oversampling",
+  "checkpoint_interval": 32
+}
