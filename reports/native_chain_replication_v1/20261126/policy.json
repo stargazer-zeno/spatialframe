@@ -1,0 +1,135 @@
+{
+  "schema": "spatial_gain_policy_v1",
+  "pre_features": [
+    "raw_margin",
+    "raw_entropy",
+    "raw_winner_votes",
+    "raw_rotation_js"
+  ],
+  "post_features": [
+    "raw_margin",
+    "raw_entropy",
+    "raw_winner_votes",
+    "raw_rotation_js",
+    "marked_margin",
+    "marked_entropy",
+    "marked_winner_votes",
+    "marked_rotation_js",
+    "raw_preference_for_raw_over_marked",
+    "marked_preference_for_marked_over_raw"
+  ],
+  "tie_atol": 1e-12,
+  "threshold_gt": 0.5,
+  "seed": 20260920,
+  "folds": 5,
+  "logistic_c": 1.0,
+  "pre": {
+    "mean": [
+      0.07252488290932409,
+      0.845466906367378,
+      0.6534090909090909,
+      0.00931822322925328
+    ],
+    "scale": [
+      0.12051164278205022,
+      0.22120396509105353,
+      0.1979959425106705,
+      0.011769837208299732
+    ],
+    "coef": [
+      -0.2234208131392001,
+      -0.39802643037089186,
+      0.1539684804326683,
+      0.22932632202684614
+    ],
+    "intercept": -0.05585868159260969
+  },
+  "post": {
+    "mean": [
+      0.28873386275494245,
+      0.6780135318268935,
+      0.7869577625570777,
+      0.023611276797055467,
+      0.20047947269005256,
+      0.7970272459452448,
+      0.7823915525114156,
+      0.022873436790457263,
+      0.30787823804585557,
+      0.2154888337255243
+    ],
+    "scale": [
+      0.34067640492763424,
+      0.304550121120086,
+      0.2183558166746731,
+      0.045183938167443025,
+      0.22612352354634474,
+      0.22658455092427732,
+      0.20799817249488609,
+      0.035094059912147514,
+      0.3396335930677454,
+      0.2318705937743607
+    ],
+    "coef": [
+      0.2675455008354074,
+      0.4202802247593113,
+      -0.15894135646509677,
+      -0.5082280253270348,
+      0.44227324068734314,
+      -0.2595534279643173,
+      0.3241895983574775,
+      0.2970779411835124,
+      -1.0758818441180191,
+      -0.4421494097657509
+    ],
+    "intercept": -1.0028553895023746
+  },
+  "counts": {
+    "rows": 2247,
+    "groups": 2246,
+    "held_predictions": 2247,
+    "folds": [
+      {
+        "training_decisive": 218,
+        "training_fixed": 76,
+        "held": 450,
+        "held_fixed": 11,
+        "held_harmed": 14
+      },
+      {
+        "training_decisive": 236,
+        "training_fixed": 73,
+        "held": 450,
+        "held_fixed": 6,
+        "held_harmed": 4
+      },
+      {
+        "training_decisive": 239,
+        "training_fixed": 78,
+        "held": 449,
+        "held_fixed": 3,
+        "held_harmed": 7
+      },
+      {
+        "training_decisive": 234,
+        "training_fixed": 77,
+        "held": 449,
+        "held_fixed": 5,
+        "held_harmed": 6
+      },
+      {
+        "training_decisive": 241,
+        "training_fixed": 76,
+        "held": 449,
+        "held_fixed": 7,
+        "held_harmed": 3
+      }
+    ],
+    "missing_marked": 366,
+    "raw_ties": 69,
+    "marked_ties": 70,
+    "post_fixed": 95,
+    "post_harmed": 197,
+    "pre_fixed": 32,
+    "pre_harmed": 34
+  }
+}
