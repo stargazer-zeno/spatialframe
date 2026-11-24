@@ -4,6 +4,8 @@
 
 ## 统一视觉 Agent 闭环运行中（2026-11-24）
 
+**配平 Agent SFT 已完成。** 实际从原图 SFT 独立初始化；231 步、1842 条训练输入及答案顺序逐条复算一致。动作目标为调用 108、直答 486，另 1248 条屏蔽动作损失。耗时 83.6 分钟（正式训练循环），峰值分配显存 8.88 GiB；最终 adapter SHA-256 为 3d291dc0138e964d67b8c251ed8045e391da6d0e674a980668a60e89a6e770e4。NAS 核验为 run 下 balanced_completion_check.json。服务器已接续从该权重计算 725 道难题的策略参考分数，正式 RL 与匹配监督、开发准确率及官方复评仍待后续阶段。
+
 按[配平、交互 RL、匹配监督与终评顺序](implementation_plan.md)推进；已核对轨迹及实际权重，原图 SFT 和上一轮零调用模型保留。配平 SFT 两次真实 smoke 更新通过，正式 231 步训练已开始并有实际梯度。首段训练源码 2d708e33，主机 pengxingchen-91，NAS run 为 artifacts/runs/unified_loop_20261124T060052Z_pengxingchen-91，首段 tmux spatial-unified-loop，训练控制日志在同名 .launch.log。后续控制器由 tmux spatial-loop-endpoint 按首段进程的内核句柄接续，状态写入 run/controller/status.json。开发成绩、RL 与终评分数待各阶段实际完成。运行时使用单张空闲卡，保留旧日志及无关修改。独立逐步权重、真实轨迹和故障回执按 run 路径核对。首次接续尝试发现当前 Conda 没有 Python pidfd_open 包装；已改用系统 libc 同一内核接口，重新绑定首段真实进程，首次失败回执保存在 controller/initial_attach_failure.json。
 
 ## 统一 Agent SFT 开发评估完成（2026-11-24）
