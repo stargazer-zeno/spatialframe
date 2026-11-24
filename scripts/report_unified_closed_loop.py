@@ -109,7 +109,8 @@ def audit_training(run,out,seeds):
             assert [r["id"] for r in rows]==[r["target"]["id"] for r in original]
             assert all(r["answer"]==gold[r["id"]]["answer"] and r["action"]==int(x["target"]["action"]=="tool") and
                 r["mask"]==x["target"].get("mask_action",False) for r,x in zip(rows,original))
-            cost.update(answer_labels=1842,action_labels=sum(not r["mask"] for r in rows))
+            cost.update(answer_labels=1842,action_labels=sum(not r["mask"] for r in rows),
+                        answer_state_forwards=len(rows),route_state_forwards=sum(not r["mask"] for r in rows))
         else:
             import random
             order=sorted(hard)
@@ -123,7 +124,8 @@ def audit_training(run,out,seeds):
                 assert r["available"]==bool(hard[k]["input"]["observation"])
                 assert set(r["answer_logp"])=={str(int(bool(m and r["available"]))) for m in r["moves"]}
                 assert all(abs(np.exp(lp).sum()-1)<1e-5 for lp in [r["route_logp"],*r["answer_logp"].values()])
-                cost.update(route_draws=len(r["moves"]),tool_requests=sum(r["moves"]),usable_draws=sum(r["moves"])*int(r["available"]))
+                cost.update(route_draws=len(r["moves"]),tool_requests=sum(r["moves"]),usable_draws=sum(r["moves"])*int(r["available"]),
+                            route_state_forwards=1,answer_state_forwards=len(r["answer_logp"]))
                 if info["arm"]=="rl":
                     expected=[int(a==y) for a in r["picks"]]
                     assert len(expected)==cfg["draws"] and r["rewards"]==expected
@@ -131,12 +133,16 @@ def audit_training(run,out,seeds):
                     assert abs(std-r["std"])<1e-6 and np.allclose(r["advantages"],(expected-np.mean(expected))/(std+1e-4),atol=1e-5)
                     cost.update(reward_sum=sum(expected),mixed_reward_groups=int(std>0),mixed_action_groups=int(len(set(r["moves"]))>1))
                 else:
+                    cost.update(action_labels=int(r["supervised_action"] is not None),answer_labels=len(r["answer_logp"]),
+                                answer_ce_exposures=len(r["moves"]))
                     other=mate[i]
                     assert r["id"]==other["id"] and r["moves"]==other["moves"] and r["supervised_action"]==hard[k]["action"]
         compact(out/(name+"_train.jsonl.gz"),rows)
         compact(out/(name+"_updates.jsonl.gz"),[{k:v for k,v in r.items() if k!="rows"} for r in logs])
         training[name]=dict(info,cost=cost,weights=str(parent/"adapter"),resume_sha=sha256(parent/"resume.pt"),
                             model_and_shuffle_seed=cfg["balanced_seed"] if name=="balanced" else info["seed"])
+        if name!="balanced":
+            training[name]["mean_conditional_kl"]=float(np.mean([r["kl"] for r in rows]))
         if info["arm"]=="rl":
             training[name]["sampling_replay"]=replay_rollouts(logs,info["seed"])
     return training
@@ -270,6 +276,13 @@ def report(run,out):
         c=data["test"]["comparisons"]["RL mean minus "+target+" original"]
         lo,hi=c["ci95_pp"]
         lines.append(f"官方复评中，RL 自主策略相对{label}的差值为 {c['delta_pp']:+.2f} 个百分点，来源组配对 95% 区间为 [{lo:+.2f}, {hi:+.2f}]。")
+    cost_table=["| 训练臂 | 更新数 | 路线／回答状态前向数 | 正式训练循环分钟 | 峰值已分配 GiB |",
+                "|---|---:|---:|---:|---:|"]
+    for name,meta in train.items():
+        costs_arm=meta["cost"]
+        cost_table.append(f"| {name} | {meta['steps']} | {costs_arm['route_state_forwards']}/{costs_arm['answer_state_forwards']} | {meta['session_seconds']/60:.1f} | {meta['peak_bytes']/2**30:.2f} |")
+    lines.extend(["## 训练成本","\n".join(cost_table),
+                  "前向数按用于决策的状态计，每个状态可产出多次动作样本；梯度检查点的内部重算另计。时间为保存元数据中的本次训练循环用时，模型加载、参考分数计算与终评另行发生。追加监督在每个实际出现的回答视图上以正确选项训练，按对应 RL 视图的出现次数加权。"])
     for seed in seeds:
         replay=train[f"rl_{seed}"]["sampling_replay"]
         lines.append(f"RL 种子 {seed} 的 182 次更新中，{replay['updates_with_reward_variation']} 次至少有一道题产生不同正确性奖励。由种子与记录的策略概率重放，路线抽样一致 {replay['route_draw_matches']}/{replay['route_draws']}，按实际观察重放的答案抽样一致 {replay['answer_draw_matches']}/{replay['answer_draws']}。")
