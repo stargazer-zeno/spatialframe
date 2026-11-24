@@ -1473,3 +1473,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_animal_blind_pose.py`（当前测试）检验四足盲定位响应、唯一匹配、来源去重与先冻预测后评分。使用 unittest 单独发现或随全套执行。
 
 - `reports/animal_blind_pose_v1/`（当前 64 图训练内诊断交付）汇集冻结规则/哈希、所有盲预测、逐题对照、机器来源、资源索引与独立复核。由 `scripts/animal_blind_pose.py` 生成运行材料；从 README.md 查看结论，完整原图与服务回执保存在索引所列 NAS 目录。
+
+- `scripts/animal_blind_replication.py`（冻结的动物训练复验）按 prepare / collect / score 处理 610 个新增来源，复用先导姿态与匹配逻辑，导出分开的 674 图公共训练证据及训练内评分。
+- `tests/test_animal_blind_replication.py`（当前测试）检验无可用问题框免请求、各自回退、下游公共字段与全分母计分。
