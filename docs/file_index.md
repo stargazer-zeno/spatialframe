@@ -10,7 +10,7 @@
 - [CPU 双上游事件](../scripts/handoff_native_joint_evidence.py)（现行）。输入专属目录、上游链 PID 和公共观察 PID，进程退出后核实其终态，有限恢复后启动研究与发布。
 - [终态发布器](../scripts/publish_native_joint_evidence.py)（现行）。读取完成目录，核验全部预测和单测，压缩逐题及头记录、提交并验证本分支 SHA。
 - [增强证据回归测试](../tests/test_native_joint_evidence.py)（现行）。核对角色、并列均分、总体标准差、无标记屏蔽、父回退、源级分母以及 RL/监督比较。
-- `reports/native_joint_evidence_v1/`（Git紧凑交付）。`preparation/` 存放预登记内容绑定、实样烟测和上游公开成本；完成后由发布器写入三种子成绩、六份可重载小头与 NAS 索引。
+- [增强完整链交付](../reports/native_joint_evidence_v1/README.md)（现行）。[逐题表](../reports/native_joint_evidence_v1/dev_questions.tsv)记录 556 道原题在三个种子下的全部答案。[指标](../reports/native_joint_evidence_v1/metrics.json)给出来源配对区间、工具命中与分题型纠错致错。[资源清单](../reports/native_joint_evidence_v1/resources.json)绑定 NAS 轨迹、冻结预测和完整测试。种子子目录保存六个可重载回答头，`preparation/` 保存预登记协议、实样检查与上游工具成本。
 - `artifacts/runs/native_joint_evidence_*/`（NAS生成）。保存独立事件、实际逐步训练和无答案预测、评分时钟、完整测试与发布回执。
 
 ## 三个独立上游的完整链复验
