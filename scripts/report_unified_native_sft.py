@@ -56,8 +56,10 @@ def plan(run):
     atom(d/'plan.json',dict(trigger=why))
     if not why:return
     rows=read_jsonl(run/'dev.jsonl')
-    for name in ('formal','dev.jsonl','protocol.json'):
-        (d/name).symlink_to(run/name)
+    for name in ('dev.jsonl','protocol.json'):
+        shutil.copyfile(run/name,d/name)
+    shutil.copytree(run/'formal/adapter',d/'formal/adapter')
+    shutil.copyfile(run/'formal/result.json',d/'formal/result.json')
     write_jsonl(d/'packet.jsonl',rows)
     for sub in ('results','items','human_candidates'):
         (d/sub).mkdir()
@@ -65,9 +67,9 @@ def plan(run):
         k=r['id']
         result=run/'results'/(k+'.json')
         if result.exists():
-            (d/'results'/result.name).symlink_to(result)
+            shutil.copyfile(result,d/'results'/result.name)
             folder=run/'items'/k
-            if folder.exists():(d/'items'/k).symlink_to(folder)
+            if folder.exists():shutil.copytree(folder,d/'items'/k)
         p=OLD/'human_candidates'/(k+'.json')
         if p.exists():
             c=read(p);assert c['image_sha256']==r['image_sha256'] and c['public_question']==r['question'] and sha256(c['sheet'])==c['sheet_sha256']
@@ -76,7 +78,7 @@ def plan(run):
 
 def report(run):
     paired,groups=collect(run); d=run/'diagnostic'
-    diag=input_scores=None
+    diag=None
     if read(d/'plan.json')['trigger']:
         diag=index(d/'marked.jsonl');assert len(diag)==556
         for x in paired:
@@ -106,6 +108,11 @@ def report(run):
     atom(out/'metrics.json',dict(groups=groups,paired_ci95=ci,diagnostic=read(d/'plan.json'),weights=read(run/'formal/result.json'),
         train_labels=dict(answer=1842,action=594),raw=str(run),hashes={p.name:sha256(p) for p in [run/'route.jsonl',run/'marked.jsonl',run/'protocol.json',run/'formal/adapter/adapter_model.safetensors']}))
     shutil.copyfile(run/'protocol.json',out/'protocol.json')
+    if diag is not None:
+        (out/'forced_tool.jsonl.gz').write_bytes(gzip.compress((d/'marked.jsonl').read_bytes(),mtime=0))
+    shutil.copyfile(run/'smoke_verify.json',out/'smoke_verify.json')
+    with gzip.open(out/'training_steps.jsonl.gz','wt') as dst:
+        for path in logs:print(json.dumps(read(path)),file=dst)
     lines=['# 统一 Agent SFT 开发评估','同一语言 LoRA 对人物与动物执行一次可选视觉调用。原顺序验证集为 556 题，未使用官方测试。','| 题型 | 分母 | 原图 SFT | 新权重强制直答 | 自主 | 请求 | 可用 | 纠错 | 致错 |','|---|---:|---:|---:|---:|---:|---:|---:|---:|']
     for k in ('all','human2','animal2','animal4'):
         v=groups[k];lines.append('| '+k+' | '+' | '.join(str(v[f]) for f in ('total','baseline','direct','auto','requests','available','fixed','broken'))+' |')
