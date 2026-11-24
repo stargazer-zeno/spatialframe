@@ -2,6 +2,16 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 显式解剖证据与有限选项回答策略
+
+- [语义证据读取](../scripts/native_semantic_evidence.py)（现行）。由研究入口将公开选项、已请求的真实工具几何与冻结回答分数变为可追溯的父答案及每选项特征。
+- [共享回答头](../src/mirrorframe/native_outcome_bandit.py)（现行）。由训练入口调用。在相同初始选项分数上拟合强化学习或匹配监督的残差，返回可重载权重和每次实际采样。
+- [三种子训练与盲预测](../scripts/run_semantic_gain_study.py)（现行）。输入独立 run、上游缓存和阶段，复现六组训练序列及奖励，冻结后产出无金标开发预测。
+- [配对评分报告](../scripts/report_semantic_gain.py)（现行）。核实完整预测与冻结哈希后读取开发答案，输出三种子分组区间、TSV 与中文结论。
+- [独立服务器控制器](../scripts/run_semantic_gain_chain.py)（现行）。通过实际进程句柄衔接上游缓存，在空闲 CPU 上执行 smoke、训练、预测、报告和单测。
+- [证据读取测试](../tests/test_semantic_evidence.py)、[奖励与重放测试](../tests/test_outcome_bandit.py)、[统计报告测试](../tests/test_semantic_gain_report.py)（现行）。用合成样本测试请求隔离、语义换序、训练与奖赏真实性、分母与区间。
+- `artifacts/runs/semantic_gain_*/`（NAS 生成）。控制器、六组回答头、原始逐步训练记录、冻结信息与开发逐题交付由以上入口产生。
+
 ## 原题视觉工具增量实验
 
 - [双视图概率门控](../src/mirrorframe/native_gain_gate.py)（现行）。由评估入口调用，输入同题换序分数，按训练来源拟合调用和采纳决策，返回可重载的规则及逐题动作。
