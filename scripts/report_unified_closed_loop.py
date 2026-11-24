@@ -62,6 +62,31 @@ def original_sft_evidence():
                 weights_sha256=protocol["adapter"]["weights_sha256"],paired_sha256=sha256(BASE/"paired.json"))
 
 
+def replay_rollouts(steps,seed):
+    """Replay the CPU categorical sampler from logged policy scores and the actual per-view exposure."""
+    import torch
+    rng=torch.Generator(device="cpu").manual_seed(seed)
+    def draw(values,n):
+        prob=torch.tensor(values,dtype=torch.float32).exp()
+        return torch.multinomial(prob,n,replacement=True,generator=rng).tolist()
+    counts=Counter()
+    for step in steps:
+        counts["updates_with_reward_variation"]+=int(any(r["std"]>0 for r in step["rows"]))
+        for r in step["rows"]:
+            moves=r["moves"]
+            sampled=draw(r["route_logp"],len(moves))
+            counts["route_draws"]+=len(moves)
+            counts["route_draw_matches"]+=sum(a==b for a,b in zip(moves,sampled,strict=True))
+            # Follow the recorded view on each trajectory, including original-image fallbacks.
+            views=[int(bool(m and r["available"])) for m in moves]
+            for v in sorted(set(views)):
+                idx=[i for i,actual in enumerate(views) if actual==v]
+                sampled=draw(r["answer_logp"][str(v)],len(idx))
+                counts["answer_draws"]+=len(idx)
+                counts["answer_draw_matches"]+=sum(a==r["picks"][i] for a,i in zip(sampled,idx,strict=True))
+    return dict(counts)
+
+
 def audit_training(run,out,seeds):
     gold=keyed(read_jsonl(SUPERVISION/"train_gold.jsonl"))
     cfg=prepared(run)
@@ -112,6 +137,8 @@ def audit_training(run,out,seeds):
         compact(out/(name+"_updates.jsonl.gz"),[{k:v for k,v in r.items() if k!="rows"} for r in logs])
         training[name]=dict(info,cost=cost,weights=str(parent/"adapter"),resume_sha=sha256(parent/"resume.pt"),
                             model_and_shuffle_seed=cfg["balanced_seed"] if name=="balanced" else info["seed"])
+        if info["arm"]=="rl":
+            training[name]["sampling_replay"]=replay_rollouts(logs,info["seed"])
     return training
 
 
@@ -243,6 +270,9 @@ def report(run,out):
         c=data["test"]["comparisons"]["RL mean minus "+target+" original"]
         lo,hi=c["ci95_pp"]
         lines.append(f"官方复评中，RL 自主策略相对{label}的差值为 {c['delta_pp']:+.2f} 个百分点，来源组配对 95% 区间为 [{lo:+.2f}, {hi:+.2f}]。")
+    for seed in seeds:
+        replay=train[f"rl_{seed}"]["sampling_replay"]
+        lines.append(f"RL 种子 {seed} 的 182 次更新中，{replay['updates_with_reward_variation']} 次至少有一道题产生不同正确性奖励。由种子与记录的策略概率重放，路线抽样一致 {replay['route_draw_matches']}/{replay['route_draws']}，按实际观察重放的答案抽样一致 {replay['answer_draw_matches']}/{replay['answer_draws']}。")
     lines.append(f"实际训练种子为 {seeds}。每臂每种子使用 725 道训练难题、182 次更新。终评中工具按请求运行并跨权重及选项顺序共享相同问题的观察，物理队列 {costs['physical_items']} 道，API 尝试 {costs['attempts']} 次，已返回用量 {costs['tokens']} tokens。可用观察与系统调用分别计数。")
     lines.append("本次官方测试题此前已评估，结果属于冻结方法复评；示范和视觉审核保留机器来源。按题型、换序、同权重直答、逐题修正与损害详见 audit.json；可在电子表格中打开 val_questions.tsv 和 test_questions.tsv 检查每一道原题。")
     (out/"README.md").write_text("\n\n".join(lines)+"\n")
