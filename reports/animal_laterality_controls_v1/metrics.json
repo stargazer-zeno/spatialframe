@@ -1,0 +1,91 @@
+{
+  "scope": "training only; pilot and replication reported separately",
+  "seed": 20260920,
+  "draws": 2000,
+  "bindings": {
+    "pilot_protocol": "f5d6114d4e6db37e4abbdd3327355fa1660f16082c10f2db13bb415383194fc0",
+    "replication_protocol": "fb2f599ad8f34f96018c9a83167532efd1305489cb1627023f1cb4838bce2cdf",
+    "pilot_predictions": "a685d195afdb019f46b169d9e851ed12be33f675d7d5162299674b83c0aa5fe9",
+    "replication_predictions": "ad22c32c9dcb60f0796f12735475299f327a46d8a2ae90f9ca0ac76cffdd19ab",
+    "public_evidence": "671588163f8a9e1fadc290f723aa0638a390316249c64ad18485d4d9c6b53012",
+    "train_gold": "3a9f93420974e7c2b2ffdab28570dc63b31485d922ba01a3a02e1b16f6291285"
+  },
+  "panels": {
+    "pilot64": {
+      "questions": 64,
+      "sources": 64,
+      "matched": 34,
+      "strata": {
+        "front": {
+          "matched": 20,
+          "predicted_left": 10,
+          "predicted_right": 10,
+          "correct_limb": 20
+        },
+        "hind": {
+          "matched": 14,
+          "predicted_left": 8,
+          "predicted_right": 6,
+          "correct_limb": 14
+        }
+      },
+      "parent_correct": 40,
+      "nominal_correct": 51,
+      "nominal_fixes": 11,
+      "nominal_harms": 0,
+      "swapped_correct": 21,
+      "nominal_minus_swapped_count": 30,
+      "nominal_minus_swapped_pp": 46.875,
+      "paired_bootstrap_95_pp": [
+        32.8125,
+        60.9375
+      ],
+      "shuffle_mean_correct": 36.017,
+      "shuffle_exact_mean_correct": 36.14285714285714,
+      "shuffle_null_95_correct": [
+        31.0,
+        41.04999999999973
+      ],
+      "nominal_minus_shuffle_mean_pp": 23.410937499999996,
+      "shuffle_one_sided_tail": 0.0004997501249375312
+    },
+    "replication610": {
+      "questions": 610,
+      "sources": 610,
+      "matched": 354,
+      "strata": {
+        "front": {
+          "matched": 209,
+          "predicted_left": 103,
+          "predicted_right": 106,
+          "correct_limb": 208
+        },
+        "hind": {
+          "matched": 145,
+          "predicted_left": 77,
+          "predicted_right": 68,
+          "correct_limb": 143
+        }
+      },
+      "parent_correct": 358,
+      "nominal_correct": 472,
+      "nominal_fixes": 130,
+      "nominal_harms": 16,
+      "swapped_correct": 165,
+      "nominal_minus_swapped_count": 307,
+      "nominal_minus_swapped_pp": 50.32786885245901,
+      "paired_bootstrap_95_pp": [
+        45.57377049180328,
+        54.75409836065573
+      ],
+      "shuffle_mean_correct": 318.518,
+      "shuffle_exact_mean_correct": 318.4786668866524,
+      "shuffle_null_95_correct": [
+        301.0,
+        337.0
+      ],
+      "nominal_minus_shuffle_mean_pp": 25.16098360655738,
+      "shuffle_one_sided_tail": 0.0004997501249375312
+    }
+  }
+}

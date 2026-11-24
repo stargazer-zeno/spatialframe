@@ -1486,3 +1486,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `reports/semantic_gain_v1/train_view_opportunities.json`（生成统计）：上述入口的完整训练分母、分项计数、输入及分数 SHA。
 - `scripts/audit_animal_laterality_controls.py`（活跃训练诊断）：输入来自动物先导、610 题复验两个 NAS 目录及最终训练金标。仅在完整预测封存与原比较评分完毕后读取答案，输出真实侧别、左右交换和按前／后肢分层保留类别比例的随机置换结果。
 - `tests/test_animal_laterality_controls.py`（活跃测试）：核对选项变序、同层置换的期望、多来源配对、无视觉证据时的回退和冻结前的拒读行为。
+- [动物侧别训练对照报告](../reports/animal_laterality_controls_v1/README.md)（已交付）：同目录的 metrics.json 汇总两组来源的互换与置换结果，independent_verification.json 保存逐框复核计数，resources.json 绑定远程运行、输入、脚本和单测 SHA。数据来自冻结的 674 来源盲观察，评分入口为 scripts/audit_animal_laterality_controls.py。
