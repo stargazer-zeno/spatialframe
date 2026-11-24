@@ -2,6 +2,17 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 三个独立上游的完整链复验
+
+- [独立权重与双视图评分](../scripts/native_chain_scores.py)（现行）。读取三种子冻结权重和公共图像身份，计算原图、真实标记与所有循环顺序的每题分数，独立绑定模型和配置。
+- [门控、回答头与开发复算](../scripts/native_chain_analysis.py)（现行）。从各自的训练分数拟合父策略和 RL/CE，预测冻结后输出分层计数、逐题表及来源组配对区间。
+- [完整实验控制器](../scripts/run_native_chain_replication.py)（现行）。从本 checkout 运行 `prepare / smoke / run` 并传入结果目录和既有视觉资源目录；正式阶段再指定上游 SFT 目录。保存阶段状态、物理前向与权重回执。
+- [有界进程交接](../scripts/handoff_native_chain_replication.py)（现行）。输入三个目录及上游实际 PID，在 tmux 中监听内核进程句柄，核对三份冻结权重后调度顺序单卡计算；无卡或超时保存退出。
+- [最终结果发布](../scripts/publish_native_chain_replication.py)（现行）。读取完成的 RUN，再次核验冻结预测、逐题成绩及单元测试，保存紧凑交付到本研究分支并核实远端 SHA。
+- [独立链回归测试](../tests/test_native_chain_replication.py)（现行）。检查跨种子缓存混用、PEFT 配置、选项换序、失败回退、错误 PID 和综合稳定判据。
+- `artifacts/runs/native_chain_replication_*/`（NAS生成）。上列程序产出的公开图像索引、逐权重原始打分、训练轨迹和冻结模型；早期功能 smoke 与正式 run 分目录。正式目录见进度。
+- `reports/native_chain_replication_v1/`（Git紧凑交付）。准备阶段的 `preparation/` 保存协议、实样烟测、测试与进程句柄；正式结果完成后由发布入口添加指标、逐题记录和 NAS 内容哈希。
+
 ## 显式解剖证据与有限选项回答策略
 
 - [语义证据读取](../scripts/native_semantic_evidence.py)（现行）。由研究入口将公开选项、已请求的真实工具几何与冻结回答分数变为可追溯的父答案及每选项特征。
