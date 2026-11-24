@@ -10,6 +10,7 @@
 - [配对评分报告](../scripts/report_semantic_gain.py)（现行）。核实完整预测与冻结哈希后读取开发答案，输出三种子分组区间、TSV 与中文结论。
 - [独立服务器控制器](../scripts/run_semantic_gain_chain.py)（现行）。通过实际进程句柄衔接上游缓存，在空闲 CPU 上执行 smoke、训练、预测、报告和单测。
 - [证据读取测试](../tests/test_semantic_evidence.py)、[奖励与重放测试](../tests/test_outcome_bandit.py)、[统计报告测试](../tests/test_semantic_gain_report.py)（现行）。用合成样本测试请求隔离、语义换序、训练与奖赏真实性、分母与区间。
+- `artifacts/audits/prospective_inventory_20261124T155616Z_pengxingchen-91/`（NAS 生成）。audit.py、metadata_summary.py 和 verify_evidence.py 核对公开题记录与已登记图像，files.json 绑定原件与逐项处置；不用于答案监督或调参。
 - `artifacts/runs/semantic_gain_*/`（NAS 生成）。控制器、六组回答头、原始逐步训练记录、冻结信息与开发逐题交付由以上入口产生。
 
 ## 原题视觉工具增量实验
