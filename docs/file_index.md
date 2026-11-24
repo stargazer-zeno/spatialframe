@@ -2,6 +2,17 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 增强关节与足端的完整链
+
+- [公共几何与 22 维特征](../scripts/native_joint_evidence.py)（现行）。从公开原题、原门控、全部循环读取与实际盲足坐标得到可稽核的父答案、调用成本和语言回答头输入。
+- [训练、冻结与无答案开发预测](../scripts/run_native_joint_evidence.py)（现行）。使用 `prepare / smoke / run RUN`，复核三条上游，训练全部六个头，保存权重、记录及源绑定。
+- [完整分层开发评价](../scripts/report_native_joint_evidence.py)（现行库）。由运行入口于全部预测冻结后调用，给出逐题、纠错致错、命中/回退、原方法与来源组种子均值区间。
+- [CPU 双上游事件](../scripts/handoff_native_joint_evidence.py)（现行）。输入专属目录、上游链 PID 和公共观察 PID，进程退出后核实其终态，有限恢复后启动研究与发布。
+- [终态发布器](../scripts/publish_native_joint_evidence.py)（现行）。读取完成目录，核验全部预测和单测，压缩逐题及头记录、提交并验证本分支 SHA。
+- [增强证据回归测试](../tests/test_native_joint_evidence.py)（现行）。核对角色、并列均分、总体标准差、无标记屏蔽、父回退、源级分母以及 RL/监督比较。
+- `reports/native_joint_evidence_v1/`（Git紧凑交付）。`preparation/` 存放预登记内容绑定、实样烟测和上游公开成本；完成后由发布器写入三种子成绩、六份可重载小头与 NAS 索引。
+- `artifacts/runs/native_joint_evidence_*/`（NAS生成）。保存独立事件、实际逐步训练和无答案预测、评分时钟、完整测试与发布回执。
+
 ## 三个独立上游的完整链复验
 
 - [独立权重与双视图评分](../scripts/native_chain_scores.py)（现行）。读取三种子冻结权重和公共图像身份，计算原图、真实标记与所有循环顺序的每题分数，独立绑定模型和配置。
