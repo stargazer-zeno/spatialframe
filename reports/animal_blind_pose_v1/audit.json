@@ -1,0 +1,40 @@
+{
+  "derived_from": "Raw API JSON, independently matched coordinates, official training labels; 64 unique source groups",
+  "scope": "train-only",
+  "formal_tests_passed": 490,
+  "tests_sha256": "50b01aa5006df042874df1eb07dee9e8f0bd5e5336ec9c6865889f96eee5f606",
+  "protocol_sha256": "f5d6114d4e6db37e4abbdd3327355fa1660f16082c10f2db13bb415383194fc0",
+  "independent_score": {
+    "direct": {
+      "correct": 38,
+      "augmented": 50,
+      "fixed": 12,
+      "broken": 0,
+      "ci95_pp": [
+        9.375,
+        28.125
+      ]
+    },
+    "parent": {
+      "correct": 40,
+      "augmented": 51,
+      "fixed": 11,
+      "broken": 0,
+      "ci95_pp": [
+        7.8125,
+        26.5625
+      ]
+    }
+  },
+  "request_http_counts": {
+    "200": 61,
+    "503": 17
+  },
+  "audit_utc": "2026-11-24T17:05:54.593281+00:00",
+  "input_ids_sha256": "8d13cfcfd0b23d81d69b280eea7069caa4cd40bf9a91cb6008e8cc3417bd0488",
+  "matches": 34,
+  "matches_correct": 32,
+  "nas_run": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/animal_blind_pose_20261124T165558Z_pengxingchen-91",
+  "row_count": 64,
+  "evidence_verified": false
+}

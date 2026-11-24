@@ -1,0 +1,66 @@
+{
+  "rows": 64,
+  "possible": 674,
+  "unique_sources": 64,
+  "valid_target": 43,
+  "landmark_images": 53,
+  "match_total": 34,
+  "match_correct": 32,
+  "comparisons": {
+    "direct": {
+      "correct": 38,
+      "augmented": 50,
+      "fixed": 12,
+      "broken": 0,
+      "difference_pp": 18.75,
+      "ci95_pp": [
+        9.375,
+        28.125
+      ]
+    },
+    "parent": {
+      "correct": 40,
+      "augmented": 51,
+      "fixed": 11,
+      "broken": 0,
+      "difference_pp": 17.1875,
+      "ci95_pp": [
+        7.8125,
+        26.5625
+      ]
+    }
+  },
+  "pose_status": {
+    "ok": 53,
+    "technical_error": 3,
+    "no_visible_named_landmarks": 8
+  },
+  "dispositions": {
+    "unique_match": 34,
+    "target_not_visible": 4,
+    "audit_rejected_or_uncertain": 4,
+    "no_named_foot_in_box": 6,
+    "invalid_geometry:AssertionError()": 13,
+    "pose_technical_error": 1,
+    "multiple_feet_in_box": 2
+  },
+  "api_attempts": 78,
+  "usage": {
+    "prompt_tokens": 327102,
+    "completion_tokens": 3903,
+    "total_tokens": 331005,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "claude_cache_creation_5_m_tokens": 0,
+    "claude_cache_creation_1_h_tokens": 0
+  },
+  "request_seconds": 797.1013776324689,
+  "gold_sha256": "3a9f93420974e7c2b2ffdab28570dc63b31485d922ba01a3a02e1b16f6291285",
+  "prediction_freeze": {
+    "utc": "2026-11-24T17:04:55.067739+00:00",
+    "predictions": "a685d195afdb019f46b169d9e851ed12be33f675d7d5162299674b83c0aa5fe9",
+    "protocol": "f5d6114d4e6db37e4abbdd3327355fa1660f16082c10f2db13bb415383194fc0",
+    "rows": 64
+  },
+  "evidence_verified": false
+}
