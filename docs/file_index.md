@@ -1482,3 +1482,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `scripts/audit_semantic_reward_coverage.py`（活跃分析入口）：以冻结的 NAS run、实际训练金标为参数，逐次重算三个 RL 种子采样奖励，将按父策略对错和题型分组的覆盖统计写到标准输出。
 - `reports/semantic_gain_v1/reward_coverage.json`（已生成报告）：上述入口产生的 2247 题训练奖励统计，包括输入哈希、六类交错分项、每种子权重和重放绑定。
+- `scripts/audit_semantic_view_opportunities.py`（训练诊断入口）：以冻结语义实验、原始视觉打分 run 和最终训练标签为参数，核验每题每一组选项排列、实际观察和旧 Agent 的预测，输出正确选项可被哪些现有回答命中及统一切换的纠错致错。
+- `reports/semantic_gain_v1/train_view_opportunities.json`（生成统计）：上述入口的完整训练分母、分项计数、输入及分数 SHA。
