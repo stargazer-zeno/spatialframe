@@ -1481,3 +1481,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - [显式几何 Agent 和三种子回答头开发验收](../reports/semantic_gain_v1/README.md)（当前实验交付）。scripts/report_semantic_gain.py 依据开发逐题预测和官方开发标签生成五组分项、配对区间及逐题 TSV。本目录另附运行协议、评分冻结绑定、六个回答头及重放摘要、原始预测压缩文件和可定位 NAS 原始训练轨迹的哈希索引。
 
 - [三个独立上游 SFT 种子的控制器](../scripts/run_native_sft_seeds.py)（现行研究）。在本 checkout 以 controller RUN 启动，串行调用冻结原图训练入口；输入为原始 2247 题及固定基础模型，输出每个种子的逐步记录、权重、显存、时间和最终冻结核验。
+
+- [独立 SFT 权重交付](../scripts/report_native_sft_seeds.py)（当前报告入口）。在三组训练和完整 unittest 结束后传入 RUN；核对三份末次权重、运行资源和完整测试回执，在 reports/native_sft_seeds_v1 生成训练索引、压缩逐步记录与中文交付。
