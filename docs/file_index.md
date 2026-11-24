@@ -1483,3 +1483,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - [三个独立上游 SFT 种子的控制器](../scripts/run_native_sft_seeds.py)（现行研究）。在本 checkout 以 controller RUN 启动，串行调用冻结原图训练入口；输入为原始 2247 题及固定基础模型，输出每个种子的逐步记录、权重、显存、时间和最终冻结核验。
 
 - [独立 SFT 权重交付](../scripts/report_native_sft_seeds.py)（当前报告入口）。在三组训练和完整 unittest 结束后传入 RUN；核对三份末次权重、运行资源和完整测试回执，在 reports/native_sft_seeds_v1 生成训练索引、压缩逐步记录与中文交付。
+
+- [三个独立原图 SFT 训练结果](../reports/native_sft_seeds_v1/README.md)（当前训练交付）。协议、验证过的三份完整权重路径和哈希、每步记录、GPU 成本和全套测试回执由 scripts/report_native_sft_seeds.py 从已完成的 NAS 训练运行生成。
