@@ -1,0 +1,146 @@
+{
+  "model": {
+    "schema": "spatial_gain_policy_v1",
+    "pre_features": [
+      "raw_margin",
+      "raw_entropy",
+      "raw_winner_votes",
+      "raw_rotation_js"
+    ],
+    "post_features": [
+      "raw_margin",
+      "raw_entropy",
+      "raw_winner_votes",
+      "raw_rotation_js",
+      "marked_margin",
+      "marked_entropy",
+      "marked_winner_votes",
+      "marked_rotation_js",
+      "raw_preference_for_raw_over_marked",
+      "marked_preference_for_marked_over_raw"
+    ],
+    "tie_atol": 1e-12,
+    "threshold_gt": 0.5,
+    "seed": 20260920,
+    "folds": 5,
+    "logistic_c": 1.0,
+    "pre": {
+      "mean": [
+        0.07749984922891263,
+        0.8611937161411805,
+        0.7408536585365854,
+        0.006789395116392306
+      ],
+      "scale": [
+        0.09084734053196634,
+        0.2009579373739798,
+        0.19597754487790484,
+        0.008985986229510969
+      ],
+      "coef": [
+        0.11791362158822838,
+        -0.25321819326421274,
+        0.08389762278547688,
+        -0.2634628614665566
+      ],
+      "intercept": 0.04711407437101425
+    },
+    "post": {
+      "mean": [
+        0.3175302098780422,
+        0.6800676588340978,
+        0.8028846153846154,
+        0.021063969286255535,
+        0.1987859636365619,
+        0.8112584619103407,
+        0.7973646723646725,
+        0.020113614443850566,
+        0.3294923499904141,
+        0.20918767073565597
+      ],
+      "scale": [
+        0.34853559999549794,
+        0.31013715954645776,
+        0.2123200885920217,
+        0.04164092838642301,
+        0.21855819188043007,
+        0.2157886746042956,
+        0.2008562794183383,
+        0.03773612698545158,
+        0.34791423907876207,
+        0.22048870136379917
+      ],
+      "coef": [
+        0.019569285376214062,
+        0.9168713736056885,
+        0.16045310342308403,
+        -0.5480888962587581,
+        0.3546936671851707,
+        -0.5283955678294876,
+        -0.1463200536945832,
+        0.0877393859800167,
+        -0.9054387272189675,
+        -0.2822634859485668
+      ],
+      "intercept": -1.0325670472348132
+    },
+    "counts": {
+      "rows": 2247,
+      "groups": 2246,
+      "held_predictions": 2247,
+      "folds": [
+        {
+          "training_decisive": 175,
+          "training_fixed": 64,
+          "held": 450,
+          "held_fixed": 8,
+          "held_harmed": 12
+        },
+        {
+          "training_decisive": 194,
+          "training_fixed": 70,
+          "held": 450,
+          "held_fixed": 6,
+          "held_harmed": 3
+        },
+        {
+          "training_decisive": 190,
+          "training_fixed": 65,
+          "held": 449,
+          "held_fixed": 10,
+          "held_harmed": 7
+        },
+        {
+          "training_decisive": 182,
+          "training_fixed": 65,
+          "held": 449,
+          "held_fixed": 11,
+          "held_harmed": 12
+        },
+        {
+          "training_decisive": 195,
+          "training_fixed": 68,
+          "held": 449,
+          "held_fixed": 7,
+          "held_harmed": 6
+        }
+      ],
+      "missing_marked": 366,
+      "raw_ties": 60,
+      "marked_ties": 59,
+      "post_fixed": 83,
+      "post_harmed": 151,
+      "pre_fixed": 42,
+      "pre_harmed": 40
+    }
+  },
+  "code": {
+    "eval_native_gain_gate.py": "8c346a0b07e3d9dfa34400b337414663b4a96076dfe390c0e39550837faefeac",
+    "native_gain_gate.py": "826a29dd9f7a22f59771dbf4d37fbf262fd3ec1565d2c7e830c9208c0a983444",
+    "score_native_gain_gate.py": "85794f23e098eb278c2d1845f9d7b1c42955e5aa606833688d459d208c5c5c9b"
+  },
+  "score_protocol": "1682efdf445c275b0c22f7a2e48974d4b4c8bea7388f6bf4b9109d9aac1c3a85",
+  "train_scores": "a7f22316686dafe6a3450c0840186887bf4a5fc6e31f704eedb07c9d12d0f335",
+  "train_gold": "3a9f93420974e7c2b2ffdab28570dc63b31485d922ba01a3a02e1b16f6291285",
+  "oof_predictions": "f3ae3e8da13750443957888adb6ae49c8fc89fb46f1d9bcdaaa7b1da322957a4"
+}

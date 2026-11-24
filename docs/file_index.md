@@ -4,6 +4,8 @@
 
 ## 原题视觉工具增量实验
 
+- [开发报告和逐题结果](../reports/native_gain_gate_v1/README.md)（已发布）。由 eval_native_gain_gate.py 生成。resources.json 绑定原始 NAS 缓存、实际前向数、测试和压缩折外预测。
+
 - [双视图概率门控](../src/mirrorframe/native_gain_gate.py)（现行）。由评估入口调用，输入同题换序分数，按训练来源拟合调用和采纳决策，返回可重载的规则及逐题动作。
 - [冻结 SFT 换序评分](../scripts/score_native_gain_gate.py)（现行）。传入独立 run 和阶段，读取原图及同源 Gemini 观察，生成可中断恢复的训练、开发双视图分数与重放记录。
 - [训练与开发核验](../scripts/eval_native_gain_gate.py)（现行）。传入同一 run 和阶段，按来源交叉拟合、冻结规则，在全体开发题计分，输出逐题表、配对区间和中文报告。
