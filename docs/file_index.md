@@ -1477,3 +1477,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - tests/test_unified_native_sft.py：验证路由使用原图无目标裁剪、共享动作、已发布示范的动作掩码与调用数。
 
 - reports/unified_native_agent_sft_v1/README.md：已完成的统一 SFT 阶段二交付；同目录含训练协议、逐步训练和验证预测、来源配对区间、全工具诊断、核验及 NAS 权重位置。
+
+- [显式几何 Agent 和三种子回答头开发验收](../reports/semantic_gain_v1/README.md)（当前实验交付）。scripts/report_semantic_gain.py 依据开发逐题预测和官方开发标签生成五组分项、配对区间及逐题 TSV。本目录另附运行协议、评分冻结绑定、六个回答头及重放摘要、原始预测压缩文件和可定位 NAS 原始训练轨迹的哈希索引。
