@@ -2,6 +2,15 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 原题视觉工具增量实验
+
+- [双视图概率门控](../src/mirrorframe/native_gain_gate.py)（现行）。由评估入口调用，输入同题换序分数，按训练来源拟合调用和采纳决策，返回可重载的规则及逐题动作。
+- [冻结 SFT 换序评分](../scripts/score_native_gain_gate.py)（现行）。传入独立 run 和阶段，读取原图及同源 Gemini 观察，生成可中断恢复的训练、开发双视图分数与重放记录。
+- [训练与开发核验](../scripts/eval_native_gain_gate.py)（现行）。传入同一 run 和阶段，按来源交叉拟合、冻结规则，在全体开发题计分，输出逐题表、配对区间和中文报告。
+- [服务器运行入口](../scripts/run_native_gain_gate.sh)（现行）。以 bash 传入独立 run；依次执行训练侧诊断、真实评分、门控拟合、开发验收和单测。
+- [门控行为回归测试](../tests/test_native_gain_gate.py)（现行）。以合成数据检查换序、训练来源隔离、模型重载、真实调用时机与回退。
+- `artifacts/runs/native_gain_gate_*_*/`（NAS 生成）。由以上入口写入。输入清单、权重与源码身份、双视图分数在 run 根目录和 scores，门控、分组结果和逐题表在 gate 与 delivery。
+
 ## 统一原题研究结果
 
 - [统一实验报告及逐题结果](../reports/unified_closed_loop_v1/README.md)（已发布）：report_unified_closed_loop.py 生成，含 556 道开发与 1107 道官方测试的 TSV、紧凑轨迹、来源组区间和 NAS 权重身份。
