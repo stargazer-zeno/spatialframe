@@ -1,0 +1,42 @@
+{
+  "files": {
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/unified_closed_loop_train.py": "ad69a6f44a4901184f9bed23587661e4f0b230bd2bf03488e3c820bf3f5965f3",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/unified_sft_20261124T022451Z_pengxingchen-91/train.jsonl": "44593b7feee5c16a637a2e5f2f83861a17413fa001df7a6fb16a13acd8bc17aa",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/unified_sft_20261124T022451Z_pengxingchen-91/dev.jsonl": "e66b83cf64795cd39cd1afdab053e1c58654699ced09a6e006d34c96437e1bf0",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/unified_loop_20261124T060052Z_pengxingchen-91/hard.jsonl": "bdefc01575bce239d7c0e307677e508c962e141a36a58661c74ac3aedab14f47",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/native_sft_v1_20261120T145921Z_pengxingchen-91/train/adapter/adapter_model.safetensors": "05e923c764fa0027bc39f9734f07c0b2803a1e377860fdc784780293877fb07c",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/reports/unified_agent_trajectories_v1/full/audit.json": "5dbc6ca467d46fdaaaf84bf2de3d4a9fb8d246ed873ce988b5a437b85b28e4b1",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/native_final_review_v2/train_gold.jsonl": "3a9f93420974e7c2b2ffdab28570dc63b31485d922ba01a3a02e1b16f6291285",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/unified_native_sft.py": "78fac024cf54462b8ab2ba4075bc92b3612058f7a3907f530fb59a74cbbaf6b3",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/native_answer_rl.py": "da3ce2e61f425a8d090f2bae4b3f336bd62a2c8a6df7f6605d464eccc421f4ca",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/eval_native_tool_val.py": "5426a4501b9c1ada4ece1b45b9e29e8d70aad313e3e6da7e6776edbae6d1a82c"
+  },
+  "model": "gemini-3.8-flash",
+  "base_url": "https://api.mixrouter.com/v1",
+  "balanced_seed": 20260920,
+  "paired_seed": 20261124,
+  "replication_seeds": [
+    20261125,
+    20261126
+  ],
+  "balanced_weights": [
+    0.6111111111111112,
+    2.75
+  ],
+  "balanced_lr": 1e-05,
+  "paired_lr": 3e-06,
+  "warmup": 8,
+  "beta": 0.02,
+  "temperature": 0.8,
+  "draws": 8,
+  "paired_batch": 4,
+  "balanced_batch": 8,
+  "balanced_examples": 1842,
+  "hard_examples": 725,
+  "epochs": 1,
+  "parent": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/native_sft_v1_20261120T145921Z_pengxingchen-91/train/adapter",
+  "source": "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/runs/unified_traj_20261123T053423Z_pengxingchen-91",
+  "matched": "same sampled route exposures as RL, CE to gold on those images; trusted action CE once when present",
+  "replication": "two more paired seeds iff first dev RL has positive tool net corrections and beats balanced and CE by original correct count",
+  "endpoint": "all completed paired seeds; first seed also reported separately; no selection, no refit; historical official test, original and per-order routing for circular scoring"
+}

@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 统一原题研究结果
+
+- [统一实验报告及逐题结果](../reports/unified_closed_loop_v1/README.md)（已发布）：report_unified_closed_loop.py 生成，含 556 道开发与 1107 道官方测试的 TSV、紧凑轨迹、来源组区间和 NAS 权重身份。
+
 ## 统一原题闭环
 
 - [配平训练与交互优化入口](../scripts/unified_closed_loop_train.py)（现行）：以训练示范、困难题及真实观察为输入；prepare 固定身份，balanced、references、rl、ce 生成原题共享模型、逐步轨迹和可恢复状态。输出独立 NAS run。

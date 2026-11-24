@@ -1,0 +1,49 @@
+{
+  "models": {
+    "unweighted": {
+      "weights": "9dd73cbd621d8f6d46c341514119fd2887247587f279d8080aae37c2b4b374b3"
+    },
+    "balanced": {
+      "weights": "3d291dc0138e964d67b8c251ed8045e391da6d0e674a980668a60e89a6e770e4",
+      "dev": "8929652b8c73937f4e37ee28f917ffde9454aeecf149bdef2c3106d4f95bebb5"
+    },
+    "rl_20261124": {
+      "weights": "5b3f6e05479700c11a6f404c1d499935141563c7f1ee34e0256d213689184720",
+      "dev": "0418047c7f933445735e2c56f5e1d5d984f95f48a38107fb252de332a2800cbf"
+    },
+    "ce_20261124": {
+      "weights": "a7cdfc6fec6ac4a4df791cd9aeab507092ea0307b7813797669f7fde4c679b52",
+      "dev": "abb3711ee956caed72dac3feec22d05f9f86f350870fe8c5fc540a15a2a90a01"
+    }
+  },
+  "training": "3a86d60f3297878a2fb16211cdd4da7356ae35a44318e6e9548639cc521f2ec7",
+  "decision": "c098333b2d46a55153f053430b0d541f3ecb9ae153a70599671273acedc451ce",
+  "evaluator": "e7c42f8acd1ddf34ce81c7070179752d92851b561a33ebbcf1ace2632aecbd19",
+  "official": {
+    "val_inputs.jsonl": "03cba9029f4c856e9f44306901edbcd94023fd43bf279063341cf2344c226261",
+    "val_gold.jsonl": "86f69889b719238bfc9323793b2bab341dd835d33f0e25cbffffd524076aa162",
+    "test_inputs.jsonl": "ddfaf5b9b12173be70945f15abab0c110b12e82bb1be4b6d0ff0acdc3bd76083",
+    "test_gold.jsonl": "7e19a96ba2289c468e732acadcff025598d49fdfb96c1228ee0bd7002727a016"
+  },
+  "historical_audit": "2e5010a86c1996a2e64cb939a8c79d631fa7eed1b94e0bf820ee7ea29e45f242",
+  "tool_model": "gemini-3.8-flash",
+  "seeds": [
+    20261124
+  ],
+  "dependencies": {
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/artifacts/visual_assistance_prep_v1/resource_map.json": "3f1b367cc4abe0acc5872a305fb10b67f7d2cda71be4f986abbc2d02306dd02b",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/native_final_review_v2/sources.jsonl": "af893ee8cb81794f1e4ef1e67bf4c0d3419f40f2828dff556e061494fd0c023d",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/data/annotations/native_official_v3/sources.jsonl": "f96a6cf169c92dc523e30e224092f797d4c4aba8486c58ee60903ca3167c27d1",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/reports/native_sft_val_v1/protocol.json": "1babe7894d8d06e812973289e19bf0877114ce407ad7e1763aec0c5f5ca8141e",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/native_official.py": "b0ea7dbf78b3b1c0d0d25e6d34f49c6272a48e1a9578684e213989029f021f3a",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/native_tool_val.py": "6ae67f48fec4427aa21aced4e0df616bab2bb68ccb7366992e4092acb9f980ca",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/repair_full_annotations.py": "a26a1b75e81f822fe5de3d523137853c55cbed51b6c75c50d42097cf95a6e646",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/annotation/run_full_human_tool_repairs.py": "a12494ac64155a59f1abc8064865bfd229ecb88867602ed9a1cd2ebce12bbb33",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/eval_native_tool_val.py": "5426a4501b9c1ada4ece1b45b9e29e8d70aad313e3e6da7e6776edbae6d1a82c",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/native_answer_rl.py": "da3ce2e61f425a8d090f2bae4b3f336bd62a2c8a6df7f6605d464eccc421f4ca",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/scripts/unified_native_sft.py": "78fac024cf54462b8ab2ba4075bc92b3612058f7a3907f530fb59a74cbbaf6b3",
+    "/root/nas/spatialframe_tasks/visual-agent-rl-v1/src/mirrorframe/pipeline_full.py": "0c0387961e222164bee8819a3599a258a4785aeafbc854411d173fc7483e1450"
+  },
+  "primary": "official original-order accuracy, all 1107; historical exposure; no further selection",
+  "secondary": "all cyclic answer-order rotations correct, route reevaluated every shift"
+}

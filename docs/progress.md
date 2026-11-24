@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 统一视觉 Agent 闭环与官方原题复评已交付
+
+[统一实验报告及逐题结果](../reports/unified_closed_loop_v1/README.md)。开发集 556 道，原图 SFT 与配平 Agent 自主分别答对 372、374。官方原顺序 1107 道，原图 SFT 为 763，配平 Agent 为 762，RL 种子 [20261124] 为 [770]，同输入监督为 [766]。同权重直答、工具纠错／致错与来源配对区间见报告。官方测试曾有历史暴露。完整 480 项 unittest 通过；主机 pengxingchen-91，NAS 运行目录 artifacts/runs/unified_loop_20261124T060052Z_pengxingchen-91，权重和协议哈希见 audit.json。预登记闭环结束。
+
 ## 统一视觉 Agent 闭环运行中（2026-11-24）
 
 **配对训练与开发集评价已核验，官方终评冻结并启动。** 同起点 RL 与监督均训练 725 道题、182 步；逐步对齐 5800 次路线曝光与 1274 个回答视图前向。556 题原顺序正确数：原图 SFT 372、未配平 Agent 375、配平 Agent 374、RL 373、匹配监督 367。配平策略自主相对其直答纠正 5、致错 4；RL 纠正 1、致错 3。RL 比匹配监督多 6 题，比配平起点少 1 题。按预登记规则使用主种子 20261124。完整开发复算在 run/development_checkpoint.json，训练核验在 initial_pair_training_audit.json；endpoint_freeze.json 已绑定权重、依赖和官方清单。本轮官方 1107 道复评由 spatial-loop-endpoint 计算；独立结果核验及分支发布由 spatial-loop-publish 接续。
