@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 统一视觉 Agent 闭环运行中（2026-11-24）
+
+按[配平、交互 RL、匹配监督与终评顺序](implementation_plan.md)推进；已核对轨迹及实际权重，原图 SFT 和上一轮零调用模型保留。配平 SFT 两次真实 smoke 更新通过，正式 231 步训练已开始并有实际梯度。首段训练源码 2d708e33，主机 pengxingchen-91，NAS run 为 artifacts/runs/unified_loop_20261124T060052Z_pengxingchen-91，首段 tmux spatial-unified-loop，训练控制日志在同名 .launch.log。后续控制器由 tmux spatial-loop-endpoint 按首段进程的内核句柄接续，状态写入 run/controller/status.json。开发成绩、RL 与终评分数待各阶段实际完成。运行时使用单张空闲卡，保留旧日志及无关修改。独立逐步权重、真实轨迹和故障回执按 run 路径核对。
+
 ## 统一 Agent SFT 开发评估完成（2026-11-24）
 
 [训练、逐题评分及强制工具诊断](../reports/unified_native_agent_sft_v1/README.md)。一份 LoRA 混训 1842 条，1 轮 231 步。556 题旧 SFT 372、新权重直答 375、自主 375，自主请求 0；全量强制工具 358，纠错 32、致错 49。判定：回答变化带来小幅开发差异，自主路由退化；下一步优先处理动作监督，不直接启动 RL。正式 run 为 artifacts/runs/unified_sft_20261124T022451Z_pengxingchen-91，训练入口版本 2616aa91、报告版本 22dd0929。权重、断点及复算记录见报告，任务会话已退出；476 项测试通过。

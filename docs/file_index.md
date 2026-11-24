@@ -6,6 +6,11 @@
 
 - [配平训练与交互优化入口](../scripts/unified_closed_loop_train.py)（现行）：以训练示范、困难题及真实观察为输入；prepare 固定身份，balanced、references、rl、ce 生成原题共享模型、逐步轨迹和可恢复状态。输出独立 NAS run。
 
+- [开发与终点评价](../scripts/unified_closed_loop_eval.py)（现行）：读取冻结模型、官方输入与真实观察；分开生成动作、回答、启用复验的判定、终评冻结记录及成绩。
+- [全流程核验与报告](../scripts/report_unified_closed_loop.py)（现行）：复算逐轨迹奖励、视图配对、来源组区间、原顺序与循环成绩；输出含紧凑原始记录的 NAS delivery。
+- [服务器端续接](../scripts/run_unified_closed_loop.py)（现行）：在 tmux 顺序执行开发、预登记的种子复验、终评、核验与完整单测；输入为独立 run 和可选的首段训练进程身份。
+- [统一闭环测试](../tests/test_unified_closed_loop.py)（现行）：验证配平对动作与回答梯度的影响、在线终答奖励、匹配监督视图、真实失败回退与循环计分。
+
 ## 统一视觉 Agent 主线（现行规划）
 
 - [实施计划](implementation_plan.md)：从既有训练资产推进轨迹构造、统一 SFT、交互 RL 和冻结复评；含每阶段交付、恢复及下一会话入口。
