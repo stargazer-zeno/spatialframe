@@ -1438,3 +1438,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - reports/unified_agent_trajectories_v1/：阶段一版本化交付；smoke/ 保存固定小批的输入、监督、难题、逐题状态及成本复算，full/ 在全量核验完成后产生。完整证据与队列保留 NAS。
 - tests/test_native_agent_trace_supervision.py：阶段一清单回归，覆盖调用来源误标、遗漏的调用示范及双正确题的动作掩码。
+
+- scripts/unified_native_sft.py：从已绑定示范训练共享语言适配器，保存优化器断点、逐步记录，评估开发集真实自主路由和同权重直答。
+- scripts/report_unified_native_sft.py：根据冻结触发条件执行额外强制工具诊断，复核训练动作监督、开发分母和来源配对区间，输出逐题发布文件。
+- tests/test_unified_native_sft.py：验证路由使用原图无目标裁剪、共享动作、已发布示范的动作掩码与调用数。

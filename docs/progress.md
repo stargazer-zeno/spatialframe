@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 统一 Agent SFT 开始执行
+
+主机 pengxingchen-91，冻结输入与代码基点 458e3214，运行 artifacts/runs/unified_sft_20261124T020923Z_pengxingchen-91。先验证小批实际更新与中断恢复，再从原图 SFT 起点重新训练 1842 条示范，以同一份末次权重评价 556 道原题；tmux unified-native-sft 和 unified-sft-report。阶段二开发结果待核验。
+
 ## 统一 Agent 训练轨迹阶段完成
 
 [全量报告与独立复算](../reports/unified_agent_trajectories_v1/full/README.md)。2247 道训练原题已处置，SFT 示范 1842 条，困难题 725 道；学生双路径计数为 {'both_wrong': 405, 'both_right': 1522, 'broken': 212, 'fixed': 108}。Gemini 自主动作与程序指定调用分别记录。完整 NAS 证据位于 artifacts/runs/unified_traj_20261123T053423Z_pengxingchen-91，训练清单与压缩交付按 ID 联结，474 项单测通过。人物与动物四选一／二选一均有工具纠错；108 条调用正例中 8 条为教师自主调用、100 条为程序指定。下一阶段按实施计划训练统一 Agent SFT。本轮止于数据交付。
