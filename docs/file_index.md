@@ -1488,3 +1488,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_animal_laterality_controls.py`（活跃测试）：核对选项变序、同层置换的期望、多来源配对、无视觉证据时的回退和冻结前的拒读行为。
 - [动物侧别训练对照报告](../reports/animal_laterality_controls_v1/README.md)（已交付）：同目录的 metrics.json 汇总两组来源的互换与置换结果，independent_verification.json 保存逐框复核计数，resources.json 绑定远程运行、输入、脚本和单测 SHA。数据来自冻结的 674 来源盲观察，评分入口为 scripts/audit_animal_laterality_controls.py。
 - `scripts/audit_joint_training_folds.py`（训练核验入口）：以历史 SFT 的训练分数、冻结公共足端和既有回答头源码为输入，独立重算几何及换序特征，在每个来源留出折内重拟合门控及 RL/监督；输出折划分、完整轨迹、冻结权重与折外预测。
+- [增强工具的训练留源结果](../reports/joint_training_folds_v1/README.md)（已验收训练诊断）：同目录提供协议、逐题折外预测、按题型计数、来源区间、原始资源哈希和与正式入口的特征核对。完整五折权重及逐步动作留在 NAS，以资源索引定位。
