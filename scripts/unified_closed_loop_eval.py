@@ -14,7 +14,7 @@ import time
 import numpy as np
 from PIL import Image
 from annotation.native_official import rotated, score
-from native_answer_rl import BASE, DATA, bounds, tools_stage
+from native_answer_rl import BASE, DATA, bounds, native_tool, tools_stage
 from unified_closed_loop_train import FIRST_SEED, INIT, PREVIOUS, SUPERVISION, atom, forward, prepared, read, read_jsonl, route_prompt, sha256, start_model, view, write_jsonl
 
 HIST = Path("reports/native_official_endpoint_v1")
@@ -63,6 +63,18 @@ def dev_decision(run):
     return seeds
 
 
+def endpoint_dependencies():
+    from annotation import native_official
+    from mirrorframe import pipeline_full
+    t=native_tool()
+    modules=[t,t.human,t.repair,pipeline_full,native_official]
+    paths={Path(m.__file__).resolve() for m in modules}
+    paths.update([Path("scripts/native_answer_rl.py").resolve(),Path("scripts/eval_native_tool_val.py").resolve(),
+                  Path("scripts/unified_native_sft.py").resolve(),Path(t.RESOURCE).resolve(),
+                  (BASE/"protocol.json").resolve(),(DATA/"sources.jsonl").resolve(),(SUPERVISION/"sources.jsonl").resolve()])
+    return {str(p):sha256(p) for p in sorted(paths)}
+
+
 def endpoint_freeze(run):
     seeds=dev_decision(run)
     details={}
@@ -76,7 +88,7 @@ def endpoint_freeze(run):
     assert sha256(INIT/"adapter_model.safetensors")==base["bound"][str(INIT/"adapter_model.safetensors")]
     entry=dict(models=details,training=sha256(run/"protocol.json"),decision=sha256(run/"dev_decision.json"),
                evaluator=sha256(__file__),official=held,historical_audit=sha256(HIST/"audit.json"),
-               tool_model=read(run/"protocol.json")["model"],seeds=seeds,
+               tool_model=read(run/"protocol.json")["model"],seeds=seeds,dependencies=endpoint_dependencies(),
                primary="official original-order accuracy, all 1107; historical exposure; no further selection",
                secondary="all cyclic answer-order rotations correct, route reevaluated every shift")
     target=run/"endpoint_freeze.json"
@@ -87,6 +99,7 @@ def endpoint_freeze(run):
 def check_freeze(run, name=None):
     f=read(run/"endpoint_freeze.json")
     assert f["evaluator"]==sha256(__file__) and f["training"]==sha256(run/"protocol.json")
+    assert f["dependencies"]==endpoint_dependencies()
     if name:assert f["models"][name]["weights"]==sha256(weight(run,name)/"adapter_model.safetensors")
     return f
 

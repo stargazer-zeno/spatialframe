@@ -5,6 +5,7 @@ and full development predictions. Compact raw outputs and NAS weight identities 
 """
 import argparse
 from collections import Counter,defaultdict
+import csv
 import gzip
 import json
 from pathlib import Path
@@ -83,7 +84,8 @@ def audit_training(run,out,seeds):
                     assert r["id"]==other["id"] and r["moves"]==other["moves"] and r["supervised_action"]==hard[k]["action"]
         compact(out/(name+"_train.jsonl.gz"),rows)
         compact(out/(name+"_updates.jsonl.gz"),[{k:v for k,v in r.items() if k!="rows"} for r in logs])
-        training[name]=dict(info,cost=cost,weights=str(parent/"adapter"),resume_sha=sha256(parent/"resume.pt"))
+        training[name]=dict(info,cost=cost,weights=str(parent/"adapter"),resume_sha=sha256(parent/"resume.pt"),
+                            model_and_shuffle_seed=cfg["balanced_seed"] if name=="balanced" else info["seed"])
     return training
 
 
@@ -150,6 +152,8 @@ def compare(run,out,split,seeds):
             all_order_requests=sum(sum(s["request"] for s in r["actions"][name]) for r in group),
             fixed=sum(r["ok"][a][0]>r["ok"][d][0] for r in group),broken=sum(r["ok"][a][0]<r["ok"][d][0] for r in group))
         metrics[a]["actions"]=cost
+        metrics[a]["fallback_reasons"]=dict(Counter(str(r.get("failure") or "unspecified") for r in maps[name].values()
+                                                    if r["shift"]==0 and r["request"] and not r["available"]))
         for target in (d,"raw_sft"):
             comparisons[a+" minus "+target]=intervals(group,lambda r:r["ok"][a][0]-r["ok"][target][0])
         if name!=UNWEIGHTED or split!="val":
@@ -166,6 +170,16 @@ def compare(run,out,split,seeds):
             return float(np.mean(values))
         for j,stat in enumerate(["original","circular"] if split=="test" else ["original"]):
             comparisons["RL mean minus "+target+" "+stat]=intervals(paired,lambda r:delta(r,j))
+    with (out/(split+"_questions.tsv")).open("w",newline="") as stream:
+        writer=csv.writer(stream,delimiter="\t")
+        writer.writerow(["id","family","official_answer","raw_sft",*[n+"_"+f for n in names for f in ("direct","autonomous","requested","used")]])
+        for item in paired:
+            k=item["id"]
+            fields=[k,item["family"],truth[k]["answer"],predictions["base"][k,0]["prediction"]]
+            for name in names:
+                e=maps[name][k,0]
+                fields.extend([prediction(e["direct"]),prediction(e["auto"]),int(e["request"]),int(e["available"])])
+            writer.writerow(fields)
     compact(out/(split+"_paired.jsonl.gz"),paired)
     return dict(scores=metrics,comparisons=comparisons)
 
@@ -182,8 +196,10 @@ def report(run,out):
     for p in (run/"test/tools/items").glob("*/*_attempts/*.json"):
         r=read(p);u=(r.get("raw") or {}).get("usage") or {}
         costs.update(attempts=1,tokens=u.get("total_tokens") or 0)
+    costs["statuses"]=dict(Counter(read(p)["status"] for p in (run/"test/tools/items").glob("*/*_attempts/*.json")))
     costs["physical_items"]=len(read_jsonl(run/"test/tools/packet.jsonl"))
-    atom(out/"audit.json",dict(run=str(run),training=train,results=data,official_tool_cost=costs))
+    atom(out/"audit.json",dict(run=str(run),training=train,results=data,official_tool_cost=costs,model_readout="argmax over valid letters; raw and requested pixels only",
+         training_protocol_sha=sha256(run/"protocol.json"),reference_logits_sha=sha256(run/"references.json")))
     lines=["# 统一视觉 Agent 训练与官方原题复评",
         "本报告用于核查配平 SFT、交互 RL 及同输入追加监督。人物与动物共享模型，按官方原题计分。"]
     for split,title in (("val","开发集"),("test","官方测试集复评")):
@@ -199,7 +215,7 @@ def report(run,out):
         lo,hi=c["ci95_pp"]
         lines.append(f"官方复评中，RL 自主策略相对{label}的差值为 {c['delta_pp']:+.2f} 个百分点，来源组配对 95% 区间为 [{lo:+.2f}, {hi:+.2f}]。")
     lines.append(f"实际训练种子为 {seeds}。每臂每种子使用 725 道训练难题、182 次更新。终评中工具按请求运行并跨权重及选项顺序共享相同问题的观察，物理队列 {costs['physical_items']} 道，API 尝试 {costs['attempts']} 次，已返回用量 {costs['tokens']} tokens。可用观察与系统调用分别计数。")
-    lines.append("本次官方测试题此前已评估，结果属于冻结方法复评；示范和视觉审核保留机器来源。按题型、换序、同权重直答、逐题修正与损害详见 audit.json 和压缩逐题清单。")
+    lines.append("本次官方测试题此前已评估，结果属于冻结方法复评；示范和视觉审核保留机器来源。按题型、换序、同权重直答、逐题修正与损害详见 audit.json；可在电子表格中打开 val_questions.tsv 和 test_questions.tsv 检查每一道原题。")
     (out/"README.md").write_text("\n\n".join(lines)+"\n")
     files={p.name:sha256(p) for p in sorted(out.iterdir()) if p.is_file() and p.name!="files.json"}
     atom(out/"files.json",files)

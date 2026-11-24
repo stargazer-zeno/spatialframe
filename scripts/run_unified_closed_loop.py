@@ -26,7 +26,15 @@ def now():
 
 def wait_previous(pid,run):
     # A kernel pidfd cannot follow a later process that reuses the numeric PID.
-    fd=os.pidfd_open(pid)
+    if hasattr(os,"pidfd_open"):
+        fd=os.pidfd_open(pid)
+    else:
+        import ctypes
+        libc=ctypes.CDLL(None,use_errno=True)
+        fd=libc.pidfd_open(pid,0)
+        if fd<0:
+            err=ctypes.get_errno()
+            raise OSError(err,os.strerror(err))
     try:
         args=Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
         if not any(s.endswith(b"/spatial-loop-train-first.sh") for s in args) or not any(Path(os.fsdecode(s)).name==run.name for s in args if s):
