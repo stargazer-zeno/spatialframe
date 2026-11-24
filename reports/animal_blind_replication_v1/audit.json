@@ -1,0 +1,95 @@
+{
+  "checks": {
+    "replication": {
+      "direct": {
+        "before": 352,
+        "after": 472,
+        "fix": 135,
+        "harm": 15,
+        "pp": 19.672131147540984,
+        "ci95_pp": [
+          16.065573770491802,
+          23.278688524590162
+        ]
+      },
+      "parent": {
+        "before": 358,
+        "after": 472,
+        "fix": 130,
+        "harm": 16,
+        "pp": 18.688524590163933,
+        "ci95_pp": [
+          15.081967213114755,
+          22.13524590163932
+        ]
+      }
+    },
+    "combined": {
+      "direct": {
+        "before": 390,
+        "after": 522,
+        "fix": 147,
+        "harm": 15,
+        "pp": 19.584569732937684,
+        "ci95_pp": [
+          16.320474777448073,
+          23.000741839762593
+        ]
+      },
+      "parent": {
+        "before": 398,
+        "after": 523,
+        "fix": 141,
+        "harm": 16,
+        "pp": 18.5459940652819,
+        "ci95_pp": [
+          15.281899109792285,
+          21.958456973293767
+        ]
+      }
+    }
+  },
+  "primary": "replication610",
+  "pilot_cost": {
+    "attempts": 78,
+    "http": {
+      "200": 61,
+      "503": 17
+    },
+    "usage": {
+      "prompt_tokens": 327102,
+      "completion_tokens": 3903,
+      "total_tokens": 331005,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "claude_cache_creation_5_m_tokens": 0,
+      "claude_cache_creation_1_h_tokens": 0
+    }
+  },
+  "replication_cost": {
+    "attempts": 469,
+    "http": {
+      "200": 461,
+      "503": 8
+    },
+    "usage": {
+      "prompt_tokens": 2148322,
+      "completion_tokens": 29524,
+      "total_tokens": 2177846,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "claude_cache_creation_5_m_tokens": 0,
+      "claude_cache_creation_1_h_tokens": 0
+    }
+  },
+  "unique_sources": 674,
+  "tests": 492,
+  "final_tests_sha256": "34217bcd393ef87f87bdb2bb414e1bd40ba119730fffbfe246f7664929d69182",
+  "auditor_sha256": "77e2fbd00fa95522ef6d73c1a31315a9c2750df8ce4cee8a6043001e7d39b288",
+  "evidence_verified": false,
+  "historical_geometry_replay": {
+    "xy: assert 0<=p[0]<=width and 0<=p[1]<=height": 81,
+    "validate_tool: else:assert v['target_box'] is None": 5,
+    "validate_tool: if v['target_visibility']=='visible':assert box(v['target_box'])": 1
+  }
+}

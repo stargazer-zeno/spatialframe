@@ -1478,3 +1478,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_animal_blind_replication.py`（当前测试）检验无可用问题框免请求、各自回退、下游公共字段与全分母计分。
 
 - `scripts/audit_animal_blind_replication.py`（复验独立核对）从原始 JSON 响应、问题目标像素框和训练评分重新计算 610 及 674 来源结果，校验训练可读的公共证据与标签分离，输出逐题记录和紧凑资产。
+
+- `reports/animal_blind_replication_v1/`（训练内复验正式交付）含剩余 610 题主要结果、含先导的全部 674 题辅助结果、无标签公共几何证据（public_evidence.json.gz）、独立评分表和资源哈希；使用生成与独立审计入口复算。
