@@ -2,6 +2,8 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+局部细节诊断已结束。[正式复算结果](../reports/native_detail_probe_v1/README.md)已归档。
+
 ## 正在运行全图加局部的训练来源诊断
 
 服务器 tmux 会话 `spatial-detail-train-probe`，NAS `artifacts/runs/native_detail_20261125T022557Z_pengxingchen-91`。固定全部 2247 道训练原题和三份独立 SFT 权重，按种子顺序用一张空闲卡评分。先保存各选项换序的实际 logits，再计算强 Agent 与细节答案的纠错、致错和五折留源选择结果。
