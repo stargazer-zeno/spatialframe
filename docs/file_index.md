@@ -4,6 +4,8 @@
 
 ## 训练来源上的全图与局部细节
 
+[后台交付](../scripts/publish_native_detail_probe.py)等待已核验的训练进程退出，复算逐题结果和来源区间，更新[正式报告](../reports/native_detail_probe_v1/README.md)并核实远端提交。正式报告在评分完成后生成。
+
 [诊断入口](../scripts/native_detail_probe.py)读取冻结的部署几何和三条独立链，输出可重建的合成视图、逐换序分数、留源决策和来源配对区间。NAS 目录在[进度](progress.md)登记。
 
 ## 增强关节与足端的完整链
