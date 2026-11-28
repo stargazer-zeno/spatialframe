@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## 保守路径选择诊断
+
+[冷启动](../scripts/native_expert_bandit.py)在训练来源间交叉拟合。[监督热启动](../scripts/native_warm_router.py)保存逐折判分、完整头和开发盲预测；紧凑结果含方法、NAS 索引及逐题路径答案。[结果报告](../reports/native_warm_router_v1/README.md)
+
 ## 训练来源上的全图与局部细节
 
 [后台交付](../scripts/publish_native_detail_probe.py)等待已核验的训练进程退出，复算逐题结果和来源区间，更新[正式报告](../reports/native_detail_probe_v1/README.md)并核实远端提交。正式报告在评分完成后生成。

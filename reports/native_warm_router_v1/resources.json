@@ -1,0 +1,48 @@
+{
+  "cold": "/root/nas/spatialframe_tasks/native-joint-evidence-v1/artifacts/runs/native_expert_20261128T035523Z_pengxingchen-91",
+  "warm": "/root/nas/spatialframe_tasks/native-joint-evidence-v1/artifacts/runs/native_warm_20261128T035637Z_pengxingchen-91",
+  "cold_protocol": {
+    "source": "a5eb204addda47db46660229a9f0d28e072d3f6124eea4e04a87ad779d380ca9",
+    "train": "884187e42dc1cb28b1450b5c8bc1146867ea9f15c6d2ca24f19e2acdf1fad2ed",
+    "parent": "01363c64081c6b623e7b2af553d91f1bc17310c148dfc2263b145176339fc364",
+    "arms": [
+      "agent",
+      "single",
+      "direct",
+      "visual"
+    ],
+    "prior": [
+      0.7,
+      0.10000000000000002,
+      0.10000000000000002,
+      0.10000000000000002
+    ],
+    "kl": 0.02,
+    "l2": 0.003,
+    "fold_seed": 20260920,
+    "seeds": [
+      20261125,
+      20261126,
+      20261127
+    ]
+  },
+  "warm_protocol": {
+    "code": "73bdd2b964ad5d0ddc7a20bdc2738fb8ffe6d9d64326e995901ee84e7cb6ace0",
+    "router": "3d64a6f8654b1b92f28dee3911e019e31821f28fb63ee8e2511dd3dadccb72e1",
+    "parents": "01363c64081c6b623e7b2af553d91f1bc17310c148dfc2263b145176339fc364",
+    "alpha": 0.003,
+    "kl": 0.02,
+    "design": "fixed CE initialization; residual RL or CE toward same reference; strict train check before dev"
+  },
+  "blind": {
+    "20261125": "4956b856ce2c1f970e20e61e10b1ac4dbb723bb29ae083decbdf9314fde7b798",
+    "20261126": "4059c53d29ecc057a7931d2d9b161513568fbd8c1a8794592f4c278fee7181e0",
+    "20261127": "28486c4ab3be56aa7ecea4707e3aed7e1742c11ec10cc3708705bc9b8a91c583"
+  },
+  "heads": {
+    "20261125": "be7f8a8fbf6b6ea0d737feb2968a79992eba5df9e8189dfa54b89fb10fd1d4d0",
+    "20261126": "e189e27eaa88772d14d187512797d846b658f1b4ede0b793944dd30b8e6d7502",
+    "20261127": "79867fc3f2a88f9b3f8ccfb9b50f276e319ec5dfd0ae79e1cea392e2f80e2147"
+  },
+  "initial_failure": "artifacts/runs/native_expert_20261128T035457Z_pengxingchen-91.log"
+}
