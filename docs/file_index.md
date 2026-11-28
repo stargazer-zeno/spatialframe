@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[冻结路径策略预测](../scripts/predict_frozen_native_router.py)直接加载发布的压缩权重，从上游增强 Agent 的无答案特征产生四列路径答案，同时绑定输入和权重的 SHA。
+
 ## 保守路径选择诊断
 
 [冷启动](../scripts/native_expert_bandit.py)在训练来源间交叉拟合。[监督热启动](../scripts/native_warm_router.py)保存逐折判分、完整头和开发盲预测；紧凑结果含方法、NAS 索引及逐题路径答案。[结果报告](../reports/native_warm_router_v1/README.md)
