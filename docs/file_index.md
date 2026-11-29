@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[官方测试入口](../scripts/test_frozen_warm_router.py)从冻结 SFT、路由与工具记录生成并封存预测后评分。[简化路由对照](../scripts/native_disagreement_trial.py)读取旧测试中间结果和训练、开发特征，冻结开发选型，再输出三个种子的预测和官方评分。两个入口均为现行实验的复现脚本，NAS 运行目录见进度。
+
 [冻结路径策略预测](../scripts/predict_frozen_native_router.py)直接加载发布的压缩权重，从上游增强 Agent 的无答案特征产生四列路径答案，同时绑定输入和权重的 SHA。
 
 ## 保守路径选择诊断
