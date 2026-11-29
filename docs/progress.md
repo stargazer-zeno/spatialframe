@@ -2,13 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## 官方冻结复测排程
+## 固定回退路径语言 RL 官方复测完成
 
-首个预定开发复验种子 20261126 已完成：Agent 479/556、同规则 RL 478、CE 479。20261127 仍在原 tmux 内运行。已按目标冻结一个官方复测协议，NAS artifacts/runs/native_fallback_official_20261129T151141Z_pengxingchen-91/，tmux native-fallback-official。两份新种子均完成配对训练核验后，按同一回退规则评价全部三组与 1107 道历史官方题，先封存预测，再关联答案。无新增模型、外部调用或按官方成绩选择参数。
-
-## 两个未参与规则选择的 SFT 种子正在复验
-
-在 pengxingchen-91 的 tmux native-fallback-rep、控制 shell PID 322447 中，以 b7a624db 为上游，串行运行 20261126、20261127 两组。协议、源码摘要、子运行、日志在 artifacts/runs/native_fallback_rep_20261129T124528Z_pengxingchen-91/。两种方法均全量训练，再按同一部署规则使用回答更新。每种子所有 556 道开发题均计入；标记可用沿用归档 Agent，其余采用更新答案。只有各自的 fallback_metrics.json 完成且两份权重与训练审核通过才算复验完成。首种子事后结果单列。
+三份 SFT 种子均完成匹配训练、终评和独立复算。1107 道官方原题上，原图 SFT、增强 Agent、完整 RL 系统分别为 69.47%、85.03%、85.40%，同输入监督 84.91%。RL 对 Agent 净增 +13/−3/+2，对 CE 为 +8/+5/+3。平均有增益，严格逐种子稳定标准未达到。后台计算已退出。方法、开发选择历史、分项及 NAS 位置见[完整报告](../reports/native_fallback_language_v1/README.md)。
 
 ## 语言 LoRA 人物误改与选项顺序诊断
 

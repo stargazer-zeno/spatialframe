@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[三种子官方原题报告](../reports/native_fallback_language_v1/README.md)汇总训练、回退路径、发现与复验、真实整数、配对区间及 NAS 索引。
+
 [回退路径官方复测](../scripts/native_fallback_official.py)绑定既有官方视觉路由与训练权重，在原图回退路径上复算全部三个模型的回答差值，封存三种子后输出来源配对区间和分层成绩。
 
 [冻结回退路径评价](../scripts/native_fallback_recount.py)复核完整配对训练，绑定既有视觉路由，按统一规则生成 RL／CE 的开发预测及分层、纠错与配对成绩。语言 LoRA 正式入口支持显式指定归档 SFT 种子。
