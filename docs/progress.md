@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 正在执行语言 LoRA 正式开发对照
+
+在 pengxingchen-91 上由 tmux native-language-pair、PID 313427 启动，工件 artifacts/runs/native_language_pair_20261129T104730Z_pengxingchen-91/，日志为同名 .console.log。基于 3ea7d6ae 已验收功能，第一份 SFT 种子 20261125，全部 2247 道训练题各 1 epoch，RL/CE 各 281 次更新，556 道开发题；单 GPU 串行，最终模型重载后封存两组预测再评分。单元测试 510 项通过。只有 metrics.json 和两份 freeze.json 均核验后计为实验完成；此任务不包含官方测试。
+
 ## 冻结 Agent 的语言 LoRA 功能验证
 
 第一份 SFT 种子，四道按输入类型选取的训练原题，覆盖两/四选项与原图/标记图。冻结 Agent 分数上叠加同视图语言模型相对其冻结起点的选项分数变化。RL 和同输入 CE 各做一次真实更新；112 个可训练语言 LoRA 张量，逐张量共同初始化，参数探针变化约 1e−5，梯度范数 2.383/5.018。默认 PEFT 副本及重载未能复现精度，失败保留；以冻结实时 SFT 张量初始化、按 safetensors 中的 FP32 权重恢复后两组逐项复现更新后输出。510 项测试通过，GPU 已释放。NAS artifacts/runs/native_language_update_20261129T104441Z_pengxingchen-91/。尚无开发或官方准确率。
