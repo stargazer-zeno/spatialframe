@@ -2,9 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## 正在执行语言 LoRA 正式开发对照
+## 语言 LoRA 正式开发对照已完成
 
-在 pengxingchen-91 上由 tmux native-language-pair、PID 313427 启动，工件 artifacts/runs/native_language_pair_20261129T104730Z_pengxingchen-91/，日志为同名 .console.log。基于 3ea7d6ae 已验收功能，第一份 SFT 种子 20261125，全部 2247 道训练题各 1 epoch，RL/CE 各 281 次更新，556 道开发题；单 GPU 串行，最终模型重载后封存两组预测再评分。单元测试 510 项通过。只有 metrics.json 和两份 freeze.json 均核验后计为实验完成；此任务不包含官方测试。
+第一份 SFT 种子 20261125；2247 道原训练题、RL 和 CE 相同题序，各完成 281 次更新；冻结 Agent、工具、输入及视觉编码器。二组最终权重均已重载，556 道历史开发题盲预测与归档基线逐题核验。Agent 477/556，RL 458/556（纠正 12，致错 31），CE 468/556（纠正 11，致错 20）。人物 Agent/RL/CE 为 325/305/314（363 题），动物为 152/153/154（193 题）。RL 对 Agent −3.42 个百分点，来源配对区间 [−5.76, −1.08]；对 CE −1.80 个百分点，区间 [−3.24, −0.36]。单种子开发结果不支持推进该设置至官方测试。完整训练、盲预测、权重、metrics.json 和独立 recount.json 在 artifacts/runs/native_language_pair_20261129T104730Z_pengxingchen-91/。代码 03874cf7，验收 52c908f8，510 项 unittest 通过。
 
 ## 冻结 Agent 的语言 LoRA 功能验证
 
