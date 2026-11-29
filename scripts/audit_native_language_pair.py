@@ -3,6 +3,8 @@
 Verify actual optimizer exposures, positive gradient activity, checkpoint bindings,
 distinct weights, complete development identities and paired answer counts.
 """
+import gzip
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -24,7 +26,13 @@ def audit(run):
     ref=d.load(run/"reference.json")
     d.check(all(len(ref[k])==n for k,n in (("train",2247),("dev",556))),"Incomplete frozen reference")
     saved=d.load(run/"metrics.json")["arms"]
-    answers={};hashes=[]; agent_ref=None
+    release=t.J
+    seed=str(cfg["seed"])
+    raw=gzip.decompress((release/seed/"dev_predictions.json.gz").read_bytes())
+    d.check(hashlib.sha256(raw).hexdigest()==d.load(release/"blind_freeze.json")["predictions"][seed],"Historical prediction hash")
+    upstream=json.loads(raw)
+    d.check([r["id"] for r in upstream]==[i["id"] for i in items],"Historical question order")
+    answers={};hashes=[]; agent_ref=np.array([r["agent"] for r in upstream])
     for method in ("RL","CE"):
         root=run/method
         lines=[json.loads(x) for x in (root/"updates.jsonl").read_text().splitlines()]
@@ -41,15 +49,19 @@ def audit(run):
         rows=d.load(p);d.check([r["id"] for r in rows]==[i["id"] for i in items],"Dev IDs")
         d.check(all(0<=r["answer"]<len(i["options"]) for r,i in zip(rows,items,strict=True)),"Option bounds")
         agent=np.array([r["agent"] for r in rows]);ans=np.array([r["answer"] for r in rows])
-        if agent_ref is None:agent_ref=agent
-        else:d.check(np.array_equal(agent_ref,agent),"Different Agent baselines")
+        d.check(np.array_equal(agent_ref,agent) and all(r["single"]==u["single"] for r,u in zip(rows,upstream,strict=True)),"Historical baseline mismatch")
         base=agent==y;ok=ans==y
         counts=dict(n=len(y),agent=int(sum(base)),correct=int(sum(ok)),fixed=int(sum(ok&~base)),harmed=int(sum(base&~ok)))
         d.check(saved[method]==counts,"Mismatch with independent recount")
         answers[method]=ok.astype(int)
     d.check(len(set(hashes))==2,"Identical trained checkpoints")
     delta={"RL-Agent":answers["RL"]-(agent_ref==y).astype(int),"RL-CE":answers["RL"]-answers["CE"]}
-    return dict(matched_steps=281,training_items=2247,dev=556,arms=saved,paired=_bootstrap(items,delta))
+    domains={}
+    for domain in sorted({i["category"] for i in items}):
+        mask=np.array([i["category"]==domain for i in items])
+        domains[domain]=dict(n=int(mask.sum()),agent=int(sum(agent_ref[mask]==y[mask])),
+                             **{arm:int(hits[mask].sum()) for arm,hits in answers.items()})
+    return dict(matched_steps=281,training_items=2247,dev=556,arms=saved,domains=domains,paired=_bootstrap(items,delta))
 
 
 if __name__=="__main__":
