@@ -40,10 +40,11 @@ def make_views(items,rows):
     return out
 
 
-def run(out):
+def run(out,seed=None):
     import torch
     out.mkdir(exist_ok=False,parents=True)
-    seed=shared.SEEDS[0]
+    seed=shared.SEEDS[0] if seed is None else seed
+    d.check(seed in shared.SEEDS,"Unrecognized upstream SFT seed")
     source=Path(d.load(t.J/"resources.json")["run"])
     path=source/str(seed)/"train_features.json"
     d.check(d.sha(path)==d.load(path.parent/"chain_freeze.json")["train_features"],"Feature binding")
@@ -116,4 +117,9 @@ def run(out):
 
 
 if __name__=="__main__":
-    run(Path(sys.argv[1]))
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("out",type=Path)
+    parser.add_argument("--seed",type=int,choices=shared.SEEDS,default=shared.SEEDS[0])
+    args=parser.parse_args()
+    run(args.out,args.seed)
