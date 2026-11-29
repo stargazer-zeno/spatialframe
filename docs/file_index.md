@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[语言 LoRA 配对验收](../scripts/audit_native_language_pair.py)读取完成的运行目录，独立核对训练样本与更新次序、两组权重、开发预测、纠错致错及来源重抽样区间。
+
 [正式回答语言 LoRA 对照](../scripts/native_language_pair.py)以固定视图与 Agent 为输入，用同一 SFT 初始化、相同训练顺序各训练 RL 及监督一轮，重载权重后保存两份开发盲预测及评分。NAS 位置见进度。
 
 [回答语言 LoRA 功能检查](../scripts/native_language_update.py)从冻结 Agent 和 SFT 生成四种输入条件，检查原选项奖励和监督的更新、可训练张量身份及精确重载。NAS 位置见当前进度。
