@@ -2,6 +2,12 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[第一阶段证据交付](../reports/native_fallback_language_v1/evidence.md)为现行统一入口，用冻结三种子官方预测形成主表、路径与题类分项，并链接可核查的正反案例。
+
+[方法图源文件](../reports/native_fallback_language_v1/pipeline.dot)记录训练和部署路径。[渲染后的 PNG](../reports/native_fallback_language_v1/pipeline.png)用于本阶段报告，由 Graphviz 从同目录 DOT 生成。
+
+[第一阶段证据生成入口](../scripts/build_native_phase1_evidence.py)从冻结盲预测、输入索引、官方答案和案例图像复算计数与区间，生成逐题表和离线案例页。[本次 NAS 输出](../artifacts/runs/phase1_evidence_20261203T022657Z_pengxingchen-91/)集中保存逐题选项、案例来源、图片页面、复算与交付核验记录。
+
 [冻结版本资产清单](../reports/native_fallback_language_v1/assets.sha256)是第一阶段现行方法在 NAS 的 SHA-256 索引。从 checkout 根目录校验数据清单、归档权重、配置、策略、协议和评分输出；使用方法见同目录 README。
 
 [三种子官方原题报告](../reports/native_fallback_language_v1/README.md)汇总训练、回退路径、发现与复验、真实整数、配对区间及 NAS 索引。

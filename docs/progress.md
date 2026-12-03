@@ -2,6 +2,12 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 2026-12-03 第一阶段证据已交付
+
+[统一证据入口](../reports/native_fallback_language_v1/evidence.md)含四组主表、两条路径占比、人物／动物分项、纠错与致错、流程图和八个正反案例。对 1107 道原题、1099 个来源组、三个种子的 3321 条预测复算，整数和配对区间与冻结记录一致。RL 相对增强 Agent 平均 +0.36 个百分点（每种子 +13 / −3 / +2 题），相对同输入监督 +0.48 个百分点。主要提升来自增强 Agent。第一阶段材料到此完成，下一项为独立评价来源的库存、许可和成本核查。
+
+分支 `research/native-joint-evidence-20261125`，证据基点 `f2055248`，主机 `pengxingchen-91`。本次只使用 CPU 与已冻结的 NAS 预测和图像。可重建的逐题表、离线页面及校验记录位于 `artifacts/runs/phase1_evidence_20261203T022657Z_pengxingchen-91/`。71 项冻结资产通过校验，桌面与手机宽度的页面检查及完整 510 项单测通过。方法标签仍指向原冻结提交。
+
 ## 2026-12-03 第一阶段方法已冻结
 
 本地 Git 标签 `native-fallback-language-v1` 固定[方法与正式结果](../reports/native_fallback_language_v1/README.md)及 [71 项资产指纹](../reports/native_fallback_language_v1/assets.sha256)。本次仅做版本冻结和资产复核。历史官方测试上三阶段均值依次为 69.47%、85.03%、85.40%；RL 较同输入监督平均高 0.48 个百分点。当前主任务转为冻结版本的证据整理与独立来源可行性评估；顺序见[实施计划](implementation_plan.md)。完整资产位于 NAS，本地冻结不代表 GitHub 已同步。

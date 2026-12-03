@@ -1,0 +1,25 @@
+// Frozen phase-one method. Render with dot -Tpng pipeline.dot -o pipeline.png.
+digraph pipeline {
+  graph [bgcolor="white",pad=0.18,nodesep=0.24,ranksep=0.29,rankdir=TB,dpi=135];
+  node [shape=box,style="rounded,filled",fontname="WenQuanYi Micro Hei",fontsize=14,color="#93a8b6",fillcolor="white",fontcolor="#17344a",margin="0.16,0.10"];
+  edge [color="#607686",arrowsize=0.72];
+  subgraph cluster_train {
+    label="训练    ·    2247 道人物与动物原题";labelloc=t;fontname="WenQuanYi Micro Hei";fontsize=17;fontcolor="#17344a";style="rounded,filled";color="#cddde4";fillcolor="#f3f7f9";margin=14;
+    base [label="Qwen3.5-4B\n原图与原题 → SFT"];
+    rl [label="语言 LoRA · RL\n最大化答对选项的期望奖励",fillcolor="#e0f1ea"];
+    ce [label="语言 LoRA · 监督对照\n最小化正确选项交叉熵"];
+    base -> {rl ce};
+    {rank=same;rl;ce}
+  }
+  subgraph cluster_eval {
+    label="部署    ·    每题按同一条冻结规则作答";labelloc=t;fontname="WenQuanYi Micro Hei";fontsize=17;fontcolor="#17344a";style="rounded,filled";color="#ccdfd5";fillcolor="#f4f8f5";margin=14;
+    agent [label="原图、原题与原选项\n同种子增强 Agent 计算选项分数及路由"];
+    mark [label="标记路径可用\n直接采用增强 Agent 答案"];
+    raw [label="原图回退\nAgent 分数 + 更新后原图分数 − 原 SFT 原图分数",fillcolor="#e0f1ea"];
+    pick [label="输出一个原题选项\n与官方答案逐题核对"];
+    agent -> {mark raw}; {mark raw} -> pick;
+    {rank=same;mark;raw}
+  }
+  rl -> agent [style=invis];
+  ce -> agent [style=invis];
+}
