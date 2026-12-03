@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[冻结版本资产清单](../reports/native_fallback_language_v1/assets.sha256)是第一阶段现行方法在 NAS 的 SHA-256 索引。从 checkout 根目录校验数据清单、归档权重、配置、策略、协议和评分输出；使用方法见同目录 README。
+
 [三种子官方原题报告](../reports/native_fallback_language_v1/README.md)汇总训练、回退路径、发现与复验、真实整数、配对区间及 NAS 索引。
 
 [回退路径官方复测](../scripts/native_fallback_official.py)绑定既有官方视觉路由与训练权重，在原图回退路径上复算全部三个模型的回答差值，封存三种子后输出来源配对区间和分层成绩。

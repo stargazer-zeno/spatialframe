@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 2026-12-03 第一阶段方法已冻结
+
+本地 Git 标签 `native-fallback-language-v1` 固定[方法与正式结果](../reports/native_fallback_language_v1/README.md)及 [71 项资产指纹](../reports/native_fallback_language_v1/assets.sha256)。本次仅做版本冻结和资产复核。历史官方测试上三阶段均值依次为 69.47%、85.03%、85.40%；RL 较同输入监督平均高 0.48 个百分点。当前主任务转为冻结版本的证据整理与独立来源可行性评估；顺序见[实施计划](implementation_plan.md)。完整资产位于 NAS，本地冻结不代表 GitHub 已同步。
+
 ## 固定回退路径语言 RL 官方复测完成
 
 三份 SFT 种子均完成匹配训练、终评和独立复算。1107 道官方原题上，原图 SFT、增强 Agent、完整 RL 系统分别为 69.47%、85.03%、85.40%，同输入监督 84.91%。RL 对 Agent 净增 +13/−3/+2，对 CE 为 +8/+5/+3。平均有增益，严格逐种子稳定标准未达到。后台计算已退出。方法、开发选择历史、分项及 NAS 位置见[完整报告](../reports/native_fallback_language_v1/README.md)。
