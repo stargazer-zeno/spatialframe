@@ -2,6 +2,12 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[调用前 RL 开发实验](../reports/native_request_rl_v1/README.md)汇总线性残差策略、局部策略改进和同输入监督的逐种子动作、正确率与独立执行核验，含两个 NAS 运行入口。[研究资产校验索引](../reports/native_request_rl_v1/assets.sha256)绑定本轮策略、预测和复核运行。
+
+[线性请求策略](../scripts/native_request_bandit.py)以真实配对动作结果训练准确率 RL、带成本 RL 与动作监督，输出策略、封存预测及配对统计。[局部请求策略](../scripts/native_local_request_rl.py)以原题文本及原图分数找邻居，在训练来源排除自身后选择参数，输出策略库和开发结果。
+
+[请求路径重放](../scripts/replay_native_request_rl.py)从权重、原图分数、观察及工具回执重新执行开发请求，核对送给冻结读出的路径及答案。[请求策略单测](../tests/test_native_request_rl.py)检查反向奖励、来源排除及跳过动作的工具访问隔离。
+
 [第一阶段证据交付](../reports/native_fallback_language_v1/evidence.md)为现行统一入口，用冻结三种子官方预测形成主表、路径与题类分项，并链接可核查的正反案例。
 
 [方法图源文件](../reports/native_fallback_language_v1/pipeline.dot)记录训练和部署路径。[渲染后的 PNG](../reports/native_fallback_language_v1/pipeline.png)用于本阶段报告，由 Graphviz 从同目录 DOT 生成。
