@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 2026-12-05 两步 GRPO 已启动
+
+主机 `pengxingchen-91`，分支 `research/native-joint-evidence-20261125`，设计提交 `2d87b986`。三份增强 Agent 均已在 2247 道训练题和 556 道开发公开输入上回放并核对旧决策，尚未读取本轮官方成绩。训练奖励在启动前固定为答对 1 分，选中冻结两路中唯一能答对的一路且终答正确时再加 0.1。训练和监督控制共用一张 RTX 3090（UUID `GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95`）。32 题真实 GRPO 冒烟已产生优化更新，在第三批安全断点后中断并恢复，下一批已成功落盘。4 项专项单测通过。三对正式训练和全量评测由 tmux 会话 `spatial-grpo-v2` 顺序调度。续接时先核验实际进程、日志和 done 文件；如会话仍活跃，沿用它。[运行目录](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/) · [协议](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/protocol.json) · [实施方案](interactive_grpo_v2_plan.md)
+
 ## 2026-12-05 交互 GRPO 新方案已登记
 
 本轮完成实验设计。已从 11 月官方逐题记录复算 RL 自主与直答均为 770/1107，调用纠错 2 题、致错 2 题；已校验配平 Agent SFT 权重散列和 2247 条训练输入，其中 1881 条有标准标记观察。新方案从三份现有增强 Agent 的实际动作和答案起步，匹配监督与 GRPO 都学习两步决策。验收同时比较原题正确率和固定回答器后的路由净纠错。下一项是仅在训练／开发公开输入核对起点，再用训练集 32 题验证采样及更新。本轮未启动训练、推理或 API 标注。任务分支 `research/native-joint-evidence-20261125`，设计基点 `1d367c27`，主机 `pengxingchen-91`。[完整方案](interactive_grpo_v2_plan.md)

@@ -1,0 +1,79 @@
+"""Verify sealed full-size predictions and publish the Chinese GRPO report and training curves.
+
+Run with the completed run directory. Reads seed traces, TSVs, resource and score
+receipts, then writes the release under RUN/report.
+"""
+import csv
+from pathlib import Path
+import sys
+
+import numpy as np
+from interactive_grpo_data import CHAINS,base,put
+
+
+def report(run):
+    import matplotlib
+    matplotlib.use("Agg")
+    from matplotlib import pyplot as plt
+    out=run/"report"
+    out.mkdir(exist_ok=True)
+    lines=["# 增强视觉 Agent 的两步 GRPO","",
+           "本页汇总三个配对种子的官方原题正确率、同输入监督和路由贡献。每个种子遍历同一批 2247 道训练原题。",""]
+    fig,axes=plt.subplots(2,1,sharex=True,figsize=(8,6),layout="constrained")
+    training=base.load(run/"training_freeze.json")["results"]
+    for seed in CHAINS:
+        groups=[]
+        for batch in range(562):
+            trace=base.load(run/str(seed)/"grpo/steps"/f"{batch:04}.json")["trace"]
+            groups.append([np.mean([t[k] for t in trace]) for k in ("correct","moves")])
+        n=np.arange(0,len(groups),32)
+        avg=np.array([np.mean(groups[j:j+32],axis=0) for j in n])
+        for i,ax in enumerate(axes):
+            ax.plot(n+1,avg[:,i],label=str(seed),linewidth=1.3)
+    axes[0].set_ylabel("Sample accuracy")
+    axes[1].set_ylabel("Tool request fraction")
+    axes[1].set_xlabel("Rollout batch (32-batch window)")
+    axes[0].legend()
+    fig.savefig(out/"curves.png",dpi=160)
+    plt.close(fig)
+    for split,n in (("dev",556),("test",1107)):
+        folder=run/"eval"/split
+        score=base.load(folder/"metrics.json")
+        with (folder/"questions.tsv").open() as f:
+            rows=list(csv.DictReader(f,delimiter="\t"))
+        assert len(rows)==3*n
+        methods=["SFT","Init","new_route","old_route","GRPO","CE","grpo_direct"]
+        lines += ["## "+("历史开发集" if split=="dev" else "历史官方复评"),"",
+                  "|种子|原图 SFT|增强 Agent|仅换请求|仅换回答|完整 GRPO|同输入监督|GRPO 强制直答|",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for seed in CHAINS:
+            local=[r for r in rows if int(r["seed"])==seed]
+            assert len({r["id"] for r in local})==n
+            counts=[sum(r[m]==r["gold"] for r in local) for m in methods]
+            assert all(v==score["seeds"][str(seed)]["counts"][k] for k,v in zip(methods,counts,strict=True))
+            lines.append("|"+str(seed)+"|"+"|".join(str(v) for v in counts)+"|")
+        lines+=["","每行分母为 "+str(n)+"。按来源配对重抽样 2000 次，各种子对同一题的差先取平均。",""]
+        for key in ("GRPO-Init","GRPO-CE","GRPO-old_route","new_route-Init"):
+            d=score["deltas"][key]
+            net=[score["seeds"][str(s)]["differences"][key]["net"] for s in CHAINS]
+            low,high=d["ci95_pp"]
+            lines.append(f"- {key} 平均 {d['delta_pp']:+.3f} 个百分点，95% 区间 [{low:+.3f}, {high:+.3f}]，逐种子净正确差 {net}。")
+        lines+=["",f"改变调用的去重题数为 {score['unique_route_changes']}。逐题表和分项在 [questions.tsv](../eval/{split}/questions.tsv) 与 [metrics.json](../eval/{split}/metrics.json)。",""]
+    endpoint=score["deltas"]
+    system=endpoint["GRPO-Init"]["delta_pp"]
+    route=endpoint["GRPO-old_route"]["delta_pp"]
+    ce=endpoint["GRPO-CE"]["delta_pp"]
+    lines+=["## 结论与成本","",
+            f"相对增强 Agent 的平均准确率变化为 {system:+.3f} 个百分点。固定 GRPO 回答器，仅采用新请求策略的变化为 {route:+.3f} 个百分点。相对同输入继续监督变化为 {ce:+.3f} 个百分点。三项分别衡量系统、路由及训练目标的增量。历史官方题已有暴露。",
+            "", "本次复用真实工具观察，新第三方 API 请求数为 0。每个种子各训练 17,976 条 GRPO 轨迹和匹配视图的监督对照。下列时间为训练循环，模型加载、参考打分和终评另计。",""]
+    for seed in CHAINS:
+        arms=training[str(seed)]["arms"]
+        lines.append(f"- {seed} 的 GRPO / CE 分别为 {arms['grpo']['seconds']/3600:.2f} / {arms['ce']['seconds']/3600:.2f} GPU 小时。")
+    lines+=["","[训练曲线](curves.png) · [训练审计](../training_freeze.json) · [评价冻结](../eval_lock.json)"]
+    (out/"README.md").write_text("\n".join(lines)+"\n")
+    put(out/"verification.json",dict(predictions_recounted=3*(556+1107),report=base.sha(out/"README.md"),
+        curves=base.sha(out/"curves.png"),training=base.sha(run/"training_freeze.json")))
+
+
+if __name__=="__main__":
+    report(Path(sys.argv[1]))

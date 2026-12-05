@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[GRPO 交付报告](../scripts/report_interactive_grpo.py)按种子从逐题表复算正确数，读取训练轨迹绘图，输出中文结论、成本和复核记录到运行目录的 `report/`。
+
+[GRPO 数据准备](../scripts/interactive_grpo_data.py)核验三份增强 Agent、原题清单和配平 LoRA，写入公开输入、动作与独立监督。[训练入口](../scripts/interactive_grpo_train.py)使用真实视图计算两步轨迹奖励、按批断点保存 GRPO 和匹配监督。[服务器控制器](../scripts/run_interactive_grpo.py)顺序调度冒烟、训练、审计和评测。[审计入口](../scripts/interactive_grpo_audit.py)独立复算采样结果及匹配权重。[评测入口](../scripts/interactive_grpo_eval.py)对冻结权重执行路由与回答交叉干预、逐题封存和来源配对统计。[单元测试](../tests/test_interactive_grpo.py)覆盖分数修正、奖励、概率比与输入隔离。[NAS 运行目录](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/)保存协议、日志、断点和后续结果。
+
 [增强 Agent 的交互 GRPO 实验方案](interactive_grpo_v2_plan.md)为当前执行设计。以冻结的强 Agent、配平语言 LoRA 和官方原题为输入，规定起点复现、两步策略更新、匹配监督、调用贡献检验、成本估算及最终交付。
 
 [跨种子请求策略](../scripts/native_pooled_request.py)训练使用原图语义和分组动作收益的请求覆盖策略，读取真实缓存，输出按来源排除的选型及开发预测。[研究成绩](../reports/native_tool_readout_v1/metrics.json)汇总读出、组合及共享训练反馈的请求策略。[读出运行](../artifacts/runs/request_readout_20261205T083204Z_pengxingchen-91/)和[分组请求运行](../artifacts/runs/pooled_request_20261205T083634Z_pengxingchen-91/)包含训练工件和测试记录。

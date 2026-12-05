@@ -1,0 +1,57 @@
+"""Exercise reward, tool isolation, GRPO ratios and route swaps before real training.
+
+Uses tiny CPU tensors and fabricated paths. No training or evaluation data is read.
+"""
+import sys
+import unittest
+from pathlib import Path
+
+import torch
+
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
+from interactive_grpo_eval import decide
+from interactive_grpo_train import anchor, shaped_reward, state_loss, view
+
+
+class InteractiveGrpoTest(unittest.TestCase):
+    def test_reward_symmetry_and_terminal_credit(self):
+        for move in (0,1):
+            direct,asked=(1,0) if move else (0,1)
+            self.assertEqual(shaped_reward(True,move,direct,asked,0),1.1)
+            self.assertEqual(shaped_reward(False,move,direct,asked,0),0.)
+            self.assertEqual(shaped_reward(True,1-move,direct,asked,0),1.)
+            self.assertEqual(shaped_reward(True,move,0,0,0),1.)
+            self.assertEqual(shaped_reward(True,move,1,1,0),1.)
+
+    def test_two_visits_use_the_saved_behavior_probability(self):
+        initial=torch.tensor([4.,-2.])
+        updated=initial.clone().requires_grad_()
+        lp=anchor(updated,initial.tolist(),1)
+        self.assertEqual(lp.argmax().item(),1)
+        original=lp.detach().tolist()
+        loss,kl,ratio=state_loss(lp,[0,1],original,[1.,-1.],1)
+        self.assertTrue(torch.equal(ratio,torch.ones(2)))
+        self.assertAlmostEqual(kl.item(),0.,places=6)
+        loss.backward()
+        self.assertLess(updated.grad[0].item(),0)
+        changed=anchor(updated.detach()+torch.tensor([1.,0.]),initial.tolist(),1)
+        _,_,ratio=state_loss(changed,[0,1],original,[1.,-1.],1)
+        self.assertGreater(ratio[0].item(),1.2)
+
+    def test_skip_and_unavailable_do_not_render_annotations(self):
+        row=dict(question="Which ear?",options=["A","B"],image="raw",crop=[1,2,3,4],
+                 observation="mark",answer=1,status="ok",source_group="private")
+        for state in ("direct","route"):
+            result=view(row,state)
+            self.assertEqual(result["image"],"raw")
+            self.assertFalse(result.get("crop"))
+            self.assertFalse({"answer","observation","status","source_group"} & result.keys())
+        self.assertEqual(view(row,"marked")["crop"],row["crop"])
+        self.assertEqual(view(dict(row,observation=None),"marked")["image"],"raw")
+
+    def test_initial_readout_and_route_only_swap(self):
+        for default in range(4):
+            self.assertEqual(decide([20,4,-3,1],[20,4,-3,1],default),default)
+        learned=decide([0,2],[0,0],0)
+        frozen_answers=[1,0]
+        self.assertNotEqual(frozen_answers[0],frozen_answers[learned])
