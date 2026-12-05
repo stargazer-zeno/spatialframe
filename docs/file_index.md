@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[调用前 RL 全量测试](../reports/native_request_official_v1/README.md)汇总冻结 Agent、RL 与同输入监督的原题正确率、请求变化和逐题来源。[机器可读汇总](../reports/native_request_official_v1/metrics.json)记录三种子计数与来源配对区间。
+
+[官方请求策略评价入口](../scripts/native_request_official.py)加载训练好的策略与真实官方缓存，从原图特征决定请求，重建冻结读出，封存全部选项后评分。[本轮 NAS 产物](../artifacts/runs/request_official_20261205T013243Z_pengxingchen-91/)保存协议、逐题数据、校验与测试日志。
+
 [调用前 RL 开发实验](../reports/native_request_rl_v1/README.md)汇总线性残差策略、局部策略改进和同输入监督的逐种子动作、正确率与独立执行核验，含两个 NAS 运行入口。[研究资产校验索引](../reports/native_request_rl_v1/assets.sha256)绑定本轮策略、预测和复核运行。
 
 [线性请求策略](../scripts/native_request_bandit.py)以真实配对动作结果训练准确率 RL、带成本 RL 与动作监督，输出策略、封存预测及配对统计。[局部请求策略](../scripts/native_local_request_rl.py)以原题文本及原图分数找邻居，在训练来源排除自身后选择参数，输出策略库和开发结果。
