@@ -10,12 +10,19 @@ import torch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from interactive_grpo_eval import decide
+from interactive_grpo_cost import state_counts
 from interactive_grpo_credit import logit_gradients
 from interactive_grpo_train import anchor, shaped_reward, state_loss, view
 from verify_interactive_grpo_sampling import draw
 
 
 class InteractiveGrpoTest(unittest.TestCase):
+    def test_forward_cost_counts_distinct_paths_even_on_the_same_fallback_image(self):
+        moves = [1, 0, 0, 1, 1, 0, 0, 0]
+        self.assertEqual(state_counts(dict(moves=moves, available=False)), {"route": 1, "direct": 2})
+        self.assertEqual(state_counts(dict(moves=moves, available=True)), {"route": 1, "direct": 1, "marked": 1})
+        self.assertEqual(state_counts(dict(moves=[1]*8, available=True)), {"route": 1, "marked": 1})
+
     def test_sampling_replay_excludes_underdetermined_answers_and_preserves_rng(self):
         original=torch.Generator().manual_seed(42)
         replay=torch.Generator().manual_seed(42)

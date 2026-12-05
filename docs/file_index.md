@@ -10,6 +10,8 @@
 
 [GRPO 交付报告](../scripts/report_interactive_grpo.py)按种子从逐题表复算正确数，读取训练轨迹绘图，输出中文结论、成本和复核记录到运行目录的 `report/`。
 
+[GRPO 成本复算](../scripts/interactive_grpo_cost.py)在 CPU 上读取实际采样路径、更新次数和封存的评测记录，按原图、裁剪与原处理器复算每个模型的前向及输入 token；冒烟和全量结果分别保存于运行目录的 `cost/smoke.json` 与 `cost/full.json`。
+
 [GRPO 数据准备](../scripts/interactive_grpo_data.py)核验三份增强 Agent、原题清单和配平 LoRA，写入公开输入、动作与独立监督。[训练入口](../scripts/interactive_grpo_train.py)使用真实视图计算两步轨迹奖励、按批断点保存 GRPO 和匹配监督。[服务器控制器](../scripts/run_interactive_grpo.py)顺序调度冒烟、训练、审计和评测。[审计入口](../scripts/interactive_grpo_audit.py)独立复算采样结果及匹配权重。[评测入口](../scripts/interactive_grpo_eval.py)对冻结权重执行路由与回答交叉干预、逐题封存和来源配对统计。[单元测试](../tests/test_interactive_grpo.py)覆盖分数修正、奖励、概率比与输入隔离。[NAS 运行目录](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/)保存协议、日志、断点和后续结果。
 
 [增强 Agent 的交互 GRPO 实验方案](interactive_grpo_v2_plan.md)为当前执行设计。以冻结的强 Agent、配平语言 LoRA 和官方原题为输入，规定起点复现、两步策略更新、匹配监督、调用贡献检验、成本估算及最终交付。
