@@ -10,10 +10,30 @@ import torch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from interactive_grpo_eval import decide
+from interactive_grpo_credit import logit_gradients
 from interactive_grpo_train import anchor, shaped_reward, state_loss, view
 
 
 class InteractiveGrpoTest(unittest.TestCase):
+    def test_saved_draws_recover_actual_tool_and_answer_logit_gradient_norms(self):
+        for n,ids in ((2,[1,1,1]),(4,[0,0,1]),(4,[0,1,2])):
+            logits=torch.tensor([.9,-.4,1.,.5][:n],dtype=torch.float64,requires_grad=True)
+            logp=(logits/.8).log_softmax(0)
+            adv=torch.tensor([.5,-1.2,.4],dtype=torch.float64)
+            ratios=(logp[ids]-logp[ids].detach()).exp()
+            task=-(ratios*adv).sum()/16
+            ref=torch.zeros_like(logits)
+            ref[1]=1/.8
+            kl=.02*len(ids)/16*(logp.exp()*(logp-ref.log_softmax(0))).sum()
+            gt=torch.autograd.grad(task,logits,retain_graph=True)[0]
+            gk=torch.autograd.grad(kl,logits)[0]
+            measured,k=logit_gradients(ids,logp[ids].detach().tolist(),adv.numpy(),n,1)
+            self.assertAlmostEqual(measured,gt.abs().sum().item(),places=8)
+            if n-len(set(ids))>1:
+                self.assertIsNone(k)
+            else:
+                self.assertAlmostEqual(k,gk.abs().sum().item(),places=8)
+
     def test_reward_symmetry_and_terminal_credit(self):
         for move in (0,1):
             direct,asked=(1,0) if move else (0,1)

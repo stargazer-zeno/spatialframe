@@ -9,6 +9,7 @@ import sys
 
 import numpy as np
 from interactive_grpo_data import CHAINS,base,put
+from interactive_grpo_credit import analyze
 
 
 def report(run):
@@ -17,6 +18,7 @@ def report(run):
     from matplotlib import pyplot as plt
     out=run/"report"
     out.mkdir(exist_ok=True)
+    analyze(run,False)
     lines=["# 增强视觉 Agent 的两步 GRPO","",
            "本页汇总三个配对种子的官方原题正确率、同输入监督和路由贡献。每个种子遍历同一批 2247 道训练原题。",""]
     fig,axes=plt.subplots(2,1,sharex=True,figsize=(8,6),layout="constrained")
@@ -69,7 +71,7 @@ def report(run):
     for seed in CHAINS:
         arms=training[str(seed)]["arms"]
         lines.append(f"- {seed} 的 GRPO / CE 分别为 {arms['grpo']['seconds']/3600:.2f} / {arms['ce']['seconds']/3600:.2f} GPU 小时。")
-    lines+=["","[训练曲线](curves.png) · [训练审计](../training_freeze.json) · [评价冻结](../eval_lock.json)"]
+    lines+=["","[训练曲线](curves.png) · [训练审计](../training_freeze.json) · [动作与终答信用分配](../credit/full/summary.json) · [评价冻结](../eval_lock.json)"]
     (out/"README.md").write_text("\n".join(lines)+"\n")
     put(out/"verification.json",dict(predictions_recounted=3*(556+1107),report=base.sha(out/"README.md"),
         curves=base.sha(out/"curves.png"),training=base.sha(run/"training_freeze.json")))

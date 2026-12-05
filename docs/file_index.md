@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[轨迹奖励归因](../scripts/interactive_grpo_credit.py)从保存的采样动作及对数概率复算每题首次更新的请求、终答分数梯度，并比较实际奖励与纯答对奖励的调用方向。真实冒烟及正式结果分别写入运行目录的 `credit/smoke` 和 `credit/full`。
+
 [GRPO 交付报告](../scripts/report_interactive_grpo.py)按种子从逐题表复算正确数，读取训练轨迹绘图，输出中文结论、成本和复核记录到运行目录的 `report/`。
 
 [GRPO 数据准备](../scripts/interactive_grpo_data.py)核验三份增强 Agent、原题清单和配平 LoRA，写入公开输入、动作与独立监督。[训练入口](../scripts/interactive_grpo_train.py)使用真实视图计算两步轨迹奖励、按批断点保存 GRPO 和匹配监督。[服务器控制器](../scripts/run_interactive_grpo.py)顺序调度冒烟、训练、审计和评测。[审计入口](../scripts/interactive_grpo_audit.py)独立复算采样结果及匹配权重。[评测入口](../scripts/interactive_grpo_eval.py)对冻结权重执行路由与回答交叉干预、逐题封存和来源配对统计。[单元测试](../tests/test_interactive_grpo.py)覆盖分数修正、奖励、概率比与输入隔离。[NAS 运行目录](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/)保存协议、日志、断点和后续结果。

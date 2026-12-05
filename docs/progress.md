@@ -4,6 +4,8 @@
 
 ## 2026-12-05 两步 GRPO 已启动
 
+从已保存的冒烟样本复算，256 条轨迹有 15 条获得辅助奖励。相对在同一组样本上仅用答对奖励，0.1 分加成改变了 32 题中 1 题的请求梯度大小，未反转请求梯度方向。这是固定轨迹的离线对照。正式训练结束后以相同方式汇总全量。[梯度复算与逐题表](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/credit/smoke/summary.json)
+
 **17:30（北京时间）更新。** 32 题技术验收通过，GRPO 和匹配监督各完成 16 次更新并独立核对保存权重。256 条轨迹中，30 个题组探索了两种请求动作，29 组出现答对与答错，26 组给请求决策产生非零优势和。各批首次更新旧概率比均为 1，第二次更新最大偏离 0.248。tmux 控制器 PID 777435 已启动全量训练参考分数计算，正式三种子成绩待产出。按冒烟实测线性外推，三对正式训练循环合计约 39 GPU 小时，另有预计算、加载和评价。源码提交 `2c8fc46d`。[冒烟复核](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/smoke_verified.json) · [运行代码指纹](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/source_freeze.json) · [资源索引](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/resource_index.json)
 
 主机 `pengxingchen-91`，分支 `research/native-joint-evidence-20261125`，设计提交 `2d87b986`。三份增强 Agent 均已在 2247 道训练题和 556 道开发公开输入上回放并核对旧决策，尚未读取本轮官方成绩。训练奖励在启动前固定为答对 1 分，选中冻结两路中唯一能答对的一路且终答正确时再加 0.1。训练和监督控制共用一张 RTX 3090（UUID `GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95`）。32 题真实 GRPO 冒烟已产生优化更新，在第三批安全断点后中断并恢复，下一批已成功落盘。4 项专项单测通过。三对正式训练和全量评测由 tmux 会话 `spatial-grpo-v2` 顺序调度。续接时先核验实际进程、日志和 done 文件；如会话仍活跃，沿用它。[运行目录](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/) · [协议](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/protocol.json) · [实施方案](interactive_grpo_v2_plan.md)
