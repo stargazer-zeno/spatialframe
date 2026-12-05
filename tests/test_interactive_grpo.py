@@ -12,9 +12,24 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from interactive_grpo_eval import decide
 from interactive_grpo_credit import logit_gradients
 from interactive_grpo_train import anchor, shaped_reward, state_loss, view
+from verify_interactive_grpo_sampling import draw
 
 
 class InteractiveGrpoTest(unittest.TestCase):
+    def test_sampling_replay_excludes_underdetermined_answers_and_preserves_rng(self):
+        original=torch.Generator().manual_seed(42)
+        replay=torch.Generator().manual_seed(42)
+        p=torch.tensor([.25,.25,.25,.25])
+        one=torch.multinomial(p,1,True,generator=original).tolist()
+        self.assertEqual(draw(replay,one,[float(p[one[0]].log())],4,None),0)
+        pair=torch.tensor([.4,.6])
+        moves=torch.multinomial(pair,8,True,generator=original).tolist()
+        logs=pair.log()[moves].tolist()
+        self.assertEqual(draw(replay,moves,logs,2,None),8)
+        self.assertTrue(torch.equal(original.get_state(),replay.get_state()))
+        with self.assertRaises(ValueError):
+            draw(torch.Generator(),[0,0],[-.7,-.9],2,None)
+
     def test_saved_draws_recover_actual_tool_and_answer_logit_gradient_norms(self):
         for n,ids in ((2,[1,1,1]),(4,[0,0,1]),(4,[0,1,2])):
             logits=torch.tensor([.9,-.4,1.,.5][:n],dtype=torch.float64,requires_grad=True)

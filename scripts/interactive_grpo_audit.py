@@ -12,6 +12,7 @@ import numpy as np
 from safetensors.torch import load_file
 import torch
 from interactive_grpo_train import CHAINS,SFT,WEIGHT,base,chosen_rows,put
+from verify_interactive_grpo_sampling import check_seed
 
 
 def audit(run,smoke):
@@ -22,6 +23,7 @@ def audit(run,smoke):
     items=base.load(run/"train.json")
     seeds=[20261205] if smoke else list(CHAINS)
     results={}
+    sampling={}
     for seed in seeds:
         rows=chosen_rows(items,seed,smoke)
         path=run/(("smoke_" if smoke else "")+str(seed))
@@ -86,12 +88,14 @@ def audit(run,smoke):
             both=both,mixed_correct=mixed_correct,shaping_only=shaping_only,
             nonzero_route_advantage=route_signal,mixed_answer_advantage=answer_signal,
             old_first_pass_max_error=first_ratio_error,old_second_pass_max_error=second_ratio_error,arms=cost)
+        sampling[seed]=check_seed(run,path/"grpo",protocol["smoke_seed"] if smoke else seed)
     if smoke:
         recovery=base.load(run/"smoke_interruption.json") if (run/"smoke_interruption.json").exists() else None
         if recovery is not None:
             previous=run/"smoke_20261205/grpo/steps"/f"{recovery['batch']-1:04}.json"
             assert base.sha(previous)==recovery["last_step_sha256"] and 0<recovery["batch"]<8
     put(run/("smoke_verified.json" if smoke else "training_freeze.json"),dict(protocol=base.sha(run/"protocol.json"),results=results))
+    put(run/"sampling_replay"/("smoke.json" if smoke else "full.json"),dict(protocol=base.sha(run/"protocol.json"),seeds=sampling))
     print(json.dumps(results),flush=True)
 
 

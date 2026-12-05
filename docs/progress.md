@@ -4,6 +4,8 @@
 
 ## 2026-12-05 两步 GRPO 已启动
 
+**采样核验。** 用单独初始化的 CPU 随机数流重放正式第一种子的前 7 批，224/224 条调用决策完全一致，断点随机数状态也一致。由选中项的旧概率可以唯一还原的 183 条终答均一致，其余 41 条未计入独立重放覆盖。完整轨迹照常计入准确率。全量评测前将对各正式种子执行同一核验。[前缀回执](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/formal_sampling_prefix.json) · [冒烟回执](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/sampling_replay/smoke.json) · [7 项专项测试](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/sampling_tests.log)
+
 **18:06（北京时间）正式训练更新。** 已核验 2247 道训练原题共 6375 个参考分布。第一条正式链（种子 `20261205`）从冻结起点重启，第一批 4 题、32 条轨迹、两次非零梯度更新和可恢复断点均已落盘。后续两种子、匹配监督及 1107 题终评按控制器顺序执行。新增的终评集成测试通过实际路由、回答器交换与计分入口分别核对两类纠错；当前 6 项专项测试通过。此时没有新方法准确率。[参考索引](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/reference_index.json) · [正式日志](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/20261205_grpo.log) · [终评专项测试](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/endpoint_tests.log)
 
 从已保存的冒烟样本复算，256 条轨迹有 15 条获得辅助奖励。相对在同一组样本上仅用答对奖励，0.1 分加成改变了 32 题中 1 题的请求梯度大小，未反转请求梯度方向。这是固定轨迹的离线对照。正式训练结束后以相同方式汇总全量。[梯度复算与逐题表](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/credit/smoke/summary.json)

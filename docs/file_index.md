@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[GRPO 采样复算](../scripts/verify_interactive_grpo_sampling.py)用独立 CPU 随机数流重放二选调用动作，并重放由已记概率能唯一确定分布的终答。输入为真实轨迹、种子、断点和训练选项数，输出每项覆盖数和随机数状态一致性。
+
 [交互 GRPO 终评集成测试](../tests/test_interactive_grpo_endpoint.py)用两道程序构造的题走实际路由、组合和评分入口，核对一次路由纠错、一次回答纠错的独立计数及跳过工具时的输入隔离。
 
 [轨迹奖励归因](../scripts/interactive_grpo_credit.py)从保存的采样动作及对数概率复算每题首次更新的请求、终答分数梯度，并比较实际奖励与纯答对奖励的调用方向。真实冒烟及正式结果分别写入运行目录的 `credit/smoke` 和 `credit/full`。
