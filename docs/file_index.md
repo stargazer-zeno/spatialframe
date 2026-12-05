@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[增强 Agent 的交互 GRPO 实验方案](interactive_grpo_v2_plan.md)为当前执行设计。以冻结的强 Agent、配平语言 LoRA 和官方原题为输入，规定起点复现、两步策略更新、匹配监督、调用贡献检验、成本估算及最终交付。
+
 [跨种子请求策略](../scripts/native_pooled_request.py)训练使用原图语义和分组动作收益的请求覆盖策略，读取真实缓存，输出按来源排除的选型及开发预测。[研究成绩](../reports/native_tool_readout_v1/metrics.json)汇总读出、组合及共享训练反馈的请求策略。[读出运行](../artifacts/runs/request_readout_20261205T083204Z_pengxingchen-91/)和[分组请求运行](../artifacts/runs/pooled_request_20261205T083634Z_pengxingchen-91/)包含训练工件和测试记录。
 
 [工具调用与读出实验](../reports/native_tool_readout_v1/README.md)记录同请求下的 RL 与监督对照，以及叠加冻结语言回退后的贡献。逐题表与权重路径见报告。
