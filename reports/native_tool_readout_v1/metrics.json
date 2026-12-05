@@ -1,0 +1,445 @@
+{
+  "dev": {
+    "outcomes": {
+      "20261125": [
+        20,
+        0,
+        0,
+        456
+      ],
+      "20261126": [
+        23,
+        0,
+        0,
+        454
+      ],
+      "20261127": [
+        1,
+        0,
+        0,
+        439
+      ]
+    },
+    "reader": {
+      "seeds": {
+        "20261125": {
+          "n": 556,
+          "calls": 456,
+          "agent_calls": 442,
+          "correct": {
+            "agent": 477,
+            "old": 478,
+            "RL": 478,
+            "CE": 478
+          },
+          "switch": 0,
+          "fixed": 0,
+          "harmed": 0,
+          "by_domain": {
+            "human": 0,
+            "animal": 0
+          }
+        },
+        "20261126": {
+          "n": 556,
+          "calls": 454,
+          "agent_calls": 443,
+          "correct": {
+            "agent": 479,
+            "old": 480,
+            "RL": 480,
+            "CE": 480
+          },
+          "switch": 0,
+          "fixed": 0,
+          "harmed": 0,
+          "by_domain": {
+            "human": 0,
+            "animal": 0
+          }
+        },
+        "20261127": {
+          "n": 556,
+          "calls": 439,
+          "agent_calls": 440,
+          "correct": {
+            "agent": 471,
+            "old": 470,
+            "RL": 470,
+            "CE": 470
+          },
+          "switch": 0,
+          "fixed": 0,
+          "harmed": 0,
+          "by_domain": {
+            "human": 0,
+            "animal": 0
+          }
+        }
+      },
+      "paired": {
+        "RL-old": {
+          "delta_questions": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "RL-agent": {
+          "delta_questions": 0.3333333333333333,
+          "delta_pp": 0.05995203836930455,
+          "ci95_pp": [
+            -0.17985611510791366,
+            0.36036036036036034
+          ]
+        },
+        "RL-CE": {
+          "delta_questions": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "combined": {
+      "seeds": {
+        "20261125": {
+          "agent": 477,
+          "old": 478,
+          "reader": 478,
+          "fallback": 478,
+          "route_fallback": 479,
+          "full": 479,
+          "matched": 479
+        },
+        "20261126": {
+          "agent": 479,
+          "old": 480,
+          "reader": 480,
+          "fallback": 478,
+          "route_fallback": 479,
+          "full": 479,
+          "matched": 479
+        },
+        "20261127": {
+          "agent": 471,
+          "old": 470,
+          "reader": 470,
+          "fallback": 477,
+          "route_fallback": 476,
+          "full": 476,
+          "matched": 476
+        }
+      },
+      "paired": {
+        "full-agent": {
+          "delta_questions": 2.3333333333333326,
+          "delta_pp": 0.4196642685851318,
+          "ci95_pp": [
+            -0.6632601805702287,
+            1.5054356499273165
+          ]
+        },
+        "full-old": {
+          "delta_questions": 1.9999999999999998,
+          "delta_pp": 0.3597122302158273,
+          "ci95_pp": [
+            -0.7194568669388812,
+            1.3874960776638665
+          ]
+        },
+        "full-fallback": {
+          "delta_questions": 0.3333333333333333,
+          "delta_pp": 0.05995203836930455,
+          "ci95_pp": [
+            -0.17985611510791366,
+            0.36036036036036034
+          ]
+        },
+        "full-route_fallback": {
+          "delta_questions": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "route_fallback-fallback": {
+          "delta_questions": 0.3333333333333333,
+          "delta_pp": 0.05995203836930455,
+          "ci95_pp": [
+            -0.17985611510791366,
+            0.36036036036036034
+          ]
+        },
+        "full-matched": {
+          "delta_questions": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "official": {
+    "outcomes": {
+      "20261125": [
+        37,
+        0,
+        0,
+        916
+      ],
+      "20261126": [
+        46,
+        0,
+        0,
+        917
+      ],
+      "20261127": [
+        3,
+        0,
+        0,
+        884
+      ]
+    },
+    "reader": {
+      "seeds": {
+        "20261125": {
+          "n": 1107,
+          "calls": 916,
+          "agent_calls": 889,
+          "correct": {
+            "agent": 934,
+            "old": 934,
+            "RL": 934,
+            "CE": 934
+          },
+          "switch": 0,
+          "fixed": 0,
+          "harmed": 0,
+          "by_domain": {
+            "human": 0,
+            "animal": 0
+          }
+        },
+        "20261126": {
+          "n": 1107,
+          "calls": 917,
+          "agent_calls": 895,
+          "correct": {
+            "agent": 943,
+            "old": 944,
+            "RL": 944,
+            "CE": 944
+          },
+          "switch": 0,
+          "fixed": 0,
+          "harmed": 0,
+          "by_domain": {
+            "human": 0,
+            "animal": 0
+          }
+        },
+        "20261127": {
+          "n": 1107,
+          "calls": 884,
+          "agent_calls": 885,
+          "correct": {
+            "agent": 947,
+            "old": 947,
+            "RL": 947,
+            "CE": 947
+          },
+          "switch": 0,
+          "fixed": 0,
+          "harmed": 0,
+          "by_domain": {
+            "human": 0,
+            "animal": 0
+          }
+        }
+      },
+      "paired": {
+        "RL-old": {
+          "delta_questions": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "RL-agent": {
+          "delta_questions": 0.3333333333333333,
+          "delta_pp": 0.030111412225233364,
+          "ci95_pp": [
+            -0.09033423667570009,
+            0.18066847335140018
+          ]
+        },
+        "RL-CE": {
+          "delta_questions": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "combined": {
+      "seeds": {
+        "20261125": {
+          "agent": 934,
+          "old": 934,
+          "reader": 934,
+          "fallback": 947,
+          "route_fallback": 945,
+          "full": 945,
+          "matched": 945
+        },
+        "20261126": {
+          "agent": 943,
+          "old": 944,
+          "reader": 944,
+          "fallback": 940,
+          "route_fallback": 941,
+          "full": 941,
+          "matched": 941
+        },
+        "20261127": {
+          "agent": 947,
+          "old": 947,
+          "reader": 947,
+          "fallback": 949,
+          "route_fallback": 949,
+          "full": 949,
+          "matched": 949
+        }
+      },
+      "paired": {
+        "full-agent": {
+          "delta_questions": 3.6666666666666665,
+          "delta_pp": 0.331225534477567,
+          "ci95_pp": [
+            -0.6607054208680224,
+            1.2977687017097157
+          ]
+        },
+        "full-old": {
+          "delta_questions": 3.3333333333333335,
+          "delta_pp": 0.30111412225233364,
+          "ci95_pp": [
+            -0.6637722150049077,
+            1.2686372641017596
+          ]
+        },
+        "full-fallback": {
+          "delta_questions": -0.3333333333333333,
+          "delta_pp": -0.030111412225233364,
+          "ci95_pp": [
+            -0.18083182640144663,
+            0.12088518416747154
+          ]
+        },
+        "full-route_fallback": {
+          "delta_questions": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        },
+        "route_fallback-fallback": {
+          "delta_questions": -0.3333333333333333,
+          "delta_pp": -0.030111412225233364,
+          "ci95_pp": [
+            -0.18083182640144663,
+            0.12088518416747154
+          ]
+        },
+        "full-matched": {
+          "delta_questions": 0.0,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "pooled_pre_call_dev": {
+    "seeds": {
+      "20261125": {
+        "correct": {
+          "old": 478,
+          "agent": 477,
+          "RL": 478,
+          "CE": 478
+        },
+        "calls": 456,
+        "old_calls": 456,
+        "changes": 0,
+        "fixed": 0,
+        "harmed": 0
+      },
+      "20261126": {
+        "correct": {
+          "old": 480,
+          "agent": 479,
+          "RL": 480,
+          "CE": 480
+        },
+        "calls": 454,
+        "old_calls": 454,
+        "changes": 0,
+        "fixed": 0,
+        "harmed": 0
+      },
+      "20261127": {
+        "correct": {
+          "old": 470,
+          "agent": 471,
+          "RL": 470,
+          "CE": 470
+        },
+        "calls": 439,
+        "old_calls": 439,
+        "changes": 0,
+        "fixed": 0,
+        "harmed": 0
+      }
+    },
+    "paired": {
+      "old": {
+        "delta_questions": 0.0,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "agent": {
+        "delta_questions": 0.3333333333333333,
+        "delta_pp": 0.05995203836930455,
+        "ci95_pp": [
+          -0.17985611510791366,
+          0.36036036036036034
+        ]
+      },
+      "CE": {
+        "delta_questions": 0.0,
+        "delta_pp": 0.0,
+        "ci95_pp": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}

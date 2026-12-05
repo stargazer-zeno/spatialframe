@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 2026-12-05 调用策略、标记读出与语言回退
+
+[本轮报告及逐题证据](../reports/native_tool_readout_v1/README.md)。2247 训练题、三种子、556 开发题、1107 官方题。跨种子共享收益的请求策略未在开发集改变任何动作，按计划停在开发阶段。另一个工具读出策略全量官方回放未改变原调用 RL 答案。沿用原路由的语言回退 85.40%，同时启用调用前 RL 和语言回退 85.37%，单独调用前 RL 85.06%，原 Agent 85.03%。组合相对单独调用 RL 平均 +0.30 个百分点，调用决策未获得额外提分证据。读取和组合均已按 4989 条种子题记录核对，最终 514 项完整单测通过。主机 pengxingchen-91，分支 `research/native-joint-evidence-20261125`，起点 `02224e67`。运行目录为 `artifacts/runs/request_readout_20261205T083204Z_pengxingchen-91/` 和 `artifacts/runs/pooled_request_20261205T083634Z_pengxingchen-91/`，本轮计算已结束。
+
 ## 2026-12-05 调用策略多轮对照完成
 
 [完整报告](../reports/native_request_epochs_v1/README.md)。2247 题、2246 来源组，训练集上固定两个动作最多可纠正原 Agent 52/49/44 题。冻结原 Agent 与两种回答方式，仅追加训练请求策略。1/4 轮开发正确数持平，16/48 轮均下降。开发选择 1 轮后，1107 题上 RL 正确 934/944/947，与旧局部 RL 相同，原 Agent 934/943/947。当前保留旧局部 RL。分支 `research/native-joint-evidence-20261125`，源码基点 `b9139479`，主机 pengxingchen-91。CPU 训练与评测已结束，三种子全部逐题独立复算；512 项完整单测通过。运行与检查点位于 `artifacts/runs/request_epochs_20261205T021108Z_pengxingchen-91/`。

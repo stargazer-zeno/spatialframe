@@ -2,6 +2,12 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[跨种子请求策略](../scripts/native_pooled_request.py)训练使用原图语义和分组动作收益的请求覆盖策略，读取真实缓存，输出按来源排除的选型及开发预测。[研究成绩](../reports/native_tool_readout_v1/metrics.json)汇总读出、组合及共享训练反馈的请求策略。[读出运行](../artifacts/runs/request_readout_20261205T083204Z_pengxingchen-91/)和[分组请求运行](../artifacts/runs/pooled_request_20261205T083634Z_pengxingchen-91/)包含训练工件和测试记录。
+
+[工具调用与读出实验](../reports/native_tool_readout_v1/README.md)记录同请求下的 RL 与监督对照，以及叠加冻结语言回退后的贡献。逐题表与权重路径见报告。
+
+[工具读出策略](../scripts/native_tool_readout_policy.py)使用真实原图和标记读出训练两动作策略，按训练来源排除选择配置，输出三种子盲预测。[冻结策略组合](../scripts/native_tool_readout_composition.py)在保留原回退路径时接入已验收语言权重的预测，输出请求与语言更新的分项比较。[工具读出单测](../tests/test_native_tool_readout.py)核验跳过、不可用、读出相同及有分歧时的执行条件。
+
 [多轮训练结果](../reports/native_request_epochs_v1/README.md)记录训练数据量、动作收益、不同轮数、冻结选型和官方对照。[机器可读成绩](../reports/native_request_epochs_v1/metrics.json)包含调用和正确性计数、分项及配对区间。[多轮训练入口](../scripts/native_request_epochs.py)使用旧策略库与冻结双动作结果训练 RL/监督修正量；[本轮运行目录](../artifacts/runs/request_epochs_20261205T021108Z_pengxingchen-91/)保存检查点、训练记录、选择、逐题输出和测试。
 
 [调用前 RL 全量测试](../reports/native_request_official_v1/README.md)汇总冻结 Agent、RL 与同输入监督的原题正确率、请求变化和逐题来源。[机器可读汇总](../reports/native_request_official_v1/metrics.json)记录三种子计数与来源配对区间。
