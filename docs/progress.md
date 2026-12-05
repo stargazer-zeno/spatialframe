@@ -4,6 +4,8 @@
 
 ## 2026-12-05 两步 GRPO 已启动
 
+北京时间 12 月 6 日 06:09，第一对正式训练完成，控制器已启动第二个种子的 GRPO。首对两臂分别训练 6.36 和 5.69 GPU 小时，最终权重已逐文件核对。562 批中的 2247 道题、采样路径、视图和 1124 次更新的学习率逐项匹配。首个 GRPO 种子的 17,976 个调用动作全部由独立随机数流重放一致，811 道训练题给调用决策产生非零优势和。是否带来净纠错，仍待全量评测。[首对训练核验](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/sampling_replay/first_matched_pair.json) · [首种子采样重放](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/sampling_replay/first_formal.json)
+
 北京时间 21:04，首个正式 GRPO 种子已完成 261/562 批，控制器及训练子进程均在服务器 tmux 中运行。对已结束的 32 题冒烟，使用原处理器和实际路径复算出 GRPO／匹配监督分别完成 282／188 次模型前向、64,878／43,252 个输入 token。原打分入口的 80 个视图与复算长度逐项吻合。模型在 256 条采样轨迹中请求工具 138 次，有标记时读缓存，缺标记时使用原图。正式正确率和路由净纠错待三对权重冻结后统一评测。[成本明细](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/cost/smoke.json)
 
 **采样核验。** 用单独初始化的 CPU 随机数流重放正式第一种子的前 7 批，224/224 条调用决策完全一致，断点随机数状态也一致。由选中项的旧概率可以唯一还原的 183 条终答均一致，其余 41 条未计入独立重放覆盖。完整轨迹照常计入准确率。全量评测前将对各正式种子执行同一核验。[前缀回执](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/formal_sampling_prefix.json) · [冒烟回执](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/sampling_replay/smoke.json) · [7 项专项测试](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/sampling_tests.log)
