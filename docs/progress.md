@@ -4,6 +4,8 @@
 
 ## 2026-12-05 两步 GRPO 已启动
 
+**18:06（北京时间）正式训练更新。** 已核验 2247 道训练原题共 6375 个参考分布。第一条正式链（种子 `20261205`）从冻结起点重启，第一批 4 题、32 条轨迹、两次非零梯度更新和可恢复断点均已落盘。后续两种子、匹配监督及 1107 题终评按控制器顺序执行。新增的终评集成测试通过实际路由、回答器交换与计分入口分别核对两类纠错；当前 6 项专项测试通过。此时没有新方法准确率。[参考索引](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/reference_index.json) · [正式日志](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/20261205_grpo.log) · [终评专项测试](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/endpoint_tests.log)
+
 从已保存的冒烟样本复算，256 条轨迹有 15 条获得辅助奖励。相对在同一组样本上仅用答对奖励，0.1 分加成改变了 32 题中 1 题的请求梯度大小，未反转请求梯度方向。这是固定轨迹的离线对照。正式训练结束后以相同方式汇总全量。[梯度复算与逐题表](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/credit/smoke/summary.json)
 
 **17:30（北京时间）更新。** 32 题技术验收通过，GRPO 和匹配监督各完成 16 次更新并独立核对保存权重。256 条轨迹中，30 个题组探索了两种请求动作，29 组出现答对与答错，26 组给请求决策产生非零优势和。各批首次更新旧概率比均为 1，第二次更新最大偏离 0.248。tmux 控制器 PID 777435 已启动全量训练参考分数计算，正式三种子成绩待产出。按冒烟实测线性外推，三对正式训练循环合计约 39 GPU 小时，另有预计算、加载和评价。源码提交 `2c8fc46d`。[冒烟复核](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/smoke_verified.json) · [运行代码指纹](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/source_freeze.json) · [资源索引](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/resource_index.json)

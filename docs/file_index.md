@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[交互 GRPO 终评集成测试](../tests/test_interactive_grpo_endpoint.py)用两道程序构造的题走实际路由、组合和评分入口，核对一次路由纠错、一次回答纠错的独立计数及跳过工具时的输入隔离。
+
 [轨迹奖励归因](../scripts/interactive_grpo_credit.py)从保存的采样动作及对数概率复算每题首次更新的请求、终答分数梯度，并比较实际奖励与纯答对奖励的调用方向。真实冒烟及正式结果分别写入运行目录的 `credit/smoke` 和 `credit/full`。
 
 [GRPO 交付报告](../scripts/report_interactive_grpo.py)按种子从逐题表复算正确数，读取训练轨迹绘图，输出中文结论、成本和复核记录到运行目录的 `report/`。
