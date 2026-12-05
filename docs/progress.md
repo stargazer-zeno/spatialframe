@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 2026-12-05 调用策略多轮对照完成
+
+[完整报告](../reports/native_request_epochs_v1/README.md)。2247 题、2246 来源组，训练集上固定两个动作最多可纠正原 Agent 52/49/44 题。冻结原 Agent 与两种回答方式，仅追加训练请求策略。1/4 轮开发正确数持平，16/48 轮均下降。开发选择 1 轮后，1107 题上 RL 正确 934/944/947，与旧局部 RL 相同，原 Agent 934/943/947。当前保留旧局部 RL。分支 `research/native-joint-evidence-20261125`，源码基点 `b9139479`，主机 pengxingchen-91。CPU 训练与评测已结束，三种子全部逐题独立复算；512 项完整单测通过。运行与检查点位于 `artifacts/runs/request_epochs_20261205T021108Z_pengxingchen-91/`。
+
 ## 2026-12-05 调用前 RL 官方全量测试已完成
 
 [结果与逐题入口](../reports/native_request_official_v1/README.md)。在 1107 道官方原题上复用已训练策略和真实工具观察。RL 和原 Agent 的平均正确率为 85.06% 和 85.03%，逐种子净正确差 0、+1、0。共 52 道不同题目发生请求变化，两种子纠正同一道人物题，一种子致错一道动物题；每种子平均多请求 16 次。三个种子的 3321 条记录已封存并独立复算，512 项单测通过。分支 `research/native-joint-evidence-20261125`，源基点 `e071b3c7`，主机 `pengxingchen-91`，NAS 工件 `artifacts/runs/request_official_20261205T013243Z_pengxingchen-91/`。本轮评测已退出。

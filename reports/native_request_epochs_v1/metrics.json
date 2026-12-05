@@ -1,0 +1,144 @@
+{
+  "seeds": {
+    "20261125": {
+      "Agent": {
+        "correct": 934,
+        "requests": 889,
+        "added": 0,
+        "skipped": 0,
+        "fixed": 0,
+        "harmed": 0,
+        "domains": {
+          "human": 655,
+          "animal": 279
+        }
+      },
+      "RL": {
+        "correct": 934,
+        "requests": 917,
+        "added": 32,
+        "skipped": 4,
+        "fixed": 1,
+        "harmed": 1,
+        "domains": {
+          "human": 656,
+          "animal": 278
+        }
+      },
+      "CE": {
+        "correct": 929,
+        "requests": 843,
+        "added": 2,
+        "skipped": 48,
+        "fixed": 0,
+        "harmed": 5,
+        "domains": {
+          "human": 651,
+          "animal": 278
+        }
+      }
+    },
+    "20261126": {
+      "Agent": {
+        "correct": 943,
+        "requests": 895,
+        "added": 0,
+        "skipped": 0,
+        "fixed": 0,
+        "harmed": 0,
+        "domains": {
+          "human": 663,
+          "animal": 280
+        }
+      },
+      "RL": {
+        "correct": 944,
+        "requests": 919,
+        "added": 34,
+        "skipped": 10,
+        "fixed": 1,
+        "harmed": 0,
+        "domains": {
+          "human": 664,
+          "animal": 280
+        }
+      },
+      "CE": {
+        "correct": 944,
+        "requests": 916,
+        "added": 34,
+        "skipped": 13,
+        "fixed": 1,
+        "harmed": 0,
+        "domains": {
+          "human": 664,
+          "animal": 280
+        }
+      }
+    },
+    "20261127": {
+      "Agent": {
+        "correct": 947,
+        "requests": 885,
+        "added": 0,
+        "skipped": 0,
+        "fixed": 0,
+        "harmed": 0,
+        "domains": {
+          "human": 669,
+          "animal": 278
+        }
+      },
+      "RL": {
+        "correct": 947,
+        "requests": 885,
+        "added": 1,
+        "skipped": 1,
+        "fixed": 0,
+        "harmed": 0,
+        "domains": {
+          "human": 669,
+          "animal": 278
+        }
+      },
+      "CE": {
+        "correct": 947,
+        "requests": 884,
+        "added": 1,
+        "skipped": 2,
+        "fixed": 0,
+        "harmed": 0,
+        "domains": {
+          "human": 669,
+          "animal": 278
+        }
+      }
+    }
+  },
+  "paired": {
+    "RL-Agent": {
+      "delta_questions": 0.3333333333333333,
+      "delta_pp": 0.030111412225233364,
+      "ci95_pp": [
+        -0.09033423667570009,
+        0.18066847335140018
+      ]
+    },
+    "CE-Agent": {
+      "delta_questions": -1.3333333333333333,
+      "delta_pp": -0.12044564890093346,
+      "ci95_pp": [
+        -0.27149321266968324,
+        0.0
+      ]
+    },
+    "RL-CE": {
+      "delta_questions": 1.6666666666666665,
+      "delta_pp": 0.15055706112616682,
+      "ci95_pp": [
+        0.03013795709586591,
+        0.3008491526952975
+      ]
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+[多轮训练结果](../reports/native_request_epochs_v1/README.md)记录训练数据量、动作收益、不同轮数、冻结选型和官方对照。[机器可读成绩](../reports/native_request_epochs_v1/metrics.json)包含调用和正确性计数、分项及配对区间。[多轮训练入口](../scripts/native_request_epochs.py)使用旧策略库与冻结双动作结果训练 RL/监督修正量；[本轮运行目录](../artifacts/runs/request_epochs_20261205T021108Z_pengxingchen-91/)保存检查点、训练记录、选择、逐题输出和测试。
+
 [调用前 RL 全量测试](../reports/native_request_official_v1/README.md)汇总冻结 Agent、RL 与同输入监督的原题正确率、请求变化和逐题来源。[机器可读汇总](../reports/native_request_official_v1/metrics.json)记录三种子计数与来源配对区间。
 
 [官方请求策略评价入口](../scripts/native_request_official.py)加载训练好的策略与真实官方缓存，从原图特征决定请求，重建冻结读出，封存全部选项后评分。[本轮 NAS 产物](../artifacts/runs/request_official_20261205T013243Z_pengxingchen-91/)保存协议、逐题数据、校验与测试日志。
