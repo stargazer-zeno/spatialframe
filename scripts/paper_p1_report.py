@@ -1,0 +1,73 @@
+"""Publish a Chinese P1 result digest and resource audit from sealed raw/recount data.
+
+Usage: paper_p1_report.py RUN REPORT. Run after paper_p1_metrics and both cost
+audits. Writes a readable results table, resource counts and a per-file index.
+"""
+import json
+from pathlib import Path
+import shutil
+import sys
+from paper_p1_direct import digest,save
+from paper_p1_evidence import read
+from paper_p1_metrics import SEEDS
+
+
+def publish(run,out):
+    metrics=read(out/'metrics.json')
+    resource={}
+    lines=['# AG-Agent 论文 P1 实验结果','',
+           '用途：在同一冻结划分比较直答、增强 Agent 和工具消融。逐题记录见 questions.tsv，来源配对区间与每个种子的纠错数见 metrics.json。','',
+           '历史官方测试集曾用于开发。下表为三个上游 SFT 种子的均值，共用的确定性直答仅运行一次。Circular 要求一个问题的所有循环顺序都答对。','',
+           '| 划分 | 方法 | 原序准确率 | Circular | 原序三种子答对数 | 调用率 |',
+           '|---|---|---:|---:|---|---:|']
+    for split,s in metrics.items():
+        for arm,v in s['arms'].items():
+            lines.append(f"| {split} ({s['n']}) | {arm} | {v['vanilla']['mean']:.2%} | {v['circular']['mean']:.2%} | {' / '.join(map(str,v['vanilla']['per_seed_counts']))} | {v['calls']['mean']:.2%} |")
+        resource[split]={}
+        for size in ('4B','9B'):
+            token=read(run/'cost'/size/(split+'.json'))
+            assert len(token)==s['n']
+            resource[split][size]={order:{k:sum(v[k] for r in token for v in r['counts'] if order=='all' or v['shift']==0)
+                                          for k in ('text','visual','total')} for order in ('original','all')}
+        usage=resource[split]['gemini']={}
+        for name in ['original','all']:
+            vals=[v for p in (run/'api'/split).glob('*.json') for v in read(p)['results'] if name=='all' or v['shift']==0]
+            usage[name]=dict(requests=len(vals),invalid=sum(v['slot']<0 for v in vals),
+                 safety_refusals=sum(v['finish'] in ('SAFETY','safety','content_filter') or
+                    any(x in v['text'].lower() for x in ('cannot assist','cannot comply','cannot answer','unable to answer','i must decline')) for v in vals),
+                 prompt_tokens=sum(v['usage']['prompt_tokens'] for v in vals),
+                 completion_tokens=sum(v['usage']['completion_tokens'] for v in vals),
+                 total_tokens=sum(v['usage']['total_tokens'] for v in vals))
+    lines+=['','## 同题配对比较','',
+            '| 划分 | 比较 | 原序差值（百分点） | 95% 来源配对区间 | 错→对（三种子） | 对→错（三种子） |',
+            '|---|---|---:|---|---|---|']
+    compare=[('SFT-Single','SFT-Cyclic'),('SFT-Cyclic','RO'),('RO','R-Marked'),('R-Marked','Init'),('Init','Always-Call'),
+             ('Gemini-3.8-flash','Init'),('Qwen3.5-9B','Init'),('Init','Pure-Local')]
+    for split,s in metrics.items():
+        for a,b in compare:
+            if b not in s['arms']:continue
+            key=b+' minus '+a;reverse=key not in s['paired']
+            v=s['paired'][a+' minus '+b if reverse else key]['vanilla']
+            sign=-1 if reverse else 1
+            ci=sorted(sign*100*x for x in v['delta']['ci95'])
+            w,h=(v['right_to_wrong'],v['wrong_to_right']) if reverse else (v['wrong_to_right'],v['right_to_wrong'])
+            lines.append(f"| {split} | {b} − {a} | {sign*100*v['delta']['mean']:+.2f} | [{ci[0]:+.2f}, {ci[1]:+.2f}] | {' / '.join(map(str,w))} | {' / '.join(map(str,h))} |")
+    lines+=['','## 工具替换与成本','',
+            '纯本地分支使用本地 DINO、RTMW 与 Qwen3.5-4B，开发集的商业 API 调用数为零。工具失败保留在分母中，回退原图。下表的时间覆盖选定工具阶段，含未调用题的零耗时。混合方案使用归档的实际服务和检测耗时，本地方案使用本次直接计时。','',
+            '| 种子 | 配对计时题数 | 本地平均秒 | 混合平均秒 | 本地减混合（秒） |','|---|---:|---:|---:|---:|']
+    timing=read(run/'cost/dev_tool_latency.json')
+    for seed in SEEDS:
+        v=timing[str(seed)]
+        lines.append(f"| {seed} | {v['paired_n']} / {v['full_n']} | {v['local_s']['mean']:.2f} | {v['hybrid_s']['mean']:.2f} | {v['mean_delta_s']:+.2f} |")
+    lines+=['','各题型、无效输出、原序及全循环的视觉/文本 token 与延迟分项见 metrics.json、resources.json 和 dev_tool_latency.json。所有外部基线均覆盖两个划分的全部循环排列。','',
+            '在仓库根目录设置 PYTHONPATH=src，使用 spatialframe 环境运行下列命令可独立复算。','',
+            '```sh',f'RUN="{run}"','python scripts/paper_p1_metrics.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_report.py "$RUN" /tmp/paper-p1-recount','```','']
+    (out/'README.md').write_text('\n'.join(lines))
+    save(out/'resources.json',resource)
+    for p in ['source_freeze.json','protocol.json','seal.json','ablation_source_freeze.json','ablation_protocol.json','cost/dev_tool_latency.json']:
+        shutil.copyfile(run/p,out/Path(p).name)
+    names=['README.md','questions.tsv','metrics.json','resources.json','dev_tool_latency.json','seal.json','ablation_protocol.json','protocol.json','source_freeze.json','ablation_source_freeze.json']
+    save(out/'manifest.json',dict(run=str(run),files={p:digest(out/p) for p in names}))
+
+
+if __name__=='__main__': publish(Path(sys.argv[1]),Path(sys.argv[2]))

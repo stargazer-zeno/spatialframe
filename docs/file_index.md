@@ -1603,3 +1603,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p1_metrics.py` 校验封存，输出全分母逐题 TSV、分层准确率及来源配对区间。
 - `tests/test_paper_p1.py` 验证循环分数对齐、无效几何回退和来源配对纠错统计。
 - `artifacts/runs/p1_direct_20261207T142232Z_pengxingchen-91/` 为 NAS 运行目录，保存冻结输入、独立评分依据与实际模型回执。
+- `scripts/paper_p1_report.py` 从封存分数和计时回执生成中文结果、成本资源与报告哈希清单。
+- `reports/paper_p1_baselines/` 保存 P1 全量评分后的统一逐题表、结果、封存与独立复算入口。
