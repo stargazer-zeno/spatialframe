@@ -67,7 +67,7 @@ def publish(run,out):
     lines+=['','## 同题配对比较','',
             '| 划分 | 比较 | 原序差值（百分点） | 95% 来源配对区间 | 错→对（三种子） | 对→错（三种子） |',
             '|---|---|---:|---|---|---|']
-    compare=[('SFT-Single','SFT-Cyclic'),('SFT-Cyclic','RO'),('RO','R-Marked'),('R-Marked','Init'),('Init','Always-Call'),
+    compare=[('SFT-Single','Init'),('SFT-Single','SFT-Cyclic'),('SFT-Cyclic','RO'),('RO','R-Marked'),('R-Marked','Init'),('Init','Always-Call'),
              ('Gemini-3.8-flash','Init'),('Qwen3.5-9B','Init'),('GPT-4.1','Init'),('GPT-4.1 (exact option)','Init'),('Gemini-3.8-flash (exact option)','Init'),('Init','Pure-Local'),('Pure-Local','Pure-Local (point format)')]
     for split,s in metrics.items():
         for a,b in compare:
