@@ -17,7 +17,7 @@ def publish(run,out):
     resource={}
     lines=['# AG-Agent 论文 P1 实验结果','',
            '用途：在同一冻结划分比较直答、增强 Agent 和工具消融。逐题记录见 questions.tsv，来源配对区间与每个种子的纠错数见 metrics.json。','',
-           '历史官方测试集曾用于开发。下表为三个上游 SFT 种子的均值，共用的确定性直答仅运行一次。Circular 要求一个问题的所有循环顺序都答对。','',
+           '历史官方测试集曾用于开发。下表中 exact option 是格式敏感性复算，额外接受与当次排列中字母及选项文本完整对应的回答，所有 API 行共享同一组真实回执。表为三个上游 SFT 种子的均值，共用的确定性直答仅运行一次。Circular 要求一个问题的所有循环顺序都答对。','',
            '| 划分 | 方法 | 原序准确率 | Circular | 原序三种子答对数 | 调用率 |',
            '|---|---|---:|---:|---|---:|']
     for split,s in metrics.items():
@@ -43,7 +43,7 @@ def publish(run,out):
             '| 划分 | 比较 | 原序差值（百分点） | 95% 来源配对区间 | 错→对（三种子） | 对→错（三种子） |',
             '|---|---|---:|---|---|---|']
     compare=[('SFT-Single','SFT-Cyclic'),('SFT-Cyclic','RO'),('RO','R-Marked'),('R-Marked','Init'),('Init','Always-Call'),
-             ('Gemini-3.8-flash','Init'),('Qwen3.5-9B','Init'),('GPT-4.1','Init'),('Init','Pure-Local')]
+             ('Gemini-3.8-flash','Init'),('Qwen3.5-9B','Init'),('GPT-4.1','Init'),('GPT-4.1 (exact option)','Init'),('Gemini-3.8-flash (exact option)','Init'),('Init','Pure-Local')]
     for split,s in metrics.items():
         for a,b in compare:
             if b not in s['arms']:continue
@@ -74,9 +74,9 @@ def publish(run,out):
             '```sh',f'RUN="{run}"','python scripts/paper_p1_metrics.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_report.py "$RUN" /tmp/paper-p1-recount','```','']
     (out/'README.md').write_text('\n'.join(lines))
     save(out/'resources.json',resource)
-    for p in ['source_freeze.json','protocol.json','seal.json','ablation_source_freeze.json','ablation_protocol.json','cost/dev_tool_latency.json']:
-        shutil.copyfile(run/p,out/Path(p).name)
-    names=['README.md','questions.tsv','metrics.json','resources.json','dev_tool_latency.json','seal.json','ablation_protocol.json','protocol.json','source_freeze.json','ablation_source_freeze.json']
+    for p in ['source_freeze.json','protocol.json','seal.json','ablation_source_freeze.json','ablation_protocol.json','cost/dev_tool_latency.json','api_format_protocol.json','gpt-4.1/protocol.json']:
+        shutil.copyfile(run/p,out/('gpt-4.1_protocol.json' if p=='gpt-4.1/protocol.json' else Path(p).name))
+    names=['README.md','questions.tsv','metrics.json','resources.json','dev_tool_latency.json','seal.json','ablation_protocol.json','protocol.json','source_freeze.json','ablation_source_freeze.json','gpt-4.1_protocol.json','api_format_protocol.json']
     if profile.exists(): names.append('dev_pipeline_latency.json')
     save(out/'manifest.json',dict(run=str(run),files={p:digest(out/p) for p in names}))
 

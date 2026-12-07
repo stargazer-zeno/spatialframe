@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from paper_p1_ablate import aligned
 from paper_p1_local_tools import packet,valid,padded
-from paper_p1_metrics import summarize,SEEDS
+from paper_p1_metrics import summarize,SEEDS,exact_option_slot
 
 
 class PaperP1Tests(unittest.TestCase):
@@ -17,6 +17,13 @@ class PaperP1Tests(unittest.TestCase):
         scores=[[9,0,0,0],[0,9,0,0],[9,0,0,0],[0,0,0,9]]
         self.assertEqual([aligned(scores,s).pred for s in range(4)],[2,1,0,3])
         self.assertNotEqual(np.argmax(scores[0]),aligned(scores,0).pred)
+
+    def test_genuine_option_echo_respects_displayed_rotation(self):
+        opts=['A. Left','B. Right']
+        rec=dict(slot=-1,order=[1,0],text='A. Right')
+        self.assertEqual(exact_option_slot(rec,opts),0)
+        self.assertEqual(exact_option_slot(dict(rec,text='A. Left'),opts),-1)
+        self.assertEqual(exact_option_slot(dict(rec,text='maybe A. Right'),opts),-1)
 
     def test_geometry_failures_and_crop(self):
         self.assertIsNone(packet('unknown'))

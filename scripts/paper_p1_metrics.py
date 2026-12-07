@@ -39,6 +39,17 @@ def check_seals(run):
     save(run/'seal.json',seals)
 
 
+def exact_option_slot(receipt, options):
+    """Accept a valid bare letter or the exact labeled text displayed at its slot."""
+    if receipt['slot'] in range(len(options)): return receipt['slot']
+    normalize=lambda text: ' '.join(text.casefold().strip().split()).rstrip('.。')
+    response=normalize(receipt['text'])
+    for slot,original in enumerate(receipt['order']):
+        displayed='ABCD'[slot]+options[original][1:]
+        if response==normalize(displayed): return slot
+    return -1
+
+
 def join(run,split):
     items=read(INPUT/(split+'.json'))
     gold={r['id']:r for r in (json.loads(s) for s in (GOLD/(('val' if split=='dev' else 'test')+'_gold.jsonl')).read_text().splitlines())}
@@ -60,6 +71,11 @@ def join(run,split):
                 assert len(results)==n and all(x['shift']==j and x['order']==[(j+i)%n for i in range(n)] for j,x in enumerate(results))
                 preds[arm]=[x['order'][x['slot']] if x['slot'] in range(n) else -1 for x in results]
                 external[arm]=receipt
+                if b in ('api','gpt-4.1'):
+                    alternate=arm+' (exact option)'
+                    slots=[exact_option_slot(x,item['options']) for x in results]
+                    preds[alternate]=[x['order'][v] if v>=0 else -1 for x,v in zip(results,slots,strict=True)]
+                    external[alternate]=receipt
             for arm,values in preds.items():
                 assert len(values)==n
                 usage=[r.get('usage') or {} for r in external.get(arm,{}).get('results',[])]
