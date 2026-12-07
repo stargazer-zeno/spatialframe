@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## AG-Agent 论文实验 P1 正在运行
+
+P0 本地提交 `5ceff525` 已推送至任务分支。P1 运行于 pengxingchen-91，目录 `artifacts/runs/p1_direct_20261207T142232Z_pengxingchen-91/`。4B、9B、Gemini 直答入口和输入已冻结；三种子的 556 dev 与 1107 test 历史增强 Agent 原序逐题重放全部通过。完整评分以封存后的逐题表为准。
+
 ## AG-Agent 论文实验 P0 已验收
 
 新工作树 ag-agent-paper-v1 基于 50753737，分支 research/ag-agent-paper-20261207，运行主机 pengxingchen-91。CPU 全测 522 项通过，71 项资产哈希通过。9B 第四分片已按固定版本续传，四分片与上游 SHA-256 一致。原始来源组交集 13/24/4，实际冻结清单三组比较的 ID、图像哈希、来源组交集均为空。API 最小调用与计费接口可达。运行地址与独立证据见 [P0 核验](../reports/paper_p0_readiness/P0_readiness.json)。已授权 P1a、P1b、P1c，下一步冻结评测协议并按全分母评分。

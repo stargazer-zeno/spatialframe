@@ -1590,3 +1590,16 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `scripts/paper_p0_audit.py` 从官方清单、固定运行与下载记录重算划分隔离及 4B、DINO、RTMW 哈希，参数为已有输出目录。
 - `reports/paper_p0_readiness/` 为 P0 核验交付，保存 P0_readiness.json、unittest.log、protocol.json、source_freeze.json 与 seal.json。明细来自报告中指定的 NAS 运行目录。
+
+## 论文实验 P1
+
+- `scripts/paper_p1_direct.py` 冻结公开输入，逐排列采集 4B、9B、本计划指定 Gemini 的直接回答与回执。
+- `scripts/paper_p1_evidence.py` 逐题绑定旧权重、输入和物理前向，以发布预测核对三个种子的增强 Agent。
+- `scripts/paper_p1_crop.py` 从原图取与标记视图相同的裁剪区域，采集三个 SFT 的真实循环排列分数。
+- `scripts/paper_p1_ablate.py` 从完整的真实排列分数矩阵逐外层顺序重放七个消融行，封存逐题结果。
+- `scripts/paper_p1_local_tools.py` 为开发集构造本地候选选择、标记和足端匹配；写入模型回执与观测耗时。
+- `scripts/paper_p1_local_readout.py` 以对应 SFT 重新推理本地标记视图，并用冻结策略作答、封存。
+- `scripts/paper_p1_cost.py` 重建开源直答 token 数，对照同题可审计的工具阶段耗时。
+- `scripts/paper_p1_metrics.py` 校验封存，输出全分母逐题 TSV、分层准确率及来源配对区间。
+- `tests/test_paper_p1.py` 验证循环分数对齐、无效几何回退和来源配对纠错统计。
+- `artifacts/runs/p1_direct_20261207T142232Z_pengxingchen-91/` 为 NAS 运行目录，保存冻结输入、独立评分依据与实际模型回执。
