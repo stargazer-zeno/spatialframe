@@ -111,6 +111,15 @@ def publish(run,out):
         shutil.copyfile(run/source,out/name)
     names=['README.md','questions.tsv','metrics.json','resources.json',*sources.values()]
     if profile.exists(): names.append('dev_pipeline_latency.json')
+    tests=run/'final_unittest.log'
+    if tests.exists() and tests.read_text().rstrip().endswith('OK'):
+        shutil.copyfile(tests,out/'unittest.log')
+        names.append('unittest.log')
+    audit=out/'independent_recount.json'
+    if audit.exists():
+        receipt=read(audit)
+        assert receipt['metrics_sha256']==digest(out/'metrics.json') and receipt['questions_sha256']==digest(out/'questions.tsv')
+        names.append(audit.name)
     save(out/'manifest.json',dict(run=str(run),files={p:digest(out/p) for p in names}))
 
 
