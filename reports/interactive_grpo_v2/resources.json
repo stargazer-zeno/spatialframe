@@ -1,0 +1,130 @@
+{
+  "run": "/root/nas/spatialframe_tasks/native-joint-evidence-v1/artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91",
+  "host": "pengxingchen-91",
+  "inference_source_commit": "2c8fc46dd8fe7b3668b08b4cbec5511d68ddd9a6",
+  "inference_entry_sha256": "3982d2bb70c53863b140e01e9ca07a760eda495864d5228d7c3132a64e6a4638",
+  "trainer_sha256": "af68542223aebba2dedaf404d0a757ba01cab9564501537c7ff9b0f98ccb0a61",
+  "reporter_sha256": "70c300535d135bf65a370f07d9ec239c63e51ef121a09efa6ba4ab8bc01fd339",
+  "strong_init_lora_sha256": "3d291dc0138e964d67b8c251ed8045e391da6d0e674a980668a60e89a6e770e4",
+  "upstream_init_and_tools": "See run/resource_index.json and protocol.json for the frozen original resource paths and hashes.",
+  "weights_nas_only": {
+    "20261205/ce": {
+      "path": "artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/20261205/ce/adapter/adapter_model.safetensors",
+      "sha256": "351f0d04ab3c0b2b05adbc0a8426f25380cc0e624ae7ec9626c29a5943778fce"
+    },
+    "20261205/grpo": {
+      "path": "artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/20261205/grpo/adapter/adapter_model.safetensors",
+      "sha256": "1d4086703674c960933d7e2ff3b65a97992794e8a31c5cf713c6729720471035"
+    },
+    "20261206/ce": {
+      "path": "artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/20261206/ce/adapter/adapter_model.safetensors",
+      "sha256": "66081fa48f09f6debeb0fe5642afce660d4eafe946921da08814f0efc0491954"
+    },
+    "20261206/grpo": {
+      "path": "artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/20261206/grpo/adapter/adapter_model.safetensors",
+      "sha256": "78b08071256d5182851eb78c83e9a9787120c1924c5e39f9695a9650a544dc12"
+    },
+    "20261207/ce": {
+      "path": "artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/20261207/ce/adapter/adapter_model.safetensors",
+      "sha256": "6698efb33ed2eef620e97036966442e159941aeb0accda7fdb2c71e680336812"
+    },
+    "20261207/grpo": {
+      "path": "artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/20261207/grpo/adapter/adapter_model.safetensors",
+      "sha256": "66b6aa8c717ffcf1cc761f366993668d6b1b9c250047cf5691651ce3f848327f"
+    }
+  },
+  "git_compact": {
+    "dev_questions.tsv": {
+      "run_path": "eval/dev/questions.tsv",
+      "sha256": "af8487a2c57027ca87623b6df8e73fd88f30c3d4ad18bbb75147aedb0cefd10e"
+    },
+    "official_questions.tsv": {
+      "run_path": "eval/test/questions.tsv",
+      "sha256": "c07163c7d941bc65cdfeba19960d815416093766ac5483b56f9d5f62cac183b2"
+    },
+    "route_changes.tsv": {
+      "run_path": "eval/route_changes.tsv",
+      "sha256": "52acce68d12bd009ad12ab5eddd56858122c1446dca14ee520e9c998fd714102"
+    },
+    "dev_metrics.json": {
+      "run_path": "eval/dev/metrics.json",
+      "sha256": "6b29887a5e3a3b2370d8d8ac3be67ef9d6fa74cae1b3275cf3d75a9675b555df"
+    },
+    "official_metrics.json": {
+      "run_path": "eval/test/metrics.json",
+      "sha256": "222b5b98873778426eb461899ec19210bed05904163ce48d10c682f95c9da412"
+    },
+    "endpoint_recount.json": {
+      "run_path": "eval/endpoint_recount.json",
+      "sha256": "1c9ea2bb5b0ba0435e8792a5ceef4eb7815774a308d587af9847e015bb6c70c1"
+    },
+    "training_freeze.json": {
+      "run_path": "training_freeze.json",
+      "sha256": "d0cdc4f2edcb11f54706e6fe457ead7c0d80d44ca93783bfe4d0abcf2d485d05"
+    },
+    "eval_lock.json": {
+      "run_path": "eval_lock.json",
+      "sha256": "3cbee0ca373c020a4a9a9644c72c68bc611730a167b0a91b54969ca9c750e460"
+    },
+    "sampling_replay.json": {
+      "run_path": "sampling_replay/full.json",
+      "sha256": "7e3cbc2fd92f9787926c4f8aeeeb5d8e680a54794f85f585892850771d7b9fac"
+    },
+    "protocol.json": {
+      "run_path": "protocol.json",
+      "sha256": "15998aafef74c35ecca571c6e49edd8d31ac6d1e7ad7a637b2b68344aaa78b58"
+    },
+    "credit_summary.json": {
+      "run_path": "credit/full/summary.json",
+      "sha256": "4f88e3aa53fc22cbc69f66164b16e4258eda96e29242ebcdc522ce1792f885cf"
+    },
+    "curves.png": {
+      "run_path": "report/curves.png",
+      "sha256": "896035f5f4843034511bc7caf34d1854174e81a0c741761e0085b04b14d93e40"
+    },
+    "costs.json": {
+      "run_path": "cost/full.json",
+      "sha256": "48a19ef2451fdc23d121e0aba62545f64534527957362375aff0f64c7ecd0d43"
+    },
+    "verification.json": {
+      "run_path": "report/verification.json",
+      "sha256": "18ec2989ef9f5e6128124bd51c997560b0252ea63a19d84a57fd5a6b61961070"
+    }
+  },
+  "nas_receipts": {
+    "source_freeze.json": "7ee2bd346251f47f13865d85ba83f75fc7f71d5575affad249bdfbd92152a117",
+    "protocol.json": "15998aafef74c35ecca571c6e49edd8d31ac6d1e7ad7a637b2b68344aaa78b58",
+    "resource_index.json": "123a5fc0653860c7c66d87ee2cf86058b0c9f633169ee2b13c8a5439d80e0652",
+    "train_opportunities.json": "28031a428ea5634f09fb29d6f5c62805321c6567b0f9fd613b3e6932dcae0d56",
+    "reference_index.json": "d59ed554ce92f11d8a5a776e54e7c3d6074d4dded2f8a7b628ac01fc36e4cd99",
+    "smoke_interruption.json": "f9ce77ff9e19b2289595203f23fcbe609861837a19a41e9e5260b8db599ed98a",
+    "smoke_verified.json": "08e4739943240933308aaf9f908b1c67f5d655e50278940de9de4b9a958249aa",
+    "training_freeze.json": "d0cdc4f2edcb11f54706e6fe457ead7c0d80d44ca93783bfe4d0abcf2d485d05",
+    "eval_lock.json": "3cbee0ca373c020a4a9a9644c72c68bc611730a167b0a91b54969ca9c750e460",
+    "eval/dev/seal.json": "2a4d6da56fd3fbf8b7de65027773f6f60b2987e88275153dd1f5946cccf7b977",
+    "eval/test/seal.json": "29f3e2071a457040b194c597524489cca463bda0a24961fd0b25e87b84184bba",
+    "eval/endpoint_recount.json": "1c9ea2bb5b0ba0435e8792a5ceef4eb7815774a308d587af9847e015bb6c70c1",
+    "cost/full.json": "48a19ef2451fdc23d121e0aba62545f64534527957362375aff0f64c7ecd0d43",
+    "credit/full/summary.json": "4f88e3aa53fc22cbc69f66164b16e4258eda96e29242ebcdc522ce1792f885cf",
+    "sampling_replay/full.json": "7e3cbc2fd92f9787926c4f8aeeeb5d8e680a54794f85f585892850771d7b9fac",
+    "report/README.md": "762195191d38f1183a946241452c8b3dacf973b8d8f4ce5715570abf487737fa",
+    "report/curves.png": "896035f5f4843034511bc7caf34d1854174e81a0c741761e0085b04b14d93e40",
+    "report/verification.json": "18ec2989ef9f5e6128124bd51c997560b0252ea63a19d84a57fd5a6b61961070",
+    "evaluation.log": "42b60b9f992b5bcd6851be37b282d0cc5e1e80ea52dcf2f0b80ffc838d056187",
+    "report_recovery.log": "27d27f9f1de92cc709ee9ef791d8de5671848ca7be78df0038c390bad5e4c903",
+    "final_unittest.log": "8ef7edc132ce39810170dfc88d31fb02183fd81af98404ccf9716b5909aa497c",
+    "final_targeted.log": "dc0d12ddf889d16b891d3a748057fa49045ee871cfa8085aa163773a412ccea7",
+    "smoke_validation.log": "84d3acf47f05e29994c4b473a2145d2869b0eee7b47a644aa90d7f5e3355368a",
+    "controller.log": "7d0ec20ca2a8c4a96c1ab18936561bf43b7a8ea0e85221f5756f43fcf7ec5d13"
+  },
+  "recovery": "Initial report generation failed on missing matplotlib after both prediction seals and scores. Report-only recovery used Pillow, then ran full unittest. No model scoring or training was rerun.",
+  "checks": {
+    "targeted": 8,
+    "full_unittest": 522,
+    "unique_questions": {
+      "dev": 556,
+      "historical_official": 1107
+    },
+    "seed_question_records_recounted": 4989
+  }
+}

@@ -2,7 +2,13 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## 2026-12-05 两步 GRPO 已启动
+## 2026-12-07 两步 GRPO 已完成
+
+三对 GRPO／同输入监督已从各自相同起点完成训练，六份权重和七份评测模型身份已核验。556 道开发题和 1107 道历史官方题已完整封存并评分。官方原图 SFT、原增强 Agent、完整 GRPO、同输入监督的三种子平均准确率依次为 69.47%、85.03%、78.59%、81.60%。GRPO 比原 Agent 每个种子少答对 79、66、69 题。固定最终回答器，切换调用策略的净收益为 +1、0、0 题；保持原路由，只换回答器则分别净损失 80、66、69 题。保留已冻结的增强 Agent，本轮训练与调参结束。[中文交付、逐题结果和资源清单](../reports/interactive_grpo_v2/README.md)
+
+运行主机为 `pengxingchen-91`，任务分支为 `research/native-joint-evidence-20261125`，训练源码快照为 `2c8fc46d`。三种子共 53,928 个工具决策已独立重放，4,989 条逐题记录及来源配对区间已从封存文件复算。评分后报告因缺少 matplotlib 中断，保留原日志，使用环境已有的 Pillow 单独生成图表，测试和报告已完成。8 项专项测试、522 项完整 unittest 通过。训练和评测进程、交付 tmux 均已退出。完整结果位于[本次 NAS 运行目录](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/)，后续顺序见[实施计划](implementation_plan.md)。
+
+## 2026-12-05 至 06 日训练过程
 
 北京时间 12 月 6 日 06:09，第一对正式训练完成，控制器已启动第二个种子的 GRPO。首对两臂分别训练 6.36 和 5.69 GPU 小时，最终权重已逐文件核对。562 批中的 2247 道题、采样路径、视图和 1124 次更新的学习率逐项匹配。首个 GRPO 种子的 17,976 个调用动作全部由独立随机数流重放一致，811 道训练题给调用决策产生非零优势和。是否带来净纠错，仍待全量评测。[首对训练核验](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/sampling_replay/first_matched_pair.json) · [首种子采样重放](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/sampling_replay/first_formal.json)
 

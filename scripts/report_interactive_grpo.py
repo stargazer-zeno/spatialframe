@@ -8,22 +8,51 @@ from pathlib import Path
 import sys
 
 import numpy as np
+from PIL import Image, ImageDraw, ImageFont
 from interactive_grpo_data import CHAINS,base,put
 from interactive_grpo_credit import analyze
 from interactive_grpo_cost import recount
 
 
+def plot_curves(path, windows):
+    image = Image.new("RGB", (960, 650), "white")
+    draw = ImageDraw.Draw(image)
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 16)
+    except OSError:
+        font = ImageFont.load_default()
+    left, right = 75, 917
+    colors = ("#175799", "#b54924", "#187652")
+    for index, (seed, color) in enumerate(zip(windows, colors, strict=True)):
+        x = left + 190 * index
+        draw.line((x, 25, x + 28, 25), fill=color, width=3)
+        draw.text((x + 34, 16), str(seed), font=font, fill="#232323")
+    for i, label in enumerate(("Sample accuracy", "Tool request fraction")):
+        top = 85 + 282 * i
+        bottom = top + 195
+        draw.text((left, top - 26), label, font=font, fill="#232323")
+        for tick in (0, 25, 50, 75, 100):
+            y = bottom - tick * (bottom - top) / 100
+            draw.line((left, y, right, y), fill="#dddddd")
+            draw.text((13, y - 9), f"{tick}%", font=font, fill="#333333")
+        for (start, rates), color in zip(windows.values(), colors, strict=True):
+            x = left + (right - left) * start / start[-1]
+            y = bottom - (bottom - top) * rates[:, i]
+            draw.line(list(zip(x.tolist(), y.tolist())), fill=color, width=3)
+        for j in (0, 4, 8, 12, 16, 17):
+            draw.text((x[j] - 9, bottom + 6), str(start[j] + 1), font=font, fill="#333333")
+    draw.text((left, 608), "First rollout batch in each 32-batch window", font=font, fill="#333333")
+    image.save(path)
+
+
 def report(run):
-    import matplotlib
-    matplotlib.use("Agg")
-    from matplotlib import pyplot as plt
     out=run/"report"
     out.mkdir(exist_ok=True)
     analyze(run,False)
     costs=recount(run)
     lines=["# 增强视觉 Agent 的两步 GRPO","",
            "本页汇总三个配对种子的官方原题正确率、同输入监督和路由贡献。每个种子遍历同一批 2247 道训练原题。",""]
-    fig,axes=plt.subplots(2,1,sharex=True,figsize=(8,6),layout="constrained")
+    windows={}
     training=base.load(run/"training_freeze.json")["results"]
     for seed in CHAINS:
         groups=[]
@@ -32,14 +61,8 @@ def report(run):
             groups.append([np.mean([t[k] for t in trace]) for k in ("correct","moves")])
         n=np.arange(0,len(groups),32)
         avg=np.array([np.mean(groups[j:j+32],axis=0) for j in n])
-        for i,ax in enumerate(axes):
-            ax.plot(n+1,avg[:,i],label=str(seed),linewidth=1.3)
-    axes[0].set_ylabel("Sample accuracy")
-    axes[1].set_ylabel("Tool request fraction")
-    axes[1].set_xlabel("Rollout batch (32-batch window)")
-    axes[0].legend()
-    fig.savefig(out/"curves.png",dpi=160)
-    plt.close(fig)
+        windows[seed]=(n,avg)
+    plot_curves(out/"curves.png", windows)
     for split,n in (("dev",556),("test",1107)):
         folder=run/"eval"/split
         score=base.load(folder/"metrics.json")
