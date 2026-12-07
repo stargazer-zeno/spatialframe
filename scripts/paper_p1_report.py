@@ -4,6 +4,7 @@ Usage: paper_p1_report.py RUN REPORT. Run after paper_p1_metrics and both cost
 audits. Writes a readable results table, resource counts and a per-file index.
 """
 from collections import Counter
+import csv
 from pathlib import Path
 import shutil
 import sys
@@ -17,8 +18,8 @@ def publish(run,out):
     resource={}
     lines=['# AG-Agent 论文 P1 实验结果','',
            '用途：在同一冻结划分比较直答、增强 Agent 和工具消融。逐题记录见 questions.tsv，来源配对区间与每个种子的纠错数见 metrics.json。','',
-           '历史官方测试集曾用于开发。下表中 exact option 是格式敏感性复算，额外接受与当次排列中字母及选项文本完整对应的回答，所有 API 行共享同一组真实回执。表为三个上游 SFT 种子的均值，共用的确定性直答仅运行一次。Circular 要求一个问题的所有循环顺序都答对。','',
-           '| 划分 | 方法 | 原序准确率 | Circular | 原序三种子答对数 | 调用率 |',
+           '历史官方测试集曾用于开发。下表中 exact option 是格式敏感性复算，额外接受与当次排列中字母及选项文本完整对应的回答，每个 API 的两种解析口径复用该模型自己的回执。表为三个上游 SFT 种子的均值，未用适配器的直答结果在种子间共享。Circular 要求一个问题的所有循环顺序都答对。','',
+           '| 划分 | 方法 | 原序准确率 | Circular | 原序三种子答对数 | 工具调用率 |',
            '|---|---|---:|---:|---|---:|']
     for split,s in metrics.items():
         for arm,v in s['arms'].items():
@@ -41,6 +42,28 @@ def publish(run,out):
                      prompt_tokens=sum(v['usage']['prompt_tokens'] for v in vals),
                      completion_tokens=sum(v['usage']['completion_tokens'] for v in vals),
                      total_tokens=sum(v['usage']['total_tokens'] for v in vals))
+    with (out/'questions.tsv').open() as stream:
+        counts=Counter((r['split'],r['family']) for r in csv.DictReader(stream,delimiter='\t')
+                       if r['arm']=='Init' and int(r['seed'])==SEEDS[0])
+    lines+=['','## 按题型比较原序准确率','',
+            '| 划分 | 方法 | 人体二选 | 动物二选 | 动物四选 |','|---|---|---:|---:|---:|']
+    for split,s in metrics.items():
+        for arm in ('Init','Pure-Local','Qwen3.5-9B','Gemini-3.8-flash','GPT-4.1','GPT-4.1 (exact option)'):
+            if arm not in s['arms']:continue
+            cells=[]
+            for family in ('human2','animal2','animal4'):
+                data=s['arms'][arm]['families'][family]['vanilla']
+                cells.append(f"{sum(data)/len(data):.2%}（{counts[split,family]} 题）")
+            lines.append(f"| {split} | {arm} | "+' | '.join(cells)+' |')
+    lines+=['','## API 用量和输出格式','',
+            '下表按真实回执计数。无效输出使用冻结的严格字母口径；拒绝或弃答合并网关明确标记与固定文本判定，同一排列计一次。','',
+            '| 划分 | 模型 | 范围 | 请求数 | 无效输出 | 拒绝或弃答 | 输入 token | 输出 token |',
+            '|---|---|---|---:|---:|---:|---:|---:|']
+    for split,arms in resource.items():
+        for arm in ('gemini','gpt-4.1'):
+            for key,label in [('original','原序'),('all','全部循环')]:
+                v=arms[arm][key]
+                lines.append(f"| {split} | {arm} | {label} | {v['requests']} | {v['invalid']} | {v['refusals_or_abstentions']} | {v['prompt_tokens']:,} | {v['completion_tokens']:,} |")
     lines+=['','## 同题配对比较','',
             '| 划分 | 比较 | 原序差值（百分点） | 95% 来源配对区间 | 错→对（三种子） | 对→错（三种子） |',
             '|---|---|---:|---|---|---|']
@@ -82,7 +105,7 @@ def publish(run,out):
         'cost/dev_tool_latency.json':'dev_tool_latency.json','cost/local_outcomes.json':'local_outcomes.json','api_format_protocol.json':'api_format_protocol.json',
         'gpt-4.1/protocol.json':'gpt-4.1_protocol.json','supplemental_source_freeze.json':'supplemental_source_freeze.json',
         'public_routes/seal.json':'public_route_seal.json','pure_local/protocol.json':'pure_local_protocol.json',
-        '4B_recount.json':'4B_recount.json','9B_recount.json':'9B_recount.json','gpt-4.1_recount.json':'gpt-4.1_recount.json','4B_dev_historical_replay.json':'4B_dev_historical_replay.json',
+        '4B_recount.json':'4B_recount.json','9B_recount.json':'9B_recount.json','gpt-4.1_recount.json':'gpt-4.1_recount.json','gemini_recount.json':'gemini_recount.json','4B_dev_historical_replay.json':'4B_dev_historical_replay.json',
     }
     for source,name in sources.items():
         shutil.copyfile(run/source,out/name)
