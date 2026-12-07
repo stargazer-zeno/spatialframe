@@ -136,8 +136,8 @@ def main(run,out):
     for split in ('dev','test'):
         part=join(run,split);rows.extend(part);results[split]=summarize(part)
     out.mkdir(parents=True,exist_ok=True)
-    with (out/'questions.tsv').open('w') as f:
-        writer=csv.DictWriter(f,fieldnames=rows[0],delimiter='\t');writer.writeheader();writer.writerows(rows)
+    with (out/'questions.tsv').open('w',newline='') as f:
+        writer=csv.DictWriter(f,fieldnames=rows[0],delimiter='\t',lineterminator='\n');writer.writeheader();writer.writerows(rows)
     save(out/'metrics.json',results)
 
 

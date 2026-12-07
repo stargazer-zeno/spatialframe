@@ -1,0 +1,30 @@
+{
+  "split_sizes": {
+    "dev": 556,
+    "test": 1107
+  },
+  "seeds": [
+    20261125,
+    20261126,
+    20261127
+  ],
+  "bootstrap": {
+    "source_group_draws": 2000,
+    "seed": 20260920
+  },
+  "rows": {
+    "Base": "untuned 4B direct; one shared deterministic run across seeds",
+    "SFT-Single": "single-order next-letter argmax on original image",
+    "SFT-Cyclic": "softmax each actual cyclic forward, align and average",
+    "RO": "same frozen Agent affordances and policy; original pixels within frozen crop, no marks, geometry zero",
+    "R-Marked": "frozen geo_zero, same crop and route as Init",
+    "Init": "replay frozen enhanced parent, tested against all published original-order predictions",
+    "Always-Call": "frozen parent on existing calls, real cyclic marked readout on newly forced calls, original on failed lookup"
+  },
+  "circular": "all n distinct cyclic orderings correct; recompute complete readout on each outer order from the matrix of n actual forwards, shared deterministic subcalls counted once",
+  "external": "full Gemini and 9B on both splits and every cyclic shift; independent of SFT seed",
+  "pure_local": "full dev with same frozen pre-call choices per seed; original image and public question to local DINO, RTMW, Qwen selector; blind quadruped pose queried separately",
+  "fallback": "same full denominator on missing or rejected geometry; all frozen unavailable dispositions retained",
+  "latency": "P1c observation-stage comparison from recorded hybrid service and detector seconds and measured local observations, per-question coverage reported; P6 end-to-end measurements separate",
+  "publication": "seal complete blind predictions before joining gold for new comparisons"
+}
