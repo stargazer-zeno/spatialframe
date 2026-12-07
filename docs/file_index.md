@@ -1610,3 +1610,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p1_recount.py` 独立解析封存输出和金标，逐题核对所有方法、种子及排列，并独立复算转移与 2,000 次来源配对区间。
 - `scripts/paper_p1_routes.py` 仅从公开题干、选项与调用前原图 logits 重算六份路由清单，逐题对照冻结策略。
 - `scripts/paper_p1_point_format.py` 在同一组盲回执上复算明确标签的 point_2d 足端列表格式，保持冻结裁剪、数值约束和调用策略。
+- `scripts/paper_p1_gateway_recovery.py` 对额外闭源模型缺失的真实请求按排列恢复；保存已返回的逐序回执、HTTP 错误和最终封存哈希。
