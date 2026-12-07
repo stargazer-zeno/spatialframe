@@ -69,7 +69,7 @@ def publish(run,out):
                 '| 种子 | 同题数 | 本地秒/题 | 混合秒/题 | 差值（秒） |','|---|---:|---:|---:|---:|']
         for seed,v in elapsed.items():
             lines.append(f"| {seed} | {v['n']} | {v['local']['mean_s']:.2f} | {v['hybrid']['mean_s']:.2f} | {v['mean_delta_s']:+.2f} |")
-    lines+=['','各题型、无效输出、原序及全循环的视觉/文本 token 与延迟分项见 metrics.json、resources.json 和 dev_tool_latency.json。所有外部基线均覆盖两个划分的全部循环排列。','',
+    lines+=['','API token 汇总只计最终有效回执披露的用量；无用量回执的 HTTP 重试费用未知。GPT-4.1 有一次排列在保持解码后 RGB 像素、分辨率、题目、模型和选项顺序一致的情况下重编码 PNG 后获得真实响应。各题型、无效输出、原序及全循环的视觉/文本 token 与延迟分项见 metrics.json、resources.json 和 dev_tool_latency.json。所有外部基线均覆盖两个划分的全部循环排列。','',
             '在仓库根目录设置 PYTHONPATH=src，使用 spatialframe 环境运行下列命令可独立复算。','',
             '```sh',f'RUN="{run}"','python scripts/paper_p1_metrics.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_report.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_recount.py "$RUN" /tmp/paper-p1-recount','```','']
     (out/'README.md').write_text('\n'.join(lines))
