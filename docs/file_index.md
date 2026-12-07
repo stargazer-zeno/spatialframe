@@ -1585,3 +1585,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - reports/unified_native_agent_sft_v1/README.md：已完成的统一 SFT 阶段二交付；同目录含训练协议、逐步训练和验证预测、来源配对区间、全工具诊断、核验及 NAS 权重位置。
 
 - [显式几何 Agent 和三种子回答头开发验收](../reports/semantic_gain_v1/README.md)（当前实验交付）。scripts/report_semantic_gain.py 依据开发逐题预测和官方开发标签生成五组分项、配对区间及逐题 TSV。本目录另附运行协议、评分冻结绑定、六个回答头及重放摘要、原始预测压缩文件和可定位 NAS 原始训练轨迹的哈希索引。
+
+## 论文实验 P0
+
+- `scripts/paper_p0_audit.py` 从官方清单、固定运行与下载记录重算划分隔离及 4B、DINO、RTMW 哈希，参数为已有输出目录。
+- `reports/paper_p0_readiness/` 为 P0 核验交付，保存 P0_readiness.json、unittest.log、protocol.json、source_freeze.json 与 seal.json。明细来自报告中指定的 NAS 运行目录。

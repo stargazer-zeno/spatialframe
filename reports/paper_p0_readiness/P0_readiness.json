@@ -1,0 +1,541 @@
+{
+  "status": "passed",
+  "source_commit": "507537370cb35179952744fca032cb421263ede7",
+  "run": "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p0_20261207T141701Z_pengxingchen-91",
+  "tests": 522,
+  "reusable_asset_hashes": 71,
+  "model_files": [
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/.gitattributes",
+      "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/LICENSE",
+      "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/README.md",
+      "sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/chat_template.jinja",
+      "sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/config.json",
+      "sha256": "ddc63e1c717afa86c865bb5e01313d89d72bb53b97ad4a8a03ba8510c0621670",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/merges.txt",
+      "sha256": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/model.safetensors-00001-of-00002.safetensors",
+      "sha256": "26a93f066e1916adb13453dae5a0c707c0fbc71299ed98779571a907b8e74c61",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/model.safetensors-00002-of-00002.safetensors",
+      "sha256": "cb544bd9bfae93dc59b0f22b292f5933573854a7f9b97835c67060d7d910e188",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/model.safetensors.index.json",
+      "sha256": "cf3f798ee02ba45f9622aa8892a47369ab667d0afbf154ee7c2212de42e6302d",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/preprocessor_config.json",
+      "sha256": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/tokenizer.json",
+      "sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/tokenizer_config.json",
+      "sha256": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/video_preprocessor_config.json",
+      "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/Qwen3.5-4B/vocab.json",
+      "sha256": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/config.json",
+      "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/preprocessor_config.json",
+      "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/special_tokens_map.json",
+      "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/tokenizer.json",
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/tokenizer_config.json",
+      "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/added_tokens.json",
+      "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2",
+      "match": true
+    },
+    {
+      "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/model.safetensors",
+      "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+      "match": true
+    },
+    {
+      "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+      "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+      "match": true
+    }
+  ],
+  "qwen9b": {
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "repaired_shard": 4,
+    "release": {
+      "model.safetensors-00001-of-00004.safetensors": {
+        "oid": "db6f444b43d318c92f360a13a25561a6a65b10c0631b8ed305a426dbaa6c380e",
+        "size": 5276436216,
+        "pointerSize": 135
+      },
+      "model.safetensors-00002-of-00004.safetensors": {
+        "oid": "31c7d7e2dd5d207840b31cc59083c8f4c4718959149e0358c0364052bb9a0330",
+        "size": 5335161512,
+        "pointerSize": 135
+      },
+      "model.safetensors-00003-of-00004.safetensors": {
+        "oid": "7ec36ba3a4176a44c3c0876ad80c56a2f70c84bf008d82e9501df642f17dadec",
+        "size": 5368717440,
+        "pointerSize": 135
+      },
+      "model.safetensors-00004-of-00004.safetensors": {
+        "oid": "b62b0c4cd7e44edee103ee8f4fe225f246d5e768e07bfd5f25b63a8aa1fdd0c6",
+        "size": 3325995712,
+        "pointerSize": 135
+      }
+    }
+  },
+  "splits": {
+    "train": {
+      "raw_count": 3880,
+      "frozen_count": 2247,
+      "sha256": "36b380696e798a24486f3a04716d5db2216ff1840dd3d2006fb74357fa2c0a83",
+      "unique": {
+        "id": 2247,
+        "image_sha256": 2247,
+        "source_group": 2246
+      }
+    },
+    "dev": {
+      "raw_count": 562,
+      "frozen_count": 556,
+      "sha256": "03e695192807f8f8544e9028dd39258e5df693d694fae8dc9d30f06b91603ce3",
+      "unique": {
+        "id": 556,
+        "image_sha256": 556,
+        "source_group": 553
+      }
+    },
+    "test": {
+      "raw_count": 1107,
+      "frozen_count": 1107,
+      "sha256": "087526bfe01255dfbc96fe3352f007c59bb1ae9638f6d4acaa2ec2b331c3c781",
+      "unique": {
+        "id": 1107,
+        "image_sha256": 1106,
+        "source_group": 1099
+      }
+    },
+    "train_dev": {
+      "historical_groups": [
+        {
+          "group": "animal_ear080.jpg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "animal_eye_odd018.jpeg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "elephant005.jpg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "horse013.jpg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "horse313.jpeg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "horse320.jpeg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "horse324.jpeg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "human_lower_limb1739.jpg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "human_lower_limb1859.jpg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "human_lower_limb1866.jpg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "human_lower_limb1891.jpg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "human_lower_limb1911.jpg",
+          "retained_splits": [
+            "dev"
+          ]
+        },
+        {
+          "group": "ox082.jpeg",
+          "retained_splits": [
+            "dev"
+          ]
+        }
+      ],
+      "remaining_historical_overlap": [],
+      "frozen_overlap": {
+        "id": [],
+        "image_sha256": [],
+        "source_group": []
+      }
+    },
+    "train_test": {
+      "historical_groups": [
+        {
+          "group": "cat020.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "elephant011.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "elephant025.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "elephant033.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "elephant069.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "elephant149.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse002.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse191.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse194.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse212.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse285.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse286.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse294.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse295.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse298.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse318.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "human_ear0181.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "human_lower_limb0785.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "human_lower_limb1851.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "human_lower_limb1860.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "human_lower_limb1861.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "human_lower_limb1863.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "human_lower_limb1864.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "human_lower_limb1875.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        }
+      ],
+      "remaining_historical_overlap": [],
+      "frozen_overlap": {
+        "id": [],
+        "image_sha256": [],
+        "source_group": []
+      }
+    },
+    "dev_test": {
+      "historical_groups": [
+        {
+          "group": "chicken06.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "elephant001.jpg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse300.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        },
+        {
+          "group": "horse321.jpeg",
+          "retained_splits": [
+            "test"
+          ]
+        }
+      ],
+      "remaining_historical_overlap": [],
+      "frozen_overlap": {
+        "id": [],
+        "image_sha256": [],
+        "source_group": []
+      }
+    }
+  },
+  "api_probe": {
+    "host": "api.mixrouter.com",
+    "model": "gemini-3.8-flash",
+    "status": 200,
+    "usage": {
+      "prompt_tokens": 4,
+      "completion_tokens": 27,
+      "total_tokens": 31,
+      "billing_usage": {
+        "source": "gemini_chat",
+        "semantic": "gemini",
+        "gemini_usage_metadata": {
+          "promptTokenCount": 4,
+          "toolUsePromptTokenCount": 0,
+          "candidatesTokenCount": 1,
+          "totalTokenCount": 31,
+          "thoughtsTokenCount": 26,
+          "cachedContentTokenCount": 0,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 4
+            }
+          ],
+          "toolUsePromptTokensDetails": [],
+          "candidatesTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 1
+            }
+          ]
+        }
+      },
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "text_tokens": 4,
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "video_tokens": 0
+      },
+      "completion_tokens_details": {
+        "text_tokens": 1,
+        "audio_tokens": 0,
+        "image_tokens": 0,
+        "reasoning_tokens": 26
+      },
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "input_tokens_details": null,
+      "claude_cache_creation_5_m_tokens": 0,
+      "claude_cache_creation_1_h_tokens": 0
+    },
+    "has_choice": true,
+    "limits": {}
+  },
+  "quota_probe": {
+    "dashboard/billing/subscription": {
+      "status": 200,
+      "reported": {
+        "hard_limit_usd": 100000000,
+        "access_until": 0
+      }
+    },
+    "dashboard/billing/usage": {
+      "status": 200,
+      "reported": {
+        "total_usage": 504089.20879999996
+      }
+    }
+  },
+  "seal": {
+    "files": {
+      "unittest.log": "25b2bfef2afff8a7a744df7530eb9a0f4617f10c96e1329e286073d69753ba22",
+      "model_audit.json": "88f38abf306c56cee7eb27ad03560ba8f43cb43e2d4491ee2d18cb41ee8a1805",
+      "9b_release.json": "36bb36322cd2397de845eefef31256287a24c7a3f0c3cdb18df30bb54bace240",
+      "fallback_assets.log": "698fe0f19cfac586a434acf70e201a7e1285b20d7fb0b41f8f8ca4062d353422",
+      "split_audit.json": "43c80243c3a86a0824a668d774a4ccac65d6046013f72291babd2845f315723d",
+      "api_probe.json": "3255915de0acbd962fbb7b1f17ab8fed8b49acc498f98e72c0e9a9452b166e16",
+      "quota_probe.json": "17f432ae70fd8709939c7d83ffeee248dfa29a0a2a4fe2c91a8c757100a468e9",
+      "protocol.json": "292e7aa07bd613ff31064ca23f7ec22d71a4281367e4b4a44945e589f1ca9dbe",
+      "source_freeze.json": "746e4d2a86e3e21e7eb3058824bcab23cbf331d95f362ec9c7c444e4dbcb9946"
+    }
+  }
+}
