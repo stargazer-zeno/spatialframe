@@ -42,14 +42,38 @@ def tokens(run):
             print(size,split,len(out),flush=True)
 
 
+def disposition(folder,key,record):
+    """Classify saved local-tool outcomes without using labels or altering predictions."""
+    from paper_p1_local_tools import packet,valid
+    if record['available']:return 'usable_marked_view'
+    candidate_path=folder/'candidates'/(key+'.json')
+    if candidate_path.exists():
+        candidates=read(candidate_path)['candidates']
+        if not candidates:return 'no_candidates'
+        if record['calls'][0]['output'] not in {c['id'] for c in candidates}:
+            return 'no_valid_candidate_selection'
+        return 'selected_candidate_without_valid_pose'
+    if not record['calls']:return 'no_tool_response'
+    output=packet(record['calls'][0]['output'])
+    if not isinstance(output,dict):return 'target_response_outside_object_schema'
+    if not valid(output.get('owner'),4):return 'invalid_or_missing_owner_box'
+    if not valid(output.get('target'),4):return 'invalid_or_missing_target_box'
+    raise ValueError('Unknown local tool disposition '+key)
+
+
 def latency(run):
     pose={x['id']:x for x in read(joint.DEV_PUBLIC/'public_evidence.json')}
-    items=read(INPUT/'dev.json'); results={}
+    items=read(INPUT/'dev.json'); results={}; failures={}
     for seed in SEEDS:
         rows=[]
+        failures[str(seed)]={}
         for item in items:
             key=item['id']
             local=read(run/'pure_local'/str(seed)/'rows'/(key+'.json'))
+            record=read(run/'pure_local'/'records'/(key+'.json'))
+            reason=disposition(run/'pure_local',key,record) if local['requested'] else 'skipped'
+            tally=failures[str(seed)].setdefault(item['route'],{})
+            tally[reason]=tally.get(reason,0)+1
             root=Path(item['tool_record']).parent.parent
             stages=[]
             if local['requested']:
@@ -73,6 +97,7 @@ def latency(run):
         results[str(seed)]=dict(full_n=len(rows),paired_n=len(complete),local_s=stats('local'),hybrid_s=stats('hybrid'),
                                 mean_delta_s=float(np.mean([r['local']-r['hybrid'] for r in complete])),rows=rows)
     save(run/'cost'/'dev_tool_latency.json',results)
+    save(run/'cost'/'local_outcomes.json',failures)
 
 
 if __name__=='__main__':

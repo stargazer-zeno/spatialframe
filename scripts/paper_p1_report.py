@@ -54,7 +54,7 @@ def publish(run,out):
             w,h=(v['right_to_wrong'],v['wrong_to_right']) if reverse else (v['wrong_to_right'],v['right_to_wrong'])
             lines.append(f"| {split} | {b} − {a} | {sign*100*v['delta']['mean']:+.2f} | [{ci[0]:+.2f}, {ci[1]:+.2f}] | {' / '.join(map(str,w))} | {' / '.join(map(str,h))} |")
     lines+=['','## 工具替换与成本','',
-            '纯本地分支使用本地 DINO、RTMW 与 Qwen3.5-4B，开发集的商业 API 调用数为零。工具失败保留在分母中，回退原图。下表的时间覆盖选定工具阶段，含未调用题的零耗时。混合方案使用归档的实际服务和检测耗时，本地方案使用本次直接计时。','',
+            '纯本地分支使用本地 DINO、RTMW 与 Qwen3.5-4B，开发集的商业 API 调用数为零。工具失败保留在分母中，回退原图。local_outcomes.json 按种子和工具路径区分候选缺失、选择失败及框响应格式错误。下表的时间覆盖选定工具阶段，含未调用题的零耗时。混合方案使用归档的实际服务和检测耗时，本地方案使用本次直接计时。','',
             '| 种子 | 配对计时题数 | 本地平均秒 | 混合平均秒 | 本地减混合（秒） |','|---|---:|---:|---:|---:|']
     timing=read(run/'cost/dev_tool_latency.json')
     for seed in SEEDS:
@@ -77,7 +77,7 @@ def publish(run,out):
     sources={
         'source_freeze.json':'source_freeze.json','protocol.json':'protocol.json','seal.json':'seal.json',
         'ablation_source_freeze.json':'ablation_source_freeze.json','ablation_protocol.json':'ablation_protocol.json',
-        'cost/dev_tool_latency.json':'dev_tool_latency.json','api_format_protocol.json':'api_format_protocol.json',
+        'cost/dev_tool_latency.json':'dev_tool_latency.json','cost/local_outcomes.json':'local_outcomes.json','api_format_protocol.json':'api_format_protocol.json',
         'gpt-4.1/protocol.json':'gpt-4.1_protocol.json','supplemental_source_freeze.json':'supplemental_source_freeze.json',
         'public_routes/seal.json':'public_route_seal.json','pure_local/protocol.json':'pure_local_protocol.json',
         '4B_recount.json':'4B_recount.json','4B_dev_historical_replay.json':'4B_dev_historical_replay.json',
