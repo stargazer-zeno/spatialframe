@@ -1607,3 +1607,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `reports/paper_p1_baselines/` 保存 P1 全量评分后的统一逐题表、结果、封存与独立复算入口。
 - `scripts/paper_p1_latency.py` 在同一冻结回答器上逐题计时原图和两种标记前向，再与本地和混合工具阶段耗时汇总。
 - `scripts/paper_p1_external.py` 对网关提供的 GPT-4.1 执行两划分真实全循环直答，按题保存用量、后端版本和输出。
+- `scripts/paper_p1_recount.py` 独立解析封存输出和金标，逐题核对所有方法、种子及排列，并独立复算转移与 2,000 次来源配对区间。
