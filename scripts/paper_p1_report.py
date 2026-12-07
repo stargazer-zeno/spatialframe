@@ -3,7 +3,7 @@
 Usage: paper_p1_report.py RUN REPORT. Run after paper_p1_metrics and both cost
 audits. Writes a readable results table, resource counts and a per-file index.
 """
-import json
+from collections import Counter
 from pathlib import Path
 import shutil
 import sys
@@ -33,9 +33,11 @@ def publish(run,out):
             usage=resource[split][key]={}
             for name in ['original','all']:
                 vals=[v for p in (run/backend/split).glob('*.json') for v in read(p)['results'] if name=='all' or v['shift']==0]
-                usage[name]=dict(response_models=sorted({v['model'] for v in vals}),requests=len(vals),invalid=sum(v['slot']<0 for v in vals),
-                     safety_refusals=sum(bool(v.get('refusal')) or v['finish'] in ('SAFETY','safety','content_filter') or
-                        any(x in v['text'].lower() for x in ('cannot assist','cannot comply','cannot answer','unable to answer','i must decline')) for v in vals),
+                flags=[bool(v.get('refusal')) or v['finish'] in ('SAFETY','safety','content_filter') for v in vals]
+                abstain=[any(t in v['text'].lower() for t in ('cannot assist','cannot comply','cannot answer','unable to answer','i must decline')) for v in vals]
+                usage[name]=dict(response_models=dict(Counter(v['model'] for v in vals)),requests=len(vals),
+                     invalid=sum(v['slot']<0 for v in vals),provider_flagged_refusals=sum(flags),
+                     textual_abstentions=sum(abstain),refusals_or_abstentions=sum(a or b for a,b in zip(flags,abstain)),
                      prompt_tokens=sum(v['usage']['prompt_tokens'] for v in vals),
                      completion_tokens=sum(v['usage']['completion_tokens'] for v in vals),
                      total_tokens=sum(v['usage']['total_tokens'] for v in vals))
@@ -80,7 +82,7 @@ def publish(run,out):
         'cost/dev_tool_latency.json':'dev_tool_latency.json','cost/local_outcomes.json':'local_outcomes.json','api_format_protocol.json':'api_format_protocol.json',
         'gpt-4.1/protocol.json':'gpt-4.1_protocol.json','supplemental_source_freeze.json':'supplemental_source_freeze.json',
         'public_routes/seal.json':'public_route_seal.json','pure_local/protocol.json':'pure_local_protocol.json',
-        '4B_recount.json':'4B_recount.json','4B_dev_historical_replay.json':'4B_dev_historical_replay.json',
+        '4B_recount.json':'4B_recount.json','9B_recount.json':'9B_recount.json','gpt-4.1_recount.json':'gpt-4.1_recount.json','4B_dev_historical_replay.json':'4B_dev_historical_replay.json',
     }
     for source,name in sources.items():
         shutil.copyfile(run/source,out/name)
