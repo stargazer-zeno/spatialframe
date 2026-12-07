@@ -2,13 +2,15 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## AG-Agent 论文实验 P1 准确率已核验，配对读出延迟测量中
+## AG-Agent 论文实验 P0、P1 已完成
 
-主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，运行目录 `artifacts/runs/p1_direct_20261207T142232Z_pengxingchen-91/`。全部盲预测已封存，63,204 行逐题结果与来源配对区间通过独立复算，527 项单测通过。历史官方原序三种子均值：SFT 69.47%，标记且清零几何 68.14%，增强 Agent 85.03%，Gemini 直答 70.46%。556 道开发题混合与纯本地分别为 85.55%、63.85%。三个种子的工具阶段时间均覆盖全部开发题。P1a、P1b 预测和 P1c 精度已验收；剩余三个种子的真实读出计时、汇总与最终交接。[结果与复算命令](../reports/paper_p1_baselines/README.md)
+工作树 `ag-agent-paper-v1`，主机 `pengxingchen-91`，分支 `research/ag-agent-paper-20261207`。起点 `50753737`，P0 资产核验提交 `5ceff525`，P1 准确率核验提交 `422a0b96`。P1 的封存预测、成本回执和 GPU 计时记录保存在 `artifacts/runs/p1_direct_20261207T142232Z_pengxingchen-91/`。本轮完成 P1a、P1b、P1c，后续计划从 P2 的五折训练集净纠错验证开始。
+
+历史官方集 1,107 题上，三个种子的平均原序准确率为 SFT 单序 69.47%、标记视图且清零几何 68.14%、增强 Agent 85.03%、Gemini 直答 70.46%。增强 Agent 比清零几何高 16.89 个百分点，按来源配对的 95% 区间为 [+14.53, +19.36]。556 道开发题上，混合与纯本地分别为 85.55%、63.85%。每道题的工具采集与 GPU 读出分段实测时间相加，三个种子的平均值为混合 29.57 秒、纯本地 4.71 秒。三份延迟封存各覆盖 556 题。63,204 行逐题结果和来源配对区间已独立复算，527 项测试通过。[实验报告](../reports/paper_p1_baselines/README.md) · [逐题结果](../reports/paper_p1_baselines/questions.tsv) · [独立核验](../reports/paper_p1_baselines/independent_recount.json) · [延迟明细](../reports/paper_p1_baselines/dev_pipeline_latency.json)
 
 ## AG-Agent 论文实验 P0 已验收
 
-新工作树 ag-agent-paper-v1 基于 50753737，分支 research/ag-agent-paper-20261207，运行主机 pengxingchen-91。CPU 全测 522 项通过，71 项资产哈希通过。9B 第四分片已按固定版本续传，四分片与上游 SHA-256 一致。原始来源组交集 13/24/4，实际冻结清单三组比较的 ID、图像哈希、来源组交集均为空。API 最小调用与计费接口可达。运行地址与独立证据见 [P0 核验](../reports/paper_p0_readiness/P0_readiness.json)。已授权 P1a、P1b、P1c，下一步冻结评测协议并按全分母评分。
+新工作树 ag-agent-paper-v1 基于 50753737，分支 research/ag-agent-paper-20261207，运行主机 pengxingchen-91。CPU 全测 522 项通过，71 项资产哈希通过。9B 第四分片已按固定版本续传，四分片与上游 SHA-256 一致。原始来源组交集 13/24/4，实际冻结清单三组比较的 ID、图像哈希、来源组交集均为空。API 最小调用与计费接口可达。运行地址与独立证据见 [P0 核验](../reports/paper_p0_readiness/P0_readiness.json)。P1 全分母评分结果见上节。
 
 ## 2026-12-07 两步 GRPO 已完成
 

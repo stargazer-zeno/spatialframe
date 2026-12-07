@@ -1604,7 +1604,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_paper_p1.py` 验证循环分数对齐、无效几何回退和来源配对纠错统计。
 - `artifacts/runs/p1_direct_20261207T142232Z_pengxingchen-91/` 为 NAS 运行目录，保存冻结输入、独立评分依据与实际模型回执。
 - `scripts/paper_p1_report.py` 从封存分数和计时回执生成中文结果、成本资源与报告哈希清单。
-- `reports/paper_p1_baselines/` 保存 P1 全量评分后的统一逐题表、结果、封存与独立复算入口。
+- `reports/paper_p1_baselines/` 保存 P1 逐题表、评分与资源报告。`dev_pipeline_latency.json` 包含三种子的开发集逐题配对延迟，`independent_recount.json` 记录独立复算结果，`unittest.log` 保存全测输出，`manifest.json` 列出交付文件哈希。
 - `scripts/paper_p1_latency.py` 在同一冻结回答器上逐题计时原图和两种标记前向，再与本地和混合工具阶段耗时汇总。
 - `scripts/paper_p1_external.py` 对网关提供的 GPT-4.1 执行两划分真实全循环直答，按题保存用量、后端版本和输出。
 - `scripts/paper_p1_recount.py` 独立解析封存输出和金标，逐题核对所有方法、种子及排列，并独立复算转移与 2,000 次来源配对区间。
