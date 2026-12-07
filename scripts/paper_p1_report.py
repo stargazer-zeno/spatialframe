@@ -43,7 +43,7 @@ def publish(run,out):
             '| 划分 | 比较 | 原序差值（百分点） | 95% 来源配对区间 | 错→对（三种子） | 对→错（三种子） |',
             '|---|---|---:|---|---|---|']
     compare=[('SFT-Single','SFT-Cyclic'),('SFT-Cyclic','RO'),('RO','R-Marked'),('R-Marked','Init'),('Init','Always-Call'),
-             ('Gemini-3.8-flash','Init'),('Qwen3.5-9B','Init'),('GPT-4.1','Init'),('GPT-4.1 (exact option)','Init'),('Gemini-3.8-flash (exact option)','Init'),('Init','Pure-Local')]
+             ('Gemini-3.8-flash','Init'),('Qwen3.5-9B','Init'),('GPT-4.1','Init'),('GPT-4.1 (exact option)','Init'),('Gemini-3.8-flash (exact option)','Init'),('Init','Pure-Local'),('Pure-Local','Pure-Local (point format)')]
     for split,s in metrics.items():
         for a,b in compare:
             if b not in s['arms']:continue
@@ -54,7 +54,7 @@ def publish(run,out):
             w,h=(v['right_to_wrong'],v['wrong_to_right']) if reverse else (v['wrong_to_right'],v['right_to_wrong'])
             lines.append(f"| {split} | {b} − {a} | {sign*100*v['delta']['mean']:+.2f} | [{ci[0]:+.2f}, {ci[1]:+.2f}] | {' / '.join(map(str,w))} | {' / '.join(map(str,h))} |")
     lines+=['','## 工具替换与成本','',
-            '纯本地分支使用本地 DINO、RTMW 与 Qwen3.5-4B，开发集的商业 API 调用数为零。工具失败保留在分母中，回退原图。local_outcomes.json 按种子和工具路径区分候选缺失、选择失败及框响应格式错误。下表的时间覆盖选定工具阶段，含未调用题的零耗时。混合方案使用归档的实际服务和检测耗时，本地方案使用本次直接计时。','',
+            '纯本地分支使用本地 DINO、RTMW 与 Qwen3.5-4B，开发集的商业 API 调用数为零。工具失败保留在分母中，回退原图。point format 是查看未评分回执后预先固定的补充解析，额外接受标签与 point_2d 坐标明确的列表；复用冻结前向并保留主指标。local_outcomes.json 按种子和工具路径区分候选缺失、选择失败及框响应格式错误。下表的时间覆盖选定工具阶段，含未调用题的零耗时。混合方案使用归档的实际服务和检测耗时，本地方案使用本次直接计时。','',
             '| 种子 | 配对计时题数 | 本地平均秒 | 混合平均秒 | 本地减混合（秒） |','|---|---:|---:|---:|---:|']
     timing=read(run/'cost/dev_tool_latency.json')
     for seed in SEEDS:

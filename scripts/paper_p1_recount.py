@@ -83,10 +83,12 @@ def audit(run,report):
                 if b!='9B': common[k,a+' (exact option)']=endpoint_answers(byid[k],receipt,True)
         for seed_index,seed in enumerate(SEEDS):
             sealed={r['id']:r for r in load(run/'ablations'/str(seed)/(split+'.json'))}
+            alternate={v['id']:v for v in load(run/'local_point_format'/str(seed)/'dev.json')} if split=='dev' else {}
             for j,k in enumerate(keys):
                 y=ord(gold[k]['answer'])-65
                 for a in arms:
                     if (k,a) in common: answers=common[k,a]
+                    elif a=='Pure-Local (point format)': answers=alternate[k]['predictions']
                     elif a=='Pure-Local': answers=load(run/'pure_local'/str(seed)/'rows'/(k+'.json'))['predictions']
                     else: answers=sealed[k]['predictions'][a]
                     row=lookup[a,seed,k]

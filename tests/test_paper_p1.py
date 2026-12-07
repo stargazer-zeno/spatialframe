@@ -2,11 +2,13 @@
 from pathlib import Path
 import sys
 import unittest
+import json
 
 import numpy as np
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from paper_p1_ablate import aligned
+from paper_p1_point_format import matched
 from paper_p1_local_tools import packet,valid,padded
 from paper_p1_metrics import summarize,SEEDS,exact_option_slot
 
@@ -24,6 +26,17 @@ class PaperP1Tests(unittest.TestCase):
         self.assertEqual(exact_option_slot(rec,opts),0)
         self.assertEqual(exact_option_slot(dict(rec,text='A. Left'),opts),-1)
         self.assertEqual(exact_option_slot(dict(rec,text='maybe A. Right'),opts),-1)
+
+    def test_labeled_points_require_one_visible_hit_and_distinct_anatomy(self):
+        trace=dict(available=True,calls=[dict(output='{"target":[0,0,100,100]}'),{}])
+        def match(points):
+            trace['calls'][1]['output']=json.dumps(points)
+            return matched(trace)
+        target=dict(label='right_front',point_2d=[10,20])
+        self.assertEqual(match([target,dict(label='left_front',point_2d=[400,300])]),'right_front')
+        self.assertIsNone(match([target,dict(label='left_front',point_2d=[30,30])]))
+        self.assertIsNone(match([target,target]))
+        self.assertIsNone(match([dict(label='right_front',point_2d=[-1,4])]))
 
     def test_geometry_failures_and_crop(self):
         self.assertIsNone(packet('unknown'))

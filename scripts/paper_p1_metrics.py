@@ -33,6 +33,9 @@ def check_seals(run):
         assert set(read(path))=={'dev','test'}
         verify(path.parent,{k+'.json':v for k,v in read(path).items()})
         seals[str(path.relative_to(run))]=digest(path)
+        path=run/'local_point_format'/str(seed)/'seal.json'
+        assert digest(path.parent/'dev.json')==read(path)['dev']
+        seals[str(path.relative_to(run))]=digest(path)
         path=run/'pure_local'/str(seed)/'seal.json'
         assert len(read(path))==556;verify(path.parent/'rows',read(path))
         seals[str(path.relative_to(run))]=digest(path)
@@ -57,6 +60,7 @@ def join(run,split):
     rows=[]
     for seed in SEEDS:
         a=read(run/'ablations'/str(seed)/(split+'.json'))
+        sensitivity={r['id']:r for r in read(run/'local_point_format'/str(seed)/'dev.json')} if split=='dev' else {}
         for item,v in zip(items,a,strict=True):
             k=item['id'];assert v['id']==k;g=gold[k]; n=len(item['options']);y=ord(g['answer'])-65
             assert g['n']==n and y in range(n)
@@ -65,6 +69,7 @@ def join(run,split):
             if split=='dev':
                 local=read(run/'pure_local'/str(seed)/'rows'/(k+'.json'))
                 preds['Pure-Local']=local['predictions']
+                preds['Pure-Local (point format)']=sensitivity[k]['predictions']
             external={}
             for b,arm in EXTERNAL.items():
                 receipt=read(run/b/split/(k+'.json')); results=receipt['results']
@@ -83,7 +88,7 @@ def join(run,split):
                     arm=arm,correct_option=y,original_prediction=values[0],rotation_predictions=','.join(map(str,values)),
                     vanilla=int(values[0]==y),circular=int(all(v==y for v in values)),
                     invalid=sum(v<0 for v in values),original_invalid=int(values[0]<0),
-                    calls=int(arm=='Always-Call' or (arm in ('RO','R-Marked','Init','Pure-Local') and v['request'])),
+                    calls=int(arm=='Always-Call' or (arm in ('RO','R-Marked','Init','Pure-Local','Pure-Local (point format)') and v['request'])),
                     receipt_seconds=external.get(arm,{}).get('seconds'),local_observation_s=local['observation_seconds'] if arm=='Pure-Local' else None,
                     local_readout_s=local['readout_seconds'] if arm=='Pure-Local' else None,
                     api_prompt_tokens=sum(x.get('prompt_tokens',0) for x in usage),
