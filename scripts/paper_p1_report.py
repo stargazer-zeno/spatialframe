@@ -71,12 +71,20 @@ def publish(run,out):
             lines.append(f"| {seed} | {v['n']} | {v['local']['mean_s']:.2f} | {v['hybrid']['mean_s']:.2f} | {v['mean_delta_s']:+.2f} |")
     lines+=['','各题型、无效输出、原序及全循环的视觉/文本 token 与延迟分项见 metrics.json、resources.json 和 dev_tool_latency.json。所有外部基线均覆盖两个划分的全部循环排列。','',
             '在仓库根目录设置 PYTHONPATH=src，使用 spatialframe 环境运行下列命令可独立复算。','',
-            '```sh',f'RUN="{run}"','python scripts/paper_p1_metrics.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_report.py "$RUN" /tmp/paper-p1-recount','```','']
+            '```sh',f'RUN="{run}"','python scripts/paper_p1_metrics.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_report.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_recount.py "$RUN" /tmp/paper-p1-recount','```','']
     (out/'README.md').write_text('\n'.join(lines))
     save(out/'resources.json',resource)
-    for p in ['source_freeze.json','protocol.json','seal.json','ablation_source_freeze.json','ablation_protocol.json','cost/dev_tool_latency.json','api_format_protocol.json','gpt-4.1/protocol.json']:
-        shutil.copyfile(run/p,out/('gpt-4.1_protocol.json' if p=='gpt-4.1/protocol.json' else Path(p).name))
-    names=['README.md','questions.tsv','metrics.json','resources.json','dev_tool_latency.json','seal.json','ablation_protocol.json','protocol.json','source_freeze.json','ablation_source_freeze.json','gpt-4.1_protocol.json','api_format_protocol.json']
+    sources={
+        'source_freeze.json':'source_freeze.json','protocol.json':'protocol.json','seal.json':'seal.json',
+        'ablation_source_freeze.json':'ablation_source_freeze.json','ablation_protocol.json':'ablation_protocol.json',
+        'cost/dev_tool_latency.json':'dev_tool_latency.json','api_format_protocol.json':'api_format_protocol.json',
+        'gpt-4.1/protocol.json':'gpt-4.1_protocol.json','supplemental_source_freeze.json':'supplemental_source_freeze.json',
+        'public_routes/seal.json':'public_route_seal.json','pure_local/protocol.json':'pure_local_protocol.json',
+        '4B_recount.json':'4B_recount.json','4B_dev_historical_replay.json':'4B_dev_historical_replay.json',
+    }
+    for source,name in sources.items():
+        shutil.copyfile(run/source,out/name)
+    names=['README.md','questions.tsv','metrics.json','resources.json',*sources.values()]
     if profile.exists(): names.append('dev_pipeline_latency.json')
     save(out/'manifest.json',dict(run=str(run),files={p:digest(out/p) for p in names}))
 
