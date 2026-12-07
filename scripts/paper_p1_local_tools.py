@@ -22,6 +22,7 @@ from native_human_pose_policy import pose_features
 from native_joint_evidence import PAWS
 from paper_p1_direct import digest,MODELS,save
 from paper_p1_evidence import read
+from paper_p1_routes import limb_part
 
 BOX = ('Locate the visible subject and the specific body part described by this question. '
        'Only provide boxes, never answer the question. Return JSON {"owner":[x1,y1,x2,y2],'
@@ -32,7 +33,6 @@ PAW = ('Identify this animal’s visible paw centers using its own anatomical le
 SELECT = ('Select the numbered candidate whose yellow rectangle marks the body part described '
           'in the question. Use the original photo and the candidate sheet. Output only the '
           'candidate ID Cnnn, or NONE for ambiguous or invisible. ')
-HUMAN = re.compile(r"\b(man|woman|person|boy|girl|child|player|athlete|skater|skier|dancer|rider|runner|surfer|gymnast|swimmer|baby|lady|men|women|people|he|she|his|her)\b", re.I)
 
 
 def valid(point,n):
@@ -71,9 +71,9 @@ def collect(run):
     inputs=read(run/'dev.json')
     routes=set()
     for seed in (20261125,20261126,20261127):
-        path=run/'ablation_inputs'/str(seed)/'dev.json'
-        assert digest(path)==read(run/'ablation_inputs/seal.json')[str(path.relative_to(run))]
-        routes.update(x['id'] for x in read(path) if x['route'])
+        path=run/'public_routes'/str(seed)/'dev.json'
+        assert digest(path)==read(run/'public_routes/seal.json')[str(path.relative_to(run))]
+        routes.update(key for key,ask in read(path).items() if ask)
     identity=dict(worker=digest(Path(__file__)),model=digest(p/'.spatialframe-download.json'),inputs=digest(run/'dev.json'),route_union=sorted(routes))
     lock=folder/'protocol.json'
     if lock.exists(): assert read(lock)==identity
@@ -94,11 +94,10 @@ def collect(run):
         if d['asked']:
             assert digest(Path(row['image']))==row['image_sha256']
             with Image.open(row['image']) as src: im=src.convert('RGB')
-            part=re.search(r'\b(hand|foot|arm|leg|knee|wrist|shoulder|elbow|ankle)\b',q,re.I)
+            kind=limb_part(q,len(row['options']))
             marked=folder/'images'/(key+'.png');marked.parent.mkdir(parents=True,exist_ok=True)
             w,h=im.size
-            if HUMAN.search(q) and part:
-                kind=part[1].lower()
+            if kind is not None:
                 rec=locator.candidates(im,kind,'hip' if kind in ('leg','knee','foot','ankle') else 'shoulder')
                 if any(c['status']=='error' for c in rec['calls']): raise RuntimeError('Detector/pose backend failure '+key)
                 save(folder/'candidates'/(key+'.json'),rec)
