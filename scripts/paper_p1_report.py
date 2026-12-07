@@ -59,6 +59,15 @@ def publish(run,out):
     for seed in SEEDS:
         v=timing[str(seed)]
         lines.append(f"| {seed} | {v['paired_n']} / {v['full_n']} | {v['local_s']['mean']:.2f} | {v['hybrid_s']['mean']:.2f} | {v['mean_delta_s']:+.2f} |")
+    profile=run/'reader_latency'/'20261127'/'seal.json'
+    if profile.exists():
+        from paper_p1_latency import summarize
+        summarize(run,out)
+        elapsed=read(out/'dev_pipeline_latency.json')
+        lines+=['','相同 SFT、相同 GPU 上逐题实测原图和两种标记图的全部循环前向，分别加上各自工具阶段耗时。混合服务耗时来自归档回执，因此总量是分阶段实测之和。','',
+                '| 种子 | 同题数 | 本地秒/题 | 混合秒/题 | 差值（秒） |','|---|---:|---:|---:|---:|']
+        for seed,v in elapsed.items():
+            lines.append(f"| {seed} | {v['n']} | {v['local']['mean_s']:.2f} | {v['hybrid']['mean_s']:.2f} | {v['mean_delta_s']:+.2f} |")
     lines+=['','各题型、无效输出、原序及全循环的视觉/文本 token 与延迟分项见 metrics.json、resources.json 和 dev_tool_latency.json。所有外部基线均覆盖两个划分的全部循环排列。','',
             '在仓库根目录设置 PYTHONPATH=src，使用 spatialframe 环境运行下列命令可独立复算。','',
             '```sh',f'RUN="{run}"','python scripts/paper_p1_metrics.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_report.py "$RUN" /tmp/paper-p1-recount','```','']
@@ -67,6 +76,7 @@ def publish(run,out):
     for p in ['source_freeze.json','protocol.json','seal.json','ablation_source_freeze.json','ablation_protocol.json','cost/dev_tool_latency.json']:
         shutil.copyfile(run/p,out/Path(p).name)
     names=['README.md','questions.tsv','metrics.json','resources.json','dev_tool_latency.json','seal.json','ablation_protocol.json','protocol.json','source_freeze.json','ablation_source_freeze.json']
+    if profile.exists(): names.append('dev_pipeline_latency.json')
     save(out/'manifest.json',dict(run=str(run),files={p:digest(out/p) for p in names}))
 
 
