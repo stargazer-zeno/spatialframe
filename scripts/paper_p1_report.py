@@ -29,20 +29,21 @@ def publish(run,out):
             assert len(token)==s['n']
             resource[split][size]={order:{k:sum(v[k] for r in token for v in r['counts'] if order=='all' or v['shift']==0)
                                           for k in ('text','visual','total')} for order in ('original','all')}
-        usage=resource[split]['gemini']={}
-        for name in ['original','all']:
-            vals=[v for p in (run/'api'/split).glob('*.json') for v in read(p)['results'] if name=='all' or v['shift']==0]
-            usage[name]=dict(requests=len(vals),invalid=sum(v['slot']<0 for v in vals),
-                 safety_refusals=sum(v['finish'] in ('SAFETY','safety','content_filter') or
-                    any(x in v['text'].lower() for x in ('cannot assist','cannot comply','cannot answer','unable to answer','i must decline')) for v in vals),
-                 prompt_tokens=sum(v['usage']['prompt_tokens'] for v in vals),
-                 completion_tokens=sum(v['usage']['completion_tokens'] for v in vals),
-                 total_tokens=sum(v['usage']['total_tokens'] for v in vals))
+        for backend,key in [('api','gemini'),('gpt-4.1','gpt-4.1')]:
+            usage=resource[split][key]={}
+            for name in ['original','all']:
+                vals=[v for p in (run/backend/split).glob('*.json') for v in read(p)['results'] if name=='all' or v['shift']==0]
+                usage[name]=dict(response_models=sorted({v['model'] for v in vals}),requests=len(vals),invalid=sum(v['slot']<0 for v in vals),
+                     safety_refusals=sum(bool(v.get('refusal')) or v['finish'] in ('SAFETY','safety','content_filter') or
+                        any(x in v['text'].lower() for x in ('cannot assist','cannot comply','cannot answer','unable to answer','i must decline')) for v in vals),
+                     prompt_tokens=sum(v['usage']['prompt_tokens'] for v in vals),
+                     completion_tokens=sum(v['usage']['completion_tokens'] for v in vals),
+                     total_tokens=sum(v['usage']['total_tokens'] for v in vals))
     lines+=['','## 同题配对比较','',
             '| 划分 | 比较 | 原序差值（百分点） | 95% 来源配对区间 | 错→对（三种子） | 对→错（三种子） |',
             '|---|---|---:|---|---|---|']
     compare=[('SFT-Single','SFT-Cyclic'),('SFT-Cyclic','RO'),('RO','R-Marked'),('R-Marked','Init'),('Init','Always-Call'),
-             ('Gemini-3.8-flash','Init'),('Qwen3.5-9B','Init'),('Init','Pure-Local')]
+             ('Gemini-3.8-flash','Init'),('Qwen3.5-9B','Init'),('GPT-4.1','Init'),('Init','Pure-Local')]
     for split,s in metrics.items():
         for a,b in compare:
             if b not in s['arms']:continue

@@ -15,7 +15,7 @@ from paper_p1_direct import INPUT,digest,save
 from paper_p1_evidence import read
 
 CORE=('Base','SFT-Single','SFT-Cyclic','RO','R-Marked','Init','Always-Call')
-EXTERNAL={'api':'Gemini-3.8-flash','9B':'Qwen3.5-9B'}
+EXTERNAL={'api':'Gemini-3.8-flash','9B':'Qwen3.5-9B','gpt-4.1':'GPT-4.1'}
 GOLD=Path('data/annotations/native_official_v3')
 
 
@@ -72,7 +72,7 @@ def join(run,split):
                     local_readout_s=local['readout_seconds'] if arm=='Pure-Local' else None,
                     api_prompt_tokens=sum(x.get('prompt_tokens',0) for x in usage),
                     api_completion_tokens=sum(x.get('completion_tokens',0) for x in usage),
-                    api_refusals=sum(r.get('finish') in ('content_filter','safety','SAFETY') for r in external.get(arm,{}).get('results',[]))))
+                    api_refusals=sum(bool(r.get('refusal')) or r.get('finish') in ('content_filter','safety','SAFETY') for r in external.get(arm,{}).get('results',[]))))
     return rows
 
 
