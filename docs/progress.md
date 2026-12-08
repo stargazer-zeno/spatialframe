@@ -2,9 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## P4 9B 冒烟与训练准备
+## P4a 通过，P4b 三种子正式训练中
 
-主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 a688999d。运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91`。P0 对应的四个分片大小、清单 SHA 和固定 revision 已复核，4B 的训练入口代码、三种子 binding/freeze 已绑定。冒烟采用原 4B 已启用的非重入梯度检查点、每次一题累积八题、相同像素和 LoRA 配置。三种子正式训练取决于 8 题实测的 1.5 GiB 余量及逐题重载一致性。
+主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 a688999d，训练源码 592ce030，适配器核验入口 e98d4cf5。运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91`，运行协议和训练源指纹分别见 protocol.json、source_freeze.json。8 题训练步 12.27 秒、loss 0.6395，设备余量 4.36 GiB，重载后八份 logits 完全一致。冻结 4B 原代码本身已启用非重入梯度检查点。CUDA 摘要见 smoke_gate.json。正式训练 tmux spatial-p4-9b，初始 pane PID 1051091，第一种子进程 1051096，使用 GPU 1。逐种子日志、step、适配器与校验回执在同一运行目录。结束后从冻结适配器运行全循环三视图推理、训练门控和路由，再封存评分。若推理进程中断，保留旧目录并重新完整执行该种子和划分。
 
 ## P3a 二动作路由已完成
 

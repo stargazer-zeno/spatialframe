@@ -1637,3 +1637,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p4_sft.py` 使用冻结 4B 数据和训练目标执行 9B 冒烟、重载与三种子训练，写入独立适配器、逐步日志、显存和耗时。
 - `scripts/paper_p4_audit.py` 独立核对 9B 训练顺序、优化步骤和 LoRA 参数，并按冒烟峰值余量及重载结果生成门禁回执。
 - `tests/test_paper_p4.py` 用静态边界和模拟设备列表验证显存门禁与 GPU 排除条件。
+- `scripts/paper_p4_forward.py` 从 P0 冻结的公开输入和完整 9B 适配器读取原图、标记图与无标记裁剪，逐次运行历史单序前向，封存 logits、CUDA 耗时、视觉 token 与显存。
+- `scripts/paper_p4_chain.py` 从封存 9B 前向训练 gain gate 及 P3a，使用历史几何规则生成新门控、4B 门控迁移和所有路由对照的盲预测。
