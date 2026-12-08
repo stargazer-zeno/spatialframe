@@ -1631,3 +1631,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p3a_report.py` 根据指标及等预算比较生成中文报告和两张 300 dpi PNG 图。
 - `tests/test_paper_p3a.py` 用合成输入测试优势、CE、公开选项结构、成本单调性和独立邻域复算。
 - `reports/paper_p3a_routing/` 保存生成的协议、压缩策略库、OOF 曲线、逐题记录、指标、图表、单测和独立复算回执。
+
+### P4 Qwen3.5-9B 规模实验
+
+- `scripts/paper_p4_sft.py` 使用冻结 4B 数据和训练目标执行 9B 冒烟、重载与三种子训练，写入独立适配器、逐步日志、显存和耗时。
+- `scripts/paper_p4_audit.py` 独立核对 9B 训练顺序、优化步骤和 LoRA 参数，并按冒烟峰值余量及重载结果生成门禁回执。
+- `tests/test_paper_p4.py` 用静态边界和模拟设备列表验证显存门禁与 GPU 排除条件。

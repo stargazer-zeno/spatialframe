@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## P4 9B 冒烟与训练准备
+
+主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 a688999d。运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91`。P0 对应的四个分片大小、清单 SHA 和固定 revision 已复核，4B 的训练入口代码、三种子 binding/freeze 已绑定。冒烟采用原 4B 已启用的非重入梯度检查点、每次一题累积八题、相同像素和 LoRA 配置。三种子正式训练取决于 8 题实测的 1.5 GiB 余量及逐题重载一致性。
+
 ## P3a 二动作路由已完成
 
 主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 c9b8f89e，CPU 运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p3a_route_20261208T065208Z_pengxingchen-91`。三份 SFT、回答器及几何头冻结。训练来源五折预选 λ=0.090（Balanced-Pareto）与 0.010（High-Accuracy），再封存 dev/test 动作并评分。历史 test 上两点调用率/准确率依次为 60.67%/83.26%、73.56%/84.79%，Init 为 80.37%/85.03%。两个点均优于等预算随机参考，未建立对熵阈值的严格支配。P2 No-Go 后跳过 P3b，本轮交付后等待下一阶段指示。[报告与复算命令](../reports/paper_p3a_routing/README.md) · [独立核验](../reports/paper_p3a_routing/independent_recount.json)
