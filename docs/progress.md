@@ -2,9 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## P2 训练集双流证据前向运行中
+## P2 五折训练门禁已交付
 
-主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起始提交 9e1606d0。P1 修复提交 13d3b345。P2 运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p2_dual_20261208T023754Z_pengxingchen-91`，三种子各 2247 题、2246 个来源组。公开几何与三份冻结 Init 复算已封存，前向按种子依次运行。门禁使用实际训练来源五折折外净纠错，评分待全部种子完成。[冻结门禁协议](../reports/paper_p2_dual_stream/protocol.json)
+主机 pengxingchen-91，分支 research/ag-agent-paper-20261207。起点 9e1606d0，P1 修复 13d3b345，P2 方法与评分冻结提交 13c62170。在 2,247 道冻结训练题、2,246 个来源组上，三份 SFT 各完成所有循环前向，6,741 条种子逐题记录已独立核验。五折折外相对 Init 的平均净纠错为 -3.67 题，called_fallback 或 animal4 并集为 -3.33 题，判定 **No-Go**。独立复算和 530 项单测通过。本轮交付后等待下一步确认。[P2 实验报告](../reports/paper_p2_dual_stream/README.md) · [门禁数值](../reports/paper_p2_dual_stream/metrics.json) · [运行位置与权重指纹](../reports/paper_p2_dual_stream/audit.json)
 
 ## P1 开发集安全回退复算
 
