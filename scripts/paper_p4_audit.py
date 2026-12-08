@@ -47,16 +47,24 @@ def audit(run,name):
     targets=cfg['target_modules']
     assert (cfg['r'],cfg['lora_alpha'],cfg['lora_dropout'],cfg['base_model_name_or_path'])==(8,16,0,str(MODEL))
     weights=load_file(str(adapter/'adapter_model.safetensors'),device='cpu')
-    assert len(weights)==2*len(targets)==2*len(set(targets))
-    for target in targets:
-        assert 'language_model' in target and target.split('.')[-1] in ('q_proj','k_proj','v_proj','o_proj','in_proj_qkv')
-        prefix='base_model.model.'+target
+    expected={'q_proj','k_proj','v_proj','o_proj','in_proj_qkv'}
+    layers=read(MODEL/'config.json')['text_config']['layer_types']
+    prefixes={k.removesuffix('.lora_B.weight') for k in weights if k.endswith('.lora_B.weight')}
+    assert len(weights)==2*len(prefixes)
+    canonical=set()
+    for i,kind in enumerate(layers):
+        path=f'base_model.model.model.language_model.layers.{i}.'
+        projections=['linear_attn.in_proj_qkv'] if kind=='linear_attention' else ['self_attn.'+x for x in sorted(expected-{'in_proj_qkv'})]
+        canonical.update(path+op for op in projections)
+    assert prefixes==canonical
+    assert set(targets) in (expected,{p.removeprefix('base_model.model.') for p in prefixes})
+    for prefix in prefixes:
         a,b=[weights[prefix+'.lora_'+n+'.weight'] for n in ('A','B')]
         assert a.shape[0]==b.shape[1]==8 and all(torch.isfinite(v).all() for v in (a,b))
     assert any(torch.count_nonzero(v) for k,v in weights.items() if '.lora_B.' in k)
     resource=read(out/'resource.json')
     result=dict(seed=current['seed'],samples=current['samples'],steps=steps,order=current['order_sha256'],
-                adapter_sha256=sha,config_sha256=sha256(adapter/'adapter_config.json'),pairs=len(targets),
+                adapter_sha256=sha,config_sha256=sha256(adapter/'adapter_config.json'),pairs=len(prefixes),
                 steps_sha256=sha256(out/'steps.jsonl'),**resource)
     if name=='smoke':
         reload=read(out/'reload.json')
