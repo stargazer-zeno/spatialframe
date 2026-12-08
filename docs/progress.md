@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## P1 开发集安全回退复算
+
+复用封存的本地前向，三种子各 556 题，原序分别答对 357、367、367 题。外部格式口径与工具失败来源见 [P1 报告](../reports/paper_p1_baselines/README.md)。
+
 ## AG-Agent 论文实验 P0、P1 已完成
 
 工作树 `ag-agent-paper-v1`，主机 `pengxingchen-91`，分支 `research/ag-agent-paper-20261207`。起点 `50753737`，P0 资产核验提交 `5ceff525`，P1 准确率核验提交 `422a0b96`。P1 的封存预测、成本回执和 GPU 计时记录保存在 `artifacts/runs/p1_direct_20261207T142232Z_pengxingchen-91/`。本轮完成 P1a、P1b、P1c，后续计划从 P2 的五折训练集净纠错验证开始。

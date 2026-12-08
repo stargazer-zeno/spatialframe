@@ -13,6 +13,29 @@ from paper_p1_evidence import read
 from paper_p1_metrics import SEEDS
 
 
+def clarification(safe):
+    reasons = safe['reasons']
+    rows = [r for v in safe['seeds'].values() for r in v['rows']]
+    visual = sum(r['visual']==r['gold'] for r in rows)
+    hard = sum(r['archived'][0]==r['gold'] for r in rows)
+    total = sum(v['vanilla'] for v in safe['seeds'].values())
+    n = sum(v['n'] for v in safe['seeds'].values())
+    return [
+        '## 直答基线与纯本地读出的解释',
+        '',
+        'Qwen3.5-9B 为 Zero-Shot Direct，未做本任务 SFT。在全部物理排列中，dev 有 822/1392 次、test 有 1568/2770 次选择槽位 B，表明未微调模型存在槽位偏置。',
+        '',
+        '**GPT-4.1 (exact option)** 接受字母与当次展示文本完全匹配的回答，是比较模型答题能力的口径，原序 dev 44.78%、test 41.92%。严格单字母的 test 4.70% 保留为格式遵循对照。test 全排列中有 459 条完整的 A. Left，两划分均为零拒答。',
+        '',
+        'Gemini-3.8-flash 在 max_tokens=256 下，全部循环严格无效输出为 test 133/2770、dev 49/1392，其中分别有 128 和 47 条 finish=length，符合思考消耗输出预算导致截断，其余 5 和 2 条为 stop。exact option 口径下增强 Agent 仍领先。',
+        '',
+        f"Pure-Local 原序 dev 为 63.85%，SFT-Cyclic 为 65.41%。跨种子请求并集有 406/556 题无可用本地观察。其中 107 题三个种子均跳过，163 题候选选择无效，117 题框回复格式错误，12 题选中候选但姿态无效，5 题缺少有效主体框，2 题无候选。零样本 4B 选择候选之后，即使视觉读出不一致，原规则也允许 side/match 直接覆盖答案。在三种子共 1668 次原序判定中，单用视觉融合答对 {visual} 次，应用硬覆盖后答对 {hard} 次。",
+        '',
+        f"安全回退敏感性复算要求局部硬证据与每个循环排列的唯一视觉胜者一致，存在冲突则用原图融合读出。复用封存的开发集分数，三种子共答对 {total}/{n}（{total/n:.2%}）。逐题记录见 safe_local_dev.json。",
+        ''
+    ]
+
+
 def publish(run,out):
     metrics=read(out/'metrics.json')
     resource={}
@@ -97,6 +120,10 @@ def publish(run,out):
     lines+=['','API token 汇总只计最终有效回执披露的用量；无用量回执的 HTTP 重试费用未知。GPT-4.1 有一次排列在保持解码后 RGB 像素、分辨率、题目、模型和选项顺序一致的情况下重编码 PNG 后获得真实响应。各题型、无效输出、原序及全循环的视觉/文本 token 与延迟分项见 metrics.json、resources.json 和 dev_tool_latency.json。所有外部基线均覆盖两个划分的全部循环排列。','',
             '在仓库根目录设置 PYTHONPATH=src，使用 spatialframe 环境运行下列命令可独立复算。','',
             '```sh',f'RUN="{run}"','python scripts/paper_p1_metrics.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_report.py "$RUN" /tmp/paper-p1-recount','python scripts/paper_p1_recount.py "$RUN" /tmp/paper-p1-recount','```','']
+    safe = out/'safe_local_dev.json'
+    if safe.exists():
+        lines[4:4] = clarification(read(safe))
+    lines = [line.replace('| Qwen3.5-9B |','| Qwen3.5-9B (Zero-Shot Direct) |') for line in lines]
     (out/'README.md').write_text('\n'.join(lines))
     save(out/'resources.json',resource)
     sources={
@@ -110,6 +137,7 @@ def publish(run,out):
     for source,name in sources.items():
         shutil.copyfile(run/source,out/name)
     names=['README.md','questions.tsv','metrics.json','resources.json',*sources.values()]
+    if safe.exists(): names.append(safe.name)
     if profile.exists(): names.append('dev_pipeline_latency.json')
     tests=run/'final_unittest.log'
     if tests.exists() and tests.read_text().rstrip().endswith('OK'):
