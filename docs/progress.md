@@ -2,9 +2,11 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## P4a 通过，P4b 三种子正式训练中
+## P4 9B 规模复现已交付
 
-主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 a688999d，训练源码 592ce030，适配器核验入口 e98d4cf5。运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91`，运行协议和训练源指纹分别见 protocol.json、source_freeze.json。8 题训练步 12.27 秒、loss 0.6395，设备余量 4.36 GiB，重载后八份 logits 完全一致。冻结 4B 原代码本身已启用非重入梯度检查点。CUDA 摘要见 smoke_gate.json。正式训练 tmux spatial-p4-9b，初始 pane PID 1051091，第一种子进程 1051096，使用 GPU 1。逐种子日志、step、适配器与校验回执在同一运行目录。结束后从冻结适配器运行全循环三视图推理、训练门控和路由，再封存评分。若推理进程中断，保留旧目录并重新完整执行该种子和划分。
+主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 a688999d，正式 SFT 源码 e98d4cf5。NAS 运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91`，smoke_gate.json、各种子适配器、逐步日志、三视图物理前向及盲预测均已封存。正式训练每种子 281 步，合计 3.054 GPU 小时。9B 显式几何相对清零几何的原序增益为 dev +20.44 pp、test +15.21 pp。两划分的全分支、来源配对区间和独立复算已完成，单测 538 项通过、0 失败、0 跳过。单卡 tmux 和本任务 GPU 进程均已退出。已完成本轮全部授权工作，等待确认。[P4 报告](../reports/paper_p4_scale_9b/README.md) · [协议与指纹](../reports/paper_p4_scale_9b/audit.json) · [独立复算](../reports/paper_p4_scale_9b/independent_recount.json)
+
+P4 正式训练 tmux 为 spatial-p4-9b，pane PID 1051091，三种子训练 PID 依次为 1051096、1055663、1061054。训练、前向、独立复算和测试均已结束。评分导出源码 dde43348；交接提交可通过 git log -1 -- reports/paper_p4_scale_9b/manifest.json 定位。
 
 ## P3a 二动作路由已完成
 
