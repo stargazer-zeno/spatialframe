@@ -1619,3 +1619,15 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_paper_p2.py` 使用合成数据核验本地安全回退、裁剪以及留出标签隔离。
 - `reports/paper_p2_dual_stream/` 为生成的训练门禁报告。结构化数值、逐题数据、几何特征和独立复算回执由 P2 脚本生成。
 - `scripts/paper_p2_report.py` 读取 P2 结构化结果、逐题成本与独立复核回执，生成中文门禁报告。
+
+### P3a 冻结回答器二动作路由
+
+- `scripts/paper_p3a_policy.py` 使用冻结 train 原图/工具配对收益做五折来源留出选择，输出策略库、OOF 曲线、协议及哈希。
+- `scripts/paper_p3a_eval.py` 读取冻结协议与公开原图信息，封存 dev/test 的策略掩码与两种动作的循环答案。
+- `scripts/paper_p3a_resources.py` 为评分器拼接 P1 逐题时间和历史 API 回执，用开发集分层均值外推缺失资源。
+- `scripts/paper_p3a_score.py` 从盲封存输出逐题评分、配对置信区间、转移计数及两种资源轴的非支配点。
+- `scripts/paper_p3a_matches.py` 从冻结评测网格复算精确等预算的阈值混合与重复随机参考、等精度调用率。
+- `scripts/paper_p3a_recount.py` 从原图分数、冻结邻域和动作端点独立重算两划分的动作、指标、成本与配对区间。
+- `scripts/paper_p3a_report.py` 根据指标及等预算比较生成中文报告和两张 300 dpi PNG 图。
+- `tests/test_paper_p3a.py` 用合成输入测试优势、CE、公开选项结构、成本单调性和独立邻域复算。
+- `reports/paper_p3a_routing/` 保存生成的协议、压缩策略库、OOF 曲线、逐题记录、指标、图表、单测和独立复算回执。

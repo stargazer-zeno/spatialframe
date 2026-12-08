@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## P3a 二动作路由已完成
+
+主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 c9b8f89e，CPU 运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p3a_route_20261208T065208Z_pengxingchen-91`。三份 SFT、回答器及几何头冻结。训练来源五折预选 λ=0.090（Balanced-Pareto）与 0.010（High-Accuracy），再封存 dev/test 动作并评分。历史 test 上两点调用率/准确率依次为 60.67%/83.26%、73.56%/84.79%，Init 为 80.37%/85.03%。两个点均优于等预算随机参考，未建立对熵阈值的严格支配。P2 No-Go 后跳过 P3b，本轮交付后等待下一阶段指示。[报告与复算命令](../reports/paper_p3a_routing/README.md) · [独立核验](../reports/paper_p3a_routing/independent_recount.json)
+
 ## P2 五折训练门禁已交付
 
 主机 pengxingchen-91，分支 research/ag-agent-paper-20261207。起点 9e1606d0，P1 修复 13d3b345，P2 方法与评分冻结提交 13c62170。在 2,247 道冻结训练题、2,246 个来源组上，三份 SFT 各完成所有循环前向，6,741 条种子逐题记录已独立核验。五折折外相对 Init 的平均净纠错为 -3.67 题，called_fallback 或 animal4 并集为 -3.33 题，判定 **No-Go**。独立复算和 530 项单测通过。本轮交付后等待下一步确认。[P2 实验报告](../reports/paper_p2_dual_stream/README.md) · [门禁数值](../reports/paper_p2_dual_stream/metrics.json) · [运行位置与权重指纹](../reports/paper_p2_dual_stream/audit.json)
