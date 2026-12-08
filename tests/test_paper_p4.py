@@ -23,3 +23,21 @@ class ScaleGateTest(unittest.TestCase):
         with patch.dict(os.environ),patch('paper_p4_sft.free_gpus',return_value=(inventory,'snapshot')),patch('paper_p4_sft.subprocess.check_output',return_value='b\n'):
             self.assertEqual(idle(),('c','snapshot'))
             self.assertEqual(os.environ['CUDA_VISIBLE_DEVICES'],'c')
+
+    def test_outer_rotation_independent_readout(self):
+        import numpy as np
+        from paper_p4_recount import aligned_view
+        from paper_p1_ablate import aligned
+        values=[[2,-1,0,1],[1,3,-2,5],[5,1,0,2],[-2,1,4,1]]
+        for shift in range(4):
+            a,b=aligned_view(values,shift),aligned(values,shift)
+            np.testing.assert_allclose(a.probs,b.probs)
+            self.assertEqual(a.winners,b.winners)
+
+    def test_source_paired_identical_arms(self):
+        import numpy as np
+        from paper_p4_metrics import clustered,paired
+        weights=clustered(['a','a','b','c'])
+        result=paired(np.zeros((3,4)),weights)
+        self.assertEqual(result['ci95'],[0.,0.])
+        np.testing.assert_allclose(weights.sum(axis=1),1.)

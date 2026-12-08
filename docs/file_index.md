@@ -1639,3 +1639,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_paper_p4.py` 用静态边界和模拟设备列表验证显存门禁与 GPU 排除条件。
 - `scripts/paper_p4_forward.py` 从 P0 冻结的公开输入和完整 9B 适配器读取原图、标记图与无标记裁剪，逐次运行历史单序前向，封存 logits、CUDA 耗时、视觉 token 与显存。
 - `scripts/paper_p4_chain.py` 从封存 9B 前向训练 gain gate 及 P3a，使用历史几何规则生成新门控、4B 门控迁移和所有路由对照的盲预测。
+- `scripts/paper_p4_metrics.py` 在封存两划分后评分，生成逐题预测、分支及题型统计、跨规模配对差值、协议和指纹。
+- `scripts/paper_p4_recount.py` 独立对齐物理 logits、重放两种门控及路由，复核全分母正确数、调用、转换与来源区间。
+- `scripts/paper_p4_report.py` 从封存指标和 4B 历史计时生成中文结果、资源表、跨规模与 Pareto 图。
+- `reports/paper_p4_scale_9b/` 为 P4 生成交付目录；全量物理前向与权重保存在 audit.json 指向的版本化 NAS 运行目录。
