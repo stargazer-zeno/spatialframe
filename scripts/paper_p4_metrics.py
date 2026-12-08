@@ -144,6 +144,7 @@ def main(run,out):
     save(out/'metrics.json',result)
     save(out/'protocol.json',dict(**read(run/'protocol.json'),routing=read(run/'heads/routing.json'),smoke=read(run/'smoke_gate.json')))
     save(out/'audit.json',dict(run=str(run),training=read(run/'source_freeze.json'),blind=blind,
+          public_assets=read(run/'public_assets.json'),post_training_workers={str(p):digest(p) for p in sorted(Path('scripts').glob('paper_p4_*.py'))},
           heads=read(run/'train_policies_seal.json'),adapters={s:read(run/f'{s}_audit.json') for s in SEEDS},
           forward={s:{k:read(run/'scores'/str(s)/k/'seal.json') for k in ('train','dev','test')} for s in SEEDS},
           outputs={f:digest(out/f) for f in ('metrics.json','questions.jsonl.gz','protocol.json')}))
