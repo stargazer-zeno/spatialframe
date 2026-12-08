@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## P2 训练集双流证据前向运行中
+
+主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起始提交 9e1606d0。P1 修复提交 13d3b345。P2 运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p2_dual_20261208T023754Z_pengxingchen-91`，三种子各 2247 题、2246 个来源组。公开几何与三份冻结 Init 复算已封存，前向按种子依次运行。门禁使用实际训练来源五折折外净纠错，评分待全部种子完成。[冻结门禁协议](../reports/paper_p2_dual_stream/protocol.json)
+
 ## P1 开发集安全回退复算
 
 复用封存的本地前向，三种子各 556 题，原序分别答对 357、367、367 题。外部格式口径与工具失败来源见 [P1 报告](../reports/paper_p1_baselines/README.md)。

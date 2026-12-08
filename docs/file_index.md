@@ -1612,3 +1612,10 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p1_point_format.py` 在同一组盲回执上复算明确标签的 point_2d 足端列表格式，保持冻结裁剪、数值约束和调用策略。
 - `scripts/paper_p1_gateway_recovery.py` 对额外闭源模型缺失的真实请求按排列恢复；保存已返回的逐序回执、HTTP 错误和最终封存哈希。
 - `scripts/paper_p1_safe_replay.py` 从封存 dev 前向分数复算带一致性门控的本地读出，输出独立的 safe_local_dev.json。
+- `scripts/paper_p2_evidence.py` 从冻结训练输入及机器工具回执构造结构化几何、扩框及三种子 Init 基线，输出新运行的公开输入与哈希。
+- `scripts/paper_p2_forward.py` 接收 P2 运行目录与种子，批量执行原图及双流循环读出，保存每题物理 logits、token、CUDA 延迟和显存。
+- `scripts/paper_p2_gate.py` 在前向封存后读取 train 答案，训练五折来源留出门控，生成逐题、开销、区间和审计表。
+- `scripts/paper_p2_recount.py` 从训练集封存 logits 独立重算循环融合、折外系数、错对转换、门禁和配对区间。
+- `tests/test_paper_p2.py` 使用合成数据核验本地安全回退、裁剪以及留出标签隔离。
+- `reports/paper_p2_dual_stream/` 为生成的训练门禁报告。结构化数值、逐题数据、几何特征和独立复算回执由 P2 脚本生成。
+- `scripts/paper_p2_report.py` 读取 P2 结构化结果、逐题成本与独立复核回执，生成中文门禁报告。
