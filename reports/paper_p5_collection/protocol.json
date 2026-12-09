@@ -1,0 +1,691 @@
+{
+  "methods": {
+    "stage": "P5",
+    "utc": "2026-12-09T01:04:52.143987+00:00",
+    "status": "protocol only, final inputs pending human release",
+    "target": {
+      "human2": 220,
+      "animal4": 120,
+      "animal2": 60
+    },
+    "planning": {
+      "4B": {
+        "historical_dev_groups": 553,
+        "historical_effect_pp": 20.503597122302157,
+        "approximate_95_halfwidth_pp": {
+          "300": 4.7258839909261985,
+          "400": 4.092735591480276,
+          "500": 3.6606539985930824
+        },
+        "independent_groups_for_observed_effect_80pct_power": 33
+      },
+      "9B": {
+        "historical_dev_groups": 553,
+        "historical_effect_pp": 20.44364508393285,
+        "approximate_95_halfwidth_pp": {
+          "300": 4.613920246769624,
+          "400": 3.9957721447378605,
+          "500": 3.5739272552935937
+        },
+        "independent_groups_for_observed_effect_80pct_power": 32
+      }
+    },
+    "historical_precision_assumption": "same paired dispersion as dev, independent groups; subgroup mix and attrition may change precision",
+    "arms": [
+      "Zero-Shot Direct",
+      "SFT-Single",
+      "SFT-Cyclic",
+      "RO",
+      "R-Marked",
+      "Init",
+      "Always-Call",
+      "RL at both frozen points",
+      "same-lambda CE",
+      "budget-matched CE",
+      "matched entropy and margin",
+      "Strong API Direct"
+    ],
+    "backbones": [
+      "Qwen3.5-4B",
+      "Qwen3.5-9B"
+    ],
+    "sft_seeds": [
+      20261125,
+      20261126,
+      20261127
+    ],
+    "routes": {
+      "4B": {
+        "picks": {
+          "Balanced-Pareto": "RL:0.090",
+          "High-Accuracy": "RL:0.010"
+        },
+        "same_lambda_ce": {
+          "Balanced-Pareto": "CE:0.090",
+          "High-Accuracy": "CE:0.010"
+        },
+        "point_config_sha256": "517dee09eb14f625a52709b2d01f122ffb5542ff55b8318150098ad410235cef",
+        "rate_matched": {
+          "Balanced-Pareto": {
+            "Entropy": "Entropy:0.55",
+            "Margin": "Margin:0.55",
+            "CE-budget": "CE-budget:0.55"
+          },
+          "High-Accuracy": {
+            "Entropy": "Entropy:0.65",
+            "Margin": "Margin:0.65",
+            "CE-budget": "CE-budget:0.65"
+          }
+        }
+      },
+      "9B": {
+        "picks": {
+          "Balanced-Pareto": "RL:0.085",
+          "High-Accuracy": "RL:0.000"
+        },
+        "same_lambda_ce": {
+          "Balanced-Pareto": "CE:0.085",
+          "High-Accuracy": "CE:0.000"
+        },
+        "point_config_sha256": "08c3e732274e5b275335d8584801ea693a570df296fce8b14347a3f33d490d14",
+        "rate_matched": {
+          "Balanced-Pareto": {
+            "CE-budget": "CE-budget:0.50",
+            "Entropy": "Entropy:0.50",
+            "Margin": "Margin:0.50"
+          },
+          "High-Accuracy": {
+            "CE-budget": "CE-budget:0.75",
+            "Entropy": "Entropy:0.75",
+            "Margin": "Margin:0.75"
+          }
+        }
+      }
+    },
+    "geometry": "existing explicit DINO/RTMW and grounded foot selector; collect real observations for new photos once and share across comparable arms",
+    "tool_assets": [
+      {
+        "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/config.json",
+        "sha256": "eec82c5ab66e16df12a9a212e68ac011779927c2536cf9078658e35d85f0c67a",
+        "match": true
+      },
+      {
+        "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/preprocessor_config.json",
+        "sha256": "8454179ba95e2ad22947835aad7b45862a601fc0055ab88bf1ee70892d3aea60",
+        "match": true
+      },
+      {
+        "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/special_tokens_map.json",
+        "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+        "match": true
+      },
+      {
+        "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/tokenizer.json",
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+        "match": true
+      },
+      {
+        "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/tokenizer_config.json",
+        "sha256": "d40ab645b68211910b9170d22433d43186a6ec8ee6fd10ba170524b25bf4fb56",
+        "match": true
+      },
+      {
+        "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/vocab.txt",
+        "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+        "match": true
+      },
+      {
+        "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/added_tokens.json",
+        "sha256": "909e96cb32d92ce728a01bc99850cbba26196d74115c17ebeb019275412588f2",
+        "match": true
+      },
+      {
+        "path": "/root/nas/model/grounding-dino-tiny-a2bb814d/model.safetensors",
+        "sha256": "1a2412ef99bd74bcd3c2a246fa1e48581f8889a1300c9051974741314fc042f3",
+        "match": true
+      },
+      {
+        "path": "/root/.cache/rtmlib/hub/checkpoints/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx",
+        "sha256": "9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58",
+        "match": true
+      }
+    ],
+    "no_p3b": true,
+    "no_zoom": true,
+    "strong_api": {
+      "model": "gemini-3.8-flash",
+      "temperature": 0,
+      "max_tokens": 256,
+      "prompt": "Answer with the option letter only.",
+      "primary": "strict single option letter per sealed P1 Gemini comparison",
+      "secondary": "exact full option text; keep invalids and refusals",
+      "real_request_id_and_returned_version": true
+    },
+    "machine_author": "gpt-4.1, separated from preregistered strong direct baseline",
+    "assets": {
+      "reports/paper_p0_readiness/P0_readiness.json": "12afac22d62f9f63e9759a31f98b289d08010cc5b13c2ae1c120a42d688f1d8d",
+      "reports/native_fallback_language_v1/assets.sha256": "39e2d0cfc1cecc2368ea2e1782022582b0407468da8adc0822ad02c4c778dfde",
+      "reports/paper_p3a_routing/protocol.json": "517dee09eb14f625a52709b2d01f122ffb5542ff55b8318150098ad410235cef",
+      "reports/paper_p3a_routing/policy_bank.json.gz": "e07ffb89bd93907e0a5cdef28047ab5d399e012c5c51535076940b7d88050574",
+      "reports/paper_p4_scale_9b/protocol.json": "08c3e732274e5b275335d8584801ea693a570df296fce8b14347a3f33d490d14",
+      "reports/paper_p4_scale_9b/audit.json": "42f8dca4a911d471079e59e23121740f2618d7776ae053c040a76e220982ecff",
+      "reports/paper_p4_scale_9b/manifest.json": "6c61c4e3bf6de3fc08782ac13c25b8b1dcda33c090c3d528610223dc4e700711",
+      "/root/nas/model/rtmw_pose_manifest.json": "3953a52c59235b7370028a8cba09e27a2debb7905d21f1fdd1e63730ae1cff42",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/train_policies_seal.json": "646304af5e71cc07568b89f9c19bcebd3b4f4953f18dd21927c3fac38d8899aa",
+      "/root/nas/spatialframe_tasks/native-sft-seeds-v1/artifacts/runs/native_sft_seeds_20261124T170415Z_pengxingchen-91/binding.json": "b9c02b55da18b5184c2dded3e1c47ed60166f15e934f029a3c2a05adffce52fa",
+      "/root/nas/spatialframe_tasks/native-sft-seeds-v1/artifacts/runs/native_sft_seeds_20261124T170415Z_pengxingchen-91/freeze.json": "5423eba233fb17b229385840652ec3d3c0aaa2e895f3cc5d0db85b4e7c512eae",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p5_collection_20261209T005550Z_pengxingchen-91/source_protocol.json": "be1c2370cda59c7ec250666debe7d4b4e174a9ab0403631ada95a45cec79e417",
+      "/root/nas/model/Qwen3.5-4B/.spatialframe-download.json": "03d39e462d6120c712c08d9e3a64f2b4826f5ad779699fe85bd850cf1ea035c8",
+      "/root/nas/model/Qwen3.5-9B/.spatialframe-download.json": "c62a22a2ec668b0ce2393b9a5968dd18a98f59045869388fa87cd7dce8365480",
+      "/root/nas/spatialframe_tasks/native-sft-seeds-v1/artifacts/runs/native_sft_seeds_20261124T170415Z_pengxingchen-91/20261125/adapter/adapter_model.safetensors": "867758138fe6723acd1d7eddd930f3ab2bcb306fa51ad7bd929490e2c039cafc",
+      "/root/nas/spatialframe_tasks/native-sft-seeds-v1/artifacts/runs/native_sft_seeds_20261124T170415Z_pengxingchen-91/20261125/adapter/adapter_config.json": "6faf8b812f9a570e3bb58d77b99a7ef05c925ba102ae919f9c62858881ab86a4",
+      "/root/nas/spatialframe_tasks/native-chain-replication-v1/artifacts/runs/native_chain_replication_20261124T171331Z_pengxingchen-91/20261125/policy.json": "2f9a5da922689e77adefdc51681b8b836dea3a44864fdb14b3dd0b8b6dbf144d",
+      "/root/nas/spatialframe_tasks/native-sft-seeds-v1/artifacts/runs/native_sft_seeds_20261124T170415Z_pengxingchen-91/20261126/adapter/adapter_model.safetensors": "443f9d2bb080a5ea92a6ad92faacc8d71c49eaa4fb975de5de44ee0838a98c82",
+      "/root/nas/spatialframe_tasks/native-sft-seeds-v1/artifacts/runs/native_sft_seeds_20261124T170415Z_pengxingchen-91/20261126/adapter/adapter_config.json": "b23f5119764764dd3bdbedd3cbc4bde90cf69d62520b39ec29c6325a354c297b",
+      "/root/nas/spatialframe_tasks/native-chain-replication-v1/artifacts/runs/native_chain_replication_20261124T171331Z_pengxingchen-91/20261126/policy.json": "e2adbde77909066210883b83119183ad70013a330b10c8a223f752489f9c2ffc",
+      "/root/nas/spatialframe_tasks/native-sft-seeds-v1/artifacts/runs/native_sft_seeds_20261124T170415Z_pengxingchen-91/20261127/adapter/adapter_model.safetensors": "020ca5304073fe57e56559349ac95dd5772accce3b7094410e81e7fa25941c31",
+      "/root/nas/spatialframe_tasks/native-sft-seeds-v1/artifacts/runs/native_sft_seeds_20261124T170415Z_pengxingchen-91/20261127/adapter/adapter_config.json": "0e8fb3f70eb57f41b6a157b44bc004a343cbd86094d8cea31f9d4174631f4cc7",
+      "/root/nas/spatialframe_tasks/native-chain-replication-v1/artifacts/runs/native_chain_replication_20261124T171331Z_pengxingchen-91/20261127/policy.json": "c725e324d52c96e98bd4537f88672d7908603c8ac8810d5d770c989993769c96",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/20261125/adapter/adapter_model.safetensors": "9a9205c346d5a6e3879a078b21d6293e6751a0324b5c399cf652d88008943df3",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/20261125/adapter/adapter_config.json": "d841f4abf4d3084cb08b25c03570c6be7cd5137610c72e7ab3b32acd283e0400",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/20261126/adapter/adapter_model.safetensors": "0cde73024b31ec825cf86e1764f5d62e55ce6e0b63387025147eeb79eba70896",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/20261126/adapter/adapter_config.json": "93571b0fb5f0b8b09a7e511b1f396b515a1b3f3277ebde14d1a57453bca5d5de",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/20261127/adapter/adapter_model.safetensors": "811a2f5a5b7a1d1a0ce75c7b14eff5ab0c3ee1c35c2ea6234caf286cb3cd3eba",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/20261127/adapter/adapter_config.json": "e4eb68921a76f57e6abd6a26a117886a7798ce5a7fd8abfc51323a32a4446481",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/heads/20261125.json": "b90ca5fd915b7d118e167fa862249e89995455b113dca600d42333ba7252d8c6",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/heads/20261126.json": "1673b676afff4184cfc9c3d904bec83e30c698c812f0da224bc93cae3231fb99",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/heads/20261127.json": "f3651678b37e4a34e114cbcbe007e6e18b29f4607a0bfb650ade578387dbfad3",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/heads/bank.json": "8d8204fb356c3a6f19f071151ce649a80f0055b7e54b9881b9c353511b7eab04",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/heads/oof.json": "9a77eff734f0458159e0812dd834c6445d54a5a02cb25c69ddd30361f66aba57",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/heads/routing.json": "44bd8a5533467c00fb991ad70efcd1c6c8c03e8c2971278e07ed84661108384b",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/heads/train_20261125.json": "943a3810b762216bc775869e447db6f3025c8ced7cfb914ff9410736dfda773a",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/heads/train_20261126.json": "313a5708c0b07f14756f5eb58c9358dafdc3aeeac8c35141abd0b9652be218ce",
+      "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91/heads/train_20261127.json": "cb55ee43556b9ace3d5629cd82360b7178ebc3d00ee049b726946ac3240f4ced",
+      "scripts/paper_p1_direct.py": "6105c5233b23f1c4b4cc8c92a8ab9dc1fb8afcbf9beedbc7854c5a96cac7a372",
+      "scripts/paper_p1_ablate.py": "cd21ba483866ab584558f4231ad4d1c9390675337cd72261747219175ca4d040",
+      "scripts/paper_p1_recount.py": "7aa78dfaf3cea57f6de7c5e54e231c6a1589ff7b05f7c9f5e7e97569fb9e0697",
+      "scripts/paper_p1_evidence.py": "a281222419b913ea009740f9c27e661c514e279e5a6d91a05bf6103f6fde8f1f",
+      "scripts/paper_p3a_policy.py": "4dd0660cd2ec8565c2a5dc312f56deab401d532d9f774585f551c73d98804c4f",
+      "scripts/paper_p4_chain.py": "1e1a730c5a3dee6f58ea47057a5e0771f858ccaf53be5c97de5fd4f1d2b0597b",
+      "scripts/native_joint_evidence.py": "590e8dafec73701670e0fa6e5490cf90159c28e2c1adf13f745cd9b4cc675507",
+      "scripts/native_semantic_evidence.py": "f65f3aa8d336a0620f5b1ebf5e89516fe96020f4154ea9bd5438368ad90270fb",
+      "scripts/native_answer_rl.py": "da3ce2e61f425a8d090f2bae4b3f336bd62a2c8a6df7f6605d464eccc421f4ca",
+      "src/mirrorframe/native_gain_gate.py": "826a29dd9f7a22f59771dbf4d37fbf262fd3ec1565d2c7e830c9208c0a983444",
+      "src/mirrorframe/fixed_tools.py": "d7edbdd83bca71f83e72389bff8306c8df55c3f88b0e82af5884e3a3eb273261"
+    },
+    "metrics": {
+      "primary": "body original-order Init minus R-Marked, per backbone",
+      "other": [
+        "Init minus SFT-Cyclic",
+        "Init minus strong API",
+        "RL cost vs Init and matched CE",
+        "body per-family",
+        "screen paired diagnostic separately"
+      ],
+      "bootstrap": "paired resampling of verified event/source groups, 2000 draws, seed 20260920",
+      "circular": "physically evaluate each cyclic shift, all must be correct",
+      "failure": "tool failure retains question; fallback to raw; missing endpoint scores wrong",
+      "denominator": "all human-released unique body questions; screen pair is never an additional body question"
+    },
+    "blinding": "independent assessors and adjudication; hold private gold separately. Freeze approved IDs/groups and all blind arm receipts before opening scores.",
+    "commercial_cost": "record actual request, token, returned model and failure counts; fee only when independently metered",
+    "analysis": "no tuning on P5; compare three paired seeds, record wrong-to-right/right-to-wrong and route rates; disclose ambiguous exclusions"
+  },
+  "sources": {
+    "capture_from": "2026-04-23",
+    "capture_until": "2026-12-07",
+    "topics": [
+      [
+        "human2",
+        "tennis player"
+      ],
+      [
+        "human2",
+        "table tennis"
+      ],
+      [
+        "human2",
+        "badminton"
+      ],
+      [
+        "human2",
+        "squash player"
+      ],
+      [
+        "human2",
+        "volleyball"
+      ],
+      [
+        "human2",
+        "beach volleyball"
+      ],
+      [
+        "human2",
+        "javelin"
+      ],
+      [
+        "human2",
+        "discus throw"
+      ],
+      [
+        "human2",
+        "shot put"
+      ],
+      [
+        "human2",
+        "long jump"
+      ],
+      [
+        "human2",
+        "hurdles"
+      ],
+      [
+        "human2",
+        "relay race"
+      ],
+      [
+        "human2",
+        "high jump"
+      ],
+      [
+        "human2",
+        "artistic gymnastics"
+      ],
+      [
+        "human2",
+        "rhythmic gymnastics"
+      ],
+      [
+        "human2",
+        "trampoline gymnastics"
+      ],
+      [
+        "human2",
+        "pole vault"
+      ],
+      [
+        "human2",
+        "fencing"
+      ],
+      [
+        "human2",
+        "karate"
+      ],
+      [
+        "human2",
+        "judo"
+      ],
+      [
+        "human2",
+        "taekwondo"
+      ],
+      [
+        "human2",
+        "archery"
+      ],
+      [
+        "human2",
+        "basketball player"
+      ],
+      [
+        "human2",
+        "handball"
+      ],
+      [
+        "human2",
+        "field hockey"
+      ],
+      [
+        "human2",
+        "ice hockey player"
+      ],
+      [
+        "human2",
+        "softball"
+      ],
+      [
+        "human2",
+        "baseball pitcher"
+      ],
+      [
+        "human2",
+        "cricket batter"
+      ],
+      [
+        "human2",
+        "rugby player"
+      ],
+      [
+        "human2",
+        "football player kicking"
+      ],
+      [
+        "human2",
+        "goalkeeper"
+      ],
+      [
+        "human2",
+        "figure skating"
+      ],
+      [
+        "human2",
+        "skateboarding"
+      ],
+      [
+        "human2",
+        "rock climbing"
+      ],
+      [
+        "human2",
+        "bouldering"
+      ],
+      [
+        "human2",
+        "surfing"
+      ],
+      [
+        "human2",
+        "dance performance"
+      ],
+      [
+        "human2",
+        "ballet dancer"
+      ],
+      [
+        "human2",
+        "wheelchair tennis"
+      ],
+      [
+        "human2",
+        "athletics sprint"
+      ],
+      [
+        "human2",
+        "lacrosse"
+      ],
+      [
+        "human2",
+        "guitar concert"
+      ],
+      [
+        "human2",
+        "violin concert"
+      ],
+      [
+        "human2",
+        "drummer"
+      ],
+      [
+        "human2",
+        "wheelchair basketball"
+      ],
+      [
+        "human2",
+        "paddle tennis"
+      ],
+      [
+        "human2",
+        "pétanque"
+      ],
+      [
+        "human2",
+        "curling player"
+      ],
+      [
+        "human2",
+        "canoe slalom"
+      ],
+      [
+        "human2",
+        "hammer throw"
+      ],
+      [
+        "human2",
+        "triple jump"
+      ],
+      [
+        "human2",
+        "speed skating"
+      ],
+      [
+        "human2",
+        "weightlifting"
+      ],
+      [
+        "human2",
+        "tennis forehand"
+      ],
+      [
+        "human2",
+        "bowling player"
+      ],
+      [
+        "human2",
+        "trumpet concert"
+      ],
+      [
+        "human2",
+        "saxophone concert"
+      ],
+      [
+        "human2",
+        "orchestra conductor"
+      ],
+      [
+        "human2",
+        "darts player"
+      ],
+      [
+        "animal4",
+        "Vulpes vulpes"
+      ],
+      [
+        "animal4",
+        "Canis latrans"
+      ],
+      [
+        "animal4",
+        "Urocyon cinereoargenteus"
+      ],
+      [
+        "animal4",
+        "Felis catus"
+      ],
+      [
+        "animal4",
+        "Equus caballus"
+      ],
+      [
+        "animal4",
+        "Odocoileus virginianus"
+      ],
+      [
+        "animal4",
+        "Odocoileus hemionus"
+      ],
+      [
+        "animal4",
+        "Capreolus capreolus"
+      ],
+      [
+        "animal4",
+        "Ovis canadensis"
+      ],
+      [
+        "animal4",
+        "Ovis aries"
+      ],
+      [
+        "animal4",
+        "Capra ibex"
+      ],
+      [
+        "animal4",
+        "Sus scrofa"
+      ],
+      [
+        "animal4",
+        "Procyon lotor"
+      ],
+      [
+        "animal4",
+        "Sciurus carolinensis"
+      ],
+      [
+        "animal4",
+        "Sciurus vulgaris"
+      ],
+      [
+        "animal4",
+        "Ursus americanus"
+      ],
+      [
+        "animal4",
+        "Antilocapra americana"
+      ],
+      [
+        "animal4",
+        "Marmota monax"
+      ],
+      [
+        "animal4",
+        "Muntiacus reevesi"
+      ],
+      [
+        "animal4",
+        "Cervus elaphus"
+      ],
+      [
+        "animal4",
+        "Alces alces"
+      ],
+      [
+        "animal4",
+        "Canis familiaris"
+      ],
+      [
+        "animal2",
+        "Sylvilagus floridanus"
+      ],
+      [
+        "animal2",
+        "Lepus europaeus"
+      ],
+      [
+        "animal2",
+        "Equus asinus"
+      ],
+      [
+        "animal2",
+        "Equus ferus"
+      ],
+      [
+        "animal2",
+        "Bos taurus"
+      ],
+      [
+        "animal2",
+        "Oryctolagus cuniculus"
+      ],
+      [
+        "animal2",
+        "Phoca vitulina"
+      ],
+      [
+        "animal2",
+        "Zalophus californianus"
+      ],
+      [
+        "animal2",
+        "Lynx rufus"
+      ],
+      [
+        "animal2",
+        "Vulpes vulpes"
+      ],
+      [
+        "animal2",
+        "Corvus brachyrhynchos"
+      ],
+      [
+        "animal2",
+        "Anas platyrhynchos"
+      ],
+      [
+        "animal2",
+        "Ardea herodias"
+      ],
+      [
+        "animal2",
+        "Columba livia"
+      ],
+      [
+        "animal2",
+        "Ardea cinerea"
+      ]
+    ],
+    "seed": 20260920,
+    "target": {
+      "human2": 220,
+      "animal4": 120,
+      "animal2": 60
+    },
+    "created_by": "AI-assisted P5 collection",
+    "accept_source": "per-image CC BY, CC BY-SA or CC0, dated photo",
+    "freeze": "metadata before authoring; family, source group diversity and seeded ID order only",
+    "mirrorqa_snapshot": "b328c85, last change to Dataset/images, 2026-04-22",
+    "human_labels": 0,
+    "official_evaluation": "requires independent labels and separate gold custody",
+    "worker": "e74da285f425f74c59fcaa9dd856b0154eb975dbc81dc0312cf68d0af27a666c"
+  },
+  "images": {
+    "pool": {
+      "human2": 580,
+      "animal4": 600,
+      "animal2": 270
+    },
+    "threshold": 8,
+    "source_seal": "e4bdf73bdaea36f6260c023349c2a949b04e09a7f1da74d5d00ebc5f315cc0b4",
+    "history_sha256": "a5fa3cb06e2d43a8884c44d9665a2fab1e97af131580e64defbf7c572e51de5d",
+    "worker": "bc1a78aa3a677e5b03e375c66cac6eb3508f66595121609b293bc34ffaa1d48a"
+  },
+  "authoring": {
+    "worker": "332f192fc27d772b12c4c346d46e4a5f0dc4323fc5deb9ceeea4b2bd9af5bf78",
+    "source": "e407338e7edec6c03dc26e1a240ee4f09d9dccb5759c59ff5d574aa065697079",
+    "quotas": {
+      "human2": 220,
+      "animal4": 120,
+      "animal2": 60
+    },
+    "model": "gpt-4.1",
+    "author_prompt": "You are authoring one original English anatomical laterality question for a research dataset.\nUse only this photograph. If it is an illustration, montage or there is no real, uniquely describable\nvisible target for the requested task, respond {\"status\":\"no_target\",\"reason\":\"short factual reason\"}.\nFor a photograph with a clear referent, write the question even when you yourself are unsure of the\nanatomical answer. Never give an answer. Select a real target by distinctive visible action, contact,\nmark or posture. If several subjects are present use a clear neutral visual descriptor for its owner.\nAvoid proper names, stereotypical handedness, questions about who the person is, filenames, captions,\nand the words left/right/front/hind/rear as hints about the answer. The target must not be defined by\nits screen coordinates, closeness to the camera alone, or a vague 'in front' comparison.\nAsk which of the owner's own anatomical limbs or parts it is. For paired review, give a short\nEnglish noun phrase naming exactly the same visible part and distinctive cue as the question.\nReturn only JSON: {\"status\":\"ok\",\"body_question\":\"Which ...?\",\"target\":\"the ...\",\"owner\":\"...\"}.",
+    "review_prompt": "Inspect the photograph and answer just the current question in its requested reference frame.\nReturn the semantic option in lowercase (or unknown). Mark ambiguous targets, impossible viewpoints,\nmisleading wording or cues revealing the answer. Give the approximate target center [x,y] in 0..1000\nfrom the image top-left, or null. Return only JSON:\n{\"choice\":\"semantic option or unknown\",\"target_xy\":null,\n\"quality\":\"clear|uncertain|revise\",\"reason\":\"short observable evidence or ambiguity\"}.\nDo not guess an invisible anatomical connection.",
+    "task": {
+      "human2": "Photograph of a human. Only arms, hands, wrists, legs, feet or knees; two choices, Left or Right.",
+      "animal2": "Photograph of an animal. Ask about a bilateral part with a genuinely distinguishing cue (eye, ear, horn, wing, or one of two bird feet). Two choices, Left or Right.",
+      "animal4": "Photograph of a quadruped. Ask which single leg, paw, hoof or foot has a unique visible cue. The four options will be Left front, Right front, Left hind, Right hind."
+    },
+    "options": {
+      "human2": [
+        "Left",
+        "Right"
+      ],
+      "animal2": [
+        "Left",
+        "Right"
+      ],
+      "animal4": [
+        "Left front",
+        "Right front",
+        "Left hind",
+        "Right hind"
+      ]
+    },
+    "selection": "first structurally valid original question in frozen diversified order; no model accuracy, guessed answer or final prediction used; no_target preserved",
+    "gateways": 4,
+    "human_review": null,
+    "final_gold": false
+  },
+  "human": "two independent blind returns, adjudicate disagreements, verify events/sources, 1 per frozen group of 20 with whole-group escalation",
+  "collection_design": "one English body item per photo and a separate English screen counterpart; pair is a diagnostic, count body only"
+}

@@ -1,0 +1,250 @@
+{
+  "metadata_sources": 4924,
+  "metadata_snapshots": 97,
+  "metadata_families": {
+    "human2": 992,
+    "animal4": 2513,
+    "animal2": 1419
+  },
+  "sampled": 1450,
+  "downloaded": 1450,
+  "known_provenance_metadata_excluded": 35,
+  "after_image_screen": 1369,
+  "near_edges": 339,
+  "history_unique_hashes": 5853,
+  "official_records_checked": {
+    "native_final_review_v2/train_inputs.jsonl": 2247,
+    "native_official_v3/test_inputs.jsonl": 1107,
+    "native_official_v3/train_inputs.jsonl": 2152,
+    "native_official_v3/val_inputs.jsonl": 556
+  },
+  "drafts": 400,
+  "draft_families": {
+    "human2": 220,
+    "animal4": 120,
+    "animal2": 60
+  },
+  "draft_sources": {
+    "Wikimedia Commons": 220,
+    "iNaturalist": 180
+  },
+  "provisional_groups": 304,
+  "author_dispositions": {
+    "human2/no_target": 138,
+    "human2/ok": 220,
+    "animal4/ok": 120,
+    "animal4/no_target": 44,
+    "animal4/transport_unresolved": 4,
+    "animal2/no_target": 6,
+    "animal2/ok": 60
+  },
+  "blind_tasks_per_human": 800,
+  "planned_spotchecks": 20,
+  "quality": {
+    "human2/body": {
+      "clear": 216,
+      "revise": 1,
+      "uncertain": 2,
+      "transport_unresolved": 1
+    },
+    "human2/screen": {
+      "clear": 219,
+      "revise": 1
+    },
+    "animal4/body": {
+      "clear": 117,
+      "uncertain": 2,
+      "transport_unresolved": 1
+    },
+    "animal4/screen": {
+      "clear": 120
+    },
+    "animal2/body": {
+      "clear": 57,
+      "transport_unresolved": 2,
+      "uncertain": 1
+    },
+    "animal2/screen": {
+      "clear": 59,
+      "uncertain": 1
+    }
+  },
+  "machine_unknown_per_frame": {
+    "body": 1,
+    "screen": 1
+  },
+  "machine_pair_quality": {
+    "both_clear": 389,
+    "one_or_both_flagged": 11
+  },
+  "selected_history_image_matches": 0,
+  "known_provider_id_or_group_overlaps": 0,
+  "event_review": {
+    "source_metadata_calls": 27,
+    "animal_observation_ids": 180,
+    "commons_with_event_hint": 93,
+    "selected_with_possible_prior_event": 0
+  },
+  "human_verified_groups": null,
+  "independent_human_submissions": 0,
+  "accepted_final_questions": 0,
+  "final_predictions": 0,
+  "strong_direct_evaluation_calls": 0,
+  "gpu_hours": 0,
+  "phase": "candidate collection and machine preannotation",
+  "api_per_phase": {
+    "pilot_api/author": {
+      "attempts": 3,
+      "successful_responses": 3,
+      "attempt_outcomes": {
+        "200": 3
+      },
+      "usage": {
+        "prompt_tokens": 3172,
+        "completion_tokens": 108,
+        "total_tokens": 3280
+      },
+      "actual_models": {
+        "gpt-4.1-2025-04-14": 3
+      },
+      "summed_request_seconds": 12.301992738619447,
+      "returned_request_ids": 3,
+      "unique_request_ids": 3
+    },
+    "pilot_api/body": {
+      "attempts": 3,
+      "successful_responses": 3,
+      "attempt_outcomes": {
+        "200": 3
+      },
+      "usage": {
+        "prompt_tokens": 2741,
+        "completion_tokens": 131,
+        "total_tokens": 2872
+      },
+      "actual_models": {
+        "gpt-4.1-2025-04-14": 3
+      },
+      "summed_request_seconds": 13.290673580020666,
+      "returned_request_ids": 3,
+      "unique_request_ids": 3
+    },
+    "pilot_api/review": {
+      "attempts": 3,
+      "successful_responses": 3,
+      "attempt_outcomes": {
+        "200": 3
+      },
+      "usage": {
+        "prompt_tokens": 2876,
+        "completion_tokens": 168,
+        "total_tokens": 3044
+      },
+      "actual_models": {
+        "gpt-4.1-2025-04-14": 3
+      },
+      "summed_request_seconds": 14.021688247099519,
+      "returned_request_ids": 3,
+      "unique_request_ids": 3
+    },
+    "pilot_api/screen": {
+      "attempts": 3,
+      "successful_responses": 3,
+      "attempt_outcomes": {
+        "200": 3
+      },
+      "usage": {
+        "prompt_tokens": 2742,
+        "completion_tokens": 119,
+        "total_tokens": 2861
+      },
+      "actual_models": {
+        "gpt-4.1-2025-04-14": 3
+      },
+      "summed_request_seconds": 24.945088781416416,
+      "returned_request_ids": 3,
+      "unique_request_ids": 3
+    },
+    "machine_private/author": {
+      "attempts": 605,
+      "successful_responses": 588,
+      "attempt_outcomes": {
+        "200": 588,
+        "404": 17
+      },
+      "usage": {
+        "prompt_tokens": 614442,
+        "completion_tokens": 21821,
+        "total_tokens": 636263
+      },
+      "actual_models": {
+        "gpt-4.1-2025-04-14": 430,
+        "gpt-4.1": 158
+      },
+      "summed_request_seconds": 5888.670367112383,
+      "returned_request_ids": 588,
+      "unique_request_ids": 588
+    },
+    "machine_private/body": {
+      "attempts": 408,
+      "successful_responses": 396,
+      "attempt_outcomes": {
+        "200": 396,
+        "404": 12
+      },
+      "usage": {
+        "prompt_tokens": 359534,
+        "completion_tokens": 17337,
+        "total_tokens": 376871
+      },
+      "actual_models": {
+        "gpt-4.1-2025-04-14": 348,
+        "gpt-4.1": 48
+      },
+      "summed_request_seconds": 3241.361050285399,
+      "returned_request_ids": 396,
+      "unique_request_ids": 396
+    },
+    "machine_private/screen": {
+      "attempts": 402,
+      "successful_responses": 400,
+      "attempt_outcomes": {
+        "200": 400,
+        "404": 2
+      },
+      "usage": {
+        "prompt_tokens": 362534,
+        "completion_tokens": 16763,
+        "total_tokens": 379297
+      },
+      "actual_models": {
+        "gpt-4.1-2025-04-14": 358,
+        "gpt-4.1": 42
+      },
+      "summed_request_seconds": 2950.855796242133,
+      "returned_request_ids": 400,
+      "unique_request_ids": 400
+    }
+  },
+  "api_total": {
+    "attempts": 1427,
+    "successful_responses": 1396,
+    "attempt_outcomes": {
+      "200": 1396,
+      "404": 31
+    },
+    "usage": {
+      "prompt_tokens": 1348041,
+      "completion_tokens": 56447,
+      "total_tokens": 1404488
+    },
+    "actual_models": {
+      "gpt-4.1-2025-04-14": 1148,
+      "gpt-4.1": 248
+    },
+    "summed_request_seconds": 12145.446656987071,
+    "returned_request_ids": 1396,
+    "unique_request_ids": 1396
+  },
+  "invoiced_amount": null
+}

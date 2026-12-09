@@ -615,7 +615,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 | [docs/archive/reports/项目进展汇报_20260922.md](../docs/archive/reports/项目进展汇报_20260922.md) | 旧汇报与实验案例 | 历史阅读；配图在同目录assets | 归档 |
 | [docs/experiment_protocol.md](../docs/experiment_protocol.md) | 防泄漏、比较和研究结论规则，含当前Agent/RL与历史协议适用范围 | 实验设计及评分时查阅，旧阶段门槛不覆盖当前范围 | 当前 |
 | [docs/file_index.md](../docs/file_index.md) | 本索引；手写文件逐项与批量数据分组介绍 | 新增/移动/删除文件时同一提交维护 | 当前 |
-| [docs/final_collection.md](../docs/final_collection.md) | 新源独立final采集方案 | 进入final阶段再使用 | 当前 |
+| [docs/final_collection.md](../docs/final_collection.md) | 新来源独立盲测集的采集、双人审核与一次性终评签发办法 | P5 采集与保管人交接 | 当前 |
 | [docs/implementation_plan.md](../docs/implementation_plan.md) | 两阶段路线：视觉辅助Agent/RL论文优先，身份绑定方法与机制后置 | 按1A→1B→1C→1D续接，读取核心对照、交付终点及第二阶段目标 | 当前 |
 | [docs/visual_assistance_scaling_v1_design.md](../docs/visual_assistance_scaling_v1_design.md) | DepthLM借鉴、库存核查与第一阶段扩标/表示/密度/数据量实验设计 | 附件与历史证据→640对训练目标、六组训练、有限评价及Agent动作衔接；未运行 | 当前设计 |
 | [docs/visual_assistance_prep_v1_review.md](../docs/visual_assistance_prep_v1_review.md) | 准备阶段独立复核与正式问题接通、92对评价、接收后训练计划 | 交付raw/manifest/代码→事实复算、入口错误定位和下一阶段验收；无新模型 | 当前复核与计划 |
@@ -1658,3 +1658,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p5_audit.py` 从原始许可、图像、真实 API 回执和分发 ZIP 复算采集统计与隔离检查。汇总进入报告，机器预标注单独导出至 NAS。
 - `scripts/paper_p5_final_api.py` 校验独立保管人签发的公开输入指纹、逐图哈希和同目标题对。正式解锁后可按冻结协议运行强 API 直答并封存各排列的回执，`check` 可离线检查。
 - `tests/test_paper_p5.py` 使用合成输入验证逐图许可、跨历史近重复、单题请求、匿名盲标及真实人工回执要求。
+- [reports/paper_p5_collection/README.md](../reports/paper_p5_collection/README.md) 是本批采集与第三方预标注的中文交接说明。同目录的 `protocol.json`、`metrics.json`、`audit.json`、`independent_recount.json`、`unittest.log` 和 `manifest.json` 记录协议、用量、独立复算与文件指纹。带照片的盲标包、逐图来源和机器回执存于 `artifacts/runs/p5_collection_20261209T005550Z_pengxingchen-91/`。

@@ -2,9 +2,15 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## P5 新来源采集与 AI 预标注进行中
+## P5 候选集和第三方预标注已交付，待独立人工盲标
 
-主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 acd259ff。运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p5_collection_20261209T005550Z_pengxingchen-91`。真实第三方 GPT-4.1 的三种题型冒烟及分参考系请求已通过，照片来源清单和历史图像指纹已冻结。运行记录位于 source_seal.json、history.json、pilot_independent_seal.json、method_freeze.json。处理状态以各阶段封存回执为准。当前工作使用 CPU 与第三方 API，正式人工金标和一次性 P5 评价尚待独立审核。
+2026-12-09，主机 `pengxingchen-91`，分支 `research/ag-agent-paper-20261207`，起点 `acd259ff`。采集与出题源码 `3ffdaf92`，来源事件核验 `0f86b9d3`，人工签发后的强 API 入口 `35e355b8`，网关未返回记录与复算 `b456ee0e`。交接提交可用 `git log -1 -- reports/paper_p5_collection/manifest.json` 定位。运行目录为 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p5_collection_20261209T005550Z_pengxingchen-91`。[本批报告与两份盲标包](../reports/paper_p5_collection/README.md) · [文件与协议指纹](../reports/paper_p5_collection/audit.json)
+
+已冻结 400 张候选照片和 400 道英文身体参考系原题，人体二选 220、动物四选 120、动物二选 60。另有 400 道同目标画面题。与 5,853 个历史图像指纹的原图、镜像核验命中 0 张。当前 304 个暂定来源组仍待逐事件人工核实。第三方 GPT-4.1 完成出题和预标注，800 个单题中有 796 份结构化结果，其中两份明确返回 unknown。另外 4 道身体题的 HTTP 404 已按真实回执保留为缺失。含冒烟和重试共 1,427 次视觉 API 尝试，成功 1,396 次，回报 1,404,488 token。采集和审核准备使用 CPU。机器预标注、署名和两份盲标包均保存在 NAS，图片与私有返回未进入 Git。[逐阶段统计](../reports/paper_p5_collection/metrics.json) · [独立复算](../reports/paper_p5_collection/independent_recount.json)
+
+出题控制进程 PID 1115274、1119507 后由 1120465 接续，最后的预标注进程 PID 1121975。已确认本任务的控制、API、离线表单检查和统计进程均已结束。两份实物 ZIP 已离线打开并验证首图，测试未填写真实标注。本次 13 项专项测试、551 项完整 unittest 均通过。题目封存回执 SHA-256 前缀 `f1078b51ad279989`，预标注回执 `75e8a9bb985fb263`，两份包分别为 `3e544a3ce4e63532` 和 `bf3a50ac5dc97f07`。完整哈希见审计。
+
+当前真实人工提交 0 份，签发题 0 道，终评预测 0 条。下一步由两位标注员独立交回 A、B 表单，保管人核实来源、裁决分歧，并按 20 组各抽 1 张、发现错误扩审整组。签发至少 300 个完整题对后，按已冻结的 4B/9B、路由和强 API 协议盲跑，所有预测封存后一次开封评分。P6 待后续授权。[保管人采集与签发清单](final_collection.md)
 
 ## P4 9B 规模复现已交付
 
