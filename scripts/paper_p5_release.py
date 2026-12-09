@@ -45,6 +45,10 @@ def release(run, a, b, source_file, answers_file, checks_file, dest):
         raise FileExistsError(dest)
     packet=run/'review_packets'
     seal=load(packet/'seal.json')
+    frozen=load(run/'source_freeze.json')
+    if sha256(run/'method_freeze.json')!=frozen['upstream_model_protocol'] or sha256(run/'history.json')!=frozen['history']:
+        raise ValueError('methods or historical inventory changed')
+    known_groups=set(load(run/'history.json')['prior_groups'])
     if sha256(run/'frozen_drafts.json')!=seal['drafts'] or sha256(packet/'spotcheck_plan.json')!=seal['spotcheck']:
         raise ValueError('draft or QC plan changed')
     assigned={r['key']:r for r in load(run/'frozen_drafts.json')}
@@ -52,6 +56,13 @@ def release(run, a, b, source_file, answers_file, checks_file, dest):
         provenance=unique(csv.DictReader(f),lambda r:r['key'])
     if set(provenance)!=set(assigned):
         raise ValueError('incomplete provenance review')
+    template_path=packet/'provenance_review.csv'
+    if sha256(template_path)!=seal['provenance_form']:
+        raise ValueError('frozen source form changed')
+    with template_path.open(encoding='utf-8-sig',newline='') as f:
+        for row in csv.DictReader(f):
+            if any(provenance[row['key']].get(k)!=v for k,v in row.items() if v and k!='status'):
+                raise ValueError('frozen provenance fields changed')
     decisions=unique(rows(answers_file),lambda r:(r['key'],r['frame']))
     if any(k not in assigned or frame not in ('body','screen') for k,frame in decisions):
         raise ValueError('unknown adjudication')
@@ -82,7 +93,8 @@ def release(run, a, b, source_file, answers_file, checks_file, dest):
                 excluded.append(dict(key=k,reason='source excluded',basis=src['basis']))
                 continue
             if (src['status']!='verified' or src['history_overlap'].strip().lower()!='no' or
-                    not src['reviewed_event_or_series'].strip() or not src['verified_source_group'].strip()):
+                    not src['reviewed_event_or_series'].strip() or not src['verified_source_group'].strip() or
+                    src['verified_source_group'].strip() in known_groups):
                 raise ValueError('source or event still unverified')
             image=run/d['image']
             if sha256(image)!=d['sha256']:

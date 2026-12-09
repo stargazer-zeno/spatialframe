@@ -13,6 +13,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 
 from mirrorframe.io import sha256
 from paper_p5_author import parse_receipt, render_question, request
+from paper_p5_events import event_categories
 from paper_p5_images import components, diversified
 from paper_p5_packet import assignment, compare, validate_return
 from paper_p5_release import choice_for
@@ -55,6 +56,10 @@ class P5Tests(unittest.TestCase):
         first=diversified(d,2)
         self.assertEqual(first,diversified(list(reversed(d)),2))
         self.assertEqual({r['group'] for r in first},{'a','b'})
+
+    def test_event_hints_distinguish_named_event_from_year_category(self):
+        self.assertEqual(event_categories(['Category:Tennis in 2026','Category:2026 Example Open',
+                        'Category:Files from the 2026 Example Open','Category:Sport in Europe']),['2026 Example Open'])
 
     def test_only_current_public_frame_sent(self):
         draft=render_question('human2',dict(status='ok',body_question='Which hand holds the pen?',target='the hand holding the pen',owner='writer'))

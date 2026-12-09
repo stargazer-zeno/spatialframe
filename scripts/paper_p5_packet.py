@@ -54,6 +54,12 @@ def build(run):
         raise ValueError('draft or method freeze missing')
     drafts=load(run/'frozen_drafts.json')
     source={r['key']:r for r in load(run/'author_queue.json')}
+    event_file=run/'event_hints.json'
+    events={}
+    if (run/'event_seal.json').exists():
+        if sha256(event_file)!=load(run/'event_seal.json')['events']:
+            raise ValueError('source-event evidence changed')
+        events=load(event_file)
     dest=run/'review_packets'
     dest.mkdir(exist_ok=True)
     fields=['key','family','original_id','provider','page','artist','credit','license','license_url',
@@ -77,7 +83,12 @@ def build(run):
     steward=[]
     for row in drafts:
         s=source[row['key']]
-        steward.append(dict(key=row['key'],provider=s['provider'],page=s['page'],capture_date=s['capture_date'],
+        event=events.get(row['key'],{})
+        steward.append(dict(key=row['key'],provider=s['provider'],page=s['page'],original_id=s['original_id'],
+            capture_date=s['capture_date'],title=s['title'],image_file=Path(row['image']).name,
+            credited_creator=s['artist'],observation_or_event_page=s.get('observation_page',s['page']),
+            observation_id=s.get('observation_id',''),event_category_hints=json.dumps(event.get('hints',[]),ensure_ascii=False),
+            prior_event_candidates=json.dumps(event.get('prior_event_candidates',{}),ensure_ascii=False),
             proposed_group=s['group'],reviewed_event_or_series='',verified_source_group='',history_overlap='',
             reviewer='',basis='',status='pending'))
     (dest/'provenance_review.csv').write_bytes(csv_bytes(list(steward[0]),steward))
@@ -107,7 +118,8 @@ def build(run):
     store(dest/'seal.json',dict(roles=seals,worker=sha256(__file__),form=sha256(FORM),
           drafts=draft_seal['sha256'],spotcheck=sha256(dest/'spotcheck_plan.json'),
           provenance=sha256(dest/'provenance.json'),provenance_form=sha256(dest/'provenance_review.csv'),
-          credited=sha256(dest/'attribution.csv'),status='awaiting two independent humans',accepted_final=0))
+          credited=sha256(dest/'attribution.csv'),event_hints=sha256(event_file) if events else None,
+          status='awaiting two independent humans',accepted_final=0))
 
 
 def validate_return(packet, submission):

@@ -139,6 +139,17 @@ def validate(run,out):
             quality=check.get('review',{}).get('quality',check['status'])
             family_qc.setdefault(r['family']+'/'+frame,Counter())[quality]+=1
     assert len(reviews['receipts'])==2*n
+    event_stats={}
+    if ps.get('event_hints'):
+        event_manifest=load(run/'event_seal.json')
+        assert sha256(run/'event_hints.json')==ps['event_hints']==event_manifest['events']
+        for key,h in event_manifest['snapshots'].items():
+            assert sha256(run/'event_metadata'/key)==h
+        hints=load(run/'event_hints.json')
+        event_stats=dict(source_metadata_calls=len(event_manifest['snapshots']),
+            animal_observation_ids=sum(bool(hints[r['key']].get('observation_id')) for r in selected),
+            commons_with_event_hint=sum(bool(hints[r['key']]['hints']) for r in selected),
+            selected_with_possible_prior_event=sum(bool(hints[r['key']]['prior_event_candidates']) for r in selected))
     for role,info in ps['roles'].items():
         path=packet/('review_'+role+'.zip')
         assert sha256(path)==info['archive_sha256']
@@ -173,7 +184,7 @@ def validate(run,out):
          drafts=n, draft_families=dict(counts),draft_sources=dict(sources),provisional_groups=len({r['group'] for r in selected}),
          author_dispositions=dict(seen_status),blind_tasks_per_human=2*n,planned_spotchecks=len(qc['groups']),quality=family_qc,
          selected_history_image_matches=0,known_provider_id_or_group_overlaps=0,
-         human_verified_groups=None,independent_human_submissions=0,accepted_final_questions=0,final_predictions=0,
+         event_review=event_stats,human_verified_groups=None,independent_human_submissions=0,accepted_final_questions=0,final_predictions=0,
          strong_direct_evaluation_calls=0,gpu_hours=0,phase='candidate collection and machine preannotation',
          api_per_phase=parts,api_total=total,invoiced_amount=None)
     write_json(out/'metrics.json',reports)
@@ -187,8 +198,10 @@ def validate(run,out):
              images=load(run/'image_protocol.json'),authoring=load(run/'author_protocol.json'),
              human='two independent blind returns, adjudicate disagreements, verify events/sources, 1 per frozen group of 20 with whole-group escalation',
              collection_design='one English body item per photo and a separate English screen counterpart; pair is a diagnostic, count body only'))
-    keys=['source_seal.json','history.json','image_seal.json','pilot_independent_seal.json','author_protocol.json','draft_seal.json',
+    keys=['source_freeze.json','source_seal.json','history.json','image_seal.json','pilot_independent_seal.json','author_protocol.json','draft_seal.json',
           'review_seal.json','review_packets/seal.json','method_freeze.json']
+    if event_stats:
+        keys.append('event_seal.json')
     write_json(out/'audit.json',dict(run=str(run.resolve()),upstream_commit='acd259ff594ee0d88a5e9ee5cc1289f8cf170a7d',
              receipts={key:sha256(run/key) for key in keys},
              packages={role:{'path':str((packet/('review_'+role+'.zip')).resolve()),**info} for role,info in ps['roles'].items()},
