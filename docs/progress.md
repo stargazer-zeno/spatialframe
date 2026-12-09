@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## P5 双模型独立标注试标未通过
+
+在 pengxingchen-91、research/ag-agent-paper-20261207、起点 9c9e9435 上，Claude Sonnet 4.6 与 Kimi K2.5 各独立回答 24 道历史题，48 次请求成功。人体身体题与动物四选使用历史 train 官方答案，画面题使用经过人工复核的历史标签。每类 8 题，冻结门槛要求两家在各类均高于随机水平。即使从完整选项文本提取明确字母，Claude 的人体和画面题各仅答对 1 道。试标已结束，P5 批量调用为 0。下一步需在历史数据上验证替代标注者。原始回执及协议路径、两种解析结果见[试标审计](../reports/paper_p5_consensus/pilot.json)。
+
 ## P5 候选集和第三方预标注已交付，待独立人工盲标
 
 2026-12-09，主机 `pengxingchen-91`，分支 `research/ag-agent-paper-20261207`，起点 `acd259ff`。采集与出题源码 `3ffdaf92`，来源事件核验 `0f86b9d3`，人工签发后的强 API 入口 `35e355b8`，网关未返回记录与复算 `b456ee0e`。交接提交可用 `git log -1 -- reports/paper_p5_collection/manifest.json` 定位。运行目录为 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p5_collection_20261209T005550Z_pengxingchen-91`。[本批报告与两份盲标包](../reports/paper_p5_collection/README.md) · [文件与协议指纹](../reports/paper_p5_collection/audit.json)

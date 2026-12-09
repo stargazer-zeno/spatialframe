@@ -1659,3 +1659,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p5_final_api.py` 校验独立保管人签发的公开输入指纹、逐图哈希和同目标题对。正式解锁后可按冻结协议运行强 API 直答并封存各排列的回执，`check` 可离线检查。
 - `tests/test_paper_p5.py` 使用合成输入验证逐图许可、跨历史近重复、单题请求、匿名盲标及真实人工回执要求。
 - [reports/paper_p5_collection/README.md](../reports/paper_p5_collection/README.md) 是本批采集与第三方预标注的中文交接说明。同目录的 `protocol.json`、`metrics.json`、`audit.json`、`independent_recount.json`、`unittest.log` 和 `manifest.json` 记录协议、用量、独立复算与文件指纹。带照片的盲标包、逐图来源和机器回执存于 `artifacts/runs/p5_collection_20261209T005550Z_pengxingchen-91/`。
+
+- `scripts/paper_p5_consensus.py` 使用历史参考答案检查两家视觉 API，通过后才生成 P5 机器共识标签与分歧队列。
+- `reports/paper_p5_consensus/pilot.json` 保存实际双模型试标的分层成绩、用量、回执指纹和运行位置。
