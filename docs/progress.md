@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## P5 Gemini 与 Kimi 模型标注已完成
+
+Gemini 3.8 Flash 与 Kimi K2.5 分别作答 800 个单题。两家对 421 个单题给出相同有效选项，余下 379 个保留在复核队列。历史 24 题试标两家分别答对 19 题。含试标总计 2014 次请求，成功 1579 次，回执共 2508091 token。这批结果使用模型共识口径。Gemini 在这些标签上的得分只能解释为一致性，P5 人工签发与独立终评仍待完成。 [交付报告](../reports/paper_p5_gemini_consensus/README.md)
+
 ## P5 Gemini/Kimi 标注运行记录
 
 主机 pengxingchen-91，起点 885614d0，运行目录 `artifacts/runs/p5_gemini_consensus_20261209T051514Z_pengxingchen-91/`，CPU 控制进程 1138286。第二批历史题试标通过，Gemini 和 Kimi 均为 19/24。生产逐项回执位于 production 下，阶段结束后由报告入口复核与导出。续接前核对协议、进程和已封存回执。

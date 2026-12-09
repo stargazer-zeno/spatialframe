@@ -1664,3 +1664,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `reports/paper_p5_consensus/pilot.json` 保存实际双模型试标的分层成绩、用量、回执指纹和运行位置。
 
 - `scripts/paper_p5_consensus_report.py` 核验双模型回执、图像与选项并生成共识标注、复核队列及审计统计。
+
+- `scripts/paper_p5_consensus.py --gemini` 使用另一批历史题试标并采集 Gemini/Kimi 独立回答。
+- `scripts/paper_p5_consensus_report.py` 从原始回执核验两票、封存照片与标签，导出 [Gemini/Kimi 标注及分歧队列](../reports/paper_p5_gemini_consensus/README.md)。
