@@ -10,6 +10,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import re
 import sys
 import time
 
@@ -26,11 +27,11 @@ HISTORY = Path('data/annotations/native_final_review_v2')
 PAIR = Path('data/annotations/assisted_reviewed_v1/pairs.jsonl')
 
 
-def pilot():
+def pilot(excluded=frozenset()):
     inputs = {r['id']: r for r in rows(HISTORY/'train_inputs.jsonl')}
     samples = []
     for family in ('human2', 'animal4'):
-        gold = [r for r in rows(HISTORY/'train_gold.jsonl') if r['family']==family]
+        gold = [r for r in rows(HISTORY/'train_gold.jsonl') if r['family']==family and r['id'] not in excluded]
         for letter in ('AB' if family=='human2' else 'ABCD'):
             selected = sorted((g for g in gold if g['answer']==letter), key=lambda g:g['id'])
             for g in selected[:8//(2 if family=='human2' else 4)]:
@@ -38,7 +39,7 @@ def pilot():
                 samples.append(dict(id=g['id'], image=it['image'], frame='body', group=family, question=it['question'],
                                     options=[s[3:] for s in it['options']], reference=letter))
     for answer in ('left','right'):
-        chosen = sorted((r for r in rows(PAIR) if r['frame']=='screen' and r['semantic_answer']==answer and r['human_review']),key=lambda r:r['sample_id'])
+        chosen = sorted((r for r in rows(PAIR) if r['frame']=='screen' and r['semantic_answer']==answer and r['human_review'] and r['sample_id'] not in excluded),key=lambda r:r['sample_id'])
         for r in chosen[:4]:
             samples.append(dict(id=r['sample_id'],image=str(Path('/root/nas/MirrorReasoning/Dataset/images')/r['image']),
                                 frame='screen',group='screen',question=r['question'],options=['Left','Right'],reference='AB'[answer=='right']))
@@ -46,7 +47,20 @@ def pilot():
     return samples
 
 
-def annotate(run, stage, model, row, cfg):
+def explicit_choice(raw, options):
+    candidates = set()
+    for line in raw.strip().splitlines():
+        line = line.strip().replace('**', '').strip()
+        match = re.fullmatch(r'([A-D?])(?:[.)](?: +(.+))?)?', line, re.I)
+        if match:
+            letter = match[1].upper()
+            if letter == '?' or letter in 'ABCD'[:len(options)]:
+                if not match[2] or (letter != '?' and match[2].strip().rstrip('.').lower() == options[ord(letter)-65].lower()):
+                    candidates.add(letter)
+    return candidates.pop() if len(candidates) == 1 else None
+
+
+def annotate(run, stage, model, row, cfg, semantic=False):
     out = run/stage/model/(row['id']+'.json')
     if out.exists():
         return load(out)
@@ -79,6 +93,8 @@ def annotate(run, stage, model, row, cfg):
                 v=raw.strip().upper().strip('.')
                 if v in list('ABCD'[:len(options)])+['?']:
                     choice=v
+                if semantic:
+                    choice=explicit_choice(raw,options)
                 break
             if response.status_code in (401,403):
                 raise RuntimeError('gateway denied requested model '+model)
@@ -90,21 +106,23 @@ def annotate(run, stage, model, row, cfg):
     return receipt
 
 
-def main(run):
+def main(run, gemini=False):
     cfg=load_config('/root/nas/spatialframe/.env')
-    items=pilot()
+    models=('gemini-3.8-flash','kimi-k2.5') if gemini else MODELS
+    excluded={r['id'] for r in pilot()} if gemini else set()
+    items=pilot(excluded)
     drafts=SOURCE/'frozen_drafts.json'
     assert sha256(drafts)==load(SOURCE/'draft_seal.json')['sha256']
-    conf=dict(models=MODELS,worker=sha256(__file__),drafts=sha256(drafts),pilot=items,
+    conf=dict(models=models,explicit_option_parser=gemini,gemini_control_conflict=gemini,worker=sha256(__file__),drafts=sha256(drafts),pilot=items,
               gate='each model strictly above chance in each 8-item stratum; report common errors',
               label_origin='model_consensus',human_gold=False)
     if not (run/'protocol.json').exists():
         store(run/'protocol.json',conf)
     assert load(run/'protocol.json')==json.loads(json.dumps(conf))
     for stage in ('pilot','production'):
-        jobs=[(model,row) for row in items for model in MODELS]
+        jobs=[(model,row) for row in items for model in models]
         with ThreadPoolExecutor(max_workers=6) as pool:
-            results=list(pool.map(lambda j:annotate(run,stage,*j,cfg),jobs))
+            results=list(pool.map(lambda j:annotate(run,stage,*j,cfg,gemini),jobs))
         if stage=='pilot':
             stats={};common=Counter()
             for row,a,b in zip(items,results[::2],results[1::2]):
@@ -140,4 +158,4 @@ def main(run):
 
 
 if __name__=='__main__':
-    main(Path(sys.argv[1]))
+    main(Path(sys.argv[1]), '--gemini' in sys.argv[2:])

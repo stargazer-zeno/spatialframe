@@ -1662,3 +1662,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `scripts/paper_p5_consensus.py` 使用历史参考答案检查两家视觉 API，通过后才生成 P5 机器共识标签与分歧队列。
 - `reports/paper_p5_consensus/pilot.json` 保存实际双模型试标的分层成绩、用量、回执指纹和运行位置。
+
+- `scripts/paper_p5_consensus_report.py` 核验双模型回执、图像与选项并生成共识标注、复核队列及审计统计。

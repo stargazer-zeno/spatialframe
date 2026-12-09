@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## P5 Gemini/Kimi 标注运行记录
+
+主机 pengxingchen-91，起点 885614d0，运行目录 `artifacts/runs/p5_gemini_consensus_20261209T051514Z_pengxingchen-91/`，CPU 控制进程 1138286。第二批历史题试标通过，Gemini 和 Kimi 均为 19/24。生产逐项回执位于 production 下，阶段结束后由报告入口复核与导出。续接前核对协议、进程和已封存回执。
+
 ## P5 双模型独立标注试标未通过
 
 在 pengxingchen-91、research/ag-agent-paper-20261207、起点 9c9e9435 上，Claude Sonnet 4.6 与 Kimi K2.5 各独立回答 24 道历史题，48 次请求成功。人体身体题与动物四选使用历史 train 官方答案，画面题使用经过人工复核的历史标签。每类 8 题，冻结门槛要求两家在各类均高于随机水平。即使从完整选项文本提取明确字母，Claude 的人体和画面题各仅答对 1 道。试标已结束，P5 批量调用为 0。下一步需在历史数据上验证替代标注者。原始回执及协议路径、两种解析结果见[试标审计](../reports/paper_p5_consensus/pilot.json)。
