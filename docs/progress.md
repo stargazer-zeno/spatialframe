@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## P5 新来源采集与 AI 预标注进行中
+
+主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 acd259ff。运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p5_collection_20261209T005550Z_pengxingchen-91`。真实第三方 GPT-4.1 的三种题型冒烟及分参考系请求已通过，照片来源清单和历史图像指纹已冻结。运行记录位于 source_seal.json、history.json、pilot_independent_seal.json、method_freeze.json。处理状态以各阶段封存回执为准。当前工作使用 CPU 与第三方 API，正式人工金标和一次性 P5 评价尚待独立审核。
+
 ## P4 9B 规模复现已交付
 
 主机 pengxingchen-91，分支 research/ag-agent-paper-20261207，起点 a688999d，正式 SFT 源码 e98d4cf5。NAS 运行目录 `/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p4_9b_20261208T092153Z_pengxingchen-91`，smoke_gate.json、各种子适配器、逐步日志、三视图物理前向及盲预测均已封存。正式训练每种子 281 步，合计 3.054 GPU 小时。9B 显式几何相对清零几何的原序增益为 dev +20.44 pp、test +15.21 pp。两划分的全分支、来源配对区间和独立复算已完成，单测 538 项通过、0 失败、0 跳过。单卡 tmux 和本任务 GPU 进程均已退出。已完成本轮全部授权工作，等待确认。[P4 报告](../reports/paper_p4_scale_9b/README.md) · [协议与指纹](../reports/paper_p4_scale_9b/audit.json) · [独立复算](../reports/paper_p4_scale_9b/independent_recount.json)

@@ -1,0 +1,92 @@
+<!doctype html>
+<!-- Offline P5 independent review form. The packet builder embeds only allowed public questions and anonymous image paths. -->
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>P5 独立盲标</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#182d32;background:#f6f7f5}
+body{margin:0 auto;max-width:1080px;padding:1rem}
+header,.nav,.answers,.files{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:1.4rem}
+main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(18rem,1fr);gap:1.5rem;padding:1rem 0}
+figure{margin:0;background:#152426;align-content:center;text-align:center;border-radius:.45rem}
+img{max-width:100%;max-height:72vh;vertical-align:middle}
+section{align-self:center}h2{font-size:1.24rem;line-height:1.5}
+button,input,textarea{font:inherit}button{padding:.48rem .8rem;border:1px solid #809596;background:white;border-radius:.35rem;cursor:pointer}
+button[aria-pressed=true]{background:#074f4b;color:white}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #1675a0}
+button:disabled{opacity:.5;cursor:default}label{display:block;margin:.55rem 0}input[type=text],textarea{box-sizing:border-box;width:100%;border:1px solid #829595;border-radius:.3rem;padding:.45rem}
+input[type=number]{width:4rem}.muted{font-size:.88rem;color:#476267}.files{margin:.8rem 0}
+@media(max-width:760px){main{grid-template-columns:1fr}img{max-height:46vh}}
+</style>
+<header><h1>P5 独立盲标 · <span id="role"></span></h1><span id="count" aria-live="polite"></span></header>
+<p>请独立查看照片，只回答当前英文问题。若目标不唯一、被遮挡或题意不清，选「无法判定」。请勿查阅外部来源或另一位标注员的答案。</p>
+<main><figure><img id="photo" alt="待独立标注的照片"></figure><section>
+<div class="muted" id="frame"></div><h2 id="question"></h2>
+<div class="answers" id="answers"></div>
+<label>备注（如有歧义，请写明原因）<textarea id="note" rows="3" maxlength="1500"></textarea></label>
+<div class="nav"><button id="prev">上一题</button><button id="next">下一题</button><button id="missing">下一道未答题</button></div>
+<label>跳到第 <input type="number" id="num" min="1"> 题</label>
+</section></main>
+<hr><label>实际标注人姓名或个人标识 <input id="person" type="text" maxlength="100" autocomplete="off"></label>
+<label><input id="confirm" type="checkbox"> 我独立完成了这些标注，提交内容由我本人核对。</label>
+<div class="files"><button id="backup">导出进度</button><button id="restore">载入进度</button><button id="submit">导出完整提交</button><input id="upload" type="file" accept=".json" hidden></div>
+<div id="message" role="status" class="muted"></div>
+<script type="application/json" id="packet">__PACKET_JSON__</script>
+<script>
+'use strict';
+const packet=JSON.parse(document.getElementById('packet').textContent);
+const el=id=>document.getElementById(id);
+const cache='p5-review-'+packet.binding+'-'+packet.role;
+let state={index:0,reviewer:'',answers:{}};
+function storeState(){
+  try {localStorage.setItem(cache,JSON.stringify(state));}
+  catch {el('message').textContent='浏览器存储不可用，请用「导出进度」保存。';}
+}
+try {const s=localStorage.getItem(cache);if(s)state=JSON.parse(s);} catch {}
+function entry(){return packet.items[state.index];}
+function complete(i){const a=state.answers[i.id];return Boolean(a?.choice&&(a.choice!=='uncertain'||a.note?.trim()));}
+function progress(){
+  const count=packet.items.filter(complete).length;
+  el('count').textContent=(state.index+1)+' / '+packet.items.length+'  ·  已答 '+count;
+  el('submit').disabled=!(count===packet.items.length && el('confirm').checked && state.reviewer.trim());
+}
+function updateView(){
+  const item=entry(), old=state.answers[item.id]||{};
+  el('photo').src=item.image;el('photo').alt='照片 '+(state.index+1);
+  el('question').textContent=item.question;
+  el('frame').textContent=item.frame==='body'?'主体自身的解剖左右':'相对整张照片竖直中线的画面左右';
+  el('role').textContent=packet.role;el('answers').replaceChildren();
+  for(const [value,label] of [...item.options.map(v=>[v,v]),['uncertain','无法判定']]){
+    const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(old.choice===value));
+    b.onclick=()=>{state.answers[item.id]={choice:value,note:el('note').value};storeState();updateView();};
+    el('answers').append(b);
+  }
+  el('note').value=old.note||'';el('num').value=state.index+1;el('num').max=packet.items.length;
+  el('prev').disabled=state.index===0;el('next').disabled=state.index===packet.items.length-1;
+  progress();
+}
+function go(n){if(Number.isInteger(n)&&n>=0&&n<packet.items.length){state.index=n;storeState();updateView();}}
+el('note').oninput=()=>{const id=entry().id;state.answers[id]={...(state.answers[id]||{}),note:el('note').value};storeState();progress();};
+el('prev').onclick=()=>go(state.index-1);el('next').onclick=()=>go(state.index+1);
+el('missing').onclick=()=>{const xs=packet.items;for(let i=1;i<=xs.length;i++){const n=(state.index+i)%xs.length;if(!complete(xs[n])){go(n);return;}}};
+el('num').onchange=()=>go(Number(el('num').value)-1);
+el('person').value=state.reviewer;el('person').oninput=()=>{state.reviewer=el('person').value;storeState();updateView();};
+el('confirm').onchange=updateView;
+function download(final){
+  const obj={binding:packet.binding,role:packet.role,reviewer:state.reviewer.trim(),
+    origin:final?'independent_human':'incomplete_draft',attested:final && el('confirm').checked,
+    index:state.index,answers:state.answers,exported:new Date().toISOString()};
+  const url=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:'application/json'}));
+  const a=document.createElement('a');a.href=url;a.download='P5-'+packet.role+(final?'-submission':'-draft')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500);
+}
+el('backup').onclick=()=>download(false);el('submit').onclick=()=>download(true);
+el('restore').onclick=()=>el('upload').click();el('upload').onchange=async()=>{
+  try {const x=JSON.parse(await el('upload').files[0].text());
+    if(x.binding!==packet.binding||x.role!==packet.role||typeof x.reviewer!=='string'||!x.answers)throw Error();
+    const known=new Map(packet.items.map(i=>[i.id,i]));
+    for(const [id,row] of Object.entries(x.answers)){const i=known.get(id);if(!i||(row.choice&&![...i.options,'uncertain'].includes(row.choice)))throw Error();}
+    state={index:0,reviewer:x.reviewer,answers:x.answers};el('person').value=state.reviewer;el('confirm').checked=false;storeState();updateView();
+    el('message').textContent='进度已载入。';
+  } catch {el('message').textContent='文件格式或任务身份不匹配。';}
+};
+updateView();
+</script></html>
