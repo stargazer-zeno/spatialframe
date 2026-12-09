@@ -6,6 +6,7 @@ the distributed archives. It does not turn AI annotations into a final score.
 """
 from collections import Counter
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -104,6 +105,7 @@ def validate(run,out):
     selected_hashes=set()
     new=[]
     family_qc={}; sources=Counter()
+    machine_export=[]
     metadata={}
     for r in selected:
         k=r['key'];s=by[k]
@@ -131,6 +133,9 @@ def validate(run,out):
             assert all(min((a^x).bit_count(),(b^x).bit_count(),(a^y).bit_count(),(b^y).bit_count())>8 for x,y in variants)
         new.append((a,b))
         selected_hashes.add(s['sha256']);sources[s['provider']]+=1
+        private=dict(id=Path(r['image']).stem,source_id=k,image=r['image'],image_sha256=s['sha256'],
+                     family=r['family'],body_question=r['draft']['body_question'],screen_question=r['draft']['screen_question'],
+                     label_origin='third_party_model_preannotation',gold=None,human_review=None,evidence_verified=False)
         for frame in ('body','screen'):
             path=run/'machine_private'/frame/(k+'.json')
             assert sha256(path)==reviews['receipts'][frame+'/'+k]
@@ -138,6 +143,8 @@ def validate(run,out):
             assert check['binding']['phase']==frame and check['binding']['image_sha256']==s['sha256']
             quality=check.get('review',{}).get('quality',check['status'])
             family_qc.setdefault(r['family']+'/'+frame,Counter())[quality]+=1
+            private[frame]=dict(status=check['status'],model_output=check.get('review'),receipt_sha256=sha256(path))
+        machine_export.append(private)
     assert len(reviews['receipts'])==2*n
     event_stats={}
     if ps.get('event_hints'):
@@ -177,6 +184,13 @@ def validate(run,out):
             if dirname.is_dir():
                 parts[root+'/'+dirname.name]=charges(sorted(dirname.glob('*.json')))
     total=charges(sorted((run/'pilot_api').glob('*/*.json'))+sorted((run/'machine_private').glob('*/*.json')))
+    # Keep model answers away from distributed assignments and the Git-tracked report.
+    packed=gzip.compress(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in machine_export).encode(),mtime=0)
+    machine_path=run/'machine_private/preannotations.jsonl.gz'
+    if machine_path.exists():
+        assert machine_path.read_bytes()==packed
+    else:
+        machine_path.write_bytes(packed)
     reports=dict(metadata_sources=len(original),metadata_snapshots=len(source['snapshots']),metadata_families=dict(Counter(r['family'] for r in original)),
          sampled=images['sampled'],downloaded=images['successful'],known_provenance_metadata_excluded=images['prior_metadata_excluded'],
          after_image_screen=images['screened'],near_edges=len(load(run/'image_edges.json')),
@@ -205,6 +219,7 @@ def validate(run,out):
     write_json(out/'audit.json',dict(run=str(run.resolve()),upstream_commit='acd259ff594ee0d88a5e9ee5cc1289f8cf170a7d',
              receipts={key:sha256(run/key) for key in keys},
              packages={role:{'path':str((packet/('review_'+role+'.zip')).resolve()),**info} for role,info in ps['roles'].items()},
+             custodian_only_machine_labels=dict(path=str(machine_path.resolve()),sha256=sha256(machine_path),n=len(machine_export)),
              scripts={str(p):sha256(p) for p in sorted(Path('scripts').glob('paper_p5_*'))},
              outputs={name:sha256(out/name) for name in ('metrics.json','protocol.json','independent_recount.json')}))
     return reports
