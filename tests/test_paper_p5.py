@@ -14,9 +14,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from mirrorframe.io import sha256
 from paper_p5_author import parse_receipt, render_question, request
 from paper_p5_events import event_categories
+from paper_p5_final_api import collect as collect_final, public_inputs, query_slot
 from paper_p5_images import components, diversified
 from paper_p5_packet import assignment, compare, validate_return
-from paper_p5_release import choice_for
+from paper_p5_release import choice_for, paired_choices
 from paper_p5_sources import capture_date, inat_records, load, store
 
 
@@ -118,3 +119,60 @@ class P5Tests(unittest.TestCase):
         v={'A':{'choice':'Left'},'B':{'choice':'Right'}}
         with self.assertRaises(ValueError):choice_for('body',v,None,['Left','Right'])
         self.assertEqual(choice_for('body',v,dict(choice='exclude',reviewer='annotator',basis='target ambiguous'),['Left','Right']),'exclude')
+
+    def test_excluding_screen_cannot_leave_an_unpaired_body(self):
+        draft = {'options': ['Left', 'Right']}
+        votes = {frame: {r: {'choice': 'Left'} for r in 'AB'} for frame in ('body', 'screen')}
+        agreed, rejected = paired_choices('item', draft, votes, {})
+        self.assertEqual(set(agreed), {'body', 'screen'})
+        self.assertIsNone(rejected)
+        decisions = {('item', 'screen'): {'reviewer': 'test', 'basis': 'centerline cuts the target', 'choice': 'exclude'}}
+        self.assertEqual(paired_choices('item', draft, votes, decisions), ({}, 'screen'))
+
+    def test_final_entrypoint_checks_release_before_loading_credentials(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp)
+            public = run / 'public'
+            store(run / 'method_freeze.json', {'fixture': 'synthetic'})
+            method = sha256(run / 'method_freeze.json')
+            store(run / 'source_freeze.json', {'upstream_model_protocol': method})
+            public.mkdir()
+            files = {}
+            for frame_index, frame in enumerate(('body', 'screen')):
+                path = public / (frame + '_inputs.jsonl')
+                with path.open('w') as stream:
+                    for i in range(300):
+                        image = run / (str(i) + '.jpg')
+                        if frame_index == 0:
+                            image.write_bytes(str(i).encode())
+                        rec = dict(id=f'{300 * frame_index + i:024x}', image=str(image), image_sha256=sha256(image),
+                                   question=frame + ' synthetic?', options=['A. Left', 'B. Right'])
+                        stream.write(json.dumps(rec) + '\n')
+                files[path.name] = sha256(path)
+            seal = public / 'seal.json'
+            store(seal, dict(approved_by_custodian_protocol=True, method_freeze=method, body=300, screen=300, inputs=files))
+            valid_hash = sha256(seal)
+            self.assertEqual(len(public_inputs(run, public, valid_hash)['screen']), 300)
+            with patch('paper_p5_final_api.load_config') as creds:
+                with self.assertRaisesRegex(ValueError, 'digest'):
+                    collect_final(run, public, '0' * 64)
+                (run / '2.jpg').write_bytes(b'different')
+                with self.assertRaisesRegex(ValueError, 'image'):
+                    collect_final(run, public, valid_hash)
+                creds.assert_not_called()
+
+    def test_final_api_uses_one_frame_and_preserves_invalid_return(self):
+        config = {'VLM_CHAT_COMPLETIONS_URL': 'https://example.invalid', 'VLM_API_KEY': 'mock'}
+        method = dict(model='mock', temperature=0, max_tokens=256, prompt='Answer with the option letter only.')
+        reply = Mock(status_code=200)
+        reply.json.return_value = dict(choices=[dict(message={'content': 'unparseable!'}, finish_reason='length')],
+                                       model='mock-ver', id='resp', usage={'total_tokens': 20})
+        with patch('paper_p5_final_api.requests.post', return_value=reply) as post:
+            actual = query_slot(config, method, 'data:image/png;base64,xxxx', 'Only this question?', ['A. Left', 'B. Right'])
+        receipt, = actual['attempts']
+        self.assertEqual((receipt['text'], receipt['finish'], receipt['usage']['total_tokens']), ('unparseable!', 'length', 20))
+        message, = post.call_args.kwargs['json']['messages']
+        image, text = message['content']
+        self.assertEqual(text['text'], 'Only this question?\nA. Left\nB. Right\n' + method['prompt'])
+        self.assertEqual(image['image_url']['url'], 'data:image/png;base64,xxxx')
+        self.assertEqual(post.call_count, 1)

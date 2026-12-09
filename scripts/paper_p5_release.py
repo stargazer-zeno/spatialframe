@@ -40,6 +40,17 @@ def choice_for(frame, votes, resolution, allowed):
     return v
 
 
+def paired_choices(key, draft, independent, decisions):
+    """Keep a photograph only when both same-target reference frames are answerable."""
+    choices = {}
+    for frame, options in [('body', draft['options']), ('screen', ['Left', 'Right'])]:
+        value = choice_for(frame, independent[frame], decisions.get((key, frame)), options)
+        if value == 'exclude':
+            return {}, frame
+        choices[frame] = (value, options)
+    return choices, None
+
+
 def release(run, a, b, source_file, answers_file, checks_file, dest):
     if dest.exists():
         raise FileExistsError(dest)
@@ -99,13 +110,11 @@ def release(run, a, b, source_file, answers_file, checks_file, dest):
             image=run/d['image']
             if sha256(image)!=d['sha256']:
                 raise ValueError('final photograph changed')
-            for frame,options in [('body',d['draft']['options']),('screen',['Left','Right'])]:
-                label=choice_for(frame,case['independent'][frame],decisions.get((k,frame)),options)
-                if label=='exclude':
-                    excluded.append(dict(key=k,frame=frame,reason='human judged unanswerable'))
-                    if frame=='body':
-                        break
-                    continue
+            pair, rejected_frame = paired_choices(k, d['draft'], case['independent'], decisions)
+            if rejected_frame:
+                excluded.append(dict(key=k,frame=rejected_frame,reason='human judged same-target pair unanswerable'))
+                continue
+            for frame,(label,options) in pair.items():
                 uid=anon(seal['drafts']+'|'+k+'|'+frame)
                 pub[frame].append(dict(id=uid,image=str(image.resolve()),image_sha256=d['sha256'],
                     question=d['draft'][frame+'_question'],options=[chr(65+i)+'. '+s for i,s in enumerate(options)]))

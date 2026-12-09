@@ -105,6 +105,8 @@ def validate(run,out):
     selected_hashes=set()
     new=[]
     family_qc={}; sources=Counter()
+    unknown_answers=Counter()
+    pair_quality=Counter()
     machine_export=[]
     metadata={}
     for r in selected:
@@ -136,6 +138,7 @@ def validate(run,out):
         private=dict(id=Path(r['image']).stem,source_id=k,image=r['image'],image_sha256=s['sha256'],
                      family=r['family'],body_question=r['draft']['body_question'],screen_question=r['draft']['screen_question'],
                      label_origin='third_party_model_preannotation',gold=None,human_review=None,evidence_verified=False)
+        frame_qualities=[]
         for frame in ('body','screen'):
             path=run/'machine_private'/frame/(k+'.json')
             assert sha256(path)==reviews['receipts'][frame+'/'+k]
@@ -143,7 +146,11 @@ def validate(run,out):
             assert check['binding']['phase']==frame and check['binding']['image_sha256']==s['sha256']
             quality=check.get('review',{}).get('quality',check['status'])
             family_qc.setdefault(r['family']+'/'+frame,Counter())[quality]+=1
+            frame_qualities.append(quality)
+            if check.get('review',{}).get('choice')=='unknown':
+                unknown_answers[frame]+=1
             private[frame]=dict(status=check['status'],model_output=check.get('review'),receipt_sha256=sha256(path))
+        pair_quality['both_clear' if frame_qualities==['clear','clear'] else 'one_or_both_flagged']+=1
         machine_export.append(private)
     assert len(reviews['receipts'])==2*n
     event_stats={}
@@ -197,6 +204,7 @@ def validate(run,out):
          history_unique_hashes=len(historical_shas),official_records_checked=history['official_input_rows'],
          drafts=n, draft_families=dict(counts),draft_sources=dict(sources),provisional_groups=len({r['group'] for r in selected}),
          author_dispositions=dict(seen_status),blind_tasks_per_human=2*n,planned_spotchecks=len(qc['groups']),quality=family_qc,
+         machine_unknown_per_frame={f:unknown_answers[f] for f in ('body','screen')},machine_pair_quality=dict(pair_quality),
          selected_history_image_matches=0,known_provider_id_or_group_overlaps=0,
          event_review=event_stats,human_verified_groups=None,independent_human_submissions=0,accepted_final_questions=0,final_predictions=0,
          strong_direct_evaluation_calls=0,gpu_hours=0,phase='candidate collection and machine preannotation',
@@ -216,6 +224,12 @@ def validate(run,out):
           'review_seal.json','review_packets/seal.json','method_freeze.json']
     if event_stats:
         keys.append('event_seal.json')
+    if (run/'final_entrypoint_seal.json').exists():
+        entry=load(run/'final_entrypoint_seal.json')
+        assert entry['method_freeze']==sha256(run/'method_freeze.json')
+        for path,h in entry['code'].items():
+            assert sha256(path)==h
+        keys.append('final_entrypoint_seal.json')
     write_json(out/'audit.json',dict(run=str(run.resolve()),upstream_commit='acd259ff594ee0d88a5e9ee5cc1289f8cf170a7d',
              receipts={key:sha256(run/key) for key in keys},
              packages={role:{'path':str((packet/('review_'+role+'.zip')).resolve()),**info} for role,info in ps['roles'].items()},

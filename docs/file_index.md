@@ -1654,5 +1654,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p5_packet.py` 生成含匿名照片的双人离线标注包、署名表、来源核验表和抽检计划，也可比较两份真实人工返回。
 - `scripts/paper_p5_review_form.html` 是标注包生成器使用的离线表单，支持逐题作答、本地续填与导出。
 - `scripts/paper_p5_release.py` 供独立保管人在收到真实的盲标、裁决、来源核验及抽检记录后生成公开输入和分开的私有金标。
-- `scripts/paper_p5_audit.py` 从原始许可、图像、真实 API 回执和分发 ZIP 复算采集统计和隔离检查，导出不含题目答案的汇总。
+- `scripts/paper_p5_audit.py` 从原始许可、图像、真实 API 回执和分发 ZIP 复算采集统计与隔离检查。汇总进入报告，机器预标注单独导出至 NAS。
+- `scripts/paper_p5_final_api.py` 校验独立保管人签发的公开输入指纹、逐图哈希和同目标题对。正式解锁后可按冻结协议运行强 API 直答并封存各排列的回执，`check` 可离线检查。
 - `tests/test_paper_p5.py` 使用合成输入验证逐图许可、跨历史近重复、单题请求、匿名盲标及真实人工回执要求。
