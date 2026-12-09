@@ -19,6 +19,7 @@ from paper_p5_images import components, diversified
 from paper_p5_packet import assignment, compare, validate_return
 from paper_p5_release import choice_for, paired_choices
 from paper_p5_sources import capture_date, inat_records, load, store
+from paper_p5_transport import record_missing
 
 
 class P5Tests(unittest.TestCase):
@@ -91,6 +92,22 @@ class P5Tests(unittest.TestCase):
         self.assertNotIn('choice',draft)
         with self.assertRaises(ValueError):
             parse_receipt('body','{"choice":"left","target_xy":null,"reason":"test","quality":"clear"}','animal4')
+
+    def test_terminal_gateway_failure_links_real_attempts_once(self):
+        from paper_p5_audit import charges
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / 'body'
+            error = dict(binding={'image_sha256':'image','prompt_sha256':'prompt','phase':'body'}, attempts=[{'status':404}])
+            for index in range(2):
+                store(folder / f'item.failure-{index}.json', error)
+            self.assertFalse(record_missing(folder))
+            store(folder / 'item.failure-2.json', error)
+            self.assertEqual(record_missing(folder), ['item'])
+            self.assertFalse(record_missing(folder))
+            summary = charges(sorted(folder.glob('*.json')))
+            self.assertEqual(summary['attempts'], 3)
+            self.assertEqual(summary['successful_responses'], 0)
+            self.assertNotIn('review', load(folder / 'item.json'))
 
     def test_separate_blind_assignments_and_human_attestation(self):
         d=dict(body_question='Which hand holds the cup?',screen_question='Where is the cup-holding hand?',options=['Left','Right'])

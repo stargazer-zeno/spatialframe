@@ -1651,6 +1651,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p5_events.py` 根据公开的拍摄事件分类和动物观察 ID，交叉比对历史与新增图源，为独立来源核验填写线索。
 - `scripts/paper_p5_protocol.py` 绑定 4B/9B、几何和 P3a 资产与工作点，用历史 dev 的来源配对误差估计新样本量的精度，生成前瞻协议。
 - `scripts/paper_p5_author.py` 将照片送入项目的视觉 API 出题，题目封存后按身体、画面参考系分别请求机器预标注，回执保存在 NAS。
+- `scripts/paper_p5_transport.py` 从三份完全相同输入的 HTTP 404 原始回执登记未获响应的采集请求，供固定顺序的出题及预标注恢复使用。
 - `scripts/paper_p5_packet.py` 生成含匿名照片的双人离线标注包、署名表、来源核验表和抽检计划，也可比较两份真实人工返回。
 - `scripts/paper_p5_review_form.html` 是标注包生成器使用的离线表单，支持逐题作答、本地续填与导出。
 - `scripts/paper_p5_release.py` 供独立保管人在收到真实的盲标、裁决、来源核验及抽检记录后生成公开输入和分开的私有金标。

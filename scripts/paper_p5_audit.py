@@ -34,11 +34,21 @@ def charges(paths):
     attempts=0; successful=0; seconds=0.0
     tokens=Counter()
     models=Counter()
+    statuses=Counter()
     ids=[]
     for p in paths:
         q=load(p)
+        if 'failure_receipts' in q:
+            refs=q['failure_receipts']
+            assert q['status']=='transport_unresolved' and not q['attempts'] and len(refs)>=3
+            for name,h in refs.items():
+                raw=p.with_name(name)
+                assert sha256(raw)==h
+                failed=load(raw)
+                assert failed['binding']==q['binding'] and failed['attempts'] and all(a['status']==404 for a in failed['attempts'])
         for item in q['attempts']:
             attempts+=1
+            statuses[str(item.get('status'))]+=1
             seconds+=item.get('seconds',0.)
             if item.get('status')!=200:
                 continue
@@ -50,7 +60,7 @@ def charges(paths):
                 v=(item.get('usage') or {}).get(k)
                 if isinstance(v,int):
                     tokens[k]+=v
-    return dict(attempts=attempts,successful_responses=successful,usage=dict(tokens),actual_models=dict(models),
+    return dict(attempts=attempts,successful_responses=successful,attempt_outcomes=dict(statuses),usage=dict(tokens),actual_models=dict(models),
                 summed_request_seconds=seconds,returned_request_ids=len(ids),unique_request_ids=len(set(ids)))
 
 
