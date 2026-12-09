@@ -1667,3 +1667,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - `scripts/paper_p5_consensus.py --gemini` 使用另一批历史题试标并采集 Gemini/Kimi 独立回答。
 - `scripts/paper_p5_consensus_report.py` 从原始回执核验两票、封存照片与标签，导出 [Gemini/Kimi 标注及分歧队列](../reports/paper_p5_gemini_consensus/README.md)。
+
+- `scripts/paper_p5_gemini_only.py` 复用 Gemini 冻结回执并补标缺失单题，输出完整题对。
+- `scripts/paper_p5_gemini_release.py` 独立核对双参考系、照片、有效回答与分母后导出[单模型数据集](../reports/paper_p5_gemini_only/README.md)。
+- `tests/test_paper_p5_gemini_only.py` 覆盖模型来源、缺失与弃答处理。
