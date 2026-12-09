@@ -105,6 +105,11 @@ def query_slot(cfg, method, image, question, options):
 
 def collect(run, public_directory, release_digest):
     corpus = public_inputs(run, public_directory, release_digest)
+    collect_verified(run, corpus, release_digest, run / ('final_api_' + release_digest))
+
+
+def collect_verified(run, corpus, release_digest, out):
+    """Collect frozen cyclic predictions from an already verified public release."""
     plan = load(run / 'method_freeze.json')
     method = plan['strong_api']
     for path, expected in plan['assets'].items():
@@ -113,7 +118,6 @@ def collect(run, public_directory, release_digest):
     cfg = load_config(ENV)
     if cfg['VLM_MODEL'] != method['model'] or method['prompt'] != PROMPT:
         raise ValueError('strong API identity or direct prompt differs from the protocol')
-    out = run / ('final_api_' + release_digest)
     out.mkdir(exist_ok=True)
     with (out / 'writer.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

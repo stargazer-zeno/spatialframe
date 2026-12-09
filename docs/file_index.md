@@ -1671,3 +1671,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p5_gemini_only.py` 复用 Gemini 冻结回执并补标缺失单题，输出完整题对。
 - `scripts/paper_p5_gemini_release.py` 独立核对双参考系、照片、有效回答与分母后导出[单模型数据集](../reports/paper_p5_gemini_only/README.md)。
 - `tests/test_paper_p5_gemini_only.py` 覆盖模型来源、缺失与弃答处理。
+
+- `scripts/paper_p5_final_run.py`（在用）以已批准的公开输入指纹、233 个来源组和冻结方法启动 P5 Gemini Direct 及 4B/9B 原图循环前向，入口为 RUN freeze/api/raw。
+- `scripts/paper_p5_final_tools.py`（在用）从公开来源生成 P5 工具输入并采集冻结几何流程回执，入口为 RUN prepare/animals/candidates/api。
+- `artifacts/runs/p5_final_preflight_*/`、`artifacts/runs/p5_final_20*/`（NAS 生成物）保存公开输入、归组审计、终评协议与盲预测回执。
