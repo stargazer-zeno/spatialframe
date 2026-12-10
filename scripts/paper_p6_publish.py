@@ -1,0 +1,99 @@
+"""Publish compact tables and independently verify P6 pair, intervention and timing counts.
+
+Usage: RUN P5_REPORT DEST. Bind the detailed NAS measurements and export sufficient
+question-level observations to reproduce all three studies without models or API.
+"""
+from collections import defaultdict
+import gzip
+import json
+import math
+from pathlib import Path
+import shutil
+import statistics
+import sys
+from mirrorframe.io import sha256
+from paper_p1_metrics import GOLD
+from paper_p5_sources import load,rows,store
+
+
+def publish(run,p5,dest):
+    frames=load(run/'frames.json');effects=load(run/'intervene/metrics.json');cost=load(run/'live/metrics.json')
+    protocol=load(run/'protocol.json');out=dest/'questions.jsonl.gz'
+    dest.mkdir(parents=True,exist_ok=True)
+    gold={r['id']:ord(r['answer'])-65 for r in rows(GOLD/'val_gold.jsonl')}
+    header=['# P6 参考系、因果干预与系统效率','',
+        '本报告使用开封前冻结的协议。配对诊断覆盖 Gemini 单模型标注的 312 张照片，干预实验覆盖官方 556 道开发题，实测成本使用预先抽取的 100 道开发题。','',
+        '## 同图参考系诊断','','下表报告三个种子的原始排列平均正确率。两题均对要求同一张照片的身体题和画面题同时正确。','',
+        '| 规模 | 方法 | 身体 | 画面 | 两题均对 | 仅身体对 | 仅画面对 |','|---|---|---:|---:|---:|---:|---:|']
+    verified=defaultdict(int)
+    with gzip.open(out,'xt',encoding='utf-8') as writer:
+        def append(obj):writer.write(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n')
+        dataset=defaultdict(dict)
+        with gzip.open(p5/'questions.jsonl.gz','rt') as stream:
+            for line in stream:
+                obj=json.loads(line);dataset[obj['size'],obj['pair']][obj['frame']]=obj
+        for size,section in frames['results'].items():
+            for metric,table in section.items():
+                for arm in protocol['p6a']['arms']:
+                    decomp=table[arm]
+                    for i,seed in enumerate(map(str,protocol['seeds'])):
+                        counts=defaultdict(int)
+                        for (scale,pair),sample in dataset.items():
+                            if scale!=size:continue
+                            hits={}
+                            for frame,row in sample.items():
+                                prediction=row['seeds'][seed]['predictions'][arm]
+                                hits[frame]=(prediction[0]==row['gold'] if metric=='Vanilla' else set(prediction)=={row['gold']})
+                            b,s=hits['body'],hits['screen']
+                            counts['body']+=b;counts['screen']+=s
+                            counts[['neither','screen_only','body_only','both'][2*int(b)+int(s)]]+=1
+                            append(dict(stage='frames',size=size,pair=pair,seed=seed,metric=metric,arm=arm,**hits))
+                        assert all(counts[k]==v['counts'][i] for k,v in decomp.items())
+                        verified['frame_decompositions']+=1
+                    if metric=='Vanilla':
+                        vals=' | '.join(f"{100*decomp[k]['accuracy']:.2f}%" for k in ('body','screen','both','body_only','screen_only'))
+                        header.append(f'| {size} | {arm} | {vals} |')
+        header+=['','## 工具故障干预','','SFT+Overlay 在可用时读取标记图。翻转仅改变几何符号的左右；错框使用不重叠的真实检测候选或已观测区域，缺少候选时保留原题。每个种子的题数均为 556。','',
+                 '| 方法 | 条件 | 实际受干预题数（逐种子） | Vanilla | 纠错（逐种子） | 致错（逐种子） | 相对清洁条件 95% CI（百分点） |','|---|---|---|---:|---|---|---|']
+        for i,seed in enumerate(map(str,protocol['seeds'])):
+            bank=load(run/'intervene/blind'/(seed+'.json'))
+            assert len(bank)==len({v['id'] for v in bank})==556
+            for v in bank:append(dict(stage='intervene',seed=seed,gold=gold[v['id']],**v))
+            for arm,table in effects['results'].items():
+                for metric,conds in table.items():
+                    for name,row in conds.items():
+                        clean=[];perturbed=[]
+                        for v in bank:
+                            for arr,c in [(clean,'clean'),(perturbed,name)]:
+                                pred=v['predictions'][c][arm];y=gold[v['id']]
+                                arr.append(pred[0]==y if metric=='vanilla' else set(pred)=={y})
+                        assert row['correct'][i]==sum(perturbed) and row['fixed'][i]==sum(b and not a for a,b in zip(clean,perturbed))
+                        assert row['harmed'][i]==sum(a and not b for a,b in zip(clean,perturbed))
+                        verified['intervention_cells']+=1
+                        if metric=='vanilla' and i==0:
+                            lo,hi=row['ci95_pp']
+                            header.append(f"| {arm} | {name} | {row['exposed']} | {row['acc']:.2%} | {row['fixed']} | {row['harmed']} | [{lo:+.2f}, {hi:+.2f}] |")
+        header+=['','## 单卡无缓存开销','','每个策略、种子和问题都从原图重新前向，调用动作使用新生成的工具证据。统计包含真实 API 等待和条件读出，模型初始化单独计时。','',
+                 '| 策略 | 平均秒/题 | P50 | P95 | 工具调用 | API 请求 | API 输入 / 输出 token | GPU 采样峰值 GiB |','|---|---:|---:|---:|---:|---:|---:|---:|']
+        byarm=defaultdict(list)
+        for seed in protocol['seeds']:
+            seal,=(run/'live'/str(seed)).glob('*/seal.json');assert sha256(seal)==cost['bindings'][str(seed)]
+            for r in rows(seal.parent/'measurements.jsonl'):
+                append(dict(stage='live',seed=seed,gold=gold[r['id']],**r));byarm[r['arm']].append(r)
+        for arm,v in cost['arms'].items():
+            obs=byarm[arm];times=[r['wall_seconds'] for r in obs];counts=v['totals']
+            assert len(times)==300 and math.isclose(statistics.mean(times),v['mean_seconds']) and math.isclose(statistics.median(times),v['p50_seconds'])
+            for k,t in counts.items():assert math.isclose(sum(r[k] for r in obs),t)
+            verified['physical_measurements']+=len(times)
+            header.append(f"| {arm} | {v['mean_seconds']:.2f} | {v['p50_seconds']:.2f} | {v['p95_seconds']:.2f} | {counts['call']} | {counts['attempts']} | {counts['prompt_tokens']} / {counts['completion_tokens']} | {v['device_peak_bytes']/2**30:.2f} |")
+    header+=['','GPU 显存以 50 毫秒间隔采样，另存 PyTorch 分配器峰值。API 开销按回执 token 计量，缺少可独立核对的美元账单。各策略耗时总量、检测与姿态估计耗时、模型视觉与文本 token、Circular 结果和来源配对区间见 [完整统计](metrics.json)。']
+    shutil.copyfile(run/'protocol.json',dest/'protocol.json')
+    store(dest/'metrics.json',dict(frames=frames,interventions=effects,systems=cost))
+    store(dest/'independent_recount.json',dict(**verified,questions=sha256(out)))
+    store(dest/'audit.json',dict(source_run=str(run),source_freeze=sha256(run/'source_freeze.json'),
+          frame_sha=sha256(run/'frames.json'),intervention_sha=sha256(run/'intervene/metrics.json'),
+          systems_sha=sha256(run/'live/metrics.json'),source_p5=frames['p5_questions']))
+    (dest/'README.md').write_text('\n'.join(header)+'\n')
+
+
+if __name__=='__main__':publish(*(Path(arg).resolve() for arg in sys.argv[1:]))
