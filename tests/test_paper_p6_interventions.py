@@ -10,9 +10,16 @@ from paper_p6_intervene import crop,disjoint
 from paper_p6_causal import flip_option
 from paper_p6_live import usage
 from paper_p6_publish import verify_request_cost
+from paper_p6_delivery import test_counts as parse_suite
 
 
 class InterventionTests(unittest.TestCase):
+    def test_delivery_accepts_finished_suite_only(self):
+        self.assertEqual(parse_suite('Ran 11 tests in 1.2s\n\nOK (skipped=1)\n')['passed'],10)
+        for partial in ('test_example ... ok','Ran 11 tests in 1.2s\n\nFAILED (failures=1)'):
+            with self.assertRaises(ValueError):
+                parse_suite(partial)
+
     def test_flipping_a_foot_preserves_depth_across_permutations(self):
         opts=['A. Right hind','B. Left front','C. Right front','D. Left hind']
         self.assertEqual([flip_option(i,opts) for i in range(4)],[3,2,1,0])
