@@ -110,7 +110,8 @@ def publish(run,p5,dest):
                 relative_effects[condition][metric]=dict(delta_pp=delta,ci95_pp=[lo,hi])
                 display.append(f'{delta:+.2f} [{lo:+.2f}, {hi:+.2f}]')
             header.append(f"| {condition} | {display[0]} | {display[1]} |")
-        header+=['','## 单卡无缓存开销','','每个策略、种子和问题都从原图重新前向，调用动作使用新生成的工具证据。统计包含真实 API 等待和条件读出，模型初始化单独计时。','',
+        header+=['','冻结的 AG-Agent 在清洁开发集上表现最好，但对错误的解剖符号尤其敏感。单独翻转左右时，原序准确率从 85.55% 降到 33.21%，三个种子各有 307 道原本答对的题变错。仅使用标记图的对照在此条件下获得相同像素，其答案保持一致。移除证据和替换为真实错框也降低了 AG-Agent 的准确率。清洁数据上的几何收益伴随着可以测量的错误传递风险。']
+        header+=['','## 单卡无缓存开销','','每个策略、种子和问题都从原图重新前向，调用动作使用新生成的工具证据。统计包含真实 API 等待和条件读出，初始化单独计时。三种策略共享常驻的回答器、检测器与姿态模型，因此 Always-Skip 的显存数据包含常驻工具。','',
                  '| 策略 | 平均秒/题 | P50 | P95 | 工具调用 | API 请求 | API 输入 / 输出 token | GPU 采样峰值 GiB |','|---|---:|---:|---:|---:|---:|---:|---:|']
         byarm=defaultdict(list)
         for seed in protocol['seeds']:
