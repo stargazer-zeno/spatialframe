@@ -35,11 +35,13 @@ class InterventionTests(unittest.TestCase):
             path=root/'items/id/pixel_audit_attempts'
             path.mkdir(parents=True)
             (path/'00.json').write_text(json.dumps(dict(status='error',seconds=1)))
-            rec=dict(raw=dict(usage=dict(prompt_tokens=10,completion_tokens=3)),seconds=2)
+            rec=dict(raw=dict(usage=dict(prompt_tokens=10,completion_tokens=3,prompt_tokens_details=dict(cached_tokens=4))),seconds=2)
             (path/'01.json').write_text(json.dumps(rec))
             (path.parent/'pixel_audit.json').write_text(json.dumps(rec))
             totals=usage(root)
-            self.assertEqual(verify_request_cost(root,dict(totals,call=True)),2)
+            cache=dict(attempts_reporting_cache=0,attempts_with_cached_tokens=0,reported_cached_input_tokens=0)
+            self.assertEqual(verify_request_cost(root,dict(totals,call=True),cache),2)
+            self.assertEqual(cache,dict(attempts_reporting_cache=1,attempts_with_cached_tokens=1,reported_cached_input_tokens=4))
             with self.assertRaisesRegex(ValueError,'usage differs'):
                 verify_request_cost(root,dict(totals,call=True,prompt_tokens=11))
             self.assertEqual((totals['attempts'],totals['usage_receipts'],totals['api_seconds'],

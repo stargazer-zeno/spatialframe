@@ -18,7 +18,7 @@ from paper_p1_metrics import GOLD
 from paper_p5_sources import load,rows,store
 
 
-def verify_request_cost(directory, measurement):
+def verify_request_cost(directory, measurement, provider_cache=None):
     """Recount requests in this item's fresh directory, including retries and errors."""
     attempts=sorted(directory.glob('**/*_attempts/*.json'))
     if len(attempts)!=measurement['attempts']:
@@ -32,6 +32,15 @@ def verify_request_cost(directory, measurement):
             metered+=1
             tokens[0]+=usage.get('prompt_tokens',0)
             tokens[1]+=usage.get('completion_tokens',0)
+            if provider_cache is not None:
+                details=(usage.get('billing_usage') or {}).get('gemini_usage_metadata') or {}
+                cached=details.get('cachedContentTokenCount')
+                if cached is None:
+                    cached=(usage.get('prompt_tokens_details') or {}).get('cached_tokens')
+                if cached is not None:
+                    provider_cache['attempts_reporting_cache']+=1
+                    provider_cache['attempts_with_cached_tokens']+=int(cached>0)
+                    provider_cache['reported_cached_input_tokens']+=cached
     if (metered,tokens[0],tokens[1])!=(measurement['usage_receipts'],measurement['prompt_tokens'],measurement['completion_tokens']):
         raise ValueError('usage differs from original HTTP receipts')
     if not measurement['call'] and attempts:
@@ -135,10 +144,12 @@ def publish(run,p5,dest):
         header+=['','## 单卡无缓存开销','','每个策略、种子和问题都从原图重新前向，调用动作使用新生成的工具证据。统计包含真实 API 等待和条件读出，初始化单独计时。三种策略共享常驻的回答器、检测器与姿态模型，因此 Always-Skip 的显存数据包含常驻工具。','',
                  '| 策略 | 平均秒/题 | P50 | P95 | 工具调用 | API 请求 | API 输入 / 输出 token | GPU 采样峰值 GiB |','|---|---:|---:|---:|---:|---:|---:|---:|']
         byarm=defaultdict(list)
+        provider_cache={arm:dict(attempts_reporting_cache=0,attempts_with_cached_tokens=0,reported_cached_input_tokens=0)
+                        for arm in protocol['p6c']['arms']}
         for seed in protocol['seeds']:
             seal,=(run/'live'/str(seed)).glob('*/seal.json');assert sha256(seal)==cost['bindings'][str(seed)]
             for r in rows(seal.parent/'measurements.jsonl'):
-                verified['api_attempts_recounted']+=verify_request_cost(seal.parent/r['arm']/r['id'],r)
+                verified['api_attempts_recounted']+=verify_request_cost(seal.parent/r['arm']/r['id'],r,provider_cache[r['arm']])
                 append(dict(stage='live',seed=seed,gold=gold[r['id']],**r));byarm[r['arm']].append(r)
         for arm,v in cost['arms'].items():
             obs=byarm[arm];times=[r['wall_seconds'] for r in obs];counts=v['totals']
@@ -155,9 +166,13 @@ def publish(run,p5,dest):
     for baseline,delta in cost['balanced_minus'].items():
         lo,hi=delta['ci95_seconds']
         header.append(f"- Balanced-Pareto 相对 {baseline} 的平均耗时差为 {delta['delta_mean_seconds']:+.2f} 秒/题，来源配对 95% CI [{lo:+.2f}, {hi:+.2f}]。")
+    header+=['','无缓存口径指客户端逐题重算并发送新请求。供应商可在服务端复用部分输入，实测墙钟耗时包含这一行为。各策略回执里显式报告的缓存输入如下。','',
+             '| 策略 | 含缓存字段的尝试 | 报告非零缓存的尝试 | 缓存输入 token |','|---|---:|---:|---:|']
+    for arm,values in provider_cache.items():
+        header.append(f"| {arm} | {values['attempts_reporting_cache']} | {values['attempts_with_cached_tokens']} | {values['reported_cached_input_tokens']} |")
     header+=['','GPU 显存以 50 毫秒间隔采样，另存 PyTorch 分配器峰值。API 开销按回执 token 计量，缺少可独立核对的美元账单。各策略耗时总量、检测与姿态估计耗时、模型视觉与文本 token、Circular 结果和来源配对区间见 [完整统计](metrics.json)。']
     shutil.copyfile(run/'protocol.json',dest/'protocol.json')
-    store(dest/'metrics.json',dict(frames=frames,posthoc_human_frame_diagnostic=frame_diagnostic,interventions=effects,agent_minus_overlay_change=relative_effects,systems=cost))
+    store(dest/'metrics.json',dict(frames=frames,posthoc_human_frame_diagnostic=frame_diagnostic,interventions=effects,agent_minus_overlay_change=relative_effects,systems=cost,provider_cache=provider_cache))
     store(dest/'independent_recount.json',dict(**verified,questions=sha256(out)))
     store(dest/'audit.json',dict(source_run=str(run),source_freeze=sha256(run/'source_freeze.json'),
           frame_sha=sha256(run/'frames.json'),intervention_sha=sha256(run/'intervene/metrics.json'),
