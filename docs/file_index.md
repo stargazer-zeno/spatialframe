@@ -1675,3 +1675,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p5_final_run.py`（在用）以已批准的公开输入指纹、233 个来源组和冻结方法启动 P5 Gemini Direct 及 4B/9B 原图循环前向，入口为 RUN freeze/api/raw。
 - `scripts/paper_p5_final_tools.py`（在用）从公开来源生成 P5 工具输入并采集冻结几何流程回执，入口为 RUN prepare/animals/candidates/api。
 - `artifacts/runs/p5_final_preflight_*/`、`artifacts/runs/p5_final_20*/`（NAS 生成物）保存公开输入、归组审计、终评协议与盲预测回执。
+
+- `scripts/paper_p5_final_views.py`（在用）RUN prepare/pose/score，以封存工具回执生成公开证据与三种子视图分数。
+- `scripts/paper_p5_final_predict.py`（在用）RUN，验证各输入哈希，应用冻结几何与路由并封存盲预测。
+- `scripts/paper_p5_final_score.py`（在用）RUN DEST，全分支封存后开封标签，输出逐题记录和配对统计。
+- `scripts/paper_p5_final_recount.py`（在用）REPORT，从逐题记录独立计算答对数和转移计数。
+- `tests/test_paper_p5_final_score.py`（在用）检查来源聚类和开封先决条件。
