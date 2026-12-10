@@ -35,6 +35,44 @@ def chart(path,series):
     im.save(path)
 
 
+def check_release_export(run, report):
+    """Rebind every exported choice to the Gemini release and all blind prediction files."""
+    reference = ROOT/'reports/paper_p5_gemini_only/pairs.json'
+    audit = load(PUBLIC/'audit.json')
+    if sha256(reference)!=audit['source_pairs']:
+        raise ValueError('release label digest mismatch')
+    labels = {}
+    for pair in load(reference):
+        for frame in ('body','screen'):
+            r=pair[frame]
+            index=r['options'].index(r['answer'])
+            if chr(65+index)!=r['choice']:
+                raise ValueError('semantic and slot references disagree')
+            labels[r['id']]=(frame,pair['pair_id'],pair['family'],index)
+    verified = {}
+    for name,signature in load(run/'blind/seal.json')['files'].items():
+        path=run/name
+        if sha256(path)!=signature:
+            raise ValueError('changed blind prediction file')
+        verified[path.parent.name,path.stem]={r['id']:r for r in load(path)}
+    seen=set()
+    with gzip.open(report/'questions.jsonl.gz','rt') as stream:
+        for line in stream:
+            r=json.loads(line)
+            key=r['id'];identity=(r['size'],key)
+            if identity in seen or labels[key]!=(r['frame'],r['pair'],r['family'],r['gold']):
+                raise ValueError('exported reference disagrees with release')
+            seen.add(identity)
+            if set(r['seeds'])!={seed for size,seed in verified if size==r['size']}:
+                raise ValueError('missing seed')
+            for seed,values in r['seeds'].items():
+                if values!=verified[r['size'],seed][key]:
+                    raise ValueError('exported action or answer differs from blind seal')
+    if len(seen)!=2*len(labels) or len(verified)!=6 or len(labels)!=624:
+        raise ValueError('incomplete source export')
+    return dict(semantic_labels=len(labels),blind_arm_seed_rows=3*len(seen),source=sha256(reference))
+
+
 def absolute_intervals(report):
     """Reconstruct sample-wise accuracy before applying the source bootstrap."""
     by_frame = {}
@@ -91,9 +129,10 @@ def publish(run,report):
     plan=load(COLLECTION/'method_freeze.json')
     store(report/'protocol.json',dict(release=load(run/'protocol.json'),metrics=plan['metrics'],routes=plan['routes'],
               bootstrap=m['bootstrap'],group_interpretation='233 approved metadata clusters',sources=audit['source_pairs']))
+    checked_export=check_release_export(run,report)
     observations=load(run/'items.json');evidence=load(run/'evidence.json')
     availability=Counter(x['route'] for x in observations if x['observation'])
-    store(report/'audit.json',dict(source_run=str(run),method=sha256(COLLECTION/'method_freeze.json'),
+    store(report/'audit.json',dict(source_run=str(run),independent_export_binding=checked_export,method=sha256(COLLECTION/'method_freeze.json'),
         prediction_seal=sha256(run/'blind/seal.json'),api_seal=sha256(run/'direct/seal.json'),
         evidence=sha256(run/'evidence.json'),available_by_route=availability,unique_matches=sum(x['unique_match_option'] is not None for x in evidence),
         exported_questions=m['questions'],metadata_group_hash=audit['proposal_sha256']))
