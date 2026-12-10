@@ -122,6 +122,15 @@ def main_table(results, plan):
     return dict(official_n=1107,p5_body_n=312,rows=table,source_sha256={k:sha256(v) for k,v in sources.items()})
 
 
+def interpretation():
+    return [
+        '', '## 结果解读', '',
+        '新来源身体题上，显式几何相对 R-Marked 的平均增益为 4B +3.63、9B +2.56 个百分点。4B 的 95% 区间下界为零，9B 区间跨零。两个增量均小于官方历史测试的 +16.89 和 +15.21 个百分点。',
+        '按题型拆分，人体二选在 4B / 9B 上分别提高 6.53 / 4.23 个百分点；动物二选均持平，动物四选分别变化 −1.39 / 0.00 个百分点。数据支持人体题贡献了本批的净改善。题型构成、图源和参考答案的取得方式同时发生变化，无法从这次对比单独归因。',
+        '画面题出现相反方向的变化。与 R-Marked 相比，两种规模的 Init 均降低了画面题正确率和同图两题全对率。冻结的融合规则会把解剖左右用于人体肢体题，配对结果显示这条规则在需要切换到画面左右时有明显局限。',
+    ]
+
+
 def publish(run,report):
     m=load(report/'metrics.json');r=m['results']
     assert load(report/'independent_recount.json')['source']==m['questions']==sha256(report/'questions.jsonl.gz')
@@ -183,6 +192,7 @@ def publish(run,report):
     lines+=['','各环节状态、图像和思考 token 明细见 [用量回执汇总](resources.json)。未取得可独立核验的美元账单。']
     lines+=['',f'624 条工具回执中有 {sum(availability.values())} 条产生可用标记图。工具失败保留在分母内。所有题型、工作点、逐种子转移及来源配对区间见 [metrics.json](metrics.json)，核验见 [独立复算](independent_recount.json)。','',
             '![双规模身体题准确率](body_accuracy.png)']
+    lines.extend(interpretation())
     (report/'README.md').write_text('\n'.join(lines)+'\n')
 
 

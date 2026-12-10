@@ -53,6 +53,22 @@ def publish(run,p5,dest):
                     if metric=='Vanilla':
                         vals=' | '.join(f"{100*decomp[k]['accuracy']:.2f}%" for k in ('body','screen','both','body_only','screen_only'))
                         header.append(f'| {size} | {arm} | {vals} |')
+        header+=['','### 人体二选中的参考系切换','','以下为开封后的描述性拆分，仅用比较双方均为左右二选的人体题。按身体标签与画面标签是否同侧分组，全量预注册指标仍使用前表的 312 对。','',
+                 '| 规模 | 标签关系 | 题对 | R-Marked 两题全对 | Init 两题全对 |',
+                 '|---|---|---:|---:|---:|']
+        frame_diagnostic={}
+        for size in ('4B','9B'):
+            frame_diagnostic[size]={}
+            for same in (True,False):
+                subset=[pair for (scale,_),pair in dataset.items() if scale==size and pair['body']['family']=='human2'
+                        and (pair['body']['gold']==pair['screen']['gold'])==same]
+                label='同侧' if same else '异侧'
+                counts={arm:[sum(all(row['seeds'][str(seed)]['predictions'][arm][0]==row['gold'] for row in pair.values())
+                                 for pair in subset) for seed in protocol['seeds']] for arm in ('R-Marked','Init')}
+                denom=len(subset)*len(protocol['seeds'])
+                header.append(f"| {size} | {label} | {len(subset)} | {sum(counts['R-Marked'])/denom:.2%} | {sum(counts['Init'])/denom:.2%} |")
+                frame_diagnostic[size][label]=dict(n=len(subset),pair_correct_by_seed=counts)
+        header+=['','两参考系标签异侧的 137 道人体题中，加入显式几何后两题全对率在两个规模上均下降；同侧的 52 题均上升。这个拆分与融合规则偏向解剖左右的解释一致。单模型参考答案和非随机划分限制了因果解释。']
         header+=['','## 工具故障干预','','SFT+Overlay 在可用时读取标记图。翻转仅改变几何符号的左右；错框使用不重叠的真实检测候选或已观测区域，缺少候选时保留原题。每个种子的题数均为 556。','',
                  '| 方法 | 条件 | 实际受干预题数（逐种子） | Vanilla | 纠错（逐种子） | 致错（逐种子） | 相对清洁条件 95% CI（百分点） |','|---|---|---|---:|---|---|---|']
         for i,seed in enumerate(map(str,protocol['seeds'])):
@@ -97,7 +113,7 @@ def publish(run,p5,dest):
         header.append(f"- Balanced-Pareto 相对 {baseline} 的平均耗时差为 {delta['delta_mean_seconds']:+.2f} 秒/题，来源配对 95% CI [{lo:+.2f}, {hi:+.2f}]。")
     header+=['','GPU 显存以 50 毫秒间隔采样，另存 PyTorch 分配器峰值。API 开销按回执 token 计量，缺少可独立核对的美元账单。各策略耗时总量、检测与姿态估计耗时、模型视觉与文本 token、Circular 结果和来源配对区间见 [完整统计](metrics.json)。']
     shutil.copyfile(run/'protocol.json',dest/'protocol.json')
-    store(dest/'metrics.json',dict(frames=frames,interventions=effects,systems=cost))
+    store(dest/'metrics.json',dict(frames=frames,posthoc_human_frame_diagnostic=frame_diagnostic,interventions=effects,systems=cost))
     store(dest/'independent_recount.json',dict(**verified,questions=sha256(out)))
     store(dest/'audit.json',dict(source_run=str(run),source_freeze=sha256(run/'source_freeze.json'),
           frame_sha=sha256(run/'frames.json'),intervention_sha=sha256(run/'intervene/metrics.json'),
