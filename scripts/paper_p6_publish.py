@@ -16,6 +16,7 @@ import sys
 from mirrorframe.io import sha256
 from paper_p1_metrics import GOLD
 from paper_p5_sources import load,rows,store
+from paper_p6_live import usage
 
 
 def verify_request_cost(directory, measurement, provider_cache=None):
@@ -185,8 +186,24 @@ def publish(run,p5,dest):
     for arm,values in provider_cache.items():
         header.append(f"| {arm} | {values['attempts_reporting_cache']} | {values['attempts_with_cached_tokens']} | {values['reported_cached_input_tokens']} |")
     header+=['','GPU 显存以 50 毫秒间隔采样，另存 PyTorch 分配器峰值。API 开销按回执 token 计量，缺少可独立核对的美元账单。各策略耗时总量、检测与姿态估计耗时、模型视觉与文本 token、Circular 结果和来源配对区间见 [完整统计](metrics.json)。']
+    excluded={}
+    for path in sorted((run/'live').glob('*/*/measurements.jsonl')):
+        folder=path.parent
+        if (folder/'seal.json').exists():
+            continue
+        trial_key=str(folder.relative_to(run/'live'))
+        partial=rows(path)
+        excluded[trial_key]=dict(completed_trials=len(partial),rows_sha256=sha256(path),
+                                 timed_seconds=math.fsum(r['wall_seconds'] for r in partial),**usage(folder))
+    if excluded:
+        header+=['','### 中断运行的额外开销','','下表按未封存目录中的全部 HTTP 尝试计数，含中断题已落盘的请求。正式策略比较只使用三个完整种子各自的 300 条测量。','',
+                 '| 种子 / 尝试 | 已计时条数 | 已计时总秒数 | API 请求 | 带用量回执 | 输入 / 输出 token |',
+                 '|---|---:|---:|---:|---:|---:|']
+        for name,val in excluded.items():
+            header.append(f"| {name} | {val['completed_trials']} | {val['timed_seconds']:.2f} | {val['attempts']} | {val['usage_receipts']} | {val['prompt_tokens']} / {val['completion_tokens']} |")
     shutil.copyfile(run/'protocol.json',dest/'protocol.json')
-    store(dest/'metrics.json',dict(frames=frames,posthoc_human_frame_diagnostic=frame_diagnostic,interventions=effects,agent_minus_overlay_change=relative_effects,systems=cost,provider_cache=provider_cache))
+    store(dest/'metrics.json',dict(frames=frames,posthoc_human_frame_diagnostic=frame_diagnostic,interventions=effects,agent_minus_overlay_change=relative_effects,systems=cost,provider_cache=provider_cache,
+                                  excluded_system_attempts=excluded))
     store(dest/'independent_recount.json',dict(**verified,questions=sha256(out)))
     store(dest/'audit.json',dict(source_run=str(run),source_freeze=sha256(run/'source_freeze.json'),
           frame_sha=sha256(run/'frames.json'),intervention_sha=sha256(run/'intervene/metrics.json'),
