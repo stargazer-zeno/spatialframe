@@ -10,6 +10,8 @@ import math
 from pathlib import Path
 import shutil
 import statistics
+import numpy as np
+from paper_p5_final_score import bootstrap
 import sys
 from mirrorframe.io import sha256
 from paper_p1_metrics import GOLD
@@ -71,10 +73,15 @@ def publish(run,p5,dest):
         header+=['','两参考系标签异侧的 137 道人体题中，加入显式几何后两题全对率在两个规模上均下降；同侧的 52 题均上升。这个拆分与融合规则偏向解剖左右的解释一致。单模型参考答案和非随机划分限制了因果解释。']
         header+=['','## 工具故障干预','','SFT+Overlay 在可用时读取标记图。翻转仅改变几何符号的左右；错框使用不重叠的真实检测候选或已观测区域，缺少候选时保留原题。每个种子的题数均为 556。','',
                  '| 方法 | 条件 | 实际受干预题数（逐种子） | Vanilla | 纠错（逐种子） | 致错（逐种子） | 相对清洁条件 95% CI（百分点） |','|---|---|---|---:|---|---|---|']
+        changes=defaultdict(list)
         for i,seed in enumerate(map(str,protocol['seeds'])):
             bank=load(run/'intervene/blind'/(seed+'.json'))
             assert len(bank)==len({v['id'] for v in bank})==556
-            for v in bank:append(dict(stage='intervene',seed=seed,gold=gold[v['id']],**v))
+            for v in bank:
+                for condition,exposed in v['exposed'].items():
+                    if not exposed and v['predictions'][condition]!=v['predictions']['clean']:
+                        raise ValueError('unexposed question changed under '+condition)
+                append(dict(stage='intervene',seed=seed,gold=gold[v['id']],**v))
             for arm,table in effects['results'].items():
                 for metric,conds in table.items():
                     for name,row in conds.items():
@@ -85,10 +92,24 @@ def publish(run,p5,dest):
                                 arr.append(pred[0]==y if metric=='vanilla' else set(pred)=={y})
                         assert row['correct'][i]==sum(perturbed) and row['fixed'][i]==sum(b and not a for a,b in zip(clean,perturbed))
                         assert row['harmed'][i]==sum(a and not b for a,b in zip(clean,perturbed))
+                        changes[arm,metric,name].append(np.asarray(perturbed,int)-np.asarray(clean,int))
                         verified['intervention_cells']+=1
                         if metric=='vanilla' and i==0:
                             lo,hi=row['ci95_pp']
                             header.append(f"| {arm} | {name} | {row['exposed']} | {row['acc']:.2%} | {row['fixed']} | {row['harmed']} | [{lo:+.2f}, {hi:+.2f}] |")
+        ci=bootstrap([v['group'] for v in bank])
+        relative_effects={}
+        header+=['','下表比较同一扰动对两种方法的影响。差值为 AG-Agent 的准确率变化减去 SFT+Overlay 的准确率变化；负值表示 AG-Agent 在该扰动下损失更多。','',
+                 '| 条件 | Vanilla 差值 [95% CI]（百分点） | Circular 差值 [95% CI]（百分点） |','|---|---:|---:|']
+        for condition in ('remove','flip','wrong'):
+            display=[]
+            relative_effects[condition]={}
+            for metric in ('vanilla','circular'):
+                gap=np.subtract(changes['agent',metric,condition],changes['overlay',metric,condition])
+                delta=100*float(gap.mean());lo,hi=ci(gap)
+                relative_effects[condition][metric]=dict(delta_pp=delta,ci95_pp=[lo,hi])
+                display.append(f'{delta:+.2f} [{lo:+.2f}, {hi:+.2f}]')
+            header.append(f"| {condition} | {display[0]} | {display[1]} |")
         header+=['','## 单卡无缓存开销','','每个策略、种子和问题都从原图重新前向，调用动作使用新生成的工具证据。统计包含真实 API 等待和条件读出，模型初始化单独计时。','',
                  '| 策略 | 平均秒/题 | P50 | P95 | 工具调用 | API 请求 | API 输入 / 输出 token | GPU 采样峰值 GiB |','|---|---:|---:|---:|---:|---:|---:|---:|']
         byarm=defaultdict(list)
@@ -113,7 +134,7 @@ def publish(run,p5,dest):
         header.append(f"- Balanced-Pareto 相对 {baseline} 的平均耗时差为 {delta['delta_mean_seconds']:+.2f} 秒/题，来源配对 95% CI [{lo:+.2f}, {hi:+.2f}]。")
     header+=['','GPU 显存以 50 毫秒间隔采样，另存 PyTorch 分配器峰值。API 开销按回执 token 计量，缺少可独立核对的美元账单。各策略耗时总量、检测与姿态估计耗时、模型视觉与文本 token、Circular 结果和来源配对区间见 [完整统计](metrics.json)。']
     shutil.copyfile(run/'protocol.json',dest/'protocol.json')
-    store(dest/'metrics.json',dict(frames=frames,posthoc_human_frame_diagnostic=frame_diagnostic,interventions=effects,systems=cost))
+    store(dest/'metrics.json',dict(frames=frames,posthoc_human_frame_diagnostic=frame_diagnostic,interventions=effects,agent_minus_overlay_change=relative_effects,systems=cost))
     store(dest/'independent_recount.json',dict(**verified,questions=sha256(out)))
     store(dest/'audit.json',dict(source_run=str(run),source_freeze=sha256(run/'source_freeze.json'),
           frame_sha=sha256(run/'frames.json'),intervention_sha=sha256(run/'intervene/metrics.json'),
