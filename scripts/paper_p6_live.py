@@ -1,6 +1,6 @@
 """Measure the P6c uncached dev pipeline on one allowed GPU.
 
-Usage: RUN SEED [--attempt NAME]. Reload frozen weights once; each arm/item gets
+Usage: RUN SEED [--attempt NAME] [--gpu-index 1|2]. Reload frozen weights once; each arm/item gets
 a fresh receipt directory and physical forwards. Archive any interrupted attempt.
 """
 import argparse
@@ -101,7 +101,7 @@ def balanced_action(item, features, vocab, trained, gains, cfg, point):
     return bool(action(cfg['points'][point],u,np.array([features]))[0]),u[0]
 
 
-def profile(run,seed,attempt):
+def profile(run,seed,attempt,gpu_index=None):
     import torch
     from peft import PeftModel
     from transformers import AutoModelForImageTextToText,AutoProcessor
@@ -126,7 +126,7 @@ def profile(run,seed,attempt):
     adapter=asset(f'/{seed}/adapter/adapter_model.safetensors')
     base=Path('/root/nas/model/Qwen3.5-4B')
     assert sha256(base/'.spatialframe-download.json')==assets[str(base/'.spatialframe-download.json')]
-    gpu,_=idle()
+    gpu,_=idle(gpu_index)
     out=run/'live'/str(seed)/attempt
     out.mkdir(parents=True)
     start=time.perf_counter()
@@ -199,5 +199,6 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('run',type=Path);parser.add_argument('seed',type=int)
     parser.add_argument('--attempt',default='first')
+    parser.add_argument('--gpu-index',choices=('1','2'),help='require this permitted board to be idle')
     args=parser.parse_args()
-    profile(args.run.resolve(),args.seed,args.attempt)
+    profile(args.run.resolve(),args.seed,args.attempt,args.gpu_index)

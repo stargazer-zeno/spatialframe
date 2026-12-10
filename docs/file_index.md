@@ -1695,3 +1695,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p5_usage.py`（在用）RUN，从强直答、候选选择、像素几何、渲染审核与足端观察的原始请求回执复算终评资源，输出 api_resources.json。
 - `reports/paper_p5_final/`（已生成）P5 一次性终评中文报告、跨基准表、绝对与配对区间、逐题证据和资源回执；由 paper_p5_final_predict/score/recount/report 与 paper_p5_usage 生成，readme 中给出主指标、限制及原始审计位置。
 - `scripts/paper_p6_delivery.py`（在用）RUN P5_REPORT P6_REPORT，在最终全套测试结束后校验已交付 P5 指纹、三项 P6 结果、每个实测记录与导出逐题行，生成交接清单和运行封存摘要。
+- `artifacts/runs/p6_20261210T142009Z_pengxingchen-91/card2_live.sh`（NAS）在空闲的 GPU 2 上依次执行三个完整种子并核验、交付 P6c；`live/<seed>/` 分尝试保留实测和原始 API 回执。

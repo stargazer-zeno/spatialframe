@@ -4,6 +4,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from paper_p6_intervene import crop,disjoint
@@ -11,9 +12,18 @@ from paper_p6_causal import flip_option
 from paper_p6_live import usage
 from paper_p6_publish import verify_request_cost
 from paper_p6_delivery import test_counts as parse_suite
+from paper_p4_sft import idle
 
 
 class InterventionTests(unittest.TestCase):
+    def test_requested_board_is_checked_against_allowed_idle_boards(self):
+        with patch('paper_p4_sft.free_gpus',return_value=([('1','uuid1'),('2','uuid2')],'snapshot')), \
+                patch('paper_p4_sft.subprocess.check_output',return_value=''), patch.dict('os.environ'):
+            self.assertEqual(idle('2'),('uuid2','snapshot'))
+            self.assertEqual(idle(),('uuid1','snapshot'))
+            with self.assertRaises(ValueError):
+                idle('0')
+
     def test_delivery_accepts_finished_suite_only(self):
         self.assertEqual(parse_suite('Ran 11 tests in 1.2s\n\nOK (skipped=1)\n')['passed'],10)
         for partial in ('test_example ... ok','Ran 11 tests in 1.2s\n\nFAILED (failures=1)'):

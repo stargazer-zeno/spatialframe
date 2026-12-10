@@ -22,12 +22,16 @@ from mirrorframe.io import sha256,write_json as save
 MODEL=Path('/root/nas/model/Qwen3.5-9B')
 
 
-def idle():
+def idle(gpu_index=None):
+    """Select an idle permitted 3090, optionally restricted to a specific board."""
+    allowed=('1','2') if gpu_index is None else (str(gpu_index),)
+    if any(index not in ('1','2') for index in allowed):
+        raise ValueError('Only GPU 1 or 2 can be used')
     deadline=time.monotonic()+60
     while True:
         available,raw=free_gpus()
         busy=subprocess.check_output(['nvidia-smi','--query-compute-apps=gpu_uuid','--format=csv,noheader'],text=True).splitlines()
-        selected=next((u for i,u in available if i in ('1','2') and u not in busy),None)
+        selected=next((u for i,u in available if i in allowed and u not in busy),None)
         if selected:
             os.environ['CUDA_VISIBLE_DEVICES']=selected
             return selected,raw
