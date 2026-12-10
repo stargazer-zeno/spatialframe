@@ -170,6 +170,17 @@ def publish(run,report):
     for size in ('4B','9B'):
         for name in ('SFT-Cyclic','R-Marked','Init'):
             lines.append(f"| {size} | {name} | {r[size]['screen']['arms'][name]['vanilla']['accuracy']:.2%} | {r[size]['pair_accuracy'][name]['vanilla']:.2%} |")
+    resource=load(run/'api_resources.json')
+    if resource['original_direct_seal']!=sha256(run/'direct/seal.json') or resource['upstream_evidence_seal']!=sha256(run/'evidence_seal.json'):
+        raise ValueError('API cost receipts disagree with released run')
+    store(report/'resources.json',resource)
+    lines+=['','## 终评 API 用量','','按真实请求回执统计，包含重试。输入和输出 token 为服务端回传量。研究采集和机器标注的开销另见各自报告。','',
+            '| 环节 | 请求尝试 | HTTP 200 | 带用量回执 | 输入 token | 输出 token | 返回模型 |',
+            '|---|---:|---:|---:|---:|---:|---|']
+    for stage,rec in resource['stages'].items():
+        models=', '.join(rec['returned_models'])
+        lines.append(f"| {stage} | {rec['requests']} | {rec['http_200']} | {rec['usage_receipts']} | {rec['prompt_tokens']:,} | {rec['completion_tokens']:,} | {models} |")
+    lines+=['','各环节状态、图像和思考 token 明细见 [用量回执汇总](resources.json)。未取得可独立核验的美元账单。']
     lines+=['',f'624 条工具回执中有 {sum(availability.values())} 条产生可用标记图。工具失败保留在分母内。所有题型、工作点、逐种子转移及来源配对区间见 [metrics.json](metrics.json)，核验见 [独立复算](independent_recount.json)。','',
             '![双规模身体题准确率](body_accuracy.png)']
     (report/'README.md').write_text('\n'.join(lines)+'\n')

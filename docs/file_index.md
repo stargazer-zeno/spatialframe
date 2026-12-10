@@ -1692,3 +1692,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `tests/test_paper_p6_interventions.py`（在用）测试四选翻转保持前后轴、框与裁剪边界及真实 API 尝试的计数。
 - `scripts/paper_p6_publish.py`（在用）RUN P5_REPORT DEST，导出三项实验逐题结果并独立核算参考系分解、因果转移和实测成本，生成中文论文表。
 - `scripts/paper_p6_profile_parity.py`（在用）RUN，以 P3a 开发集盲回执核验预选 100 题 × 三种子的逐题路由；实测脚本不读取核验结果。
+- `scripts/paper_p5_usage.py`（在用）RUN，从强直答、候选选择、像素几何、渲染审核与足端观察的原始请求回执复算终评资源，输出 api_resources.json。
