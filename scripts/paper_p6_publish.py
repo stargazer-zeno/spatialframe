@@ -152,11 +152,17 @@ def publish(run,p5,dest):
         header+=['','## 单卡无缓存开销','','每个策略、种子和问题都从原图重新前向，调用动作使用新生成的工具证据。统计包含真实 API 等待和条件读出，初始化单独计时。三种策略共享常驻的回答器、检测器与姿态模型，因此 Always-Skip 的显存数据包含常驻工具。','',
                  '| 策略 | 平均秒/题 | P50 | P95 | 工具调用 | API 请求 | API 输入 / 输出 token | GPU 采样峰值 GiB |','|---|---:|---:|---:|---:|---:|---:|---:|']
         byarm=defaultdict(list)
+        hardware={}
         provider_cache={arm:dict(attempts_reporting_cache=0,attempts_with_cached_tokens=0,reported_cached_input_tokens=0)
                         for arm in protocol['p6c']['arms']}
         for seed in protocol['seeds']:
             seal,=(run/'live'/str(seed)).glob('*/seal.json');assert sha256(seal)==cost['bindings'][str(seed)]
-            for r in rows(seal.parent/'measurements.jsonl'):
+            binding=load(seal.parent/'binding.json')
+            trials=rows(seal.parent/'measurements.jsonl')
+            hardware[str(seed)]=dict(gpu=binding['gpu'],attempt=seal.parent.name,startup_seconds=binding['startup_seconds'],
+                                     mean_seconds={arm:statistics.mean(r['wall_seconds'] for r in trials if r['arm']==arm)
+                                                   for arm in protocol['p6c']['arms']})
+            for r in trials:
                 verified['api_attempts_recounted']+=verify_request_cost(seal.parent/r['arm']/r['id'],r,provider_cache[r['arm']])
                 append(dict(stage='live',seed=seed,gold=gold[r['id']],**r));byarm[r['arm']].append(r)
         for arm,v in cost['arms'].items():
@@ -181,6 +187,12 @@ def publish(run,p5,dest):
     for baseline,delta in cost['balanced_minus'].items():
         lo,hi=delta['ci95_seconds']
         header.append(f"- Balanced-Pareto 相对 {baseline} 的平均耗时差为 {delta['delta_mean_seconds']:+.2f} 秒/题，来源配对 95% CI [{lo:+.2f}, {hi:+.2f}]。")
+    header+=['','每个种子的三个策略在同一张 RTX 3090 上交替运行。下表给出物理卡 UUID、计时前的初始化开销及各策略平均秒数。不同种子的绝对耗时也受运行时段、API 服务和设备差异影响。','',
+             '| 种子 | GPU UUID | 初始化秒数 | Always-Skip 秒/题 | Always-Call 秒/题 | Balanced-Pareto 秒/题 |',
+             '|---|---|---:|---:|---:|---:|']
+    for seed,device in hardware.items():
+        means=device['mean_seconds']
+        header.append(f"| {seed} | {device['gpu']} | {device['startup_seconds']:.2f} | {means['Always-Skip']:.2f} | {means['Always-Call']:.2f} | {means['Balanced-Pareto']:.2f} |")
     header+=['','无缓存口径指客户端逐题重算并发送新请求。供应商可在服务端复用部分输入，实测墙钟耗时包含这一行为。各策略回执里显式报告的缓存输入如下。','',
              '| 策略 | 含缓存字段的尝试 | 报告非零缓存的尝试 | 缓存输入 token |','|---|---:|---:|---:|']
     for arm,values in provider_cache.items():
@@ -203,7 +215,7 @@ def publish(run,p5,dest):
             header.append(f"| {name} | {val['completed_trials']} | {val['timed_seconds']:.2f} | {val['attempts']} | {val['usage_receipts']} | {val['prompt_tokens']} / {val['completion_tokens']} |")
     shutil.copyfile(run/'protocol.json',dest/'protocol.json')
     store(dest/'metrics.json',dict(frames=frames,posthoc_human_frame_diagnostic=frame_diagnostic,interventions=effects,agent_minus_overlay_change=relative_effects,systems=cost,provider_cache=provider_cache,
-                                  excluded_system_attempts=excluded))
+                                  excluded_system_attempts=excluded,systems_by_seed=hardware))
     store(dest/'independent_recount.json',dict(**verified,questions=sha256(out)))
     store(dest/'audit.json',dict(source_run=str(run),source_freeze=sha256(run/'source_freeze.json'),
           frame_sha=sha256(run/'frames.json'),intervention_sha=sha256(run/'intervene/metrics.json'),
