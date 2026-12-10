@@ -18,6 +18,27 @@ from paper_p1_metrics import GOLD
 from paper_p5_sources import load,rows,store
 
 
+def verify_request_cost(directory, measurement):
+    """Recount requests in this item's fresh directory, including retries and errors."""
+    attempts=sorted(directory.glob('**/*_attempts/*.json'))
+    if len(attempts)!=measurement['attempts']:
+        raise ValueError('attempt count differs from original HTTP receipts')
+    tokens=[0,0]
+    metered=0
+    for path in attempts:
+        attempt=load(path)
+        usage=(attempt.get('raw') or {}).get('usage')
+        if usage:
+            metered+=1
+            tokens[0]+=usage.get('prompt_tokens',0)
+            tokens[1]+=usage.get('completion_tokens',0)
+    if (metered,tokens[0],tokens[1])!=(measurement['usage_receipts'],measurement['prompt_tokens'],measurement['completion_tokens']):
+        raise ValueError('usage differs from original HTTP receipts')
+    if not measurement['call'] and attempts:
+        raise ValueError('skip arm sent an API request')
+    return len(attempts)
+
+
 def publish(run,p5,dest):
     frames=load(run/'frames.json');effects=load(run/'intervene/metrics.json');cost=load(run/'live/metrics.json')
     protocol=load(run/'protocol.json');out=dest/'questions.jsonl.gz'
@@ -117,6 +138,7 @@ def publish(run,p5,dest):
         for seed in protocol['seeds']:
             seal,=(run/'live'/str(seed)).glob('*/seal.json');assert sha256(seal)==cost['bindings'][str(seed)]
             for r in rows(seal.parent/'measurements.jsonl'):
+                verified['api_attempts_recounted']+=verify_request_cost(seal.parent/r['arm']/r['id'],r)
                 append(dict(stage='live',seed=seed,gold=gold[r['id']],**r));byarm[r['arm']].append(r)
         for arm,v in cost['arms'].items():
             obs=byarm[arm];times=[r['wall_seconds'] for r in obs];counts=v['totals']

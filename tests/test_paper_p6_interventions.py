@@ -9,6 +9,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 from paper_p6_intervene import crop,disjoint
 from paper_p6_causal import flip_option
 from paper_p6_live import usage
+from paper_p6_publish import verify_request_cost
 
 
 class InterventionTests(unittest.TestCase):
@@ -31,5 +32,8 @@ class InterventionTests(unittest.TestCase):
             (path/'01.json').write_text(json.dumps(rec))
             (path.parent/'pixel_audit.json').write_text(json.dumps(rec))
             totals=usage(root)
+            self.assertEqual(verify_request_cost(root,dict(totals,call=True)),2)
+            with self.assertRaisesRegex(ValueError,'usage differs'):
+                verify_request_cost(root,dict(totals,call=True,prompt_tokens=11))
             self.assertEqual((totals['attempts'],totals['usage_receipts'],totals['api_seconds'],
                               totals['prompt_tokens'],totals['completion_tokens']),(2,1,3,10,3))
