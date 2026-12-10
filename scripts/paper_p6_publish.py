@@ -85,6 +85,13 @@ def publish(run,p5,dest):
                     if metric=='Vanilla':
                         vals=' | '.join(f"{100*decomp[k]['accuracy']:.2f}%" for k in ('body','screen','both','body_only','screen_only'))
                         header.append(f'| {size} | {arm} | {vals} |')
+        header+=['','下表给出加入显式几何融合（Init 相对 R-Marked）后，两题均对率的变化。以元数据来源组为单位配对重采样 2,000 次。','',
+                 '| 规模 | 两题均对率差（百分点） | 95% 区间 | 新增两题均对（逐种子） | 失去两题均对（逐种子） |',
+                 '|---|---:|---|---|---|']
+        for size,section in frames['results'].items():
+            contrast=section['Vanilla']['paired_differences']['Init minus R-Marked']
+            lo,hi=contrast['ci95_pp']
+            header.append(f"| {size} | {contrast['delta_pp']:+.2f} | [{lo:+.2f}, {hi:+.2f}] | {contrast['fixed']} | {contrast['harmed']} |")
         header+=['','### 人体二选中的参考系切换','','以下为开封后的描述性拆分，仅用比较双方均为左右二选的人体题。按身体标签与画面标签是否同侧分组，全量预注册指标仍使用前表的 312 对。','',
                  '| 规模 | 标签关系 | 题对 | R-Marked 两题全对 | Init 两题全对 |',
                  '|---|---|---:|---:|---:|']
@@ -154,7 +161,14 @@ def publish(run,p5,dest):
         for arm,v in cost['arms'].items():
             obs=byarm[arm];times=[r['wall_seconds'] for r in obs];counts=v['totals']
             assert len(times)==300 and math.isclose(statistics.mean(times),v['mean_seconds']) and math.isclose(statistics.median(times),v['p50_seconds'])
+            tail=statistics.quantiles(times,n=100,method='inclusive')[94]
+            if not math.isclose(tail,v['p95_seconds']) or not math.isclose(math.fsum(times),v['total_wall_seconds']):
+                raise ValueError(f'{arm} tail latency or total time differs from timed trials')
+            if (max(r['device_peak_sampled'] for r in obs)!=v['device_peak_bytes']
+                    or max(r['cuda_peak_allocated'] for r in obs)!=v['torch_peak_allocated_bytes']):
+                raise ValueError(f'{arm} peak memory differs from timed trials')
             for k,t in counts.items():assert math.isclose(sum(r[k] for r in obs),t)
+            verified['systems_arms_recounted']+=1
             verified['physical_measurements']+=len(times)
             header.append(f"| {arm} | {v['mean_seconds']:.2f} | {v['p50_seconds']:.2f} | {v['p95_seconds']:.2f} | {counts['call']} | {counts['attempts']} | {counts['prompt_tokens']} / {counts['completion_tokens']} | {v['device_peak_bytes']/2**30:.2f} |")
     header+=['','每一行覆盖相同的 300 次实测（100 题 × 3 种子）。下表的组件耗时为逐题均值，检测器运行于 GPU，RTMW 姿态估计运行于 CPU。','',
