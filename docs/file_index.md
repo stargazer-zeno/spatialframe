@@ -1684,3 +1684,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p6_protocol.py`（在用）RUN P5_RUN，在开封前固定配对诊断、556 dev 干预和 100 题实测开销的协议与清单。
 - `scripts/paper_p6_frames.py`（在用）P6_RUN P5_REPORT，使用独立复算的单题数据生成双规模的同图配对诊断。
 - `artifacts/runs/p6_*/`（NAS 生成物）P6 协议、样本指纹与机理/效率原始结果。
+- `scripts/paper_p5_final_report.py`（在用）RUN REPORT，从独立复算后的 P5 数字生成中文汇总与身体题图。
+- `scripts/paper_p6_intervene.py`（在用）RUN prepare/forward，构造 dev 的可观察干扰目标并运行三种子错框前向。
+- `scripts/paper_p6_causal.py`（在用）RUN predict/grade，封存四种条件的 dev 答案后计算全量/受干预计数和置信区间。
+- `scripts/paper_p6_live.py`（在用）RUN SEED，逐题逐策略使用全新回执目录测量真实路由、检测、足端定位与回答耗时。
+- `scripts/paper_p6_profile_report.py`（在用）RUN，校验三种子无缓存测量记录并统计延迟、token、显存和配对差值。
+- `tests/test_paper_p6_interventions.py`（在用）测试四选翻转保持前后轴、框与裁剪边界及真实 API 尝试的计数。
