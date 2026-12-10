@@ -93,6 +93,14 @@ def usage(folder):
     return totals
 
 
+def balanced_action(item, features, vocab, trained, gains, cfg, point):
+    query=[(item['question'],item['options'],features)]
+    sim=matrix(query,vocab)@trained.T
+    ix=np.argsort(-sim,axis=1,kind='stable')[:,:max(KS)]
+    u=utilities(ix,np.take_along_axis(sim,ix,axis=1),gains,cfg['k'])
+    return bool(action(cfg['points'][point],u,np.array([features]))[0]),u[0]
+
+
 def profile(run,seed,attempt):
     import torch
     from peft import PeftModel
@@ -166,11 +174,7 @@ def profile(run,seed,attempt):
                     raw=gate.public_raw_choice(d,[text_body(o) for o in item['options']])
                     request=arm=='Always-Call'
                     if arm=='Balanced-Pareto':
-                        query=[(item['question'],item['options'],d.features)]
-                        sim=matrix(query,vocab)@trained.T
-                        ix=np.argsort(-sim,axis=1,kind='stable')[:,:max(KS)]
-                        u=utilities(ix,np.take_along_axis(sim,ix,axis=1),gains,routecfg['k'])
-                        request=bool(action(routecfg['points'][plan['p6c']['router']],u,np.array([d.features]))[0])
+                        request,_=balanced_action(item,d.features,vocab,trained,gains,routecfg,plan['p6c']['router'])
                     costs=dict(detector_s=0.,pose_s=0.,locator_s=0.)
                     prediction=raw
                     if request:

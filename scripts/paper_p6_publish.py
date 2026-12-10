@@ -86,6 +86,15 @@ def publish(run,p5,dest):
             for k,t in counts.items():assert math.isclose(sum(r[k] for r in obs),t)
             verified['physical_measurements']+=len(times)
             header.append(f"| {arm} | {v['mean_seconds']:.2f} | {v['p50_seconds']:.2f} | {v['p95_seconds']:.2f} | {counts['call']} | {counts['attempts']} | {counts['prompt_tokens']} / {counts['completion_tokens']} | {v['device_peak_bytes']/2**30:.2f} |")
+    header+=['','每一行覆盖相同的 300 次实测（100 题 × 3 种子）。下表的组件耗时为逐题均值，检测器运行于 GPU，RTMW 姿态估计运行于 CPU。','',
+        '| 策略 | 题内端到端总秒数 | 检测秒/题 | 姿态秒/题 | API 秒/题 | 本地视觉 / 文本 token 每题 | 原序答对数（逐种子） |',
+        '|---|---:|---:|---:|---:|---:|---|']
+    for arm,v in cost['arms'].items():
+        n=v['measured_runs'];tot=v['totals']
+        header.append(f"| {arm} | {v['total_wall_seconds']:.2f} | {tot['detector_s']/n:.3f} | {tot['pose_s']/n:.3f} | {tot['api_seconds']/n:.2f} | {tot['visual_tokens']/n:.1f} / {tot['text_tokens']/n:.1f} | {v['correct_by_seed']} |")
+    for baseline,delta in cost['balanced_minus'].items():
+        lo,hi=delta['ci95_seconds']
+        header.append(f"- Balanced-Pareto 相对 {baseline} 的平均耗时差为 {delta['delta_mean_seconds']:+.2f} 秒/题，来源配对 95% CI [{lo:+.2f}, {hi:+.2f}]。")
     header+=['','GPU 显存以 50 毫秒间隔采样，另存 PyTorch 分配器峰值。API 开销按回执 token 计量，缺少可独立核对的美元账单。各策略耗时总量、检测与姿态估计耗时、模型视觉与文本 token、Circular 结果和来源配对区间见 [完整统计](metrics.json)。']
     shutil.copyfile(run/'protocol.json',dest/'protocol.json')
     store(dest/'metrics.json',dict(frames=frames,interventions=effects,systems=cost))

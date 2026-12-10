@@ -18,6 +18,7 @@ def summarize(run):
     ids=load(run/'profile_ids.json')
     source={r['id']:r['source_group'] for r in load(INPUT/'dev.json')}
     ci=bootstrap([source[k] for k in ids])
+    preflight=load(run/'live_router_preflight.json')
     records=[]
     bindings={}
     for seed in protocol['seeds']:
@@ -51,7 +52,13 @@ def summarize(run):
     diffs={base:dict(delta_mean_seconds=float((walls['Balanced-Pareto']-walls[base]).mean()),
                      ci95_seconds=(np.array(ci(walls['Balanced-Pareto']-walls[base]))/100).tolist())
            for base in ('Always-Skip','Always-Call')}
+    parity={}
+    for seed,bank in zip(protocol['seeds'],records,strict=True):
+        expected=preflight['results'][str(seed)]['actions']
+        mismatch=[key for key in ids if bank[key,'Balanced-Pareto']['call']!=expected[key]]
+        parity[str(seed)]=dict(checked=len(ids),mismatches=mismatch)
     store(run/'live/metrics.json',dict(arms=result,balanced_minus=diffs,bindings=bindings,
+                                      live_action_parity=parity,preflight=sha256(run/'live_router_preflight.json'),
                                       device_peak_sampling_ms=50,dollars=None,
                                       fee_note='no independent per-request billing ledger; report actual tokens'))
 

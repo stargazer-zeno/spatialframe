@@ -73,7 +73,7 @@ def predict(run):
         assert sha256(policy_file)==assets[str(policy_file)]
         policy=gate.Policy.from_dict(load(policy_file))
         bank=P1/'ablation_inputs'/seed/'dev.json'
-        assert sha256(bank)==load(P1/'ablation_inputs/seal.json')[seed+'/dev.json']
+        assert sha256(bank)==load(P1/'ablation_inputs/seal.json')[str(bank.relative_to(P1))]
         ref=P1/'ablations'/seed/'dev.json'
         assert sha256(ref)==load(ref.parent/'seal.json')['dev']
         physical=run/'intervene'/seed/'scores.jsonl'

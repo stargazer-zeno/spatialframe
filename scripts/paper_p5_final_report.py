@@ -5,10 +5,13 @@ Weights and the detailed raw tool and upload receipts remain in the NAS run.
 """
 from pathlib import Path
 import sys
+import gzip
 import json
+import numpy as np
 from collections import Counter
 from PIL import Image,ImageDraw,ImageFont
-from paper_p5_final_run import PUBLIC,COLLECTION
+from paper_p5_final_run import PUBLIC,COLLECTION,ROOT
+from paper_p5_final_score import bootstrap
 from paper_p5_sources import load,store
 from mirrorframe.io import sha256
 
@@ -30,6 +33,55 @@ def chart(path,series):
             draw.text((x+4,y+off-3),f'{p*100:.1f}',fill=color,font=font)
     draw.text((260,602),'4B (blue)     9B (orange)     |     312 same-target photographs',font=font,fill='black')
     im.save(path)
+
+
+def absolute_intervals(report):
+    """Reconstruct sample-wise accuracy before applying the source bootstrap."""
+    by_frame = {}
+    with gzip.open(report/'questions.jsonl.gz','rt') as stream:
+        for line in stream:
+            row = json.loads(line)
+            by_frame.setdefault(row['size']+'/'+row['frame'],[]).append(row)
+    result = {}
+    for key,records in by_frame.items():
+        ci = bootstrap([row['group'] for row in records])
+        seeds = sorted(records[0]['seeds'])
+        arms = records[0]['seeds'][seeds[0]]['predictions']
+        intervals = result[key] = {}
+        for arm in arms:
+            entries = []
+            for seed in seeds:
+                slots = [r['seeds'][seed]['predictions'][arm] for r in records]
+                entries.append([[z[0]==r['gold'], all(x==r['gold'] for x in z)] for z,r in zip(slots,records,strict=True)])
+            values = np.array(entries)
+            intervals[arm] = {metric:ci(values[:,:,i]) for i,metric in enumerate(('vanilla','circular'))}
+    return result
+
+
+def main_table(results, plan):
+    sources = {name:ROOT/'reports'/name/'metrics.json' for name in
+               ('paper_p1_baselines','paper_p3a_routing','paper_p4_scale_9b')}
+    baseline = load(sources['paper_p1_baselines'])['test']['arms']
+    route4 = load(sources['paper_p3a_routing'])['test']
+    scale = load(sources['paper_p4_scale_9b'])['test']['arms']
+    table = []
+    for size in ('4B','9B'):
+        routes = plan['routes'][size]
+        matched = {label+' CE-budget':arms['CE-budget'] for label,arms in routes['rate_matched'].items()}
+        for label,arm in [('Zero-shot','Base'),('SFT-Single','SFT-Single'),('SFT-Cyclic','SFT-Cyclic'),
+                ('RO','RO'),('R-Marked','R-Marked'),('Init','Init'),('Always-Call','Always-Call'),
+                ('Gemini Direct','Gemini Direct'),*routes['picks'].items(),*matched.items()]:
+            if size=='4B':
+                name = 'Gemini-3.8-flash' if arm=='Gemini Direct' else arm
+                hist = baseline[name] if name in baseline else route4[name]
+            else:
+                name = {'Base':'Zero-shot','Gemini Direct':'Gemini'}.get(arm,arm)
+                hist = scale[name]
+            new = results[size]['body']['arms'][arm]
+            table.append(dict(size=size,method=label,point=arm,
+                official={k:hist[k]['mean'] for k in ('vanilla','circular')},
+                p5={k:new[k]['accuracy'] for k in ('vanilla','circular')}))
+    return dict(official_n=1107,p5_body_n=312,rows=table,source_sha256={k:sha256(v) for k,v in sources.items()})
 
 
 def publish(run,report):
@@ -55,6 +107,17 @@ def publish(run,report):
     for size in ('4B','9B'):
         for name,entry in r[size]['body']['arms'].items():
             lines.append(f"| {size} | {name} | {entry['vanilla']['accuracy']:.2%} | {entry['circular']['accuracy']:.2%} | {entry['tool_call_rate']:.2%} | {entry['vanilla']['correct_by_seed']} |")
+    intervals=absolute_intervals(report)
+    store(report/'accuracy_intervals.json',dict(unit='percent',seed=20260920,draws=2000,intervals=intervals))
+    table=main_table(r,plan)
+    store(report/'main_table.json',table)
+    lines+=['','## 官方历史测试与新来源身体题','','两列分别按各自的参考答案评分。官方历史测试曾用于开发。新来源采用单模型参考答案，题型比例和采样来源也发生了变化。','',
+            '| 规模 | 分支 | 官方 1,107（Vanilla / Circular） | 新来源 312（Vanilla / Circular） |',
+            '|---|---|---:|---:|']
+    for row in table['rows']:
+        values=[' / '.join(f"{row[split][k]:.2%}" for k in ('vanilla','circular')) for split in ('official','p5')]
+        lines.append(f"| {row['size']} | {row['method']} | {values[0]} | {values[1]} |")
+    lines+=['','各分支绝对准确率的 95% 来源聚类区间见 [区间明细](accuracy_intervals.json)。']
     lines+=['','## 显式几何与路由结果','']
     for size in ('4B','9B'):
         body=r[size]['body']
