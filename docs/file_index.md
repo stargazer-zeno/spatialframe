@@ -1709,3 +1709,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/paper_p6_live.py` 的分段入口接受已登记偏移，仍按全局题号轮转策略；各新题三种策略完成后持久化到独立尝试目录。
 - `tests/test_paper_p6_resume.py`（在用）覆盖末行截断、整题推进、策略顺序、重复测量与冻结动作校验。
 - `reports/paper_p6_mechanisms/protocol_amendment.json` 与 NAS 运行目录 `question_resume_v1/`（登记与生成物）绑定已审计的 78 题、原协议及分段程序，按尝试保存补测和重启记录。
+- `scripts/paper_p6_publish.py`（在用）汇总 P6 三项研究，按物理目录追溯分段题级证据，输出逐题记录和扣除正式测量后的额外费用。
+- `scripts/paper_p6_delivery.py`（在用）接受指定的完整测试日志，核对两次连续封存和一次分段封存，从全部物理请求独立复算正式和额外用量并生成清单。

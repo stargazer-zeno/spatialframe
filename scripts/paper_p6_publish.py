@@ -2,6 +2,7 @@
 
 Usage: RUN P5_REPORT DEST. Bind the detailed NAS measurements and export sufficient
 question-level observations to reproduce all three studies without models or API.
+For a segmented seed, read HTTP receipts at their physical source and charge only discarded work as overhead.
 """
 from collections import defaultdict
 import gzip
@@ -17,6 +18,7 @@ from mirrorframe.io import sha256
 from paper_p1_metrics import GOLD
 from paper_p5_sources import load,rows,store
 from paper_p6_live import usage
+from paper_p6_resume import STATE, complete_lines
 
 
 def verify_request_cost(directory, measurement, provider_cache=None):
@@ -49,16 +51,63 @@ def verify_request_cost(directory, measurement, provider_cache=None):
     return len(attempts)
 
 
+def receipt_origins(run, folder, data, binding):
+    """Resolve the physical attempt for each exported row using the signed question ranges."""
+    if binding.get('mode') != 'segmented':
+        return [folder] * len(data), []
+    source_map = folder / 'segments.json'
+    if (sha256(source_map) != binding['segments']
+            or sha256(run / STATE / 'amendment.json') != binding['amendment']):
+        raise ValueError('segmented binding mismatch')
+    parts = load(source_map)
+    result = []
+    for part in parts:
+        raw = run / part['source']
+        count = 3 * part['questions']
+        if (part['first_index'] * 3 != len(result) or sha256(raw/'measurements.jsonl') != part['rows']
+                or sha256(raw/'binding.json') != part['binding']):
+            raise ValueError('changed physical segment or gap in assembly')
+        original = complete_lines(raw/'measurements.jsonl')[:count]
+        if len(original) != count or original != data[len(result):len(result) + count]:
+            raise ValueError('segmented export differs from original measurements')
+        result.extend([raw] * count)
+    if len(result) != len(data):
+        raise ValueError('segmented source map does not cover all measurements')
+    return result, parts
+
+
+def discarded_work(folder, accepted):
+    """Subtract the accepted prefix once; keep attempts made after the last timed row."""
+    data = complete_lines(folder/'measurements.jsonl')
+    if data[:len(accepted)] != accepted:
+        raise ValueError('accepted rows must be an exact physical prefix')
+    remaining = data[len(accepted):]
+    costs = usage(folder)
+    for key in costs:
+        costs[key] -= sum(row[key] for row in accepted)
+        if key == 'api_seconds' and abs(costs[key]) < 1e-8:
+            costs[key] = 0.
+        if costs[key] < 0:
+            raise ValueError('negative discarded cost for ' + key)
+    if not remaining and not costs['attempts']:
+        return None
+    return dict(completed_trials=len(remaining), accepted_trials=len(accepted),
+                rows_sha256=sha256(folder/'measurements.jsonl') if (folder/'measurements.jsonl').exists() else None,
+                timed_seconds=math.fsum(row['wall_seconds'] for row in remaining), **costs)
+
+
 def publish(run,p5,dest):
     frames=load(run/'frames.json');effects=load(run/'intervene/metrics.json');cost=load(run/'live/metrics.json')
     protocol=load(run/'protocol.json');out=dest/'questions.jsonl.gz'
     dest.mkdir(parents=True,exist_ok=True)
     gold={r['id']:ord(r['answer'])-65 for r in rows(GOLD/'val_gold.jsonl')}
     header=['# P6 参考系、因果干预与系统效率','',
-        '本报告使用开封前冻结的协议。配对诊断覆盖 Gemini 单模型标注的 312 张照片，干预实验覆盖官方 556 道开发题，实测成本使用预先抽取的 100 道开发题。','',
+        '原协议在开封前冻结。配对诊断覆盖 Gemini 单模型标注的 312 张照片，干预实验覆盖官方 556 道开发题，实测成本使用预先抽取的 100 道开发题。','',
         '## 同图参考系诊断','','下表报告三个种子的原始排列平均正确率。两题均对要求同一张照片的身体题和画面题同时正确。','',
         '| 规模 | 方法 | 身体 | 画面 | 两题均对 | 仅身体对 | 仅画面对 |','|---|---|---:|---:|---:|---:|---:|']
     verified=defaultdict(int)
+    accepted_from_partial=defaultdict(list)
+    accounted_startups=set()
     with gzip.open(out,'xt',encoding='utf-8') as writer:
         def append(obj):writer.write(json.dumps(obj,ensure_ascii=False,separators=(',',':'))+'\n')
         dataset=defaultdict(dict)
@@ -159,11 +208,25 @@ def publish(run,p5,dest):
             seal,=(run/'live'/str(seed)).glob('*/seal.json');assert sha256(seal)==cost['bindings'][str(seed)]
             binding=load(seal.parent/'binding.json')
             trials=rows(seal.parent/'measurements.jsonl')
+            origins,parts=receipt_origins(run,seal.parent,trials,binding)
+            segments=[]
+            for part in parts:
+                begin=3*part['first_index']
+                selected=trials[begin:begin+3*part['questions']]
+                accounted_startups.add(run/part['source'])
+                summary={k:v for k,v in part.items() if k!='http_sha256'}
+                summary['selected_totals']={k:sum(r[k] for r in selected) for k in
+                                            ('attempts','usage_receipts','prompt_tokens','completion_tokens','wall_seconds')}
+                segments.append(summary)
             hardware[str(seed)]=dict(gpu=binding['gpu'],attempt=seal.parent.name,startup_seconds=binding['startup_seconds'],
+                                     timing_mode=binding.get('mode','continuous'),
+                                     segments=segments,
                                      mean_seconds={arm:statistics.mean(r['wall_seconds'] for r in trials if r['arm']==arm)
                                                    for arm in protocol['p6c']['arms']})
-            for r in trials:
-                verified['api_attempts_recounted']+=verify_request_cost(seal.parent/r['arm']/r['id'],r,provider_cache[r['arm']])
+            for r,origin in zip(trials,origins,strict=True):
+                if parts:
+                    accepted_from_partial[origin].append(r)
+                verified['api_attempts_recounted']+=verify_request_cost(origin/r['arm']/r['id'],r,provider_cache[r['arm']])
                 append(dict(stage='live',seed=seed,gold=gold[r['id']],**r));byarm[r['arm']].append(r)
         for arm,v in cost['arms'].items():
             obs=byarm[arm];times=[r['wall_seconds'] for r in obs];counts=v['totals']
@@ -193,26 +256,42 @@ def publish(run,p5,dest):
     for seed,device in hardware.items():
         means=device['mean_seconds']
         header.append(f"| {seed} | {device['gpu']} | {device['startup_seconds']:.2f} | {means['Always-Skip']:.2f} | {means['Always-Call']:.2f} | {means['Balanced-Pareto']:.2f} |")
+        if device['timing_mode']=='segmented':
+            amendment=run/STATE/'amendment.json'
+            shutil.copyfile(amendment,dest/'protocol_amendment.json')
+            shutil.copyfile(run/'live'/seed/STATE/'segments.json',dest/'segments.json')
+    if accepted_from_partial:
+        header.insert(4,'P6c 前两种子为连续实测。第三种子在多次中断后获准按整题续跑，沿用前 78 题并从第 79 题补测。该修订登记于补测前。详见[协议修订](protocol_amendment.json)与[分段来源](segments.json)。')
+        header+=['','### 末种子分段计时','','表中均值和分位数来自实际完成的逐题测量。第三种子的初始化栏为各段初始化秒数之和。各段之间的停机时间不计入逐题延迟。样本取自成功完成三种策略的整题，未完成题的等待可能使正式延迟低估实际重试成本。','',
+                 '| 种子 | 物理来源 | 纳入题号（从 1 开始） | 初始化秒 | 题内实测秒 | HTTP 请求 | 输入 / 输出 token |','|---|---|---:|---:|---:|---:|---:|']
+        for seed,device in hardware.items():
+            for part in device['segments']:
+                first=part['first_index']
+                span=f"{first+1}–{first+part['questions']}" if part['questions'] else '无'
+                v=part['selected_totals']
+                header.append(f"| {seed} | {part['source']} | {span} | {part['startup_seconds']:.2f} | {v['wall_seconds']:.2f} | {v['attempts']} | {v['prompt_tokens']} / {v['completion_tokens']} |")
     header+=['','无缓存口径指客户端逐题重算并发送新请求。供应商可在服务端复用部分输入，实测墙钟耗时包含这一行为。各策略回执里显式报告的缓存输入如下。','',
              '| 策略 | 含缓存字段的尝试 | 报告非零缓存的尝试 | 缓存输入 token |','|---|---:|---:|---:|']
     for arm,values in provider_cache.items():
         header.append(f"| {arm} | {values['attempts_reporting_cache']} | {values['attempts_with_cached_tokens']} | {values['reported_cached_input_tokens']} |")
     header+=['','GPU 显存以 50 毫秒间隔采样，另存 PyTorch 分配器峰值。API 开销按回执 token 计量，缺少可独立核对的美元账单。各策略耗时总量、检测与姿态估计耗时、模型视觉与文本 token、Circular 结果和来源配对区间见 [完整统计](metrics.json)。']
     excluded={}
-    for path in sorted((run/'live').glob('*/*/measurements.jsonl')):
-        folder=path.parent
+    physical=[p.parent for p in (run/'live').glob('*/*/measurements.jsonl')]
+    physical.extend((run/STATE/'attempts').glob('*/raw'))
+    for folder in sorted(physical):
         if (folder/'seal.json').exists():
             continue
-        trial_key=str(folder.relative_to(run/'live'))
-        partial=rows(path)
-        excluded[trial_key]=dict(completed_trials=len(partial),rows_sha256=sha256(path),
-                                 timed_seconds=math.fsum(r['wall_seconds'] for r in partial),**usage(folder))
+        extra=discarded_work(folder,accepted_from_partial.get(folder,[]))
+        if extra is not None:
+            root=run/'live' if folder.is_relative_to(run/'live') else run
+            extra['additional_startup_seconds']=0. if folder in accounted_startups else load(folder/'binding.json')['startup_seconds']
+            excluded[str(folder.relative_to(root))]=extra
     if excluded:
-        header+=['','### 中断运行的额外开销','','下表按未封存目录中的全部 HTTP 尝试计数，含中断题已落盘的请求。正式策略比较只使用三个完整种子各自的 300 条测量。','',
-                 '| 种子 / 尝试 | 已计时条数 | 已计时总秒数 | API 请求 | 带用量回执 | 输入 / 输出 token |',
-                 '|---|---:|---:|---:|---:|---:|']
+        header+=['','### 中断运行的额外开销','','下表统计正式测量以外的已计时条数与全部落盘请求，含中断题已发起的请求。已纳入正式结果的整题及其回执只计一次。缺少响应的请求费用未知。','',
+                 '| 种子 / 尝试 | 额外计时条数 | 额外计时秒数 | 额外初始化秒 | API 请求 | 带用量回执 | 输入 / 输出 token |',
+                 '|---|---:|---:|---:|---:|---:|---:|']
         for name,val in excluded.items():
-            header.append(f"| {name} | {val['completed_trials']} | {val['timed_seconds']:.2f} | {val['attempts']} | {val['usage_receipts']} | {val['prompt_tokens']} / {val['completion_tokens']} |")
+            header.append(f"| {name} | {val['completed_trials']} | {val['timed_seconds']:.2f} | {val['additional_startup_seconds']:.2f} | {val['attempts']} | {val['usage_receipts']} | {val['prompt_tokens']} / {val['completion_tokens']} |")
     shutil.copyfile(run/'protocol.json',dest/'protocol.json')
     store(dest/'metrics.json',dict(frames=frames,posthoc_human_frame_diagnostic=frame_diagnostic,interventions=effects,agent_minus_overlay_change=relative_effects,systems=cost,provider_cache=provider_cache,
                                   excluded_system_attempts=excluded,systems_by_seed=hardware))

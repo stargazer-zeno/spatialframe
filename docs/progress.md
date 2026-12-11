@@ -4,6 +4,8 @@
 
 ## P6c 末种子获准按题续跑，已锁定前 78 题
 
+补测使用已推送源码 01e739a0，主机 pengxingchen-91、GPU 1、容器 PID 1342225，作业 `20261211T032546Z-91-88135fc1`。进程外采样由 tmux `p6-question-observe` 写入 `question_resume_v1/telemetry/`。新进程从全局索引 78 开始，测量和请求保存在 `question_resume_v1/attempts/0001_20261211T032546Z-91-88135fc1/raw/`。各题三条已写入的记录可从首行顺序独立验证。
+
 2026-12-11，pengxingchen-91，分支 research/ag-agent-paper-20261207，修改基点 c0f076a7。采用经确认的[末种子分段协议](../reports/paper_p6_mechanisms/protocol_amendment.json)。已锁定旧作业 20261210T234722Z-91-f0d3ad49 的前 78 题、234 条实测，核对对应 HTTP 尝试、已封存的另外两个种子及推理时的路由动作。第 79 题的旧部分记录归入额外开销。续跑入口 `scripts/paper_p6_resume.py` 仅按冻结顺序补题，各题三种策略写齐后才推进；实际重启、各段初始化及重复请求单列。锁定记录与新物理尝试存入原 P6 运行目录的 `question_resume_v1/`。登记时尚需 22 题，最终交付按分段方法注明。
 
 ## P6c 此次重跑已中断，宿主机 PID 与过程日志已核对
