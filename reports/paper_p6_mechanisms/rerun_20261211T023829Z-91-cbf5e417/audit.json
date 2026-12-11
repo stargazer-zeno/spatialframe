@@ -1,0 +1,147 @@
+{
+  "job": "20261211T023829Z-91-cbf5e417",
+  "host": "pengxingchen-91",
+  "inference_commit": "87fde8998d8dbc895ca8a8f20ae3636c2e70905b",
+  "seed": 20261127,
+  "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+  "identity": {
+    "time_utc": "2026-12-11T02:40:26.165678+00:00",
+    "container_pid": 1335347,
+    "process_start_ticks": 1190810545,
+    "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+    "nvml_pid_memory": [
+      "4186531, 11036"
+    ],
+    "platform_gpu_snapshot_this_user": [
+      [
+        "pengxingchen-user_pengxingchen-1",
+        "1",
+        "4186531"
+      ]
+    ],
+    "limits": [
+      "Limit                     Soft Limit           Hard Limit           Units     ",
+      "Max cpu time              unlimited            unlimited            seconds   ",
+      "Max file size             unlimited            unlimited            bytes     ",
+      "Max data size             unlimited            unlimited            bytes     ",
+      "Max stack size            8388608              unlimited            bytes     ",
+      "Max core file size        unlimited            unlimited            bytes     ",
+      "Max resident set          unlimited            unlimited            bytes     ",
+      "Max processes             unlimited            unlimited            processes ",
+      "Max open files            1024                 524288               files     ",
+      "Max locked memory         8388608              8388608              bytes     ",
+      "Max address space         unlimited            unlimited            bytes     ",
+      "Max file locks            unlimited            unlimited            locks     ",
+      "Max pending signals       513820               513820               signals   ",
+      "Max msgqueue size         819200               819200               bytes     ",
+      "Max nice priority         0                    0                    ",
+      "Max realtime priority     0                    0                    ",
+      "Max realtime timeout      unlimited            unlimited            us        "
+    ],
+    "cgroup": "0::/",
+    "boot_id": "5455a88a-99a1-4cb5-9c45-2cac6b76ad6a"
+  },
+  "worker_exit": {
+    "seed": 20261127,
+    "pid": 1335347,
+    "returncode": -9,
+    "ended": 1796958743.2692964
+  },
+  "finish_utc": "2026-12-11T03:12:23.269296+00:00",
+  "queue_state": "failed",
+  "elapsed_seconds": 2004.3585159778595,
+  "complete_questions": 28,
+  "measurements": 84,
+  "checked_request_decisions": 84,
+  "financial_usage_from_receipts": {
+    "attempts": 91,
+    "usage_receipts": 89,
+    "prompt_tokens": 210240,
+    "completion_tokens": 66927
+  },
+  "open_requests": [
+    {
+      "path": "Always-Call/9d8d1ef36f3f4579821c/items/9d8d1ef36f3f4579821c/render_audit_attempts/00.json",
+      "started": "2026-12-11T03:10:38.831886+00:00"
+    }
+  ],
+  "sealed": false,
+  "verified_seals": {
+    "20261125": "3b73ba3165864f91a0b82f133fc7b230cdd6e90976915f523d97d4bc845e41b2",
+    "20261126": "6a6585beb27f9973cf0ecc0523ce0fe6a4e6d2189df0dd639d2f6cb86ee429ec"
+  },
+  "official_rows": 600,
+  "required_total": 900,
+  "samples": 68,
+  "first_sample": {
+    "utc": "2026-12-11T02:39:02.916451+00:00",
+    "queue": "running",
+    "vmstat": {
+      "oom_kill": 3
+    },
+    "cgroup": {
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "meminfo_kib": {
+      "MemAvailable": 118029388,
+      "SwapFree": 550356
+    },
+    "measurements": 0,
+    "attempts_in_completed_rows": 0,
+    "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+    "gpu_used_mib_free_mib_util_pct": [
+      "1, 24126, 0"
+    ],
+    "gpu_reported_pid_memory_mib": [],
+    "container_worker_pid": 1335347,
+    "worker_kib": {
+      "VmHWM": 481584,
+      "VmRSS": 481584,
+      "VmSwap": 0
+    }
+  },
+  "final_sample": {
+    "utc": "2026-12-11T03:12:47.352498+00:00",
+    "queue": "failed",
+    "vmstat": {
+      "oom_kill": 3
+    },
+    "cgroup": {
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "meminfo_kib": {
+      "MemAvailable": 118349076,
+      "SwapFree": 550356
+    },
+    "measurements": 84,
+    "attempts_in_completed_rows": 89,
+    "last_completed": {
+      "id": "032ae9c1c0925dda7282",
+      "arm": "Balanced-Pareto"
+    },
+    "gpu_uuid": "GPU-d1dfbcd1-99f5-e9ba-f62f-b2b50e596c95",
+    "gpu_used_mib_free_mib_util_pct": [
+      "1, 24126, 0"
+    ],
+    "gpu_reported_pid_memory_mib": [],
+    "container_worker_pid": 1335347
+  },
+  "in_flight_cost_note": "Receipts without usage have unknown billing.",
+  "raw_directory": "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/live/20261127/queue_20261211T023829Z-91-cbf5e417",
+  "file_sha256": {
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/process_logs/20261211T023829Z-91-cbf5e417/sample.py": "ad594ebf5f4bd34a51199919739ee308a8046f08e242584e9b56536de01f1924",
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/process_logs/20261211T023829Z-91-cbf5e417/samples.jsonl": "83843a5ca51be38a827f1c30d62a005c962fe67d4ccca56ba3526e18166efb71",
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/process_logs/20261211T023829Z-91-cbf5e417/identity.json": "1b293a1e74063b3f05c6755f45c985fd3b6e570e1ef0dfcbeac3345dc7417422",
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/process_logs/20261211T023829Z-91-cbf5e417/recap.py": "93a698f805fdccd6b44b9bb5901c7209d6da98995d051ddb453e193b2f25d2b7",
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/process_logs/20261211T023829Z-91-cbf5e417/boot_id": "142ec7df4ec417f3be94f081936bd0b1cc7af3f19af35f3c3704950b1854dec5",
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/process_logs/20261211T023829Z-91-cbf5e417/vmstat_initial": "03252fbceaa380f0cb28c4629a53616e5fbc14af746bf1e04eee3df52c3850dc",
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/process_logs/20261211T023829Z-91-cbf5e417/memory_events_initial": "28fe05a1d7b8467a03fb54454f7b6a130fab752864d0454f5f6c4a4b6ce307f2",
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/live/20261127/queue_20261211T023829Z-91-cbf5e417/measurements.jsonl": "3d4ac451a55abb20d50fe009dbc7cff4dde6c79e118694049ff08a5577155dbd",
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/live/20261127/queue_20261211T023829Z-91-cbf5e417/binding.json": "e7aaa166709b387aaa8da68d49804a5ce868876f5ef95afe771d098dad0223e2",
+    "/root/nas/spatialframe_tasks/ag-agent-paper-v1/artifacts/runs/p6_20261210T142009Z_pengxingchen-91/queue_20261211T023829Z-91-cbf5e417_resources.tsv": "939e7646e9ff5a35c8b65cb77a52f5d18ad892920d3143811b384f6a815456dd"
+  }
+}

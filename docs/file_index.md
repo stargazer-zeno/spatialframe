@@ -1703,3 +1703,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `reports/paper_p6_mechanisms/rerun_20261211T013058Z-91-6085ae15.json`（已生成）P6c 末种子本次重跑的退出状态、逐请求指纹、实测用量与完整测试凭证，供核对中断开销及正式封存进度。
 - `reports/paper_p6_mechanisms/termination_20261211.md`（在用）P6c 末种子 SIGKILL 取证记录。汇集运行回执、队列状态与系统计数，供按时间和容器身份核查终止来源。
 - `artifacts/runs/p6_20261210T142009Z_pengxingchen-91/process_logs/20261211T023829Z-91-cbf5e417/`（NAS）本次 P6c 末种子的进程外采样。sample.py 定时读取 GPU 占用、系统内存计数和逐题进度，samples.jsonl 按 UTC 记录运行过程，delivery.log 记录收尾状态。
+- `reports/paper_p6_mechanisms/rerun_20261211T023829Z-91-cbf5e417/`（已归档）本次 P6c 重跑的时间线、原始 30 秒采样、HTTP 用量及校验清单。对应 NAS process_logs 目录中的 recap.py 已逐条复核测量与路由动作，并生成 audit.json。
