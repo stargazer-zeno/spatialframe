@@ -15,6 +15,24 @@ from mirrorframe.io import sha256
 from paper_p5_sources import load,store
 
 
+def execution_trace(run):
+    """Preserve restart identities and available out-of-process samples with the portable report."""
+    state=run/'question_resume_v1'
+    attempts=[]
+    for registration in sorted((state/'attempts').glob('*/start.json')):
+        start=load(registration)
+        job=start['job']
+        log=state/'telemetry'/(job+'.jsonl')
+        status=Path('/root/nas/experiments/gpuq')/job/'worker-status.json'
+        entry=dict(start=start,start_sha256=sha256(registration),queue_status=load(status) if status.exists() else None)
+        if log.exists():
+            with log.open() as stream:
+                entry['samples']=[json.loads(line) for line in stream if line.endswith('\n')]
+            entry['samples_sha256']=sha256(log)
+        attempts.append(entry)
+    return dict(attempts=attempts,source=str(state))
+
+
 def verify_segmented_costs(run, report, metrics):
     """Independently follow source directories, checking row provenance and disjoint HTTP billing."""
     amendment=load(report/'protocol_amendment.json')
@@ -195,7 +213,8 @@ def verify(run, p5, report, test_log=None):
     names=('README.md','audit.json','protocol.json','metrics.json','questions.jsonl.gz','independent_recount.json','unittest.log')
     if any(v.get('timing_mode')=='segmented' for v in metrics['systems_by_seed'].values()):
         bind_file(report/'systems_cost_recount.json',verify_segmented_costs(run,report,metrics))
-        names+=('protocol_amendment.json','segments.json','systems_cost_recount.json')
+        bind_file(report/'resume_execution.json',execution_trace(run))
+        names+=('protocol_amendment.json','segments.json','systems_cost_recount.json','resume_execution.json')
     manifest=dict(files={k:sha256(report/k) for k in names},seeds=seeds,profile_measurements=len(expected),
                   source_run=str(run),tests=tests,p5_delivery=sha256(p5/'manifest.json'))
     bind_file(report/'manifest.json',manifest)

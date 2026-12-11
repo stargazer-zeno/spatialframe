@@ -261,7 +261,7 @@ def publish(run,p5,dest):
             shutil.copyfile(amendment,dest/'protocol_amendment.json')
             shutil.copyfile(run/'live'/seed/STATE/'segments.json',dest/'segments.json')
     if accepted_from_partial:
-        header.insert(4,'P6c 前两种子为连续实测。第三种子在多次中断后获准按整题续跑，沿用前 78 题并从第 79 题补测。该修订登记于补测前。详见[协议修订](protocol_amendment.json)与[分段来源](segments.json)。')
+        header[4:4]=['P6c 前两种子为连续实测。第三种子在多次中断后获准按整题续跑，沿用前 78 题并从第 79 题补测。该修订登记于补测前。[协议修订](protocol_amendment.json) · [分段来源](segments.json) · [续跑过程](resume_execution.json) · [请求独立复算](systems_cost_recount.json)','']
         header+=['','### 末种子分段计时','','表中均值和分位数来自实际完成的逐题测量。第三种子的初始化栏为各段初始化秒数之和。各段之间的停机时间不计入逐题延迟。样本取自成功完成三种策略的整题，未完成题的等待可能使正式延迟低估实际重试成本。','',
                  '| 种子 | 物理来源 | 纳入题号（从 1 开始） | 初始化秒 | 题内实测秒 | HTTP 请求 | 输入 / 输出 token |','|---|---|---:|---:|---:|---:|---:|']
         for seed,device in hardware.items():

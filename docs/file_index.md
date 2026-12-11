@@ -1711,3 +1711,6 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `reports/paper_p6_mechanisms/protocol_amendment.json` 与 NAS 运行目录 `question_resume_v1/`（登记与生成物）绑定已审计的 78 题、原协议及分段程序，按尝试保存补测和重启记录。
 - `scripts/paper_p6_publish.py`（在用）汇总 P6 三项研究，按物理目录追溯分段题级证据，输出逐题记录和扣除正式测量后的额外费用。
 - `scripts/paper_p6_delivery.py`（在用）接受指定的完整测试日志，核对两次连续封存和一次分段封存，从全部物理请求独立复算正式和额外用量并生成清单。
+
+- [P6 正式报告](../reports/paper_p6_mechanisms/README.md)汇总参考系题对、工具故障干预和 900 条系统实测。目录中的 `protocol.json`、`audit.json` 和 `manifest.json` 记录协议、来源与交付文件指纹，`metrics.json`、`questions.jsonl.gz`、`independent_recount.json` 和 `unittest.log` 保存统计、逐题记录、独立复算与完整测试日志。
+- P6c 末种子的[分段映射](../reports/paper_p6_mechanisms/segments.json)逐条关联物理运行与正式结果。[续跑过程](../reports/paper_p6_mechanisms/resume_execution.json)保存补测分配、退出状态与进程外采样。[请求核算](../reports/paper_p6_mechanisms/systems_cost_recount.json)记录正式请求和历次中断的额外用量。

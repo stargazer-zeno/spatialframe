@@ -2,6 +2,14 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## P6 已交付，P6c 三个种子共 900 条实测通过独立复算
+
+2026-12-11，北京时间。分支 `research/ag-agent-paper-20261207`，主机 `pengxingchen-91`。P6a、P6b 和 P6c 的[完整报告](../reports/paper_p6_mechanisms/README.md)已生成。P6c 每个策略覆盖同一批 100 道开发题和三个种子。Always-Skip、Always-Call、Balanced-Pareto 分别答对 208、247、245 次（各 300 次），每题平均耗时分别为 0.82、37.51、25.54 秒。Balanced-Pareto 相对 Always-Call 每题平均节省 11.97 秒，来源配对 95% 区间为 6.73 至 17.02 秒。
+
+前两种子沿用连续实测封存。末种子 `20261127` 按已登记的协议修订采用两个片段，前 78 题和后 22 题均有三个策略的完整记录。后 22 题由作业 `20261211T032546Z-91-88135fc1` 在同一张 3090（GPU 1）上一次补齐，容器 PID 1342225，宿主机 GPU 进程 PID 79123。补测从启动到退出共 25 分 58 秒，含初始化 39.34 秒。新增 71 次 HTTP 请求，全部返回用量，共计 161,418 输入和 60,601 输出 token。队列退出码为 0，GPU 已释放，本任务的采样和交付会话均已结束。[续跑记录](../reports/paper_p6_mechanisms/resume_execution.json)
+
+独立核对了 900 条实测、300 次冻结路由决定和 1,756 次原始 HTTP 尝试。858 次请求归入正式测量，另有 898 次归入中断开销。全套 unittest 共 564 项通过，0 失败，0 跳过。NAS 原始运行位于 `artifacts/runs/p6_20261210T142009Z_pengxingchen-91/`。P5 交付提交 `9e66734f`，本次补测源码 `01e739a0`，分段核算源码基点 `e512de98`。最终报告清单 SHA-256 为 `cef2be8dec3d6437ebe160f989be8d91d1f617a07f8cded369902ca6709aaeaa`。运行封存见 `seal.json`，远端交接记录见同一 NAS 运行目录的 `question_resume_v1/handoff.json`。本阶段实测和复算均已完成，可直接使用封存结果撰写论文。[请求核算](../reports/paper_p6_mechanisms/systems_cost_recount.json) · [报告清单](../reports/paper_p6_mechanisms/manifest.json)
+
 ## P6c 末种子获准按题续跑，已锁定前 78 题
 
 补测使用已推送源码 01e739a0，主机 pengxingchen-91、GPU 1、容器 PID 1342225，作业 `20261211T032546Z-91-88135fc1`。进程外采样由 tmux `p6-question-observe` 写入 `question_resume_v1/telemetry/`。新进程从全局索引 78 开始，测量和请求保存在 `question_resume_v1/attempts/0001_20261211T032546Z-91-88135fc1/raw/`。各题三条已写入的记录可从首行顺序独立验证。
