@@ -1699,3 +1699,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `artifacts/runs/p6_20261210T142009Z_pengxingchen-91/queued_runner/launch.py`（NAS）在 gpuq 分配的本机空闲卡上运行剩余完整种子，按运行写入设备凭证、内存及退出记录。
 - `artifacts/runs/p6_20261210T142009Z_pengxingchen-91/last_seed_runner/launch.py`（NAS）绑定前两个已验收种子的封存，在本机 gpuq 的独立作业中从头执行最后一个种子。
 - `reports/paper_p6_mechanisms/checkpoint_20261211/` 记录已完成的 P6a/b 指标与独立复算、两份正式 P6c 封存、五次中断的实际额外开销及当前测试结果。
+
+- `reports/paper_p6_mechanisms/rerun_20261211T013058Z-91-6085ae15.json`（已生成）P6c 末种子本次重跑的退出状态、逐请求指纹、实测用量与完整测试凭证，供核对中断开销及正式封存进度。
