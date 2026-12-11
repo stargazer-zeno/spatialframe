@@ -1701,3 +1701,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `reports/paper_p6_mechanisms/checkpoint_20261211/` 记录已完成的 P6a/b 指标与独立复算、两份正式 P6c 封存、五次中断的实际额外开销及当前测试结果。
 
 - `reports/paper_p6_mechanisms/rerun_20261211T013058Z-91-6085ae15.json`（已生成）P6c 末种子本次重跑的退出状态、逐请求指纹、实测用量与完整测试凭证，供核对中断开销及正式封存进度。
+- `reports/paper_p6_mechanisms/termination_20261211.md`（在用）P6c 末种子 SIGKILL 取证记录。汇集运行回执、队列状态与系统计数，供按时间和容器身份核查终止来源。
