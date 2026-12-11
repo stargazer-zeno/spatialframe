@@ -1704,3 +1704,8 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `reports/paper_p6_mechanisms/termination_20261211.md`（在用）P6c 末种子 SIGKILL 取证记录。汇集运行回执、队列状态与系统计数，供按时间和容器身份核查终止来源。
 - `artifacts/runs/p6_20261210T142009Z_pengxingchen-91/process_logs/20261211T023829Z-91-cbf5e417/`（NAS）本次 P6c 末种子的进程外采样。sample.py 定时读取 GPU 占用、系统内存计数和逐题进度，samples.jsonl 按 UTC 记录运行过程，delivery.log 记录收尾状态。
 - `reports/paper_p6_mechanisms/rerun_20261211T023829Z-91-cbf5e417/`（已归档）本次 P6c 重跑的时间线、原始 30 秒采样、HTTP 用量及校验清单。对应 NAS process_logs 目录中的 recap.py 已逐条复核测量与路由动作，并生成 audit.json。
+
+- `scripts/paper_p6_resume.py`（在用）登记 P6c 末种子分段修订，从首个未完成题启动同卡实测，核验配对动作、请求回执和顺序，完成后生成带来源映射的分段封存。
+- `scripts/paper_p6_live.py` 的分段入口接受已登记偏移，仍按全局题号轮转策略；各新题三种策略完成后持久化到独立尝试目录。
+- `tests/test_paper_p6_resume.py`（在用）覆盖末行截断、整题推进、策略顺序、重复测量与冻结动作校验。
+- `reports/paper_p6_mechanisms/protocol_amendment.json` 与 NAS 运行目录 `question_resume_v1/`（登记与生成物）绑定已审计的 78 题、原协议及分段程序，按尝试保存补测和重启记录。

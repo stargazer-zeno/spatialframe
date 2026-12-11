@@ -2,10 +2,12 @@
 
 Usage: RUN SEED [--attempt NAME] [--gpu-index 1|2]. Reload frozen weights once; each arm/item gets
 a fresh receipt directory and physical forwards. Archive any interrupted attempt.
+paper_p6_resume calls profile with a registered offset for question-level recovery.
 """
 import argparse
 import gzip
 import json
+import os
 from pathlib import Path
 import sys
 import threading
@@ -101,7 +103,7 @@ def balanced_action(item, features, vocab, trained, gains, cfg, point):
     return bool(action(cfg['points'][point],u,np.array([features]))[0]),u[0]
 
 
-def profile(run,seed,attempt,gpu_index=None):
+def profile(run,seed,attempt,gpu_index=None,*,segment_dir=None,first_index=0,amendment=None):
     import torch
     from peft import PeftModel
     from transformers import AutoModelForImageTextToText,AutoProcessor
@@ -127,7 +129,9 @@ def profile(run,seed,attempt,gpu_index=None):
     base=Path('/root/nas/model/Qwen3.5-4B')
     assert sha256(base/'.spatialframe-download.json')==assets[str(base/'.spatialframe-download.json')]
     gpu,_=idle(gpu_index)
-    out=run/'live'/str(seed)/attempt
+    if segment_dir is None and (first_index or amendment):
+        raise ValueError('A partial run requires a registered segment directory')
+    out=segment_dir if segment_dir is not None else run/'live'/str(seed)/attempt
     out.mkdir(parents=True)
     start=time.perf_counter()
     proc=AutoProcessor.from_pretrained(base,local_files_only=True)
@@ -146,11 +150,14 @@ def profile(run,seed,attempt,gpu_index=None):
         tokens['visual']+=visual
         tokens['text']+=int(kwargs['input_ids'].numel())-visual
     model.register_forward_pre_hook(count,with_kwargs=True)
-    store(out/'binding.json',dict(protocol=sha256(run/'protocol.json'),worker=sha256(Path(__file__)),gpu=gpu,
-             startup_seconds=time.perf_counter()-start,seed=seed,adapter=sha256(adapter),sample=sha256(ids)))
+    binding=dict(protocol=sha256(run/'protocol.json'),worker=sha256(Path(__file__)),gpu=gpu,
+             startup_seconds=time.perf_counter()-start,seed=seed,adapter=sha256(adapter),sample=sha256(ids))
+    if segment_dir is not None:
+        binding.update(first_index=first_index,amendment=amendment)
+    store(out/'binding.json',binding)
     arms=plan['p6c']['arms']
     with torch.inference_mode(),(out/'measurements.jsonl').open('x',buffering=1) as stream:
-        for index,key in enumerate(load(ids)):
+        for index,key in enumerate(load(ids)[first_index:],start=first_index):
             item=public[key]
             for arm in (arms[index%3:]+arms[:index%3]):
                 folder=out/arm/key
@@ -192,7 +199,11 @@ def profile(run,seed,attempt,gpu_index=None):
                     cuda_peak_allocated=torch.cuda.max_memory_allocated(),cuda_peak_reserved=torch.cuda.max_memory_reserved(),
                     device_peak_sampled=max(gpu_mem,default=None),visual_tokens=tokens['visual'],text_tokens=tokens['text'],
                     **costs,**usage(folder)))+'\n')
-    store(out/'seal.json',dict(rows=sha256(out/'measurements.jsonl'),binding=sha256(out/'binding.json')))
+            if segment_dir is not None:
+                stream.flush()
+                os.fsync(stream.fileno())
+    seal_name='segment_complete.json' if segment_dir is not None else 'seal.json'
+    store(out/seal_name,dict(rows=sha256(out/'measurements.jsonl'),binding=sha256(out/'binding.json')))
 
 
 if __name__=='__main__':
