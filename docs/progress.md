@@ -2,6 +2,12 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## 论文初稿已汇编，表 1–5 和图 2 已逐项核对
+
+2026-12-12，主机 `pengxingchen-91`，研究分支 `research/ag-agent-paper-20261207`。NAS 当日不可访问，在本地检出 `/root/local/spatialframe-paper-delivery-20261212`，使用远端封存提交 `bb1e354fa8843e71c691602ca72342d3d3076e20`。从先前读取原文件的缓存恢复了实验计划全文，与 P0 清单的 SHA-256 `5a958bdfbf687724438e44b723872328e7e6f314cb12261e88f74d79089bca94` 一致。按第 4 节生成[论文初稿](../reports/ag_agent_paper/README.md)、[图 2](../reports/ag_agent_paper/figure2.png)及[复现附录](../reports/ag_agent_paper/appendix.md)。此步在 CPU 上使用冻结数据，新增模型推理、GPU 训练和商业 API 请求均为零。
+
+表格程序复建全部 7 个表块，核对了 24 个新来源分支的原序与循环成绩、12 个跨规模消融单元格的纠错与致错，以及 P6c 全部 900 条实测的准确数、调用数、平均延迟与 token。原计划中的双视图和守门回答 RL 分别以实际 No-Go 和条件未触发登记。论文相关专项测试 42/42 通过。完整发现 564 项，563 通过，1 项因旧测试硬编码的 NAS 处理器路径 `/root/nas/model/Qwen3.5-4B` 不可访问而出错，0 跳过。可在 NAS 恢复后重验 `test_visual_agent_v1.VisualAgentTests.test_real_processor_masks_history`。下一步为作者审读论文与确定投稿版本。交接提交以远端 SHA 核对。
+
 ## P6 已交付，P6c 三个种子共 900 条实测通过独立复算
 
 2026-12-11，北京时间。分支 `research/ag-agent-paper-20261207`，主机 `pengxingchen-91`。P6a、P6b 和 P6c 的[完整报告](../reports/paper_p6_mechanisms/README.md)已生成。P6c 每个策略覆盖同一批 100 道开发题和三个种子。Always-Skip、Always-Call、Balanced-Pareto 分别答对 208、247、245 次（各 300 次），每题平均耗时分别为 0.82、37.51、25.54 秒。Balanced-Pareto 相对 Always-Call 每题平均节省 11.97 秒，来源配对 95% 区间为 6.73 至 17.02 秒。

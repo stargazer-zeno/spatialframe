@@ -1714,3 +1714,9 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - [P6 正式报告](../reports/paper_p6_mechanisms/README.md)汇总参考系题对、工具故障干预和 900 条系统实测。目录中的 `protocol.json`、`audit.json` 和 `manifest.json` 记录协议、来源与交付文件指纹，`metrics.json`、`questions.jsonl.gz`、`independent_recount.json` 和 `unittest.log` 保存统计、逐题记录、独立复算与完整测试日志。
 - P6c 末种子的[分段映射](../reports/paper_p6_mechanisms/segments.json)逐条关联物理运行与正式结果。[续跑过程](../reports/paper_p6_mechanisms/resume_execution.json)保存补测分配、退出状态与进程外采样。[请求核算](../reports/paper_p6_mechanisms/systems_cost_recount.json)记录正式请求和历次中断的额外用量。
+
+## AG-Agent 论文初稿与复现材料
+
+- [论文初稿](../reports/ag_agent_paper/README.md)（在用）汇集原实验计划表 1–5 与图 2，说明历史复评、新来源盲测、回答 RL 负结果、参考系干预及真实服务成本，供审阅论文结论。
+- [复现附录](../reports/ag_agent_paper/appendix.md)（在用）记录统计单位、协议调整、逐题证据位置和无需模型的复算命令。
+- [表格与绘图脚本](../reports/ag_agent_paper/render.py)（在用）从 P1–P6 和早期 GRPO 的封存 JSON 复建表格并核验正文，可用 Matplotlib 生成[图 2](../reports/ag_agent_paper/figure2.png)。PNG 为生成物，供论文排版使用。
