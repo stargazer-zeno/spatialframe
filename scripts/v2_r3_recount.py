@@ -63,6 +63,7 @@ def recount(run):
                     d = outcomes(z['direct'],y)
                     if split=='dev':
                         tally(seed,'dev/'+mode+'/clean',a,hit(local[key] if mode=='local' else dev[key]['clean']['agent'],y))
+                        tally(seed,'dev/'+mode+'/remove',outcomes(z[mode+'/remove'],y),hit(dev[key]['remove']['agent'],y))
                     else:
                         item = bank[key]
                         fallback = item['local']['proposed']=='none' if mode=='local' else item['called_fallback'][seed]
@@ -120,12 +121,12 @@ def publish(run):
         '用途：复核三种子训练、双轨循环前向、五折门禁及开发集抗噪结果。','',
         f"门禁判定 **{result['decision']}**。五折留出仅针对门控拟合，SFT 已见全部训练题。开发集和测试集有历史暴露，测试集本阶段仅封存特征。",'',
         f"NAS 运行目录 `{run}`。盲封存 SHA-256 为 `{proof['blind_sha256']}`。训练审计见该目录下的 training_audit.json。",'',
-        '| 设置 | 三种子题次 | Circular 命中 | 参照命中 | 错→对 | 对→错 | 净变化 pp（95% 来源配对区间） |',
+        '| 设置 | 三种子题次 | Circular 命中（准确率） | 参照命中（准确率） | 错→对 | 对→错 | 净变化 pp（95% 来源配对区间） |',
         '|---|---:|---:|---:|---:|---:|---:|']
     for arm,table in sorted(result['scores']['three_seed_pooled'].items()):
         v = table['Circular']
         lo,hi = v['delta_ci95']
-        lines.append(f"| {arm} | {v['n']} | {v['hits']} | {v['reference_hits']} | {v['wrong_to_right']} | {v['right_to_wrong']} | {100*v['net']/v['n']:.2f} [{100*lo:.2f}, {100*hi:.2f}] |")
+        lines.append(f"| {arm} | {v['n']} | {v['hits']}（{100*v['hits']/v['n']:.2f}%） | {v['reference_hits']}（{100*v['reference_hits']/v['n']:.2f}%） | {v['wrong_to_right']} | {v['right_to_wrong']} | {100*v['net']/v['n']:.2f} [{100*lo:.2f}, {100*hi:.2f}] |")
     lines.extend(['','旧 P2 困难样本策略报告每种子平均净变化 −3.67 题。当前门控按冻结训练折拟合，分别列出相对 Init 和当前原图的净变化。旧 P6b Hybrid 硬规则 flip / wrong 分别为 33.21% / 43.47%；开发集 Hybrid 使用同题同种子历史预测配对。Local clean 配对 R2，Local 故障配对受扰语义硬采纳，缺少提议则使用原图。','',
         'exposed 仅计可实际施加扰动的子集。无可用错框的样本在全分母复用清洁读出。remove 与单图原始输入相同。每种子、Vanilla 与 Circular 的全部整数、转移及区间见 metrics.json。','',
         '训练语料清单、计分定义与像素预算见 protocol.json。运行命令依次为 build_data、train、forward_and_gate.py grade、recount.py；前两条入口为 v2_r3_build_data.py 与 v2_r3_train.py，均传入同一运行目录。'])

@@ -211,6 +211,8 @@ def grade(run):
                     else:
                         ref = r2rows[key]['predictions'] if mode=='local' else p6rows[key]['predictions']['clean']['agent']
                         add(f'dev/{mode}/clean',r,y,clean,ref)
+                        remove_ref = p6rows[key]['predictions']['remove']['agent']
+                        add(f'dev/{mode}/remove',r,y,preds[mode+'/remove'],remove_ref)
                     for kind in ('flip','wrong_box'):
                         arm = mode+'/'+kind
                         proposal = r['proposals'][arm]
@@ -242,8 +244,8 @@ def grade(run):
     write(run/'metrics.json',dict(blind_sha256=digest(sealfile),scores=metrics,gate_cutoffs=policies,
         decision='Go' if passed else 'No-Go',old_p2_net_questions=-3.67,
         scope='Only the gate is cross-fitted. Train probes use SFT-exposed images.'))
-    
-    
+
+
 if __name__=='__main__':
     action,folder = sys.argv[1:]
     run = Path(folder)
