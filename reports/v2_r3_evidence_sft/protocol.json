@@ -1,0 +1,46 @@
+{
+  "stage": "R3",
+  "source_base": "3a10304b91a5f9a6f0216ef43d9d86fc3ae884a0",
+  "run": "artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91",
+  "seeds": [
+    20261125,
+    20261126,
+    20261127
+  ],
+  "rows": 2247,
+  "exposures": 4494,
+  "counts": {
+    "direct": 1348,
+    "clean": 1573,
+    "flip": 450,
+    "wrong_box": 449,
+    "boundary": 674
+  },
+  "epoch": 1,
+  "lr": 2e-05,
+  "optimizer": "AdamW, no weight decay, cosine to zero, online updates",
+  "grad_clip": 1.0,
+  "precision": "BF16 base, fp32 LoRA",
+  "pixel_limits": [
+    262144,
+    131072
+  ],
+  "expansion": 0.35,
+  "supervision": "single next assistant letter, all other targets masked",
+  "gate": "Fit choice of direct or clean by track, hard-pool membership and original top-two margin threshold on remaining four folds. SFT sees all train examples. Held-out status applies to gate only.",
+  "readout": "physical order argmax, ties earliest slot",
+  "bootstrap": {
+    "unit": "source_group",
+    "seed": 20260920,
+    "draws": 2000
+  },
+  "test": "blind feature preparation only",
+  "historical_exposure": true,
+  "evidence_verified": false,
+  "corpus": {
+    "train_20261125.json": "25b80316533c2a5d242651bf30f87a18ffdb0861021eb8e1f02274c72fdb8b44",
+    "train_20261126.json": "93eaa74e1719cec3a52b3e2d676352a994522f85973414fc375ec4e864f33a9c",
+    "train_20261127.json": "7b9cefbd6cc22580be13d675873c234544a9771277aba4e15df44d28f93a1c1d",
+    "train_public.json": "4552ddc9b87df308fcd742ab837ea8206037cde0a8c7bfb4c55e627c64b09748"
+  }
+}

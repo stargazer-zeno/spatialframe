@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## R3 训练语料与冒烟完成，三种子单卡作业运行中
+
+主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，源码起点 3a10304b，GPU 作业快照位于 `/root/nas/experiments/gpuq/20261213T175951Z-91-ac425705/source.json`。93 节点 efc06db748fc、子进程 2087124、RTX 4090，运行目录 `artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91`。共享工作树仍由本任务持有。训练集合 2,247 题，每种子 4,494 次曝光，smoke 重载 248,320 个词表 logits 逐项相等。模型/数据/训练门禁及失败回执见 [R3 报告](../reports/v2_r3_evidence_sft/README.md)。正式训练与后续盲前向由同一作业执行，待完整封存、评分、独立复算与最终远端核验。
+
 ## R2 全量盲评与独立复算已完成
 
 主控 pengxingchen-91，分支 research/ag-agent-v2-20261213。推理基点 173c009b 及源码快照见 [status.json](../reports/v2_r2_local_stack/status.json)；主控已独立重算三种子均值及其区间。93 节点单卡作业 20261213T150952Z-91-f3bf0177 已成功退出，主控依次完成 seal、grade、独立 recount。运行目录 `artifacts/runs/v2_r2_20261213T150950Z_pengxingchen-91`，三划分 2247/556/1107 条观察，18 份盲前向，0 外部 API，0 格式错误。封存 SHA-256 为 `bb7ab5cc5a1c6c1553519a734ff66955b1065dc4ac61ec976e3c3f982a935072`。两规模的分题型准确率、来源配对区间、计时及历史暴露见 [正式报告](../reports/v2_r2_local_stack/README.md)。全测 584 项通过。完整运行及模型在 NAS，Git 保留紧凑指标、封存和独立回执。下一步为核阅 R2 结果。

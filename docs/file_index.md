@@ -2,6 +2,17 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## FrameGuard v2 · R3 证据条件微调
+
+- [v2_r3_build_data.py](../scripts/v2_r3_build_data.py) 从封存训练回执、图像和最终训练标签生成双轨公开特征及三份监督清单。参数为新建的运行目录。
+- [v2_r3_train.py](../scripts/v2_r3_train.py) 读取训练清单和三份上游 LoRA，在单卡内执行冒烟、正式微调、重载与盲前向。
+- [v2_r3_audit.py](../scripts/v2_r3_audit.py) 从标签、曝光清单、优化日志与 safetensors 独立核验训练回执。
+- [v2_r3_forward_and_gate.py](../scripts/v2_r3_forward_and_gate.py) 生成双轨物理循环 logits，核验三划分行数及矩阵轴，并在封存后拟合五折门控、评分。
+- [v2_r3_recount.py](../scripts/v2_r3_recount.py) 使用运行目录独立复算门控选择和逐条件整数转移。
+- [test_v2_r3_evidence_sft.py](../tests/test_v2_r3_evidence_sft.py) 为 unittest 提供语义、错框、曝光、循环索引与门控的 CPU 测试。
+- [R3 报告](../reports/v2_r3_evidence_sft/README.md) 记录执行状态与验收范围。[协议](../reports/v2_r3_evidence_sft/protocol.json) 冻结训练分布与评分规则，[全测日志](../reports/v2_r3_evidence_sft/unittest.log) 保存发现测试的结果。
+- `artifacts/runs/v2_r3_*/` 为 NAS 生成目录。训练语料由 build_data 生成，权重与前向由 train 生成，分别见 corpus_seal、种子回执及成功运行的 blind/seal。
+
 ## FrameGuard v2 · R2 本地工具栈
 
 - [scripts/v2_r2_gpu_pipeline.py](../scripts/v2_r2_gpu_pipeline.py)：单卡入口。传入 RUN 后依次写两题探针、三划分观察、训练校准及双规模三种子盲前向；加 --smoke 仅执行探针。
