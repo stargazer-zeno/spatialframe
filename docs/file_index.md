@@ -2,6 +2,17 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## FrameGuard v2 · R0
+
+|路径|状态、用途与输入输出|
+|---|---|
+|[v2 总计划](plan/frameguard_ag_agent_v2_plan.md)|现行，原文同步自规划工作区，定义 R0–R6 的任务和验收条件。|
+|[v2_r0_setup.py](../scripts/v2_r0_setup.py)|现行 CPU 入口，从 NAS 封存清单、官方划分和两方回执生成五折索引、共识集、就绪记录及 SHA-256 封存。|
+|[v2_r0_recount.py](../scripts/v2_r0_recount.py)|独立 CPU 核验，从逐题原始回执、官方划分与历史指纹重建并核对发布清单，输出 independent_recount.json。|
+|[test_v2_r0_setup.py](../tests/test_v2_r0_setup.py)|现行专项测试，以合成分组和回执检验分层分折、四选语义、弃答与回执冲突。|
+|[R0 报告与使用说明](../reports/v2_r0_readiness/README.md)|现行报告。目录内生成的 JSON、日志按目录归档；seal.json 绑定协议、就绪记录、五折及三个共识集，独立复算绑定 seal。|
+|artifacts/runs/v2_r0_*|NAS 生成目录；由上述两个脚本写入，每次运行路径见 R0_readiness.json。上游私有回执和权重保留在其原位置。|
+
 [两步 GRPO 交付](../reports/interactive_grpo_v2/README.md)是本轮结果入口。目录内的逐题表、调用切换、训练曲线和资源清单来自同一次封存的三种子评测；完整权重、训练轨迹、恢复和成本记录位于清单指定的 NAS 路径。
 
 [GRPO 采样复算](../scripts/verify_interactive_grpo_sampling.py)用独立 CPU 随机数流重放二选调用动作，并重放由已记概率能唯一确定分布的终答。输入为真实轨迹、种子、断点和训练选项数，输出每项覆盖数和随机数状态一致性。

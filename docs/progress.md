@@ -2,6 +2,12 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## R0 已封存并独立复算，全绿验收待完成
+
+2026-12-13，主机 `pengxingchen-91`，分支 `research/ag-agent-v2-20261213`，基点 `bb1e354fa8843e71c691602ca72342d3d3076e20`。CPU 建档与复算已退出；本次无 GPU、外部付费 API、评测或训练任务。运行目录 `artifacts/runs/v2_r0_20261213T062512Z_pengxingchen-91/`，两份封存的 SHA-256 均为 `65d88345b502ed724d2774f4d80fc1efb71cdc0c313a5bb3b773ba59c17c188a`。源资产、脚本身份、输入输出与复核命令见 [R0 报告](../reports/v2_r0_readiness/README.md)。
+
+五折 450 / 450 / 449 / 449 / 449；Body 174、Screen 283、完整配对 121。逐题核验以及历史图和官方划分隔离通过。全量单测 561/567 通过，6 项 NAS 临时夹具错误，0 跳过。下一步是解决测试临时目录的文件系统要求，按原命令重跑至 567/567，交由独立验收。当前仅获授权 R0。
+
 ## P6 已交付，P6c 三个种子共 900 条实测通过独立复算
 
 2026-12-11，北京时间。分支 `research/ag-agent-paper-20261207`，主机 `pengxingchen-91`。P6a、P6b 和 P6c 的[完整报告](../reports/paper_p6_mechanisms/README.md)已生成。P6c 每个策略覆盖同一批 100 道开发题和三个种子。Always-Skip、Always-Call、Balanced-Pareto 分别答对 208、247、245 次（各 300 次），每题平均耗时分别为 0.82、37.51、25.54 秒。Balanced-Pareto 相对 Always-Call 每题平均节省 11.97 秒，来源配对 95% 区间为 6.73 至 17.02 秒。
