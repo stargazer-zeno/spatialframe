@@ -1,14 +1,43 @@
 {
   "version": "R2 audited local stack 2",
-  "splits": {"train":2247,"dev":556,"test":1107},
-  "seeds": ["20261125","20261126","20261127"],
-  "accept": [-2,-1,-0.5,0,0.5,1,1.5,2,3,4,6],
-  "gap": [0,0.25,0.5,1,1.5,2,3],
+  "splits": {
+    "train": 2247,
+    "dev": 556,
+    "test": 1107
+  },
+  "seeds": [
+    "20261125",
+    "20261126",
+    "20261127"
+  ],
+  "accept": [
+    -2,
+    -1,
+    -0.5,
+    0,
+    0.5,
+    1,
+    1.5,
+    2,
+    3,
+    4,
+    6
+  ],
+  "gap": [
+    0,
+    0.25,
+    0.5,
+    1,
+    1.5,
+    2,
+    3
+  ],
   "fit": "Separate 4B and 9B, pooled public families. Maximize three-seed total circular hits versus same-size original SFT-Cyclic, across all training items. Ties prefer fewer overrides, then higher accept and gap. Each R0 validation fold uses only the four other folds for fitting. Refit all training items for deployment.",
   "prediction": "Run selected crop physically for every accepted candidate. Override only with mapped anatomical vote. Otherwise use original SFT-Cyclic for every rotation.",
   "distance": "Same owner only. For RTMW use the signed pose_features margin. AP-10K requires every competing group visible at 0.2, normalized nearest/runner-up separation >=0.1 candidate diagonals. Horn and ear use both eyes.",
   "timing": "Observation plus readout wall time, including selected crop forwards. Replayed original logits cost is the measured replay path.",
   "inference": "Single offline GPU. Two training probes before full collection. Seal three splits, both sizes and all seeds before grade.",
   "ci": "2000 paired source_group bootstrap draws, seed 20260920, percentile intervals",
-  "evidence_verified": false
+  "evidence_verified": false,
+  "uncached_timing": "Separately measure end-to-end latency for the 20 smallest SHA256(R2-latency-v1/ + public ID) per evaluation split and seed. Add a physical original-image forward when the replay path returns original logits. These probes never determine predictions."
 }

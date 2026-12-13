@@ -68,7 +68,9 @@ def metrics(records):
                 samples = weights@np.bincount(idx,weights=d)/den
                 scores[metric][arm] = dict(hits=int(sum(vec)),accuracy=float(vec.mean()),delta=float(d.mean()),wrong_to_right=int(sum(d>0)),
                     right_to_wrong=int(sum(d<0)),delta_ci95=np.quantile(samples,[.025,.975]).tolist())
-        results[family] = dict(n=len(sub),mean_observation_and_readout_s=float(np.mean([r['seconds'] for r in sub])),
+        probes = [r['uncached_sample_seconds'] for r in sub if r.get('uncached_sample_seconds') is not None]
+        results[family] = dict(n=len(sub),uncached_sample_n=len(probes),
+                               uncached_sample_mean_s=float(np.mean(probes)) if probes else None,mean_observation_and_readout_s=float(np.mean([r['seconds'] for r in sub])),
                                scores=scores)
     return results
 
@@ -112,7 +114,7 @@ def grade(run):
                     arms = dict(refs[i],**base9.get(i,{}))
                     arms.update({'FrameGuard-Hybrid-R1':r1[i],'FrameGuard-Local-R2':r['predictions']})
                     records.append(dict(id=i,family=labels[i]['family'],source_group=it['source_group'],
-                        y='ABCD'.index(labels[i]['answer']),arms=arms,seconds=r['readout_seconds']+r['observation_seconds']))
+                        y='ABCD'.index(labels[i]['answer']),arms=arms,uncached_sample_seconds=r['uncached_sample_seconds'],seconds=r['readout_seconds']+r['observation_seconds']))
                 dest = run/'scored'/key
                 dest.mkdir(parents=True)
                 save(dest/'records.json',records)

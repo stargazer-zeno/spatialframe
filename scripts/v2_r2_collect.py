@@ -36,9 +36,15 @@ def target_part(row):
     question = row['question'].lower().replace('’', "'")
     # Limit the noun phrase to the interrogative, including possessives like
     # "which of the black bear's front hooves". Ignore subsequent predicates.
-    phrase = re.search(r"\bwhich\s+(?:(?:of\s+(?:the\s+)?[\w -]{1,40}?|[\w-]+)'s\s+)?"
-                       r"(?:(?:human|front|hind|rear|four|back)\s+)*([a-z]+)\b", question)
-    return PART_MAP.get(phrase[1] if phrase else '') or row['part'] or 'body part'
+    interrogative = re.search(r"\bwhich\s+(?:of\s+(?:(?:the|its)\s+)?)?",question)
+    if interrogative:
+        head = question[interrogative.end():]
+        noun = r"(?:(?:human|front|hind|rear|four|back)\s+)*([a-z]+)\b"
+        for prefix in ('', r"(?:[\w-]+\s+){0,3}[\w-]+'s?\s+"):
+            match = re.match(prefix+noun,head)
+            if match and match[1] in PART_MAP:
+                return PART_MAP[match[1]]
+    return row['part'] or 'body part'
 
 
 def pose_parts(points, owner, part, size):

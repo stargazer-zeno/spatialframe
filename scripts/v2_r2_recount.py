@@ -51,6 +51,8 @@ def recount(run):
             other = {r['id']:r['predictions'] for r in load(f)}
         public = load(frozen/(split+'.json'))
         for rec,blind,it in zip(rows,map(json.loads,path.read_bytes().splitlines()),public,strict=True):
+            if rec['uncached_sample_seconds']!=blind['uncached_sample_seconds']:
+                raise ValueError('Timing probe mismatch')
             if it['id']!=rec['id'] or it['source_group']!=rec['source_group'] or not np.isclose(
                     rec['seconds'],blind['readout_seconds']+blind['observation_seconds'],atol=1e-12,rtol=0):
                 raise ValueError('Source group, latency or item mismatch')
@@ -84,6 +86,10 @@ def verify_stats(key,rows,stats):
             raise ValueError(family)
         if not np.isclose(np.mean([r['seconds'] for r in sub]),entry['mean_observation_and_readout_s']):
             raise ValueError('Latency mismatch')
+        probes = [r['uncached_sample_seconds'] for r in sub if r['uncached_sample_seconds'] is not None]
+        if len(probes)!=entry['uncached_sample_n'] or (probes and not np.isclose(
+                sum(probes)/len(probes),entry['uncached_sample_mean_s'])):
+            raise ValueError('Timing sample mismatch')
         groups = sorted({r['source_group'] for r in sub})
         index = {name:i for i,name in enumerate(groups)}
         member = [index[r['source_group']] for r in sub]

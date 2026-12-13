@@ -13,3 +13,5 @@ AP-10K HRNet-W32 官方文件为 114,918,975 字节。完整指纹及两次队�
 单卡入口为 `python scripts/v2_r2_gpu_pipeline.py RUN`。模型复用于两题探针与三个划分的正式观察；每个读出规模只初始化一次基座。身份一致的 RUN 可以从训练或评价观察的已完成前缀接续。封存、计分与复算分别用 `python scripts/v2_r2_evaluate.py seal RUN`、`python scripts/v2_r2_evaluate.py grade RUN` 和 `python scripts/v2_r2_recount.py RUN`。历史 Pure-Local 仅有 dev 配对明细。
 
 预注册见 [protocol.json](protocol.json)，正式 GPU 提交前全套 582 项单测通过，见 [unittest.log](unittest.log)。
+
+首轮两题探针峰值 20,974,331,904 字节。全量公开题面复核发现 4 道训练题和 6 道测试题包含 `rhinoceros' hind hooves`、`which of its eyes` 等首版未覆盖的短语。首轮作业保留为过程记录。修订后用公开题面逐条检查，train/dev/test 的未解析部位均为 0。修正版在每个评测划分按公开 ID 散列固定抽取 20 题，另测需要原图回退时的物理循环前向耗时。

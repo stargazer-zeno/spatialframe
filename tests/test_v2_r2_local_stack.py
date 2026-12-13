@@ -52,6 +52,10 @@ class LocalStackTest(unittest.TestCase):
             ("Which hindlimb is next to the hoof?", "leg"),
             ("Only one eye is visible. Which ear is behind its leg?", "ear"),
             ("Which eye is hidden?", "eye"),
+            ("Which of the rhinoceros' hind hooves is farthest back?", "foot"),
+            ("Which of the bowlers' feet is raised?", "foot"),
+            ("Which of its eyes is not shown?", "eye"),
+            ("Which of the four limbs of the gibbon is bent?", "leg"),
             ("Which wrist is by the man's knee?", "wrist"),
             ("Which side of the picture contains a paw?", "hand")]:
             self.assertEqual(target_part(dict(question=question,part='hand')),part)

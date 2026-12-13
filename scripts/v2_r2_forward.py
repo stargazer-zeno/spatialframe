@@ -4,6 +4,7 @@ Usage: v2_r2_forward.py RUN SIZE SEED SPLIT. Rebuild the accepted anonymous
 crop from measured geometry. Fallbacks retain original frozen logits. No
 evaluation labels are inputs. Times include physical view and observation costs.
 """
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -84,6 +85,10 @@ def collect(run,size,seed,split,loaded=None,originals_by_id=None):
     checked(input_file,read(input_file.parent/'observations_manifest.json')['sha256'])
     out = run/'blind'/size/seed/split
     out.mkdir(parents=True,exist_ok=False)
+    # A fixed evaluation sample measures cold fallback forwards separately from
+    # the timed production replay, without feeding probe logits into decisions.
+    probe_ids = set(sorted((it['id'] for it in items), key=lambda key:
+        hashlib.sha256(('R2-latency-v1/'+key).encode()).digest())[:20]) if split!='train' else set()
     with (out/'rows.jsonl').open('x') as stream:
         for it,rec in zip(items,map(json.loads,input_file.read_bytes().splitlines()),strict=True):
             key = it['id']
@@ -105,9 +110,18 @@ def collect(run,size,seed,split,loaded=None,originals_by_id=None):
                 logits = cost.pop('logits')
                 vote = option(it,c)
             preds = cyclic(it['options'],raw) if vote is None else [vote]*len(it['options'])
+            elapsed = perf_counter()-start
+            probe_seconds = None
+            if key in probe_ids:
+                probe_seconds = elapsed + rec['observation_seconds']
+                if vote is None:
+                    probe_start = perf_counter()
+                    with Image.open(it['image']) as src:
+                        measure(model,proc,[src.convert('RGB')],it,None)
+                    probe_seconds += perf_counter()-probe_start
             stream.write(json.dumps(dict(id=key,logits=logits,predictions=preds,selected=k,vote=vote,
-                raw_reused=k is None,view_cost=cost,observation_seconds=rec['observation_seconds'],
-                readout_seconds=perf_counter()-start))+'\n')
+                raw_reused=vote is None,uncached_sample_seconds=probe_seconds,view_cost=cost,observation_seconds=rec['observation_seconds'],
+                readout_seconds=elapsed))+'\n')
     save(out/'manifest.json',dict(rows=len(items),sha256=sha(out/'rows.jsonl'),adapter=digest))
 
 
