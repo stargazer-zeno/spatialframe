@@ -15,3 +15,5 @@ AP-10K HRNet-W32 官方文件为 114,918,975 字节。完整指纹及两次队�
 预注册见 [protocol.json](protocol.json)，正式 GPU 提交前全套 582 项单测通过，见 [unittest.log](unittest.log)。
 
 首轮两题探针峰值 20,974,331,904 字节。全量公开题面复核发现 4 道训练题和 6 道测试题包含 `rhinoceros' hind hooves`、`which of its eyes` 等首版未覆盖的短语。首轮作业保留为过程记录。修订后用公开题面逐条检查，train/dev/test 的未解析部位均为 0。修正版在每个评测划分按公开 ID 散列固定抽取 20 题，另测需要原图回退时的物理循环前向耗时。 修正版全套 583 项通过，覆盖模型复用、切换顺序与全部 18 个前向入口。
+
+训练监督来自 `native_final_review_v2/train_gold.jsonl`。已核验 2247 个训练 ID、逐题选项数及清单 SHA-256。旧入口引用的 `native_official_v3/train_gold.jsonl` 仅 2152 行，其中 620 个冻结训练 ID 缺失。CPU 对三种子封存原图 logits 实际重放的训练 Circular 正确数为 4B 1669/1646/1685，9B 1699/1699/1701，各自分母 2247。新全套 584 项测试通过。

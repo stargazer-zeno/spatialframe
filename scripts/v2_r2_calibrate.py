@@ -44,6 +44,16 @@ def fit(rows):
     return max(trials,key=lambda x:(x['net_seed_hits'],-x['adopted'],x['accept'],x['gap']))
 
 
+def training_gold(items):
+    goldfile = ROOT/'data/annotations/native_final_review_v2/train_gold.jsonl'
+    checked(goldfile,read(goldfile.parent/'manifest.json')['outputs'][goldfile.name])
+    labels = list(map(json.loads,goldfile.read_bytes().splitlines()))
+    expected = {it['id']:len(it['options']) for it in items}
+    if len(labels)!=len(expected) or {r['id']:r['n'] for r in labels}!=expected:
+        raise ValueError('Training supervision axis mismatch')
+    return {r['id']:'ABCD'[:r['n']].index(r['answer']) for r in labels}
+
+
 def calibrate(run,banks=None):
     from v2_r2_forward import cyclic, originals
     split = 'train'
@@ -53,9 +63,7 @@ def calibrate(run,banks=None):
     bank = run/split/'observations.jsonl'
     checked(bank,read(bank.parent/'observations_manifest.json')['sha256'])
     items = read(FROZEN/'train.json')
-    goldfile = ROOT/'data/annotations/native_official_v3/train_gold.jsonl'
-    checked(goldfile,read(goldfile.parent/'manifest.json')['outputs'][goldfile.name])
-    gold = {r['id']:'ABCD'.index(r['answer']) for r in map(json.loads,goldfile.read_bytes().splitlines())}
+    gold = training_gold(items)
     records = list(map(json.loads,bank.read_bytes().splitlines()))
     if len(items)!=2247 or set(folds)!=set(gold) or set(gold)!={it['id'] for it in items}:
         raise ValueError('Incomplete training axes')

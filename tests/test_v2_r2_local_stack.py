@@ -143,3 +143,11 @@ class LocalStackTest(unittest.TestCase):
             self.assertEqual([c.args[1:4] for c in forward.call_args_list],
                              [(size,seed,split) for size in ('4B','9B') for seed in pipe.SEEDS
                               for split in pipe.SPLITS])
+
+    def test_frozen_training_label_axis(self):
+        from v2_r2_calibrate import training_gold
+        from v2_r2_collect import FROZEN, read
+        items = read(FROZEN/'train.json')
+        gold = training_gold(items)
+        self.assertEqual(len(gold),2247)
+        self.assertTrue(all(gold[it['id']] in range(len(it['options'])) for it in items))

@@ -39,5 +39,7 @@
   "inference": "Single offline GPU. Two training probes before full collection. Seal three splits, both sizes and all seeds before grade.",
   "ci": "2000 paired source_group bootstrap draws, seed 20260920, percentile intervals",
   "evidence_verified": false,
-  "uncached_timing": "Separately measure end-to-end latency for the 20 smallest SHA256(R2-latency-v1/ + public ID) per evaluation split and seed. Add a physical original-image forward when the replay path returns original logits. These probes never determine predictions."
+  "uncached_timing": "Separately measure end-to-end latency for the 20 smallest SHA256(R2-latency-v1/ + public ID) per evaluation split and seed. Add a physical original-image forward when the replay path returns original logits. These probes never determine predictions.",
+  "training_gold": "data/annotations/native_final_review_v2/train_gold.jsonl",
+  "training_gold_sha256": "3a9f93420974e7c2b2ffdab28570dc63b31485d922ba01a3a02e1b16f6291285"
 }
