@@ -1,38 +1,4 @@
 {
-  "run": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T133615Z_pengxingchen-91",
-  "source_commit": "86b4d509466b4de22054a4a745a8d6e757382e06",
-  "complete": false,
-  "coverage": {
-    "train": 0,
-    "dev": 0,
-    "test": 0
-  },
-  "api_calls": 0,
-  "probe": {
-    "path": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T133615Z_pengxingchen-91/cpu_train_geometry_probe.json",
-    "sha256": "15691f79480d511dea0627c6abf5eb4325fea77bb639338de5f445982de3a7f1",
-    "id": "85979c345e7a35c1fe45",
-    "image_sha256": "f47d15a3d4c5d8f4589f2b9a9beb7feb131838a76611bbb8bf8ad4126afcc052",
-    "owners": 1,
-    "candidates": 7,
-    "calls": [
-      {
-        "tool": "detect_owner",
-        "seconds": 9.502562187612057,
-        "status": "ok"
-      },
-      {
-        "tool": "pose",
-        "seconds": 0.2116991952061653,
-        "status": "ok"
-      },
-      {
-        "tool": "detect_parts",
-        "seconds": 6.75009398907423,
-        "status": "ok"
-      }
-    ]
-  },
   "weights": {
     "url": "https://download.openmmlab.com/mmpose/animal/hrnet/hrnet_w32_ap10k_256x256-18aac840_20211029.pth",
     "bytes": 114918975,
@@ -40,19 +6,7 @@
     "architecture": "HRNet-W32",
     "dataset": "AP-10K"
   },
-  "jobs": {
-    "20261213T133615Z-91-7225d7ec": {
-      "path": "/root/nas/experiments/gpuq/20261213T133615Z-91-7225d7ec",
-      "state": "failed",
-      "snapshot_sha256": "4bdb97ec1ef506471cec6571731caec11702070b0aae0d6122d76b0389902dda"
-    },
-    "20261213T133747Z-91-744c6b50": {
-      "path": "/root/nas/experiments/gpuq/20261213T133747Z-91-744c6b50",
-      "state": "cancelled",
-      "snapshot_sha256": "336f76a7c6af121ebdb8cdb658df73db38e01685b7a49a2d419fa37a3f885ee5"
-    }
-  },
-  "audit_run": {
+  "parser_audit_run": {
     "run": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T135053Z_pengxingchen-91",
     "submit_host": "pengxingchen-91",
     "job": "20261213T135053Z-91-46c97d36",
@@ -103,15 +57,26 @@
       "seconds": 74.93970316648483
     },
     "state": "failed",
-    "used_for_scoring": false
+    "used_for_scoring": false,
+    "reason": "Incomplete target parsing and incompatible historical train supervision"
   },
-  "current_job": {
+  "audit_run": {
     "job": "20261213T150952Z-91-f3bf0177",
     "run": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T150950Z_pengxingchen-91",
-    "source_commit": "173c009bccac5e532b60d7740ba6397777b65465",
     "source_sha256": "e79999bd82d759a6e43d0f2f45691d4bcc4f5c905f6590dc24cb2d27f4267aa5",
-    "worker": {
-      "state": "running",
+    "source_commit": "173c009bccac5e532b60d7740ba6397777b65465",
+    "smoke": {
+      "device": "NVIDIA GeForce RTX 4090",
+      "peak_allocated": 20974331904,
+      "row_seconds": [
+        2.149376507848501,
+        0.7408234551548958
+      ],
+      "rows": 2,
+      "seconds": 81.90944626182318
+    },
+    "runtime": {
+      "state": "succeeded",
       "runner": [
         "367ae2ae-baa1-4d93-98ce-ba62a796a8f5",
         2071600,
@@ -140,18 +105,270 @@
         "scripts/v2_r2_gpu_pipeline.py",
         "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T150950Z_pengxingchen-91"
       ],
-      "cwd": "/root/.local/state/gpuq-worker/tasks/20261213T150952Z-91-f3bf0177-2186e6d9/workspace"
+      "cwd": "/root/.local/state/gpuq-worker/tasks/20261213T150952Z-91-f3bf0177-2186e6d9/workspace",
+      "exit_code": 0,
+      "finished": 1797184056.5822127
     },
-    "smoke": {
-      "device": "NVIDIA GeForce RTX 4090",
-      "peak_allocated": 20974331904,
-      "row_seconds": [
-        2.149376507848501,
-        0.7408234551548958
-      ],
-      "rows": 2,
-      "seconds": 81.90944626182318
+    "complete": true,
+    "coverage": {
+      "train": 2247,
+      "dev": 556,
+      "test": 1107
     },
-    "scored": false
+    "blind_files": 18,
+    "independent_receipt": {
+      "checked_cells": 832,
+      "blind_sha256": "bb7ab5cc5a1c6c1553519a734ff66955b1065dc4ac61ec976e3c3f982a935072",
+      "metrics_sha256": "cbdaebad75cdb91c3b751c7434ed06823ab0610b70111881ed04356dc4a6fbe2"
+    },
+    "calibration": {
+      "sizes": {
+        "4B": {
+          "final": {
+            "accept": 3,
+            "adopted": 1673,
+            "fallback_hits": 5000,
+            "gap": 0,
+            "net_seed_hits": 360,
+            "questions": 2247
+          },
+          "folds": [
+            {
+              "accept": 3,
+              "adopted": 1331,
+              "fallback_hits": 3995,
+              "gap": 0,
+              "net_seed_hits": 311,
+              "questions": 1797
+            },
+            {
+              "accept": 4,
+              "adopted": 958,
+              "fallback_hits": 4014,
+              "gap": 0,
+              "net_seed_hits": 280,
+              "questions": 1797
+            },
+            {
+              "accept": 4,
+              "adopted": 949,
+              "fallback_hits": 4018,
+              "gap": 0,
+              "net_seed_hits": 277,
+              "questions": 1798
+            },
+            {
+              "accept": 3,
+              "adopted": 1339,
+              "fallback_hits": 3994,
+              "gap": 0,
+              "net_seed_hits": 278,
+              "questions": 1798
+            },
+            {
+              "accept": 3,
+              "adopted": 1343,
+              "fallback_hits": 3979,
+              "gap": 0,
+              "net_seed_hits": 327,
+              "questions": 1798
+            }
+          ],
+          "oof": [
+            {
+              "accept": 3,
+              "adopted": 342,
+              "fallback_hits": 1005,
+              "gap": 0,
+              "net_seed_hits": 49,
+              "questions": 450
+            },
+            {
+              "accept": 4,
+              "adopted": 227,
+              "fallback_hits": 986,
+              "gap": 0,
+              "net_seed_hits": 76,
+              "questions": 450
+            },
+            {
+              "accept": 4,
+              "adopted": 236,
+              "fallback_hits": 982,
+              "gap": 0,
+              "net_seed_hits": 79,
+              "questions": 449
+            },
+            {
+              "accept": 3,
+              "adopted": 334,
+              "fallback_hits": 1006,
+              "gap": 0,
+              "net_seed_hits": 82,
+              "questions": 449
+            },
+            {
+              "accept": 3,
+              "adopted": 330,
+              "fallback_hits": 1021,
+              "gap": 0,
+              "net_seed_hits": 33,
+              "questions": 449
+            }
+          ]
+        },
+        "9B": {
+          "final": {
+            "accept": 3,
+            "adopted": 1673,
+            "fallback_hits": 5099,
+            "gap": 0,
+            "net_seed_hits": 246,
+            "questions": 2247
+          },
+          "folds": [
+            {
+              "accept": 3,
+              "adopted": 1331,
+              "fallback_hits": 4062,
+              "gap": 0,
+              "net_seed_hits": 228,
+              "questions": 1797
+            },
+            {
+              "accept": 4,
+              "adopted": 958,
+              "fallback_hits": 4091,
+              "gap": 0,
+              "net_seed_hits": 185,
+              "questions": 1797
+            },
+            {
+              "accept": 4,
+              "adopted": 949,
+              "fallback_hits": 4110,
+              "gap": 0,
+              "net_seed_hits": 184,
+              "questions": 1798
+            },
+            {
+              "accept": 3,
+              "adopted": 1339,
+              "fallback_hits": 4076,
+              "gap": 0,
+              "net_seed_hits": 198,
+              "questions": 1798
+            },
+            {
+              "accept": 4,
+              "adopted": 938,
+              "fallback_hits": 4057,
+              "gap": 0,
+              "net_seed_hits": 229,
+              "questions": 1798
+            }
+          ],
+          "oof": [
+            {
+              "accept": 3,
+              "adopted": 342,
+              "fallback_hits": 1037,
+              "gap": 0,
+              "net_seed_hits": 18,
+              "questions": 450
+            },
+            {
+              "accept": 4,
+              "adopted": 227,
+              "fallback_hits": 1008,
+              "gap": 0,
+              "net_seed_hits": 56,
+              "questions": 450
+            },
+            {
+              "accept": 4,
+              "adopted": 236,
+              "fallback_hits": 989,
+              "gap": 0,
+              "net_seed_hits": 57,
+              "questions": 449
+            },
+            {
+              "accept": 3,
+              "adopted": 334,
+              "fallback_hits": 1023,
+              "gap": 0,
+              "net_seed_hits": 48,
+              "questions": 449
+            },
+            {
+              "accept": 4,
+              "adopted": 247,
+              "fallback_hits": 1042,
+              "gap": 0,
+              "net_seed_hits": 12,
+              "questions": 449
+            }
+          ]
+        }
+      },
+      "training_rows": 2247
+    },
+    "api_calls": 0,
+    "format_errors": 0
+  },
+  "historical_attempt": {
+    "run": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T133615Z_pengxingchen-91",
+    "source_commit": "86b4d509466b4de22054a4a745a8d6e757382e06",
+    "complete": false,
+    "coverage": {
+      "train": 0,
+      "dev": 0,
+      "test": 0
+    },
+    "api_calls": 0,
+    "probe": {
+      "path": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T133615Z_pengxingchen-91/cpu_train_geometry_probe.json",
+      "sha256": "15691f79480d511dea0627c6abf5eb4325fea77bb639338de5f445982de3a7f1",
+      "id": "85979c345e7a35c1fe45",
+      "image_sha256": "f47d15a3d4c5d8f4589f2b9a9beb7feb131838a76611bbb8bf8ad4126afcc052",
+      "owners": 1,
+      "candidates": 7,
+      "calls": [
+        {
+          "tool": "detect_owner",
+          "seconds": 9.502562187612057,
+          "status": "ok"
+        },
+        {
+          "tool": "pose",
+          "seconds": 0.2116991952061653,
+          "status": "ok"
+        },
+        {
+          "tool": "detect_parts",
+          "seconds": 6.75009398907423,
+          "status": "ok"
+        }
+      ]
+    },
+    "jobs": {
+      "20261213T133615Z-91-7225d7ec": {
+        "path": "/root/nas/experiments/gpuq/20261213T133615Z-91-7225d7ec",
+        "state": "failed",
+        "snapshot_sha256": "4bdb97ec1ef506471cec6571731caec11702070b0aae0d6122d76b0389902dda"
+      },
+      "20261213T133747Z-91-744c6b50": {
+        "path": "/root/nas/experiments/gpuq/20261213T133747Z-91-744c6b50",
+        "state": "cancelled",
+        "snapshot_sha256": "336f76a7c6af121ebdb8cdb658df73db38e01685b7a49a2d419fa37a3f885ee5"
+      }
+    }
+  },
+  "complete": true,
+  "coverage": {
+    "train": 2247,
+    "dev": 556,
+    "test": 1107
   }
 }

@@ -16,8 +16,11 @@
 - [scripts/v2_r2_evaluate.py](../scripts/v2_r2_evaluate.py)：seal 或 grade RUN，用于全分母封存和配对计分。
 - [scripts/v2_r2_recount.py](../scripts/v2_r2_recount.py)：RUN 从封存和评分明细独立复算命中、转换及区间。
 - [tests/test_v2_r2_local_stack.py](../tests/test_v2_r2_local_stack.py)：unittest 检验翻转、渲染、拒选和评分入口。
-- [reports/v2_r2_local_stack/README.md](../reports/v2_r2_local_stack/README.md)：现行部分交付说明，包含运行顺序、覆盖限制及历史暴露。
+- [reports/v2_r2_local_stack/README.md](../reports/v2_r2_local_stack/README.md)：正式交付报告，汇总双规模三种子准确率、来源配对区间、耗时与历史暴露。
 - [reports/v2_r2_local_stack/status.json](../reports/v2_r2_local_stack/status.json)：生成回执索引，含探针、权重和队列快照指纹。
+- [metrics.json](../reports/v2_r2_local_stack/metrics.json)：生成的模型、种子和题型计分、耗时、净收益及区间。
+- [independent_recount.json](../reports/v2_r2_local_stack/independent_recount.json)：独立重算命中与区间后生成的封存摘要。
+- [seal.json](../reports/v2_r2_local_stack/seal.json)：正式评分前生成的三个划分、18 份盲前向及校准身份摘要。
 - NAS 生成目录 `artifacts/runs/v2_r2_*/` 保存运行观察和探针，由采集器生成，见 status.json。
 
 ## FrameGuard v2 · R1

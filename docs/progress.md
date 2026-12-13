@@ -2,9 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## R2 修正版全量单卡作业执行中
+## R2 全量盲评与独立复算已完成
 
-主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，正式推理源码 173c009b。首轮作业 20261213T135053Z-91-46c97d36 完成三划分观察，因训练标签 ID 不匹配校准失败，未封存。已修正训练标签路径，逐 ID 验证全部 2247 题、真实重放六组 SFT-Cyclic 基线和五折校准，全部 3910 条公开题面具体部位覆盖通过。全套 584 项通过。正式作业 20261213T150952Z-91-f3bf0177 使用独立目录 `artifacts/runs/v2_r2_20261213T150950Z_pengxingchen-91`（以 submission.json 绝对路径为准），主控持续监测；成功后依次执行 seal、grade、recount。
+主控 pengxingchen-91，分支 research/ag-agent-v2-20261213。推理基点 173c009b 及源码快照见 [status.json](../reports/v2_r2_local_stack/status.json)；主控已独立重算三种子均值及其区间。93 节点单卡作业 20261213T150952Z-91-f3bf0177 已成功退出，主控依次完成 seal、grade、独立 recount。运行目录 `artifacts/runs/v2_r2_20261213T150950Z_pengxingchen-91`，三划分 2247/556/1107 条观察，18 份盲前向，0 外部 API，0 格式错误。封存 SHA-256 为 `bb7ab5cc5a1c6c1553519a734ff66955b1065dc4ac61ec976e3c3f982a935072`。两规模的分题型准确率、来源配对区间、计时及历史暴露见 [正式报告](../reports/v2_r2_local_stack/README.md)。全测 584 项通过。完整运行及模型在 NAS，Git 保留紧凑指标、封存和独立回执。下一步为核阅 R2 结果。
 
 ## R2 部分实现，等待一张空闲 GPU
 
