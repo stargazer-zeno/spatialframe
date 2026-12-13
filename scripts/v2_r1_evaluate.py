@@ -2,6 +2,7 @@
 
 Run without arguments to create a fresh blind run. Existing endpoint vectors
 are the audited readouts from physical cyclic logits, on the original option axis.
+Use grade RUN OUTPUT to score the authorized denominators from the final seal.
 """
 import hashlib
 import json
@@ -195,7 +196,7 @@ def blind():
     return run
 
 
-def benchmark_rows():
+def benchmark_rows(available, unforwarded):
     """Return source group and one or two (public ID, correct index) pairs per unit."""
     sets = {}
     official = ROOT/"data/annotations/native_official_v3"
@@ -214,19 +215,41 @@ def benchmark_rows():
     for frame in ("body","screen","pairs"):
         name = "p5_cross_consensus_"+frame+".json"
         refs[frame] = load(r0/name,manifest[name])["records"]
+    coverage = {}
+    def project(name, records, fields):
+        missing = []
+        kept = []
+        for record in records:
+            ids = {field: record[field] for field in fields}
+            if set(ids.values()) <= available:
+                kept.append(record)
+            elif set(ids.values()) <= (available | unforwarded):
+                missing.append(ids)
+            else:
+                raise ValueError("R0 member outside sealed candidate universe")
+        coverage[name] = dict(covered_n=len(kept), missing_unforwarded_n=len(missing),
+                              total_r0_n=len(records), missing_members=missing)
+        return kept
+
     choices = {}
     for frame in ("body","screen"):
         entries = []
-        for r in refs[frame]:
+        for r in project("consensus_covered/"+frame, refs[frame], ["id"]):
             y = [o.strip().casefold() for o in r["options"]].index(r["answer"])
             choices[r["id"]] = (r["id"],y)
             entries.append((r["source_group"],[choices[r["id"]]]))
-        sets["consensus/"+frame] = entries
-    for r in refs["pairs"]:
+        sets["consensus_covered/"+frame] = entries
+    pairs = refs["pairs"]
+    for suffix in ("body", "screen", "both", "same", "opposite"):
+        members = pairs if suffix in ("body", "screen", "both") else [r for r in pairs if r["relation"] == suffix]
+        project("consensus_covered/pairs/"+suffix, members, ["body_id", "screen_id"])
+    for r in pairs:
+        if not {r["body_id"], r["screen_id"]} <= available:
+            continue
         body,screen = choices[r["body_id"]], choices[r["screen_id"]]
         for suffix, values in (("body",[body]),("screen",[screen]),("both",[body,screen]),
                                (r["relation"],[body,screen])):
-            sets.setdefault("consensus/pairs/"+suffix,[]).append((r["source_group"],values))
+            sets.setdefault("consensus_covered/pairs/"+suffix,[]).append((r["source_group"],values))
     pre = OLD/"p5_final_preflight_20261209T150306Z_pengxingchen-91"
     audit = load(pre/"audit.json","3968f0faa06153a7f48800782debab38e3041fa84dc2b865835b5b3b77b60feb")
     groups = {r["key"]:r["proposed_cluster"] for r in load(pre/"metadata_group_proposal.json",audit["proposal_sha256"])}
@@ -235,7 +258,10 @@ def benchmark_rows():
         pair = [(r[f]["id"],"ABCD".index(r[f]["choice"])) for f in ("body","screen")]
         for f,values in (("body",pair[:1]),("screen",pair[1:]),("both",pair)):
             sets.setdefault("P5-312/"+f,[]).append((groups[r["pair_id"]],values))
-    return sets
+        if r["family"] == "human2":
+            relation = "same" if r["body"]["answer"].lower() == r["screen"]["answer"].lower() else "opposite"
+            sets.setdefault("P5-312/"+relation, []).append((groups[r["pair_id"]], pair))
+    return sets, coverage
 
 
 def statistics(rows, banks):
@@ -268,34 +294,42 @@ def comparisons(arms):
 
 
 def grade(run):
-    seal = load(run/"blind/seal.json")
-    protocol = load(run/"protocol.json",seal["protocol"])
+    seal_sha = "539dc02c41e0a9b3d941bcbde7ce4b890a8604ea1e848fec87816a043811bf0f"
+    seal = load(run/"blind/seal.json", seal_sha)
+    protocol = load(run/"protocol.json", seal["protocol"])
+    parser = hashlib.sha256(Path(geo.__file__).read_bytes()).hexdigest()
+    if parser != protocol["parser_sha256"]:
+        raise ValueError("Frozen parser changed")
+    files = {name: load(run/name, sha) for name, sha in seal["files"].items()}
     banks = {}
-    for split in ("dev","test","p5"):
+    for split, n in (("dev",556), ("test",1107), ("p5",624)):
+        ids = {r["id"] for r in files[f"geometry/{split}.json"]}
         for size in ("4B","9B"):
             pack = []
             for seed in SEEDS:
-                name = f"blind/{split}/{size}/{seed}.json"
-                rows = load(run/name,seal["files"][name])
-                pack.append({r["id"]:r["predictions"] for r in rows})
+                rows = files[f"blind/{split}/{size}/{seed}.json"]
+                bank = {r["id"]:r["predictions"] for r in rows}
+                if len(rows) != n or len(ids) != n or bank.keys() != ids:
+                    raise ValueError("Incomplete sealed endpoint")
+                pack.append(bank)
             banks[split,size] = pack
-    coverage = load(run/"coverage.json",seal["files"]["coverage.json"])
-    if coverage["missing_ids"]:
-        return dict(status="blocked_before_grade", reason="Incomplete candidate coverage and no separate verified full target-ID projection",
-                    missing_candidate_questions=len(coverage["missing_ids"]), frames=seal["frames"],
-                    protocol=seal["protocol"], scored_benchmarks=0)
+    missing = files["coverage.json"]["missing_ids"]
+    benchmarks, coverage = benchmark_rows(set(banks["p5","4B"][0]), set(missing))
     result = {}
-    for name,rows in benchmark_rows().items():
+    for name,rows in benchmarks.items():
         split = name if name in ("dev","test") else "p5"
         result[name] = {size:statistics(rows,banks[split,size]) for size in ("4B","9B")}
-    return dict(status="graded",seeds=protocol["seeds"],results=result)
+    return dict(status="graded", blind_seal_sha256=seal_sha, parser_sha256=parser,
+                seeds=protocol["seeds"], bootstrap_draws=2000, bootstrap_seed=20260920,
+                missing_candidate_ids=missing, coverage=coverage, results=result)
 
 
 if __name__ == "__main__":
     import sys
     if len(sys.argv)==1:
         blind()
-    elif len(sys.argv)==3 and sys.argv[1]=="grade":
-        write(Path(sys.argv[2])/"metrics.json",grade(Path(sys.argv[2])))
+    elif len(sys.argv) in (3,4) and sys.argv[1]=="grade":
+        run = Path(sys.argv[2])
+        write(Path(sys.argv[3]) if len(sys.argv)==4 else run/"metrics.json",grade(run))
     else:
-        raise SystemExit("usage: v2_r1_evaluate.py [grade RUN]")
+        raise SystemExit("usage: v2_r1_evaluate.py [grade RUN [OUTPUT]]")

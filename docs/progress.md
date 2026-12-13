@@ -2,6 +2,12 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## R1 已按授权分母完成开封、独立复算及全测
+
+2026-12-13，主机 `pengxingchen-91`，分支 `research/ag-agent-v2-20261213`，开封基点 `01f06066`，盲预测源码基点 `cc494e04`。复用 NAS 上最终快照 `artifacts/runs/v2_r1_20261213T123927Z_pengxingchen-91/`，原始封存 SHA-256 为 `539dc02c41e0a9b3d941bcbde7ce4b890a8604ea1e848fec87816a043811bf0f`。CPU 评分、复算和单测均已退出，0 GPU、0 外部模型 API，无等待任务。全量 unittest 573/573 通过，0 失败、0 错误、0 跳过。评分文件 SHA-256 为 `a2a5b510b5b7505dfab768f0fc21023fcc9a411d0d7e6c481b2b4e3c93053a2d`。运行命令、完整表、来源簇区间与原始资产指纹见 [R1 报告](../reports/v2_r1_dual_frame/README.md)。
+
+14 个基准均按 4B、9B、三个种子复算 Vanilla、Circular、配对转换和 CI。官方 dev/test 逐循环等同 Init；P5-312 两题全对率相对 Init 分别提高 28.95、28.42 pp。共识身体 143/174、画面 228/283、完整对 101/121；各集合缺失 ID 与全部 176 个候选缺失题号见 [metrics.json](../reports/v2_r1_dual_frame/metrics.json)。本阶段交付范围已完成。后续 R5 对 88 张缺图补齐物理前向并封存后，方可计分共识全集 174 / 283 / 121。
+
 ## R1 部分交付：官方逐循环零变化，P5 全分母缺少封存输入
 
 2026-12-13，主机 pengxingchen-91，分支 research/ag-agent-v2-20261213，源码基点 cc494e04996df893d17097813f78e5a0e4d59a20。R0 用本机 /tmp 和显式 PYTHONPATH 补测 567/567；R1 全测 573/573。两次均零失败、错误和跳过。最终 CPU 运行 `artifacts/runs/v2_r1_20261213T123927Z_pengxingchen-91/`，盲封存 SHA-256 为 `539dc02c41e0a9b3d941bcbde7ce4b890a8604ea1e848fec87816a043811bf0f`。三次早期开发重放（UTC 12:32:29、12:34:34、12:37:32）保留在 NAS，正式交接使用上述最终快照。零新 GPU 前向、零外部模型 API。盲预测、覆盖检查及独立复核已退出，无 GPU 等待。命令、输入指纹、存储位置和历史命中数见 [R1 报告](../reports/v2_r1_dual_frame/README.md)。

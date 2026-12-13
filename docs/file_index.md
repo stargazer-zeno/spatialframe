@@ -7,10 +7,10 @@
 |路径|状态、用途与输入输出|
 |---|---|
 |[frame_geometry_v2.py](../src/mirrorframe/frame_geometry_v2.py)|现行库。盲评入口传入公开题面、选项或工具观测，获得参考系、原序选项、归一化边际与结构标志。|
-|[v2_r1_evaluate.py](../scripts/v2_r1_evaluate.py)|现行 CPU 入口。默认重放并封存物理循环预测；grade RUN 校验覆盖后处理评分。|
-|[v2_r1_recount.py](../scripts/v2_r1_recount.py)|独立 CPU 复核。输入运行路径、封存与覆盖清单，输出盲复算或完整计分核验回执。|
+|[v2_r1_evaluate.py](../scripts/v2_r1_evaluate.py)|现行 CPU 入口。默认重放并封存物理循环预测；grade RUN OUTPUT 核验固定封存与解析器，投影 R0 成员并计算各基准分数与配对区间。|
+|[v2_r1_recount.py](../scripts/v2_r1_recount.py)|独立 CPU 复核。输入原始运行、评分文件和输出路径，独立重建分母、命中、转换和来源簇 CI，输出绑定评分文件 SHA-256 的回执。|
 |[test_v2_r1_dual_frame.py](../tests/test_v2_r1_dual_frame.py)|现行 unittest。合成题面、几何、配对与来源簇验证解析隔离、物理边界、回退与两套统计实现。|
-|[R1 报告](../reports/v2_r1_dual_frame/README.md)|部分交付。目录内 protocol、seal、metrics、independent_recount 和两份全测日志是本轮紧凑记录。|
+|[R1 报告](../reports/v2_r1_dual_frame/README.md)|现行正式交付。README 汇总 14 项基准；metrics 含逐种子结果、共识分母及缺失 ID，independent_recount 为独立回执，另附原协议、盲封存与两份全测日志。|
 |artifacts/runs/v2_r1_*|NAS 生成，输入与复现命令见 R1 报告。geometry、blind 和 coverage 保存逐题回执指纹、全循环预测及缺失候选 ID。正式目录由 protocol.json 指定。|
 
 ## FrameGuard v2 · R0
