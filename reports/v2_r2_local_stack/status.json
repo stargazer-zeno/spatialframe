@@ -1,0 +1,55 @@
+{
+  "run": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T133615Z_pengxingchen-91",
+  "source_commit": "86b4d509466b4de22054a4a745a8d6e757382e06",
+  "complete": false,
+  "coverage": {
+    "train": 0,
+    "dev": 0,
+    "test": 0
+  },
+  "api_calls": 0,
+  "probe": {
+    "path": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T133615Z_pengxingchen-91/cpu_train_geometry_probe.json",
+    "sha256": "15691f79480d511dea0627c6abf5eb4325fea77bb639338de5f445982de3a7f1",
+    "id": "85979c345e7a35c1fe45",
+    "image_sha256": "f47d15a3d4c5d8f4589f2b9a9beb7feb131838a76611bbb8bf8ad4126afcc052",
+    "owners": 1,
+    "candidates": 7,
+    "calls": [
+      {
+        "tool": "detect_owner",
+        "seconds": 9.502562187612057,
+        "status": "ok"
+      },
+      {
+        "tool": "pose",
+        "seconds": 0.2116991952061653,
+        "status": "ok"
+      },
+      {
+        "tool": "detect_parts",
+        "seconds": 6.75009398907423,
+        "status": "ok"
+      }
+    ]
+  },
+  "weights": {
+    "url": "https://download.openmmlab.com/mmpose/animal/hrnet/hrnet_w32_ap10k_256x256-18aac840_20211029.pth",
+    "bytes": 114918975,
+    "sha256": "18aac840eee49f190e1443d93c6c23784920d2fd90813a42d35c918ec23a36e9",
+    "architecture": "HRNet-W32",
+    "dataset": "AP-10K"
+  },
+  "jobs": {
+    "20261213T133615Z-91-7225d7ec": {
+      "path": "/root/nas/experiments/gpuq/20261213T133615Z-91-7225d7ec",
+      "state": "failed",
+      "snapshot_sha256": "4bdb97ec1ef506471cec6571731caec11702070b0aae0d6122d76b0389902dda"
+    },
+    "20261213T133747Z-91-744c6b50": {
+      "path": "/root/nas/experiments/gpuq/20261213T133747Z-91-744c6b50",
+      "state": "cancelled",
+      "snapshot_sha256": "336f76a7c6af121ebdb8cdb658df73db38e01685b7a49a2d419fa37a3f885ee5"
+    }
+  }
+}

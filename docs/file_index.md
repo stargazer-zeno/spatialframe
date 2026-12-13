@@ -2,6 +2,21 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## FrameGuard v2 · R2 部分实现
+
+- [scripts/v2_r2_download_animal_pose.py](../scripts/v2_r2_download_animal_pose.py)：下载官方动物姿态权重，验证固定大小和完整指纹，输出共享清单。
+- [src/mirrorframe/animal_pose_local.py](../src/mirrorframe/animal_pose_local.py)：由采集器调用，输入主体框及权重，输出原图坐标热图峰及部位关联。
+- [src/mirrorframe/local_selector_v2.py](../src/mirrorframe/local_selector_v2.py)：由采集器调用，输入 RGB 原图和匿名候选裁剪，输出单 token 二元分差。
+- [scripts/v2_r2_collect.py](../scripts/v2_r2_collect.py)：RUN SPLIT 读取公开图片题面，输出实测候选、分数和计时。
+- [scripts/v2_r2_calibrate.py](../scripts/v2_r2_calibrate.py)：RUN 读取训练观察与训练标签，输出分折及最终阈值。
+- [scripts/v2_r2_forward.py](../scripts/v2_r2_forward.py)：RUN SIZE SEED SPLIT 读取候选、阈值和适配器，输出循环 logits 及盲预测。
+- [scripts/v2_r2_evaluate.py](../scripts/v2_r2_evaluate.py)：seal 或 grade RUN，用于全分母封存和配对计分。
+- [scripts/v2_r2_recount.py](../scripts/v2_r2_recount.py)：RUN 从封存和评分明细独立复算命中、转换及区间。
+- [tests/test_v2_r2_local_stack.py](../tests/test_v2_r2_local_stack.py)：unittest 检验翻转、渲染、拒选和评分入口。
+- [reports/v2_r2_local_stack/README.md](../reports/v2_r2_local_stack/README.md)：现行部分交付说明，包含运行顺序、覆盖限制及历史暴露。
+- [reports/v2_r2_local_stack/status.json](../reports/v2_r2_local_stack/status.json)：生成回执索引，含探针、权重和队列快照指纹。
+- NAS 生成目录 `artifacts/runs/v2_r2_*/` 保存运行观察和探针，由采集器生成，见 status.json。
+
 ## FrameGuard v2 · R1
 
 |路径|状态、用途与输入输出|
