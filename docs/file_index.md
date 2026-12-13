@@ -6,6 +6,7 @@
 
 - [v2_r3_build_data.py](../scripts/v2_r3_build_data.py) 从封存训练回执、图像和最终训练标签生成双轨公开特征及三份监督清单。参数为新建的运行目录。
 - [v2_r3_train.py](../scripts/v2_r3_train.py) 读取训练清单和三份上游 LoRA，在单卡内执行冒烟、正式微调、重载与盲前向。
+- [training_audit.json](../reports/v2_r3_evidence_sft/training_audit.json) 为生成回执，记录 smoke 与三种子的真实更新步数、参数变化、重载误差和权重指纹。
 - [v2_r3_audit.py](../scripts/v2_r3_audit.py) 从标签、曝光清单、优化日志与 safetensors 独立核验训练回执。
 - [v2_r3_forward_and_gate.py](../scripts/v2_r3_forward_and_gate.py) 生成双轨物理循环 logits，核验三划分行数及矩阵轴，并在封存后拟合五折门控、评分。
 - [v2_r3_recount.py](../scripts/v2_r3_recount.py) 使用运行目录独立复算门控选择和逐条件整数转移。

@@ -4,7 +4,7 @@
 
 ## R3 训练语料与冒烟完成，三种子单卡作业运行中
 
-主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，源码起点 3a10304b，GPU 作业快照位于 `/root/nas/experiments/gpuq/20261213T175951Z-91-ac425705/source.json`。93 节点 efc06db748fc、子进程 2087124、RTX 4090，运行目录 `artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91`。共享工作树仍由本任务持有。训练集合 2,247 题，每种子 4,494 次曝光，smoke 重载 248,320 个词表 logits 逐项相等。模型/数据/训练门禁及失败回执见 [R3 报告](../reports/v2_r3_evidence_sft/README.md)。正式训练与后续盲前向由同一作业执行。主控进程 1496000 持续观察队列，仅在成功退出且盲封存存在后启动评分、独立复算、全测与最终远端核验。运行目录的 control_finish.py 和 control_finish.log 可供核查。
+主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，源码起点 3a10304b，GPU 作业快照位于 `/root/nas/experiments/gpuq/20261213T175951Z-91-ac425705/source.json`。93 节点 efc06db748fc、子进程 2087124、RTX 4090，运行目录 `artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91`。共享工作树仍由本任务持有。训练集合 2,247 题，每种子 4,494 次曝光，smoke 重载 248,320 个词表 logits 逐项相等。模型/数据/训练门禁及失败回执见 [R3 报告](../reports/v2_r3_evidence_sft/README.md)。三种子正式训练已全部完成，各 4,494 步且重载逐 logit 相等；权重 SHA-256 见 [训练审计](../reports/v2_r3_evidence_sft/training_audit.json)。同一单卡作业现已进入盲前向。主控进程 1496000 持续观察队列，仅在成功退出且盲封存存在后启动评分、独立复算、全测与最终远端核验。运行目录的 control_finish.py 和 control_finish.log 可供核查。
 
 ## R2 全量盲评与独立复算已完成
 

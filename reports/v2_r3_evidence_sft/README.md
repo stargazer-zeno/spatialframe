@@ -11,3 +11,5 @@
 执行入口为 `scripts/v2_r3_build_data.py RUN`，随后在 gpuq spatialframe profile 中执行 `env TMPDIR=/tmp PYTHONPATH=src:scripts HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -u scripts/v2_r3_train.py ABSOLUTE_RUN`。成功退出后在主控执行 `scripts/v2_r3_forward_and_gate.py grade RUN` 与 `scripts/v2_r3_recount.py RUN`。当前任务持续监控，Go/No-Go 待定。
 
 主控运行目录中的 control_finish.py 和 control_finish.log 记录队列监控与后处理。适配器和完整 logits 保存于共享 NAS，封存与独立核对成功后，主控写入最终表格并核验远端提交。
+
+三种子正式训练均已通过 [训练审计](training_audit.json)，共计 13,482 次更新。每个种子都从自己的上游权重独立起步，三份适配器分别通过 248,320 个词表 logits 精确重载。
