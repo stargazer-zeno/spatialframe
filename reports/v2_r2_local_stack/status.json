@@ -59,7 +59,7 @@
     "source_sha256": "c2420abbc84e58ea8adf54fe84d70965519a1959db3b3203d1bf35fd9ffeb8bc",
     "source_base": "51471d4f0d676ca172e59cd4d12691faa6533f6b",
     "runtime": {
-      "state": "running",
+      "state": "failed",
       "runner": [
         "367ae2ae-baa1-4d93-98ce-ba62a796a8f5",
         2062243,
@@ -88,7 +88,9 @@
         "scripts/v2_r2_gpu_pipeline.py",
         "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T135053Z_pengxingchen-91"
       ],
-      "cwd": "/root/.local/state/gpuq-worker/tasks/20261213T135053Z-91-46c97d36-7e92dcf0/workspace"
+      "cwd": "/root/.local/state/gpuq-worker/tasks/20261213T135053Z-91-46c97d36-7e92dcf0/workspace",
+      "exit_code": 1,
+      "finished": 1797174551.5482762
     },
     "smoke": {
       "device": "NVIDIA GeForce RTX 4090",
@@ -99,6 +101,57 @@
       ],
       "rows": 2,
       "seconds": 74.93970316648483
-    }
+    },
+    "state": "failed",
+    "used_for_scoring": false
+  },
+  "current_job": {
+    "job": "20261213T150952Z-91-f3bf0177",
+    "run": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T150950Z_pengxingchen-91",
+    "source_commit": "173c009bccac5e532b60d7740ba6397777b65465",
+    "source_sha256": "e79999bd82d759a6e43d0f2f45691d4bcc4f5c905f6590dc24cb2d27f4267aa5",
+    "worker": {
+      "state": "running",
+      "runner": [
+        "367ae2ae-baa1-4d93-98ce-ba62a796a8f5",
+        2071600,
+        "1212312752"
+      ],
+      "host": "efc06db748fc",
+      "task_id": "20261213T150952Z-91-f3bf0177-2186e6d9",
+      "gpu_uuids": [
+        "GPU-6f7e4165-29ee-384a-3134-27ff388f0a97"
+      ],
+      "time": 1797174609.560198,
+      "child": [
+        "367ae2ae-baa1-4d93-98ce-ba62a796a8f5",
+        2071602,
+        "1212313870"
+      ],
+      "started": 1797174620.6855059,
+      "command": [
+        "env",
+        "TMPDIR=/tmp",
+        "PYTHONPATH=src:scripts",
+        "HF_HUB_OFFLINE=1",
+        "TRANSFORMERS_OFFLINE=1",
+        "python",
+        "-u",
+        "scripts/v2_r2_gpu_pipeline.py",
+        "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T150950Z_pengxingchen-91"
+      ],
+      "cwd": "/root/.local/state/gpuq-worker/tasks/20261213T150952Z-91-f3bf0177-2186e6d9/workspace"
+    },
+    "smoke": {
+      "device": "NVIDIA GeForce RTX 4090",
+      "peak_allocated": 20974331904,
+      "row_seconds": [
+        2.149376507848501,
+        0.7408234551548958
+      ],
+      "rows": 2,
+      "seconds": 81.90944626182318
+    },
+    "scored": false
   }
 }
