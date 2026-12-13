@@ -2,6 +2,10 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## R2 审计修复已通过测试，正式采集中
+
+主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，起点 51471d4f。单卡作业 `20261213T135053Z-91-46c97d36` 使用 gpuq 冻结的工作区快照，已在 93 节点通过两题真实探针并开始正式训练划分。当前运行 `artifacts/runs/v2_r2_20261213T135053Z_pengxingchen-91`；进程身份、GPU UUID、源快照指纹和实测峰值见 [R2 回执](../reports/v2_r2_local_stack/status.json)。协议与全测命令见 [报告](../reports/v2_r2_local_stack/README.md)。本次作业由主控持续监测。完成后依次 seal、grade、recount，验收 3910 条观察与 18 份循环前向、双规模配对指标及计时。
+
 ## R2 部分实现，等待一张空闲 GPU
 
 2026-12-13，pengxingchen-91，分支 research/ag-agent-v2-20261213，代码起点 86b4d509。共享 AP-10K 权重已固定，RTMW 跨机副本哈希一致。训练题 CPU 探针严格加载动物网络并产出 1 个主体与 7 个局部候选。全量 unittest 578/578 通过。首次 93 节点探针在清单就绪前退出，第二次作业超过等待时限已撤销，0 活跃任务。运行 v2_r2_20261213T133615Z_pengxingchen-91。实际覆盖、两份队列快照指纹、权重、失败与历史暴露见 [R2 交接](../reports/v2_r2_local_stack/README.md)。

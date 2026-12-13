@@ -38,21 +38,47 @@ def originals(size, seed, split, items):
     return {it['id']:[v['direct'] for v in vals] for it,vals in zip(items,rows,strict=True)}
 
 
-@torch.inference_mode()
-def collect(run,size,seed,split):
-    items = read(FROZEN/(split+'.json'))
-    originals_by_id = originals(size,seed,split,items)
+def adapter(size,seed):
     assets = read(ROOT/'reports/v2_r0_readiness/R0_readiness.json')['assets']['checked_adapters']
     weight, = [Path(p) for p in assets if p.endswith(f'/{seed}/adapter/adapter_model.safetensors')
                and ('p4_9b_' in p)==(size=='9B')]
     for p in (weight,weight.parent/'adapter_config.json'):
         checked(p,assets[str(p)])
-    local = Selector(MODELS/('Qwen3.5-'+size))
-    model = PeftModel.from_pretrained(local.model,weight.parent,is_trainable=False).eval()
-    proc = local.proc
+    return weight,assets[str(weight)]
+
+
+def load_adapter(local,size,seed,model=None):
+    weight, digest = adapter(size,seed)
+    if model is None:
+        model = PeftModel.from_pretrained(local.model,weight.parent,adapter_name=seed,is_trainable=False)
+    else:
+        model.load_adapter(weight.parent,adapter_name=seed,is_trainable=False)
+    model.set_adapter(seed)
+    return model.eval(),digest
+
+
+def cyclic(options, logits):
+    preds = []
+    for shift in range(len(options)):
+        order = [(i+shift)%len(options) for i in range(len(options))]
+        idx = gate.public_raw_choice(aligned(logits,shift),[text_body(options[i]) for i in order])
+        preds.append(order[idx])
+    return preds
+
+
+@torch.inference_mode()
+def collect(run,size,seed,split,loaded=None,originals_by_id=None):
+    items = read(FROZEN/(split+'.json'))
+    if originals_by_id is None:
+        originals_by_id = originals(size,seed,split,items)
+    if loaded is None:
+        local = Selector(MODELS/('Qwen3.5-'+size))
+        model,digest = load_adapter(local,size,seed)
+        loaded = (model,local.proc,digest)
+    model,proc,digest = loaded
     if [proc.tokenizer.encode(x,add_special_tokens=False) for x in 'ABCD']!=[[32],[33],[34],[35]]:
         raise ValueError('Letter axis changed')
-    thresholds = read(run/'calibration.json')
+    thresholds = read(run/'calibration.json')['sizes'][size]
     folds = {r['id']:r['fold'] for r in read(ROOT/'reports/v2_r0_readiness/train_5fold.json')}
     input_file = run/split/'observations.jsonl'
     checked(input_file,read(input_file.parent/'observations_manifest.json')['sha256'])
@@ -78,16 +104,11 @@ def collect(run,size,seed,split):
                 cost = measure(model,proc,[crop],it,None)
                 logits = cost.pop('logits')
                 vote = option(it,c)
-            preds = []
-            opts = it['options']
-            for s in range(len(opts)):
-                order = [(i+s)%len(opts) for i in range(len(opts))]
-                idx = gate.public_raw_choice(aligned(logits,s),[text_body(opts[i]) for i in order])
-                preds.append(order[idx] if vote is None else vote)
+            preds = cyclic(it['options'],raw) if vote is None else [vote]*len(it['options'])
             stream.write(json.dumps(dict(id=key,logits=logits,predictions=preds,selected=k,vote=vote,
                 raw_reused=k is None,view_cost=cost,observation_seconds=rec['observation_seconds'],
                 readout_seconds=perf_counter()-start))+'\n')
-    save(out/'manifest.json',dict(rows=len(items),sha256=sha(out/'rows.jsonl'),adapter=assets[str(weight)]))
+    save(out/'manifest.json',dict(rows=len(items),sha256=sha(out/'rows.jsonl'),adapter=digest))
 
 
 if __name__=='__main__':

@@ -5,6 +5,7 @@ fresh split writes measured observations and its own completeness digest.
 """
 import argparse
 import json
+import re
 from pathlib import Path
 from time import perf_counter
 
@@ -19,7 +20,25 @@ FROZEN = ROOT.parent / "native-joint-evidence-v1/artifacts/runs/interactive_grpo
 
 MODELS = Path('/root/nas/model')
 ANIMALS = 'animal. dog. cat. horse. cow. sheep. bear. elephant. zebra. giraffe. lion. tiger. deer. bird. monkey. panda. fox. rabbit. leopard. camel. goat.'
-PARTS = {'ear':'ear.', 'eye':'eye.', 'leg':'leg. paw. hoof.', 'foot':'foot. paw. hoof.'}
+PARTS = {'ear':'ear. horn. antler.', 'eye':'eye.', 'leg':'leg. paw. hoof.', 'foot':'foot. paw. hoof.'}
+
+
+PART_WORDS = {
+    'foot': 'paw paws hoof hoofs hooves claw claws foot feet',
+    'leg': 'leg legs limb limbs foreleg forelegs hindleg hindlegs forelimb forelimbs hindlimb hindlimbs',
+    'eye': 'eye eyes', 'ear': 'ear ears horn horns antler antlers',
+    **{key: key+' '+key+'s' for key in ('hand','wrist','elbow','arm','shoulder','ankle','knee')},
+}
+PART_MAP = {word: part for part, words in PART_WORDS.items() for word in words.split()}
+
+
+def target_part(row):
+    question = row['question'].lower().replace('’', "'")
+    # Limit the noun phrase to the interrogative, including possessives like
+    # "which of the black bear's front hooves". Ignore subsequent predicates.
+    phrase = re.search(r"\bwhich\s+(?:(?:of\s+(?:the\s+)?[\w -]{1,40}?|[\w-]+)'s\s+)?"
+                       r"(?:(?:human|front|hind|rear|four|back)\s+)*([a-z]+)\b", question)
+    return PART_MAP.get(phrase[1] if phrase else '') or row['part'] or 'body part'
 
 
 def pose_parts(points, owner, part, size):
@@ -62,6 +81,10 @@ def geometry(locator, animal, image, category, part):
             points = timed('pose', lambda:animal.landmarks(image,box))
             owner['landmarks'] = points
             local.extend(pose_parts(points,box,part,image.size))
+        elif part in ('eye','ear'):
+            import numpy as np
+            pts,conf = timed('pose',lambda:locator.pose(np.asarray(image)[:,:,::-1].copy(),bboxes=[box]))
+            owner['raw_pose'] = dict(points=pts[0].tolist(),scores=conf[0].tolist())
         crop = tuple(round(v) for v in box)
         if crop[2]<=crop[0] or crop[3]<=crop[1]:
             continue
@@ -74,13 +97,7 @@ def geometry(locator, animal, image, category, part):
     return dict(owners=owners,candidates=candidates,calls=calls,actual_tool=True,is_gold=False)
 
 
-def collect(run, split, limit):
-    import torch
-    path = FROZEN/(split+'.json')
-    checked(path,read(ROOT/'reports/paper_p0_readiness/P0_readiness.json')['splits'][split]['sha256'])
-    rows = read(path)
-    folder = run/split
-    folder.mkdir(parents=True,exist_ok=False)
+def load_stack():
     manifest = read(MODELS/'rtmw_pose_manifest.json')
     onnx = MODELS/'rtmw_pose'/Path(manifest['path']).name
     checked(onnx,manifest['sha256'])
@@ -91,21 +108,63 @@ def collect(run, split, limit):
     locator = CandidateLocator(str(MODELS/'grounding-dino-tiny-a2bb814d'),str(onnx),'cuda:0')
     animal = AnimalPose(checkpoint,'cuda:0')
     selector = Selector(MODELS/'Qwen3.5-9B')
-    with (folder/'observations.jsonl').open('x') as stream:
-        for row in rows[:limit]:
+    return locator, animal, selector
+
+
+def prefix(path, rows):
+    """Validate completed records and discard only an unterminated final write."""
+    if not path.exists():
+        return 0
+    with path.open('rb+') as stream:
+        count = 0
+        while True:
+            start = stream.tell()
+            line = stream.readline()
+            if not line:
+                return count
+            if not line.endswith(b'\n'):
+                stream.truncate(start)
+                return count
+            rec = json.loads(line)
+            if count >= len(rows) or any(rec[k] != rows[count][j] for k,j in
+                    [('id','id'),('image_sha256','image_sha256'),('public_question','question')]):
+                raise ValueError('Observation prefix mismatch')
+            count += 1
+
+
+def collect(run, split, limit=None, stack=None):
+    import torch
+    path = FROZEN/(split+'.json')
+    checked(path,read(ROOT/'reports/paper_p0_readiness/P0_readiness.json')['splits'][split]['sha256'])
+    items = read(path)
+    rows = items[:limit]
+    folder = run/split
+    folder.mkdir(parents=True,exist_ok=True)
+    bank = folder/'observations.jsonl'
+    manifest = folder/'observations_manifest.json'
+    if manifest.exists():
+        meta = read(manifest)
+        checked(bank,meta['sha256'])
+        if meta['rows'] != len(rows):
+            raise ValueError('Split size changed')
+        return
+    locator, animal, selector = stack or load_stack()
+    count = prefix(bank, rows)
+    with bank.open('a') as stream:
+        for number,row in enumerate(rows[count:],count+1):
             start = perf_counter()
             checked(Path(row['image']),row['image_sha256'])
             with Image.open(row['image']) as source:
                 image = source.convert('RGB')
-            part = row['part'] or ('leg' if row['category']=='animal' else 'body part')
+            part = target_part(row)
             rec = geometry(locator,animal,image,row['category'],part)
-            annotate_candidates(rec["candidates"], part)
+            annotate_candidates(rec["candidates"], part, rec["owners"])
             kept = nms(rec['candidates'],*image.size,limit=8)
             crops = [view(image,rec['owners'][c['owner_index']]['box'],c['box']) for c in kept]
             tick = perf_counter()
             scores = selector.score(image,row['question'],crops)
             torch.cuda.synchronize()
-            rec.update(candidates=kept,scores=scores,id=row['id'],public_question=row['question'],
+            rec.update(part=part,candidates=kept,scores=scores,id=row['id'],public_question=row['question'],
                        image_sha256=row['image_sha256'],selector_seconds=perf_counter()-tick,
                        detection_seconds=sum(c['seconds'] for c in rec['calls'] if c['tool']!='pose'),
                        pose_seconds=sum(c['seconds'] for c in rec['calls'] if c['tool']=='pose'),
@@ -113,7 +172,9 @@ def collect(run, split, limit):
                        api_calls=0,format_errors=0,evidence_verified=False)
             stream.write(json.dumps(rec,allow_nan=False)+'\n')
             stream.flush()
-    save(folder/'observations_manifest.json',dict(rows=len(rows[:limit]),complete=len(rows[:limit])==len(rows),
+            if number % 200 == 0:
+                print(split, number, '/', len(rows), flush=True)
+    save(folder/'observations_manifest.json',dict(rows=len(rows[:limit]),complete=len(rows)==len(items),
                                                 sha256=sha(folder/'observations.jsonl')))
 
 

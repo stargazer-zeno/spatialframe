@@ -2,8 +2,11 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
-## FrameGuard v2 · R2 部分实现
+## FrameGuard v2 · R2 本地工具栈
 
+- [scripts/v2_r2_gpu_pipeline.py](../scripts/v2_r2_gpu_pipeline.py)：单卡入口。传入 RUN 后依次写两题探针、三划分观察、训练校准及双规模三种子盲前向；加 --smoke 仅执行探针。
+- [reports/v2_r2_local_stack/protocol.json](../reports/v2_r2_local_stack/protocol.json)：现行协议，记录训练分母、回退、阈值网格和配对区间算法。
+- [reports/v2_r2_local_stack/unittest.log](../reports/v2_r2_local_stack/unittest.log)：生成记录，保存当前 R2 修复的全套 unittest 输出。
 - [scripts/v2_r2_download_animal_pose.py](../scripts/v2_r2_download_animal_pose.py)：下载官方动物姿态权重，验证固定大小和完整指纹，输出共享清单。
 - [src/mirrorframe/animal_pose_local.py](../src/mirrorframe/animal_pose_local.py)：由采集器调用，输入主体框及权重，输出原图坐标热图峰及部位关联。
 - [src/mirrorframe/local_selector_v2.py](../src/mirrorframe/local_selector_v2.py)：由采集器调用，输入 RGB 原图和匿名候选裁剪，输出单 token 二元分差。

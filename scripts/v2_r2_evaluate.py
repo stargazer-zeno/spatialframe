@@ -21,7 +21,7 @@ R1_SHA = '539dc02c41e0a9b3d941bcbde7ce4b890a8604ea1e848fec87816a043811bf0f'
 
 
 def inventory(run):
-    files = {'calibration.json':sha(run/'calibration.json')}
+    files = {name:sha(run/name) for name in ('calibration.json','identity.json','smoke.json')}
     for split,n in COUNTS.items():
         source = FROZEN/(split+'.json')
         checked(source,read(ROOT/'reports/paper_p0_readiness/P0_readiness.json')['splits'][split]['sha256'])
@@ -66,7 +66,7 @@ def metrics(records):
             for arm,vec in hits.items():
                 d = hits['FrameGuard-Local-R2']-vec
                 samples = weights@np.bincount(idx,weights=d)/den
-                scores[metric][arm] = dict(hits=int(sum(vec)),wrong_to_right=int(sum(d>0)),
+                scores[metric][arm] = dict(hits=int(sum(vec)),accuracy=float(vec.mean()),delta=float(d.mean()),wrong_to_right=int(sum(d>0)),
                     right_to_wrong=int(sum(d<0)),delta_ci95=np.quantile(samples,[.025,.975]).tolist())
         results[family] = dict(n=len(sub),mean_observation_and_readout_s=float(np.mean([r['seconds'] for r in sub])),
                                scores=scores)
@@ -117,7 +117,15 @@ def grade(run):
                 dest.mkdir(parents=True)
                 save(dest/'records.json',records)
                 stats[key] = metrics(records)
-    save(run/'metrics.json',dict(blind_sha256=sha(seal),results=stats))
+    means = {}
+    for split in ('dev','test'):
+        for size in SIZES:
+            pooled = []
+            for seed in SEEDS:
+                pooled.extend(read(run/'scored'/split/size/seed/'records.json'))
+            means[f'{split}/{size}'] = metrics(pooled)
+    save(run/'metrics.json',dict(blind_sha256=sha(seal),results=stats,three_seed_means=means,
+         api_calls=0,format_errors=0,observations=sum(COUNTS.values())))
 
 
 if __name__=='__main__':

@@ -51,5 +51,54 @@
       "state": "cancelled",
       "snapshot_sha256": "336f76a7c6af121ebdb8cdb658df73db38e01685b7a49a2d419fa37a3f885ee5"
     }
+  },
+  "audit_run": {
+    "run": "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T135053Z_pengxingchen-91",
+    "submit_host": "pengxingchen-91",
+    "job": "20261213T135053Z-91-46c97d36",
+    "source_sha256": "c2420abbc84e58ea8adf54fe84d70965519a1959db3b3203d1bf35fd9ffeb8bc",
+    "source_base": "51471d4f0d676ca172e59cd4d12691faa6533f6b",
+    "runtime": {
+      "state": "running",
+      "runner": [
+        "367ae2ae-baa1-4d93-98ce-ba62a796a8f5",
+        2062243,
+        "1211840136"
+      ],
+      "host": "efc06db748fc",
+      "task_id": "20261213T135053Z-91-46c97d36-7e92dcf0",
+      "gpu_uuids": [
+        "GPU-6f7e4165-29ee-384a-3134-27ff388f0a97"
+      ],
+      "time": 1797169883.4009757,
+      "child": [
+        "367ae2ae-baa1-4d93-98ce-ba62a796a8f5",
+        2062247,
+        "1211841175"
+      ],
+      "started": 1797169893.7279167,
+      "command": [
+        "env",
+        "TMPDIR=/tmp",
+        "PYTHONPATH=src:scripts",
+        "HF_HUB_OFFLINE=1",
+        "TRANSFORMERS_OFFLINE=1",
+        "python",
+        "-u",
+        "scripts/v2_r2_gpu_pipeline.py",
+        "/root/nas/spatialframe_tasks/ag-agent-v2/artifacts/runs/v2_r2_20261213T135053Z_pengxingchen-91"
+      ],
+      "cwd": "/root/.local/state/gpuq-worker/tasks/20261213T135053Z-91-46c97d36-7e92dcf0/workspace"
+    },
+    "smoke": {
+      "device": "NVIDIA GeForce RTX 4090",
+      "peak_allocated": 20974331904,
+      "row_seconds": [
+        3.9346282202750444,
+        0.7503757309168577
+      ],
+      "rows": 2,
+      "seconds": 74.93970316648483
+    }
   }
 }

@@ -1,7 +1,6 @@
 """Fit R2 binary acceptance and gap cutoffs using only the frozen training folds.
 
-Usage: v2_r2_calibrate.py RUN. Optimize correct minus incorrect anatomy votes
-(relative to abstention) on train questions with anatomical options. Emit fold
+Usage: v2_r2_calibrate.py RUN. Optimize full-denominator circular hits against three frozen SFT-Cyclic seeds. Emit fold
 cutoffs for training rows and a refit for subsequent dev/test deployment.
 """
 import json
@@ -25,22 +24,28 @@ def option(item, candidate):
     return None
 
 
+ACCEPT = (-2,-1,-.5,0,.5,1,1.5,2,3,4,6)
+GAP = (0,.25,.5,1,1.5,2,3)
+SEEDS = ('20261125','20261126','20261127')
+
+
+def objective(rows,accept,gap):
+    net = taken = 0
+    for scores,vote,answer,base_hits in rows:
+        if vote is not None and choose(scores,accept,gap) is not None:
+            net += len(SEEDS)*int(vote==answer)-base_hits
+            taken += 1
+    return dict(accept=accept,gap=gap,net_seed_hits=net,adopted=taken,
+                fallback_hits=sum(r[3] for r in rows),questions=len(rows))
+
+
 def fit(rows):
-    best, result = None, None
-    for accept in (-4,-2,0,1,2,4,8):
-        for gap in (0,.25,.5,1,2,4):
-            wins = losses = 0
-            for scores, vote, answer in rows:
-                if vote is not None and choose(scores,accept,gap) is not None:
-                    wins += vote==answer
-                    losses += vote!=answer
-            objective = (wins-losses,-losses,accept,gap)
-            if best is None or objective>best:
-                best, result = objective,dict(accept=accept,gap=gap,wins=wins,losses=losses)
-    return result
+    trials = (objective(rows,a,g) for a in ACCEPT for g in GAP)
+    return max(trials,key=lambda x:(x['net_seed_hits'],-x['adopted'],x['accept'],x['gap']))
 
 
-def calibrate(run):
+def calibrate(run,banks=None):
+    from v2_r2_forward import cyclic, originals
     split = 'train'
     foldfile = ROOT/'reports/v2_r0_readiness/train_5fold.json'
     folds = {r['id']:r['fold'] for r in read(foldfile)}
@@ -51,15 +56,26 @@ def calibrate(run):
     goldfile = ROOT/'data/annotations/native_official_v3/train_gold.jsonl'
     checked(goldfile,read(goldfile.parent/'manifest.json')['outputs'][goldfile.name])
     gold = {r['id']:'ABCD'.index(r['answer']) for r in map(json.loads,goldfile.read_bytes().splitlines())}
-    groups = [[] for _ in range(5)]
-    for it, rec in zip(items,map(json.loads,bank.read_bytes().splitlines()),strict=True):
-        if it['id']!=rec['id'] or it['image_sha256']!=rec['image_sha256']:
-            raise ValueError('Unbound training observation')
-        scores = rec['scores']
-        candidate = rec['candidates'][scores.index(max(scores))] if scores else None
-        groups[folds[it['id']]].append((scores,option(it,candidate),gold[it['id']]))
-    save(run/'calibration.json',dict(folds=[fit(sum(groups[:i]+groups[i+1:],[])) for i in range(5)],
-                                    final=fit(sum(groups,[])),training_rows=sum(map(len,groups))))
+    records = list(map(json.loads,bank.read_bytes().splitlines()))
+    if len(items)!=2247 or set(folds)!=set(gold) or set(gold)!={it['id'] for it in items}:
+        raise ValueError('Incomplete training axes')
+    sizes = {}
+    for size in ('4B','9B'):
+        raw = banks[size] if banks else {s:originals(size,s,split,items) for s in SEEDS}
+        groups = [[] for _ in range(5)]
+        for it, rec in zip(items,records,strict=True):
+            key = it['id']
+            if key!=rec['id'] or it['image_sha256']!=rec['image_sha256']:
+                raise ValueError('Unbound training observation')
+            scores = rec['scores']
+            candidate = rec['candidates'][scores.index(max(scores))] if scores else None
+            answer = gold[key]
+            hits = sum(all(p==answer for p in cyclic(it['options'],raw[s][key])) for s in SEEDS)
+            groups[folds[key]].append((scores,option(it,candidate),answer,hits))
+        cuts = [fit(sum(groups[:i]+groups[i+1:],[])) for i in range(5)]
+        oof = [objective(group,cut['accept'],cut['gap']) for group,cut in zip(groups,cuts)]
+        sizes[size] = dict(folds=cuts,oof=oof,final=fit(sum(groups,[])))
+    save(run/'calibration.json',dict(sizes=sizes,training_rows=len(items)))
 
 
 if __name__=='__main__':

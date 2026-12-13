@@ -12,7 +12,7 @@ IMAGE = "allocentric_screen_image"
 RELATIVE = "allocentric_screen_relative"
 OTHER = "ambiguous_or_other"
 PART = (r"(?:hand|arm|leg|foot|feet|paw|ear|eye|wing|hoof|hooves|limb|claw|"
-        r"forearm|foreleg|hindleg|flipper|wrist|ankle|knee|shoulder|elbow|finger|antler|horn)s?")
+        r"forearm|foreleg|hindleg|forelimb|hindlimb|flipper|wrist|ankle|knee|shoulder|elbow|finger|antler|horn)s?")
 
 
 def side(text):

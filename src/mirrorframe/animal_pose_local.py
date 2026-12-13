@@ -112,7 +112,7 @@ class AnimalPose(nn.Module):
         return points
 
 
-def annotate_candidates(candidates, part):
+def annotate_candidates(candidates, part, owners=()):
     """Associate DINO proposals with overlapping measured joints of the same owner."""
     from .geometry import iou
     from .tool_recovery_v5 import JOINTS
@@ -129,3 +129,33 @@ def annotate_candidates(candidates, part):
                       key=lambda pair:-pair[0])
         if hits and hits[0][0]>=.3 and (len(hits)==1 or hits[0][0]-hits[1][0]>=.1):
             c.update(anatomy=hits[0][1]['anatomy'],joint_confidence=hits[0][1]['score'])
+
+            continue
+        if not owners:
+            continue
+        owner = owners[c['owner_index']]
+        if owner.get('raw_pose'):
+            from native_human_pose_policy import pose_features
+            margin = float(pose_features(dict(raw_pose=owner['raw_pose'],
+                observations=dict(target_box=c['box'])), part)[0])
+            if np.isfinite(margin) and margin:
+                c.update(anatomy='left' if margin > 0 else 'right', margin=abs(margin))
+            continue
+        points = owner.get('landmarks')
+        if not points or part not in ('eye','ear','leg','foot','hand'):
+            continue
+        groups = {'left': (0,), 'right': (1,)} if part in ('eye','ear') else LIMBS
+        box = np.asarray(c['box'])
+        center = (box[:2]+box[2:])/2
+        scale = max(1., np.linalg.norm(box[:2]-box[2:]))
+        distances = []
+        for label, joints in groups.items():
+            indices = joints[-1:] if part in ('hand','foot') else joints
+            visible = [points[j][:2] for j in indices if points[j][2] >= .2]
+            if visible:
+                distances.append((min(np.linalg.norm(center-p) for p in visible)/scale,label))
+        if len(distances) == len(groups):
+            distances.sort()
+            margin = distances[1][0]-distances[0][0]
+            if margin >= .1:
+                c.update(anatomy=distances[0][1], margin=float(margin))

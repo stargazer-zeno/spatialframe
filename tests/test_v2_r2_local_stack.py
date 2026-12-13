@@ -43,3 +43,56 @@ class LocalStackTest(unittest.TestCase):
             yes, no = (tok.encode(x,add_special_tokens=False) for x in ('Yes','No'))
             self.assertEqual((len(yes),len(no)),(1,1))
             self.assertNotEqual(yes,no)
+
+    def test_interrogative_noun_phrase(self):
+        from v2_r2_collect import target_part
+        for question,part in [
+            ("Which hoof of the rhino is ahead of its leg?", "foot"),
+            ("Which of the black bear’s front hooves is raised?", "foot"),
+            ("Which hindlimb is next to the hoof?", "leg"),
+            ("Only one eye is visible. Which ear is behind its leg?", "ear"),
+            ("Which eye is hidden?", "eye"),
+            ("Which wrist is by the man's knee?", "wrist"),
+            ("Which side of the picture contains a paw?", "hand")]:
+            self.assertEqual(target_part(dict(question=question,part='hand')),part)
+
+    def test_owner_distance(self):
+        from mirrorframe.animal_pose_local import annotate_candidates
+        c = dict(origin='dino_part',owner_index=1,box=[0,0,2,2])
+        pts = [[1,1,.8],[11,1,.8]]+[[0,0,0]]*15
+        annotate_candidates([c],'ear',[{},dict(landmarks=pts)])
+        self.assertEqual(c.pop('anatomy'),'left')
+        pts[1][2]=.19
+        annotate_candidates([c],'ear',[{},dict(landmarks=pts)])
+        self.assertNotIn('anatomy',c)
+        pts[1]=pts[0]
+        annotate_candidates([c],'ear',[{},dict(landmarks=pts)])
+        self.assertNotIn('anatomy',c)
+        points=[[11,1]]*11
+        points[9]=[1,1]
+        annotate_candidates([c],'hand',[{},dict(raw_pose=dict(points=points,scores=[1]*11))])
+        self.assertEqual(c['anatomy'],'left')
+        self.assertGreater(c['margin'],0)
+
+    def test_fit_cost_of_overriding_fallback(self):
+        from v2_r2_calibrate import fit
+        rows = [([0],1,1,3)]*6+[([0],1,0,3)]*4+[([3],1,1,0)]
+        cut = fit(rows)
+        self.assertGreater(cut['accept'],0)
+        self.assertEqual(cut['net_seed_hits'],3)
+        self.assertEqual(cut['adopted'],1)
+
+    def test_resume_torn_tail(self):
+        import json
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from v2_r2_collect import prefix
+        row = dict(id='i',question='q',image_sha256='h')
+        line = json.dumps(dict(id='i',public_question='q',image_sha256='h')).encode()+b'\n'
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'observations.jsonl'
+            path.write_bytes(line+b'{"id"')
+            self.assertEqual(prefix(path,[row]),1)
+            self.assertEqual(path.read_bytes(),line)
+            with self.assertRaises(ValueError):
+                prefix(path,[dict(row,id='j')])

@@ -6,11 +6,10 @@ AP-10K HRNet-W32 官方文件为 114,918,975 字节。完整指纹及两次队�
 
 93 节点首次探针在下载清单写入前退出。修正 Python 3.10 下载校验兼容性后安装成功。再次申请卡时可用节点均忙，排队超过 60 秒后撤销。正式观察为 0/3910，无阈值、盲封存、实测准确率、端到端延迟或格式错误率。查阅历史 P1 评分表结构时显示了首个 dev ID 的历史答案。官方 dev/test 金标文件未由 R2 评分程序打开；披露此条历史暴露，后续报告应保留。校准仅允许训练金标。
 
-## 继续执行
+## 审计修复与执行
 
-在项目根目录使用 spatialframe 环境及 TMPDIR=/tmp、PYTHONPATH=src:scripts、HF_HUB_OFFLINE=1、TRANSFORMERS_OFFLINE=1。新建 UTC 与主机标记的 RUN，队列以本项目为 --project，申请单卡。计时默认全部重新检测。先以 collect 的 --limit 1 在独立目录检查 9B 显存和实际耗时，再开始正式运行。
+公开问句的询问名词决定局部类别。足端仅取 AP-10K 的 7、10、13、16 号点，整肢取三关节包络。眼取 0、1 号点，耳和角由 DINO 提议。DINO 框优先匹配同主体姿态包络；缺少可靠匹配时，人体使用 RTMW 距离边际，动物使用同主体关键点簇。训练期按 4B、9B 分别拟合，共用三种子的全分母 Circular 命中数目标。每个留出折的阈值由其余四折产生。无解剖投票时保留原图循环答案。
 
-1. 对 train、dev、test 分别运行 `python scripts/v2_r2_collect.py RUN SPLIT`。保存每道题的候选、首 token 分差和分项计时。
-2. 运行 `python scripts/v2_r2_calibrate.py RUN`。五折留出阈值用于训练库，全部训练样本重估阈值用于部署；目标为有解剖投票的训练题正确数减错误数。
-3. 对两个规模、三个种子与三个划分运行 `python scripts/v2_r2_forward.py RUN SIZE SEED SPLIT`。逐循环同题 batch；不可用时读已有原图 logits。回退时的 readout_seconds 仅为重放耗时，正式系统延迟结论仍须补固定样本无缓存回退前向。
-4. 先运行 `python scripts/v2_r2_evaluate.py seal RUN`，再运行 `python scripts/v2_r2_evaluate.py grade RUN` 和 `python scripts/v2_r2_recount.py RUN`。评分只比较有真实配对记录的方法，旧 Pure-Local 仅 dev 有记录。实际结果、独立核验回执和性能目标待验收。
+单卡入口为 `python scripts/v2_r2_gpu_pipeline.py RUN`。模型复用于两题探针与三个划分的正式观察；每个读出规模只初始化一次基座。身份一致的 RUN 可以从训练或评价观察的已完成前缀接续。封存、计分与复算分别用 `python scripts/v2_r2_evaluate.py seal RUN`、`python scripts/v2_r2_evaluate.py grade RUN` 和 `python scripts/v2_r2_recount.py RUN`。历史 Pure-Local 仅有 dev 配对明细。
+
+预注册见 [protocol.json](protocol.json)，正式 GPU 提交前全套 582 项单测通过，见 [unittest.log](unittest.log)。
