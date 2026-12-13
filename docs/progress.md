@@ -4,7 +4,7 @@
 
 ## R2 问句覆盖复核已完成，首轮作业运行中
 
-主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，起点 51471d4f。单卡作业 `20261213T135053Z-91-46c97d36` 使用 gpuq 冻结的工作区快照，已在 93 节点通过两题真实探针并开始正式训练划分。当前运行 `artifacts/runs/v2_r2_20261213T135053Z_pengxingchen-91`；进程身份、GPU UUID、源快照指纹和实测峰值见 [R2 回执](../reports/v2_r2_local_stack/status.json)。协议与全测命令见 [报告](../reports/v2_r2_local_stack/README.md)。首轮冻结快照漏识别 4 道 train、6 道 test 的复数所有格等结构，旧运行保留并排除于正式计分。修正版已通过全部 582 项测试，3910 条公开题面均解析到具体部位。正式运行需独立新目录，全套完成后方可 seal、grade、recount。当前继续监控 93 上既有单卡作业。
+主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，起点 51471d4f。单卡作业 `20261213T135053Z-91-46c97d36` 使用 gpuq 冻结的工作区快照，已在 93 节点通过两题真实探针并开始正式训练划分。当前运行 `artifacts/runs/v2_r2_20261213T135053Z_pengxingchen-91`；进程身份、GPU UUID、源快照指纹和实测峰值见 [R2 回执](../reports/v2_r2_local_stack/status.json)。协议与全测命令见 [报告](../reports/v2_r2_local_stack/README.md)。首轮冻结快照漏识别 4 道 train、6 道 test 的复数所有格等结构，旧运行保留并排除于正式计分。修正版已通过全部 583 项测试，3910 条公开题面均解析到具体部位。正式运行需独立新目录，全套完成后方可 seal、grade、recount。当前继续监控 93 上既有单卡作业。
 
 ## R2 部分实现，等待一张空闲 GPU
 

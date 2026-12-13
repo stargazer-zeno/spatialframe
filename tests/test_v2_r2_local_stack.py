@@ -100,3 +100,46 @@ class LocalStackTest(unittest.TestCase):
             self.assertEqual(path.read_bytes(),line)
             with self.assertRaises(ValueError):
                 prefix(path,[dict(row,id='j')])
+
+    def test_pipeline_reuses_models_across_splits_and_seeds(self):
+        import json
+        from contextlib import ExitStack
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        import v2_r2_gpu_pipeline as pipe
+
+        with TemporaryDirectory() as tmp, ExitStack() as stack:
+            run = Path(tmp)
+            probe = run/'probe/train'
+            probe.mkdir(parents=True)
+            (probe/'observations.jsonl').write_text(''.join(
+                json.dumps(dict(scores=[1],observation_seconds=1))+'\n' for _ in range(2)))
+            for name,value in [('device_count',1),('get_device_name','device'),
+                               ('max_memory_allocated',0),('empty_cache',None)]:
+                stack.enter_context(patch.object(pipe.torch.cuda,name,return_value=value))
+            def mock(name,**kwargs):
+                return stack.enter_context(patch.object(pipe,name,**kwargs))
+            mock('bind')
+            tool_stack = object()
+            load_stack = mock('load_stack',return_value=tool_stack)
+            observe = mock('collect')
+            mock('read',return_value=[])
+            mock('originals',return_value={})
+            calibrate = mock('calibrate')
+            base = mock('Selector',side_effect=lambda path:SimpleNamespace(proc=object()))
+            adapters = mock('load_adapter',side_effect=lambda local,size,seed,model:
+                            (object() if model is None else model,seed))
+            forward = mock('forward')
+            pipe.pipeline(run)
+            load_stack.assert_called_once()
+            self.assertEqual(observe.call_count,4)
+            self.assertIs(observe.call_args_list[0].args[-1],tool_stack)
+            self.assertTrue(all(c.kwargs['stack'] is tool_stack for c in observe.call_args_list[1:]))
+            calibrate.assert_called_once()
+            self.assertEqual([c.args[0].name for c in base.call_args_list],['Qwen3.5-4B','Qwen3.5-9B'])
+            self.assertEqual([c.args[3] is None for c in adapters.call_args_list],[True,False,False]*2)
+            self.assertEqual([c.args[1:4] for c in forward.call_args_list],
+                             [(size,seed,split) for size in ('4B','9B') for seed in pipe.SEEDS
+                              for split in pipe.SPLITS])
