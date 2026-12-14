@@ -2,6 +2,12 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## R5 CPU 管线与公开清单已就绪，待一张空闲 GPU
+
+主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，源码基点 cefc08ff。正式运行 `artifacts/runs/v2_r5_20261214T142336Z_pengxingchen-91` 当前只有 public_manifest.json，SHA-256 为 `188e8398bee1c9b8d43d2d6ce1cbe424459aa865b5ff103c3e65a2985e2ca303`。公开草稿 400 图 / 800 题，与 5,853 张历史图零重叠；双基准并集 378 图 / 710 题，已有原图覆盖 312 / 624，全候选增量原图仍须前向 88 / 176。R0–R4 指纹及代码快照见[协议](../reports/v2_r5_blind_consensus/protocol.json)。
+
+全套 unittest 598 项通过。91、188、93 共 15 张显卡均繁忙，本任务未提交作业，准备进程与单测均已退出，0 GPU 等待进程、0 新 API。R5 未完成，P5 标签保持封闭。按 [R5 续跑命令](../reports/v2_r5_blind_consensus/README.md) 启动单卡前向，随后校验两个全分母与历史云端覆盖对照、盲封存、逐种子翻转与独立复算区间。
+
 ## R4 双轨 CPU 仲裁训练、三种子盲评及独立复算完成
 
 主控 `pengxingchen-91`，共享 NAS 分支 `research/ag-agent-v2-20261213`，训练源码基点 `1a2bcf2a`，实际入口 SHA-256 见[协议](../reports/v2_r4_frameguard_rl/protocol.json)。运行 `artifacts/runs/v2_r4_20261214T063546Z_pengxingchen-91` 完成 prepare、blind 和独立 recount；更早的空目录 `v2_r4_20261214T063348Z_pengxingchen-91` 为训练姿态仅覆盖四选动物时的准备失败，未训练或评分。三份 R3 与 4B 上游均冻结，0 GPU、0 新外部 API。训练 2,247 题、每种子每轨额外 561 个故障视图，五折选点。dev 556 题四条件与 test 1,107 题共 30 份盲预测，封存 SHA-256 `244cdd42b5c55b206c78aa7254b7d5b91b19128c4a0012721e96e29709bab352`。36 份策略权重、6 份 OOF 记录及盲预测保存在该 NAS 运行目录，逐文件指纹见[封存](../reports/v2_r4_frameguard_rl/seal.json)。
