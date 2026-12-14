@@ -14,6 +14,8 @@
 - [R3 报告](../reports/v2_r3_evidence_sft/README.md) 记录执行状态与验收范围。[协议](../reports/v2_r3_evidence_sft/protocol.json) 冻结训练分布与评分规则，[全测日志](../reports/v2_r3_evidence_sft/unittest.log) 保存发现测试的结果。
 - `artifacts/runs/v2_r3_*/` 为 NAS 生成目录。训练语料由 build_data 生成，权重与前向由 train 生成，分别见 corpus_seal、种子回执及成功运行的 blind/seal。
 
+- R3 生成结果由 [seal.json](../reports/v2_r3_evidence_sft/seal.json) 绑定全划分前向，由 [metrics.json](../reports/v2_r3_evidence_sft/metrics.json) 提供配对指标，由 [independent_recount.json](../reports/v2_r3_evidence_sft/independent_recount.json) 记录独立核对。
+
 ## FrameGuard v2 · R2 本地工具栈
 
 - [scripts/v2_r2_gpu_pipeline.py](../scripts/v2_r2_gpu_pipeline.py)：单卡入口。传入 RUN 后依次写两题探针、三划分观察、训练校准及双规模三种子盲前向；加 --smoke 仅执行探针。

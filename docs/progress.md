@@ -2,9 +2,9 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## R3 训练语料与冒烟完成，三种子单卡作业运行中
+## R3 三种子微调、双轨盲前向及独立复算完成
 
-主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，源码起点 3a10304b，GPU 作业快照位于 `/root/nas/experiments/gpuq/20261213T175951Z-91-ac425705/source.json`。93 节点 efc06db748fc、子进程 2087124、RTX 4090，运行目录 `artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91`。共享工作树仍由本任务持有。训练集合 2,247 题，每种子 4,494 次曝光，smoke 重载 248,320 个词表 logits 逐项相等。模型/数据/训练门禁及失败回执见 [R3 报告](../reports/v2_r3_evidence_sft/README.md)。三种子正式训练已全部完成，各 4,494 步且重载逐 logit 相等；权重 SHA-256 见 [训练审计](../reports/v2_r3_evidence_sft/training_audit.json)。同一单卡作业现已进入盲前向。主控进程 1496000 持续观察队列，仅在成功退出且盲封存存在后启动评分、独立复算、全测与最终远端核验。运行目录的 control_finish.py 和 control_finish.log 可供核查。
+主控 pengxingchen-91，分支 research/ag-agent-v2-20261213。节点 93 作业 `20261213T175951Z-91-ac425705` 已成功退出并释放 GPU。源码起点 3a10304b，推理完整快照 `/root/nas/experiments/gpuq/20261213T175951Z-91-ac425705/source.json`。运行目录 `artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91`。每种子 4,494 次监督更新；train/dev/test 的 2,247/556/1,107 题完整封存。盲封存 SHA-256 为 `2af3bcb542c1313757b7297bb78aa916a90f69902b0b3ef821b19408ce3416e1`。五折训练门禁 **No-Go**。独立核对 192 张整数表与 30 个门控拟合；Ran 589 tests in 28.501s，0 失败、0 跳过。权重和明细位于 NAS，Git 保留紧凑指标和回执。下一步核阅 [R3 报告](../reports/v2_r3_evidence_sft/README.md) 与同目录封存，本作业仅执行 R3。
 
 ## R2 全量盲评与独立复算已完成
 
