@@ -532,10 +532,15 @@ test_exact_joint_objective (test_v2_r4_frameguard_rl.FrameGuardTests) ... ok
 test_physical_rotation_and_temperature (test_v2_r4_frameguard_rl.FrameGuardTests) ... ok
 test_post_information_cannot_change_route_input (test_v2_r4_frameguard_rl.FrameGuardTests) ... ok
 test_soft_anatomy_below_cutoff (test_v2_r4_frameguard_rl.FrameGuardTests) ... ok
+test_body_screen_same_image_and_deadzone (test_v2_r5_blind_eval.BlindConsensusTests) ... ok
 test_frozen_guard_on_permuted_p5_axes (test_v2_r5_blind_eval.BlindConsensusTests) ... ok
 test_grade_never_opens_labels_with_incomplete_seal (test_v2_r5_blind_eval.BlindConsensusTests) ... ok
 test_pair_and_scalar_recount (test_v2_r5_blind_eval.BlindConsensusTests) ... ok
 test_public_whitelist (test_v2_r5_blind_eval.BlindConsensusTests) ... ok
+test_complete_output_and_cell_or_chain_tampering (test_v2_r6_bundle.BundleTests) ... ok
+test_live_skip_and_call_route_boundaries (test_v2_r6_bundle.BundleTests) ... ok
+test_missing_r5_and_latency (test_v2_r6_bundle.BundleTests) ... ok
+test_sample_and_incomplete_measurements (test_v2_r6_bundle.BundleTests) ... ok
 test_incomplete_training_cannot_continue (test_visual_agent_continuation.AgentContinuationTests) ... ok
 test_readiness_stops_at_bound (test_visual_agent_continuation.AgentContinuationTests) ... ok
 test_ready_after_brief_wait (test_visual_agent_continuation.AgentContinuationTests) ... ok
@@ -600,12 +605,12 @@ test_invalid_geometry_and_uncertainty (test_vlm_review_api.ReviewTests) ... ok
 test_public_payload (test_vlm_review_api.ReviewTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 598 tests in 30.972s
+Ran 603 tests in 29.684s
 
 OK
 
 0 1 0 Counter()
-{"inventory": 1, "bindings": {"supervision.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sources.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "observations.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "animal_inputs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "human_inputs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "excluded.jsonl": "9aab3a2c59719df95da21b9a276aad782ae3d0c5ee6f812a5e3eb2d2a891adf1"}, "counts": {"supervision": 0, "sources": 0, "observations": 0, "animal_inputs": 0, "human_inputs": 0, "excluded": 1}, "split_images": {}, "cross_split_quarantine": [], "observations": {}, "acceptance": {"run": "/tmp/tmp7jcu84tb/api", "model": "fixture", "sampled": 1, "expanded": 0, "excluded": 1, "input_tokens": 0, "output_tokens": 0, "decisions_sha256": "7055d7011089e3886d01c19a3e17ad2e98467d0d02f4e10945b4669bce2e6a31"}}
+{"inventory": 1, "bindings": {"supervision.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sources.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "observations.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "animal_inputs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "human_inputs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "excluded.jsonl": "9aab3a2c59719df95da21b9a276aad782ae3d0c5ee6f812a5e3eb2d2a891adf1"}, "counts": {"supervision": 0, "sources": 0, "observations": 0, "animal_inputs": 0, "human_inputs": 0, "excluded": 1}, "split_images": {}, "cross_split_quarantine": [], "observations": {}, "acceptance": {"run": "/tmp/tmpr02bky8p/api", "model": "fixture", "sampled": 1, "expanded": 0, "excluded": 1, "input_tokens": 0, "output_tokens": 0, "decisions_sha256": "7055d7011089e3886d01c19a3e17ad2e98467d0d02f4e10945b4669bce2e6a31"}}
 completed 4B 20261125 train
 completed 4B 20261125 dev
 completed 4B 20261125 test
@@ -624,7 +629,7 @@ completed 9B 20261126 test
 completed 9B 20261127 train
 completed 9B 20261127 dev
 completed 9B 20261127 test
-/tmp/tmpxpb8t904/version/revisions/0f11e86056b43e061246
+/tmp/tmp8c7zjv5f/version/revisions/4d3ab9d21e2546ddc99c
 {
   "status": "passed",
   "scope": "all",
@@ -667,7 +672,7 @@ completed 9B 20261127 test
       "new_component_calls": 0,
       "new_tool_seconds": 0,
       "actual_recorded_component_calls": 0,
-      "render_seconds": 0.002990312874317169,
+      "render_seconds": 0.0021071452647447586,
       "materialization_seconds_including_render_and_load": 0,
       "questions": 2,
       "status:ok": 2,
@@ -675,8 +680,8 @@ completed 9B 20261127 test
       "points:3": 2
     }
   },
-  "formal_inputs_sha256": "8f68891cce00d706fc1df0b6de7e027ed8478d45905038a2d7ad68c2d32087cd",
-  "mapping_sha256": "dc630cc5dae18fcd19fd7a2cb07cb9c12f00a43ef067ab54bf3bc5464855fe71",
+  "formal_inputs_sha256": "53e2cbbc759fc0181e10eaa52c3cb731b8b1e841ebc3395473a4d0f3a9f4eb30",
+  "mapping_sha256": "c19280fa6d2c93fa9a4a0b2892ac63565e79972577a14f25c0d25a37022b77d3",
   "evidence_verified": false,
   "meaning": "Engineering consistency, not independent localization accuracy"
 }

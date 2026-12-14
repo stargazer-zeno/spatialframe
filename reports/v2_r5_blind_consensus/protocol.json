@@ -1,6 +1,6 @@
 {
   "stage": "R5",
-  "base_commit": "cefc08ff24090c217699696fe26535027178feb9",
+  "base_commit": "ddb4f4c1540fba2f6ba2516afa0e97498a52ef5f",
   "public_manifest_sha256": "188e8398bee1c9b8d43d2d6ce1cbe424459aa865b5ff103c3e65a2985e2ca303",
   "upstream": {
     "v2_r0_readiness": "65d88345b502ed724d2774f4d80fc1efb71cdc0c313a5bb3b773ba59c17c188a",
@@ -10,7 +10,7 @@
     "v2_r4_frameguard_rl": "244cdd42b5c55b206c78aa7254b7d5b91b19128c4a0012721e96e29709bab352"
   },
   "workers": {
-    "scripts/v2_r5_collect_and_forward.py": "188498972391d49df78ff363955269785d98a37575236745a607761d35432557",
+    "scripts/v2_r5_collect_and_forward.py": "e714750d91df3dc11442ddc0995782fe8387626d71ca52c4017919bff91da895",
     "scripts/v2_r5_evaluate.py": "9e91a23b25a9e665c67b1c6c71c4a3d52c56d2ddb6ff04e38131f280a1bca1e3",
     "scripts/v2_r5_recount.py": "3c6c36b635da57550b3ce06899ca951141076dd37f4bde565168baa02b0e9331"
   },
@@ -49,5 +49,13 @@
   "evidence_verified": false,
   "human_review": null,
   "calls": "One logical call per called question; direct cloud baseline costs one per question per rotation, reported as a called question.",
-  "r3_adapter_template": "artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91/{seed}/{seed}/adapter_model.safetensors"
+  "r3_adapter_template": "artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91/{seed}/{seed}/adapter_model.safetensors",
+  "local_screen_projection": {
+    "frame": "allocentric_screen_image",
+    "deadzone_half_width": 0.02,
+    "boundaries": "left <= 0.48, right >= 0.52",
+    "scope": "R5 Local R3/R4 candidate anatomy input only",
+    "origin": "R5 pre-forward revision; R1 exports no SCREEN_DEADZONE symbol",
+    "raw": "original anatomy plus screen_side"
+  }
 }

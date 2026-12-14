@@ -21,6 +21,31 @@ class BlindConsensusTests(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
 
+    def test_body_screen_same_image_and_deadzone(self):
+        from v2_r3_build_data import local_view
+        from v2_r4_train_and_eval import candidate_votes
+        from v2_r5_collect_and_forward import frame_aligned_observation
+
+        opts = ['left', 'right']
+        for question, x, expected in [
+            ('Which hand is raised?', 100, 'right'),
+            ('Which side of the image contains the hand?', 100, 'left'),
+            ('Which side of the image contains the hand?', 420, 'left'),
+            ('Which side of the image contains the hand?', 440, None),
+            ('Which side of the image contains the hand?', 460, 'right'),
+        ]:
+            with self.subTest(question=question, x=x):
+                row = dict(id='q', question=question, image_sha256='same', options=opts)
+                c = dict(anatomy='right_hand', box=[x, 100, x+120, 300])
+                obs = dict(id='q', image_sha256='same', public_question=question,
+                           scores=[5], candidates=[c])
+                aligned = frame_aligned_observation(row, obs, (1000, 1000))
+                view, _ = local_view(row, aligned, dict(accept=3, gap=0), (1000, 1000))
+                self.assertEqual(view['proposed'], expected or 'none')
+                best = candidate_votes(aligned, opts)[2]
+                self.assertEqual(None if best is None else opts[best], expected)
+                self.assertEqual(c['anatomy'], 'right_hand')
+
     def test_public_whitelist(self):
         draft = dict(key='image',sha256='sha',family='human2',group='g',image='pixel.jpg',
                      draft=dict(body_question='Which hand?',screen_question='Which side of the image?',

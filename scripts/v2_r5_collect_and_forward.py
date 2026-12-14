@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from mirrorframe.frame_geometry_v2 import IMAGE, parse_reference_frame
 from v2_r1_evaluate import SEEDS, load, write
 from v2_r3_build_data import ROOT, R2, checked, digest, evidence, local_view, normal_box, semantic
 
@@ -132,6 +133,26 @@ def index(rows):
     return result
 
 
+# R5 public candidate projection. R1 has no exported SCREEN_DEADZONE.
+SCREEN_DEADZONE = 0.02
+
+
+def screen_side(box, dims):
+    cx = 0.5 * (box[0] + box[2]) / dims[0]
+    if cx <= 0.5 - SCREEN_DEADZONE:
+        return 'left'
+    if cx >= 0.5 + SCREEN_DEADZONE:
+        return 'right'
+    return ''
+
+
+def frame_aligned_observation(row, obs, dims):
+    if parse_reference_frame(row['question'], row['options']) != IMAGE:
+        return obs
+    return dict(obs, candidates=[dict(c, anatomy=screen_side(c['box'], dims))
+                                 for c in obs['candidates']])
+
+
 def observe(rows, stack):
     from mirrorframe.animal_pose_local import annotate_candidates
     from mirrorframe.local_selector_v2 import view
@@ -145,11 +166,13 @@ def observe(rows, stack):
         rec = geometry(locator,animal,image,row['category'],part)
         annotate_candidates(rec['candidates'],part,rec['owners'])
         candidates = nms(rec['candidates'],*image.size,limit=8)
+        for c in candidates:
+            c['screen_side'] = screen_side(c['box'], image.size)
         crops = [view(image,rec['owners'][c['owner_index']]['box'],c['box']) for c in candidates]
         scores = selector.score(image,row['question'],crops)
         require(len(scores)==len(candidates) and np.isfinite(scores).all(),'selector axis')
         result[row['id']] = dict(id=row['id'],image_sha256=row['image_sha256'],public_question=row['question'],
-            candidates=candidates,owners=rec['owners'],scores=scores,api_calls=0,format_errors=0,evidence_verified=False)
+            dims=image.size,candidates=candidates,owners=rec['owners'],scores=scores,api_calls=0,format_errors=0,evidence_verified=False)
     return result
 
 
@@ -215,7 +238,7 @@ def model_scores(run, manifest, size, reader, observations, cuts):
                 r = dict(row,options=list(map(semantic,row['options'])),frame=parse_reference_frame(row['question'],row['options']))
                 with Image.open(row['image']) as im:
                     dims = im.size
-                local,_ = local_view(r,observations[key],cuts[size],dims)
+                local,_ = local_view(r,frame_aligned_observation(row, observations[key], dims),cuts[size],dims)
                 views = {'local':local}
                 if row['covered']:
                     it,g = items[key],geos[key]
@@ -375,7 +398,8 @@ def endpoints(rows,obs,base,bank,manifest,size,seed):
             physical(z,n)
             dual['applied'][track+'/clean'] = True
             dual['scores'][track+'/clean'] = z
-            f = features((row,raw,dual,dict(r,logits=r['marked'],predictions=preds['FrameGuard-Local-R2']),o,g,p,None),
+            obs_input = frame_aligned_observation(row, o, o['dims']) if track=='local' else o
+            f = features((row,raw,dual,dict(r,logits=r['marked'],predictions=preds['FrameGuard-Local-R2']),obs_input,g,p,None),
                          track,'clean',int(seed))
             tracks[track].append(f)
             name = track.title()+' R3-Pooled-Cyclic'

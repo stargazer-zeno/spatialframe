@@ -2,6 +2,14 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## FrameGuard v2 · R6 CPU 预构建
+
+- [延迟探针](../scripts/v2_r6_latency_probe.py) 为现行入口。`prepare RUN` 从冻结公开 dev 清单分层抽样，`measure RUN` 从单卡物理读出生成逐题回执、封存及 latency_metrics.json。
+- [终版资产生成器](../scripts/v2_r6_build_paper_bundle.py) 接收延迟 RUN，从阶段指标、复核回执和封存生成六组三格式表、两张 300 DPI 图及总述，目标为 reports/v2_paper_final_bundle/。
+- [终版校验器](../scripts/v2_r6_verify_bundle.py) 接收同一 RUN，检查源封存、逐题延迟、三格式数值及文件清单，输出 bundle_audit.json。
+- [CPU 夹具](../tests/test_v2_r6_bundle.py) 通过 unittest 在临时目录生成合成指标与回执，检查缺件、完整出包、逐格式篡改和原始回执哈希。
+- [公开抽样清单](../reports/v2_r6_latency/sample.json) 为探针 prepare 的生成物，含 100 个有序 dev ID、分层配额、种子及哈希。NAS 对应运行目录与后续实测命令见[进度](progress.md)。
+
 ## FrameGuard v2 · R5 独立盲测
 
 - [v2_r5_collect_and_forward.py](../scripts/v2_r5_collect_and_forward.py) 是现行入口。prepare 从公开草稿、覆盖 ID、历史回执生成无答案清单，forward 生产本地观察和物理循环 logits，seal 复放冻结策略并绑定盲文件，dispatch 提交限时排队的单卡作业。

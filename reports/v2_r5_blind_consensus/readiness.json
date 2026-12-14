@@ -2,8 +2,8 @@
   "status": "ready_blocked_on_gpu",
   "host": "pengxingchen-91",
   "stage_complete": false,
-  "source_commit": "cefc08ff24090c217699696fe26535027178feb9",
-  "protocol_sha256": "084b41ca3ef19b45298bae1fa85ed0bc8221753333d3fa69dbdbec02fa05f018",
+  "source_commit": "ddb4f4c1540fba2f6ba2516afa0e97498a52ef5f",
+  "protocol_sha256": "cead6d4f197251d7e2c036f1b39b60a29fefb5d96e7e28398ede9927c5c2ca59",
   "public_manifest": "artifacts/runs/v2_r5_20261214T142336Z_pengxingchen-91/public_manifest.json",
   "public_manifest_sha256": "188e8398bee1c9b8d43d2d6ce1cbe424459aa865b5ff103c3e65a2985e2ca303",
   "inventory": {
@@ -27,7 +27,7 @@
   "historical_public_replay": "Both sizes, all three upstream seeds, 624 covered items each; SFT-Cyclic agreed with each historical endpoint.",
   "resources": {
     "91": {
-      "utc": "2026-12-14T14:25:13.183101+00:00",
+      "utc": "2026-12-14T15:28:17.165478+00:00",
       "host": "pengxingchen-91",
       "gpus": [
         {
@@ -65,7 +65,7 @@
       ]
     },
     "188": {
-      "utc": "2026-12-14T14:25:13.000747+00:00",
+      "utc": "2026-12-14T15:28:16.970626+00:00",
       "host": "pengxingchen-188",
       "gpus": [
         {
@@ -95,7 +95,7 @@
       ]
     },
     "93": {
-      "utc": "2026-12-14T14:25:13.810865+00:00",
+      "utc": "2026-12-14T15:28:18.095423+00:00",
       "host": "efc06db748fc",
       "gpus": [
         {
@@ -118,7 +118,7 @@
           "index": 2,
           "name": "NVIDIA GeForce RTX 4090",
           "uuid": "GPU-f8822e82-138a-4c28-f52b-024ee868740f",
-          "used_mib": 16129.0,
+          "used_mib": 17009.0,
           "total_mib": 24564.0,
           "idle": false
         },
@@ -142,7 +142,7 @@
           "index": 5,
           "name": "NVIDIA GeForce RTX 4090",
           "uuid": "GPU-30ba5def-20b3-b395-1bf8-b7b9fe24f44f",
-          "used_mib": 21289.0,
+          "used_mib": 21291.0,
           "total_mib": 24564.0,
           "idle": false
         },
@@ -171,7 +171,12 @@
   "blind_seal": false,
   "graded": false,
   "queue_waiter": false,
-  "full_test_log_sha256": "275b1fc40da31c31bc608a1588e0276845c9245408ea1e87b260fd9f3c48f321",
+  "full_test_log_sha256": "7afeb42dad56f051a387e240225a614c6c30c7531048dfa1986e13e595893d44",
   "resume_command": "TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python scripts/v2_r5_collect_and_forward.py dispatch artifacts/runs/v2_r5_20261214T142336Z_pengxingchen-91",
-  "early_candidate_inventory": "artifacts/runs/v2_r5_20261214T141848Z_pengxingchen-91"
+  "early_candidate_inventory": "artifacts/runs/v2_r5_20261214T141848Z_pengxingchen-91",
+  "workers": {
+    "scripts/v2_r5_collect_and_forward.py": "e714750d91df3dc11442ddc0995782fe8387626d71ca52c4017919bff91da895",
+    "scripts/v2_r5_evaluate.py": "9e91a23b25a9e665c67b1c6c71c4a3d52c56d2ddb6ff04e38131f280a1bca1e3",
+    "scripts/v2_r5_recount.py": "3c6c36b635da57550b3ce06899ca951141076dd37f4bde565168baa02b0e9331"
+  }
 }

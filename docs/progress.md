@@ -2,6 +2,27 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## R5 参考系预审修订与 R6 CPU 管线交接
+
+2026-12-14 UTC，主机 `pengxingchen-91`，共享 NAS 分支 `research/ag-agent-v2-20261213`，修订基点 `ddb4f4c1540fba2f6ba2516afa0e97498a52ef5f`。R5 为 `ready_blocked_on_gpu`，R6 为 `cpu_pipeline_ready_gated_on_r5_and_gpu`。R0–R4 封存未改。UTC 15:28 单次 gpuq 快照中，91/188/93 三个调度节点的 15 张卡空闲数为零。新增作业、GPU 前向与 API 请求均为零，无等待进程。CPU 抽样和测试已退出。
+
+R5 继续使用 `artifacts/runs/v2_r5_20261214T142336Z_pengxingchen-91/public_manifest.json`。原始观察并存 anatomy 与 screen_side。R5 Local R3/R4 根据题干和选项投影候选。此源码基点的 R1 没有 SCREEN_DEADZONE 符号，故 0.02 作为本轮明确指定的 R5 候选投影半宽记录。新 worker SHA-256、上游模型与协议见 [R5 协议](../reports/v2_r5_blind_consensus/protocol.json)。异侧双题、死区及端点均通过 CPU 回归。
+
+R6 已生成 [100 题公开清单](../reports/v2_r6_latency/sample.json)，NAS 运行目录 `artifacts/runs/v2_r6_20261214T152949Z_pengxingchen-91`。文件 SHA-256 `af29724863e9967e7fa792f57e42a516a74f3cc2a724fe1247886d0d2a8c2027`，有序 ID SHA-256 `b86e325f1bbabf4f21a1a36da6be4156ed60cd6abcd21f17e982d71ba41e5f20`。从已认证的 556 道 dev 题按参考系和类别分层，用最大余数配额及种子 20260920 冻结。该划分全部解析为 Body，本次抽中人物 65、动物 35。四个策略各 300 次物理试验均待实测。单卡 24 GiB 路径在 Call 内换入 9B selector 再换回 4B，两次传输均计入系统墙钟；加速比以 100% Call 的 R2 为基准。
+
+CPU 夹具在 /tmp 出包并核对六表、三种格式、双图、0.01 pp 篡改和回执篡改。正式入口因缺 R5 metrics 显式退出，尚无论文终版包。全量命令 `TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v` 通过 603/603，详见[日志](../reports/v2_r5_blind_consensus/unittest.log)。
+
+下次先按 [R5 续跑入口](../reports/v2_r5_blind_consensus/README.md) 在空闲卡完成前向、封存、开封、独立复算。R5 回执通过后，在单张已分配的 RTX 3090 环境中，以项目根目录、spatialframe Python、`PYTHONPATH=src:scripts` 执行下列命令。前两阶段均有封存的全量记录后才发布终版表图。中断的实测目录保留，重新 prepare 新的 UTC/主机目录后完整重跑。
+
+```bash
+run=artifacts/runs/v2_r6_20261214T152949Z_pengxingchen-91
+python scripts/v2_r6_latency_probe.py measure "$run"
+python scripts/v2_r6_build_paper_bundle.py "$run"
+python scripts/v2_r6_verify_bundle.py "$run"
+```
+
+验收核对 1,200 条试验的 ID、种子、真实调用与端点，逐格式复核源数值、封存链和 bundle_audit.json，再核阅 R6 阶段其余因果干预要求。
+
 ## R5 CPU 管线与公开清单已就绪，待一张空闲 GPU
 
 主控 pengxingchen-91，分支 research/ag-agent-v2-20261213，源码基点 cefc08ff。正式运行 `artifacts/runs/v2_r5_20261214T142336Z_pengxingchen-91` 当前只有 public_manifest.json，SHA-256 为 `188e8398bee1c9b8d43d2d6ce1cbe424459aa865b5ff103c3e65a2985e2ca303`。公开草稿 400 图 / 800 题，与 5,853 张历史图零重叠；双基准并集 378 图 / 710 题，已有原图覆盖 312 / 624，全候选增量原图仍须前向 88 / 176。R0–R4 指纹及代码快照见[协议](../reports/v2_r5_blind_consensus/protocol.json)。
