@@ -2,6 +2,14 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## FrameGuard v2 · R4 冻结专家 CPU 仲裁
+
+- [v2_r4_train_and_eval.py](../scripts/v2_r4_train_and_eval.py) 为现行 CPU 入口。`prepare RUN` 从认证公开输入重建训练几何及双视图分数，`blind RUN` 用训练标签和 R0 五折训练两臂、选择阈值并封存全部盲预测。
+- [v2_r4_recount.py](../scripts/v2_r4_recount.py) 接收 RUN 与报告目录，先校验封存，再从官方答案独立核对两种循环读出、调用、成对纠错和来源区间。
+- [test_v2_r4_frameguard_rl.py](../tests/test_v2_r4_frameguard_rl.py) 为 unittest 提供 CPU 合成矩阵、几何守门、反事实梯度目标和预算选择验证。
+- [R4 中文报告](../reports/v2_r4_frameguard_rl/README.md) 为正式结果入口。[协议](../reports/v2_r4_frameguard_rl/protocol.json) 记录输入、目标和预算，[封存](../reports/v2_r4_frameguard_rl/seal.json) 绑定每份预测、权重和折外结果，[指标](../reports/v2_r4_frameguard_rl/metrics.json) 提供逐种子与合并的配对结果，[复算回执](../reports/v2_r4_frameguard_rl/independent_recount.json) 绑定复核证据，[全测日志](../reports/v2_r4_frameguard_rl/unittest.log) 记录实际发现测试结果。
+- `artifacts/runs/v2_r4_*/` 为 NAS 生成目录。prepare.json 绑定训练缓存，protocol.json 记录配置，oof_* 保存各折保持预测与选点，*.pt 为冻结策略头，blind/ 保存完整三种子预测与 seal.json。
+
 ## FrameGuard v2 · R3 证据条件微调
 
 - [v2_r3_build_data.py](../scripts/v2_r3_build_data.py) 从封存训练回执、图像和最终训练标签生成双轨公开特征及三份监督清单。参数为新建的运行目录。

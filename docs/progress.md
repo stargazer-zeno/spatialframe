@@ -2,6 +2,12 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## R4 双轨 CPU 仲裁训练、三种子盲评及独立复算完成
+
+主控 `pengxingchen-91`，共享 NAS 分支 `research/ag-agent-v2-20261213`，训练源码基点 `1a2bcf2a`，实际入口 SHA-256 见[协议](../reports/v2_r4_frameguard_rl/protocol.json)。运行 `artifacts/runs/v2_r4_20261214T063546Z_pengxingchen-91` 完成 prepare、blind 和独立 recount；更早的空目录 `v2_r4_20261214T063348Z_pengxingchen-91` 为训练姿态仅覆盖四选动物时的准备失败，未训练或评分。三份 R3 与 4B 上游均冻结，0 GPU、0 新外部 API。训练 2,247 题、每种子每轨额外 561 个故障视图，五折选点。dev 556 题四条件与 test 1,107 题共 30 份盲预测，封存 SHA-256 `244cdd42b5c55b206c78aa7254b7d5b91b19128c4a0012721e96e29709bab352`。36 份策略权重、6 份 OOF 记录及盲预测保存在该 NAS 运行目录，逐文件指纹见[封存](../reports/v2_r4_frameguard_rl/seal.json)。
+
+清洁 test 高准 RL 相对 CE：Local +0.72 pp、Hybrid +1.75 pp；相对硬规则 +0.06 pp（区间跨零）、−1.93 pp（区间全负）。故障条件相对硬规则有增益，未达到双轨清洁精度全面胜出目标。完整正负分项和预算偏移见[报告](../reports/v2_r4_frameguard_rl/README.md)。独立复核 78 张分组表、30 个工作点；全套 unittest 594 项通过。训练、盲评、计分已退出，无占卡或等待作业。下一步由研究负责人据区间及调用预算核阅 R4；本次仅授权 R4，未启动 R4b、R5 或 R6。
+
 ## R3 三种子微调、双轨盲前向及独立复算完成
 
 主控 pengxingchen-91，分支 research/ag-agent-v2-20261213。节点 93 作业 `20261213T175951Z-91-ac425705` 已成功退出并释放 GPU。源码起点 3a10304b，推理完整快照 `/root/nas/experiments/gpuq/20261213T175951Z-91-ac425705/source.json`。运行目录 `artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91`。每种子 4,494 次监督更新；train/dev/test 的 2,247/556/1,107 题完整封存。盲封存 SHA-256 为 `2af3bcb542c1313757b7297bb78aa916a90f69902b0b3ef821b19408ce3416e1`。五折训练门禁 **No-Go**。独立核对 192 张整数表与 30 个门控拟合；Ran 589 tests in 28.501s，0 失败、0 跳过。权重和明细位于 NAS，Git 保留紧凑指标和回执。下一步核阅 [R3 报告](../reports/v2_r3_evidence_sft/README.md) 与同目录封存，本作业仅执行 R3。
