@@ -41,8 +41,9 @@ def sample(rows):
 
 
 def population():
-    from v2_r4_train_and_eval import public
-    rows, asset = public('dev')
+    from v2_r2_collect import FROZEN
+    asset = load(ROOT/'reports/paper_p4_scale_9b/audit.json')['public_assets']['dev']
+    rows = load(FROZEN/'dev.json', asset['public'])
     require(len(rows) == 556, 'dev population')
     fields = ('id','image','image_sha256','question','options','category','part','source_group')
     return [{k:r[k] for k in fields} for r in rows], asset['public']

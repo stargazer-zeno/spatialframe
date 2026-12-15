@@ -16,7 +16,7 @@
 - [v2_r5_evaluate.py](../scripts/v2_r5_evaluate.py) 接收 RUN，核验完整盲封存后打开两套机器标签，输出分组命中、调用、配对翻转和来源簇区间。
 - [v2_r5_recount.py](../scripts/v2_r5_recount.py) 接收 RUN，从原始标签和封存向量独立重建成员、标量命中及区间，核对 metrics 并生成三张核心对照表、配对区间解读和复算回执。
 - [test_v2_r5_blind_eval.py](../tests/test_v2_r5_blind_eval.py) 是 unittest 的合成盲测夹具，核对公开输入白名单、门禁、冻结 R4 权重守门、成对准确率及复算。
-- [R5 交接](../reports/v2_r5_blind_consensus/README.md) 记录现行启动命令、完整分母及资源依赖。[协议](../reports/v2_r5_blind_consensus/protocol.json) 绑定输入、上游与程序，[就绪回执](../reports/v2_r5_blind_consensus/readiness.json) 记录逐卡状态和清单哈希，[全量单测日志](../reports/v2_r5_blind_consensus/unittest.log) 为生成输出。
+- [R5 交接](../reports/v2_r5_blind_consensus/README.md) 为生成的终评，收录三个分母、命中及配对差异。相邻 metrics.json、seal.json 和 independent_recount.json 分别为逐项统计、盲预测封存和独立复核回执。[协议](../reports/v2_r5_blind_consensus/protocol.json) 绑定输入、上游与程序，[就绪回执](../reports/v2_r5_blind_consensus/readiness.json) 记录逐卡状态和清单哈希，[全量单测日志](../reports/v2_r5_blind_consensus/unittest.log) 为生成输出。
 - `artifacts/runs/v2_r5_*/` 存放 prepare 生成的公开清单，后续 forward 与 seal 输出按运行目录保存。正式运行身份见就绪回执。
 
 ## FrameGuard v2 · R4 冻结专家 CPU 仲裁

@@ -2,6 +2,14 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## R5 完成，R6 快照路径修复后续跑
+
+2026-12-15 UTC，主控 `pengxingchen-91`，任务分支 `research/ag-agent-v2-20261213`。推理源码 `77e4f686`，父提交 `07a90d21`。CPU 预审后全量 unittest 604 项通过。R5 继续使用 `artifacts/runs/v2_r5_20261214T142336Z_pengxingchen-91`，R6 新目录 `artifacts/runs/v2_r6_20261215T004006Z_pengxingchen-91`。新旧抽样清单逐字节相同，SHA-256 `af29724863e9967e7fa792f57e42a516a74f3cc2a724fe1247886d0d2a8c2027`。三阶段执行约定与 worker 哈希见 [R5 协议](../reports/v2_r5_blind_consensus/protocol.json) 和延迟探针。
+
+gpuq 单卡作业 `20261215T004040Z-91-cef8198d` 已在 93 节点 `efc06db748fc` 分派，设备 NVIDIA GeForce RTX 4090，UUID `GPU-5729dc86-b644-4a16-85fd-39c54d04a565`。快照与调度记录位于 `/root/nas/experiments/gpuq/20261215T004040Z-91-cef8198d/`。R5 前向开始，后续依次封存、评测、独立复算，再实测 R6 的 12 个种子与策略组合并生成和验收图表。主控每 30 秒核对状态。终态以队列、两阶段封存和复算回执为准。
+
+R5 于 02:03 UTC 封存并通过独立复算（26 张表），盲封存 SHA-256 `2ebb0a584561009c2601e1668757aaf8e9b063d25f14470bc56d5f1c4b0abd2e`，metrics SHA-256 `9371c8fd6726514f3d2f2d9d9ac9016aca4263ce26bc6cccbf855e19c0a9f11b`。详见 [R5 报告](../reports/v2_r5_blind_consensus/README.md)。02:04 UTC 首次串行作业退出，原 R6 公共样本函数相对 worker 工作树寻找相邻历史工作树，缺少 dev.json。R6 只留下 prepare 清单，尚无试验。修订后的探针用已有 NAS 冻结路径及同一公开文件哈希；R5 已开封，只续接 R6。新目录 `artifacts/runs/v2_r6_20261215T020538Z_pengxingchen-91`，抽样 SHA-256 与上文一致。
+
 ## R5 参考系预审修订与 R6 CPU 管线交接
 
 2026-12-14 UTC，主机 `pengxingchen-91`，共享 NAS 分支 `research/ag-agent-v2-20261213`，修订基点 `ddb4f4c1540fba2f6ba2516afa0e97498a52ef5f`。R5 为 `ready_blocked_on_gpu`，R6 为 `cpu_pipeline_ready_gated_on_r5_and_gpu`。R0–R4 封存未改。UTC 15:28 单次 gpuq 快照中，91/188/93 三个调度节点的 15 张卡空闲数为零。新增作业、GPU 前向与 API 请求均为零，无等待进程。CPU 抽样和测试已退出。
