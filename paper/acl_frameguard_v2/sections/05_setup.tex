@@ -1,0 +1,17 @@
+% Split exposure, denominators, dependence and systems measurement scope.
+\section{Experimental Setup}
+\paragraph{Official and paired evaluations.}
+We use the deduplicated official MirrorQA test split for comparisons with direct-answer, local and hybrid baselines (Table~\ref{tab:main}). The training, development and test sets contain \fgTrainCount{}, \fgDevCount{} and \fgTestCount{} questions. These official splits have historical development exposure. Freezing current predictions before scoring prevents readout-dependent relabeling, but cannot undo previous design decisions informed by these images.
+
+P5-312 evaluates both questions on each of \fgPairCount{} images with historical Gemini labels. P5-CrossConsensus retains agreement between GPT-4.1 and Kimi K2.5 with \mbox{zero Gemini} participation in label construction. Labels are cross-family machine consensus and \texttt{evidence\_verified=false}. The full population contains individual questions whose counterpart did not survive the agreement filter. A pair enters only if both endpoints qualify. The covered population further restricts comparisons to the same questions for which historical cloud observations exist. Changing to covered can change difficulty; we compare local and hybrid predictions within that population.
+
+
+
+\begin{figure*}[t]\centering\includegraphics[width=.93\textwidth]{figures/fig3_dualframe_and_faults}
+\caption{Left: matched hybrid comparisons. The last two groups use the 4B reader and cross-family labels. The 9B policy arm was not measured. Right: injected development faults, with each point computed on the full development denominator. Line style distinguishes tracks.}\label{fig:faults}\end{figure*}
+\paragraph{Comparison and uncertainty.}
+All three adapter seeds predict the same images. We pool seed-by-question transitions for counts and resample source groups jointly across seeds and policies for paired percentile intervals. Shared sources can generate several questions. Treating each seed or each question as a fresh independent image would misrepresent sampling uncertainty. For P5 pairs the unit of correctness is the image pair and its two endpoints travel together. Direct commercial readers see the alternatives under their direct-answer protocol. An exact-option mismatch can lower their measured score even if the output is semantically related to a valid answer.
+
+\wideTable{tab3_rl_diagnosis}{Clean official test. Counts pool the three seeds. Fallback and guard are subsets defined before the final branch decision and include Skip. W$\to$R and R$\to$W count reversals relative to the named reference.}{tab:diag}
+\paragraph{Faults and timing.}
+Development interventions preserve the gold endpoint. Clean uses recorded geometry, Remove hides it, Flip exchanges sides on eligible examples and Wrong-Box substitutes an irrelevant target when available. We retain the entire development denominator, including examples on which the intervention does not apply. Hybrid and local wrong boxes come from different candidate sources, so the cross-track difference does not estimate a pure effect of architecture. The separate latency study recomputes raw logits and observed tools on the same stratified development sample for each policy and seed on one RTX 4090. Synchronization encloses the resident computation. Model initialization and phase changes lie outside the timing window. No inference cache is reused.

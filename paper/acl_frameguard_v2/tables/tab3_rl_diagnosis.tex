@@ -1,0 +1,21 @@
+\begin{tabular}{llllrrl}
+\toprule
+Track & Subset & Policy & Reference & W$\to$R & R$\to$W & $\Delta$ pp [95\% CI] \\
+\midrule
+Local & all & RL-High & CE-High & 35 & 11 & +0.72 [+0.33, +1.17] \\
+Local & all & RL-Balanced & CE-Budget-Aligned & 45 & 25 & +0.60 [+0.03, +1.20] \\
+Local & all & RL-High & Hard-Rule & 236 & 234 & +0.06 [-1.93, +2.05] \\
+Local & all & R3-Pooled-Cyclic & R3-Single-Rotation & 193 & 0 & +5.81 [+4.91, +6.73] \\
+Local & fallback & RL-High & Hard-Rule & 72 & 63 & +1.44 [-3.55, +6.57] \\
+Local & guard & RL-High & Hard-Rule & 5 & 2 & +0.14 [-0.18, +0.50] \\
+Hybrid & all & RL-High & CE-High & 74 & 16 & +1.75 [+1.11, +2.39] \\
+Hybrid & all & RL-Balanced & CE-Budget-Aligned & 70 & 32 & +1.14 [+0.48, +1.83] \\
+Hybrid & all & RL-High & Hard-Rule & 153 & 217 & -1.93 [-3.58, -0.27] \\
+Hybrid & all & R3-Pooled-Cyclic & R3-Single-Rotation & 170 & 0 & +5.12 [+4.22, +6.05] \\
+Hybrid & fallback & RL-High & Hard-Rule & 133 & 88 & +3.23 [+0.29, +6.24] \\
+Hybrid & guard & RL-High & Hard-Rule & 0 & 0 & +0.00 [+0.00, +0.00] \\
+\midrule
+Historical & all & Interactive-GRPO & Init & 74 & 288 & -6.44 [-8.22, -4.76] \\
+Historical & all & Fallback-RL & Init & 77 & 65 & +0.36 [-0.63, +1.33] \\
+\bottomrule
+\end{tabular}

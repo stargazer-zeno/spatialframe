@@ -1,0 +1,17 @@
+% Define evaluation units and distinguish semantic, observation and credit assignment errors.
+\section{Problem and Diagnosis}
+Let $I$ be an image, $q$ the question, and $O=(o_1,\ldots,o_K)$ the alternatives. Write $\sigma_s O$ for cyclic shift $s$, and map each predicted slot back to its semantic alternative. With gold $y$ and mapped decisions $d_s$, the two scores are
+\begin{align}
+ V &= {\bf1}[d_0=y], &
+ C &= \prod_{s=0}^{K-1}{\bf1}[d_s=y].
+\end{align}
+Circular evaluates physical presentations. A correct answer in a single convenient order earns no partial credit under this metric. Cyclic evaluation in MMBench similarly highlights sensitivity to option position \citep{mmbench}. In our pooled systems a common semantic decision is mapped back to each presentation. Equality of the two scores then follows by construction and does not imply that individual visual logits are invariant.
+
+For paired questions we score $C_{\rm body}C_{\rm screen}$ on each image before averaging. The two marginals do not determine this product. A method can improve a weak marginal by correcting examples whose other answer remains wrong, with no effect on paired accuracy. The Same and Opposite partitions condition on the relation of the reference labels. In the latter partition a predictor that always repeats one answer for both frames cannot earn pair credit for binary side questions.
+
+\wideTable{tab1_official_main}{Official MirrorQA test. Accuracy and calls in percent. For direct services the call column is inapplicable to downstream tool routing. GPT uses exact-option matching. Local and hybrid policy rows use a frozen 4B reader. Differences compare the row with its named reference on the same questions; intervals resample shared source groups.}{tab:main}
+\paragraph{Operator error.} Marking a target supplies visual context without dictating an answer. The historical hybrid Init instead gives hard anatomical geometry precedence when eligible. Reusing this interpretation on an image-half question explains how adding a decision rule can hurt even when its observation is useful. Comparing Init and R1 on the very same inputs tests the operator; comparing either with an independent direct-answer model would also change the reader.
+
+\paragraph{Observation error.} Correctly parsing the question does not validate the observation. Switching left and right tests dependence on the reported side while retaining the rest of the example. Replacing the target with a disjoint box tests a different failure: a geometrically plausible measurement about the wrong object. Removing the observation tests whether an explicit missing value is safer than a plausible wrong value. A result averaged across these conditions would depend on an arbitrary mixture of fault types.
+
+\paragraph{Decision error.} Interactive-GRPO and Fallback-RL historically updated the answer model itself. Table~\ref{tab:diag} pairs each historical update with its own initialization. Even with the right frame and a useful observation, an unconstrained answer head can undo a correct rule. Net accuracy hides the underlying exchange because corrections and new mistakes cancel. We count both transitions on paired examples, preserve the clean hard rule as a comparator and evaluate the policy separately when geometry is missing. This identifies whether a learned policy fills gaps or spends its gains overriding reliable evidence.

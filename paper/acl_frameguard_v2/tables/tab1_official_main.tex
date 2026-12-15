@@ -1,0 +1,30 @@
+\begin{tabular}{llrrrll}
+\toprule
+Scale/track & System & Vanilla & Circular & Call \% & Reference & $\Delta$ pp [95\% CI] \\
+\midrule
+4B & FrameGuard-Hybrid-R1 & 85.03 & 85.03 & 100 & Local R2 & +7.65 [+5.11, +10.24] \\
+4B & FrameGuard-Local-R2 & 77.39 & 77.39 & 100 & Cyclic & +8.67 [+5.93, +11.51] \\
+Direct & GPT-4.1 (exact option) & 41.92 & 18.25 & --- & Local R2 & -59.14 [-62.37, -55.91] \\
+Direct & Gemini-3.8-flash & 70.46 & 54.38 & --- & Local R2 & -23.01 [-26.35, -19.77] \\
+4B & SFT-Cyclic & 68.71 & 68.71 & 0 & Local R2 & -8.67 [-11.51, -5.93] \\
+4B & SFT-Single & 69.47 & 53.06 & 0 & Local R2 & -24.33 [-27.25, -21.48] \\
+\midrule
+9B & FrameGuard-Hybrid-R1 & 85.73 & 85.73 & 100 & Local R2 & +8.46 [+6.02, +11.05] \\
+9B & FrameGuard-Local-R2 & 77.27 & 77.27 & 100 & Cyclic & +6.78 [+4.04, +9.41] \\
+9B & SFT-Cyclic & 70.49 & 70.49 & 0 & Local R2 & -6.78 [-9.41, -4.04] \\
+9B & SFT-Single & 69.26 & 46.70 & 0 & Local R2 & -30.56 [-33.51, -27.75] \\
+\midrule
+Local & R3-Pooled-Cyclic & 74.92 & 74.92 & 100.0 & Hard rule & -2.47 [-5.04, +0.09] \\
+Local & CE-High & 76.72 & 76.72 & 75.2 & Hard rule & -0.66 [-2.65, +1.29] \\
+Local & CE-Balanced & 75.58 & 75.58 & 52.7 & Hard rule & -1.81 [-3.88, +0.21] \\
+Local & CE-Budget-Aligned & 75.55 & 75.55 & 52.2 & Hard rule & -1.84 [-3.92, +0.21] \\
+Local & RL-High & 77.45 & 77.45 & 73.1 & Hard rule & +0.06 [-1.93, +2.05] \\
+Local & RL-Balanced & 76.15 & 76.15 & 53.0 & Hard rule & -1.23 [-3.24, +0.75] \\
+Hybrid & R3-Pooled-Cyclic & 76.72 & 76.72 & 100.0 & Hard rule & -8.31 [-10.59, -6.05] \\
+Hybrid & CE-High & 81.36 & 81.36 & 68.5 & Hard rule & -3.67 [-5.57, -1.80] \\
+Hybrid & CE-Balanced & 80.34 & 80.34 & 55.0 & Hard rule & -4.70 [-6.52, -2.89] \\
+Hybrid & CE-Budget-Aligned & 80.46 & 80.46 & 57.4 & Hard rule & -4.58 [-6.42, -2.74] \\
+Hybrid & RL-High & 83.11 & 83.11 & 83.3 & Hard rule & -1.93 [-3.58, -0.27] \\
+Hybrid & RL-Balanced & 81.60 & 81.60 & 56.7 & Hard rule & -3.43 [-5.21, -1.63] \\
+\bottomrule
+\end{tabular}

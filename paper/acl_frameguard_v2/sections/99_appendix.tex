@@ -1,0 +1,39 @@
+% Supplementary protocol, prompts, training and source fingerprints.
+\section{Prompt interfaces}
+The binary selector receives two images in order: the scene and a marked crop. Its complete text prefix is given below, followed immediately by the public question.
+
+\begin{quote}\small
+The first image is the whole scene. In the second, blue outlines the subject and orange outlines one proposed body part. Does orange precisely identify the particular subject's part described by the question? Ignore its final left/right answer. Answer Yes or No. Question: \emph{[question]}
+\end{quote}
+
+The evidence reader receives the scene and, when present, a crop expanded by $\fgCropExpansion{}$ target widths/heights on each side and clipped to the image. Its text begins with the original question. For evidence views append the following two lines, replacing brace-delimited fields. The margin is printed to two decimal places.
+\begin{quote}\small\ttfamily\raggedright
+<reference\_frame>\allowbreak\{frame\}\allowbreak</reference\_frame>\\
+<tool\_evidence>mode=\{mode\}; status=\{status\}; proposed=\{proposed\}; margin=\{margin\}; flags=\{flags\}</tool\_evidence>
+\end{quote}
+Append one line per option, formatted as the displayed letter, period, space and option text. The final line is ``Answer with the option letter only.'' In a direct view, omit the evidence lines and the crop. Training masks every target other than the next assistant letter. No paired answer or gold label enters either prompt.
+
+\section{Fitting and operating points}
+The selector searches absolute cutoffs $\{\fgAcceptGrid{}\}$ and gaps $\{\fgGapGrid{}\}$. Ties in net training hits prefer fewer adoptions and then stricter thresholds. R3 trains one epoch with AdamW, cosine decay from $2\times10^{-5}$, gradient norm clipped at one, a BF16 base and FP32 adapters. The training mix per seed consists of \fgTrainDirect{} direct, \fgTrainClean{} clean, \fgTrainBoundary{} boundary, \fgTrainFlip{} flip and \fgTrainWrongBox{} wrong-box views. Promotion required positive hard-subset net Circular hits over Init and positive lower bounds on both fault gains in both tracks. The R3 train-fold gate returned \fgRthreeGate{}. We therefore use R3 as a frozen expert in subsequent policy comparisons rather than promoting its standalone gate.
+
+The route and answer heads have hidden widths $16$ and $24$ with tanh activations. Adam uses learning rate \fgPolicyRate{}, batch size \fgBatch{} and ten epochs. Candidate costs are $\fgCosts{}$. Each fit sees the same clean records plus \fgExtraViews{} eligible fault views per seed and track. Table~\ref{tab:oof} reports pooled held-out predictions from the five training folds at the chosen operating point. Test call rates can differ even when training budgets match.
+\wideTable{tab_app_oof}{Five-fold out-of-fold selection. Cost is the training call penalty; Cut is the frozen router threshold. Calls and Hits are counts on the training population.}{tab:oof}
+
+\section{Denominators and seed detail}
+Official clean counts in Table~\ref{tab:seeds} are correct questions, with a common denominator of \fgTestCount{} in each seed column. On the full cross-family population, Same and Opposite partition the retained pairs. A Body or Screen question need not have a retained counterpart. On P5-312 the pair denominator includes examples beyond the binary Same and Opposite contrast of the historical analysis. We report all-pair accuracy there and avoid treating the binary subgroup totals as the full population.
+\wideTable{tab_app_seeds}{Clean official Circular hits for each seeded 4B policy. A physical rotation is never an additional question in this table.}{tab:seeds}
+
+\wideTable{tab_app_official}{Per-seed Circular hits for the official direct and hard-rule comparisons.}{tab:offseed}
+\wideTable{tab_app_full_4B}{Full CrossConsensus, 4B. Each entry gives Circular hits for the three seeds in chronological order.}{tab:full4B}
+\wideTable{tab_app_full_9B}{Full CrossConsensus, 9B. Each entry gives Circular hits for the three seeds in chronological order.}{tab:full9B}
+\wideTable{tab_app_covered_4B}{Covered CrossConsensus, 4B. Each entry gives Circular hits for the three seeds in chronological order.}{tab:covered4B}
+\wideTable{tab_app_covered_9B}{Covered CrossConsensus, 9B. Each entry gives Circular hits for the three seeds in chronological order.}{tab:covered9B}
+\wideTable{tab_app_single_4B}{P5-312, 4B. Each entry gives Circular hits for the three seeds in chronological order.}{tab:single4B}
+\wideTable{tab_app_single_9B}{P5-312, 9B. Each entry gives Circular hits for the three seeds in chronological order.}{tab:single9B}
+\section{Uncertainty and intervention units}
+Paired intervals use \fgDraws{} source-cluster bootstrap draws with random seed \fgBootstrapSeed{}. Each draw uses the same sampled sources for the two policies and all seeds, with repeated sources contributing their multiplicity. Percentile limits are taken from differences within the draw. The denominator follows the sampled sources. A seed-by-question flip count in the diagnosis table is an observed integer transition, while the interval concerns variability of the net difference over sources. Fault tables average over the entire eligible evaluation split including unchanged rows; they do not condition on observing a failure.
+
+\section{Evidence chain}
+R0 freezes data and folds. R1 binds the frame operator, R2 the local observations, R3 the evidence reader and R4 the constrained policies. R5 binds the blind predictions before grading. R6 binds the measured latency summary to a separate blind trial seal. Table~\ref{tab:hashes} lists SHA-256 fingerprints of compact stage records. Rebuilding the exhibits reads those records and verifies the recorded digests before rendering. Raw predictions, weights and timing traces have separate inventories; the paper build does not perform another inference run.
+\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}\input{tables/tab_app_hashes}
+\caption{Full SHA-256 fingerprints for the stage seal, metrics and, when separately recorded, independent recount.}\label{tab:hashes}\end{table*}

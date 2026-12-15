@@ -1,0 +1,30 @@
+% Anonymous ACL review copy. Compile with pdfLaTeX and BibTeX after building the exhibits.
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb}
+\input{numbers}
+\newcommand{\wideTable}[3]{\begin{table*}[t]\centering\footnotesize\setlength{\tabcolsep}{3.6pt}\input{tables/#1}\caption{#2}\label{#3}\end{table*}}
+\title{FrameGuard: Reference-Frame Disentanglement and Consensus-Guarded Counterfactual Routing for Tool-Augmented Spatial Reasoning}
+\author{Anonymous ACL submission}
+\begin{document}
+\maketitle
+\begin{abstract}
+A person facing a camera can raise their right hand on the left of an image. A system that locates the hand precisely can still answer the wrong question. We study this error on MirrorQA and on paired questions that hold the image and target fixed while changing the requested reference frame. FrameGuard resolves the frame before interpreting tool evidence, routes questions using statistics available before acquisition, and applies a consensus constraint when arbitrating between geometry and two visual experts. We evaluate a fully local perception stack and a hybrid stack with historical cloud observations. Under matched training exposure, the counterfactual objective improves clean Circular accuracy over supervised arbitration by \fgLocalCE{} percentage points locally and \fgHybridCE{} on the hybrid track (95\% paired intervals). The comparator matters: hybrid arbitration loses accuracy against clean hard geometry, while recovering many errors under injected side flips and irrelevant boxes. On a resident, uncached GPU sample the balanced local policy calls tools on \fgCallsBalanced{}\% of trials and takes \fgWallBalanced{} seconds per question. Blind evaluation against cross-family machine consensus also reveals weaker local transfer to paired questions. These results distinguish the benefits of interpreting a measurement, deciding to acquire it, and learning when it may be overruled.
+\end{abstract}
+\input{sections/01_intro}
+\input{sections/02_related_work}
+\input{sections/03_problem_diagnosis}
+\input{sections/04_method}
+\input{sections/05_setup}
+\input{sections/06_results}
+\input{sections/07_conclusion}
+\clearpage
+\input{sections/08_limitations_ethics}
+\bibliography{custom}
+\clearpage
+\appendix
+\input{sections/99_appendix}
+\end{document}

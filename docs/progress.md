@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## ACL 匿名论文终审定稿及主仓归档
+
+2026-12-15，主机 `pengxingchen-91`，共享 NAS 任务分支 `research/ag-agent-v2-20261213`，源提交 `6945b665794aeb2aacd318c324c099238d013860` 加上上一阶段待审论文工作树。主控完成 15 页视觉终审并批准两份历史指标；本轮仅 CPU 构建与归档。各实验运行身份与来源提交沿用下方 R5/R6 交接。没有待续作业或 GPU 等待。
+
+[定稿 PDF](../paper/acl_frameguard_v2/main.pdf) 共 15 页，结论末词在第 8 页 80.12% 页高，Limitations 与 Ethics Statement 从第 9 页开始。第 2 页的 specifically 整词排印，Figure 1 已抽检 Call / Skip 分支。表 3 追加两项历史端到端更新，翻转按各自三个种子汇总，区间来自各自的原始配对统计。重建需要相邻 NAS 工作树的 Fallback 指标；准确路径与命令见 [归档说明](../paper/acl_frameguard_v2/README.md)。[核验回执](../paper/acl_frameguard_v2/paper_audit.json) 记录两份来源哈希、1,309 个独立核对数值、视觉签核及空待审列表。
+
+四步编译后再运行一次 pdfLaTeX 稳定行号。未定义引用、未定义交叉引用、Overfull hbox 均为零。PDF SHA-256 为 `8c5c10f26d3b04067bc4cb32ee2120eb2d564b30dd5ceaeaa5e275fd367d365a`。150 DPI 预览在本机 `/tmp/acl_frameguard_preview/page-01.png` 至 `page-15.png`。全仓 `TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v` 通过 608/608（28.415 秒），日志 `/tmp/frameguard-acl-release-suite.log`，SHA-256 `21f1962524c2771de17e832fccac60f8046c515a446ac2d6681d92d238e4a8d9`。
+
+主仓 NAS 归档 `/root/nas/spatialframe/docs/paper_acl_frameguard_v2/` 含 39 个与任务仓逐字节一致的文件，已在主仓现有索引末尾追加入口。主仓归档和索引留在工作区。交付分支的远端提交号见发布回执；后续抽检可对照上述 PDF 摘要及分页。
+
 ## R5 独立盲评及 R6 单卡延迟、论文图表验收完成
 
 2026-12-15 UTC，主控 `pengxingchen-91`，共享 NAS 分支 `research/ag-agent-v2-20261213`，起点 `07a90d21`。

@@ -1,0 +1,30 @@
+% Interpret the sealed comparisons, including transfer failures and deployment tradeoffs.
+\section{Results}
+\subsection{When does explicit geometry help?}
+Both tool stacks improve on SFT-Cyclic at either reader scale (Table~\ref{tab:main}). Official questions already request anatomical identity, so changing the frame operator preserves the strong hybrid rule. The local animal branch must resolve fore/hind as well as left/right without a cloud observation.
+
+
+
+The paired evaluation makes the distinction visible (Table~\ref{tab:pairs}). On P5-312, R1 preserves the Body marginal of Init while recovering Screen answers for both reader scales. Improvements concentrate on pairs with different side labels: repeating a single anatomical answer cannot solve these pairs. On the covered cross-family subset a sizable gain remains after removing the historical labeler's family from construction of the reference. In Figure~\ref{fig:faults}, the last cluster compares three methods on exactly the same opposite-label pairs. A small subgroup with shared sources warrants more caution than the point estimates alone suggest.
+
+\wideTable{tab4_faults}{Four columns each for Local (left) and Hybrid (right). Full-development Circular accuracy (\%). Interventions affect the post-call evidence. When a matched marked view is unavailable under a wrong box, the fallback reader uses the raw view.}{tab:fault}
+\wideTable{tab5_latency}{Resident RTX 4090 timing across \fgTrialCount{} trials. Each policy runs on the same \fgSampleCount{} questions at three seeds. Times are seconds per question. Speedup divides the all-call R2 mean by the indicated mean. Accuracy is measured on this timing sample.}{tab:latency}
+\subsection{A transfer failure of local acquisition}
+On full CrossConsensus, Local R2 falls back on the raw reader for Screen questions, preserving its marginal score. Its Body score drops, leaving fewer pairs with both answers correct. The post-call policy can change Screen answers. Its thresholds were selected on Body-heavy training data, where a crop useful for identifying a limb may omit the image center needed to locate it.
+
+Balanced routing preserves some raw answers before acquisition. Its full-denominator paired accuracy falls between Local R2 and the raw baseline, with uneven gains on Same and Opposite pairs. Skipping preserves raw errors as well as correct answers. Changes in subjects, difficulty and consensus filtering could also contribute to this transfer gap.
+
+\subsection{What does the objective buy?}
+
+In Table~\ref{tab:diag}, Interactive-GRPO regresses against Init. The Fallback-RL interval includes zero. With the same training exposure the regularized objective beats CE-High on both tracks. Relative to always using the hard rule, the local change is \fgLocalHard{} pp, while the hybrid change is \fgHybridHard{} pp. The latter interval lies below zero. Clean hybrid geometry often already gives the right answer, which makes an unnecessary Skip or an erroneous veto costly. Yet on the hybrid fallback subset the learned policy yields more repairs than regressions, with a change of \fgFallbackGain{} pp.
+
+There were \fgViolations{} violations of the called consensus lock in the independent recount. Agreement can still lock in an error. Pooling also recovers Circular hits without any policy training.
+
+\subsection{Failure under intervention}
+
+Under Remove, always invoking a hard rule consumes its nominal call but loses access to the measurement. Under Flip, that same rule can be worse than suppressing geometry altogether. Both policy tracks recover a substantial portion of the loss relative to a hard decision under Flip and Wrong-Box (Table~\ref{tab:fault}). Gains on Flip and Wrong-Box are \fgLocalFlip{} and \fgLocalBox{} pp locally, and \fgHybridFlip{} and \fgHybridBox{} pp on Hybrid. Yet CE-High and the standalone pooled reader both outperform RL-High under these faults. A rule that protects correct geometry on clean data also protects a confidently wrong proposal if a visual expert supports it. Injected faults expose that cost; they do not estimate how frequently such faults occur in deployment.
+
+
+
+\subsection{Fewer calls versus less waiting}
+Figure~\ref{fig:latency} and Table~\ref{tab:latency} put the policy decision on a wall-clock axis. RL-Balanced reaches a \fgSpeedBalanced{}-fold mean speedup over Local R2. RL-High calls less frequently than R2 but has a slightly longer mean. Post-call reading and arbitration still take time. The balanced policy also has a longer upper tail than the all-call system despite a lower mean. Routing can therefore improve average service time without satisfying a stricter tail-latency target. These timings cover resident execution on Body questions.

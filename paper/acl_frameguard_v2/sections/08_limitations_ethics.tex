@@ -1,0 +1,14 @@
+% Unnumbered review sections, following the counted body.
+\section*{Limitations}\label{sec:limitations}
+\paragraph{Historical exposure.} The official development and test splits have appeared in earlier iterations of this system. Paired intervals describe variability over the observed sources. They do not correct for repeated decisions about architectures, thresholds or data selection made over the course of the project. Confirming a deployment-level gain requires fresh sources and a frozen protocol.
+
+\paragraph{Machine labels.} Agreement between two model families supplies an operational reference, with unknown correlated errors. It also selects questions on which two systems are willing to give the same answer. Screening for agreement can alter both difficulty and the balance of reference frames. P5-312 uses an older single-family reference. Neither evaluation provides independent human validation of the inferred joints or boxes.
+
+\paragraph{Coverage and shift.} Cloud measurements are available for only a subset of the cross-family questions. Substituting that subset for the full denominator changes the population. The local policy was trained on body-oriented questions. Its relative performance on image-half queries is evidence about transfer to the retained sample, with limited support for extrapolation to arbitrary languages, viewpoints or question types.
+
+\paragraph{Interventions.} Side inversion, removal and a disjoint box cover only a few mechanisms by which sensing can fail. A wrong candidate may actually overlap the correct one in a crowded scene. Tool agreement can be confidently wrong when the reader and pose model share a visual bias. An injected error rate says little about natural prevalence, which would be needed to predict the clean--corrupt tradeoff in a particular application.
+
+\paragraph{Timing and operating points.} Measurements cover a single resident device, a fixed sample, and one local software stack. They exclude cold starts and model loading. No simultaneous online hybrid service was timed. Five-fold validation holds out the policy fit only; the upstream reader has already seen training images. The hardware and fold restrictions limit claims about end-to-end efficiency and generalization.
+
+\section*{Ethics Statement}
+We credit MirrorQA as the source dataset and report derived evaluation units separately. A machine response is an assisted observation, including when several services agree. We preserve that provenance throughout analysis. Our human schematic depicts no identifiable person. The system predicts spatial relations about visible parts in photographs. Its errors can attach a limb to the wrong person or animal. In applications such as assistive descriptions, a system should communicate unresolved identity or orientation to the user. The experiments do not establish fitness for clinical interpretation, biometric identification or safety-critical navigation.

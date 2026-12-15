@@ -1,0 +1,43 @@
+% Frozen observation and arbitration mechanisms. See appendix for operational settings.
+\section{Method}
+\subsection{Resolve the frame before reading a side}
+Our parser $f(q,O)$ identifies anatomical, image-half, observer-relative or unresolved requests from the public text. Mention of the viewer in a subordinate clause need not determine the frame of the requested answer. For instance, a viewer-relative clause may locate a subject, while the main clause asks which of that subject's legs is raised. We identify the requested part or side and require compatible answer alternatives. On an unresolved request the geometry operator abstains.
+
+The observation records the owner and proposed part separately. For Body, pose landmarks carry subject-relative identity. A front-facing torso reverses the horizontal ordering one would infer from a rear-facing torso. Named left/right joints retain their anatomical identity under this change. A four-way animal question additionally requires a fore/hind match. Multiple compatible paws within a hybrid target box yield an ambiguity flag. For Screen, the signed image-half coordinate is $2(x_t-1/2)$ with normalized target center $x_t$. A subject-relative screen question instead measures displacement from the owner center in units of owner half-width. The hybrid operator handles straddling boxes and low margins explicitly. The local blind evaluation projects candidates with a $\fgDeadzone{}$ center dead zone for image-half questions. Applying that local threshold to every historical hybrid measurement would change the protocol.
+
+\subsection{Two acquisition tracks}
+The hybrid track reads frozen cloud-assisted grounding and pose observations. It can use a marked-image reader when the hard operator abstains. Pure-Local v2 detects candidate owners with Grounding DINO \citep{dino}. The human branch uses whole-body landmarks from RTMW in the RTMPose family \citep{rtmpose,rtmw}; the animal branch uses HRNet-W32 trained for AP-10K \citep{hrnet,apten}. A localized paw is actionable only if it belongs to the target owner and the evidence resolves the relevant side and limb group. Detecting an animal alone supplies neither fact.
+
+For each candidate, Qwen3.5-9B sees the whole scene and a crop with colored owner and target outlines. Its question is whether this candidate identifies the particular part mentioned in $q$. It receives no answer key or proposed anatomical answer. Distinct single-token replies give a score
+\begin{equation}
+ b_j = z_j(\mathrm{Yes})-z_j(\mathrm{No}).
+\end{equation}
+This is a log odds ratio under the two-token normalization. Raw scores need not be calibrated probabilities of correct identity. We select the best candidate only when its absolute score and its gap over a competitor pass train-fitted thresholds. If there is only one candidate, only the absolute threshold applies. Both thresholds are fitted separately for each reader scale using five folds and a full-denominator objective. A candidate that never produces a valid answer mapping cannot improve that objective merely by passing the selector. The all-training refit is frozen for deployment.
+
+\wideTable{tab2_dualframe_p5}{Each cell gives 4B / 9B Circular accuracy (\%) by labeling and coverage protocol. Units are unique questions or pairs before averaging seeds. Pair, Same and Opposite require two correct answers. Dashes indicate an unreported partition. Hybrid measurements on covered questions do not extend to the full cross-family population.}{tab:pairs}
+\subsection{A reader trained on imperfect evidence}
+We retain the raw SFT-Cyclic expert and train a separate low-rank adapter \citep{lora} for the evidence stream. Each supervised example specifies an image, question, displayed alternatives and one target letter. Direct exposures omit tool evidence. Evidence exposures include clean views, borderline proposals, side-flipped observations and non-overlapping wrong boxes. Perturbations preserve the underlying question and its answer. The training signal asks what the image supports in the presence of a potentially misleading observation. It gives no explicit training target for identifying the intervention at inference time.
+
+Let $z_s$ be the answer logits in physical order at shift $s$. Given the map $P_s$ from displayed slots to the original option axis, the pooled expert is
+\begin{equation}
+ p_{\rm r3}(y;T)=K^{-1}\sum_s
+ [P_s\,\mathrm{softmax}(z_s/T)]_y .
+\end{equation}
+We normalize each row before averaging. Averaging logits first would weight a shift with large logit differences differently. The standalone expert uses $T=1$ and the policy consumes $T=2.5$. Public answer text resolves a tie. The same alignment defines the raw probabilities $p_{\rm raw}$. We evaluate the standalone expert so that an improvement from slot alignment is distinguishable from an improvement due to routing.
+
+\begin{figure}[t]\centering\includegraphics[width=\columnwidth]{figures/fig2_pareto_latency}
+\caption{Measured local operating points. Bubble area increases with call rate; the dotted line joins nondominated means. R2 and RL-High have equal accuracy and nearly coincident latency.}\label{fig:latency}\end{figure}
+\subsection{Acquisition and constrained arbitration}
+Let $c=\pi_{\theta_1}(\mathrm{Call}\mid s_{\rm pre})$. Its inputs are normalized raw entropy, top-two margin, rotation agreement and dispersion, option count, parsed frame and public part cues. Neither a winning box nor selector confidence is available here. Skip emits the raw decision. Call supplies candidate scores, marked and raw probabilities, pooled expert probabilities, geometry and quality flags to a shared per-option scoring network.
+
+Write $g$ for the geometric answer and $u,v$ for the raw and pooled expert winners. When geometry is confident, $\mathcal M$ contains $g$. If either expert agrees with $g$, it is the only admissible answer. A joint veto adds an alternative only when both experts choose the same challenger and each assigns it a probability margin of at least $0.05$ over $g$. Without confident geometry, valid options remain available. Masking precedes normalization of the answer policy $p=\pi_{\theta_2}(\cdot\mid s_{\rm post},\mathcal M)$. A locked call therefore has a deterministic answer. A skipped question on the same subset can still disagree with geometry.
+
+Training can evaluate both branches on each logged example. For gold $y$, let $h$ indicate a correct raw answer, $d$ indicate clean correct geometry, and $k$ denote call cost. The expected utility and regularized objective are
+\begin{align}
+ U &= (1-c)h+c[p_y-k-\lambda d(1-p_y)],\\
+ J &= U-\beta\{D_{\rm Ber}(c\Vert c_0)
+                  +cD_{\rm KL}(p\Vert p_0)\}.
+\end{align}
+Here $c_0=0.9$, $p_0$ assigns a uniform tenth of its mass across options and the remainder to the hard decision, $\beta=\fgBeta{}$, and $\lambda=\fgVeto{}$. The anchor remains defined for valid alternatives even when the hard rule makes an error. The factor $c$ makes arbitration consequential to the extent that the policy would acquire evidence. The router sees a training gradient proportional to the expected advantage of acquiring evidence, adjusted for cost and divergence.
+
+Matched-CE uses the same inputs, initialization, minibatch order, exposure and mask. Its answer loss is cross-entropy on reachable targets. Its router target is binary: whether the detached top called decision improves on Skip by more than the cost. Thus CE uses a thresholded decision while the counterfactual objective credits a change in the probability assigned to the correct option even before it becomes the top answer. The distinction concerns gradients, not extra examples. High maximizes training out-of-fold hits at zero cost. Balanced minimizes calls within one percentage point of the high-accuracy point. A separate CE operating point matches the RL-Balanced training call budget as closely as possible.

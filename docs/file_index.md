@@ -2,6 +2,31 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## FrameGuard v2 · ACL 匿名审阅稿
+
+下列源文件为现行论文工程。构建与视觉交接位置见 [进度](progress.md)。
+
+- [README.md](../paper/acl_frameguard_v2/README.md)。现行终稿阅读与复建入口，说明归档内容及历史指标依赖。
+- [main.tex](../paper/acl_frameguard_v2/main.tex)。匿名双栏入口，输入章节、标量与图表，经 pdfLaTeX / BibTeX 编译成 main.pdf。
+- [acl.sty](../paper/acl_frameguard_v2/acl.sty)。ACL 官方评审样式，由 main.tex 加载，生成匿名标题、双栏及行号。
+- [acl_natbib.bst](../paper/acl_frameguard_v2/acl_natbib.bst)。ACL 官方 BibTeX 样式，从引用和文献库排印参考文献。
+- [custom.bib](../paper/acl_frameguard_v2/custom.bib)。经核对的 27 条文献，供 BibTeX 编译。
+- [bib_audit.json](../paper/acl_frameguard_v2/bib_audit.json)。逐条保存作者、题目、年份和原始来源，与文献库核对。
+- [scripts/build_acl_tables_and_figs.py](../paper/acl_frameguard_v2/scripts/build_acl_tables_and_figs.py)。使用 spatialframe Python 运行，从 R0–R6 封存 JSON 和两份经哈希核对的历史 RL 指标 生成标量、booktabs 表及矢量 PDF。
+- [scripts/verify_acl_paper.py](../paper/acl_frameguard_v2/scripts/verify_acl_paper.py)。使用同一环境运行，临时重建、逐值核对、编译、检查匿名与物理页码，发布 PDF 和审计回执。
+- [manuscript_zh.md](../paper/acl_frameguard_v2/manuscript_zh.md)。逐节中文对照，含方法、指标、负结果、局限与附录。
+- [sections/01_intro.tex](../paper/acl_frameguard_v2/sections/01_intro.tex)。英文 Introduction 章节，由 main.tex 纳入匿名正文或附录。
+- [sections/02_related_work.tex](../paper/acl_frameguard_v2/sections/02_related_work.tex)。英文 Related Work 章节，由 main.tex 纳入匿名正文或附录。
+- [sections/03_problem_diagnosis.tex](../paper/acl_frameguard_v2/sections/03_problem_diagnosis.tex)。英文 Problem and Diagnosis 章节，由 main.tex 纳入匿名正文或附录。
+- [sections/04_method.tex](../paper/acl_frameguard_v2/sections/04_method.tex)。英文 Method 章节，由 main.tex 纳入匿名正文或附录。
+- [sections/05_setup.tex](../paper/acl_frameguard_v2/sections/05_setup.tex)。英文 Experimental Setup 章节，由 main.tex 纳入匿名正文或附录。
+- [sections/06_results.tex](../paper/acl_frameguard_v2/sections/06_results.tex)。英文 Results 章节，由 main.tex 纳入匿名正文或附录。
+- [sections/07_conclusion.tex](../paper/acl_frameguard_v2/sections/07_conclusion.tex)。英文 Conclusion 章节，由 main.tex 纳入匿名正文或附录。
+- [sections/08_limitations_ethics.tex](../paper/acl_frameguard_v2/sections/08_limitations_ethics.tex)。英文 Limitations}\label{sec:limitations 章节，由 main.tex 纳入匿名正文或附录。
+- [sections/99_appendix.tex](../paper/acl_frameguard_v2/sections/99_appendix.tex)。英文 Prompt interfaces 章节，由 main.tex 纳入匿名正文或附录。
+- [核验回归测试](../tests/test_v2_acl_paper.py)。unittest 在临时副本检测区间、逐种子和调用率篡改，以及正文未绑定数值。
+- 生成物 [numbers.tex](../paper/acl_frameguard_v2/numbers.tex)、[tables/](../paper/acl_frameguard_v2/tables/)、[figures/](../paper/acl_frameguard_v2/figures/) 由同一构建器生成，文件摘要逐件保存在 [paper_audit.json](../paper/acl_frameguard_v2/paper_audit.json)。[main.pdf](../paper/acl_frameguard_v2/main.pdf) 为视觉复核用匿名编译稿。
+
 ## FrameGuard v2 · R6 单卡延迟与终版图表
 
 - [延迟探针](../scripts/v2_r6_latency_probe.py) 为现行入口。`prepare RUN` 从冻结公开 dev 清单分层抽样，`measure RUN` 对每一策略和种子独立执行 4B 原图、观察栈、4B 后处理三个常驻阶段，装载期间遇外部进程则在同卡等待，生成含分项时间的逐题回执、封存及 latency_metrics.json。
