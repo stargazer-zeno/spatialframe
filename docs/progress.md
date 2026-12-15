@@ -2,21 +2,52 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## R5 完成，R6 快照路径修复后续跑
+## R5 独立盲评及 R6 单卡延迟、论文图表验收完成
 
-2026-12-15 UTC，主控 `pengxingchen-91`，任务分支 `research/ag-agent-v2-20261213`。推理源码 `77e4f686`，父提交 `07a90d21`。CPU 预审后全量 unittest 604 项通过。R5 继续使用 `artifacts/runs/v2_r5_20261214T142336Z_pengxingchen-91`，R6 新目录 `artifacts/runs/v2_r6_20261215T004006Z_pengxingchen-91`。新旧抽样清单逐字节相同，SHA-256 `af29724863e9967e7fa792f57e42a516a74f3cc2a724fe1247886d0d2a8c2027`。三阶段执行约定与 worker 哈希见 [R5 协议](../reports/v2_r5_blind_consensus/protocol.json) 和延迟探针。
+2026-12-15 UTC，主控 `pengxingchen-91`，共享 NAS 分支 `research/ag-agent-v2-20261213`，起点 `07a90d21`。
+R5 运行于 `artifacts/runs/v2_r5_20261214T142336Z_pengxingchen-91`，推理提交 `77e4f686`，作业 `20261215T004040Z-91-cef8198d`，节点 93 / NVIDIA GeForce RTX 4090。710 条本地观察，0 新 API。4B 和 9B 的基线及三个种子前向均已封存。独立核对 26 张分组表。
 
-gpuq 单卡作业 `20261215T004040Z-91-cef8198d` 已在 93 节点 `efc06db748fc` 分派，设备 NVIDIA GeForce RTX 4090，UUID `GPU-5729dc86-b644-4a16-85fd-39c54d04a565`。快照与调度记录位于 `/root/nas/experiments/gpuq/20261215T004040Z-91-cef8198d/`。R5 前向开始，后续依次封存、评测、独立复算，再实测 R6 的 12 个种子与策略组合并生成和验收图表。主控每 30 秒核对状态。终态以队列、两阶段封存和复算回执为准。
+在 4B Circular 下，CrossConsensus 采用 Body 174、Screen 283、双题 121 个单位；云端同题覆盖 143、228、101；P5-312 三项分母均为 312。
+全分母双题全对率 SFT-Cyclic 41.32%、Local R2 35.26%、Local RL-High 35.81%。配对区间和三张核心表见 [R5 报告](../reports/v2_r5_blind_consensus/README.md)。P5 为机器共识标签，evidence_verified=false。
 
-R5 于 02:03 UTC 封存并通过独立复算（26 张表），盲封存 SHA-256 `2ebb0a584561009c2601e1668757aaf8e9b063d25f14470bc56d5f1c4b0abd2e`，metrics SHA-256 `9371c8fd6726514f3d2f2d9d9ac9016aca4263ce26bc6cccbf855e19c0a9f11b`。详见 [R5 报告](../reports/v2_r5_blind_consensus/README.md)。02:04 UTC 首次串行作业退出，原 R6 公共样本函数相对 worker 工作树寻找相邻历史工作树，缺少 dev.json。R6 只留下 prepare 清单，尚无试验。修订后的探针用已有 NAS 冻结路径及同一公开文件哈希；R5 已开封，只续接 R6。新目录 `artifacts/runs/v2_r6_20261215T020538Z_pengxingchen-91`，抽样 SHA-256 与上文一致。
+首个串行作业在 R5 独立复算后，因隔离工作树的相对 dev 路径解析失败退出。首个 R6 目录 `artifacts/runs/v2_r6_20261215T004006Z_pengxingchen-91` 保留原样，仅有 sample.json。修复使用同一份有 SHA-256 绑定的 NAS 数据；R5 已开封，后续只测 R6。
 
-R6 单卡续跑作业 `20261215T020628Z-91-dd6cbc52`，推理源码 `fe990d4a`，02:06 UTC 提交。修复后全量测试 604/604 通过；主控独立核对 R5 的 10 项前向清单及 6 份盲预测的 SHA-256。主控持续按 30 秒间隔读取此作业终态。
+续跑作业 `20261215T020628Z-91-dd6cbc52` 在 93 / RTX 4090（GPU-30ba5def-20b3-b395-1bf8-b7b9fe24f44f）上完成首种子的 SFT-Cyclic 与 R2 两组，随后加载 RL-High 的 9B Selector 时 GPU 剩余 13.28 GiB，另一个进程占用 9.13 GiB，作业 OOM 退出。原目录 `artifacts/runs/v2_r6_20261215T020538Z_pengxingchen-91` 保留 200 条未封存试验，SHA-256 `28890f4d117a78491b62c19ef60c8912157607798e582fb0f3010bfd31582d1d`，未计入正式结果。
 
-续跑作业 `20261215T020628Z-91-dd6cbc52` 在 93 / RTX 4090（GPU-30ba5def-20b3-b395-1bf8-b7b9fe24f44f）上完成首种子的 SFT-Cyclic 与 R2 两组，随后加载 RL-High 的 9B Selector 时 GPU 剩余 13.28 GiB，另一个进程占用 9.13 GiB，作业 OOM 退出。原目录 `artifacts/runs/v2_r6_20261215T020538Z_pengxingchen-91` 保留 200 条未封存试验，SHA-256 `28890f4d117a78491b62c19ef60c8912157607798e582fb0f3010bfd31582d1d`，未计入正式结果。新目录 `artifacts/runs/v2_r6_20261215T024915Z_pengxingchen-91`，重新提交单卡作业 `20261215T024921Z-91-3f615fb6`。
+第二次 R6 实测作业 `20261215T024921Z-91-3f615fb6` 在 93 / RTX 4090（GPU-d2d54913-7f65-29c5-5092-782c4eedeef9）经正常分配后，末组加载 9B 时另一进程占用 16.76 GiB，剩余 5.65 GiB。02:55–03:41 UTC 的 1,100 条未封存记录保存在 `artifacts/runs/v2_r6_20261215T024915Z_pengxingchen-91`，试验文件 SHA-256 `b4d299c7f37d83dbdddfdf8fa13a64f3ef0e69c9be904d788f016ecccc5b54c5`。
 
-第二次 R6 实测作业 `20261215T024921Z-91-3f615fb6` 在 93 / RTX 4090（GPU-d2d54913-7f65-29c5-5092-782c4eedeef9）经正常分配后，末组加载 9B 时另一进程占用 16.76 GiB，剩余 5.65 GiB。02:55–03:41 UTC 的 1,100 条未封存记录保存在 `artifacts/runs/v2_r6_20261215T024915Z_pengxingchen-91`，试验文件 SHA-256 `b4d299c7f37d83dbdddfdf8fa13a64f3ef0e69c9be904d788f016ecccc5b54c5`。为避开连续两次受干扰的节点，在 91/188 的 RTX 3090 上排单卡作业 `20261215T034228Z-91-7a971361`，全新目录 `artifacts/runs/v2_r6_20261215T034221Z_pengxingchen-91`。
+作业 `20261215T034228Z-91-7a971361` 排队期间未分派、未运行，目录 `artifacts/runs/v2_r6_20261215T034221Z_pengxingchen-91` 仅含公开清单。为部署计时窗口外的显存争用恢复，先核对并替换了这一个等待中的 3090 专项作业。
 
-04:05 UTC 3090 专项队列仍未获卡，93 有 4090 空闲候选。探针补充常驻模型装载时的争用恢复：在计时区间外核对物理设备上的计算进程，竞争导致的部分加载先回收，再等待同卡空闲。模型在独占条件下仍发生 OOM 则保留真实失败。候选新运行目录 `artifacts/runs/v2_r6_20261215T040608Z_pengxingchen-91` 样本哈希与原清单一致。
+R6 运行于 `artifacts/runs/v2_r6_20261215T040608Z_pengxingchen-91`，推理提交 `c818179afc95db068f5b036a637d81b01a3cd3ca`。续跑作业 `20261215T040715Z-91-7b088a31`，节点 93 / `efc06db748fc`，设备 NVIDIA GeForce RTX 4090（GPU-5c90dcaf-9b61-c9c1-a12e-017bb681f368）。各作业的源码快照、命令、进程身份、分配与退出回执位于 `/root/nas/experiments/gpuq/<job_id>/`。作业已退出，主控轮询结束。
+
+四个策略各 300 条同步墙钟实测，逐策略、逐种子从原图重算；跳过工具的观察及后处理耗时均为零。模型初始化与换阶段在计时区间之外。
+
+| 策略 | 调用 / 300 | 均值（秒） | P95（秒） | R2 相对加速 | 正确率 |
+|---|---:|---:|---:|---:|---:|
+| SFT-Cyclic | 0 | 0.311 | 0.447 | 5.38× | 62.33% |
+| FrameGuard-Local-R2 | 300 | 1.672 | 2.775 | 1.00× | 73.33% |
+| RL-High | 223 | 1.679 | 3.137 | 0.996× | 73.33% |
+| RL-Balanced | 161 | 1.433 | 3.235 | 1.17× | 72.33% |
+
+共核对 11,202 个跨格式数值单元，六表三格式及两张 300 DPI 图。主控单测 `Ran 605 tests in 33.370s`，全部通过。[实测报告](../reports/v2_r6_latency/README.md) · [论文包及适用范围](../reports/v2_paper_final_bundle/README.md) · [验收回执](../reports/v2_paper_final_bundle/bundle_audit.json)。
+
+主控另由原始记录核对 1,200 个唯一轴、逐题分项总和、调用、正确率与分位数。队列原包保存在成功 RUN 的 `queue_bundle/`；发布版补入中文核心结果，并采用 LF 序列化 CSV。两版的 18 张表逐单元相同、两图逐像素相同，发布版另行通过封存审计。保护工作树 `ag-agent-paper-v1`（bb1e354f）与 `native-joint-evidence-v1`（50753737）均已只读检查，状态干净。
+
+| 身份 | SHA-256 |
+|---|---|
+| R5 前向清单 | `2816874c3d37c897669e52ea6bdac9d7423ff657b02540e050deb02a30bdec5f` |
+| R5 盲封存 | `2ebb0a584561009c2601e1668757aaf8e9b063d25f14470bc56d5f1c4b0abd2e` |
+| R5 metrics | `9371c8fd6726514f3d2f2d9d9ac9016aca4263ce26bc6cccbf855e19c0a9f11b` |
+| R5 独立复算 | `70f42959dc30f738777ea5939abca78ec03b0b6ec0ef1836a4b578196fd98837` |
+| R6 样本 | `af29724863e9967e7fa792f57e42a516a74f3cc2a724fe1247886d0d2a8c2027` |
+| R6 逐题试验 | `216e60209c03bb2bc3ff6af05a45f8fcff1d21ca83e727edbe3d875dd3f1e3cd` |
+| R6 metrics | `9d57fc8741cdb16a2996d1a320885fb845a93ec42be5de3fd328664531465bdf` |
+| R6 封存 | `ec2cb8ea5fabbddd414bcb9b026a1055f855039fb0bb6695ba7fcb593e881efa` |
+| 论文包封存 | `ee1276695d6ca6e2d4e017fb7d19a6a380bd69fc549d318b5af3530bd14a4349` |
+| 论文包审计 | `a8609258a7208a0e9443c3f157b189386fe38b319a298781feb24fae0f562114` |
+| 全量单测日志 | `fe1663fe0b01fe5481bf0c77d47115c4e7a1e3c5f4dc9432582d933754334ce3` |
+
+Git 保存紧凑报告、收据、代码和图表；NAS 保留逐题试验、盲预测及冻结权重。后续复核可用 R6 运行目录作为参数运行 `scripts/v2_r6_verify_bundle.py`。
 
 ## R5 参考系预审修订与 R6 CPU 管线交接
 

@@ -10,6 +10,10 @@
 - [CPU 夹具](../tests/test_v2_r6_bundle.py) 通过 unittest 在临时目录生成合成指标与回执，检查缺件、完整出包、逐格式篡改和原始回执哈希。
 - [公开抽样清单](../reports/v2_r6_latency/sample.json) 为探针 prepare 的生成物，含 100 个有序 dev ID、分层配额、种子及哈希。NAS 对应运行目录与后续实测命令见[进度](progress.md)。
 
+- [R6 实测报告](../reports/v2_r6_latency/README.md) 为正式 1,200 条试验的中文汇总。目录内 sample.json、protocol.json、latency_metrics.json、blind_seal.json、seal.json 为探针生成的紧凑副本，绑定 NAS 逐题记录、设备和四策略指标。
+- [论文终版图表包](../reports/v2_paper_final_bundle/README.md) 为已验收生成物。Table1–Table6 各含 Markdown、LaTeX 和 CSV，Figure1 与 Figure2 为 300 DPI PNG。seal.json 绑定生成文件和阶段来源；bundle_audit.json 核对每个格式的数值；unittest.log 保存主控全量测试结果。
+- `artifacts/runs/v2_r6_*/` 保存每次 prepare 的抽样、正式运行的原始 trials.jsonl 和封存。失败尝试单独保留。成功目录内 queue_bundle/ 保存 GPU 作业验收的渲染版本；发布版本的数值和图像像素逐项核对。运行 ID、哈希与再验证命令见[进度](progress.md)。
+
 ## FrameGuard v2 · R5 独立盲测
 
 - [v2_r5_collect_and_forward.py](../scripts/v2_r5_collect_and_forward.py) 是现行入口。prepare 从公开草稿、覆盖 ID、历史回执生成无答案清单，forward 生产本地观察和物理循环 logits，seal 复放冻结策略并绑定盲文件，dispatch 提交限时排队的单卡作业。

@@ -236,7 +236,7 @@ def latex(text):
 def render(folder, data):
     for name,rows in tables(data).items():
         with (folder/(name+'.csv')).open('w',newline='') as out:
-            csv.writer(out).writerows([HEAD,*rows])
+            csv.writer(out, lineterminator='\n').writerows([HEAD,*rows])
         with (folder/(name+'.md')).open('w') as md, (folder/(name+'.tex')).open('w') as tex:
             tex.write(r'\begin{longtable}{llllr}'+'\n')
             for i,row in enumerate([HEAD,*rows]):
@@ -247,13 +247,21 @@ def render(folder, data):
                     tex.write(r'\hline'+'\n')
             tex.write(r'\end{longtable}'+'\n')
     figures(data,folder)
+    pairs = data[5]['tables']['CrossConsensus/pairs']['4B']['Circular']['arms']
+    balanced = data[6]['RL-Balanced']
     (folder/'README.md').write_text('# FrameGuard 论文终版图表包\n\n'
         '六张表均提供 Markdown、CSV 和 LaTeX。准确率以比例表示，配对差以百分点表示。'
         '官方划分存在历史暴露。P5 使用机器共识标签，缺少独立人工核验。covered 仅指云端历史覆盖的同题子集。\n\n'
         f"延迟实测设备为 {data['gpu']}。每个策略在三个种子上各重算相同的 100 题。"
         '单题延迟为常驻模型执行的三段同步墙钟时间之和，模型初始化和阶段切换开销单列于计时范围之外。'
         '加速比以全调用 R2 的平均耗时为分子。历史 P6c 使用另一批开发题。\n\n'
-        +'\n'.join(f'- [{n}]({n}.md)' for n in NAMES)+'\n')
+        f"在 CrossConsensus 全分母双题上，4B Circular 的 SFT-Cyclic 为 {pairs['SFT-Cyclic']['accuracy']:.2%}，"
+        f"Local R2 为 {pairs['FrameGuard-Local-R2']['accuracy']:.2%}，Local RL-High 为 {pairs['Local RL-High']['accuracy']:.2%}。"
+        f"在延迟样本中，RL-Balanced 每题均值为 {balanced['mean']:.3f} 秒，"
+        f"相对全调用 R2 的加速比为 {balanced['wall_clock_speedup']:.2f}×。\n\n"
+        +'\n'.join(f'- [{n}]({n}.md) · {description}' for n,description in zip(NAMES, (
+            '主结果与分母', '组件与策略配对差', '参考系及双题全对率', '开发集故障条件',
+            '单卡延迟与历史系统成本', 'RL 策略诊断'), strict=True))+'\n')
 
 
 def build(latency, output=OUTPUT, reports=ROOT/'reports'):
