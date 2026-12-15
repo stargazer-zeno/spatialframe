@@ -102,6 +102,24 @@ def recount(run):
     require(set(tables)==set(metrics['tables']),'table coverage')
     lines = ['# R5 双规模盲测终评','','用途：按封存题目查阅三种子命中及调用率。来源簇配对翻转及区间见 metrics.json。',
              '', '标签为机器共识，evidence_verified=false，human_review=null。调用率以题为单位。']
+    for cohort, title in [('CrossConsensus','P5-CrossConsensus 全分母'),
+                          ('CrossConsensus-covered','CrossConsensus-covered 云端同题对照'),
+                          ('P5-312','P5-312 全集')]:
+        sections = [metrics['tables'][cohort+'/'+axis]['4B'] for axis in ('body','screen','pairs')]
+        counts = [section['n'] for section in sections]
+        lines.extend(['', f'## {title} · 4B Circular', '',
+                      f'| 方法 | Body（{counts[0]}） | Screen（{counts[1]}） | 双题全对（{counts[2]}） |',
+                      '|---|---:|---:|---:|'])
+        for arm in sections[0]['Circular']['arms']:
+            values = [section['Circular']['arms'][arm]['accuracy'] for section in sections]
+            lines.append('| '+arm+' | '+' | '.join(f'{v:.2%}' for v in values)+' |')
+        lines.append('')
+        for comp in ('Local RL-High minus FrameGuard-Local-R2','Local RL-High minus Local CE-High'):
+            diff = sections[2]['Circular']['paired'][comp]
+            lo, hi = diff['ci95_pp']
+            meaning = '区间包含零，差异方向未定' if lo <= 0 <= hi else ('区间全正' if lo > 0 else '区间全负')
+            lines.append(f"- 双题全对率 {comp} 为 {diff['delta_pp']:+.2f} pp "
+                         f"[{lo:+.2f}, {hi:+.2f}]（来源簇配对 95% CI，{meaning}）。")
     for name,units in tables.items():
         for size in SIZES:
             section = metrics['tables'][name][size]

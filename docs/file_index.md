@@ -2,9 +2,9 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
-## FrameGuard v2 · R6 CPU 预构建
+## FrameGuard v2 · R6 单卡延迟与终版图表
 
-- [延迟探针](../scripts/v2_r6_latency_probe.py) 为现行入口。`prepare RUN` 从冻结公开 dev 清单分层抽样，`measure RUN` 从单卡物理读出生成逐题回执、封存及 latency_metrics.json。
+- [延迟探针](../scripts/v2_r6_latency_probe.py) 为现行入口。`prepare RUN` 从冻结公开 dev 清单分层抽样，`measure RUN` 对每一策略和种子独立执行 4B 原图、观察栈、4B 后处理三个常驻阶段，生成含分项时间的逐题回执、封存及 latency_metrics.json。
 - [终版资产生成器](../scripts/v2_r6_build_paper_bundle.py) 接收延迟 RUN，从阶段指标、复核回执和封存生成六组三格式表、两张 300 DPI 图及总述，目标为 reports/v2_paper_final_bundle/。
 - [终版校验器](../scripts/v2_r6_verify_bundle.py) 接收同一 RUN，检查源封存、逐题延迟、三格式数值及文件清单，输出 bundle_audit.json。
 - [CPU 夹具](../tests/test_v2_r6_bundle.py) 通过 unittest 在临时目录生成合成指标与回执，检查缺件、完整出包、逐格式篡改和原始回执哈希。
@@ -14,7 +14,7 @@
 
 - [v2_r5_collect_and_forward.py](../scripts/v2_r5_collect_and_forward.py) 是现行入口。prepare 从公开草稿、覆盖 ID、历史回执生成无答案清单，forward 生产本地观察和物理循环 logits，seal 复放冻结策略并绑定盲文件，dispatch 提交限时排队的单卡作业。
 - [v2_r5_evaluate.py](../scripts/v2_r5_evaluate.py) 接收 RUN，核验完整盲封存后打开两套机器标签，输出分组命中、调用、配对翻转和来源簇区间。
-- [v2_r5_recount.py](../scripts/v2_r5_recount.py) 接收 RUN，从原始标签和封存向量独立重建成员、标量命中及区间，核对 metrics 并生成报告和复算回执。
+- [v2_r5_recount.py](../scripts/v2_r5_recount.py) 接收 RUN，从原始标签和封存向量独立重建成员、标量命中及区间，核对 metrics 并生成三张核心对照表、配对区间解读和复算回执。
 - [test_v2_r5_blind_eval.py](../tests/test_v2_r5_blind_eval.py) 是 unittest 的合成盲测夹具，核对公开输入白名单、门禁、冻结 R4 权重守门、成对准确率及复算。
 - [R5 交接](../reports/v2_r5_blind_consensus/README.md) 记录现行启动命令、完整分母及资源依赖。[协议](../reports/v2_r5_blind_consensus/protocol.json) 绑定输入、上游与程序，[就绪回执](../reports/v2_r5_blind_consensus/readiness.json) 记录逐卡状态和清单哈希，[全量单测日志](../reports/v2_r5_blind_consensus/unittest.log) 为生成输出。
 - `artifacts/runs/v2_r5_*/` 存放 prepare 生成的公开清单，后续 forward 与 seal 输出按运行目录保存。正式运行身份见就绪回执。

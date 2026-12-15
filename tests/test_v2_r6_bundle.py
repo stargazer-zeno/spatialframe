@@ -56,7 +56,6 @@ class BundleTests(unittest.TestCase):
         runtime.reader = Mock()
         runtime.model = Mock()
         runtime.cut = dict(accept=3,gap=1)
-        runtime.stack = (Mock(),Mock(),Mock())
         policy = Mock()
         policy.route.return_value = torch.tensor([[0.]])
         runtime.policies = {'RL-High':(policy,.75),'RL-Balanced':(policy,.5)}
@@ -68,14 +67,39 @@ class BundleTests(unittest.TestCase):
              patch('v2_r3_train.encode',return_value={}), \
              patch('v2_r4_train_and_eval.infer',return_value=([.5],[1])):
             runtime.model.return_value.logits = torch.zeros(2,1,34)
-            self.assertEqual(runtime.trial(row,ARMS[0]),(0,False))
-            self.assertEqual(runtime.trial(row,'RL-High'),(0,False))
-            tool.assert_not_called()
-            self.assertEqual(runtime.trial(row,ARMS[1]),(0,True))
-            self.assertEqual(runtime.trial(row,'RL-Balanced'),(1,True))
+            for arm, call, expected in zip(ARMS, (False,True,False,True), (0,0,0,1)):
+                values, pred, decision = runtime.pre(row, arm)
+                self.assertEqual(decision, call)
+                if decision:
+                    pred = runtime.post(row, arm, values, pred, obs)
+                self.assertEqual(pred, expected)
             self.assertEqual(raw.call_count,4)
-            self.assertEqual(tool.call_count,2)
+            tool.assert_not_called()
             runtime.model.assert_called_once()
+
+    def test_group_loads_models_once_per_required_phase(self):
+        from v2_r6_latency_probe import group_trials, supported_gpu
+        self.assertTrue(supported_gpu(1, 'RTX 3090', 0))
+        self.assertTrue(supported_gpu(1, 'RTX 4090', 0))
+        self.assertTrue(supported_gpu(1, 'other', 22*2**30))
+        self.assertFalse(supported_gpu(2, 'RTX 4090', 24*2**30))
+        self.assertFalse(supported_gpu(1, 'other', 21*2**30))
+        rows = [dict(id='one'), dict(id='two')]
+        for decisions in ((False, False), (False, True), (True, True)):
+            with patch('v2_r6_latency_probe.Runtime') as runtime, \
+                 patch('v2_r2_collect.load_stack') as stack, \
+                 patch('v2_r6_latency_probe.observe', side_effect=lambda rs, _: {rs[0]['id']: {}}) as obs, \
+                 patch('v2_r6_latency_probe.timed', side_effect=lambda fn,*args: (fn(*args), .25)), \
+                 patch('v2_r6_latency_probe.release'):
+                runtime.return_value.pre.side_effect = [([],0,call) for call in decisions]
+                runtime.return_value.post.return_value = 1
+                records = group_trials(rows, SEEDS[0], 'RL-High')
+                self.assertEqual(runtime.call_count, 1 + any(decisions))
+                self.assertEqual(stack.call_count, int(any(decisions)))
+                self.assertEqual(obs.call_count, sum(decisions))
+                for record, call in zip(records, decisions):
+                    self.assertEqual(record['seconds'], .75 if call else .25)
+                    self.assertEqual(record['prediction'], int(call))
 
     def fixture(self):
         def substitute(name, value):
@@ -91,17 +115,17 @@ class BundleTests(unittest.TestCase):
         substitute('v2_r4_recount.labels',lambda split: gold)
         manifest = dict(sample(rows),public_sha256=public_sha)
         write(self.lat/'sample.json',manifest)
-        trials = [dict(arm=a,seed=s,id=k,call=j>0,seconds=1.+j,prediction=0)
+        trials = [dict(arm=a,seed=s,id=k,call=j>0,pre_seconds=1.,obs_seconds=j/2,post_seconds=j/2,seconds=1.+j,prediction=0)
                   for j,a in enumerate(ARMS) for s in SEEDS for k in manifest['ids']]
         (self.lat/'trials.jsonl').write_text(''.join(json.dumps(t)+'\n' for t in trials))
-        write(self.lat/'latency_metrics.json',dict(gpu='synthetic 3090',arms=summarize(trials,manifest['ids'],gold)))
+        write(self.lat/'latency_metrics.json',dict(gpu='synthetic 4090',device_count=1,memory_bytes=24*2**30,arms=summarize(trials,manifest['ids'],gold)))
         modes = ('Vanilla','Circular')
         arm = dict(accuracy=.625)
         section = dict(arms={'Init':arm}, paired={'Init minus SFT-Cyclic':dict(delta_pp=.125)})
         benchmark = {size:{m:section for m in modes} for size in paper.SIZES}
         delta = {m:dict(delta_pp=.125) for m in modes}
         stats = dict(n=300,Vanilla=200,Circular=180,vs={'Hard-Rule':delta})
-        four = {f'{t}/{split}/{condition}/pooled':{a:stats for a in ('CE-High','RL-High')}
+        four = {f'{t}/{split}/{condition}/pooled':{a:stats for a in ('SFT-Cyclic','Hard-Rule','CE-High','RL-High')}
                 for t in ('local','hybrid') for split,conditions in
                 [('test',['clean']),('dev',['clean','remove','flip','wrong_box'])] for condition in conditions}
         metrics = [dict(counts=dict(body=174,screen=283,pairs=121)),
@@ -162,7 +186,7 @@ class BundleTests(unittest.TestCase):
         m = write(folder/'metrics.json',dict(tables=tabs,seal=h))
         write(folder/'independent_recount.json',dict(verified=True,metrics_sha256=m,blind_sha256=h))
 
-        write(self.lat/'protocol.json',dict(sample_sha256=digest(self.lat/'sample.json'),gpu='synthetic 3090',
+        write(self.lat/'protocol.json',dict(sample_sha256=digest(self.lat/'sample.json'),gpu='synthetic 4090',device_count=1,memory_bytes=24*2**30,
               r5_metrics_sha256=m,upstream={k:anchors[k] for k in list(anchors)[2:]},seeds=SEEDS,arms=ARMS))
         write(self.lat/'blind_seal.json',{k:digest(self.lat/k) for k in ('protocol.json','sample.json','trials.jsonl')})
         write(self.lat/'seal.json',{k:digest(self.lat/k) for k in ('blind_seal.json','latency_metrics.json')})

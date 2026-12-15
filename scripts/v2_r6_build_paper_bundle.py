@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from PIL import Image, ImageDraw, ImageFont
 from v2_r5_collect_and_forward import (ANCHORS, PUBLIC_SHA, R2, ROOT, SEEDS, SIZES, blind_paths,
     checked, digest, forward_paths, load, methods, require, write)
-from v2_r6_latency_probe import ARMS, population, sample, summarize
+from v2_r6_latency_probe import ARMS, population, sample, summarize, supported_gpu
 
 NAMES = ('Table1_Main_Results','Table2_Component_Ablation','Table3_DualFrame_Paired',
          'Table4_Causal_Fault_Robustness','Table5_System_Latency_Cost','Table6_RL_Diagnosis')
@@ -86,8 +86,10 @@ def sources(latency, reports):
     widths = {r['id']:len(r['options']) for r in rows}
     require(all(type(t['prediction']) is int and 0<=t['prediction']<widths[t['id']] for t in trials),
             'latency prediction axis')
-    require('3090' in lm['gpu'] and lm['arms']==summarize(trials, manifest['ids'], labels('dev')), 'latency recount')
+    require(all(protocol[k] == lm[k] for k in ('device_count','gpu','memory_bytes')) and
+            supported_gpu(lm['device_count'], lm['gpu'], lm['memory_bytes']) and lm['arms']==summarize(trials, manifest['ids'], labels('dev')), 'latency recount')
     data[6] = lm['arms']
+    data['gpu'] = lm['gpu']
     fingerprints['P6c-v2'] = dict(seal=digest(latency/'seal.json'), metrics=ls['latency_metrics.json'])
     history, bindings = historical_sources(reports)
     data.update(history)
@@ -205,13 +207,13 @@ def figures(data, folder):
         d.text((110+510*i,1220),a,font=font(32),fill=colors[i])
     im.save(folder/FIGURES[0],dpi=(300,300))
     im,d = canvas('Dual-frame accuracy and local fault robustness')
-    panels = [('CrossConsensus / 4B / Circular',('body','screen','pairs'),('Local CE-High','Local RL-High')),
-              ('Official dev / 4B / Circular',('clean','remove','flip','wrong_box'),('CE-High','RL-High'))]
+    panels = [('CrossConsensus / 4B / Circular',('body','screen','pairs'),('SFT-Cyclic','FrameGuard-Local-R2','Local CE-High','Local RL-High')),
+              ('Official dev / 4B / Circular',('clean','remove','flip','wrong_box'),('SFT-Cyclic','Hard-Rule','CE-High','RL-High'))]
     for j,(title,groups,arms) in enumerate(panels):
         left = 125+1020*j
         d.text((left,230),title,font=font(39),fill='black')
         for k,g in enumerate(groups):
-            y = 385+170*k
+            y = 350+203*k
             d.text((left,y-54),g,font=font(34),fill='black')
             for i,a in enumerate(arms):
                 if j==0:
@@ -219,11 +221,11 @@ def figures(data, folder):
                 else:
                     stats = data[4]['local/dev/'+g+'/pooled'][a]
                     v = stats['Circular']/stats['n']
-                yy = y+i*49
-                d.rectangle((left,yy,left+665*v,yy+30),fill=colors[i])
-                d.text((left+680,yy-5),f'{100*v:.2f}%',font=font(29),fill=colors[i])
+                yy = y+i*35
+                d.rectangle((left,yy,left+665*v,yy+24),fill=colors[i])
+                d.text((left+680,yy-6),f'{100*v:.2f}%',font=font(27),fill=colors[i])
         for i,a in enumerate(arms):
-            d.text((left+i*430,1170),a,font=font(34),fill=colors[i])
+            d.text((left+(i%2)*472,1180+(i//2)*54),a,font=font(32),fill=colors[i])
     im.save(folder/FIGURES[1],dpi=(300,300))
 
 
@@ -245,11 +247,12 @@ def render(folder, data):
                     tex.write(r'\hline'+'\n')
             tex.write(r'\end{longtable}'+'\n')
     figures(data,folder)
-    (folder/'README.md').write_text('# FrameGuard evaluation tables\n\nUse CSV for analysis, Markdown for review '
-        'and LaTeX longtable for typesetting. Accuracy is a fraction. Delta pp is a paired percentage-point '
-        'difference. Official splits have historical exposure. P5 labels are machine consensus without independent human verification. '
-        'CrossConsensus-covered is the historical subset. Local speedup uses the measured always-call '
-        'R2 mean as numerator. Mean and percentiles are seconds per question. Weight transfers between CPU and GPU are timed. Historical P6c used its own dev sample.\n\n'
+    (folder/'README.md').write_text('# FrameGuard 论文终版图表包\n\n'
+        '六张表均提供 Markdown、CSV 和 LaTeX。准确率以比例表示，配对差以百分点表示。'
+        '官方划分存在历史暴露。P5 使用机器共识标签，缺少独立人工核验。covered 仅指云端历史覆盖的同题子集。\n\n'
+        f"延迟实测设备为 {data['gpu']}。每个策略在三个种子上各重算相同的 100 题。"
+        '单题延迟为常驻模型执行的三段同步墙钟时间之和，模型初始化和阶段切换开销单列于计时范围之外。'
+        '加速比以全调用 R2 的平均耗时为分子。历史 P6c 使用另一批开发题。\n\n'
         +'\n'.join(f'- [{n}]({n}.md)' for n in NAMES)+'\n')
 
 
