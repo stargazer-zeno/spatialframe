@@ -87,6 +87,7 @@ class BundleTests(unittest.TestCase):
         rows = [dict(id='one'), dict(id='two')]
         for decisions in ((False, False), (False, True), (True, True)):
             with patch('v2_r6_latency_probe.Runtime') as runtime, \
+                 patch('v2_r6_latency_probe.load_resident', side_effect=lambda fn,*args: fn(*args)), \
                  patch('v2_r2_collect.load_stack') as stack, \
                  patch('v2_r6_latency_probe.observe', side_effect=lambda rs, _: {rs[0]['id']: {}}) as obs, \
                  patch('v2_r6_latency_probe.timed', side_effect=lambda fn,*args: (fn(*args), .25)), \
@@ -100,6 +101,22 @@ class BundleTests(unittest.TestCase):
                 for record, call in zip(records, decisions):
                     self.assertEqual(record['seconds'], .75 if call else .25)
                     self.assertEqual(record['prediction'], int(call))
+
+    def test_untimed_load_retries_after_competing_allocation(self):
+        import torch
+        from v2_r6_latency_probe import load_resident
+        factory = Mock(side_effect=[torch.OutOfMemoryError('competing load'), 'resident'])
+        with patch('torch.empty'), \
+             patch('v2_r6_latency_probe.gpu_contended', side_effect=[False,True,True,False,False]), \
+             patch('v2_r6_latency_probe.release') as release, \
+             patch('v2_r6_latency_probe.sleep') as sleep:
+            self.assertEqual(load_resident(factory), 'resident')
+            release.assert_called_once()
+            sleep.assert_called_once_with(30)
+        intrinsic = Mock(side_effect=torch.OutOfMemoryError('model too large'))
+        with patch('torch.empty'), patch('v2_r6_latency_probe.gpu_contended', return_value=False):
+            with self.assertRaises(torch.OutOfMemoryError):
+                load_resident(intrinsic)
 
     def fixture(self):
         def substitute(name, value):

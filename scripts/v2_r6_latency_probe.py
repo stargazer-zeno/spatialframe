@@ -8,9 +8,11 @@ from collections import Counter, defaultdict
 import gc
 import hashlib
 import json
+import os
+import subprocess
 import random
 from pathlib import Path
-from time import perf_counter
+from time import perf_counter, sleep
 
 import numpy as np
 from PIL import Image
@@ -159,9 +161,42 @@ def release():
     torch.cuda.empty_cache()
 
 
+def gpu_contended():
+    # gpuq exposes exactly one device by UUID. Query its compute PIDs on the
+    # host axis, which can differ from the PID namespace used by the worker.
+    device = os.environ.get('CUDA_VISIBLE_DEVICES') or '0'
+    output = subprocess.check_output(['nvidia-smi', '-i', device, '--query-compute-apps=pid',
+                                      '--format=csv,noheader,nounits'], text=True)
+    return len(set(output.split())) > 1
+
+
+def load_resident(factory, *args):
+    """Wait out competing allocations before starting a resident timed phase."""
+    import torch
+    # Establish this process's CUDA context before counting compute PIDs.
+    context_marker = torch.empty(1, device='cuda')
+    while True:
+        if gpu_contended():
+            print('Waiting for the allocated GPU before loading', flush=True)
+            sleep(30)
+            continue
+        try:
+            model = factory(*args)
+        except torch.OutOfMemoryError:
+            if not gpu_contended():
+                raise
+        else:
+            if not gpu_contended():
+                return model
+            del model
+        # Outside the exception scope, release all partially loaded weights.
+        release()
+        print('Concurrent GPU allocation during initialization; retrying before timing', flush=True)
+
+
 def group_trials(rows, seed, arm):
     from v2_r2_collect import load_stack
-    runtime = Runtime(seed)
+    runtime = load_resident(Runtime, seed)
     records, called = [], []
     for row in rows:
         (raw, pred, call), seconds = timed(runtime.pre, row, arm)
@@ -173,14 +208,14 @@ def group_trials(rows, seed, arm):
     del runtime
     release()
     if called:
-        stack = load_stack()
+        stack = load_resident(load_stack)
         observations = {}
         for row, _, record in called:
             obs, record['obs_seconds'] = timed(observe, [row], stack)
             observations.update(obs)
         del stack
         release()
-        runtime = Runtime(seed)
+        runtime = load_resident(Runtime, seed)
         for row, raw, record in called:
             record['prediction'], record['post_seconds'] = timed(
                 runtime.post, row, arm, raw, record['prediction'], observations[row['id']])
@@ -238,13 +273,14 @@ def measure_run(run):
     for uid in manifest['ids']:
         checked(Path(bank[uid]['image']), bank[uid]['image_sha256'])
     import socket
-    import subprocess
     write(run/'protocol.json',dict(host=socket.gethostname(), source_commit=subprocess.check_output(
         ['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(), worker_sha256=digest(Path(__file__)),
         upstream={stage:digest(ROOT/'reports'/stage/'seal.json') for stage in
                   ('v2_r2_local_stack','v2_r3_evidence_sft','v2_r4_frameguard_rl')},
         r5_metrics_sha256=recount['metrics_sha256'], **hardware,
         sample_sha256=digest(run/'sample.json'),seeds=SEEDS, arms=ARMS, cache='no observation or logits reused',
+        queue_job=os.environ.get('GPUQ_JOB_ID'), visible_device=os.environ.get('CUDA_VISIBLE_DEVICES'),
+        initialization='wait for sole compute process; discard contested loads outside trial timing',
         timing='three resident phases; synchronized per-trial wall time excludes model loading'))
     records = []
     with (run/'trials.jsonl').open('x') as out, torch.inference_mode():

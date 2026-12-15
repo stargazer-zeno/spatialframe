@@ -10,6 +10,14 @@ gpuq 单卡作业 `20261215T004040Z-91-cef8198d` 已在 93 节点 `efc06db748fc`
 
 R5 于 02:03 UTC 封存并通过独立复算（26 张表），盲封存 SHA-256 `2ebb0a584561009c2601e1668757aaf8e9b063d25f14470bc56d5f1c4b0abd2e`，metrics SHA-256 `9371c8fd6726514f3d2f2d9d9ac9016aca4263ce26bc6cccbf855e19c0a9f11b`。详见 [R5 报告](../reports/v2_r5_blind_consensus/README.md)。02:04 UTC 首次串行作业退出，原 R6 公共样本函数相对 worker 工作树寻找相邻历史工作树，缺少 dev.json。R6 只留下 prepare 清单，尚无试验。修订后的探针用已有 NAS 冻结路径及同一公开文件哈希；R5 已开封，只续接 R6。新目录 `artifacts/runs/v2_r6_20261215T020538Z_pengxingchen-91`，抽样 SHA-256 与上文一致。
 
+R6 单卡续跑作业 `20261215T020628Z-91-dd6cbc52`，推理源码 `fe990d4a`，02:06 UTC 提交。修复后全量测试 604/604 通过；主控独立核对 R5 的 10 项前向清单及 6 份盲预测的 SHA-256。主控持续按 30 秒间隔读取此作业终态。
+
+续跑作业 `20261215T020628Z-91-dd6cbc52` 在 93 / RTX 4090（GPU-30ba5def-20b3-b395-1bf8-b7b9fe24f44f）上完成首种子的 SFT-Cyclic 与 R2 两组，随后加载 RL-High 的 9B Selector 时 GPU 剩余 13.28 GiB，另一个进程占用 9.13 GiB，作业 OOM 退出。原目录 `artifacts/runs/v2_r6_20261215T020538Z_pengxingchen-91` 保留 200 条未封存试验，SHA-256 `28890f4d117a78491b62c19ef60c8912157607798e582fb0f3010bfd31582d1d`，未计入正式结果。新目录 `artifacts/runs/v2_r6_20261215T024915Z_pengxingchen-91`，重新提交单卡作业 `20261215T024921Z-91-3f615fb6`。
+
+第二次 R6 实测作业 `20261215T024921Z-91-3f615fb6` 在 93 / RTX 4090（GPU-d2d54913-7f65-29c5-5092-782c4eedeef9）经正常分配后，末组加载 9B 时另一进程占用 16.76 GiB，剩余 5.65 GiB。02:55–03:41 UTC 的 1,100 条未封存记录保存在 `artifacts/runs/v2_r6_20261215T024915Z_pengxingchen-91`，试验文件 SHA-256 `b4d299c7f37d83dbdddfdf8fa13a64f3ef0e69c9be904d788f016ecccc5b54c5`。为避开连续两次受干扰的节点，在 91/188 的 RTX 3090 上排单卡作业 `20261215T034228Z-91-7a971361`，全新目录 `artifacts/runs/v2_r6_20261215T034221Z_pengxingchen-91`。
+
+04:05 UTC 3090 专项队列仍未获卡，93 有 4090 空闲候选。探针补充常驻模型装载时的争用恢复：在计时区间外核对物理设备上的计算进程，竞争导致的部分加载先回收，再等待同卡空闲。模型在独占条件下仍发生 OOM 则保留真实失败。候选新运行目录 `artifacts/runs/v2_r6_20261215T040608Z_pengxingchen-91` 样本哈希与原清单一致。
+
 ## R5 参考系预审修订与 R6 CPU 管线交接
 
 2026-12-14 UTC，主机 `pengxingchen-91`，共享 NAS 分支 `research/ag-agent-v2-20261213`，修订基点 `ddb4f4c1540fba2f6ba2516afa0e97498a52ef5f`。R5 为 `ready_blocked_on_gpu`，R6 为 `cpu_pipeline_ready_gated_on_r5_and_gpu`。R0–R4 封存未改。UTC 15:28 单次 gpuq 快照中，91/188/93 三个调度节点的 15 张卡空闲数为零。新增作业、GPU 前向与 API 请求均为零，无等待进程。CPU 抽样和测试已退出。

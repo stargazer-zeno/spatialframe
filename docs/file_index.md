@@ -4,7 +4,7 @@
 
 ## FrameGuard v2 · R6 单卡延迟与终版图表
 
-- [延迟探针](../scripts/v2_r6_latency_probe.py) 为现行入口。`prepare RUN` 从冻结公开 dev 清单分层抽样，`measure RUN` 对每一策略和种子独立执行 4B 原图、观察栈、4B 后处理三个常驻阶段，生成含分项时间的逐题回执、封存及 latency_metrics.json。
+- [延迟探针](../scripts/v2_r6_latency_probe.py) 为现行入口。`prepare RUN` 从冻结公开 dev 清单分层抽样，`measure RUN` 对每一策略和种子独立执行 4B 原图、观察栈、4B 后处理三个常驻阶段，装载期间遇外部进程则在同卡等待，生成含分项时间的逐题回执、封存及 latency_metrics.json。
 - [终版资产生成器](../scripts/v2_r6_build_paper_bundle.py) 接收延迟 RUN，从阶段指标、复核回执和封存生成六组三格式表、两张 300 DPI 图及总述，目标为 reports/v2_paper_final_bundle/。
 - [终版校验器](../scripts/v2_r6_verify_bundle.py) 接收同一 RUN，检查源封存、逐题延迟、三格式数值及文件清单，输出 bundle_audit.json。
 - [CPU 夹具](../tests/test_v2_r6_bundle.py) 通过 unittest 在临时目录生成合成指标与回执，检查缺件、完整出包、逐格式篡改和原始回执哈希。
