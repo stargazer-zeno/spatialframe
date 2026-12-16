@@ -146,6 +146,115 @@ def audit(run):
     return inp,train,ev,seal,proofs
 
 
+def vector_choice(matrix):
+    """Independent column reordering before normalization and mean pooling."""
+    z=np.asarray(matrix,dtype=np.float64)
+    k=len(z)
+    if z.shape!=(k,k) or not np.isfinite(z).all():
+        raise ValueError('invalid logit matrix')
+    cols=(np.arange(k)[None,:]-np.arange(k)[:,None])%k
+    aligned=np.take_along_axis(z,cols,axis=1)
+    exp=np.exp(aligned-aligned.max(axis=1,keepdims=True))
+    return int((exp/exp.sum(axis=1,keepdims=True)).mean(axis=0).argmax())
+
+
+def repeat_metrics(run,inp,train,ev,labels,gold,groups,reported_oof,reported_dev):
+    """Replay all counts and CI bounds with an independent vectorized reducer."""
+    uids=sorted(gold)
+    names=sorted(set(groups.values()))
+    group_ids=np.asarray([names.index(groups[k]) for k in uids])
+    group_sizes=np.bincount(group_ids)
+    draws=np.random.default_rng(20260920).integers(len(names),size=(2000,len(names)))
+    sizes=group_sizes[draws].sum(axis=1)
+    truth=np.asarray([gold[k] for k in uids])
+    endpoints=0
+    intervals=0
+    def compare(delta,cell):
+        nonlocal intervals
+        sums=np.bincount(group_ids,weights=delta,minlength=len(names))
+        lo,hi=np.percentile(sums[draws].sum(axis=1)/sizes,[2.5,97.5])
+        require(np.allclose([delta.mean(),lo,hi],[cell['delta'],cell['lower'],cell['upper']],
+                            atol=1e-12,rtol=0),'independent CI disagreement')
+        intervals+=1
+    for model,seeds in MODELS.items():
+        folds=defaultdict(list)
+        lines=(run/'blind'/('oof_'+model+'.jsonl')).read_bytes().splitlines()
+        for z in map(json.loads,lines):
+            r=train[z['id']]
+            correct=int(vector_choice(z['logits'])==labels[r['id']])
+            cells=['all','fold_'+str(r['fold']),r['frame'],r['kind'],
+                   r['frame']+('/clean' if r['kind']=='clean' else '/fault')]
+            for key in cells:
+                folds[key].append(correct)
+        for key,values in folds.items():
+            cell=reported_oof[model][key]
+            require((cell['correct'],cell['n'])==(sum(values),len(values)),'independent OOF cell')
+            endpoints+=1
+        name=inp.read('blind/'+model+'.receipt.json')['path']
+        base={}
+        for z in map(json.loads,checked(S1/name,inp.seals[name]).splitlines()):
+            if z['id'] in gold:
+                base[z['id']]=[np.asarray(z[m]['probabilities']).mean(axis=0).argmax() for m in METHODS]
+        baseline={m:(np.asarray([base[k][j] for k in uids])==truth).astype(float) for j,m in enumerate(METHODS)}
+        all_seeds=defaultdict(list)
+        for seed in seeds:
+            answers=defaultdict(dict)
+            path=run/'blind'/f'{model}_seed_{seed}.jsonl'
+            for z in map(json.loads,path.read_bytes().splitlines()):
+                r=ev[z['id']]
+                if r['parent'] in gold:
+                    answers[r['kind']][r['parent']]=vector_choice(z['logits'])
+            hit={kind:(np.asarray([pred[k] for k in uids])==truth).astype(float) for kind,pred in answers.items()}
+            for kind,vec in hit.items():
+                cell=reported_dev[model]['by_seed'][seed][kind]
+                require((cell['correct'],cell['n'])==(int(vec.sum()),len(uids)),'independent dev count')
+                endpoints+=1
+                compare(vec-hit['clean'],cell['paired_vs_own_clean'])
+                for m,baseline_hits in baseline.items():
+                    compare(vec-baseline_hits,cell['paired_vs_clean_S1'][m])
+                all_seeds[kind].append(vec)
+        means={kind:np.mean(matrix,axis=0) for kind,matrix in all_seeds.items()}
+        for kind,vec in means.items():
+            cell=reported_dev[model]['mean_over_seeds'][kind]
+            require(abs(cell['mean_accuracy']-vec.mean())<1e-12,'seed-mean dev accuracy')
+            compare(vec-means['clean'],cell['paired']['own_clean'])
+            for m,baseline_hits in baseline.items():
+                compare(vec-baseline_hits,cell['paired'][m])
+            endpoints+=1
+    return dict(accuracy_cells=endpoints,paired_intervals=intervals,
+                ci_absolute_tolerance=1e-12,bootstrap_groups=len(names))
+
+
+def write_summary(report,train,oof,dev):
+    lines=['','## 实测结果','',
+           f'两个基座各覆盖 {len(train):,} 条折外记录。下表为对齐循环概率后的池化准确率。','',
+           '| 基座 | OOF 全部 | Body | Camera | Allo | XView |',
+           '|---|---:|---:|---:|---:|---:|']
+    for model in MODELS:
+        cells=[oof[model][k] for k in ('all','F_BODY','F_CAM','F_ALLO','F_XVIEW')]
+        lines.append('| '+model+' | '+' | '.join(f"{c['correct']}/{c['n']} ({c['accuracy']:.2%})" for c in cells)+' |')
+    lines+=['','开发集每个条件均保留 556 道。同一来源和全部部署种子一起重采样，区间为配对 95% bootstrap CI。','',
+            '| 基座 | 条件 | 双流准确率 | 对清洁 Direct 差值 [95% CI]，百分点 | 对本模型清洁差值 [95% CI]，百分点 |',
+            '|---|---|---:|---:|---:|']
+    def interval(c):
+        return f"{100*c['delta']:+.2f} [{100*c['lower']:+.2f}, {100*c['upper']:+.2f}]"
+    for model in MODELS:
+        for kind in ('clean','remove','side_flip','azimuth_flip','wrong_box'):
+            cell=dev[model]['mean_over_seeds'][kind]
+            lines.append(f"| {model} | {kind} | {cell['mean_accuracy']:.2%} | "+
+                         interval(cell['paired']['Direct-Cyclic'])+' | '+interval(cell['paired']['own_clean'])+' |')
+    lines+=['','各基座按种子对 S1 纯画布与 SymPL-Det 的配对差值见 [dev_metrics.json](dev_metrics.json)。',
+            '分折、分参考系与故障准确率见 [training_audit.json](training_audit.json)。',
+            '实际权重和前向文件摘要见 [seal.json](seal.json)，独立重算覆盖见 [independent_recount.json](independent_recount.json)。','']
+    path=report/'README.md'
+    before=path.read_text()
+    suffix='\n'.join(lines)
+    if '## 实测结果' in before:
+        require(before.endswith(suffix),'existing report differs')
+    else:
+        path.write_text(before+suffix)
+
+
 def score(run,report):
     require(file_hash(run/'protocol.json')==file_hash(report/'protocol.json'),'protocol identity')
     inp,train,ev,seal,proofs=audit(run)
@@ -207,10 +316,12 @@ def score(run,report):
         out[model]=dict(by_seed=by_seed,mean_over_seeds=combined)
     save_new(report/'training_audit.json',dict(adapters=proofs,oof=oof))
     save_new(report/'dev_metrics.json',out)
-    save_new(report/'independent_recount.json',dict(source_groups=len({r['source_group'] for r in train.values()}),
+    checked_metrics=repeat_metrics(run,inp,train,ev,labels,gold,groups,oof,out)
+    save_new(report/'independent_recount.json',dict(replayed=checked_metrics,source_groups=len({r['source_group'] for r in train.values()}),
              train_pixels=2247,overlap=0,fold_crossings=0,adapters=len(proofs),oof_rows=len(train),
              dev=556,seal_sha256=file_hash(run/'blind/seal.json'),outputs={k:file_hash(report/k) for k in
              ('training_audit.json','dev_metrics.json')}))
+    write_summary(report,train,oof,out)
 
 
 if __name__=='__main__':

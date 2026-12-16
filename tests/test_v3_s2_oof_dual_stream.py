@@ -9,7 +9,7 @@ import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 
 from v3_s2_build_corpus import disjoint,fault,xview,observed_part
-from v3_s2_recount import prediction
+from v3_s2_recount import prediction,vector_choice
 from v3_s2_train_and_forward import partition,prompt
 
 
@@ -40,6 +40,7 @@ class TestS2(unittest.TestCase):
             for target in range(n):
                 raw=[[1800 if (j+s)%n==target else 1500 for j in range(n)] for s in range(n)]
                 self.assertEqual(prediction(raw,n),target)
+                self.assertEqual(vector_choice(raw),target)
         with self.assertRaises(ValueError):
             prediction([[1,2]],2)
         with self.assertRaises(ValueError):
