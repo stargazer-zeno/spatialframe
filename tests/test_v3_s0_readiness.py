@@ -35,8 +35,8 @@ class S0Tests(unittest.TestCase):
         pts = {'left_shoulder':dict(x=1,z=2,score=.9),'right_shoulder':dict(x=0,z=2,score=.9)}
         self.assertEqual(fuse_pose_orientation(oa,pts,'car')['mu_fuse'],np.pi)
         fused = fuse_pose_orientation(oa,pts,'human')
-        self.assertAlmostEqual(fused['kappa_fuse'],.8)
-        self.assertAlmostEqual(fused['sigma_theta'], 1/np.sqrt(.8))
+        self.assertAlmostEqual(fused['kappa_fuse'],1 + 2*.9**2)
+        self.assertAlmostEqual(fused['sigma_theta'], 1/np.sqrt(1 + 2*.9**2))
         self.assertEqual(fuse_pose_orientation(oa,{},'animal')['pose_joints'],0)
 
     def test_decoded_pixels(self):

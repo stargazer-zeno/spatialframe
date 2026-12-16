@@ -1840,3 +1840,11 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 
 - [P6 正式报告](../reports/paper_p6_mechanisms/README.md)汇总参考系题对、工具故障干预和 900 条系统实测。目录中的 `protocol.json`、`audit.json` 和 `manifest.json` 记录协议、来源与交付文件指纹，`metrics.json`、`questions.jsonl.gz`、`independent_recount.json` 和 `unittest.log` 保存统计、逐题记录、独立复算与完整测试日志。
 - P6c 末种子的[分段映射](../reports/paper_p6_mechanisms/segments.json)逐条关联物理运行与正式结果。[续跑过程](../reports/paper_p6_mechanisms/resume_execution.json)保存补测分配、退出状态与进程外采样。[请求核算](../reports/paper_p6_mechanisms/systems_cost_recount.json)记录正式请求和历次中断的额外用量。
+
+### SymGuard S1 active
+
+- `src/mirrorframe/spatial_grammar_v3.py` converts the four public question fields into a reference frame, relation and grounding phrases for S1 extraction.
+- `scripts/v3_s1_extract_and_baseline.py` freezes the public evaluation population and starts single-GPU extraction with a frozen report directory.
+- `scripts/v3_s1_perception.py` consumes the frozen public population, RGB and R2/R5 observations to write per-image metric depth, object uncertainty and keypoints under the NAS run.
+- `tests/test_v3_s1_up_sympl.py` exercises the S1 fusion and public geometry pipeline with offline fixtures.
+- `reports/v3_s1_up_sympl/` contains the generated evaluation protocol and its SHA-bound ID, angle and P5 alias manifest.

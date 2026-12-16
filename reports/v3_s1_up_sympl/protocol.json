@@ -1,0 +1,33 @@
+{
+ "controls": "150 questions per height or non-core multi-object stratum, include final source group",
+ "counts": {
+  "3DSRBench": 2163,
+  "BLINK": 400,
+  "COMFORT": 3120,
+  "CV-Bench": 1849,
+  "MirrorQA": 3910,
+  "P5-312": 422,
+  "P5-CrossConsensus": 288
+ },
+ "dev_methods": [
+  "Direct-Cyclic",
+  "SymPL-Det",
+  "UP-SymPL-Geo"
+ ],
+ "external_blind": [
+  "Direct-Cyclic",
+  "SymPL-Det"
+ ],
+ "external_gold_open_stage": "S4",
+ "models": [
+  "Qwen2.5-VL-7B-Instruct",
+  "Qwen3.5-4B"
+ ],
+ "ordered_manifest_sha256": "27752b0b6cc499db264296eee7d01a8f032ef85cbed6353a83ea62435d7053f5",
+ "s1_scoring": [
+  "MirrorQA/dev"
+ ],
+ "seed": 20260920,
+ "stage": "S1",
+ "training": "MirrorQA/train only in S2/S3"
+}

@@ -53,7 +53,7 @@ class Orient3DEstimator:
                     confidence=float(out[900:].softmax(0)[0]), **circular_stats(prob))
 
 
-def fuse_pose_orientation(oa_out, pose_keypoints, category):
+def fuse_pose_orientation(oa_out, pose_keypoints, category, sigma_z=None):
     """Use named shoulder/hip entries with camera x,z (metres) and score in [0,1].
 
     OA zero faces the camera, +90 points image-left. A frontal subject's
@@ -61,20 +61,36 @@ def fuse_pose_orientation(oa_out, pose_keypoints, category):
     conflicting shoulder/hip cues to cancel. Concentration scale is heuristic.
     """
     vector = oa_out['kappa_oa'] * np.exp(1j*(oa_out['mu_oa'] or 0))
+    if sigma_z is not None and (not np.isfinite(sigma_z) or sigma_z < 0):
+        raise ValueError('sigma_z must be a nonnegative finite distance')
     cues = []
+    hemispheres = []
     if category in ('human', 'animal') and pose_keypoints:
         for joint in ('shoulder', 'hip'):
             left = pose_keypoints.get('left_'+joint, {})
             right = pose_keypoints.get('right_'+joint, {})
             if not all(all(k in p for k in ('x','z','score')) for p in (left,right)):
                 continue
-            delta = complex(left['x']-right['x'], right['z']-left['z'])
+            dx = left['x'] - right['x']
+            dz = right['z'] - left['z']
+            span2 = dx*dx + dz*dz
+            if not np.isfinite(span2) or span2 < 1e-12:
+                continue
+            noise = sigma_z if sigma_z is not None else .015 * (left['z'] + right['z'])
+            w_z = span2 / (span2 + 4*noise**2)
+            delta = complex(dx, w_z*dz)
             score = min(left['score'],right['score'])
             if np.isfinite(delta) and abs(delta)>1e-6 and np.isfinite(score) and .3 <= score <= 1:
-                cues.append(2*score*delta/abs(delta))
+                # Attenuate unreliable pairs before normalizing their direction.
+                cues.append(2*score**2*delta/abs(delta))
+                if score >= .75 and abs(dx) >= .08:
+                    hemispheres.append(np.sign(dx))
     if not cues:
         return dict(mu_fuse=oa_out['mu_oa'], kappa_fuse=oa_out['kappa_oa'],
                     sigma_theta=oa_out['sigma_theta_oa'], pose_joints=0)
+    if hemispheres and len(set(hemispheres)) == 1 and vector.real * hemispheres[0] < 0:
+        # A well-resolved anatomical ordering disambiguates OA's antipodal mode.
+        vector = -vector
     vector += sum(cues)
     k = float(abs(vector))
     if k <= 1e-12:
