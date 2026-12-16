@@ -212,3 +212,50 @@ class BlindGateTests(unittest.TestCase):
             # No label file is present. The seal failure must be the first error.
             with self.assertRaisesRegex(ValueError,'digest mismatch'):
                 dev_gold(root,root,{'dev-example'})
+
+
+class ImageCacheTests(unittest.TestCase):
+    def test_distinct_encodings_share_one_depth_forward(self):
+        import hashlib
+        import io
+        import json
+        import os
+        from pathlib import Path
+        import tempfile
+        from unittest.mock import Mock,patch
+        import numpy as np
+        from PIL import Image
+        import v3_s1_perception as perception
+        from v3_s1_extract_and_baseline import save_new
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            run,report = root/'run',root/'report'
+            run.mkdir()
+            report.mkdir()
+            rows, rgb = [],{}
+            for fmt in ('PNG','BMP'):
+                stream = io.BytesIO()
+                Image.new('RGB',(10,10),'red').save(stream,fmt)
+                data = stream.getvalue()
+                key = hashlib.sha256(data).hexdigest()
+                (root/key).write_bytes(data)
+                rgb[key] = 'shared-rgb'
+                rows.append(dict(id=fmt,benchmark='BLINK',subset='Spatial_Relation',image=key,image_sha256=key,
+                                 extra_images=[],question='Is the cat above the dog?',options=['yes','no']))
+            save_new(run/'pixel_index.json',rgb)
+            sha = save_new(report/'protocol_eval_v3.json',dict(ids=['BMP','PNG']))
+            save_new(report/'protocol.json',dict(ordered_manifest_sha256=sha))
+            depth = Mock(return_value=dict(depth=np.ones((10,10)),f_px=5.))
+            locator = Mock()
+            locator.detect.return_value = []
+            with patch.object(perception,'ASSETS',root),patch.object(perception,'inputs',return_value=rows), \
+                 patch.object(perception,'historical',return_value={}),patch('v3_s1_recount.pixels'), \
+                 patch.object(perception,'stack',return_value=(depth,None,locator,None)), \
+                 patch.object(perception.torch.cuda,'get_device_name',return_value='fixture'), \
+                 patch.dict(os.environ,{'CUDA_VISIBLE_DEVICES':'fixture'}):
+                perception.extract(run,report)
+            self.assertEqual(depth.call_count,1)
+            self.assertEqual(len(list((run/'geometry').glob('*/*.npz'))),1)
+            entries = json.loads((run/'geometry_seal.json').read_bytes())
+            self.assertEqual(set(entries),set(rgb))
+            self.assertEqual({v['key'] for v in entries.values()},{min(rgb)})

@@ -158,7 +158,8 @@ def layouts(run,report):
         frames = []
         for asset in [row,*row['extra_images']]:
             key = asset['image_sha256']
-            cache = json.loads(checked(run/'geometry'/key[:2]/(key+'.json'),seals[key]['objects']))
+            base = seals[key].get('key',key)
+            cache = json.loads(checked(run/'geometry'/base[:2]/(base+'.json'),seals[key]['objects']))
             if key in extra:
                 patch = json.loads(checked(run/'supplement'/(key+'.json'),extra[key]))
                 cache['objects'].extend(patch['objects'])

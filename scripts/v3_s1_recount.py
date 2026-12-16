@@ -46,7 +46,7 @@ def pixels(run,report):
     from PIL import Image
     proto,manifest,rows = registered(report)
     dest = run/'pixel_audit.json'
-    if dest.exists():
+    if dest.exists() and (run/'pixel_index.json').exists():
         receipt = json.loads(dest.read_bytes())
         require(receipt['protocol']==proto['ordered_manifest_sha256'] and receipt['remaining_overlap']==0,
                 'pixel audit mismatch')
@@ -80,7 +80,45 @@ def pixels(run,report):
     result = dict(protocol=proto['ordered_manifest_sha256'],encoded_images=len(paths),decoded_images=len(set(rgb.values())),
                   train_pixels=len(train_pixels),per_benchmark_overlap=overlaps,remaining_overlap=sum(overlaps.values()),
                   s0_excluded_ids=len(forbidden))
+    save_new(run/'pixel_index.json',rgb)
     save_new(dest,result)
+    return result
+
+
+def index_depth(run,report):
+    """Identify interchangeable depth payloads; preserve term-specific object records."""
+    import numpy as np
+    pixels(run,report)
+    rgb = json.loads((run/'pixel_index.json').read_bytes())
+    geometry = json.loads((run/'geometry_seal.json').read_bytes())
+    require(set(rgb)==set(geometry),'depth/image axis')
+    groups = defaultdict(list)
+    for key,px in rgb.items():
+        groups[px].append(key)
+    aliases = {}
+    unequal = {}
+    def locate(key):
+        rec = geometry[key]
+        base = rec.get('key',key)
+        path = run/'geometry'/base[:2]/(base+'.npz')
+        with np.load(io.BytesIO(checked(path,rec['depth']))) as z:
+            return z['depth'],float(z['f_px'])
+    for keys in groups.values():
+        first = min(keys)
+        for key in keys:
+            if key==first:
+                continue
+            if geometry[key]['depth']!=geometry[first]['depth']:
+                a,fa = locate(first)
+                b,fb = locate(key)
+                if fa!=fb or not np.array_equal(a,b):
+                    unequal[key] = dict(other=first,max_abs_depth=float(np.max(abs(a-b))),focal_diff=abs(fa-fb))
+                    continue
+            aliases[key] = first
+    result = dict(geometry_seal=file_hash(run/'geometry_seal.json'),rgb_index=file_hash(run/'pixel_index.json'),
+                  interchangeable_depth=aliases,distinct_payloads_for_equal_pixels=unequal,
+                  physical_depth_maps=len({v.get('key',k) for k,v in geometry.items()}))
+    save_new(run/'depth_aliases.json',result)
     return result
 
 
@@ -125,8 +163,8 @@ def blind_records(run,report):
 
 def seal(run,report):
     files = blind_records(run,report)
-    pixels(run,report)
-    for name in ('geometry_seal.json','supplement_seal.json','layouts.json','samples.json','device.json','pixel_audit.json'):
+    index_depth(run,report)
+    for name in ('geometry_seal.json','supplement_seal.json','layouts.json','samples.json','device.json','pixel_audit.json','pixel_index.json','depth_aliases.json'):
         files[name] = file_hash(run/name)
     save_new(run/'blind/seal.json',dict(files=files,protocol=file_hash(report/'protocol.json'),
         population=file_hash(report/'protocol_eval_v3.json'),dev_gold_opened=False,
@@ -289,7 +327,8 @@ def recount(run,report):
     require(set(geometry)==images,'per-image cache coverage')
     for key,hashes in geometry.items():
         for field,ext in [('depth','.npz'),('objects','.json')]:
-            require(file_hash(run/'geometry'/key[:2]/(key+ext))==hashes[field],key+ext)
+            base = hashes.get('key',key)
+            require(file_hash(run/'geometry'/base[:2]/(base+ext))==hashes[field],key+ext)
     extra = json.loads((run/'supplement_seal.json').read_bytes())
     for key,sha in extra.items():
         obj = json.loads(checked(run/'supplement'/(key+'.json'),sha))

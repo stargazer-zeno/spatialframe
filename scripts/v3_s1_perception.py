@@ -101,6 +101,10 @@ def object_observation(image, depth, focal, owner, models):
 def extract(run, report):
     proto = json.loads((report/'protocol.json').read_bytes())
     ids = set(json.loads(checked(report/'protocol_eval_v3.json',proto['ordered_manifest_sha256']))['ids'])
+    from v3_s1_recount import pixels
+    run.mkdir(parents=True,exist_ok=True)
+    pixels(run,report)
+    rgb = json.loads((run/'pixel_index.json').read_bytes())
     bank = historical()
     indexed, paths = defaultdict(list), {}
     for r in inputs(report.parent/'v3_s0_readiness'):
@@ -110,14 +114,19 @@ def extract(run, report):
                 indexed[im['image_sha256']].append(r)
     if ids != {r['id'] for rows in indexed.values() for r in rows}:
         raise ValueError('incomplete image request')
+    groups = defaultdict(list)
+    for key in indexed:
+        groups[rgb[key]].append(key)
     folder = run/'geometry'
     folder.mkdir()
     models = stack()
     receipts = {}
     save_new(run/'device.json', dict(host=socket.gethostname(), gpu=torch.cuda.get_device_name(),
              visible=os.environ['CUDA_VISIBLE_DEVICES'],job=os.environ.get('GPUQ_JOB_ID'),
-             images=len(indexed), protocol=proto['ordered_manifest_sha256']))
-    for i,(key,rows) in enumerate(sorted(indexed.items()),1):
+             images=len(indexed), unique_rgb=len(groups), protocol=proto['ordered_manifest_sha256']))
+    for i,(pixel,keys) in enumerate(sorted(groups.items()),1):
+        key = min(keys)
+        rows = {r['id']:r for alias in keys for r in indexed[alias]}.values()
         with Image.open(io.BytesIO(checked(paths[key],key))) as src:
             image = src.convert('RGB')
         depth = models[0](image,[])
@@ -129,7 +138,7 @@ def extract(run, report):
         refs, owners, names, local = {}, {}, set(), {}
         for r in rows:
             if r['benchmark'].startswith(('MirrorQA','P5')):
-                h = bank[key,r['question']]
+                h = bank[r['image_sha256'],r['question']]
                 indices = []
                 for owner in h['owners']:
                     token = tuple(owner['box'])
@@ -156,7 +165,9 @@ def extract(run, report):
                   for uid,(boxes,cs,sc) in local.items()}
         sha = save_new(dest/(key+'.json'),dict(image_sha256=key,size=image.size,objects=objects,
                        detections=ref_ids,legacy=legacy,f_px=depth['f_px'],evidence_verified=False))
-        receipts[key] = dict(depth=digest(buffer.getvalue()),objects=sha)
+        entry = dict(key=key,pixel=pixel,depth=digest(buffer.getvalue()),objects=sha)
+        for alias in keys:
+            receipts[alias] = entry
         if i%100==0:
-            print(i,'/',len(indexed),flush=True)
+            print(i,'/',len(groups),flush=True)
     save_new(run/'geometry_seal.json',receipts)

@@ -80,6 +80,8 @@ def read_markers(image):
 
 
 def supplement(run,report):
+    from v3_s1_recount import index_depth
+    depth_aliases = index_depth(run,report)['interchangeable_depth']
     seal = json.loads((run/'geometry_seal.json').read_bytes())
     folder = run/'supplement'
     folder.mkdir()
@@ -90,7 +92,8 @@ def supplement(run,report):
         if r['benchmark'] in ('BLINK','3DSRBench') and r['subset']!='Multi-view_Reasoning':
             by_image[r['image_sha256']].append(r)
     for key,rows in sorted(by_image.items()):
-        cache = json.loads(checked(run/'geometry'/key[:2]/(key+'.json'),seal[key]['objects']))
+        base = seal[key].get('key',key)
+        cache = json.loads(checked(run/'geometry'/base[:2]/(base+'.json'),seal[key]['objects']))
         terms = set()
         for r in rows:
             spec = parse_spatial_query(r)
@@ -100,8 +103,10 @@ def supplement(run,report):
         if not needs and not points:
             continue
         image = rgb(rows[0])
-        path = run/'geometry'/key[:2]/(key+'.npz')
-        with np.load(io.BytesIO(checked(path,seal[key]['depth']))) as data:
+        depth_key = depth_aliases.get(key,key)
+        source = seal[depth_key].get('key',depth_key)
+        path = run/'geometry'/source[:2]/(source+'.npz')
+        with np.load(io.BytesIO(checked(path,seal[depth_key]['depth']))) as data:
             depth,focal = data['depth'],float(data['f_px'])
         objects, detections = [],{}
         for name in sorted(needs-{'point A','point B'}):
