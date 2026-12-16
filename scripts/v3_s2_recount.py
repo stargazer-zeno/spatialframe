@@ -7,6 +7,8 @@ import argparse
 from collections import Counter,defaultdict
 import json
 import math
+import hashlib
+import struct
 from pathlib import Path
 
 import numpy as np
@@ -14,7 +16,7 @@ import numpy as np
 from v3_s1_extract_and_baseline import checked,digest,save_new
 from v3_s1_recount import METHODS,file_hash,paired_interval,require
 from v3_s2_build_corpus import Inputs,R0,REPORT,S1
-from v3_s2_train_and_forward import MODELS
+from v3_s2_train_and_forward import MODELS,images
 
 
 def prediction(matrix,n):
@@ -36,7 +38,7 @@ def unique(rows):
     return ids
 
 
-def audit(run):
+def preflight(run):
     inp=Inputs()
     train=unique(json.loads((run/'train_complete.json').read_bytes()))
     ev=unique(json.loads((run/'eval.json').read_bytes()))
@@ -57,8 +59,37 @@ def audit(run):
     expected={r['id']+'-'+kind for r in inp.eval for kind in
               (['clean','side_flip','azimuth_flip','remove','wrong_box'] if (r['benchmark'],r['subset'])==('MirrorQA','dev') else ['clean'])}
     require(set(ev)==expected and len(ev)==12129,'evaluation denominator')
+    baseline=inp.read("layouts.json")
     for r in ev.values():
+        if r["kind"]=="clean":
+            require(r["canvas_sha256"]==baseline[r["parent"]]["UP-SymPL"]["sha256"],"S1 clean canvas mismatch")
         require(all(inp.pixels[a['image_sha256']] not in train_pixels for a in r['assets']),'evaluation pixel overlap')
+    eval_pixels={inp.pixels[a['image_sha256']] for r in ev.values() for a in r['assets']}
+    derived=defaultdict(set)
+    for r in train.values():
+        require(len(r['assets'])==1,'non-training frame in corpus')
+        if r['crops']:
+            scene,_=images(run,r)
+            h=hashlib.sha256(struct.pack('>II',*scene.size))
+            h.update(scene.tobytes())
+            key=h.hexdigest()
+            derived[key].add(r['fold'])
+            require(key not in eval_pixels and len(derived[key]|train_pixels.get(key,set()))==1,
+                    'derived RGB leakage')
+    require(all(len(folds)==1 for folds in derived.values()),'cross-fold crop pixels')
+    receipt=dict(train_examples=len(train),source_groups=len({r['source_group'] for r in train.values()}),
+                 native_pixels=len(train_pixels),derived_composites=len(derived),pixel_overlap=0,
+                 cross_fold_pixels=0,eval_clean_matches_s1=len(inp.eval),
+                 frames=dict(Counter(r['frame'] for r in train.values())),
+                 folds=dict(Counter(r['fold'] for r in train.values())),
+                 kinds=dict(Counter(r['kind'] for r in train.values())),
+                 files={k:file_hash(run/k) for k in ('train_complete.json','labels_complete.json','corpus_complete.json','eval.json')})
+    save_new(run/'preflight.json',receipt)
+    return inp,train,ev
+
+
+def audit(run):
+    inp,train,ev=preflight(run)
     weights={}
     proofs={}
     files={k:file_hash(run/k) for k in ('train_complete.json','labels_complete.json','eval.json','corpus_complete.json')}
@@ -166,5 +197,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser()
     parser.add_argument('run',type=Path)
     parser.add_argument('report',type=Path)
+    parser.add_argument('--preflight',action='store_true')
     args=parser.parse_args()
-    score(args.run,args.report)
+    if args.preflight:
+        preflight(args.run)
+    else:
+        score(args.run,args.report)
