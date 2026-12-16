@@ -1,0 +1,18 @@
+{
+  "stage": "S2",
+  "parent": "b4f7a2f7b8d5c426ba5be6d0d69e8f57b8dc41a8",
+  "s1_blind_seal_sha256": "267af15aa481f84da648b042fe043ff81d7b418cd1df4bf2959aa18413a01b45",
+  "r0_assignment_sha256": "afdf0fbcf2550377bc2dea7593c2ec93a3fef4d4dc050e1cdde0a4ef3169a00e",
+  "train_gold_sha256": "3a9f93420974e7c2b2ffdab28570dc63b31485d922ba01a3a02e1b16f6291285",
+  "train_only": "MirrorQA/train",
+  "synthetic_evidence_verified": false,
+  "source_order_seed": 20261125,
+  "crossfit_seed": 20261125,
+  "deployment_seeds": {"Qwen3.5-4B": [20261125,20261126,20261127], "Qwen2.5-VL-7B-Instruct": [20261125]},
+  "optimizer": {"name":"AdamW","lr":0.00002,"weight_decay":0,"clip_norm":1,"accumulation":16,"epochs":1},
+  "lora": {"r":16,"alpha":32,"dropout":0,"dtype":"fp32","base_dtype":"bf16","modules":"language attention projections only"},
+  "forward": {"scene_max_pixels":200704,"canvas_size":384,"rotations":"left cyclic shifts, one K-row batch","stored_logits":"displayed slot order","pool":"mean aligned softmax"},
+  "evaluation": {"primary_questions":9905,"dev_questions":556,"extra_dev_views":["remove","side_flip","azimuth_flip","wrong_box"],"nonapplicable":"retain original observation and record applicability"},
+  "opening_order":["seal all adapter and forward identities","training labels and MirrorQA dev diagnostics"],
+  "dev_paired_bootstrap":{"draws":2000,"seed":20260920,"unit":"source_group"}
+}

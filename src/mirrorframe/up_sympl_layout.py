@@ -352,12 +352,13 @@ def separate_radii(points,focus,offset,scale):
     return focus+directions*radii[:,None]
 
 
-def render_layout(row,frames,mode='UP-SymPL'):
+def render_layout(row,frames,mode='UP-SymPL',*,spec=None):
     """Project an ordered list of per-image caches; both modes return only symbolic pixels."""
     if mode not in ('UP-SymPL','SymPL-Det'):
         raise ValueError(mode)
     up = mode=='UP-SymPL'
-    spec = parse_spatial_query(row)
+    if spec is None:
+        spec = parse_spatial_query(row)
     if spec.frame=='F_XVIEW':
         return xview_layout(row,frames,up)
     cache = frames[0]

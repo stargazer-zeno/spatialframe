@@ -1,0 +1,170 @@
+"""Validate adapter membership and raw cyclic scores, seal S2, then score dev.
+
+Usage: v3_s2_recount.py RUN REPORT. Reads R0 folds, S1 public IDs and
+attested S1 dev baselines. Only the dev-scoring function loads dev labels.
+"""
+import argparse
+from collections import Counter,defaultdict
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+from v3_s1_extract_and_baseline import checked,digest,save_new
+from v3_s1_recount import METHODS,file_hash,paired_interval,require
+from v3_s2_build_corpus import Inputs,R0,REPORT,S1
+from v3_s2_train_and_forward import MODELS
+
+
+def prediction(matrix,n):
+    if len(matrix)!=n or any(len(line)!=n for line in matrix):
+        raise ValueError('wrong cyclic dimensions')
+    totals=[0.]*n
+    for shift,line in enumerate(matrix):
+        if not all(map(math.isfinite,line)):
+            raise ValueError('nonfinite logits')
+        weights=[math.exp(v-max(line)) for v in line]
+        for j,p in enumerate(weights):
+            totals[(j+shift)%n]+=p/sum(weights)
+    return max(range(n),key=totals.__getitem__)
+
+
+def unique(rows):
+    ids={r['id']:r for r in rows}
+    require(len(ids)==len(rows),'duplicate row')
+    return ids
+
+
+def audit(run):
+    inp=Inputs()
+    train=unique(json.loads((run/'train_complete.json').read_bytes()))
+    ev=unique(json.loads((run/'eval.json').read_bytes()))
+    frozen=json.loads(checked(R0/'train_5fold.json','afdf0fbcf2550377bc2dea7593c2ec93a3fef4d4dc050e1cdde0a4ef3169a00e'))
+    native=unique(frozen)
+    train_pixels=defaultdict(set)
+    parents={}
+    for r in train.values():
+        f=native[r['source_id']]
+        require((f['source_group'],f['fold'],f['image_sha256'])==(r['source_group'],r['fold'],r['assets'][0]['image_sha256']),'frozen identity')
+        require(r['parent']==digest(('MirrorQA|train|'+f['id']).encode()),'parent mismatch')
+        for a in r['assets']:
+            train_pixels[inp.pixels[a['image_sha256']]].add(r['fold'])
+        if r['frame']=='F_BODY':
+            require(r['parent'] not in parents,'duplicate native question')
+            parents[r['parent']]=r['id']
+    require(len(parents)==2247 and len(train_pixels)==2247 and all(len(v)==1 for v in train_pixels.values()),'pixel folds')
+    expected={r['id']+'-'+kind for r in inp.eval for kind in
+              (['clean','side_flip','azimuth_flip','remove','wrong_box'] if (r['benchmark'],r['subset'])==('MirrorQA','dev') else ['clean'])}
+    require(set(ev)==expected and len(ev)==12129,'evaluation denominator')
+    for r in ev.values():
+        require(all(inp.pixels[a['image_sha256']] not in train_pixels for a in r['assets']),'evaluation pixel overlap')
+    weights={}
+    proofs={}
+    files={k:file_hash(run/k) for k in ('train_complete.json','labels_complete.json','eval.json','corpus_complete.json')}
+    for model,seeds in MODELS.items():
+        chunks=[]
+        for fold,seed in [*((f,20261125) for f in range(5)),*((None,s) for s in seeds)]:
+            tag=f'fold_{fold}' if fold is not None else f'seed_{seed}'
+            root=run/'weights'/model/tag
+            receipt=json.loads((root/'receipt.json').read_bytes())
+            trained={k for k,r in train.items() if fold is None or r['fold']!=fold}
+            ids=receipt['ids']
+            require(len(ids)==len(trained) and set(ids)==trained and receipt['steps']==math.ceil(len(ids)/16),'training membership')
+            fp=receipt['reload_vocab_sha256']
+            require(len(fp)==2 and len(fp[0])==64 and fp[0]==fp[1] and receipt['reload_max_abs']==0,'reload equivalence')
+            with np.load(root/'reload_logits.npz') as arrays:
+                before,after=arrays['before'],arrays['after']
+                require(before.shape==after.shape and before.ndim==2 and before.shape[0]==1 and before.shape[1]>10000
+                        and before.dtype==after.dtype==np.float32 and np.isfinite(before).all()
+                        and np.array_equal(before,after) and digest(before.tobytes())==fp[0],'raw reload replay')
+            for name,sha in receipt['files'].items():
+                require(file_hash(root/name)==sha,'weights changed')
+            weights[model+'/'+tag]=dict(receipt=file_hash(root/'receipt.json'),weights=receipt['files']['adapter_model.safetensors'])
+            ident=receipt['identity']
+            require(ident['inputs']=={k:files[k] for k in ('train_complete.json','labels_complete.json','eval.json','corpus_complete.json')} and ident['model']==model and ident['tag']==tag and ident['seed']==seed,'adapter input identity')
+            p=run/'blind'/(model+'_'+tag+'.jsonl')
+            predrec=json.loads(p.with_suffix('.receipt.json').read_bytes())
+            require(predrec['identity']==dict(**ident,adapter=weights[model+'/'+tag]['receipt']),'forward adapter')
+            raw=checked(p,predrec['sha256'])
+            records=unique(list(map(json.loads,raw.splitlines())))
+            population=ev if fold is None else {k:r for k,r in train.items() if k not in trained}
+            require(set(records)==set(population) and len(records)==predrec['count'],'forward population')
+            for k,r in records.items():
+                prediction(r['logits'],len(population[k]['options']))
+            for path in (p,p.with_suffix('.receipt.json')):
+                files[str(path.relative_to(run))]=file_hash(path)
+            if fold is not None:
+                chunks.append(raw)
+            proofs[model+'/'+tag]=dict(train=len(ids),forward=len(records),steps=receipt['steps'],reload_max_abs=0)
+        oof=run/'blind'/('oof_'+model+'.jsonl')
+        require(oof.read_bytes()==b''.join(chunks),'OOF merge')
+        files[str(oof.relative_to(run))]=file_hash(oof)
+    seal=dict(files=files,adapters=weights,heldout_gold_opened=False,dev_gold_opened=False,
+              evaluation_questions=9905,dev_interventions=2224,training_examples=len(train))
+    save_new(run/'blind/seal.json',seal)
+    return inp,train,ev,seal,proofs
+
+
+def score(run,report):
+    inp,train,ev,seal,proofs=audit(run)
+    save_new(report/'seal.json',seal)
+    labels=json.loads(checked(run/'labels_complete.json',seal['files']['labels_complete.json']))
+    require(set(labels)==set(train),'training label coverage')
+    dev={r['id']:r for r in inp.eval if (r['benchmark'],r['subset'])==('MirrorQA','dev')}
+    groups={k:r['source_group'] for k,r in dev.items()}
+    path=REPORT.parents[1]/'data/annotations/native_official_v3'
+    native=(path/'manifest.json')
+    gold={digest(('MirrorQA|dev|'+r['id']).encode()):ord(r['answer'])-65 for r in map(json.loads,
+          checked(path/'val_gold.jsonl',json.loads(native.read_bytes())['outputs']['val_gold.jsonl']).splitlines())}
+    require(set(gold)==set(dev) and len(gold)==556,'dev label identity')
+    def fraction(x):
+        return dict(correct=sum(x),n=len(x),accuracy=sum(x)/len(x))
+    out={}
+    oof={}
+    for model,seeds in MODELS.items():
+        cells=defaultdict(list)
+        for line in (run/'blind'/('oof_'+model+'.jsonl')).open():
+            rec=json.loads(line)
+            r=train[rec['id']]
+            hit=prediction(rec['logits'],len(r['options']))==labels[r['id']]
+            for cell in ('all','fold_'+str(r['fold']),r['frame'],r['kind'],
+                         r['frame']+'/'+('clean' if r['kind']=='clean' else 'fault')):
+                cells[cell].append(hit)
+        oof[model]={k:fraction(v) for k,v in cells.items()}
+        p=inp.read('blind/'+model+'.receipt.json')['path']
+        base={r['id']:{m:r[m]['prediction'] for m in METHODS} for r in map(json.loads,checked(S1/p,inp.seals[p]).splitlines()) if r['id'] in dev}
+        by_seed={}
+        for seed in seeds:
+            preds=defaultdict(dict)
+            for line in (run/'blind'/f'{model}_seed_{seed}.jsonl').open():
+                z=json.loads(line)
+                r=ev[z['id']]
+                if r['parent'] in dev:
+                    preds[r['kind']][r['parent']]=prediction(z['logits'],len(r['options']))
+            by_seed[seed]={}
+            for kind,pred in preds.items():
+                require(set(pred)==set(gold),'dev view coverage')
+                hits={k:int(v==gold[k]) for k,v in pred.items()}
+                ci={}
+                for m in METHODS:
+                    diff={k:x-int(base[k][m]==gold[k]) for k,x in hits.items()}
+                    ci[m]=paired_interval(diff,groups)
+                clean_delta={k:value-int(preds['clean'][k]==gold[k]) for k,value in hits.items()}
+                by_seed[seed][kind]=dict(paired_vs_own_clean=paired_interval(clean_delta,groups),**fraction(list(hits.values())),paired_vs_clean_S1=ci,
+                     applied=sum(ev[k+'-'+kind]['applicable'] for k in gold))
+        out[model]=by_seed
+    save_new(report/'training_audit.json',dict(adapters=proofs,oof=oof))
+    save_new(report/'dev_metrics.json',out)
+    save_new(report/'independent_recount.json',dict(source_groups=len({r['source_group'] for r in train.values()}),
+             train_pixels=2247,overlap=0,fold_crossings=0,adapters=len(proofs),oof_rows=len(train),
+             dev=556,seal_sha256=file_hash(run/'blind/seal.json'),outputs={k:file_hash(report/k) for k in
+             ('training_audit.json','dev_metrics.json')}))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('run',type=Path)
+    parser.add_argument('report',type=Path)
+    args=parser.parse_args()
+    score(args.run,args.report)

@@ -2,6 +2,12 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SymGuard S2 · 执行中
+
+主控 pengxingchen-91，共享 NAS 分支 research/symguard-v3-20261216，S1 交接 b4f7a2f7。S2 的[配置与运行入口](../reports/v3_s2_oof_dual_stream/README.md)使用 R0 来源组五折、S1 的公开观测、原生训练标签与全评测公开题。GPU 训练及验收状态须以本节后续交接与实际回执为准。
+
+运行目录为 `artifacts/runs/v3_s2_20261216T115733Z_pengxingchen-91`。早期目录 `artifacts/runs/v3_s2_20261216T115419Z_pengxingchen-91` 在合成题含 “front paw” 时因自然语言关系解析歧义退出，仅产生部分画布。正式派生题直接向同一渲染器传入结构化关系。初步检查 2,247 训练图像对 9,905 题所有公开输入帧精确像素交集为零。开发集与外部基准评分均待两基座盲封存。
+
 ## SymGuard S1 · 已封存
 
 主控 pengxingchen-91，共享 NAS 独立工作树 symguard-v3，分支 research/symguard-v3-20261216，S0 交接提交 504dddee。12,152 个公开 ID 在开封标签前冻结。9,731 个 S0 文件哈希、9,025 种解码 RGB，MirrorQA train 对所有入选评测图像的精确像素交集为 0。物理运行按文件哈希合并多题。深度别名已对照真实输出，其中 706 个可互换；每个输入的原始几何与题目词表均保留。
