@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 import re
 
+from mirrorframe.frame_geometry_v2 import IMAGE, parse_reference_frame
+
 
 @dataclass(frozen=True)
 class SpatialQuerySpec:
@@ -30,6 +32,8 @@ def parse_spatial_query(row):
     bench, sub = row['benchmark'].lower(), row['subset'].lower()
     viewer = re.search(r"(?:from (.+?)'s (?:perspective|viewpoint)|(?:standing|stand) at (.+?)'s position)", q)
     ref = noun(next(x for x in viewer.groups() if x)) if viewer else None
+    if ref in ('viewer','observer','photographer','image','screen','photo'):
+        ref = 'camera'
     if sub == 'multi-view_reasoning' or ('camera moving' in q and 'video' in q):
         return SpatialQuerySpec('F_XVIEW','REL_XVIEW',None,())
     if bench=='blink' and sub=='spatial_relation':
@@ -50,6 +54,8 @@ def parse_spatial_query(row):
                 return SpatialQuerySpec('F_CAM','REL_CLOSER',anchor,(obj,),pred,False)
             return SpatialQuerySpec('F_CAM',rel,anchor,(obj,),pred)
     part = re.search(r'\b('+PART+r')\b', q)
+    if sub=='screen' or (part and not viewer and sub!='body' and parse_reference_frame(q,list(opts))==IMAGE):
+        return SpatialQuerySpec('F_CAM','REL_LR','image centerline',(part[1],) if part else ())
     if (bench=='mirrorqa' or sub=='body' or (sub!='screen' and part and re.search(r'\bwhich\b',q)
             and not viewer and bench not in ('cv-bench','3dsrbench','blink'))):
         owner = re.search(r"(?:\bof (?:the )?([\w -]+?)(?: in the picture| in the image| is | has |'s)|\bthe ([\w -]+?)'s )",q)
@@ -69,8 +75,6 @@ def parse_spatial_query(row):
     frame = 'F_ALLO' if allo else 'F_CAM'
     last = q.split('. ')[-1]
     targets = ()
-    if sub=='screen':
-        return SpatialQuerySpec(frame,'REL_LR','image centerline',(part[1],) if part else ())
     if sub=='multi_object_facing' or re.search(r'which object is .+? facing (?:toward|towards)',q):
         m = re.search(r'is (.+?) facing',last)
         ref, targets = noun(m[1]) if m else ref, opts

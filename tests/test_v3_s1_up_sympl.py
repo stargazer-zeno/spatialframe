@@ -43,6 +43,9 @@ class PublicGrammarTests(unittest.TestCase):
         from mirrorframe.spatial_grammar_v3 import parse_spatial_query
         for bench,sub,q,frame in [
                 ('P5-312','screen','On which side is the hand?','F_CAM'),
+                ('public','','On which side of the image is the raised hand?','F_CAM'),
+                ('public','','Which hand of the man on the left side of the image holds the cup?','F_BODY'),
+                ('public','',"From the viewer's perspective, is the cup to the left of the plate?",'F_CAM'),
                 ('MirrorQA','dev','Which hand is raised?','F_BODY'),
                 ('BLINK','Multi-view_Reasoning','Is the camera moving left?','F_XVIEW'),
                 ('3DSRBench','orientation_on_the_left',"If I stand at the white dog's position facing where it is facing, is the cat on the left or right of me?",'F_ALLO')]:
