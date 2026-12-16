@@ -12,7 +12,7 @@
 | [标准化入口](../scripts/v3_s0_setup.py) | 现行。按基准读取发布数据及 R0，写 NAS 版本目录的图像、公开行及金标行。 |
 | [独立复算](../scripts/v3_s0_recount.py) | 现行。校验选项与字段，解码主图和附图，比对原始分母，生成 NAS 原图审计 original_3dsr_images.jsonl、训练重叠及整组排除 ID。 |
 | [深度估计](../src/mirrorframe/depth_3d_local.py) | 现行。供 S0 冒烟和后续工具调用，RGB 与 xyxy 像素框输入，输出公制深度、焦距、质心及三轴散布。 |
-| [朝向估计](../src/mirrorframe/orient_3d_local.py) | 现行。裁剪图输出 360 概率、角统计量及置信度。相机坐标关键点可融合躯干朝向。 |
+| [朝向估计](../src/mirrorframe/orient_3d_local.py) | 现行。裁剪图输出 360 概率、角统计量及置信度。S1 传入框深度 IQR，阻尼肩髋深度差，并利用解剖横向排序校正清晰主体的正背极性。 |
 | [冒烟脚本](../scripts/v3_s0_smoke.py) | 现行。读取冻结训练图及对应工具观察，运行两模型并写实测 JSON。 |
 | [S0 测试](../tests/test_v3_s0_readiness.py) | 现行。离线输入核验点投影、角跨零、姿态退化、像素编码和清单字段。 |
 | [S0 回执目录](../reports/v3_s0_readiness/README.md) | 生成及维护。包含协议、613 项单测日志、真实单卡冒烟、独立复算、九套来源的就绪回执及 seal.json；完整资产存储在协议所列 NAS。 |
@@ -1847,7 +1847,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/v3_s1_extract_and_baseline.py` freezes the public evaluation population and starts single-GPU extraction with a frozen report directory.
 - `scripts/v3_s1_perception.py` consumes the frozen public population, RGB and R2/R5 observations to write per-image metric depth, object uncertainty and keypoints under the NAS run.
 - `tests/test_v3_s1_up_sympl.py` exercises the S1 fusion and public geometry pipeline with offline fixtures.
-- `reports/v3_s1_up_sympl/` contains the generated evaluation protocol and its SHA-bound ID, angle and P5 alias manifest.
+- [S1 使用与评测说明](../reports/v3_s1_up_sympl/README.md) 记录语法、几何假设、盲评分母和运行命令。该报告目录按阶段归档生成的 SHA 绑定清单、复算、盲封存与样张。
 - `src/mirrorframe/up_sympl_layout.py` renders hard and uncertainty-aware PNG layouts, symbolic prompts and geometric margins from public metric/posture caches.
 - `scripts/v3_s1_baselines.py` consumes the ID and geometry manifests to generate layouts, sample plates and original/symbol-only cyclic VLM records for both frozen models.
 - `scripts/v3_s1_supplement.py` grounds compound BLINK entity phrases and printed A/B markers on the frozen depth cache and writes a digest-bound sparse observation overlay.

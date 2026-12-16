@@ -53,7 +53,7 @@ class PublicGrammarTests(unittest.TestCase):
 
 
 def observed(p, sigma=.1, angle=0., fused=0.):
-    return dict(p=p,sigma_p=[sigma]*3,oa=dict(azimuth_deg=angle),
+    return dict(p=p,sigma_p=[sigma]*3,oa=dict(azimuth_deg=angle,mu_oa=math.radians(angle),sigma_theta_oa=.15),
                 fusion=dict(mu_fuse=fused,sigma_theta=.15),box=[10,10,50,60],score=.95,landmarks=[])
 
 

@@ -36,19 +36,32 @@ def rgb(asset):
         return im.convert('RGB')
 
 
-def sheet(originals,det,up,row):
-    sheet = Image.new('RGB',(1200,470),'#F5F5F2')
+def sheet(originals,det,up,row,uncertainty):
+    panel,gap,pad = 512,18,24
+    width = 2*pad+3*panel+2*gap
+    sheet = Image.new('RGB',(width,670),'#F5F5F2')
     draw = ImageDraw.Draw(sheet)
-    bold = ImageFont.truetype('DejaVuSans-Bold.ttf',18)
-    small = ImageFont.truetype('DejaVuSans.ttf',15)
-    draw.text((12,13),row['benchmark']+'  /  '+row['subset'],font=bold,fill='#21252C')
+    bold = ImageFont.truetype('DejaVuSans-Bold.ttf',22)
+    small = ImageFont.truetype('DejaVuSans.ttf',17)
+    draw.text((pad,14),row['benchmark']+'  /  '+row['subset'],font=bold,fill='#21252C')
+    lines = ['']
+    for word in row['question'].split():
+        candidate = (lines[-1]+' '+word).strip()
+        if draw.textlength(candidate,font=small)>width-2*pad:
+            lines.append(word)
+        else:
+            lines[-1] = candidate
+    draw.multiline_text((pad,47),'\n'.join(lines),font=small,fill='#333C49',spacing=3)
     for col,(title,views) in enumerate([('Public observation',originals),('SymPL-Det',[det]),('UP-SymPL',[up])]):
-        x = col*400+10
+        x = pad+col*(panel+gap)
+        draw.rectangle((x,96,x+panel-1,96+panel-1),fill='#DFE1DF')
         for i,im in enumerate(views):
-            w = 380//len(views)
-            tile = ImageOps.contain(im,(w,365))
-            sheet.paste(tile,(x+i*w+(w-tile.width)//2,45+(365-tile.height)//2))
-        draw.text((x,428),title,font=small,fill='#263140')
+            w = panel//len(views)
+            tile = ImageOps.contain(im,(w,panel))
+            sheet.paste(tile,(x+i*w+(w-tile.width)//2,96+(panel-tile.height)//2))
+        draw.text((x,618),title,font=bold,fill='#263140')
+    draw.text((pad+2*(panel+gap)+126,623),
+              f"m = {uncertainty['m_proj']:.2f}   "+', '.join(uncertainty['flags']),font=small,fill='#4B5560')
     return sheet
 
 
@@ -201,8 +214,12 @@ def layouts(run,report):
                         centers.append(np.median(coords,axis=0))
                 if len(centers)<2 or np.linalg.norm(centers[0]-centers[1])<18:
                     continue
-            im = sheet([rgb(a) for a in [row,*row['extra_images']]],*images,row)
-            samples[slot] = dict(id=row['id'],sha256=save_image(sample_dir/(slot+'.png'),im))
+            assets = [row,*row['extra_images']]
+            im = sheet([rgb(a) for a in assets],*images,row,meta['UP-SymPL'])
+            spec = parse_spatial_query(row)
+            samples[slot] = dict(id=row['id'],frame=spec.frame,relation=spec.relation,
+                images=[a['image_sha256'] for a in assets],m_proj=meta['UP-SymPL']['m_proj'],
+                flags=meta['UP-SymPL']['flags'],sha256=save_image(sample_dir/(slot+'.png'),im))
             break
     save_new(run/'samples.json',samples)
     save_new(run/'layouts.json',manifest)

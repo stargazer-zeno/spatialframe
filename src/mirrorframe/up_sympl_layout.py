@@ -100,6 +100,9 @@ def body_layout(row,cache,up):
     scores = loc['scores']
     best = int(np.argmax(scores)) if scores else None
     cand = loc['candidates'][best] if best is not None else {}
+    if best is not None and any(other['owner_index']!=cand['owner_index'] and scores[best]-score<.25
+                                for other,score in zip(loc['candidates'],scores)):
+        flags.add('multi_instance_ambiguous')
     owner = loc['owners'][cand.get('owner_index',0)]
     if owner is None:
         return unavailable(row,up,flags)
@@ -126,7 +129,10 @@ def body_layout(row,cache,up):
     theta = obj['fusion']['sigma_theta']
     if theta is None:
         theta = math.pi
-    sigma_x = obj['sigma_p'][0]*cache['f_px']/max(.01,obj['p'][2])
+    px,py,z = obj['p']
+    jacobian = cache['f_px']/z*np.array([lateral[0],-lateral[1],
+                                        (-lateral[0]*px+lateral[1]*py)/z])
+    sigma_x = float(np.linalg.norm(jacobian*obj['sigma_p']))
     yy,xx = np.indices((SIZE,SIZE))
     coord = (xx-256)*lateral[0]+(yy-256)*lateral[1]
     if screen:
@@ -205,13 +211,15 @@ def xview_layout(row,frames,up):
             u,v = a['objects'][aa[0]],b['objects'][bb[0]]
             pairs.append((min(u['score'],v['score']),name,u,v))
     if not pairs:
+        if any(a['detections'][n] and b['detections'][n] for n in a['detections'].keys() & b['detections'].keys()):
+            flags.add('multi_instance_ambiguous')
         return unavailable(row,up,flags)
     _,_,u,v = max(pairs,key=lambda pair:pair[:2])
-    angles = [o['fusion']['mu_fuse'] if up else math.radians(o['oa']['azimuth_deg']) for o in (u,v)]
+    angles = [o['oa']['mu_oa'] if up else math.radians(o['oa']['azimuth_deg']) for o in (u,v)]
     if None in angles:
         return unavailable(row,up,flags)
     delta = math.remainder(angles[1]-angles[0],2*math.pi)
-    sig = (math.sqrt(sum((o['fusion']['sigma_theta'] if o['fusion']['sigma_theta'] is not None else math.pi)**2+
+    sig = (math.sqrt(sum((o['oa']['sigma_theta_oa'] if o['oa']['sigma_theta_oa'] is not None else math.pi)**2+
                   (math.hypot(o['sigma_p'][0],o['sigma_p'][2])/max(.001,o['p'][2]))**2 for o in (u,v))) if up else 0.)
     yy,xx = np.indices((SIZE,SIZE))
     field = xx-256
