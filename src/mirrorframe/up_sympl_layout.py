@@ -62,11 +62,14 @@ def canvas(field,buffer,up):
         mask = abs(field)<=1.28*buffer
         rgb[mask] = (97,91,63)
         rgb[mask & (((xx+yy) % 9)<2)] = (224,210,155)
-    return Image.fromarray(rgb).resize((SIZE*SCALE,)*2,Image.Resampling.NEAREST)
+    im = Image.fromarray(rgb).resize((SIZE*SCALE,)*2,Image.Resampling.NEAREST)
+    im.info['uncertainty_canvas'] = up
+    return im
 
 
 def finish(im,prompt,options,m,flags,index=None):
-    return Layout(im.resize((SIZE,SIZE),Image.Resampling.LANCZOS),prompt,tuple(options),
+    resample = Image.Resampling.LANCZOS if im.info.get('uncertainty_canvas') else Image.Resampling.NEAREST
+    return Layout(im.resize((SIZE,SIZE),resample),prompt,tuple(options),
                   float(m) if not flags.intersection({'missing_entity','multi_instance_ambiguous'}) else 0.,
                   tuple(sorted(flags)) or ('clean',),index)
 
@@ -208,8 +211,8 @@ def xview_layout(row,frames,up):
     if None in angles:
         return unavailable(row,up,flags)
     delta = math.remainder(angles[1]-angles[0],2*math.pi)
-    sig = math.sqrt(sum((o['fusion']['sigma_theta'] if o['fusion']['sigma_theta'] is not None else math.pi)**2+
-                  (math.hypot(o['sigma_p'][0],o['sigma_p'][2])/max(.001,o['p'][2]))**2 for o in (u,v)))
+    sig = (math.sqrt(sum((o['fusion']['sigma_theta'] if o['fusion']['sigma_theta'] is not None else math.pi)**2+
+                  (math.hypot(o['sigma_p'][0],o['sigma_p'][2])/max(.001,o['p'][2]))**2 for o in (u,v))) if up else 0.)
     yy,xx = np.indices((SIZE,SIZE))
     field = xx-256
     im = canvas(field,abs(yy-256)*sig,up)
@@ -241,7 +244,7 @@ def orientation_control(row, viewer, targets, up, flags):
     angle = orientation(viewer)
     if angle is None:
         return unavailable(row,up,flags)
-    noise = viewer['fusion']['sigma_theta']
+    noise = viewer['fusion']['sigma_theta'] if up else 0.
     noise = math.pi if noise is None else noise
     mutual = 'parallel' in sub or 'same_direction' in sub or any(
         w in row['question'].lower() for w in ('parallel','perpendicular','opposite to'))
@@ -249,7 +252,7 @@ def orientation_control(row, viewer, targets, up, flags):
         other = orientation(target)
         if other is None:
             return unavailable(row,up,flags)
-        target_sigma = target['fusion']['sigma_theta']
+        target_sigma = target['fusion']['sigma_theta'] if up else 0.
         noise = math.hypot(noise,math.pi if target_sigma is None else target_sigma)
         delta = math.remainder(other-angle,2*math.pi)
     else:
@@ -333,6 +336,7 @@ def render_layout(row,frames,mode='UP-SymPL'):
     if viewer and spec.relation=='REL_FACING' and len(targets)==1:
         return orientation_control(row,viewer,targets,up,flags)
     orig = np.array(viewer['p'] if viewer else [0,0,0])
+    observer_origin = orig.copy() if spec.frame=='F_ALLO' else np.zeros(3)
     sd = np.array(viewer['sigma_p'] if viewer else [0,0,0])
     theta,noise = math.pi,0.
     if viewer and (spec.frame=='F_ALLO' or spec.relation=='REL_FACING'):
@@ -357,10 +361,11 @@ def render_layout(row,frames,mode='UP-SymPL'):
     points = np.array([plane@(np.array(t['p'])-orig) for t in targets])
     cov = [plane @ np.diag(np.square(t['sigma_p'])+sd**2) @ plane.T for t in targets]
     # For a comparison the separating radius or height lies halfway between candidates.
-    extent = max(.1,float(np.max(abs(points))))
+    offset = plane@(orig-observer_origin)
+    extent = max(.1,float(np.max(abs(points+offset))),float(np.max(abs(offset))))
     scale = 180/extent
     yy,xx = np.indices((SIZE,SIZE))
-    x,y = (xx-256)/scale,(256-yy)/scale
+    x,y = (xx-256)/scale-offset[0],(256-yy)/scale-offset[1]
     relation = spec.relation
     if relation in ('REL_CLOSER','REL_FACING'):
         center = np.array([0.,extent if relation=='REL_FACING' else 0.])
@@ -381,8 +386,13 @@ def render_layout(row,frames,mode='UP-SymPL'):
         field = sign*((x if axis==0 else y)-mid)
         angular = 0 if vertical else points[:,1-axis]*noise
         errors = np.sqrt([v[axis,axis] for v in cov]+np.square(angular))
-        band = np.hypot(max(math.sqrt(v[axis,axis]) for v in cov),
-                        0 if vertical else (y if axis==0 else x)*noise)
+        position_sd = max(math.sqrt(v[axis,axis]) for v in cov)
+        if vertical or noise==0:
+            band = position_sd
+        elif 1.28*noise>=math.pi/2:
+            band = np.inf
+        else:
+            band = np.hypot(position_sd,(y if axis==0 else x)*math.tan(1.28*noise)/1.28)
     q = row['question'].lower()
     invert = (choose and any(w in q for w in ('further','farther','lower location'))) or (
               'yes' in opts and re.search(r'\b(right (?:side )?of|behind|at the back of|below|beneath|underneath|under)\b',q))
@@ -412,7 +422,9 @@ def render_layout(row,frames,mode='UP-SymPL'):
         ellipse(draw,256,256,6,'#E7EBF0','#3C5166')
     # Keep the color-to-object assignment independent of the provided answer order.
     colors = {i:j for j,i in enumerate(sorted(range(len(points)),key=lambda k:spec.target_entities[k]))}
-    for i,(px,py) in enumerate(points):
+    if not choose and np.any(offset):
+        ellipse(draw,256+scale*offset[0],256-scale*offset[1],8,COLORS[1] if up else 'blue','white' if up else None)
+    for i,(px,py) in enumerate(points+offset):
         col = colors[i]
         ellipse(draw,256+px*scale,256-py*scale,10,COLORS[col] if up else DOTS[col],'white' if up else None)
     if up:

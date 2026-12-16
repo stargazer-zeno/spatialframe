@@ -165,3 +165,21 @@ class ProtocolTests(unittest.TestCase):
         result = render_layout(row,[cache])
         self.assertIn('multi_instance_ambiguous',result.flags)
         self.assertEqual(result.m_proj,0)
+
+
+class RecountTests(unittest.TestCase):
+    def test_aligned_rotations(self):
+        from v3_s1_recount import audit_output
+        r = dict(probabilities=[[.75,.25],[.45,.55]],rotations=[0,1],prediction=0)
+        audit_output(r,2)
+        with self.assertRaises(ValueError):
+            audit_output(dict(r,prediction=1),2)
+        with self.assertRaises(ValueError):
+            audit_output(dict(r,rotations=[0,0]),2)
+
+    def test_box_derived_reference(self):
+        from v3_s1_recount import derived_answer
+        b = dict(size=[100,100],owner=[45,70,55,80],target=[70,45,80,55])
+        self.assertEqual(derived_answer(b,'Dev-Screen'),1)
+        self.assertEqual(derived_answer(b,'Dev-Allo'),0)
+        self.assertIsNone(derived_answer(dict(b,target=[45,45,55,55]),'Dev-Screen'))

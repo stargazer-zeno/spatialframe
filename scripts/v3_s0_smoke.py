@@ -53,7 +53,7 @@ def main():
     out = dict(id=row['id'],image_sha256=row['image_sha256'],tool_record_sha256=row['tool_record_sha256'],
                box=box,f_px=depth['f_px'],objects=depth['objects'],oa=oa,keypoints=joints,
                entropy_nats=float(-np.dot(prob[prob>0],np.log(prob[prob>0]))),
-               fusion=fuse_pose_orientation(oa,joints,'human'),size=im.size,device=args.device,
+               fusion=fuse_pose_orientation(oa,joints,'human',depth['objects'][0]['sigma_p'][2]),size=im.size,device=args.device,
                host=socket.gethostname(),utc=datetime.now(timezone.utc).isoformat(),
                run_id=os.environ.get('GPUQ_JOB_ID') or datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-')+socket.gethostname(),
                evidence_verified=False)

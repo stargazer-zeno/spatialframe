@@ -11,7 +11,7 @@ import json
 import math
 from pathlib import Path
 
-from v3_s1_extract_and_baseline import checked,digest,inputs,save_new
+from v3_s1_extract_and_baseline import ASSETS,checked,digest,inputs,save_new
 
 METHODS = ('Direct-Cyclic','SymPL-Det','UP-SymPL-Geo')
 
@@ -52,8 +52,10 @@ def blind_records(run,report):
     population = [r for r in rows if (r['benchmark'],r['subset'])!=('MirrorQA','train')]
     receipts = {}
     for model in proto['models']:
-        name = 'blind/'+model+'.jsonl'
-        receipt = json.loads((run/'blind'/(model+'.receipt.json')).read_bytes())
+        receipt_file = 'blind/'+model+'.receipt.json'
+        receipt = json.loads((run/receipt_file).read_bytes())
+        receipts[receipt_file] = file_hash(run/receipt_file)
+        name = receipt['path']
         lines = checked(run/name,receipt['sha256']).splitlines()
         require(len(lines)==len(population),model+' evaluation denominator')
         counts = Counter()
@@ -82,11 +84,12 @@ def seal(run,report):
     save_new(run/'blind/seal.json',dict(files=files,protocol=file_hash(report/'protocol.json'),
         population=file_hash(report/'protocol_eval_v3.json'),dev_gold_opened=False,
         heldout_gold_opened=False,fit_parameters=0))
+    save_new(report/'blind_seal.json',json.loads((run/'blind/seal.json').read_bytes()))
 
 
 def dev_gold(run,report,ids):
-    receipt = json.loads((run/'blind/seal.json').read_bytes())
-    require(receipt['files']=={**receipt['files'],**blind_records(run,report)},'blind manifest mismatch')
+    receipt = json.loads(checked(run/'blind/seal.json',file_hash(report/'blind_seal.json')))
+    require(all(receipt['files'].get(k)==v for k,v in blind_records(run,report).items()),'blind manifest mismatch')
     for name,sha in receipt['files'].items():
         require(file_hash(run/name)==sha,name)
     require(file_hash(report/'protocol_eval_v3.json')==receipt['population'] and
@@ -119,17 +122,34 @@ def stats(values):
     return dict(correct=sum(values),total=len(values),accuracy=sum(values)/len(values) if values else None)
 
 
+def paired_interval(changes,groups):
+    """Resample source groups with all their dev questions as units."""
+    import numpy as np
+    grouped = defaultdict(list)
+    for uid,difference in changes.items():
+        grouped[groups[uid]].append(difference)
+    both = np.array([(sum(grouped[g]),len(grouped[g])) for g in sorted(grouped)])
+    indices = np.random.default_rng(20260920).integers(len(both),size=(2000,len(both)))
+    draws = both[indices].sum(axis=1)
+    low,high = np.percentile(draws[:,0]/draws[:,1],[2.5,97.5])
+    return dict(delta=sum(changes.values())/len(changes),lower=float(low),upper=float(high),
+                draws=2000,groups=len(both),seed=20260920)
+
+
 def diagnose(run,report):
     proto,_,rows = registered(report)
     dev = {r['id'] for r in rows if (r['benchmark'],r['subset'])==('MirrorQA','dev')}
     answers = dev_gold(run,report,dev)
+    groups = {r['id']:r['source_group'] for r in rows if r['id'] in dev}
     layouts = json.loads((run/'layouts.json').read_bytes())
     metrics = {}
     for model in proto['models']:
         agg = defaultdict(list)
         strict = defaultdict(list)
         derived = defaultdict(list)
-        for line in (run/'blind'/(model+'.jsonl')).open():
+        gains = {}
+        prediction_path = json.loads((run/'blind'/(model+'.receipt.json')).read_bytes())['path']
+        for line in (run/prediction_path).open():
             r = json.loads(line)
             uid = r['id']
             if uid not in dev:
@@ -137,23 +157,26 @@ def diagnose(run,report):
             for mode in METHODS:
                 agg[mode].append(r[mode]['prediction']==answers[uid])
                 strict[mode].append(all(i==answers[uid] for i in r[mode]['rotations']))
+            gains[uid] = int(r[METHODS[2]]['prediction']==answers[uid])-int(r[METHODS[1]]['prediction']==answers[uid])
             for view,record in r['derived'].items():
                 label = derived_answer(layouts[uid]['dev']['public_boxes'],view)
                 if label is not None:
                     derived[view].append(record['prediction']==label)
         metrics[model] = dict(symbolic_and_direct={k:stats(v) for k,v in agg.items()},
                               all_rotations_correct={k:stats(v) for k,v in strict.items()},
-                              box_derived={k:stats(v) for k,v in derived.items()})
+                              box_derived={k:stats(v) for k,v in derived.items()},up_minus_det=paired_interval(gains,groups))
     geometry = defaultdict(list)
     bins = defaultdict(list)
     available = Counter()
     paired = Counter()
+    fusion_delta = {}
     for uid,label in answers.items():
         meta = layouts[uid]
         raw,fused = meta['dev']['raw_index'],meta['UP-SymPL']['geometric_index']
         for name,pred in [('raw',raw),('fused',fused)]:
             geometry[name].append(pred==label)
             available[name] += pred is not None
+        fusion_delta[uid] = int(fused==label)-int(raw==label)
         paired['raw_only'] += raw==label and fused!=label
         paired['fused_only'] += fused==label and raw!=label
         if fused is not None:
@@ -166,12 +189,50 @@ def diagnose(run,report):
     calibration = [dict(lower=k/10,upper=(k+1)/10,n=len(v),mean_margin=sum(m for m,_ in v)/len(v),
                         accuracy=sum(a for _,a in v)/len(v)) for k,v in sorted(bins.items())]
     result = dict(models=metrics,geometry={k:stats(v) for k,v in geometry.items()},available=available,
-                  fusion_changes=paired,margin_bins=calibration,dev=556,
+                  fusion_changes=paired,fused_minus_raw=paired_interval(fusion_delta,groups),margin_bins=calibration,dev=556,
                   blind_seal=file_hash(run/'blind/seal.json'),heldout_gold_opened=False,
                   derived_labels='Deterministic functions of detector boxes, not human evidence.',
                   geo_endpoint='geometric_index; model tables report cyclic VLM readout of the same canvas')
     save_new(report/'dev_diagnostics.json',result)
     return result
+
+
+def audit_design(report):
+    """Resolve only public Parquet key/category columns to audit FlipEval membership."""
+    import pyarrow.parquet as pq
+    _,manifest,rows = registered(report)
+    selected = {r['id'] for r in rows}
+    public = inputs(report.parent/'v3_s0_readiness')
+    by_id = {r['id']:r for r in public}
+    flip = Counter()
+    reached = set()
+    for release,key in (('3DSRBench','index'),('HSSD','qid')):
+        path = next((ASSETS/'raw'/release).rglob('*.parquet'))
+        groups = defaultdict(set)
+        for r in pq.read_table(path,columns=[key,'category']).to_pylist():
+            native = r[key]
+            uid = digest(f"3DSRBench|{r['category']}|{release}/{native}".encode())
+            if uid in by_id:
+                reached.add(uid)
+                groups[native.removesuffix('-flip')].add(uid)
+        for ids in groups.values():
+            require(not ids.intersection(selected) or ids<=selected,'incomplete FlipEval pair')
+            if ids<=selected:
+                flip[len(ids)]+=1
+    require(reached=={r['id'] for r in public if r['benchmark']=='3DSRBench'},'FlipEval source inventory')
+    angles = defaultdict(set)
+    for r in rows:
+        if r['benchmark']=='COMFORT':
+            angles[r['source_group'],r['subset']].add(manifest['comfort_angles'][r['id']])
+    require(len(angles)==260 and all(v==set(range(0,360,30)) for v in angles.values()),'COMFORT coverage')
+    p5 = [r for r in public if r['benchmark'].startswith('P5')]
+    for r in p5:
+        canonical = manifest['p5_aliases'].get(r['id'],r['id'])
+        require(canonical in selected and all(r[k]==by_id[canonical][k] for k in
+            ('subset','question','options','image_sha256')),'P5 identity')
+    return dict(complete_flip_pairs=flip[2],official_unpaired_entries=flip[1],comfort_frame_trajectories=len(angles),
+                p5_memberships=dict(Counter(r['benchmark'] for r in p5)),
+                train_pixel_exclusions='S0 source-group-expanded exclusions applied before selection')
 
 
 def recount(run,report):
@@ -193,15 +254,23 @@ def recount(run,report):
             require(file_hash(run/item['path'])==item['sha256'],'layout checksum')
     samples = json.loads((run/'samples.json').read_bytes())
     require(len(samples)==12,'sample strata')
+    (report/'samples').mkdir(exist_ok=True)
     for slot,sample in samples.items():
-        require(file_hash(report/'samples'/(slot+'.png'))==sample['sha256'],'sample mismatch')
+        name = slot+'.png'
+        dest = report/'samples'/name
+        data = checked(run/'samples'/name,sample['sha256'])
+        if not dest.exists():
+            with dest.open('xb') as stream:
+                stream.write(data)
+        require(file_hash(dest)==sample['sha256'],'sample mismatch')
     dev = {r['id'] for r in rows if (r['benchmark'],r['subset'])==('MirrorQA','dev')}
     y = dev_gold(run,report,dev)
     reported = json.loads((report/'dev_diagnostics.json').read_bytes())
     scores = {}
     for model in proto['models']:
         axis = {}
-        for r in map(json.loads,(run/'blind'/(model+'.jsonl')).open()):
+        prediction_path = json.loads((run/'blind'/(model+'.receipt.json')).read_bytes())['path']
+        for r in map(json.loads,(run/prediction_path).open()):
             if r['id'] in y:
                 axis[r['id']] = r
         for method in METHODS:
@@ -216,11 +285,20 @@ def recount(run,report):
             require((wins,circular)==(summary['symbolic_and_direct'][method]['correct'],
                     summary['all_rotations_correct'][method]['correct']),'dev independent score')
             scores[model+'/'+method] = dict(correct=wins,all_rotations=circular,total=len(y))
+    geo = {'raw':0,'fused':0}
+    for uid,answer in y.items():
+        geo['raw'] += layouts[uid]['dev']['raw_index']==answer
+        geo['fused'] += layouts[uid]['UP-SymPL']['geometric_index']==answer
+    for k,n in geo.items():
+        require(reported['geometry'][k]['correct']==n and reported['geometry'][k]['total']==len(y),k+' geometry')
     bins = Counter((r['benchmark'],r['subset']) for r in rows)
     require(sum(bins.values())==12152,'evaluation population')
-    result = dict(ids=len(rows),images=len(images),layouts=2*len(rows),p5_aliases=len(manifest['p5_aliases']),
-                  public_counts={'/'.join(k):v for k,v in sorted(bins.items())},model_scores=scores,
-                  sample_plates=len(samples),overlay_images=len(extra),gold_partition='MirrorQA/dev only')
+    quality = defaultdict(Counter)
+    for r in rows:
+        quality[r['benchmark']].update(layouts[r['id']]['UP-SymPL']['flags'])
+    result = dict(quality_flags_by_benchmark=quality,ids=len(rows),images=len(images),layouts=2*len(rows),p5_aliases=len(manifest['p5_aliases']),
+                  design=audit_design(report),public_counts={'/'.join(k):v for k,v in sorted(bins.items())},model_scores=scores,
+                  geometric_correct=geo,sample_plates=len(samples),overlay_images=len(extra),gold_partition='MirrorQA/dev only')
     save_new(report/'independent_recount.json',result)
 
 

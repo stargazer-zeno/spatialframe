@@ -3,6 +3,7 @@
 The S1 CLI calls layouts(run, report) on CPU and forward(run, report, model)
 on one assigned GPU. Writes per-question canvases, prompts and aligned probabilities.
 """
+from concurrent.futures import ThreadPoolExecutor
 from collections import Counter
 import copy
 import math
@@ -11,6 +12,9 @@ import io
 import json
 from pathlib import Path
 import re
+import os
+import socket
+from datetime import datetime, timezone
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -38,7 +42,7 @@ def sheet(originals,det,up,row):
     bold = ImageFont.truetype('DejaVuSans-Bold.ttf',18)
     small = ImageFont.truetype('DejaVuSans.ttf',15)
     draw.text((12,13),row['benchmark']+'  /  '+row['subset'],font=bold,fill='#21252C')
-    for col,(title,views) in enumerate([('Public observation',originals),('SymPL-Det',[det.image]),('UP-SymPL',[up.image])]):
+    for col,(title,views) in enumerate([('Public observation',originals),('SymPL-Det',[det]),('UP-SymPL',[up])]):
         x = col*400+10
         for i,im in enumerate(views):
             w = 380//len(views)
@@ -69,9 +73,13 @@ def save_image(path,image):
     stream = io.BytesIO()
     image.save(stream,format='PNG')
     data = stream.getvalue()
-    with path.open('xb') as fh:
-        fh.write(data)
-    return digest(data)
+    sha = digest(data)
+    if path.exists():
+        checked(path,sha)
+    else:
+        with path.open('xb') as fh:
+            fh.write(data)
+    return sha
 
 
 def dev_views(row, cache, folder, run):
@@ -129,12 +137,11 @@ def layouts(run,report):
     seals = json.loads((run/'geometry_seal.json').read_bytes())
     extra = json.loads((run/'supplement_seal.json').read_bytes()) if (run/'supplement_seal.json').exists() else {}
     folder = run/'layouts'
-    folder.mkdir()
+    folder.mkdir(exist_ok=True)
     sample_dir = run/'samples'
-    sample_dir.mkdir()
+    sample_dir.mkdir(exist_ok=True)
     manifest = {}
-    samples = {}
-    for row in rows:
+    def render_one(row):
         frames = []
         for asset in [row,*row['extra_images']]:
             key = asset['image_sha256']
@@ -147,22 +154,56 @@ def layouts(run,report):
         uid = row['id']
         folder2 = folder/uid[:2]
         folder2.mkdir(exist_ok=True)
-        rendered = {}
         meta = {}
         for mode in ('SymPL-Det','UP-SymPL'):
             view = render_layout(row,frames,mode)
-            rendered[mode] = view
             name = uid+'_'+mode+'.png'
             meta[mode] = dict(path=str((folder2/name).relative_to(run)), sha256=save_image(folder2/name,view.image),
                               question=view.question, options=view.options, m_proj=view.m_proj,
                               flags=view.flags, geometric_index=view.geometric_index)
         if row['benchmark']=='MirrorQA' and row['subset']=='dev':
             meta['dev'] = dev_views(row,frames[0],folder2,run)
-        manifest[uid] = meta
+        return uid,meta
+
+    # Disjoint destination paths per ID; chunking bounds memory and keeps the
+    # manifest in its frozen order irrespective of worker completion order.
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for start in range(0,len(rows),64):
+            manifest.update(pool.map(render_one,rows[start:start+64]))
+            if start%640==0:
+                print('layouts',start,'/',len(rows),flush=True)
+    slots = {}
+    for row in rows:
         slot = sample_slot(row)
-        if slot and slot not in samples and not {'missing_entity','unsupported_predicate'}.intersection(rendered['UP-SymPL'].flags):
-            im = sheet([rgb(a) for a in [row,*row['extra_images']]],rendered['SymPL-Det'],rendered['UP-SymPL'],row)
-            samples[slot] = dict(id=uid,sha256=save_image(sample_dir/(slot+'.png'),im))
+        if slot:
+            view = manifest[row['id']]['UP-SymPL']
+            if 'missing_entity' not in view['flags']:
+                slots.setdefault(slot,[]).append(row)
+    samples = {}
+    for slot,items in sorted(slots.items()):
+        def rank(row):
+            meta = manifest[row['id']]['UP-SymPL']
+            return ('multi_instance_ambiguous' in meta['flags'],meta['m_proj']<.15,row['id'])
+        candidates = sorted(items,key=rank)
+        for i,row in enumerate(candidates):
+            meta = manifest[row['id']]
+            images = []
+            for mode in ('SymPL-Det','UP-SymPL'):
+                item = meta[mode]
+                with Image.open(io.BytesIO(checked(run/item['path'],item['sha256']))) as im:
+                    images.append(im.convert('RGB'))
+            if slot in ('multi_object_facing','blink_Multi-view_Reasoning') and i<len(candidates)-1:
+                colors = np.asarray(images[1])
+                centers = []
+                for color in ((229,47,56),(39,116,239)):
+                    coords = np.argwhere(np.all(colors==color,axis=2))
+                    if len(coords):
+                        centers.append(np.median(coords,axis=0))
+                if len(centers)<2 or np.linalg.norm(centers[0]-centers[1])<18:
+                    continue
+            im = sheet([rgb(a) for a in [row,*row['extra_images']]],*images,row)
+            samples[slot] = dict(id=row['id'],sha256=save_image(sample_dir/(slot+'.png'),im))
+            break
     save_new(run/'samples.json',samples)
     save_new(run/'layouts.json',manifest)
     return samples
@@ -183,11 +224,22 @@ def score_rotations(model,processor,images,question,options):
     token_ids = [processor.tokenizer.encode(c,add_special_tokens=False) for c in alphabet]
     if any(len(t)!=1 for t in token_ids) or len(set(t[0] for t in token_ids))!=n:
         raise ValueError('option tokens')
-    with torch.inference_mode():
-        batch = processor.apply_chat_template(chats,tokenize=True,enable_thinking=False,add_generation_prompt=True,
-                                              return_dict=True,return_tensors='pt',padding=True).to(model.device)
-        z = model(**batch,use_cache=False,logits_to_keep=1).logits[:,-1,[t[0] for t in token_ids]].float()
-        p = z.softmax(-1).cpu().numpy()
+    @torch.inference_mode()
+    def measure(messages):
+        try:
+            batch = processor.apply_chat_template(messages,tokenize=True,enable_thinking=False,
+                    add_generation_prompt=True,return_dict=True,return_tensors='pt',padding=True).to(model.device)
+            z = model(**batch,use_cache=False,logits_to_keep=1).logits[:,-1,[t[0] for t in token_ids]].float()
+            return z.softmax(-1).cpu().numpy()
+        except torch.cuda.OutOfMemoryError:
+            if len(messages)==1:
+                raise
+        # Release the failed batch and its exception traceback before retrying.
+        batch = None
+        torch.cuda.empty_cache()
+        mid = len(messages)//2
+        return np.concatenate((measure(messages[:mid]),measure(messages[mid:])))
+    p = measure(chats)
     if not np.isfinite(p).all():
         raise ValueError('nonfinite probabilities')
     aligned = np.take_along_axis(p,np.argsort(orders,axis=1),axis=1)
@@ -205,14 +257,38 @@ def forward(run,report,model_name):
     rows = population(report)
     folder = run/'blind'
     folder.mkdir(exist_ok=True)
+    receipt_path = folder/(model_name+'.receipt.json')
+    if receipt_path.exists():
+        receipt = json.loads(receipt_path.read_bytes())
+        checked(run/receipt['path'],receipt['sha256'])
+        return
+    if torch.cuda.mem_get_info()[0] < 18*2**30:
+        raise RuntimeError('assigned GPU has less than 18 GiB available')
     path = Path('/root/nas/model')/model_name
+    if model_name.startswith('Qwen2.5'):
+        s0 = report.parent/'v3_s0_readiness'
+        attestation = json.loads(checked(s0/'seal.json','f3523f79fe9923fa4a4eb22bb77c32d0397fab2ec0dbd0341e775a133ef33435'))
+        readiness = json.loads(checked(s0/'readiness.json',attestation['reports']['readiness.json']))
+        snapshot = readiness['snapshots']['Qwen/'+model_name]
+        checked(path/'symguard_snapshot.json',snapshot['sha256'])
+        model_identity = dict(revision=snapshot['revision'],manifest=snapshot['sha256'])
+    else:
+        r0 = report.parent/'v2_r0_readiness'
+        attestation = json.loads(checked(r0/'seal.json','65d88345b502ed724d2774f4d80fc1efb71cdc0c313a5bb3b773ba59c17c188a'))
+        readiness = json.loads(checked(r0/'R0_readiness.json',attestation['R0_readiness.json']))
+        shards = {k:v for k,v in readiness['assets']['qwen_shards_by_manifest_and_size'].items() if Path(k).parent==path}
+        if not shards or any(Path(k).stat().st_size!=v['bytes'] for k,v in shards.items()):
+            raise ValueError('unexpected Qwen3.5 weight inventory')
+        model_identity = dict(shards=shards,source=attestation['R0_readiness.json'])
     processor = AutoProcessor.from_pretrained(path,local_files_only=True)
     processor.tokenizer.padding_side = 'left'
     processor.image_processor.max_pixels = 262144
     processor.image_processor.size['longest_edge'] = 262144
     model = AutoModelForImageTextToText.from_pretrained(path,local_files_only=True,dtype=torch.bfloat16,
                 device_map={'':0},attn_implementation='sdpa').eval()
-    dest = folder/(model_name+'.jsonl')
+    attempt = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ_')+socket.gethostname()
+    dest = folder/'attempts'/(model_name+'_'+attempt+'.jsonl')
+    dest.parent.mkdir(exist_ok=True)
     h = hashlib.sha256()
     count = Counter()
     with dest.open('xb') as out:
@@ -244,4 +320,7 @@ def forward(run,report,model_name):
             if count['Direct-Cyclic']%100==0:
                 out.flush()
                 print(model_name,count,flush=True)
-    save_new(folder/(model_name+'.receipt.json'),dict(sha256=h.hexdigest(),counts=count))
+    save_new(receipt_path,dict(path=str(dest.relative_to(run)),sha256=h.hexdigest(),counts=count,
+             host=socket.gethostname(),pid=os.getpid(),gpu=torch.cuda.get_device_name(),job=os.environ.get('GPUQ_JOB_ID'),
+             model=model_identity,attempt=attempt,protocol=proto['ordered_manifest_sha256'],max_pixels=262144,
+             dtype='bfloat16',attention='sdpa',cyclic_pool='mean aligned probabilities'))
