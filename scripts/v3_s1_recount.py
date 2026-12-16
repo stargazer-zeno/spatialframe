@@ -394,6 +394,12 @@ def recount(run,report):
 def release(run,report):
     """Bind independently verified scores, full test log and physical jobs to the report."""
     import re
+    if (report/'seal.json').exists():
+        prior = json.loads((report/'seal.json').read_bytes())
+        require(prior['run']==str(run),'different release run')
+        for name,sha in prior['files'].items():
+            require(file_hash(report/name)==sha,'published file changed: '+name)
+        return
     checks = json.loads((report/'independent_recount.json').read_bytes())
     dev = json.loads((report/'dev_diagnostics.json').read_bytes())
     blind = json.loads(checked(run/'blind/seal.json',file_hash(report/'blind_seal.json')))
