@@ -40,7 +40,7 @@ def unique(rows):
 
 def preflight(run):
     inp=Inputs()
-    train=unique(json.loads((run/'train_complete.json').read_bytes()))
+    train=unique(json.loads((run/'train_release.json').read_bytes()))
     ev=unique(json.loads((run/'eval.json').read_bytes()))
     frozen=json.loads(checked(R0/'train_5fold.json','afdf0fbcf2550377bc2dea7593c2ec93a3fef4d4dc050e1cdde0a4ef3169a00e'))
     native=unique(frozen)
@@ -83,7 +83,7 @@ def preflight(run):
                  frames=dict(Counter(r['frame'] for r in train.values())),
                  folds=dict(Counter(r['fold'] for r in train.values())),
                  kinds=dict(Counter(r['kind'] for r in train.values())),
-                 files={k:file_hash(run/k) for k in ('train_complete.json','labels_complete.json','corpus_complete.json','eval.json')})
+                 files={k:file_hash(run/k) for k in ('train_release.json','labels_release.json','corpus_release.json','eval.json')})
     save_new(run/'preflight.json',receipt)
     return inp,train,ev
 
@@ -92,7 +92,7 @@ def audit(run):
     inp,train,ev=preflight(run)
     weights={}
     proofs={}
-    files={k:file_hash(run/k) for k in ('train_complete.json','labels_complete.json','eval.json','corpus_complete.json')}
+    files={k:file_hash(run/k) for k in ('train_release.json','labels_release.json','eval.json','corpus_release.json')}
     for model,seeds in MODELS.items():
         chunks=[]
         for fold,seed in [*((f,20261125) for f in range(5)),*((None,s) for s in seeds)]:
@@ -113,7 +113,7 @@ def audit(run):
                 require(file_hash(root/name)==sha,'weights changed')
             weights[model+'/'+tag]=dict(receipt=file_hash(root/'receipt.json'),weights=receipt['files']['adapter_model.safetensors'])
             ident=receipt['identity']
-            require(ident['inputs']=={k:files[k] for k in ('train_complete.json','labels_complete.json','eval.json','corpus_complete.json')} and ident['model']==model and ident['tag']==tag and ident['seed']==seed,'adapter input identity')
+            require(ident['inputs']=={k:files[k] for k in ('train_release.json','labels_release.json','eval.json','corpus_release.json')} and ident['model']==model and ident['tag']==tag and ident['seed']==seed,'adapter input identity')
             p=run/'blind'/(model+'_'+tag+'.jsonl')
             predrec=json.loads(p.with_suffix('.receipt.json').read_bytes())
             require(predrec['identity']==dict(**ident,adapter=weights[model+'/'+tag]['receipt']),'forward adapter')
@@ -140,7 +140,7 @@ def audit(run):
 def score(run,report):
     inp,train,ev,seal,proofs=audit(run)
     save_new(report/'seal.json',seal)
-    labels=json.loads(checked(run/'labels_complete.json',seal['files']['labels_complete.json']))
+    labels=json.loads(checked(run/'labels_release.json',seal['files']['labels_release.json']))
     require(set(labels)==set(train),'training label coverage')
     dev={r['id']:r for r in inp.eval if (r['benchmark'],r['subset'])==('MirrorQA','dev')}
     groups={k:r['source_group'] for k,r in dev.items()}

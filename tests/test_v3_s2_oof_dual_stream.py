@@ -8,7 +8,7 @@ import unittest
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'scripts'))
 
-from v3_s2_build_corpus import disjoint,fault,xview
+from v3_s2_build_corpus import disjoint,fault,xview,observed_part
 from v3_s2_recount import prediction
 from v3_s2_train_and_forward import partition,prompt
 
@@ -54,6 +54,12 @@ class TestS2(unittest.TestCase):
             self.assertEqual(angles[1]>angles[0],bool(y))
             self.assertEqual(boxes[1][0]<boxes[0][0],bool(y))
             self.assertEqual(boxes[0][2]-boxes[0][0],82)
+
+    def test_anatomical_referent_uses_pose_topology(self):
+        self.assertEqual(observed_part(dict(anatomy='left',joints=[91,92,93,94,95]),'human'),'left hand')
+        self.assertEqual(observed_part(dict(anatomy='right',joints=[14]),'human'),'right knee')
+        self.assertEqual(observed_part(dict(anatomy='left_front',joints=[5,6,7]),'animal'),'left front leg')
+        self.assertIsNone(observed_part(dict(anatomy='right',joints=[]),'human'))
 
     def test_disjoint_intervention(self):
         self.assertFalse(disjoint([0,0,4,4],[3,3,6,6]))

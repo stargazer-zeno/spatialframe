@@ -149,7 +149,34 @@ def sources(inputs):
     return result
 
 
-def entities(inputs,r,c):
+def observed_part(part,category):
+    """Name a measured joint envelope from its actual S1 pose indices."""
+    side_name=(part.get('anatomy') or '').replace('_',' ')
+    js=set(part.get('joints',[]))
+    if not js or not side_name:
+        return None
+    if category=='animal':
+        if 'eye' in side_name:
+            return side_name
+        if 'front' in side_name or 'hind' in side_name:
+            return side_name+(' paw' if len(js)==1 else ' leg')
+        return None
+    if category!='human' or side_name not in ('left','right'):
+        return None
+    if js<=set(range(91,133)):
+        noun='hand'
+    elif js<={15,16,17,18,19,20,21,22}:
+        noun='ankle' if len(js)==1 else 'foot'
+    elif js<= {5,6,7,8,9,10}:
+        noun='arm' if len(js)>1 else ('wrist' if js & {9,10} else 'elbow' if js & {7,8} else 'shoulder')
+    elif js<= {11,12,13,14,15,16}:
+        noun='leg' if len(js)>1 else 'knee' if js & {13,14} else 'hip'
+    else:
+        return None
+    return side_name+' '+noun
+
+
+def entities(inputs,r,c,verified=False):
     """Use unique confident anatomical detections from the largest observed subject."""
     local = c['legacy'][r['id']]
     if not c['objects']:
@@ -166,6 +193,10 @@ def entities(inputs,r,c):
         term = part['anatomy'].replace('_',' ')
         if 'eye' not in term:
             term += ' paw' if owner['category']=='animal' else (' foot' if any(i>=15 for i in part.get('joints',[])) else ' hand')
+        if verified:
+            term=observed_part(part,owner['category'])
+            if term is None:
+                continue
         selected.setdefault(term,part)
     if not selected:
         return owner,[]
@@ -178,8 +209,8 @@ def entities(inputs,r,c):
     return owner,out
 
 
-def proposals(inputs,r,c):
-    owner,points = entities(inputs,r,c)
+def proposals(inputs,r,c,verified=False):
+    owner,points = entities(inputs,r,c,verified)
     if owner is None:
         return
     w,h = c['size']
@@ -352,16 +383,43 @@ def balance(run):
     """Fill scarce allocentric strata with additional distinct observer/target tuples."""
     rows=json.loads((run/'train.json').read_bytes())
     labels=json.loads((run/'labels.json').read_bytes())
+    rows=[r for r in rows if r['frame'] in ('F_BODY','F_XVIEW')]
+    labels={r['id']:labels[r['id']] for r in rows}
     inp=Inputs()
     bank=sources(inp)
     rng=random.Random(20261126)
     rng.shuffle(bank)
     counts=Counter(r['relation'] for r in rows if r['frame']=='F_ALLO')
     relations=('REL_LR','REL_VIS','REL_CLOSER','REL_FACING')
+    camera=Counter()
     for r,f,_ in bank:
-        if all(counts[k]>=225 for k in relations):
+        if all(counts[k]>=225 for k in relations) and len(camera)==3 and min(camera.values())>=300:
             break
         cache=inp.geometry(r)
+        if len(camera)<3 or min(camera.values())<300:
+            used=set()
+            for frame,rel,row,fs in proposals(inp,r,cache,verified=True):
+                if frame!='F_CAM' or camera[rel]>=300 or rel in used:
+                    continue
+                clean=layout(row,fs)
+                if clean.geometric_index is None or clean.m_proj<math.erf(2/math.sqrt(2)):
+                    continue
+                kind='clean'
+                view=clean
+                if rng.random()<.30:
+                    kind=rng.choice(['narrow_wedge','depth_swap'] if rel=='REL_CLOSER' else ['narrow_wedge'])
+                    trial=fault(row,fs,kind)
+                    if trial and trial.image.tobytes()!=clean.image.tobytes():
+                        view=trial
+                    else:
+                        kind='clean'
+                key=r['id']+'-cam-joint-'+rel
+                item=emit(run,r,key,row,view,kind,frame,rel)
+                item.update(fold=f['fold'],source_group=f['source_group'],source_id=f['id'])
+                rows.append(item)
+                labels[key]=clean.geometric_index
+                camera[rel]+=1
+                used.add(rel)
         objects=cache['objects']
         def area(o):
             a,b,u,v=o['box']
@@ -377,22 +435,43 @@ def balance(run):
                     continue
                 names[j]=(noun if len(group)==1 else
                           ['largest','second largest','third largest','fourth largest','fifth largest','sixth largest'][rank]+' '+noun)
-        for j,ref in enumerate(objects):
+        if len(names)<2:
+            continue
+        owners={j:j for j in names}
+        cache_idx={i:next(j for j,ref in enumerate(objects) if ref is o) for i,o in enumerate(cache['objects'])}
+        local=cache['legacy'][r['id']]
+        parts={}
+        for cand in sorted(local['candidates'],key=lambda z:-z['score']):
+            owner_id=cache_idx.get(local['owners'][cand['owner_index']])
+            if owner_id not in names or cand['score']<.65 or not cand.get('anatomy'):
+                continue
+            term=observed_part(cand,objects[owner_id]['category'])
+            if term is None:
+                continue
+            parts.setdefault((owner_id,term),cand)
+        if parts:
+            depth,focal=inp.depth(r['image_sha256'])
+            for (owner_id,term),cand in parts.items():
+                obs=project_box(depth,focal,cand['box'])
+                if obs and obs['n_inliers']>=4:
+                    idx=len(objects)
+                    names[idx]=term+' of the '+names[owner_id]
+                    owners[idx]=owner_id
+                    objects.append(dict(**obs,box=cand['box'],score=cand['score']))
+        local_counts=Counter()
+        for j,ref in enumerate(objects[:len(cache['objects'])]):
             if j not in names or (ref['fusion']['kappa_fuse'] or 0)<1.2:
                 continue
-            targets=[i for i in names if i!=j and disjoint(ref['box'],objects[i]['box'])]
+            targets=[i for i in names if owners[i]!=j and disjoint(ref['box'],objects[owners[i]]['box'])]
             for a in targets:
                 for rel in relations:
-                    if counts[rel]>=225:
+                    if counts[rel]>=225 or local_counts[rel]>=3:
                         continue
                     pairs=([[a]] if rel in ('REL_LR','REL_VIS') else
                            [[a,b] for b in targets if b>a and disjoint(objects[a]['box'],objects[b]['box'])])
                     for ids in pairs:
-                        if counts[rel]>=225:
+                        if counts[rel]>=225 or local_counts[rel]>=3:
                             break
-                        # The first pass used the largest subject as reference.
-                        if j==0 and len(ids)==1:
-                            continue
                         refname=names[j]
                         terms=[names[k] for k in ids]
                         if rel=='REL_LR':
@@ -403,8 +482,8 @@ def balance(run):
                             q=f"From the {refname}'s perspective, is the {terms[0]} in front of it?"
                         else:
                             opts=terms.copy()
-                            q=(f"Which subject is closer to the {refname}?" if rel=='REL_CLOSER' else
-                               f"Which subject is the {refname} facing towards?")
+                            q=(f"Which target is closer to the {refname}?" if rel=='REL_CLOSER' else
+                               f"Which target is the {refname} facing towards?")
                         row=dict(id=r['id']+'-reverse',benchmark='Synthetic',subset='intrinsic',options=opts,question=q,
                                  geometry_query=dict(frame='F_ALLO',relation=rel,ref_entity=refname,target_entities=tuple(terms)))
                         fs=[dict(legacy={},objects=[ref,*[objects[k] for k in ids]],
@@ -412,7 +491,7 @@ def balance(run):
                         clean=layout(row,fs)
                         if clean.geometric_index is None or clean.m_proj<math.erf(2.5/math.sqrt(2)):
                             continue
-                        key=r['id']+'-reverse-'+rel+'-'+'-'.join(map(str,[j,*ids]))
+                        key=r['id']+'-entity-v2-'+rel+'-'+'-'.join(map(str,[j,*ids]))
                         kind='clean'
                         view=clean
                         if rng.random()<.30:
@@ -428,11 +507,12 @@ def balance(run):
                         rows.append(item)
                         labels[key]=clean.geometric_index
                         counts[rel]+=1
+                        local_counts[rel]+=1
     if len(labels)!=len(rows) or not 4000<=len(rows)<=4600:
         raise ValueError('final corpus population')
-    files={'train_complete.json':save_new(run/'train_complete.json',rows),
-           'labels_complete.json':save_new(run/'labels_complete.json',labels)}
-    save_new(run/'corpus_complete.json',dict(files=files,rows=len(rows),
+    files={'train_release.json':save_new(run/'train_release.json',rows),
+           'labels_release.json':save_new(run/'labels_release.json',labels)}
+    save_new(run/'corpus_release.json',dict(files=files,rows=len(rows),
              relations=dict(Counter(r['frame']+'/'+r['relation'] for r in rows)),
              conditions=dict(Counter(r['kind'] for r in rows)),evidence_verified=False,
              native_questions=2247,eval_questions=9905,pixel_overlap=0))

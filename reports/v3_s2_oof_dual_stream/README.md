@@ -14,6 +14,8 @@ python scripts/v3_s2_train_and_forward.py "$RUN" Qwen2.5-VL-7B-Instruct
 python scripts/v3_s2_recount.py "$RUN" reports/v3_s2_oof_dual_stream
 ```
 
+最终训练清单为 train_release.json，监督单独存放在 labels_release.json，均由 corpus_release.json 绑定。初筛产生的中间文件只用于生成与审计。最终相机题把 RTMW 手部密集关节与足部、膝、腕等按各自拓扑命名。他者题的每个目标来自参考主体以外的检测实体，主体框之间须不相交，几何分离超过 2.5 个传播标准差。
+
 训练每例每轮取一个随机循环移位，只监督当前移位下的答案字母。盲前向批次遍历该题所有移位；矩阵的列对应当次显示字母。对每行先 softmax，再映射回原选项，取平均概率最大者。完整折与种子的适配器、重载证明和前向回执分别持久化。缺少完成回执的局部文件不能作为验收证据。
 
 训练种子、优化器、封存顺序及 dev 配对重采样口径见 [protocol.json](protocol.json)。S1 的纯画布、SymPL-Det 和 Direct 对照都使用清洁 dev。故障视图保留全部 556 题，并记录干预是否实际改变画布。

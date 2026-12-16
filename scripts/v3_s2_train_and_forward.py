@@ -201,8 +201,8 @@ def main(run,name):
     if not os.environ.get('GPUQ_JOB_ID') or torch.cuda.device_count()!=1 or torch.cuda.mem_get_info()[0]<18*2**30:
         raise RuntimeError('one allocated GPU with 18 GiB free required')
     torch.set_num_threads(3)
-    train=json.loads((run/'train_complete.json').read_bytes())
-    labels=json.loads((run/'labels_complete.json').read_bytes())
+    train=json.loads((run/'train_release.json').read_bytes())
+    labels=json.loads((run/'labels_release.json').read_bytes())
     evaluation=json.loads((run/'eval.json').read_bytes())
     proc=AutoProcessor.from_pretrained(Path('/root/nas/model')/name,local_files_only=True)
     proc.tokenizer.padding_side='left'
@@ -212,8 +212,8 @@ def main(run,name):
     blind.mkdir(exist_ok=True)
     weights=run/'weights'/name
     weights.mkdir(parents=True,exist_ok=True)
-    files={k:file_hash(run/k) for k in ('train_complete.json','labels_complete.json','eval.json','corpus_complete.json')}
-    corpus=json.loads((run/'corpus_complete.json').read_bytes())
+    files={k:file_hash(run/k) for k in ('train_release.json','labels_release.json','eval.json','corpus_release.json')}
+    corpus=json.loads((run/'corpus_release.json').read_bytes())
     if any(files[k]!=v for k,v in corpus['files'].items()) or len(train)!=len(labels) or len(evaluation)!=12129:
         raise ValueError('corpus input identity')
     model_dir=Path('/root/nas/model')/name
