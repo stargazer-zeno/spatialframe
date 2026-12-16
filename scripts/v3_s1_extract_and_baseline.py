@@ -38,9 +38,9 @@ def save_new(path, obj):
     return digest(data)
 
 
-def inputs():
-    seal = json.loads(checked(S0/'seal.json','f3523f79fe9923fa4a4eb22bb77c32d0397fab2ec0dbd0341e775a133ef33435'))
-    audit = json.loads(checked(S0/'readiness.json', seal['reports']['readiness.json']))
+def inputs(s0=S0):
+    seal = json.loads(checked(s0/'seal.json','f3523f79fe9923fa4a4eb22bb77c32d0397fab2ec0dbd0341e775a133ef33435'))
+    audit = json.loads(checked(s0/'readiness.json', seal['reports']['readiness.json']))
     excluded = set()
     for entry in audit['mirrorqa_train_overlap'].values():
         if entry['remaining_train_pixel_count_after_exclusions'] != 0:

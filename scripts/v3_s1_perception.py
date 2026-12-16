@@ -103,7 +103,7 @@ def extract(run, report):
     ids = set(json.loads(checked(report/'protocol_eval_v3.json',proto['ordered_manifest_sha256']))['ids'])
     bank = historical()
     indexed, paths = defaultdict(list), {}
-    for r in inputs():
+    for r in inputs(report.parent/'v3_s0_readiness'):
         if r['id'] in ids:
             for im in [r,*r['extra_images']]:
                 paths[im['image_sha256']] = ASSETS/im['image']
