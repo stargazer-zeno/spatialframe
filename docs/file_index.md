@@ -1848,3 +1848,7 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/v3_s1_perception.py` consumes the frozen public population, RGB and R2/R5 observations to write per-image metric depth, object uncertainty and keypoints under the NAS run.
 - `tests/test_v3_s1_up_sympl.py` exercises the S1 fusion and public geometry pipeline with offline fixtures.
 - `reports/v3_s1_up_sympl/` contains the generated evaluation protocol and its SHA-bound ID, angle and P5 alias manifest.
+- `src/mirrorframe/up_sympl_layout.py` renders hard and uncertainty-aware PNG layouts, symbolic prompts and geometric margins from public metric/posture caches.
+- `scripts/v3_s1_baselines.py` consumes the ID and geometry manifests to generate layouts, sample plates and original/symbol-only cyclic VLM records for both frozen models.
+- `scripts/v3_s1_supplement.py` grounds compound BLINK entity phrases and printed A/B markers on the frozen depth cache and writes a digest-bound sparse observation overlay.
+- `scripts/v3_s1_recount.py` validates both blind model axes before sealing, scores official dev only, and independently counts probabilities, samples, public IDs, and cache checksums.

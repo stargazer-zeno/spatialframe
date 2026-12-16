@@ -6,18 +6,162 @@ from mirrorframe.orient_3d_local import fuse_pose_orientation
 
 
 class FusionTests(unittest.TestCase):
-    def fuse(self, angle, dx, noise):
+    def fuse(self, angle, dx, noise, concentration=50.):
         points = {}
         for joint in ('hip', 'shoulder'):
             points['left_'+joint] = dict(x=dx/2, z=30., score=.94)
             points['right_'+joint] = dict(x=-dx/2, z=30.2, score=.91)
-        oa = dict(mu_oa=math.radians(angle), kappa_oa=50., sigma_theta_oa=.14)
+        oa = dict(mu_oa=math.radians(angle), kappa_oa=concentration, sigma_theta_oa=concentration**-.5)
         return fuse_pose_orientation(oa, points, 'human', noise)
 
     def test_frontal_depth_noise(self):
         for noise in (.255, None):
-            self.assertGreater(math.cos(self.fuse(14, .35, noise)['mu_fuse']), .9)
+            self.assertGreater(math.cos(self.fuse(14, .06, noise, .25)['mu_fuse']), .9)
 
     def test_antipodal_high_concentration(self):
         for angle, dx, sign in [(185, .35, 1), (5, -.35, -1)]:
             self.assertGreater(sign*math.cos(self.fuse(angle, dx, .255)['mu_fuse']), .9)
+
+
+class PublicGrammarTests(unittest.TestCase):
+    def test_whitelist(self):
+        from mirrorframe.spatial_grammar_v3 import parse_spatial_query
+        class PublicOnly(dict):
+            def __getitem__(self, key):
+                if key not in {'benchmark','question','options','subset'}:
+                    raise AssertionError(key)
+                return super().__getitem__(key)
+            def get(self,*args):
+                raise AssertionError(args)
+        row = PublicOnly(benchmark='COMFORT',subset='addressee',question="From the woman's viewpoint, is the bicycle behind the car?",
+                         options=['Yes','No'],answer='sentinel')
+        spec = parse_spatial_query(row)
+        self.assertEqual((spec.ref_entity,spec.target_entities),('woman',('bicycle','car')))
+        self.assertEqual((spec.frame,spec.relation),('F_ALLO','REL_VIS'))
+
+    def test_frames(self):
+        from mirrorframe.spatial_grammar_v3 import parse_spatial_query
+        for bench,sub,q,frame in [
+                ('P5-312','screen','On which side is the hand?','F_CAM'),
+                ('MirrorQA','dev','Which hand is raised?','F_BODY'),
+                ('BLINK','Multi-view_Reasoning','Is the camera moving left?','F_XVIEW'),
+                ('3DSRBench','orientation_on_the_left',"If I stand at the white dog's position facing where it is facing, is the cat on the left or right of me?",'F_ALLO')]:
+            spec = parse_spatial_query(dict(question=q, options=['left','right'],benchmark=bench,subset=sub))
+            self.assertEqual(spec.frame,frame)
+            if bench=='3DSRBench':
+                self.assertEqual((spec.ref_entity,spec.target_entities),('white dog',('cat',)))
+
+
+def observed(p, sigma=.1, angle=0., fused=0.):
+    return dict(p=p,sigma_p=[sigma]*3,oa=dict(azimuth_deg=angle),
+                fusion=dict(mu_fuse=fused,sigma_theta=.15),box=[10,10,50,60],score=.95,landmarks=[])
+
+
+class LayoutTests(unittest.TestCase):
+    def fixture(self):
+        row = dict(id='u',benchmark='3DSRBench',subset='orientation_on_the_left',
+                   question="If I stand at the dog's position facing where it is facing, is the cup on the left or right of me?",
+                   options=['on the left','on the right'])
+        cache = dict(objects=[observed([0,0,4]),observed([1,0,4])],
+                     detections={'dog':[0],'cup':[1]},legacy={})
+        return row,cache
+
+    def test_binary_and_three_zone(self):
+        import numpy as np
+        from mirrorframe.up_sympl_layout import render_layout
+        row,cache = self.fixture()
+        det = render_layout(row,[cache],'SymPL-Det')
+        self.assertEqual(det.image.size,(512,512))
+        self.assertEqual(det.image.getpixel((40,100)),(255,238,0))
+        self.assertEqual(det.image.getpixel((470,100)),(0,0,0))
+        up = render_layout(row,[cache])
+        pixels = np.asarray(up.image)
+        self.assertTrue(np.any(np.all(pixels==[97,91,63],axis=2)))
+        self.assertEqual(up.geometric_index,0)
+        self.assertGreater(up.m_proj,.9)
+
+    def test_raw_angle_isolation(self):
+        from mirrorframe.up_sympl_layout import render_layout
+        row,cache = self.fixture()
+        original = render_layout(row,[cache],'SymPL-Det')
+        cache['objects'][0]['fusion']['mu_fuse'] = math.pi
+        self.assertEqual(original.image.tobytes(),render_layout(row,[cache],'SymPL-Det').image.tobytes())
+        self.assertEqual(render_layout(row,[cache]).geometric_index,1)
+
+    def test_monotonic_and_missing(self):
+        from mirrorframe.up_sympl_layout import render_layout
+        row,cache = self.fixture()
+        first = render_layout(row,[cache])
+        cache['objects'][1]['sigma_p'] = [2.]*3
+        self.assertLess(render_layout(row,[cache]).m_proj,first.m_proj)
+        cache['detections']['cup'] = []
+        missing = render_layout(row,[cache])
+        self.assertIn('missing_entity',missing.flags)
+        self.assertEqual(missing.m_proj,0)
+
+    def test_circular_closer(self):
+        from mirrorframe.up_sympl_layout import render_layout
+        row = dict(id='x',question='Which is closer to the table, the cup or the chair?', options=['cup','chair'],
+                   benchmark='3DSRBench',subset='multi_object_closer_to')
+        cache = dict(legacy={},objects=[observed([0,0,4]),observed([.5,0,4]),observed([2.,0,4])],
+                     detections={'table':[0],'cup':[1],'chair':[2]})
+        result = render_layout(row,[cache])
+        self.assertEqual(result.geometric_index,0)
+        self.assertEqual(result.options,('blue dot','red dot'))
+        self.assertNotIn('table',result.question)
+
+    def test_xview_wrap(self):
+        from mirrorframe.up_sympl_layout import render_layout
+        row = dict(id='x',question='Is the camera moving left or right?',options=['left','right'],
+                   benchmark='BLINK',subset='Multi-view_Reasoning')
+        caches = [dict(legacy={},objects=[observed([0,0,4],angle=a,fused=math.radians(a))],
+                       detections={'table':[0]}) for a in (350,10)]
+        self.assertEqual(render_layout(row,caches).geometric_index,1)
+
+
+class ProtocolTests(unittest.TestCase):
+    def test_public_freeze_ignores_gold_paths_and_expands_exclusions(self):
+        import json
+        from pathlib import Path
+        from unittest.mock import patch
+        import v3_s1_extract_and_baseline as s1
+        accessed = []
+        def fixture(path,sha):
+            name = Path(path).name
+            accessed.append(name)
+            if name=='seal.json':
+                return json.dumps(dict(reports={'readiness.json':'s'},manifests={
+                    'public_inputs/x.jsonl':'public','sealed_gold/private.jsonl':'private'})).encode()
+            if name=='readiness.json':
+                return json.dumps(dict(mirrorqa_train_overlap={'bench':dict(
+                    exclude_ids=['bad','paired'],remaining_train_pixel_count_after_exclusions=0)})).encode()
+            if name=='x.jsonl':
+                return b'{"id":"bad"}\n{"id":"paired"}\n{"id":"keep"}\n'
+            raise AssertionError(path)
+        with patch.object(s1,'checked',side_effect=fixture):
+            self.assertEqual(s1.inputs(),[{'id':'keep'}])
+        self.assertNotIn('private.jsonl',accessed)
+
+    def test_body_topology_and_ambiguity(self):
+        from mirrorframe.up_sympl_layout import render_layout
+        row = dict(benchmark='MirrorQA',id='q',subset='dev',question='Which hand is raised?',options=['Left','Right'])
+        obj = observed([0,0,5])
+        obj.update(category='human',landmarks=[[14+i,18+2*i,.95] for i in range(17)])
+        local = dict(owners=[0],scores=[2.],candidates=[dict(box=[16,20,20,25],owner_index=0,anatomy='left',joints=[9])])
+        cache = dict(legacy={'q':local},objects=[obj],detections={},f_px=200,size=[80,90])
+        before = render_layout(row,[cache],'SymPL-Det')
+        up = render_layout(row,[cache])
+        self.assertEqual(up.geometric_index,0)
+        self.assertNotEqual(up.image.tobytes(),before.image.tobytes())
+        obj['landmarks'][9] = [36,22,.9]
+        self.assertNotEqual(up.image.tobytes(),render_layout(row,[cache]).image.tobytes())
+        self.assertEqual(before.image.tobytes(),render_layout(row,[cache],'SymPL-Det').image.tobytes())
+
+    def test_ambiguous_instances_zero_margin(self):
+        from mirrorframe.up_sympl_layout import render_layout
+        row,cache = LayoutTests().fixture()
+        cache['objects'].append(observed([-1.,0,4]))
+        cache['detections']['cup'].append(2)
+        result = render_layout(row,[cache])
+        self.assertIn('multi_instance_ambiguous',result.flags)
+        self.assertEqual(result.m_proj,0)

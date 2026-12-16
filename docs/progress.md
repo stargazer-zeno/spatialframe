@@ -2,6 +2,14 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SymGuard S1 · 正在单卡提取，尚未盲计分
+
+主控 `pengxingchen-91`，工作树 `symguard-v3`，任务分支 `research/symguard-v3-20261216`，S0 交接提交 `504dddee`。12,152 个执行 ID 和 9,731 个唯一图像哈希已冻结，见 [S1 协议与运行说明](../reports/v3_s1_up_sympl/README.md)。外部与 MirrorQA test 金标封闭。
+
+当前运行 `artifacts/runs/v3_s1_20261216T051701Z_pengxingchen-91`，源码提交 `801bce79`，gpuq `20261216T051701Z-91-4846b114`，节点 93 / RTX 4090，GPU `GPU-6f7e4165-29ee-384a-3134-27ff388f0a97`。进程身份与实际状态见该作业的 worker-status 和 queue-status。前两次启动 `20261216T051354Z-91-eea7c12b`、`20261216T051514Z-91-c2c972f0` 已退出，分别因 cuDNN 库查找路径和 Python 导入路径失败，没有生成推理缓存。CUDA 版 ONNX Runtime 1.20.2 位于首个运行目录的 runtime 子目录，共享 Conda 环境保持原版本。
+
+当前写者在监测运行。待全图缓存封存后，补充公开名词与 A/B 图元绑定，按协议生成两模型盲预测、只开封 dev、独立复算和交付。S1 成绩、全量测试与最终推送均待验收。
+
 ## SymGuard S0 · 已封存
 
 2026-12-16 UTC，主控 `pengxingchen-91`，工作树 `/root/nas/spatialframe_tasks/symguard-v3`，分支 `research/symguard-v3-20261216`。从 `6d0359d53dd89182a50460da5e24c1f0ab5c629b` 创建；[设计](plan/symguard_unified_perspective_reasoning_v3.md)与主仓原件 SHA-256 一致。冒烟源提交 `6eedae52160aa42de6c9a15716dfa7959a0df8be`，单卡任务 `20261216T041852Z-91-5b06c5ad` 在节点 93 成功退出。阶段交接提交另由 Git 分支定位。

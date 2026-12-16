@@ -125,12 +125,23 @@ def freeze(folder):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('command', choices=['freeze','extract'])
+    parser.add_argument('command', choices=['freeze','extract','supplement','layouts','forward'])
     parser.add_argument('folder',type=Path)
     parser.add_argument('--report',type=Path,default=ROOT/'reports/v3_s1_up_sympl')
+    parser.add_argument('--model',choices=['Qwen2.5-VL-7B-Instruct','Qwen3.5-4B'])
     args = parser.parse_args()
     if args.command == "freeze":
         freeze(args.folder)
-    else:
+    elif args.command == "extract":
         from v3_s1_perception import extract
         extract(args.folder, args.report)
+
+    elif args.command == "supplement":
+        from v3_s1_supplement import supplement
+        supplement(args.folder,args.report)
+    elif args.command == "layouts":
+        from v3_s1_baselines import layouts
+        layouts(args.folder,args.report)
+    else:
+        from v3_s1_baselines import forward
+        forward(args.folder,args.report,args.model)
