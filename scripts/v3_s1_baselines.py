@@ -173,7 +173,9 @@ def layouts(run,report):
             name = uid+'_'+mode+'.png'
             meta[mode] = dict(path=str((folder2/name).relative_to(run)), sha256=save_image(folder2/name,view.image),
                               question=view.question, options=view.options, m_proj=view.m_proj,
-                              flags=view.flags, geometric_index=view.geometric_index)
+                              flags=view.flags)
+            if (row['benchmark'],row['subset'])==('MirrorQA','dev'):
+                meta[mode]['geometric_index'] = view.geometric_index
         if row['benchmark']=='MirrorQA' and row['subset']=='dev':
             meta['dev'] = dev_views(row,frames[0],folder2,run)
         return uid,meta

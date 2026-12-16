@@ -249,6 +249,9 @@ def recount(run,report):
         require(obj['base']==geometry[key]['objects'],'overlay base mismatch')
     layouts = json.loads((run/'layouts.json').read_bytes())
     require(set(layouts)==set(manifest['ids']),'layout coverage')
+    for r in rows:
+        dev_row = (r['benchmark'],r['subset'])==('MirrorQA','dev')
+        require(('geometric_index' in layouts[r['id']]['UP-SymPL'])==dev_row,'geometry readout partition')
     for meta in layouts.values():
         for item in [meta['UP-SymPL'],meta['SymPL-Det'],*meta.get('dev',{}).get('views',{}).values()]:
             require(file_hash(run/item['path'])==item['sha256'],'layout checksum')
