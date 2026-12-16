@@ -7,6 +7,7 @@ from collections import defaultdict
 import io
 import json
 import os
+import re
 from pathlib import Path
 import socket
 
@@ -24,8 +25,8 @@ from v3_s1_extract_and_baseline import ASSETS, checked, digest, inputs, save_new
 OLD = Path('/root/nas/spatialframe_tasks/ag-agent-v2')
 MODEL = Path('/root/nas/model')
 ANCHORS = ('person','car','chair','table','sofa','bed','bicycle','tree','building','lamp','cabinet','door','monitor','dog')
-HUMAN = {'person','man','woman','boy','girl','child','cyclist','player','athlete'}
-ANIMAL = {'dog','cat','bear','horse','cow','sheep','zebra','elephant','giraffe','bird','animal','cattle'}
+HUMAN = set('person people man men woman women boy girl child children baby cyclist player athlete batter skier surfer skater skateboarder snowboarder rider chef worker pedestrian umpire catcher pitcher golfer runner'.split())
+ANIMAL = set('dog cat bear horse cow sheep zebra elephant giraffe bird animal cattle deer panda wolf leopard tiger lion rhino rhinoceros elk rabbit fox goat monkey antelope yak puppy kitten pony donkey buffalo eagle duck chicken camel'.split())
 
 
 def historical():
@@ -65,16 +66,32 @@ def object_observation(image, depth, focal, owner, models):
     if obj is None:
         return None
     oa = orient(image.crop(box))
-    words = set(owner['label'].lower().split())
+    posture = pose_observation(image,depth,focal,owner,obj,oa,locator,animal)
+    if not np.isfinite(oa['sigma_theta_oa']):
+        oa['sigma_theta_oa'] = None
+    return dict(**obj,box=box,label=owner['label'],score=owner['score'],oa=oa,**posture)
+
+
+def pose_category(label):
+    phrase = re.split(r'\b(?:of|with|wearing|holding|behind|near|on|in|facing)\b',label.lower(),maxsplit=1)[0]
+    words = re.findall(r'[a-z]+',phrase)
+    if not words or set(words).intersection({'teddy','stuffed','toy','statue','mannequin','poster'}):
+        return 'object'
+    nouns = {words[-1],words[-1].removesuffix('s')}
+    if nouns & HUMAN:
+        return 'human'
+    return 'animal' if nouns & ANIMAL else 'object'
+
+
+def pose_observation(image,depth,focal,owner,obj,oa,locator,animal):
+    box = owner['box']
     raw = owner.get('raw_pose')
     pts = owner.get('landmarks')
-    category = 'object'
-    if pts or words & ANIMAL:
-        category = 'animal'
+    category = 'animal' if pts else 'human' if raw else pose_category(owner['label'])
+    if category=='animal':
         pts = pts or animal.landmarks(image,box)
         indices = (5,8,11,14)
-    elif raw or words & HUMAN:
-        category = 'human'
+    elif category=='human':
         if raw:
             points,scores = raw['points'],raw['scores']
         else:
@@ -91,11 +108,9 @@ def object_observation(image, depth, focal, owner, models):
                 z = float(depth[v,u])
                 joints[joint] = dict(x=(x-(image.width-1)/2)*z/focal,z=z,score=s)
     fusion = fuse_pose_orientation(oa,joints,category,obj['sigma_p'][2])
-    for record, key in ((oa,'sigma_theta_oa'),(fusion,'sigma_theta')):
-        if not np.isfinite(record[key]):
-            record[key] = None
-    return dict(**obj,box=box,label=owner['label'],score=owner['score'],category=category,
-                oa=oa,fusion=fusion,landmarks=pts, joints=joints)
+    if fusion['sigma_theta'] is not None and not np.isfinite(fusion['sigma_theta']):
+        fusion['sigma_theta'] = None
+    return dict(category=category,fusion=fusion,landmarks=pts,joints=joints)
 
 
 def extract(run, report):

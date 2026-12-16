@@ -162,6 +162,8 @@ def layouts(run,report):
             cache = json.loads(checked(run/'geometry'/base[:2]/(base+'.json'),seals[key]['objects']))
             if key in extra:
                 patch = json.loads(checked(run/'supplement'/(key+'.json'),extra[key]))
+                for index,posture in patch.get('posture',{}).items():
+                    cache['objects'][int(index)].update(posture)
                 cache['objects'].extend(patch['objects'])
                 cache['detections'].update(patch['detections'])
             frames.append(cache)

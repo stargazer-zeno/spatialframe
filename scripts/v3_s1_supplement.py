@@ -17,7 +17,7 @@ from mirrorframe.spatial_grammar_v3 import parse_spatial_query
 from mirrorframe.tool_recovery_v5 import nms
 from v3_s1_baselines import population,rgb
 from v3_s1_extract_and_baseline import checked,save_new
-from v3_s1_perception import stack,object_observation
+from v3_s1_perception import stack,object_observation,pose_category,pose_observation
 
 
 def normalize(mask):
@@ -88,9 +88,12 @@ def supplement(run,report):
     models = None
     receipt = {}
     by_image = defaultdict(list)
+    image_refs = {}
     for r in population(report):
-        if r['benchmark'] in ('BLINK','3DSRBench') and r['subset']!='Multi-view_Reasoning':
-            by_image[r['image_sha256']].append(r)
+        if not r['benchmark'].startswith(('MirrorQA','P5')):
+            for asset in [r,*r['extra_images']]:
+                by_image[asset['image_sha256']].append(r)
+                image_refs[asset['image_sha256']] = asset
     for key,rows in sorted(by_image.items()):
         base = seal[key].get('key',key)
         cache = json.loads(checked(run/'geometry'/base[:2]/(base+'.json'),seal[key]['objects']))
@@ -100,14 +103,24 @@ def supplement(run,report):
             terms.update(n for n in [spec.ref_entity,*spec.target_entities] if n and n!='camera')
         needs = terms-cache['detections'].keys()
         points = any(r['subset']=='Relative_Depth' for r in rows)
-        if not needs and not points:
+        changed = {i:pose_category(obj['label']) for i,obj in enumerate(cache['objects'])
+                   if pose_category(obj['label'])!=obj['category']}
+        if not needs and not points and not changed:
             continue
-        image = rgb(rows[0])
+        image = rgb(image_refs[key])
         depth_key = depth_aliases.get(key,key)
         source = seal[depth_key].get('key',depth_key)
         path = run/'geometry'/source[:2]/(source+'.npz')
         with np.load(io.BytesIO(checked(path,seal[depth_key]['depth']))) as data:
             depth,focal = data['depth'],float(data['f_px'])
+        posture = {}
+        for i,category in changed.items():
+            obj = cache['objects'][i]
+            if models is None and category!='object':
+                models = stack()
+            locator,animal = models[2:] if models else (None,None)
+            owner = dict(box=obj['box'],label=obj['label'])
+            posture[str(i)] = pose_observation(image,depth,focal,owner,obj,obj['oa'],locator,animal)
         objects, detections = [],{}
         for name in sorted(needs-{'point A','point B'}):
             if models is None:
@@ -129,5 +142,5 @@ def supplement(run,report):
                     if pos:
                         detections[name].append(len(cache['objects'])+len(objects))
                         objects.append(dict(**pos,label=name,box=box,category='printed_point',score=1.))
-        receipt[key] = save_new(folder/(key+'.json'),dict(objects=objects,detections=detections,base=seal[key]['objects']))
+        receipt[key] = save_new(folder/(key+'.json'),dict(objects=objects,detections=detections,posture=posture,base=seal[key]['objects']))
     save_new(run/'supplement_seal.json',receipt)

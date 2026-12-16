@@ -259,3 +259,9 @@ class ImageCacheTests(unittest.TestCase):
             entries = json.loads((run/'geometry_seal.json').read_bytes())
             self.assertEqual(set(entries),set(rgb))
             self.assertEqual({v['key'] for v in entries.values()},{min(rgb)})
+
+    def test_posture_category_uses_the_referenced_noun(self):
+        from v3_s1_perception import pose_category
+        for name,expected in [('teddy bear','object'),('baseball batter','human'),
+                              ('red hat of the person','object'),('horse in the field','animal')]:
+            self.assertEqual(pose_category(name),expected)
