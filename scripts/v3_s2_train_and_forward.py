@@ -73,8 +73,9 @@ def messages(run,row,shifts):
 
 
 def batch_logits(net,proc,msgs):
-    batch=proc.apply_chat_template(msgs,tokenize=True,enable_thinking=False,add_generation_prompt=True,
-           return_tensors='pt',return_dict=True,processor_kwargs={'padding':True}).to(net.device)
+    template={'enable_thinking':False} if 'enable_thinking' in str(proc.chat_template) else {}
+    batch=proc.apply_chat_template(msgs,tokenize=True,add_generation_prompt=True,
+           return_tensors='pt',return_dict=True,processor_kwargs={'padding':True},**template).to(net.device)
     return net(**batch,use_cache=False,logits_to_keep=1).logits[:,-1].float()
 
 
