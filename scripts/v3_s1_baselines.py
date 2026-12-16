@@ -246,8 +246,10 @@ def score_rotations(model,processor,images,question,options):
     @torch.inference_mode()
     def measure(messages):
         try:
-            batch = processor.apply_chat_template(messages,tokenize=True,enable_thinking=False,
-                    add_generation_prompt=True,return_dict=True,return_tensors='pt',padding=True).to(model.device)
+            template_args = {'enable_thinking':False} if 'enable_thinking' in str(processor.chat_template) else {}
+            batch = processor.apply_chat_template(messages,tokenize=True,add_generation_prompt=True,
+                    return_dict=True,return_tensors='pt',processor_kwargs={'padding':True},
+                    **template_args).to(model.device)
             z = model(**batch,use_cache=False,logits_to_keep=1).logits[:,-1,[t[0] for t in token_ids]].float()
             return z.softmax(-1).cpu().numpy()
         except torch.cuda.OutOfMemoryError:
@@ -269,6 +271,7 @@ def score_rotations(model,processor,images,question,options):
 def forward(run,report,model_name):
     import torch
     from transformers import AutoModelForImageTextToText,AutoProcessor
+    torch.set_num_threads(4)
     proto = json.loads((report/'protocol.json').read_bytes())
     if model_name not in proto['models'] or torch.cuda.device_count()!=1:
         raise ValueError('invalid model or GPU allocation')
