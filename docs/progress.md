@@ -2,6 +2,14 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SymGuard S0 · 进行中
+
+2026-12-16 UTC，主控 `pengxingchen-91`。隔离工作树 `symguard-v3` 和任务分支 `research/symguard-v3-20261216` 以 `6d0359d53dd89182a50460da5e24c1f0ab5c629b` 为起点。[设计](plan/symguard_unified_perspective_reasoning_v3.md)为主仓原案的逐字节副本。S0 资产位置、源修订和运行命令见 [S0 报告](../reports/v3_s0_readiness/README.md)。
+
+R0 封存重验通过。首批公开与密封清单覆盖 MirrorQA 3,910 题、CrossConsensus 457 单题、P5-312 624 单题及 BLINK 400 题。训练集 2,247 张解码图像与上述评测集各重叠 0 张。P5 两个协议之间重叠 270 张。五折分别为 450、450、449、449、449。[独立复算](../reports/v3_s0_readiness/independent_recount.json)逐项区分到位与待到位基准。首轮全套 unittest 613 项通过。
+
+当前 torch 2.5.1+cu121、transformers 5.6.0.dev0；仅给 spatialframe 安装 pyarrow 25.0.1，pip check 通过。下载中的前缀以 .part 或 .mirror 标记；模型和原始数据发布须逐文件匹配固定 Hub 版本。下一验收点为全量字节固化、全图像复算、单样本实测和最终封存。
+
 ## ACL 匿名论文终审定稿及主仓归档
 
 2026-12-15，主机 `pengxingchen-91`，共享 NAS 任务分支 `research/ag-agent-v2-20261213`，源提交 `6945b665794aeb2aacd318c324c099238d013860` 加上上一阶段待审论文工作树。主控完成 15 页视觉终审并批准两份历史指标；本轮仅 CPU 构建与归档。各实验运行身份与来源提交沿用下方 R5/R6 交接。没有待续作业或 GPU 等待。
