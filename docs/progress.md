@@ -10,6 +10,8 @@
 
 独立预检已完成。正式语料 4,322 条：Body 2,247、Camera 900、Allo 900、XView 275；五折各 852、865、878、867、860 条，共 2,246 个 R0 来源组。2,247 张原图和 275 张派生拼图对评测集及跨折像素冲突均为零。四类故障共 1,206 条。最终训练清单 SHA-256 `c1e5971a93ffdf179134eabcff3cd179d726edcbcd6df57352fbc8607869a606`，对应标签 `93ae863e1c79b7bf75b05b35fba1f8dbddc2c5ff601734adf7f7f3c692f278e5`。NAS 目录下 corpus_release.json、preflight.json 及 eval.json 固定实际输入。正式训练只读取 release 清单，目录内 train.json、train_complete.json 和 train_qualified.json 是先前的语料筛选记录。
 
+2026-12-16 12:14 UTC，gpuq 单卡作业 `20261216T121318Z-91-3ca31d44` 已在节点 93 接受，任务 `20261216T121318Z-91-3ca31d44-bbfe3d5c`，推理源 `d924c14faf17da402b58d3a34e80f0684f2852b6`。命令先做 7B 重载冒烟，随后串行运行正式双基座训练及前向。前序作业 `20261216T120809Z-91-79698fec` 的 4B 冒烟通过，7B 异长 batch 因模板选项覆盖 padding 参数而退出；局部产物位于 smoke/。修复后已用两种真实 processor 离线验证异长左填充。全套 637 项测试通过，详见报告目录 unittest.log。第一次冒烟未进入正式 OOF 与部署适配器。交接前应查阅实际工作节点回执与盲封存。
+
 ## SymGuard S1 · 已封存
 
 主控 pengxingchen-91，共享 NAS 独立工作树 symguard-v3，分支 research/symguard-v3-20261216，S0 交接提交 504dddee。12,152 个公开 ID 在开封标签前冻结。9,731 个 S0 文件哈希、9,025 种解码 RGB，MirrorQA train 对所有入选评测图像的精确像素交集为 0。物理运行按文件哈希合并多题。深度别名已对照真实输出，其中 706 个可互换；每个输入的原始几何与题目词表均保留。
