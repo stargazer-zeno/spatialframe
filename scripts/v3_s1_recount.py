@@ -221,6 +221,25 @@ def paired_interval(changes,groups):
                 draws=2000,groups=len(both),seed=20260920)
 
 
+def smoke_replay(s0):
+    """Replay the audited S0 torso measurements, preserving their actual polarity."""
+    from mirrorframe.orient_3d_local import fuse_pose_orientation
+    raw = json.loads(checked(s0/'tool_3d_smoke.json','4da0280bb7ab8bced7960458a2eec4b4f111c14849272b28e417e9dac757bb33'))
+    sigma = raw['objects'][0]['sigma_p'][2]
+    joints = raw['keypoints']
+    updated = fuse_pose_orientation(raw['oa'],joints,'human',sigma)
+    cues = {}
+    for name in ('shoulder','hip'):
+        left,right = joints['left_'+name],joints['right_'+name]
+        dx,dz = left['x']-right['x'],right['z']-left['z']
+        span2 = dx*dx+dz*dz
+        cues[name] = dict(dx=dx,dz=dz,w_z=span2/(span2+4*sigma**2),score=min(left['score'],right['score']))
+    return dict(image_sha256=raw['image_sha256'],depth=raw['objects'][0]['p'][2],sigma_z=sigma,cues=cues,
+                azimuth_deg=raw['oa']['azimuth_deg'],mean_deg=math.degrees(raw['oa']['mu_oa']),
+                previous_deg=math.degrees(raw['fusion']['mu_fuse']),new_deg=math.degrees(updated['mu_fuse']),
+                fused=updated,evidence_verified=False)
+
+
 def diagnose(run,report):
     proto,_,rows = registered(report)
     dev = {r['id'] for r in rows if (r['benchmark'],r['subset'])==('MirrorQA','dev')}
@@ -273,7 +292,7 @@ def diagnose(run,report):
                 geometry[name].append(view['geometric_index']==y)
     calibration = [dict(lower=k/10,upper=(k+1)/10,n=len(v),mean_margin=sum(m for m,_ in v)/len(v),
                         accuracy=sum(a for _,a in v)/len(v)) for k,v in sorted(bins.items())]
-    result = dict(models=metrics,geometry={k:stats(v) for k,v in geometry.items()},available=available,
+    result = dict(s0_pose_replay=smoke_replay(report.parent/'v3_s0_readiness'),models=metrics,geometry={k:stats(v) for k,v in geometry.items()},available=available,
                   fusion_changes=paired,fused_minus_raw=paired_interval(fusion_delta,groups),margin_bins=calibration,dev=556,
                   blind_seal=file_hash(run/'blind/seal.json'),heldout_gold_opened=False,
                   derived_labels='Deterministic functions of detector boxes, not human evidence.',
@@ -434,6 +453,11 @@ def release(run,report):
                   '',f"完整验证包括 {checks['images']:,} 份深度图与逐图后验、{checks['layouts']:,} 张正式画布和 12 份真实样张。"+
                   '逐基准质量标志、公共分母与逐模型独立计数见[复算回执](independent_recount.json)。',
                   '',f"NAS 运行目录为 `{run}`。全量 unittest 通过 {n[1]} 项。"])
+    smoke = dev['s0_pose_replay']
+    table.extend(['',f"S0 实测数值重放：肩部 dx={smoke['cues']['shoulder']['dx']:.3f} m，"+
+                  f"髋部 dx={smoke['cues']['hip']['dx']:.3f} m，框深度 σ={smoke['sigma_z']:.3f} m。"+
+                  f"原融合 {smoke['previous_deg']:.2f}°，本轮 {smoke['new_deg']:.2f}°。"+
+                  f"OA 峰值 {smoke['azimuth_deg']}°，圆均值 {smoke['mean_deg']:.2f}°。该图没有独立姿态真值。"])
     doc = report/'README.md'
     base = doc.read_text().split('\n## MirrorQA dev 实测\n')[0].rstrip()
     doc.write_text(base+'\n\n'+'\n'.join(table)+'\n')
