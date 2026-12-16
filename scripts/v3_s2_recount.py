@@ -84,6 +84,15 @@ def preflight(run):
                  folds=dict(Counter(r['fold'] for r in train.values())),
                  kinds=dict(Counter(r['kind'] for r in train.values())),
                  files={k:file_hash(run/k) for k in ('train_release.json','labels_release.json','corpus_release.json','eval.json')})
+    interventions=defaultdict(list)
+    for r in ev.values():
+        if r['kind']!='clean':
+            clean=ev[r['parent']+'-clean']
+            require(clean['assets']==r['assets'] and clean['question']==r['question'] and
+                    clean['options']==r['options'],'dev intervention changed the original task')
+            interventions[r['kind']].append((r['applicable'],r['proposal']!=clean['proposal']))
+    receipt['dev_interventions']={k:dict(n=len(v),applied=sum(a for a,_ in v),
+                 proposal_changed=sum(b for _,b in v)) for k,v in interventions.items()}
     save_new(run/'preflight.json',receipt)
     return inp,train,ev
 

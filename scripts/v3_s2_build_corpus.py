@@ -95,7 +95,10 @@ def fault(row, frames, kind):
 
 class Inputs:
     def __init__(self):
-        self.seals = json.loads(checked(REPORT/'blind_seal.json','267af15aa481f84da648b042fe043ff81d7b418cd1df4bf2959aa18413a01b45'))['files']
+        seal = json.loads(checked(REPORT/'blind_seal.json','267af15aa481f84da648b042fe043ff81d7b418cd1df4bf2959aa18413a01b45'))
+        checked(REPORT/'protocol.json',seal['protocol'])
+        checked(REPORT/'protocol_eval_v3.json',seal['population'])
+        self.seals = seal['files']
         self.geom = self.read('geometry_seal.json')
         self.extra = self.read('supplement_seal.json')
         self.alias = self.read('depth_aliases.json')['interchangeable_depth']
