@@ -1852,3 +1852,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/v3_s1_baselines.py` consumes the ID and geometry manifests to generate layouts, sample plates and original/symbol-only cyclic VLM records for both frozen models.
 - `scripts/v3_s1_supplement.py` grounds compound BLINK entity phrases and printed A/B markers on the frozen depth cache and writes a digest-bound sparse observation overlay.
 - `scripts/v3_s1_recount.py` validates both blind model axes before sealing, scores official dev only, and independently counts probabilities, samples, public IDs, and cache checksums.
+- [S1 正式样张](../reports/v3_s1_up_sympl/samples/) 共 12 张。输入为冻结公开题、实际源图与已封存三维观测，按 v3_s1_baselines.layouts 生成。逐张图像来源、几何标志与 SHA-256 见 NAS 运行目录的 samples.json。
