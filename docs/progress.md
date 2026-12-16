@@ -2,13 +2,15 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## SymGuard S0 · 进行中
+## SymGuard S0 · 已封存
 
-2026-12-16 UTC，主控 `pengxingchen-91`。隔离工作树 `symguard-v3` 和任务分支 `research/symguard-v3-20261216` 以 `6d0359d53dd89182a50460da5e24c1f0ab5c629b` 为起点。[设计](plan/symguard_unified_perspective_reasoning_v3.md)为主仓原案的逐字节副本。S0 资产位置、源修订和运行命令见 [S0 报告](../reports/v3_s0_readiness/README.md)。
+2026-12-16 UTC，主控 `pengxingchen-91`，工作树 `/root/nas/spatialframe_tasks/symguard-v3`，分支 `research/symguard-v3-20261216`。从 `6d0359d53dd89182a50460da5e24c1f0ab5c629b` 创建；[设计](plan/symguard_unified_perspective_reasoning_v3.md)与主仓原件 SHA-256 一致。冒烟源提交 `6eedae52160aa42de6c9a15716dfa7959a0df8be`，单卡任务 `20261216T041852Z-91-5b06c5ad` 在节点 93 成功退出。阶段交接提交另由 Git 分支定位。
 
-R0 封存重验通过。首批公开与密封清单覆盖 MirrorQA 3,910 题、CrossConsensus 457 单题、P5-312 624 单题及 BLINK 400 题。训练集 2,247 张解码图像与上述评测集各重叠 0 张。P5 两个协议之间重叠 270 张。五折分别为 450、450、449、449、449。[独立复算](../reports/v3_s0_readiness/independent_recount.json)逐项区分到位与待到位基准。首轮全套 unittest 613 项通过。CV-Bench 另已复算 1,850 题，发现 1 张 COCO 关系题图像与 MirrorQA train 像素完全相同；排除项见 S0 就绪回执。3DSRBench 已复算 5,157 道 COCO 与 1,666 道 HSSD 题，计 3,364 个完整翻转对、95 个单行组；两个官方循环 TSV 分别为 11,686、3,532 行，全文件 SHA-256 匹配。DINOv2-Large 与 Depth Pro 已通过全文件校验。主控仍在接收其余固定修订的大文件。
+五大基准及 P5 补充协议生成 26,644 对公开与密封记录。[S0 报告](../reports/v3_s0_readiness/README.md)给出所有分母、可计分口径与实测几何。[独立复算](../reports/v3_s0_readiness/independent_recount.json)记录 R0 五折、FlipEval 配对、COMFORT 轨迹和全局像素交集。3DSRBench 与 CV-Bench 分别有 9 与 1 张图像与 MirrorQA train 重合，按照来源组分别排除 20 与 1 题后，所有已收录评测集的剩余精确像素重叠均为 0。P5 两个协议之间重叠 270 张。
 
-当前 torch 2.5.1+cu121、transformers 5.6.0.dev0；仅给 spatialframe 安装 pyarrow 25.0.1，pip check 通过。下载中的前缀以 .part 或 .mirror 标记；模型和原始数据发布须逐文件匹配固定 Hub 版本。下一验收点为全量字节固化、全图像复算、单样本实测和最终封存。
+共享资产为 `/root/nas/datasets/spatial_benchmarks_v3/v1` 与 `/root/nas/model`。公开输入、金标、图像及原始归档分别存储。九套 Hub 来源的修订与逐文件摘要见[就绪回执](../reports/v3_s0_readiness/readiness.json)。Git 保存代码、协议、测试日志及封存摘要；公开模型和外部基准可按锁定版本重建，历史 MirrorQA/P5 源材料沿用 R0 的 NAS 路径。Conda 环境为 spatialframe，torch 2.5.1+cu121、transformers 5.6.0.dev0，本轮只安装 pyarrow 25.0.1，pip check 通过。接收期间发现一次断点下载可留下长度正确但摘要错误的分片；最终复算从磁盘重新读取全部固定文件校验 SHA-256。
+
+`TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v` 通过 613/613。[封存回执](../reports/v3_s0_readiness/seal.json) SHA-256 为 `f3523f79fe9923fa4a4eb22bb77c32d0397fab2ec0dbd0341e775a133ef33435`。本阶段模型下载、推理及复算已退出。下次续接进入总案 S1，基于本次排除清单实现确定性 SymPL 基线与姿态融合画布；验收按[总案阶段路线图](plan/symguard_unified_perspective_reasoning_v3.md)执行。
 
 ## ACL 匿名论文终审定稿及主仓归档
 

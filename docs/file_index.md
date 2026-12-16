@@ -15,7 +15,7 @@
 | [朝向估计](../src/mirrorframe/orient_3d_local.py) | 现行。裁剪图输出 360 概率、角统计量及置信度。相机坐标关键点可融合躯干朝向。 |
 | [冒烟脚本](../scripts/v3_s0_smoke.py) | 现行。读取冻结训练图及对应工具观察，运行两模型并写实测 JSON。 |
 | [S0 测试](../tests/test_v3_s0_readiness.py) | 现行。离线输入核验点投影、角跨零、姿态退化、像素编码和清单字段。 |
-| [S0 回执目录](../reports/v3_s0_readiness/README.md) | 生成及维护。包含协议、测试日志及就绪核验结果，完整资产存储在协议所列 NAS。 |
+| [S0 回执目录](../reports/v3_s0_readiness/README.md) | 生成及维护。包含协议、613 项单测日志、真实单卡冒烟、独立复算、九套来源的就绪回执及 seal.json；完整资产存储在协议所列 NAS。 |
 
 ## FrameGuard v2 · ACL 匿名审阅稿
 

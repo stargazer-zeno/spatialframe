@@ -1,4 +1,24 @@
 {
+  "comfort": {
+    "repeated_endpoints": {
+      "addressee": 80,
+      "camera": 100,
+      "intrinsic": 80,
+      "unspecified": 80
+    },
+    "scored_nonrepeated": {
+      "addressee": 2880,
+      "camera": 3600,
+      "intrinsic": 2880,
+      "unspecified": 0
+    },
+    "trajectories_by_frame": {
+      "addressee": 80,
+      "camera": 100,
+      "intrinsic": 80,
+      "unspecified": 80
+    }
+  },
   "complete_flip_pairs": 3364,
   "counts": {
     "3DSRBench/height_higher": 858,
@@ -16,6 +36,10 @@
     "BLINK/Multi-view_Reasoning": 133,
     "BLINK/Relative_Depth": 124,
     "BLINK/Spatial_Relation": 143,
+    "COMFORT/addressee": 2960,
+    "COMFORT/camera": 3700,
+    "COMFORT/intrinsic": 2960,
+    "COMFORT/unspecified": 2960,
     "CV-Bench/Depth": 600,
     "CV-Bench/Distance": 600,
     "CV-Bench/Relation": 650,
@@ -28,12 +52,15 @@
     "P5-CrossConsensus/screen": 283
   },
   "files": {
+    "original_3dsr_images.jsonl": "abf9433a9453942211b310cd7f620ea412be482500db918fe4d39fc400ee691f",
     "public_inputs/3DSRBench.jsonl": "92308a89052c0f3b858620b6529209595c06e51303e6858a43f8cbfd2c0c02bd",
     "public_inputs/BLINK.jsonl": "9b20741a7d13e7d9d2188d708247433606e79ca82f83ed5d9ca02e06b1a9f6c6",
+    "public_inputs/COMFORT.jsonl": "6d796376cde33034d6b96cae467654e5d8a199aed6703b90439049c1d616c2c6",
     "public_inputs/CV-Bench.jsonl": "87b4b5306ea1f53ddc3b0e7b201a746d76c3090e0ecdc4b55de0758a1156f3a3",
     "public_inputs/legacy.jsonl": "c569c3d680997a9bea292092d1eed945808cb05fef3f5bcc82c8af39f65b8141",
     "sealed_gold/3DSRBench.jsonl": "ebf093f5b46b630be9659dcbf11fd4ec4e09e9663b96e865a50bafacbead62ce",
     "sealed_gold/BLINK.jsonl": "d4679b72e8936a35be68ad7d38cee6485db9798634d4cb57a3808f23d9ebdf6a",
+    "sealed_gold/COMFORT.jsonl": "3a0fe7e3736868bb87ee50db9e548db008543377885c7bfc7793ef20775bff41",
     "sealed_gold/CV-Bench.jsonl": "59de3c59a4d9e13e79e87503843c5b1f01661d8627a086473e2e78662b2e993f",
     "sealed_gold/legacy.jsonl": "2857e4f67336f1c8d1c577a62108526207c71eb02f62d98b0a1aee80846be464"
   },
@@ -51,6 +78,106 @@
   },
   "mirrorqa_train_overlap": {
     "3DSRBench": {
+      "exact_pixel_ids": [
+        "2115d3cf553fe2478864e62c3e832e25e1d2bc0d6fac5c99265a44b281ff91f5",
+        "27344edf8ad11cedeba5369852e7da229f374e892dd7f43fadd98f7e79a3233a",
+        "358c55e61860f4431dd103c48481391c164fdffb07ecce64232e35b0478fc46f",
+        "39294f4d006ec98b8cfded5bc502b7981626a6c7496f93565ae42697231b5b1a",
+        "4b89eda44d1cd139c469c70193dbc7643b32b9f9534269a470adb5a511e2621f",
+        "4d012810c7fec923302faf65470bd4230b7ac77042384b1976fe0b15565cf515",
+        "61f51850e15209dc23853b26adafa7649bbd7190a5d6303e1dbe32a84be09d00",
+        "657dc62411129e4af9914bf96cea2b59a1c68bd159858693dc7da1b372b46615",
+        "72654db8c1d9b92fcf9acd3bc244a437df282dc809b64d27890a145ad478c77b",
+        "764c07b9cd02768ca1fd2c31ac8cd85ad3e420b1c640de73161a5dc2bc6593c3",
+        "83e3b04fb38f6c8be063b2dc31e05abed3a7d0b94fc970720ac8d8ba64fa879a",
+        "86f79c3ce2bbd43919d0d0a713560c51b33ea974a05cf0bd7c5b83b59e29c4b8",
+        "9298a21b1c46bbe85dfb71779b690d0e35913d49262e6906ec38bfdd47ce5b91",
+        "9d7b33697c665c837e081a66c235053e416a8b5cd13aaecb4d8e6587f98b1e19",
+        "9ebc806cf79120fedb9d1ac131d3af62df050dc85ae8c7ced28b4ee81257fc0c",
+        "a1b1e691031ac77dfb5381be7e2019b664531a449f8cb556f89ece53f48deb3c",
+        "a285476918c51e1d669cda084d07803a540620905434766a1295299a6ff2933d",
+        "b5a8fa494c883b4de857fa810f5fc7a1bc6ca85f4584630d5e18c96a53863d52",
+        "bf8e101f0c697733416075c7736c8056ff798c20c9184207ee28b06f45dbd627",
+        "fad0a92f1fadb37dcfdaad64541328619bda4c89c3da2e4d3163060785dbe30f"
+      ],
+      "exclude_ids": [
+        "2115d3cf553fe2478864e62c3e832e25e1d2bc0d6fac5c99265a44b281ff91f5",
+        "27344edf8ad11cedeba5369852e7da229f374e892dd7f43fadd98f7e79a3233a",
+        "358c55e61860f4431dd103c48481391c164fdffb07ecce64232e35b0478fc46f",
+        "39294f4d006ec98b8cfded5bc502b7981626a6c7496f93565ae42697231b5b1a",
+        "4b89eda44d1cd139c469c70193dbc7643b32b9f9534269a470adb5a511e2621f",
+        "4d012810c7fec923302faf65470bd4230b7ac77042384b1976fe0b15565cf515",
+        "61f51850e15209dc23853b26adafa7649bbd7190a5d6303e1dbe32a84be09d00",
+        "657dc62411129e4af9914bf96cea2b59a1c68bd159858693dc7da1b372b46615",
+        "72654db8c1d9b92fcf9acd3bc244a437df282dc809b64d27890a145ad478c77b",
+        "764c07b9cd02768ca1fd2c31ac8cd85ad3e420b1c640de73161a5dc2bc6593c3",
+        "83e3b04fb38f6c8be063b2dc31e05abed3a7d0b94fc970720ac8d8ba64fa879a",
+        "86f79c3ce2bbd43919d0d0a713560c51b33ea974a05cf0bd7c5b83b59e29c4b8",
+        "9298a21b1c46bbe85dfb71779b690d0e35913d49262e6906ec38bfdd47ce5b91",
+        "9d7b33697c665c837e081a66c235053e416a8b5cd13aaecb4d8e6587f98b1e19",
+        "9ebc806cf79120fedb9d1ac131d3af62df050dc85ae8c7ced28b4ee81257fc0c",
+        "a1b1e691031ac77dfb5381be7e2019b664531a449f8cb556f89ece53f48deb3c",
+        "a285476918c51e1d669cda084d07803a540620905434766a1295299a6ff2933d",
+        "b5a8fa494c883b4de857fa810f5fc7a1bc6ca85f4584630d5e18c96a53863d52",
+        "bf8e101f0c697733416075c7736c8056ff798c20c9184207ee28b06f45dbd627",
+        "fad0a92f1fadb37dcfdaad64541328619bda4c89c3da2e4d3163060785dbe30f"
+      ],
+      "exclude_source_groups": [
+        "0491dbfcdd58a2c6a0daf6427d594d277aeb89a1e9863d7ddb915df86fb6866c",
+        "12f0babc42ac091a5ddbe9934ae18757b34f5c922784015c686844e9c7a75cb9",
+        "1ae16c8e21aacbeefe57f2df9d88082a5ee7b461b811ab5811759b8a0f5dcce6",
+        "1da7ade01997db39045dbda194888522c1c72e9ada8f431ddc0df339e053e8b0",
+        "60ef1f598faec6fca5a2471d2548eb85a8bdf69edb98f88192f5b3b3503292db",
+        "63f64fbf963b21ed5a5bbb9830aed75b7c3ae5e7172342348f55593011164a54",
+        "90fa2bb166707cf054ca775c50ad246575d3c8fd188e29d10c95a0266198f1d2",
+        "dc74025c7c2184452675334a948236630713d557210fd3b4986a6cd0439ed5be",
+        "eb1a06a42c82d26938d5085b34cfce6cd14c9162b525055e2bd971a9c1c069fd"
+      ],
+      "pixel_count": 9,
+      "pixel_sha256": [
+        "129c73aa47d2d2dc7126fb6ed00e48a3f233893788fd59a0efc7a65be3d7fae6",
+        "33b36533ffb76641afc678db2157fca61f61b64c3d1eb3fc593a909ac381bc55",
+        "74164c8005763b6430c2c6f04f2435c0c64d647eb5f59ace21960f2a6e21e686",
+        "79232d965826ba73a78acbf6c04e05b4e1b3fcf32231c4a798ddf43c94b19954",
+        "7edc0f5b2236712e7ec11fbfdac7bcaa4cb7e6b9ff961175ea362949cc38ed29",
+        "8815420fdb28a09dda25a6b5e918aeb0130dd59c67a4cdfe7bd26e966eaeb54b",
+        "ac8b7f96f38c5446309aba7c5692a28cd971225e5e65ad349bd4ee12179192d4",
+        "c75bfc4929352681f12c9ad2324dd004a293e6e787ee56438b48acd06672e0d6",
+        "efab2a581fcd7b4d7aebd0db7c927d379d83b2aa86ebbe3bb002f34077752a27"
+      ],
+      "remaining_train_pixel_count_after_exclusions": 0,
+      "rendered_pixel_count": 0,
+      "train_source_ids_by_pixel": {
+        "129c73aa47d2d2dc7126fb6ed00e48a3f233893788fd59a0efc7a65be3d7fae6": [
+          "8edf65416c4be36af901"
+        ],
+        "33b36533ffb76641afc678db2157fca61f61b64c3d1eb3fc593a909ac381bc55": [
+          "f692db60874f89dc4aa4"
+        ],
+        "74164c8005763b6430c2c6f04f2435c0c64d647eb5f59ace21960f2a6e21e686": [
+          "455df95105280566f8a2"
+        ],
+        "79232d965826ba73a78acbf6c04e05b4e1b3fcf32231c4a798ddf43c94b19954": [
+          "c85a85dd7a54fa6dd55d"
+        ],
+        "7edc0f5b2236712e7ec11fbfdac7bcaa4cb7e6b9ff961175ea362949cc38ed29": [
+          "68b598a0ec49fc18f699"
+        ],
+        "8815420fdb28a09dda25a6b5e918aeb0130dd59c67a4cdfe7bd26e966eaeb54b": [
+          "131fbac56fd4b7057d20"
+        ],
+        "ac8b7f96f38c5446309aba7c5692a28cd971225e5e65ad349bd4ee12179192d4": [
+          "bfd3dceda874264bbfcd"
+        ],
+        "c75bfc4929352681f12c9ad2324dd004a293e6e787ee56438b48acd06672e0d6": [
+          "257d09bd57bc8d263f54"
+        ],
+        "efab2a581fcd7b4d7aebd0db7c927d379d83b2aa86ebbe3bb002f34077752a27": [
+          "9d6cf1fb4607d6c64a7d"
+        ]
+      }
+    },
+    "BLINK": {
       "exact_pixel_ids": [],
       "exclude_ids": [],
       "exclude_source_groups": [],
@@ -59,7 +186,7 @@
       "remaining_train_pixel_count_after_exclusions": 0,
       "train_source_ids_by_pixel": {}
     },
-    "BLINK": {
+    "COMFORT": {
       "exact_pixel_ids": [],
       "exclude_ids": [],
       "exclude_source_groups": [],
@@ -117,22 +244,77 @@
       "train_source_ids_by_pixel": {}
     }
   },
-  "original_3dsr_images": null,
-  "original_3dsr_images_pending": true,
+  "original_3dsr_images": {
+    "exclude_ids": [
+      "2115d3cf553fe2478864e62c3e832e25e1d2bc0d6fac5c99265a44b281ff91f5",
+      "27344edf8ad11cedeba5369852e7da229f374e892dd7f43fadd98f7e79a3233a",
+      "358c55e61860f4431dd103c48481391c164fdffb07ecce64232e35b0478fc46f",
+      "39294f4d006ec98b8cfded5bc502b7981626a6c7496f93565ae42697231b5b1a",
+      "4b89eda44d1cd139c469c70193dbc7643b32b9f9534269a470adb5a511e2621f",
+      "4d012810c7fec923302faf65470bd4230b7ac77042384b1976fe0b15565cf515",
+      "61f51850e15209dc23853b26adafa7649bbd7190a5d6303e1dbe32a84be09d00",
+      "657dc62411129e4af9914bf96cea2b59a1c68bd159858693dc7da1b372b46615",
+      "72654db8c1d9b92fcf9acd3bc244a437df282dc809b64d27890a145ad478c77b",
+      "764c07b9cd02768ca1fd2c31ac8cd85ad3e420b1c640de73161a5dc2bc6593c3",
+      "83e3b04fb38f6c8be063b2dc31e05abed3a7d0b94fc970720ac8d8ba64fa879a",
+      "86f79c3ce2bbd43919d0d0a713560c51b33ea974a05cf0bd7c5b83b59e29c4b8",
+      "9298a21b1c46bbe85dfb71779b690d0e35913d49262e6906ec38bfdd47ce5b91",
+      "9d7b33697c665c837e081a66c235053e416a8b5cd13aaecb4d8e6587f98b1e19",
+      "9ebc806cf79120fedb9d1ac131d3af62df050dc85ae8c7ced28b4ee81257fc0c",
+      "a1b1e691031ac77dfb5381be7e2019b664531a449f8cb556f89ece53f48deb3c",
+      "a285476918c51e1d669cda084d07803a540620905434766a1295299a6ff2933d",
+      "b5a8fa494c883b4de857fa810f5fc7a1bc6ca85f4584630d5e18c96a53863d52",
+      "bf8e101f0c697733416075c7736c8056ff798c20c9184207ee28b06f45dbd627",
+      "fad0a92f1fadb37dcfdaad64541328619bda4c89c3da2e4d3163060785dbe30f"
+    ],
+    "images": 3155,
+    "index": "/root/nas/datasets/spatial_benchmarks_v3/v1/original_3dsr_images.jsonl",
+    "pixel_sha256": [
+      "129c73aa47d2d2dc7126fb6ed00e48a3f233893788fd59a0efc7a65be3d7fae6",
+      "33b36533ffb76641afc678db2157fca61f61b64c3d1eb3fc593a909ac381bc55",
+      "74164c8005763b6430c2c6f04f2435c0c64d647eb5f59ace21960f2a6e21e686",
+      "79232d965826ba73a78acbf6c04e05b4e1b3fcf32231c4a798ddf43c94b19954",
+      "7edc0f5b2236712e7ec11fbfdac7bcaa4cb7e6b9ff961175ea362949cc38ed29",
+      "8815420fdb28a09dda25a6b5e918aeb0130dd59c67a4cdfe7bd26e966eaeb54b",
+      "ac8b7f96f38c5446309aba7c5692a28cd971225e5e65ad349bd4ee12179192d4",
+      "c75bfc4929352681f12c9ad2324dd004a293e6e787ee56438b48acd06672e0d6",
+      "efab2a581fcd7b4d7aebd0db7c927d379d83b2aa86ebbe3bb002f34077752a27"
+    ],
+    "referenced_images": 3153,
+    "sha256": "abf9433a9453942211b310cd7f620ea412be482500db918fe4d39fc400ee691f",
+    "unique_pixels": 3151,
+    "unreferenced_images": 2
+  },
+  "original_3dsr_images_pending": false,
+  "original_3dsr_intersections": {
+    "3DSRBench": 0,
+    "BLINK": 0,
+    "COMFORT": 0,
+    "CV-Bench": 2,
+    "MirrorQA": 23,
+    "P5-312": 0,
+    "P5-CrossConsensus": 0
+  },
   "p5_pairs": {
     "P5-312": 312,
     "P5-CrossConsensus": 121
   },
   "pairwise_pixels": {
     "3DSRBench / BLINK": 0,
+    "3DSRBench / COMFORT": 0,
     "3DSRBench / CV-Bench": 0,
     "3DSRBench / MirrorQA": 0,
     "3DSRBench / P5-312": 0,
     "3DSRBench / P5-CrossConsensus": 0,
+    "BLINK / COMFORT": 0,
     "BLINK / CV-Bench": 0,
     "BLINK / MirrorQA": 0,
     "BLINK / P5-312": 0,
     "BLINK / P5-CrossConsensus": 0,
+    "COMFORT / CV-Bench": 0,
+    "COMFORT / MirrorQA": 0,
+    "COMFORT / P5-312": 0,
+    "COMFORT / P5-CrossConsensus": 0,
     "CV-Bench / MirrorQA": 2,
     "CV-Bench / P5-312": 0,
     "CV-Bench / P5-CrossConsensus": 0,
@@ -140,9 +322,7 @@
     "MirrorQA / P5-CrossConsensus": 0,
     "P5-312 / P5-CrossConsensus": 270
   },
-  "pending_manifests": [
-    "COMFORT"
-  ],
+  "pending_manifests": [],
   "source_counts_3dsr": {
     "3DSRBench": 5157,
     "HSSD": 1666
@@ -156,6 +336,7 @@
   "unique_pixels": {
     "3DSRBench": 4925,
     "BLINK": 531,
+    "COMFORT": 1506,
     "CV-Bench": 1785,
     "MirrorQA": 3909,
     "P5-312": 312,
@@ -166,6 +347,7 @@
     "legacy",
     "BLINK",
     "CV-Bench",
-    "3DSRBench"
+    "3DSRBench",
+    "COMFORT"
   ]
 }

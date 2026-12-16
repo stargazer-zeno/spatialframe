@@ -115,6 +115,7 @@ def original_3dsr_images(references, train):
     """Decode the original released COCO/HSSD images once, including sources of FlipEval variants."""
     receipts = []
     source_pixels = set()
+    unreferenced = 0
     overlaps = defaultdict(set)
     for source, filename in [('3DSRBench','coco_images.zip'),('HSSD','images.zip')]:
         path = ASSETS/'raw'/source/filename
@@ -123,10 +124,12 @@ def original_3dsr_images(references, train):
             for member in archive.namelist():
                 if '__MACOSX' not in member:
                     by_name[Path(member).name].append(member)
+            referenced_members = set()
             for source_url, ids in sorted(references[source].items()):
                 key = Path(source_url).name
                 matches = by_name[key]
                 verify(len(matches)==1,f'original image lookup {source}/{key}: {matches}')
+                referenced_members.add(matches[0])
                 data = archive.read(matches[0])
                 pixels = pixel_hash(data)
                 source_pixels.add(pixels)
@@ -134,13 +137,21 @@ def original_3dsr_images(references, train):
                                      sha256=hashlib.sha256(data).hexdigest(),pixel_sha256=pixels))
                 if pixels in train:
                     overlaps[pixels].update(ids)
+            for member in sorted(set(archive.namelist())-referenced_members):
+                if '__MACOSX' in member or Path(member).suffix.lower() not in {'.jpg','.jpeg','.png'}:
+                    continue
+                data = archive.read(member)
+                receipts.append(dict(archive=filename, member=member, bytes=len(data), referenced=False,
+                                     sha256=hashlib.sha256(data).hexdigest(), pixel_sha256=pixel_hash(data)))
+                unreferenced += 1
     index = ASSETS/'original_3dsr_images.jsonl'
     content = ''.join(json.dumps(r,sort_keys=True)+'\n' for r in receipts).encode()
     if index.exists():
         verify(index.read_bytes()==content,'original source index changed')
     else:
         index.write_bytes(content)
-    return dict(images=len(receipts),unique_pixels=len(source_pixels),index=str(index),sha256=hashlib.sha256(content).hexdigest(),
+    return dict(images=len(receipts),referenced_images=len(receipts)-unreferenced,unreferenced_images=unreferenced,
+                unique_pixels=len(source_pixels),index=str(index),sha256=hashlib.sha256(content).hexdigest(),
                 pixel_sha256=sorted(overlaps),exclude_ids=sorted({i for ids in overlaps.values() for i in ids})), source_pixels
 
 
@@ -163,6 +174,9 @@ def recount(names=FILES, allow_pending_originals=False):
     sympl = Counter()
     provenance = Counter()
     references = defaultdict(lambda:defaultdict(set))
+    comfort_angles = defaultdict(list)
+    comfort_scored = Counter()
+    comfort_endpoints = Counter()
     for name in names:
         pub,gold = [ASSETS/d/(name+'.jsonl') for d in ('public_inputs','sealed_gold')]
         for path in (pub,gold):
@@ -194,6 +208,10 @@ def recount(names=FILES, allow_pending_originals=False):
                     source_group_by_id[uid] = r['source_group']
                     for h in pixels:
                         eval_images[bench][h].add(uid)
+                if bench=='COMFORT':
+                    comfort_angles[subset,r['source_group']].append(ref['rotation_deg'] % 360)
+                    comfort_endpoints[subset] += int(ref['repeated_endpoint'])
+                    comfort_scored[subset] += int(ref['answer_index'] is not None and not ref['repeated_endpoint'])
                 if ref.get('pair_id'):
                     pairs[bench][ref['pair_id']].add((subset,r['image_sha256']))
                 if bench=='3DSRBench':
@@ -208,6 +226,10 @@ def recount(names=FILES, allow_pending_originals=False):
     for bench,n in ([('P5-CrossConsensus',121),('P5-312',312)] if 'legacy' in names else []):
         verify(len(pairs[bench])==n and all({x[0] for x in v}=={'body','screen'} and
                len({x[1] for x in v})==1 for v in pairs[bench].values()),'P5 pair mismatch')
+    for (frame,group), angles in comfort_angles.items():
+        verify(len(angles)==37 and len(set(angles))==36,'COMFORT rotation coverage: '+group)
+    comfort = dict(trajectories_by_frame=Counter(f for f,g in comfort_angles),
+                   repeated_endpoints=comfort_endpoints,scored_nonrepeated=comfort_scored)
     overlap = {}
     for b,pix in eval_images.items():
         hits = sorted(train & pix.keys())
@@ -236,7 +258,7 @@ def recount(names=FILES, allow_pending_originals=False):
         remaining = {h for h in train & eval_images[bench].keys() if eval_images[bench][h]-excluded}
         verify(not remaining and set(exact_ids)<=excluded,'train pixels remain after exclusions')
         entry['remaining_train_pixel_count_after_exclusions'] = len(remaining)
-    return dict(counts=counts, original_3dsr_images=originals, original_3dsr_images_pending=originals_pending,
+    return dict(counts=counts, comfort=comfort, original_3dsr_images=originals, original_3dsr_images_pending=originals_pending,
                 original_3dsr_intersections=original_intersections, train_unique_pixels=len(train), folds=fold_counts,
                 complete_flip_pairs=sum(v=={True,False} for v in flip.values()),
                 unpaired_flip_groups=sum(len(v)==1 for v in flip.values()),sympl=sympl,
@@ -277,6 +299,8 @@ def publish(available=False):
         for name, sha in receipt['files'].items():
             expected = lock[repo][name]
             verify((dest/name).stat().st_size==expected['size'],name)
+            if not available:
+                verify(file_hash(dest/name)==sha,'on-disk snapshot SHA-256: '+name)
             if expected.get('lfs'):
                 verify(sha==expected['lfs']['sha256'],name)
         snapshots[repo] = dict(path=str(path),sha256=file_hash(path),**receipt)
