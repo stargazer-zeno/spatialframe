@@ -1862,4 +1862,5 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/v3_s2_recount.py` verifies the adapter memberships, reload fingerprints, blind matrices and decoded-image exclusion before producing a seal and dev-only comparisons.
 - `tests/test_v3_s2_oof_dual_stream.py` checks prompt rotation, group isolation, probability alignment, crop bearings and fault applicability with synthetic fixtures.
 - [S2 报告](../reports/v3_s2_oof_dual_stream/README.md) describes the public and supervised inputs, derived-label scope, commands, registered protocol and generated audit artifacts.
+- [S2 protocol](../reports/v3_s2_oof_dual_stream/protocol.json) freezes the train-label and fold hashes, LoRA and optimization settings, rotation and dev inference protocol.
 - `artifacts/runs/v3_s2_*/` contains generated transfer-required NAS inputs, labels, canvases, weights, training logs and predictions. Corpus and blind manifests bind the files used by each completed stage.

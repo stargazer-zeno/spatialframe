@@ -8,6 +8,8 @@
 
 运行目录为 `artifacts/runs/v3_s2_20261216T115733Z_pengxingchen-91`。早期目录 `artifacts/runs/v3_s2_20261216T115419Z_pengxingchen-91` 在合成题含 “front paw” 时因自然语言关系解析歧义退出，仅产生部分画布。正式派生题直接向同一渲染器传入结构化关系。初步检查 2,247 训练图像对 9,905 题所有公开输入帧精确像素交集为零。开发集与外部基准评分均待两基座盲封存。
 
+独立预检已完成。正式语料 4,322 条：Body 2,247、Camera 900、Allo 900、XView 275；五折各 852、865、878、867、860 条，共 2,246 个 R0 来源组。2,247 张原图和 275 张派生拼图对评测集及跨折像素冲突均为零。四类故障共 1,206 条。最终训练清单 SHA-256 `c1e5971a93ffdf179134eabcff3cd179d726edcbcd6df57352fbc8607869a606`，对应标签 `93ae863e1c79b7bf75b05b35fba1f8dbddc2c5ff601734adf7f7f3c692f278e5`。NAS 目录下 corpus_release.json、preflight.json 及 eval.json 固定实际输入。正式训练只读取 release 清单，目录内 train.json、train_complete.json 和 train_qualified.json 是先前的语料筛选记录。
+
 ## SymGuard S1 · 已封存
 
 主控 pengxingchen-91，共享 NAS 独立工作树 symguard-v3，分支 research/symguard-v3-20261216，S0 交接提交 504dddee。12,152 个公开 ID 在开封标签前冻结。9,731 个 S0 文件哈希、9,025 种解码 RGB，MirrorQA train 对所有入选评测图像的精确像素交集为 0。物理运行按文件哈希合并多题。深度别名已对照真实输出，其中 706 个可互换；每个输入的原始几何与题目词表均保留。
