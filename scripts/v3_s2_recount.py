@@ -101,7 +101,7 @@ def audit(run):
     inp,train,ev=preflight(run)
     weights={}
     proofs={}
-    files={k:file_hash(run/k) for k in ('train_release.json','labels_release.json','eval.json','corpus_release.json')}
+    files={k:file_hash(run/k) for k in ('train_release.json','labels_release.json','eval.json','corpus_release.json','protocol.json','preflight.json')}
     for model,seeds in MODELS.items():
         chunks=[]
         for fold,seed in [*((f,20261125) for f in range(5)),*((None,s) for s in seeds)]:
@@ -122,7 +122,7 @@ def audit(run):
                 require(file_hash(root/name)==sha,'weights changed')
             weights[model+'/'+tag]=dict(receipt=file_hash(root/'receipt.json'),weights=receipt['files']['adapter_model.safetensors'])
             ident=receipt['identity']
-            require(ident['inputs']=={k:files[k] for k in ('train_release.json','labels_release.json','eval.json','corpus_release.json')} and ident['model']==model and ident['tag']==tag and ident['seed']==seed,'adapter input identity')
+            require(ident['inputs']=={k:files[k] for k in ('train_release.json','labels_release.json','eval.json','corpus_release.json','protocol.json','preflight.json')} and ident['model']==model and ident['tag']==tag and ident['seed']==seed,'adapter input identity')
             p=run/'blind'/(model+'_'+tag+'.jsonl')
             predrec=json.loads(p.with_suffix('.receipt.json').read_bytes())
             require(predrec['identity']==dict(**ident,adapter=weights[model+'/'+tag]['receipt']),'forward adapter')
@@ -147,6 +147,7 @@ def audit(run):
 
 
 def score(run,report):
+    require(file_hash(run/'protocol.json')==file_hash(report/'protocol.json'),'protocol identity')
     inp,train,ev,seal,proofs=audit(run)
     save_new(report/'seal.json',seal)
     labels=json.loads(checked(run/'labels_release.json',seal['files']['labels_release.json']))

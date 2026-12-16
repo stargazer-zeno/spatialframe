@@ -212,7 +212,10 @@ def main(run,name):
     blind.mkdir(exist_ok=True)
     weights=run/'weights'/name
     weights.mkdir(parents=True,exist_ok=True)
-    files={k:file_hash(run/k) for k in ('train_release.json','labels_release.json','eval.json','corpus_release.json')}
+    files={k:file_hash(run/k) for k in ('train_release.json','labels_release.json','eval.json','corpus_release.json','protocol.json','preflight.json')}
+    preflight=json.loads((run/'preflight.json').read_bytes())
+    if preflight['pixel_overlap'] or preflight['cross_fold_pixels'] or any(files[k]!=v for k,v in preflight['files'].items()):
+        raise ValueError('preflight mismatch')
     corpus=json.loads((run/'corpus_release.json').read_bytes())
     if any(files[k]!=v for k,v in corpus['files'].items()) or len(train)!=len(labels) or len(evaluation)!=12129:
         raise ValueError('corpus input identity')
