@@ -2,13 +2,13 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## SymGuard S1 · 正在单卡提取，尚未盲计分
+## SymGuard S1 · 主缓存已封存，正在补充观测与盲推理
 
 主控 `pengxingchen-91`，工作树 `symguard-v3`，任务分支 `research/symguard-v3-20261216`，S0 交接提交 `504dddee`。12,152 个执行 ID 和 9,731 个唯一图像哈希已冻结，见 [S1 协议与运行说明](../reports/v3_s1_up_sympl/README.md)。外部与 MirrorQA test 金标封闭。
 
 当前运行 `artifacts/runs/v3_s1_20261216T051701Z_pengxingchen-91`，源码提交 `801bce79`，gpuq `20261216T051701Z-91-4846b114`，节点 93 / RTX 4090，GPU `GPU-6f7e4165-29ee-384a-3134-27ff388f0a97`。进程身份与实际状态见该作业的 worker-status 和 queue-status。前两次启动 `20261216T051354Z-91-eea7c12b`、`20261216T051514Z-91-c2c972f0` 已退出，分别因 cuDNN 库查找路径和 Python 导入路径失败，没有生成推理缓存。CUDA 版 ONNX Runtime 1.20.2 位于首个运行目录的 runtime 子目录，共享 Conda 环境保持原版本。
 
-当前写者在监测运行。待全图缓存封存后，补充公开名词与 A/B 图元绑定，按协议生成两模型盲预测、只开封 dev、独立复算和交付。S1 成绩、全量测试与最终推送均待验收。
+主提取作业已于 07:18 UTC 确认成功退出，geometry_seal.json 的 SHA-256 为 152a1653981bfbfa1cc096b3b140ac7cd41be429bab85de7418d3f7736e9aedb。9,731 个文件键对应 9,025 种解码 RGB，逐组核对重复编码的深度文件摘要全部一致，像素交集为零。单卡补充观测作业 20261216T071819Z-91-8d927b7b 已提交，公开名词与 A/B 图元绑定完成后生成画布、两模型盲预测、dev 诊断并独立复算。当前写者仍在运行，实际队列位置与后续作业身份见运行目录内的 controller.log 和 s1_jobs.json。S1 成绩、全量测试与最终推送均待验收。
 
 ## SymGuard S0 · 已封存
 
