@@ -5,6 +5,7 @@ is bound to its corpus, code, model and configuration before reuse.
 """
 import argparse
 import io
+from importlib.metadata import version
 import json
 import math
 import os
@@ -228,11 +229,12 @@ def main(run,name):
     if any(base.get(k)!=v for k,v in expected.items() if k.endswith(('.safetensors','.json','.jinja')) or k=='merges.txt'):
         raise ValueError('base fingerprint mismatch')
     code={p.name:file_hash(p) for p in (Path(__file__),Path(__file__).with_name('v3_s2_build_corpus.py'),Path(__file__).with_name('v2_r3_train.py'))}
+    versions={pkg:version(pkg) for pkg in ('torch','transformers','peft','Pillow','safetensors')}
     folds=[]
     for fold,seed in [*((f,SEED) for f in range(5)),*((None,s) for s in MODELS[name])]:
         tag=f'fold_{fold}' if fold is not None else f'seed_{seed}'
         rows,held=partition(train,fold)
-        identity=dict(model=name,base=base,code=code,inputs=files,tag=tag,seed=seed)
+        identity=dict(model=name,base=base,code=code,inputs=files,versions=versions,tag=tag,seed=seed)
         print('fit',name,tag,len(rows),flush=True)
         net=fit(run,weights/tag,name,proc,rows,labels,seed,identity)
         dest=blind/(name+'_'+tag+'.jsonl')
