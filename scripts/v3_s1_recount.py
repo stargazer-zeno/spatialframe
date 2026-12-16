@@ -9,6 +9,9 @@ from collections import Counter,defaultdict
 import hashlib
 import json
 import math
+import io
+import struct
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from v3_s1_extract_and_baseline import ASSETS,checked,digest,inputs,save_new
@@ -36,6 +39,49 @@ def registered(report):
     selected = [rows[k] for k in manifest['ids']]
     require(len(set(manifest['ids']))==len(selected),'duplicate evaluation ID')
     return proto,manifest,selected
+
+
+def pixels(run,report):
+    """Independently audit decoded RGB identity on the frozen S1 population."""
+    from PIL import Image
+    proto,manifest,rows = registered(report)
+    dest = run/'pixel_audit.json'
+    if dest.exists():
+        receipt = json.loads(dest.read_bytes())
+        require(receipt['protocol']==proto['ordered_manifest_sha256'] and receipt['remaining_overlap']==0,
+                'pixel audit mismatch')
+        return receipt
+    paths, train, evaluation = {},set(),defaultdict(set)
+    for row in rows:
+        for a in [row,*row['extra_images']]:
+            key = a['image_sha256']
+            paths[key] = ASSETS/a['image']
+            if row['benchmark']=='MirrorQA' and row['subset']=='train':
+                train.add(key)
+            else:
+                evaluation[row['benchmark']].add(key)
+    def decode(pair):
+        key,path = pair
+        with Image.open(io.BytesIO(checked(path,key))) as source:
+            im = source.convert('RGB')
+            h = hashlib.sha256(struct.pack('>II',*im.size))
+            h.update(im.tobytes())
+        return key,h.hexdigest()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        rgb = dict(pool.map(decode,paths.items()))
+    train_pixels = {rgb[key] for key in train}
+    overlaps = {b:len(train_pixels & {rgb[k] for k in keys}) for b,keys in evaluation.items()}
+    require(not any(overlaps.values()),'decoded RGB overlap with MirrorQA train')
+    s0 = report.parent/'v3_s0_readiness'
+    seal0 = json.loads(checked(s0/'seal.json','f3523f79fe9923fa4a4eb22bb77c32d0397fab2ec0dbd0341e775a133ef33435'))
+    exclusions = json.loads(checked(s0/'readiness.json',seal0['reports']['readiness.json']))['mirrorqa_train_overlap']
+    forbidden = {uid for entry in exclusions.values() for uid in entry['exclude_ids']}
+    require(forbidden.isdisjoint(manifest['ids']) and forbidden.isdisjoint(manifest['p5_aliases']),'S0 exclusion')
+    result = dict(protocol=proto['ordered_manifest_sha256'],encoded_images=len(paths),decoded_images=len(set(rgb.values())),
+                  train_pixels=len(train_pixels),per_benchmark_overlap=overlaps,remaining_overlap=sum(overlaps.values()),
+                  s0_excluded_ids=len(forbidden))
+    save_new(dest,result)
+    return result
 
 
 def audit_output(item,n):
@@ -79,7 +125,8 @@ def blind_records(run,report):
 
 def seal(run,report):
     files = blind_records(run,report)
-    for name in ('geometry_seal.json','supplement_seal.json','layouts.json','samples.json','device.json'):
+    pixels(run,report)
+    for name in ('geometry_seal.json','supplement_seal.json','layouts.json','samples.json','device.json','pixel_audit.json'):
         files[name] = file_hash(run/name)
     save_new(run/'blind/seal.json',dict(files=files,protocol=file_hash(report/'protocol.json'),
         population=file_hash(report/'protocol_eval_v3.json'),dev_gold_opened=False,
@@ -300,7 +347,7 @@ def recount(run,report):
     for r in rows:
         quality[r['benchmark']].update(layouts[r['id']]['UP-SymPL']['flags'])
     result = dict(quality_flags_by_benchmark=quality,ids=len(rows),images=len(images),layouts=2*len(rows),p5_aliases=len(manifest['p5_aliases']),
-                  design=audit_design(report),public_counts={'/'.join(k):v for k,v in sorted(bins.items())},model_scores=scores,
+                  design=audit_design(report),pixel_audit=pixels(run,report),public_counts={'/'.join(k):v for k,v in sorted(bins.items())},model_scores=scores,
                   geometric_correct=geo,sample_plates=len(samples),overlay_images=len(extra),gold_partition='MirrorQA/dev only')
     save_new(report/'independent_recount.json',result)
 
@@ -355,8 +402,8 @@ def release(run,report):
 
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=['seal','diagnose','recount','release'])
+    p.add_argument('action',choices=['pixels','seal','diagnose','recount','release'])
     p.add_argument('run',type=Path)
     p.add_argument('report',type=Path)
     args = p.parse_args()
-    {'seal':seal,'diagnose':diagnose,'recount':recount,'release':release}[args.action](args.run,args.report)
+    {'pixels':pixels,'seal':seal,'diagnose':diagnose,'recount':recount,'release':release}[args.action](args.run,args.report)
