@@ -193,6 +193,23 @@ def body_layout(row,cache,up):
     if idx is None:
         flags.add('missing_entity')
     m = margin(transverse,sigma)
+    if animal and len(opts)==4 and any('hind' in option for option in opts):
+        # The four-way endpoint also has a front/hind boundary. Differentiate
+        # the difference of distances to the nearest visible limb in each pair.
+        delta = []
+        for branch in (range(5,11),range(11,17)):
+            vectors = [np.array([x-pts[i][0],y-pts[i][1]]) for i in branch if pts[i][2]>=.2]
+            if not vectors:
+                break
+            delta.append(min(vectors,key=np.linalg.norm))
+        if len(delta)==2:
+            distances = np.linalg.norm(delta,axis=1)
+            units = delta/np.maximum(distances[:,None],1e-9)
+            diff_sd = max(.5,sigma_x)*math.sqrt(2+np.linalg.norm(units[0]-units[1])**2)
+            m = min(m,margin(distances[1]-distances[0],diff_sd))
+        else:
+            m = 0.
+            flags.add('missing_entity')
     if m<.5:
         flags.add('narrow_wedge')
     return finish(im,row['question']+' The highlighted joint marks the selected candidate.',
