@@ -1,0 +1,148 @@
+{
+ "design": {
+  "comfort_frame_trajectories": 260,
+  "complete_flip_pairs": 1072,
+  "official_unpaired_entries": 19,
+  "p5_memberships": {
+   "P5-312": 624,
+   "P5-CrossConsensus": 457
+  },
+  "train_pixel_exclusions": "S0 source-group-expanded exclusions applied before selection"
+ },
+ "geometric_correct": {
+  "fused": 365,
+  "raw": 365
+ },
+ "gold_partition": "MirrorQA/dev only",
+ "ids": 12152,
+ "images": 9731,
+ "layouts": 24304,
+ "model_scores": {
+  "Qwen2.5-VL-7B-Instruct/Direct-Cyclic": {
+   "all_rotations": 109,
+   "correct": 258,
+   "total": 556
+  },
+  "Qwen2.5-VL-7B-Instruct/SymPL-Det": {
+   "all_rotations": 25,
+   "correct": 260,
+   "total": 556
+  },
+  "Qwen2.5-VL-7B-Instruct/UP-SymPL-Geo": {
+   "all_rotations": 101,
+   "correct": 255,
+   "total": 556
+  },
+  "Qwen3.5-4B/Direct-Cyclic": {
+   "all_rotations": 46,
+   "correct": 308,
+   "total": 556
+  },
+  "Qwen3.5-4B/SymPL-Det": {
+   "all_rotations": 48,
+   "correct": 263,
+   "total": 556
+  },
+  "Qwen3.5-4B/UP-SymPL-Geo": {
+   "all_rotations": 0,
+   "correct": 244,
+   "total": 556
+  }
+ },
+ "overlay_images": 590,
+ "p5_aliases": 371,
+ "pixel_audit": {
+  "decoded_images": 9025,
+  "encoded_images": 9731,
+  "per_benchmark_overlap": {
+   "3DSRBench": 0,
+   "BLINK": 0,
+   "COMFORT": 0,
+   "CV-Bench": 0,
+   "MirrorQA": 0,
+   "P5-312": 0,
+   "P5-CrossConsensus": 0
+  },
+  "protocol": "27752b0b6cc499db264296eee7d01a8f032ef85cbed6353a83ea62435d7053f5",
+  "remaining_overlap": 0,
+  "s0_excluded_ids": 21,
+  "train_pixels": 2247
+ },
+ "public_counts": {
+  "3DSRBench/height_higher": 150,
+  "3DSRBench/multi_object_closer_to": 152,
+  "3DSRBench/multi_object_facing": 494,
+  "3DSRBench/multi_object_parallel": 150,
+  "3DSRBench/multi_object_same_direction": 151,
+  "3DSRBench/multi_object_viewpoint_towards_object": 151,
+  "3DSRBench/orientation_in_front_of": 448,
+  "3DSRBench/orientation_on_the_left": 467,
+  "BLINK/Multi-view_Reasoning": 133,
+  "BLINK/Relative_Depth": 124,
+  "BLINK/Spatial_Relation": 143,
+  "COMFORT/addressee": 960,
+  "COMFORT/camera": 1200,
+  "COMFORT/intrinsic": 960,
+  "CV-Bench/Depth": 600,
+  "CV-Bench/Distance": 600,
+  "CV-Bench/Relation": 649,
+  "MirrorQA/dev": 556,
+  "MirrorQA/test": 1107,
+  "MirrorQA/train": 2247,
+  "P5-312/body": 235,
+  "P5-312/screen": 187,
+  "P5-CrossConsensus/body": 108,
+  "P5-CrossConsensus/screen": 180
+ },
+ "quality_flags_by_benchmark": {
+  "3DSRBench": {
+   "clean": 826,
+   "high_orient_entropy": 420,
+   "missing_entity": 91,
+   "multi_instance_ambiguous": 716,
+   "narrow_wedge": 654
+  },
+  "BLINK": {
+   "clean": 158,
+   "high_orient_entropy": 87,
+   "missing_entity": 90,
+   "multi_instance_ambiguous": 18,
+   "narrow_wedge": 128,
+   "unsupported_predicate": 56
+  },
+  "COMFORT": {
+   "clean": 2183,
+   "high_orient_entropy": 236,
+   "multi_instance_ambiguous": 208,
+   "narrow_wedge": 618
+  },
+  "CV-Bench": {
+   "clean": 492,
+   "missing_entity": 244,
+   "multi_instance_ambiguous": 1138,
+   "narrow_wedge": 207
+  },
+  "MirrorQA": {
+   "clean": 2087,
+   "high_orient_entropy": 117,
+   "missing_entity": 363,
+   "multi_instance_ambiguous": 84,
+   "narrow_wedge": 1511
+  },
+  "P5-312": {
+   "clean": 205,
+   "high_orient_entropy": 41,
+   "missing_entity": 48,
+   "multi_instance_ambiguous": 28,
+   "narrow_wedge": 163
+  },
+  "P5-CrossConsensus": {
+   "clean": 161,
+   "high_orient_entropy": 29,
+   "missing_entity": 30,
+   "multi_instance_ambiguous": 27,
+   "narrow_wedge": 77
+  }
+ },
+ "sample_plates": 12
+}

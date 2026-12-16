@@ -1853,3 +1853,4 @@ GPU驻留运行记录：`artifacts/trajectory_sft_v1/gpu_hold.json` 保存驻留
 - `scripts/v3_s1_supplement.py` grounds compound BLINK entity phrases and printed A/B markers on the frozen depth cache and writes a digest-bound sparse observation overlay.
 - `scripts/v3_s1_recount.py` validates both blind model axes before sealing, scores official dev only, and independently counts probabilities, samples, public IDs, and cache checksums.
 - [S1 正式样张](../reports/v3_s1_up_sympl/samples/) 共 12 张。输入为冻结公开题、实际源图与已封存三维观测，按 v3_s1_baselines.layouts 生成。逐张图像来源、几何标志与 SHA-256 见 NAS 运行目录的 samples.json。
+- [S1 发布回执](../reports/v3_s1_up_sympl/seal.json) 索引独立复算、开发集诊断、原始测试日志、12 张真实样张和 NAS 的逐图／逐题 SHA 清单。实际输入与输出由 S1 提取、渲染及复算命令生成。

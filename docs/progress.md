@@ -2,13 +2,25 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## SymGuard S1 · 主缓存已封存，正在补充观测与盲推理
+## SymGuard S1 · 已封存
 
-主控 `pengxingchen-91`，工作树 `symguard-v3`，任务分支 `research/symguard-v3-20261216`，S0 交接提交 `504dddee`。12,152 个执行 ID 和 9,731 个唯一图像哈希已冻结，见 [S1 协议与运行说明](../reports/v3_s1_up_sympl/README.md)。外部与 MirrorQA test 金标封闭。
+主控 pengxingchen-91，共享 NAS 独立工作树 symguard-v3，分支 research/symguard-v3-20261216，S0 交接提交 504dddee。12,152 个公开 ID 在开封标签前冻结。9,731 个 S0 文件哈希、9,025 种解码 RGB，MirrorQA train 对所有入选评测图像的精确像素交集为 0。物理运行按文件哈希合并多题。深度别名已对照真实输出，其中 706 个可互换；每个输入的原始几何与题目词表均保留。
 
-当前运行 `artifacts/runs/v3_s1_20261216T051701Z_pengxingchen-91`，源码提交 `801bce79`，gpuq `20261216T051701Z-91-4846b114`，节点 93 / RTX 4090，GPU `GPU-6f7e4165-29ee-384a-3134-27ff388f0a97`。进程身份与实际状态见该作业的 worker-status 和 queue-status。前两次启动 `20261216T051354Z-91-eea7c12b`、`20261216T051514Z-91-c2c972f0` 已退出，分别因 cuDNN 库查找路径和 Python 导入路径失败，没有生成推理缓存。CUDA 版 ONNX Runtime 1.20.2 位于首个运行目录的 runtime 子目录，共享 Conda 环境保持原版本。
+[协议、命令及样张说明](../reports/v3_s1_up_sympl/README.md) · [盲评封存](../reports/v3_s1_up_sympl/blind_seal.json) · [dev 诊断](../reports/v3_s1_up_sympl/dev_diagnostics.json) · [独立复核](../reports/v3_s1_up_sympl/independent_recount.json)。每个未微调模型覆盖 9,905 道 Direct 与 SymPL-Det。只开封 MirrorQA dev，MirrorQA test、P5 和外部基准维持 S4 一次性开封。下列结果为 dev 平均循环概率读出。
 
-主提取作业已于 07:18 UTC 确认成功退出，geometry_seal.json 的 SHA-256 为 152a1653981bfbfa1cc096b3b140ac7cd41be429bab85de7418d3f7736e9aedb。9,731 个文件键对应 9,025 种解码 RGB，逐组核对重复编码的深度文件摘要全部一致，像素交集为零。单卡补充观测作业 20261216T071819Z-91-8d927b7b 已提交，公开名词与 A/B 图元绑定完成后生成画布、两模型盲预测、dev 诊断并独立复算。当前写者仍在运行，实际队列位置与后续作业身份见运行目录内的 controller.log 和 s1_jobs.json。S1 成绩、全量测试与最终推送均待验收。
+- Qwen2.5-VL-7B-Instruct，Direct / SymPL-Det / UP-SymPL 画布分别为 258/556、260/556、255/556。
+- Qwen3.5-4B，Direct / SymPL-Det / UP-SymPL 画布分别为 308/556、263/556、244/556。
+
+运行位于 artifacts/runs/v3_s1_20261216T051701Z_pengxingchen-91。原始图与模型引用 S0 文件清单，R2/R5 局部观察沿用其盲封存。完整深度、后验、画布和逐旋转分数保留于 NAS。Git 保存发布报告、12 张样张与测试日志，完整运行跨非 NAS 环境需转移。实际 GPU 作业均已成功退出：
+
+- Qwen2.5-VL-7B-Instruct：20261216T073931Z-91-31fffb39，节点 efc06db748fc，源码 0f14e242fedc70d449670e5a5023bf8f8d051642
+- Qwen3.5-4B：20261216T092940Z-91-ac894e90，节点 efc06db748fc，源码 fa8387bf49209f53b33587e2edcad9ce68a8b250
+- extract：20261216T051701Z-91-4846b114，节点 efc06db748fc，源码 801bce791ae865620a8c3b96087874b08f648aa2
+- supplement：20261216T071819Z-91-8d927b7b，节点 efc06db748fc，源码 d6c4cced772b63a76238e92ea435cd1383a8698d
+
+两个早期启动 20261216T051354Z-91-eea7c12b、20261216T051514Z-91-c2c972f0 因 CUDA 动态库与 Python 导入路径退出；没有合入其推理记录。RTMW 的 CUDA 运行时为首个尝试目录中的 ONNX Runtime GPU 1.20.2。控制端依赖检查通过。全套 TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v 通过 631 项，日志 SHA-256 25234d36722d50d705004e9115f862c3b4661512a6966822813d647dc92a13ea。发布回执 SHA-256 fe9cc2e20144afa93558000dc5d9771110296b98dc33e09428fe6e09fb9bc379。计算与队列监测均已结束，推送结果另见交付消息。
+
+下次按[设计路线图](plan/symguard_unified_perspective_reasoning_v3.md)进入 S2，仅以 MirrorQA train 2,247 条及其无泄漏派生视图建立五折训练，验收须验证 OOF 与来源组隔离，继续保护外部金标。
 
 ## SymGuard S0 · 已封存
 

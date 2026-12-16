@@ -1,0 +1,261 @@
+{
+ "available": {
+  "fused": 501,
+  "raw": 501
+ },
+ "blind_seal": "267af15aa481f84da648b042fe043ff81d7b418cd1df4bf2959aa18413a01b45",
+ "derived_labels": "Deterministic functions of detector boxes, not human evidence.",
+ "dev": 556,
+ "fused_minus_raw": {
+  "delta": 0.0,
+  "draws": 2000,
+  "groups": 553,
+  "lower": 0.0,
+  "seed": 20260920,
+  "upper": 0.0
+ },
+ "fusion_changes": {
+  "fused_only": 0,
+  "raw_only": 0
+ },
+ "geo_endpoint": "geometric_index; model tables report cyclic VLM readout of the same canvas",
+ "geometry": {
+  "Dev-Allo": {
+   "accuracy": 0.4768339768339768,
+   "correct": 247,
+   "total": 518
+  },
+  "Dev-Screen": {
+   "accuracy": 1.0,
+   "correct": 538,
+   "total": 538
+  },
+  "fused": {
+   "accuracy": 0.6564748201438849,
+   "correct": 365,
+   "total": 556
+  },
+  "raw": {
+   "accuracy": 0.6564748201438849,
+   "correct": 365,
+   "total": 556
+  }
+ },
+ "heldout_gold_opened": false,
+ "margin_bins": [
+  {
+   "accuracy": 0.6774193548387096,
+   "lower": 0.0,
+   "mean_margin": 0.038509721896128765,
+   "n": 31,
+   "upper": 0.1
+  },
+  {
+   "accuracy": 0.6666666666666666,
+   "lower": 0.1,
+   "mean_margin": 0.156367652211227,
+   "n": 30,
+   "upper": 0.2
+  },
+  {
+   "accuracy": 0.6285714285714286,
+   "lower": 0.2,
+   "mean_margin": 0.26408254418038596,
+   "n": 35,
+   "upper": 0.3
+  },
+  {
+   "accuracy": 0.6444444444444445,
+   "lower": 0.3,
+   "mean_margin": 0.34869168230211955,
+   "n": 45,
+   "upper": 0.4
+  },
+  {
+   "accuracy": 0.7714285714285715,
+   "lower": 0.4,
+   "mean_margin": 0.4581763508041125,
+   "n": 35,
+   "upper": 0.5
+  },
+  {
+   "accuracy": 0.7142857142857143,
+   "lower": 0.5,
+   "mean_margin": 0.5506889892755785,
+   "n": 56,
+   "upper": 0.6
+  },
+  {
+   "accuracy": 0.7708333333333334,
+   "lower": 0.6,
+   "mean_margin": 0.6525502323674873,
+   "n": 48,
+   "upper": 0.7
+  },
+  {
+   "accuracy": 0.7586206896551724,
+   "lower": 0.7,
+   "mean_margin": 0.7502008841472364,
+   "n": 58,
+   "upper": 0.8
+  },
+  {
+   "accuracy": 0.7083333333333334,
+   "lower": 0.8,
+   "mean_margin": 0.8553226333235942,
+   "n": 72,
+   "upper": 0.9
+  },
+  {
+   "accuracy": 0.8131868131868132,
+   "lower": 0.9,
+   "mean_margin": 0.9616834865005157,
+   "n": 91,
+   "upper": 1.0
+  }
+ ],
+ "models": {
+  "Qwen2.5-VL-7B-Instruct": {
+   "all_rotations_correct": {
+    "Direct-Cyclic": {
+     "accuracy": 0.1960431654676259,
+     "correct": 109,
+     "total": 556
+    },
+    "SymPL-Det": {
+     "accuracy": 0.044964028776978415,
+     "correct": 25,
+     "total": 556
+    },
+    "UP-SymPL-Geo": {
+     "accuracy": 0.18165467625899281,
+     "correct": 101,
+     "total": 556
+    }
+   },
+   "box_derived": {
+    "Dev-Allo": {
+     "accuracy": 0.48841698841698844,
+     "correct": 253,
+     "total": 518
+    },
+    "Dev-Screen": {
+     "accuracy": 0.8810408921933085,
+     "correct": 474,
+     "total": 538
+    }
+   },
+   "symbolic_and_direct": {
+    "Direct-Cyclic": {
+     "accuracy": 0.46402877697841727,
+     "correct": 258,
+     "total": 556
+    },
+    "SymPL-Det": {
+     "accuracy": 0.4676258992805755,
+     "correct": 260,
+     "total": 556
+    },
+    "UP-SymPL-Geo": {
+     "accuracy": 0.45863309352517984,
+     "correct": 255,
+     "total": 556
+    }
+   },
+   "up_minus_det": {
+    "delta": -0.008992805755395683,
+    "draws": 2000,
+    "groups": 553,
+    "lower": -0.05766025953751586,
+    "seed": 20260920,
+    "upper": 0.039568345323741004
+   }
+  },
+  "Qwen3.5-4B": {
+   "all_rotations_correct": {
+    "Direct-Cyclic": {
+     "accuracy": 0.08273381294964029,
+     "correct": 46,
+     "total": 556
+    },
+    "SymPL-Det": {
+     "accuracy": 0.08633093525179857,
+     "correct": 48,
+     "total": 556
+    },
+    "UP-SymPL-Geo": {
+     "accuracy": 0.0,
+     "correct": 0,
+     "total": 556
+    }
+   },
+   "box_derived": {
+    "Dev-Allo": {
+     "accuracy": 0.4864864864864865,
+     "correct": 252,
+     "total": 518
+    },
+    "Dev-Screen": {
+     "accuracy": 0.9386617100371747,
+     "correct": 505,
+     "total": 538
+    }
+   },
+   "symbolic_and_direct": {
+    "Direct-Cyclic": {
+     "accuracy": 0.5539568345323741,
+     "correct": 308,
+     "total": 556
+    },
+    "SymPL-Det": {
+     "accuracy": 0.47302158273381295,
+     "correct": 263,
+     "total": 556
+    },
+    "UP-SymPL-Geo": {
+     "accuracy": 0.43884892086330934,
+     "correct": 244,
+     "total": 556
+    }
+   },
+   "up_minus_det": {
+    "delta": -0.0341726618705036,
+    "draws": 2000,
+    "groups": 553,
+    "lower": -0.08828828828828829,
+    "seed": 20260920,
+    "upper": 0.01618705035971223
+   }
+  }
+ },
+ "s0_pose_replay": {
+  "azimuth_deg": 14,
+  "cues": {
+   "hip": {
+    "dx": -0.12309962900439698,
+    "dz": -0.015625,
+    "score": 0.6155321598052979,
+    "w_z": 0.05596397669214494
+   },
+   "shoulder": {
+    "dx": -0.1500066249214824,
+    "dz": 0.140625,
+    "score": 0.6939154267311096,
+    "w_z": 0.13998440835564435
+   }
+  },
+  "depth": 30.140625,
+  "evidence_verified": false,
+  "fused": {
+   "kappa_fuse": 0.5226175039153593,
+   "mu_fuse": 0.9703525890059325,
+   "pose_joints": 2,
+   "sigma_theta": 1.3832733957678227
+  },
+  "image_sha256": "59913aa19009298b69cbbc240671569421820aa8fc6d7bb7d01d4570ed07a080",
+  "mean_deg": 8.812440536054382,
+  "new_deg": 55.5971079896325,
+  "previous_deg": 101.54887464997974,
+  "sigma_z": 0.25482225637973
+ }
+}
