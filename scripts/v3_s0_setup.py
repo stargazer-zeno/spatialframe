@@ -146,8 +146,8 @@ def threed():
     for split, name in [('3DSRBench','3dsrbench_v1'),('HSSD','3dsrbench_synthetic')]:
         viewpoints = {}
         if split=='HSSD':
-            table = pq.read_table(RAW/split/'data/test-00000-of-00001.parquet',columns=['qid','viewpoint'])
-            viewpoints = {r['qid']:r['viewpoint'] for r in table.to_pylist()}
+            table = pq.read_table(RAW/split/'data/test-00000-of-00001.parquet',columns=['qid','viewpoint','image_url'])
+            viewpoints = {r['qid']:r for r in table.to_pylist()}
         with (RAW/split/(name+'_vlmevalkit.tsv')).open(newline='') as stream:
             refs = {}
             for r in csv.DictReader(stream,delimiter='\t'):
@@ -163,7 +163,8 @@ def threed():
                     group = 'HSSD/'+Path(group).stem.rsplit('_',1)[0]
                 yield record('3DSRBench',cat,split+'/'+key,r['question'],opts,im,group,letter(r['answer']),
                              source=split,image_source=r['image_source'],image_url=r['image_url'],
-                             viewpoint=viewpoints[key] if split=='HSSD' else None,
+                             viewpoint=viewpoints[key]['viewpoint'] if split=='HSSD' else None,
+                             original_image_url=viewpoints[key]['image_url'] if split=='HSSD' else group,
                              flip_pair_id=key.removesuffix('-flip'), flipped=key.endswith('-flip'),
                              sympl_allocentric_subset=cat in SYMPL and split=='3DSRBench',
                              sympl_category=SYMPL.get(cat) if split=='3DSRBench' else None)
@@ -171,7 +172,7 @@ def threed():
 
 def comfort():
     shapes = {'Sphere':'sphere','SmoothCube_v2':'cube','SmoothCylinder':'cylinder','FatCylinder':'cylinder',
-              'car_sedan':'car','bicycle_mountain':'bicycle'}
+              'car_sedan':'car','bicycle_mountain':'bicycle','Sophia':'woman'}
     relations = {'behind':'behind','infrontof':'in front of','totheleft':'to the left of','totheright':'to the right of'}
     for stem in ('comfort_ball','comfort_car_ref_facing_left','comfort_car_ref_facing_right'):
         with ZipFile(RAW/'COMFORT'/(stem+'.zip')) as archive:
@@ -211,8 +212,14 @@ GENERATORS = {'legacy':legacy,'BLINK':blink,'CV-Bench':cvbench,'3DSRBench':three
 
 def build(name):
     outputs = [ASSETS/folder/(name+'.jsonl') for folder in ('public_inputs','sealed_gold')]
-    if any(p.exists() for p in outputs):
-        raise FileExistsError('version already initialized: '+name)
+    audit = ROOT/'reports/v3_s0_readiness/independent_recount.json'
+    if audit.exists() and all(p.exists() for p in outputs):
+        recorded = load(audit)['files']
+        keys = [str(p.relative_to(ASSETS)) for p in outputs]
+        if all(k in recorded for k in keys):
+            if any(digest(p.read_bytes())!=recorded[k] for p,k in zip(outputs,keys)):
+                raise ValueError('published manifest digest changed: '+name)
+            return
     for path in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=ASSETS) as tmp:
@@ -221,8 +228,13 @@ def build(name):
             for row, gold in GENERATORS[name]():
                 for stream,item in ((public,row),(private,gold)):
                     stream.write(json.dumps(item,ensure_ascii=False,allow_nan=False)+'\n')
+        # A crash between the two renames is recoverable without replacing a published file.
         for src,dest in zip(pending,outputs):
-            src.rename(dest)
+            if dest.exists() and src.read_bytes()!=dest.read_bytes():
+                raise ValueError('incomplete release conflicts with source: '+str(dest))
+        for src,dest in zip(pending,outputs):
+            if not dest.exists():
+                src.rename(dest)
 
 
 if __name__=='__main__':

@@ -10,7 +10,7 @@
 | [.gitattributes](../.gitattributes) | 现行。对设计原件保留 Markdown 双空格硬换行。 |
 | [下载器](../scripts/v3_s0_fetch.py) | 现行。给定 Hub 修订及仓名，断点下载、验证公开对象哈希并写 NAS 快照回执。 |
 | [标准化入口](../scripts/v3_s0_setup.py) | 现行。按基准读取发布数据及 R0，写 NAS 版本目录的图像、公开行及金标行。 |
-| [独立复算](../scripts/v3_s0_recount.py) | 现行。校验选项与字段，解码主图和附图，比对原始分母并输出交叉重叠。 |
+| [独立复算](../scripts/v3_s0_recount.py) | 现行。校验选项与字段，解码主图和附图，比对原始分母，生成 NAS 原图审计 original_3dsr_images.jsonl、训练重叠及整组排除 ID。 |
 | [深度估计](../src/mirrorframe/depth_3d_local.py) | 现行。供 S0 冒烟和后续工具调用，RGB 与 xyxy 像素框输入，输出公制深度、焦距、质心及三轴散布。 |
 | [朝向估计](../src/mirrorframe/orient_3d_local.py) | 现行。裁剪图输出 360 概率、角统计量及置信度。相机坐标关键点可融合躯干朝向。 |
 | [冒烟脚本](../scripts/v3_s0_smoke.py) | 现行。读取冻结训练图及对应工具观察，运行两模型并写实测 JSON。 |

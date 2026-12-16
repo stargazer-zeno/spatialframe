@@ -10,7 +10,6 @@ import subprocess
 import time
 from pathlib import Path
 
-import requests
 
 MODEL = Path('/root/nas/model')
 RAW = Path('/root/nas/datasets/spatial_benchmarks_v3/v1/raw')
@@ -43,13 +42,11 @@ def download(url, part, size):
 
 def fetch(source):
     kind, repo, rev, dest, keep = source
-    api = f'https://huggingface.co/api/{kind}/{repo}/revision/{rev}'
-    response = requests.get(api, params={'blobs':'true'}, timeout=45)
-    response.raise_for_status()
-    info = response.json()
-    if info['sha'] != rev:
+    protocol = Path(__file__).resolve().parents[1]/'reports/v3_s0_readiness/protocol.json'
+    lock = json.loads(protocol.read_bytes())
+    if lock['source_revisions'].get(repo)!=rev:
         raise ValueError(f'unexpected revision for {repo}')
-    entries = {item['rfilename']:item for item in info['siblings']}
+    entries = lock['expected_hub_objects'][repo]
     names = keep or tuple(entries)
     files = {}
     for name in names:

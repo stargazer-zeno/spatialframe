@@ -5,6 +5,7 @@ Usage: python scripts/v3_s0_smoke.py OUTPUT [--device cpu|cuda]. Writes a signed
 import argparse
 import hashlib
 import json
+import os
 import socket
 from datetime import datetime, timezone
 from pathlib import Path
@@ -22,10 +23,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('output',type=Path)
-    parser.add_argument('--device',default='cpu')
+    parser.add_argument('--device',choices=('cpu','cuda'),default='cpu')
+    parser.add_argument('--protocol',type=Path,default=ROOT/'reports/v2_r0_readiness/protocol.json')
     args = parser.parse_args()
     torch.set_num_threads(4)
-    cfg = json.loads((ROOT/'reports/v2_r0_readiness/protocol.json').read_bytes())
+    protocol = args.protocol.read_bytes()
+    if hashlib.sha256(protocol).hexdigest()!='23aaf3d1870761755b425bc9e63303c035702e1525ebba2718328d4491698259':
+        raise ValueError('R0 protocol digest changed')
+    cfg = json.loads(protocol)
     rows = json.loads((Path(cfg['official'])/'train.json').read_bytes())
     row = next(r for r in rows if r['id']=='1d74e5de5ac5bb042e9e')
     for path,sha in [('image','image_sha256'),('tool_record','tool_record_sha256')]:
@@ -49,7 +54,9 @@ def main():
                box=box,f_px=depth['f_px'],objects=depth['objects'],oa=oa,keypoints=joints,
                entropy_nats=float(-np.dot(prob[prob>0],np.log(prob[prob>0]))),
                fusion=fuse_pose_orientation(oa,joints,'human'),size=im.size,device=args.device,
-               host=socket.gethostname(),utc=datetime.now(timezone.utc).isoformat(),evidence_verified=False)
+               host=socket.gethostname(),utc=datetime.now(timezone.utc).isoformat(),
+               run_id=os.environ.get('GPUQ_JOB_ID') or datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ-')+socket.gethostname(),
+               evidence_verified=False)
     args.output.write_text(json.dumps(out,indent=2,allow_nan=False)+'\n')
 
 

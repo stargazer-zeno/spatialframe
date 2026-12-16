@@ -1,41 +1,83 @@
 {
   "global_pixel_audit_complete": false,
   "mirrorqa_train_overlap": {
-    "BLINK": {
+    "3DSRBench": {
+      "exact_pixel_ids": [],
       "exclude_ids": [],
+      "exclude_source_groups": [],
       "pixel_count": 0,
-      "pixel_sha256": []
+      "pixel_sha256": [],
+      "remaining_train_pixel_count_after_exclusions": 0,
+      "train_source_ids_by_pixel": {}
+    },
+    "BLINK": {
+      "exact_pixel_ids": [],
+      "exclude_ids": [],
+      "exclude_source_groups": [],
+      "pixel_count": 0,
+      "pixel_sha256": [],
+      "remaining_train_pixel_count_after_exclusions": 0,
+      "train_source_ids_by_pixel": {}
+    },
+    "CV-Bench": {
+      "exact_pixel_ids": [
+        "320cf1e4cef5e43ec5adc5e59c60f6958b6ef6365c9e79d481bf1cc5eab7f7e3"
+      ],
+      "exclude_ids": [
+        "320cf1e4cef5e43ec5adc5e59c60f6958b6ef6365c9e79d481bf1cc5eab7f7e3"
+      ],
+      "exclude_source_groups": [
+        "3f1a8026c641a8d7802f1566ba190d535ae42d748507a23a4383b7f94f45f241"
+      ],
+      "pixel_count": 1,
+      "pixel_sha256": [
+        "ad0005647a50bb3f8848c289cb103d6a1caf76ca4583f2acb4b53d6ce2e6811d"
+      ],
+      "remaining_train_pixel_count_after_exclusions": 0,
+      "train_source_ids_by_pixel": {
+        "ad0005647a50bb3f8848c289cb103d6a1caf76ca4583f2acb4b53d6ce2e6811d": [
+          "dd237aac93526ff0a2ef"
+        ]
+      }
     },
     "MirrorQA": {
+      "exact_pixel_ids": [],
       "exclude_ids": [],
+      "exclude_source_groups": [],
       "pixel_count": 0,
-      "pixel_sha256": []
+      "pixel_sha256": [],
+      "remaining_train_pixel_count_after_exclusions": 0,
+      "train_source_ids_by_pixel": {}
     },
     "P5-312": {
+      "exact_pixel_ids": [],
       "exclude_ids": [],
+      "exclude_source_groups": [],
       "pixel_count": 0,
-      "pixel_sha256": []
+      "pixel_sha256": [],
+      "remaining_train_pixel_count_after_exclusions": 0,
+      "train_source_ids_by_pixel": {}
     },
     "P5-CrossConsensus": {
+      "exact_pixel_ids": [],
       "exclude_ids": [],
+      "exclude_source_groups": [],
       "pixel_count": 0,
-      "pixel_sha256": []
+      "pixel_sha256": [],
+      "remaining_train_pixel_count_after_exclusions": 0,
+      "train_source_ids_by_pixel": {}
     }
   },
   "pending_manifests": [
-    "3DSRBench",
-    "COMFORT",
-    "CV-Bench"
+    "COMFORT"
   ],
   "pending_snapshots": [
     "apple/DepthPro-hf",
-    "facebook/dinov2-large",
     "Viglong/Orient-Anything",
     "Qwen/Qwen2.5-VL-7B-Instruct",
     "wufeim/3DSRBench_synthetic",
     "ccvl/3DSRBench",
-    "sled-umich/COMFORT",
-    "nyu-visionx/CV-Bench"
+    "sled-umich/COMFORT"
   ],
   "smoke_verified": false,
   "snapshots": {
@@ -49,12 +91,40 @@
       "repo": "BLINK-Benchmark/BLINK",
       "revision": "a3666eb249237ba3d5eca8db21176cc47967e040",
       "sha256": "55d0582fc46d2ab24157ae1194604cfc2b8e0ed9788802c549547891e29bb748"
+    },
+    "facebook/dinov2-large": {
+      "files": {
+        "config.json": "12df51c069a2dc1305e34ba71ef58bc2407ea553b75f4722a1715c1bce3bbed0",
+        "model.safetensors": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
+        "preprocessor_config.json": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828"
+      },
+      "path": "/root/nas/model/orient_anything/dinov2-large/symguard_snapshot.json",
+      "repo": "facebook/dinov2-large",
+      "revision": "47b73eefe95e8d44ec3623f8890bd894b6ea2d6c",
+      "sha256": "42dea827871ec35b587dfe245f7d4e815f713199cf217491f9f4a6279f53ce61"
+    },
+    "nyu-visionx/CV-Bench": {
+      "files": {
+        ".gitattributes": "f4e703ea6e44bbebe53aceed2a89c11e40b88b7ae130c480c89860ab805ffc8f",
+        "README.md": "7673ec70487b434ff115676f5b9fda25753d515a36bb1123e4302b2a4a54347b",
+        "build_img.py": "486d5230b18cb17c05c0beefe5b9d0933e58e2f3c07df87e2098a71aa1c5dc8f",
+        "test_2d.jsonl": "f9c02a098935191cf0e53bfa8fa2458a71828fdc2df63c251516b1e242de3e43",
+        "test_2d.parquet": "33196034ef4bf3265cae4a7ff5c4071b2ff1cc21123e8e285c6a91393897ecbc",
+        "test_3d.jsonl": "4e9156cefa59ad5d674f21a5c4e57c71de8c64ee3e5337e5f0ac7e3c6646c023",
+        "test_3d.parquet": "ef91fe8b5392eb2a16e318ca68fa02449d45ba1e152afece12a0a526e9fbbc25"
+      },
+      "path": "/root/nas/datasets/spatial_benchmarks_v3/v1/raw/CV-Bench/symguard_snapshot.json",
+      "repo": "nyu-visionx/CV-Bench",
+      "revision": "bc284db50d036958861cb60cdd7b77612052ce0d",
+      "sha256": "6643021f711d70099b57ef4a4dee14a4dd4268dfff0c3e9e099f30426927fd34"
     }
   },
   "status": "in_progress",
   "tests_passed": 613,
   "verified_manifests": [
     "legacy",
-    "BLINK"
+    "BLINK",
+    "CV-Bench",
+    "3DSRBench"
   ]
 }

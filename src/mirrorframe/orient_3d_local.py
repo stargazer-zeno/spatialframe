@@ -77,5 +77,7 @@ def fuse_pose_orientation(oa_out, pose_keypoints, category):
                     sigma_theta=oa_out['sigma_theta_oa'], pose_joints=0)
     vector += sum(cues)
     k = float(abs(vector))
-    return dict(mu_fuse=float(np.angle(vector)%(2*np.pi)) if k>1e-12 else None,
-                kappa_fuse=k, sigma_theta=k**-.5 if k>1e-12 else float('inf'), pose_joints=len(cues))
+    if k <= 1e-12:
+        return dict(mu_fuse=None, kappa_fuse=0., sigma_theta=float('inf'), pose_joints=len(cues))
+    return dict(mu_fuse=float(np.angle(vector) % (2*np.pi)), kappa_fuse=k,
+                sigma_theta=float(k**-.5), pose_joints=len(cues))

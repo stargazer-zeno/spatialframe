@@ -18,6 +18,7 @@ class S0Tests(unittest.TestCase):
         np.testing.assert_allclose(result['p'],[0,0,2])
         self.assertEqual(result['sigma_p'][2],0)
         self.assertGreater(result['sigma_p'][0],0)
+        np.testing.assert_allclose(result['cov_p'], np.diag(np.square(result['sigma_p'])))
         self.assertIsNone(project_box(depth,10,[25,0,30,2]))
         self.assertGreater(project_box(depth,10,[8,4,12,6])['p'][1],0)
 
@@ -33,7 +34,9 @@ class S0Tests(unittest.TestCase):
         oa = dict(mu_oa=np.pi,kappa_oa=1.,sigma_theta_oa=1.)
         pts = {'left_shoulder':dict(x=1,z=2,score=.9),'right_shoulder':dict(x=0,z=2,score=.9)}
         self.assertEqual(fuse_pose_orientation(oa,pts,'car')['mu_fuse'],np.pi)
-        self.assertAlmostEqual(fuse_pose_orientation(oa,pts,'human')['kappa_fuse'],.8)
+        fused = fuse_pose_orientation(oa,pts,'human')
+        self.assertAlmostEqual(fused['kappa_fuse'],.8)
+        self.assertAlmostEqual(fused['sigma_theta'], 1/np.sqrt(.8))
         self.assertEqual(fuse_pose_orientation(oa,{},'animal')['pose_joints'],0)
 
     def test_decoded_pixels(self):

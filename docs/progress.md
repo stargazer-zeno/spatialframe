@@ -6,7 +6,7 @@
 
 2026-12-16 UTC，主控 `pengxingchen-91`。隔离工作树 `symguard-v3` 和任务分支 `research/symguard-v3-20261216` 以 `6d0359d53dd89182a50460da5e24c1f0ab5c629b` 为起点。[设计](plan/symguard_unified_perspective_reasoning_v3.md)为主仓原案的逐字节副本。S0 资产位置、源修订和运行命令见 [S0 报告](../reports/v3_s0_readiness/README.md)。
 
-R0 封存重验通过。首批公开与密封清单覆盖 MirrorQA 3,910 题、CrossConsensus 457 单题、P5-312 624 单题及 BLINK 400 题。训练集 2,247 张解码图像与上述评测集各重叠 0 张。P5 两个协议之间重叠 270 张。五折分别为 450、450、449、449、449。[独立复算](../reports/v3_s0_readiness/independent_recount.json)逐项区分到位与待到位基准。首轮全套 unittest 613 项通过。
+R0 封存重验通过。首批公开与密封清单覆盖 MirrorQA 3,910 题、CrossConsensus 457 单题、P5-312 624 单题及 BLINK 400 题。训练集 2,247 张解码图像与上述评测集各重叠 0 张。P5 两个协议之间重叠 270 张。五折分别为 450、450、449、449、449。[独立复算](../reports/v3_s0_readiness/independent_recount.json)逐项区分到位与待到位基准。首轮全套 unittest 613 项通过。CV-Bench 另已复算 1,850 题，发现 1 张 COCO 关系题图像与 MirrorQA train 像素完全相同；排除项见 S0 就绪回执。3DSRBench 已复算 5,157 道 COCO 与 1,666 道 HSSD 题，计 3,364 个完整翻转对、95 个单行组；两个官方循环 TSV 分别为 11,686、3,532 行，全文件 SHA-256 匹配。DINOv2-Large 与 Depth Pro 已通过全文件校验。主控仍在接收其余固定修订的大文件。
 
 当前 torch 2.5.1+cu121、transformers 5.6.0.dev0；仅给 spatialframe 安装 pyarrow 25.0.1，pip check 通过。下载中的前缀以 .part 或 .mirror 标记；模型和原始数据发布须逐文件匹配固定 Hub 版本。下一验收点为全量字节固化、全图像复算、单样本实测和最终封存。
 

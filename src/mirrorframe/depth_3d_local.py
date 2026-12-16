@@ -28,7 +28,8 @@ def project_box(depth, focal, box):
     points = np.column_stack(((u[keep]+left-(width-1)/2)*z/focal,
                               ((height-1)/2-v[keep]-top)*z/focal, z))
     q1, median, q3 = np.percentile(points, [25, 50, 75], axis=0)
-    return dict(p=median.tolist(), sigma_p=((q3-q1)/1.3489795).tolist(), n_inliers=len(z))
+    sigma = (q3-q1)/1.3489795
+    return dict(p=median.tolist(), sigma_p=sigma.tolist(), cov_p=np.diag(sigma**2).tolist(), n_inliers=len(z))
 
 
 class Depth3DEstimator:

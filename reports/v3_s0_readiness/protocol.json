@@ -21,7 +21,7 @@
   "r0_seal": "65d88345b502ed724d2774f4d80fc1efb71cdc0c313a5bb3b773ba59c17c188a",
   "pixel_hash": "SHA256(big-endian uint32 width || big-endian uint32 height || row-major decoded RGB8); no resize or EXIF transpose.",
   "public_input_policy": "Only public_inputs and images are model-readable inputs. raw, sealed_gold, report receipts, filenames and IDs are excluded from model prompts.",
-  "evaluation_policy": "Exclude every recorded train-overlapping eval ID before scoring. Keep unfiltered release denominators. Pixel equality is exact only.",
+  "evaluation_policy": "Exclude all evaluation IDs in source groups associated with train-overlapping pixels, including original 3DSRBench source images. Preserve unfiltered denominators and report exclusions. Pixel hashes measure exact identity.",
   "protocols": {
     "3DSRBench": "Use original and flip rows; circular variants archived separately. Subset mapping is category-level only. Official HSSD subset is separately released by the first author.",
     "COMFORT": "Official English rotation experiment templates. Camera/Addressee/Reference score with the upstream hard-cosine accuracy rule. Keep ambiguous nop prompts separately without a single gold. Keep repeated endpoints marked for exclusion from trajectory scoring.",
@@ -33,5 +33,386 @@
     "depth": "Apple Depth Pro fov-enabled metric postprocessing; metres, camera X right, Y up, Z away. Center-weighted log-depth density; pointwise IQR/1.3489795 estimates spread.",
     "orientation": "Official 902-channel ronormsigma1 Large, CLS/MLP + batch normalization. Uncalibrated softmax over 360 azimuth scores. Polar/roll in degrees; circular mean/spread radians. Approximate inverse mean resultant length for kappa. Shoulder/hip likelihood weights heuristic, not calibrated.",
     "baseline_scope": "Qwen2.5-VL-7B aligns backbone for later comparison. Qwen2.5 and Qwen3.5 are from the same model family."
-  }
+  },
+  "expected_hub_objects": {
+    "apple/DepthPro-hf": {
+      "config.json": {
+        "size": 2916,
+        "blobId": "316f926b83e015aa40acc0ac38ad2c229ce0f594"
+      },
+      "model.safetensors": {
+        "size": 1904185492,
+        "blobId": "95371ea54c901427399e1eaa3e262fc33b040369",
+        "lfs": {
+          "sha256": "9c6811e3165485b9a94a204329860cb333a79877e757eb795a179a4ea34bbcf7",
+          "size": 1904185492,
+          "pointerSize": 135
+        }
+      },
+      "preprocessor_config.json": {
+        "size": 280,
+        "blobId": "b816bbe38ffa469a406dd8c77e5b178788a79367"
+      }
+    },
+    "facebook/dinov2-large": {
+      "config.json": {
+        "size": 549,
+        "blobId": "5def28dd2a0ecb2561a4649703f13c4dc595ee95"
+      },
+      "model.safetensors": {
+        "size": 1217522888,
+        "blobId": "eab590d1cb1cab75defce430c5baa475c7d203de",
+        "lfs": {
+          "sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23",
+          "size": 1217522888,
+          "pointerSize": 135
+        }
+      },
+      "preprocessor_config.json": {
+        "size": 436,
+        "blobId": "ff5b47c2edcd1d3556d63c01a65d93b58b9efce1"
+      }
+    },
+    "Viglong/Orient-Anything": {
+      "ronormsigma1/dino_weight.pt": {
+        "size": 1224641484,
+        "blobId": "362a08e3d874609b357b8f6c46db5823f9fb9c96",
+        "lfs": {
+          "sha256": "821cadf5cf85b09696c816dd5c0f04481cff661b256c2d95a941905ac4b2ac82",
+          "size": 1224641484,
+          "pointerSize": 135
+        }
+      }
+    },
+    "Qwen/Qwen2.5-VL-7B-Instruct": {
+      ".gitattributes": {
+        "size": 1519,
+        "blobId": "a6344aac8c09253b3b630fb776ae94478aa0275b"
+      },
+      "README.md": {
+        "size": 18574,
+        "blobId": "5f169031e3f61faa8262272000c36d54bdc9b926"
+      },
+      "chat_template.json": {
+        "size": 1050,
+        "blobId": "732bd68bc5427d1fb6c06a59b3bf2456b2155d24"
+      },
+      "config.json": {
+        "size": 1374,
+        "blobId": "58ee12a9fb3d8708a1e41e49cb9aa5ac5017b6a6"
+      },
+      "generation_config.json": {
+        "size": 216,
+        "blobId": "1088c9865dbf2e8152485664bb07495e89a14efb"
+      },
+      "merges.txt": {
+        "size": 1671839,
+        "blobId": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0"
+      },
+      "model-00001-of-00005.safetensors": {
+        "size": 3900233256,
+        "blobId": "77da309030fbb0afdd36ab5899f9e515758b50f5",
+        "lfs": {
+          "sha256": "e97b877e47fde53a6c6e77aafb36e58e91ee9d95c4a3eeac6f1b5c0e6a1c986e",
+          "size": 3900233256,
+          "pointerSize": 135
+        }
+      },
+      "model-00002-of-00005.safetensors": {
+        "size": 3864726320,
+        "blobId": "b404bf51eaa1b3231f6ac670e6c1d83fdddc9e5c",
+        "lfs": {
+          "sha256": "a9a300a43b4724eee2abe7c18ceb26768d0ab011eb0cad19d9bfd2476a24d024",
+          "size": 3864726320,
+          "pointerSize": 135
+        }
+      },
+      "model-00003-of-00005.safetensors": {
+        "size": 3864726424,
+        "blobId": "24df661f0acaa6c1d3368ddf2aff98da02a183c2",
+        "lfs": {
+          "sha256": "111223d173e00bbee81cba1216fad28668df3476706b7fd26f4d5b50f8b3a507",
+          "size": 3864726424,
+          "pointerSize": 135
+        }
+      },
+      "model-00004-of-00005.safetensors": {
+        "size": 3864733680,
+        "blobId": "b95b193f3c1b6d531efce9fb16a68f260a30a241",
+        "lfs": {
+          "sha256": "ef47f634fa57d46ee134edcc09f34085a47da1e16c12a2abe0d67118be6d72ed",
+          "size": 3864733680,
+          "pointerSize": 135
+        }
+      },
+      "model-00005-of-00005.safetensors": {
+        "size": 1089994880,
+        "blobId": "cf27374081ee269586ec091f14f0f82f8ef5ad3e",
+        "lfs": {
+          "sha256": "0c859795ad3a627a9b95bcb762e059d5b768a4a36fdd4affeff269d93fdecc67",
+          "size": 1089994880,
+          "pointerSize": 135
+        }
+      },
+      "model.safetensors.index.json": {
+        "size": 57619,
+        "blobId": "f0c9e9b8e043f5de0ac99fd8b2ea75515d811e7b"
+      },
+      "preprocessor_config.json": {
+        "size": 350,
+        "blobId": "7f3b746825e5eef53ed8ed57a91df9e86ee62c0a"
+      },
+      "tokenizer.json": {
+        "size": 7031645,
+        "blobId": "443909a61d429dff23010e5bddd28ff530edda00"
+      },
+      "tokenizer_config.json": {
+        "size": 5702,
+        "blobId": "91684ea3dc135a7d815e2c932054ce88c1aab41f"
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    },
+    "wufeim/3DSRBench_synthetic": {
+      ".gitattributes": {
+        "size": 2612,
+        "blobId": "cfcebc1afc8cde5558a4240ba848e979d32845e6"
+      },
+      "3dsrbench_synthetic_vlmevalkit.tsv": {
+        "size": 330827074,
+        "blobId": "75b8d838b7d09c91b6d9f890517da8d0bcd281c4",
+        "lfs": {
+          "sha256": "162a1e9a5098d6101594ee4039e7d4bee4998bc8ed9e01a290434cd10f448d5b",
+          "size": 330827074,
+          "pointerSize": 134
+        }
+      },
+      "3dsrbench_synthetic_vlmevalkit_circular.tsv": {
+        "size": 696018770,
+        "blobId": "588ab50e1c6c7d96af1d8d8e14471c55663a39fd",
+        "lfs": {
+          "sha256": "3411454ed58b383576189385b9f108685b1afd253b9fde88e03b2e95e75c73c2",
+          "size": 696018770,
+          "pointerSize": 134
+        }
+      },
+      "README.md": {
+        "size": 645,
+        "blobId": "ddac4fead8e9d5d08777fd710f8b7fc835563480"
+      },
+      "data/test-00000-of-00001.parquet": {
+        "size": 96338,
+        "blobId": "4de9f3ae00e1ec9ea272fd6430ea125b6682142a",
+        "lfs": {
+          "sha256": "1a388e6146f631616d8c49d8f6713e51a27c61020e151b53b15d6a71d973e243",
+          "size": 96338,
+          "pointerSize": 130
+        }
+      },
+      "images.zip": {
+        "size": 3173635396,
+        "blobId": "42767ee15edff7b176ebcab6fe66310f6ed042bd",
+        "lfs": {
+          "sha256": "303193746af66850533efe905feace876dba22883b029db6c24a510bfc81fe1a",
+          "size": 3173635396,
+          "pointerSize": 135
+        }
+      }
+    },
+    "ccvl/3DSRBench": {
+      ".gitattributes": {
+        "size": 2598,
+        "blobId": "a281e01e3727112afe1518274056fe562bb0fd76"
+      },
+      "3dsrbench_v1-00000-of-00001.parquet": {
+        "size": 134906,
+        "blobId": "0db86698b8a23bbef1734009cdc49db06f6881af",
+        "lfs": {
+          "sha256": "e304521774dacfa9ed61a07af859f9997cff9265409c9a8d03da5f89bb0a217c",
+          "size": 134906,
+          "pointerSize": 131
+        }
+      },
+      "3dsrbench_v1.csv": {
+        "size": 257267,
+        "blobId": "f23bb8d992c784e04d82f2fc12186d5830fcc36c"
+      },
+      "3dsrbench_v1_vlmevalkit.tsv": {
+        "size": 372037834,
+        "blobId": "c519325d1f30733be41d7e353fea1b62bb28b319",
+        "lfs": {
+          "sha256": "a16e365dc72d8cd3bbbbbc9839bdd175d12d83fdfb40512db1ce8fedb92c8dce",
+          "size": 372037834,
+          "pointerSize": 134
+        }
+      },
+      "3dsrbench_v1_vlmevalkit_circular.tsv": {
+        "size": 843116238,
+        "blobId": "30cf489487e836991da9f0465a1a98adcc267ca1",
+        "lfs": {
+          "sha256": "5e25853ab24d8410379773a881d5d15e5ee5d0b9ea6031902e08dbc9565ced77",
+          "size": 843116238,
+          "pointerSize": 134
+        }
+      },
+      "README.md": {
+        "size": 3765,
+        "blobId": "2f0b4b979f65f7af097993bc4195039499d89977"
+      },
+      "coco_images.zip": {
+        "size": 303448788,
+        "blobId": "300fe7557b2ddbbd26df8e9ea9b8bcea385454e1",
+        "lfs": {
+          "sha256": "391673d4a38d915ffe7d86eb964343937cd3f5bef7dd36374da3f36780811f8b",
+          "size": 303448788,
+          "pointerSize": 134
+        }
+      },
+      "compute_3drbench_results_circular.py": {
+        "size": 3119,
+        "blobId": "41fa7402a224e0c6f2518008f893ede275970a9d"
+      }
+    },
+    "sled-umich/COMFORT": {
+      ".gitattributes": {
+        "size": 2419,
+        "blobId": "55cab133643a2a73e083373d2106533678d0edd5"
+      },
+      "README.md": {
+        "size": 31,
+        "blobId": "7b95401dc46245ac339fc25059d4a56d90b4cde5"
+      },
+      "comfort_ball.zip": {
+        "size": 306441584,
+        "blobId": "03258dec6e580636b1f8c2f28a2de909170447c1",
+        "lfs": {
+          "sha256": "e06ab2b09bf83ff4bc7d9d3026c0bffec82d63f5479ee99edbcd6a5ca752332d",
+          "size": 306441584,
+          "pointerSize": 134
+        }
+      },
+      "comfort_car_ref_facing_left.zip": {
+        "size": 562978122,
+        "blobId": "e92d3b6e755511dbaaaab484413b464a252a1157",
+        "lfs": {
+          "sha256": "e0eba0111e96ada5e4a1033ecb7ca1fcc08b21b6154906854fbcf57397c8b197",
+          "size": 562978122,
+          "pointerSize": 134
+        }
+      },
+      "comfort_car_ref_facing_right.zip": {
+        "size": 562985349,
+        "blobId": "a55bd46780a89172989926f63d238d74940177f8",
+        "lfs": {
+          "sha256": "4d4efef58a0e816a0671a2f6a87684cc710a6bf9a4aea9503ed57cef064d873b",
+          "size": 562985349,
+          "pointerSize": 134
+        }
+      }
+    },
+    "nyu-visionx/CV-Bench": {
+      ".gitattributes": {
+        "size": 2307,
+        "blobId": "28df5f900b358436f0267334b3e3e9af33f917ba"
+      },
+      "README.md": {
+        "size": 6136,
+        "blobId": "68c291f087b32de3464cb19a2a53796e83612245"
+      },
+      "build_img.py": {
+        "size": 1909,
+        "blobId": "ef3810705f8c5269ae9539a939def48499efdb48"
+      },
+      "test_2d.jsonl": {
+        "size": 820585,
+        "blobId": "15b1b7dee839c7fd387cf44fb255af93d2c03b24"
+      },
+      "test_2d.parquet": {
+        "size": 184906137,
+        "blobId": "c53c9f8f7366e553dd28ce5f9004be0471937ade",
+        "lfs": {
+          "sha256": "33196034ef4bf3265cae4a7ff5c4071b2ff1cc21123e8e285c6a91393897ecbc",
+          "size": 184906137,
+          "pointerSize": 134
+        }
+      },
+      "test_3d.jsonl": {
+        "size": 1069448,
+        "blobId": "c380dbca0bf89f23f22b619729afa776ce3248a3"
+      },
+      "test_3d.parquet": {
+        "size": 219902227,
+        "blobId": "24c0b3060298d0b8073fcc0725bac438ebacb68b",
+        "lfs": {
+          "sha256": "ef91fe8b5392eb2a16e318ca68fa02449d45ba1e152afece12a0a526e9fbbc25",
+          "size": 219902227,
+          "pointerSize": 134
+        }
+      }
+    },
+    "BLINK-Benchmark/BLINK": {
+      "Multi-view_Reasoning/val-00000-of-00001.parquet": {
+        "size": 9736586,
+        "blobId": "101cc4bdd86e9f2a21610ce7c7ae74c577c4fe00",
+        "lfs": {
+          "sha256": "f4e81718f844747bce372bcf046ffe207f82a1ea8b7ce308655c11f536114e19",
+          "size": 9736586,
+          "pointerSize": 132
+        }
+      },
+      "Relative_Depth/val-00000-of-00001.parquet": {
+        "size": 4604789,
+        "blobId": "22ace56ff8d060c515700b606535262811dda782",
+        "lfs": {
+          "sha256": "4cd1d5840a2f9e3ad86b310865bd44a29555344b0c6b67b36f9ab1c1029a4d1a",
+          "size": 4604789,
+          "pointerSize": 132
+        }
+      },
+      "Spatial_Relation/val-00000-of-00001.parquet": {
+        "size": 7207871,
+        "blobId": "6039f2a5a7d220521f249c62f8b517ee8f06851f",
+        "lfs": {
+          "sha256": "7ce3f778ac870af32151eb8a71512c203314404bd0d903f3bff6c80ff89322c2",
+          "size": 7207871,
+          "pointerSize": 132
+        }
+      }
+    }
+  },
+  "transport": {
+    "authoritative_objects": "Pinned Hugging Face commits, LFS SHA-256 or Git blob ID and size for every file. Local SHA-256 is recorded after download.",
+    "byte_mirrors": {
+      "Qwen/Qwen2.5-VL-7B-Instruct": "ModelScope Qwen/Qwen2.5-VL-7B-Instruct",
+      "apple/DepthPro-hf": "ModelScope apple/DepthPro-hf",
+      "facebook/dinov2-large": "ModelScope facebook/dinov2-large",
+      "nyu-visionx/CV-Bench": "ModelScope MTEB/CV-Bench"
+    },
+    "fallback": "Transport retries use contiguous bytes or validated HTTP ranges. Mirrors only supply payload bytes which must match the locked upstream object."
+  },
+  "categories_3dsr": {
+    "location": [
+      "location_above",
+      "location_closer_to_camera",
+      "location_next_to"
+    ],
+    "orientation": [
+      "orientation_on_the_left",
+      "orientation_in_front_of",
+      "orientation_viewpoint"
+    ],
+    "height": [
+      "height_higher"
+    ],
+    "multi_object": [
+      "multi_object_facing",
+      "multi_object_parallel",
+      "multi_object_same_direction",
+      "multi_object_closer_to",
+      "multi_object_viewpoint_towards_object"
+    ]
+  },
+  "circular_asset_verification": "COCO and HSSD circular TSV files were regenerated from official base rows (HSSD option order also read from its official circular Parquet). The entire files match the pinned upstream LFS length and SHA-256, with 11686 and 3532 rows respectively."
 }
