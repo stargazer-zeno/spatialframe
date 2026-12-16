@@ -315,6 +315,26 @@ def orientation_control(row, viewer, targets, up, flags):
     return finish(im,prompt,out_opts,m,flags,idx)
 
 
+def separate_radii(points,focus,offset,scale):
+    """Keep the Det radial ordering legible with the authors' 30 px minimum gap."""
+    radii = np.linalg.norm(points-focus,axis=1)
+    if len(radii)!=2 or abs(radii[0]-radii[1])*scale>=30:
+        return points
+    directions = (points-focus)/np.maximum(radii[:,None],1e-12)
+    directions[radii<1e-12] = (0,1)
+    near,far = np.argsort(radii,kind='stable')
+    remaining = 30/scale-(radii[far]-radii[near])
+    inward = min(remaining,max(0,radii[near]-12/scale))
+    radii[near] -= inward
+    # Distance from the circle focus to the visible canvas edge on the far ray.
+    room = (SIZE/2-12)/scale
+    bounds = [(math.copysign(room,d)-origin)/d for origin,d in
+              zip(focus+offset,directions[far]) if abs(d)>1e-10]
+    outward = max(0,min(bounds)-radii[far])
+    radii[far] += min(outward,remaining-inward)
+    return focus+directions*radii[:,None]
+
+
 def render_layout(row,frames,mode='UP-SymPL'):
     """Project an ordered list of per-image caches; both modes return only symbolic pixels."""
     if mode not in ('UP-SymPL','SymPL-Det'):
@@ -366,25 +386,53 @@ def render_layout(row,frames,mode='UP-SymPL'):
         sd = np.asarray(targets[1]['sigma_p'])
         targets = targets[:1]
     plane = np.stack((lateral,np.array([0,1,0]) if vertical else forward))
+    if not up and spec.frame=='F_CAM':
+        # Author implementation uses T=10 for camera-referenced depth.
+        plane[:,2] *= 10.
     points = np.array([plane@(np.array(t['p'])-orig) for t in targets])
     cov = [plane @ np.diag(np.square(t['sigma_p'])+sd**2) @ plane.T for t in targets]
     # For a comparison the separating radius or height lies halfway between candidates.
     offset = plane@(orig-observer_origin)
-    extent = max(.1,float(np.max(abs(points+offset))),float(np.max(abs(offset))))
-    scale = 180/extent
+    radius_max = max(.1,float(np.max(np.linalg.norm(points+offset,axis=1))),float(np.linalg.norm(offset)))
+    scale = .4*SIZE/radius_max
+    draw_points = points.copy()
     yy,xx = np.indices((SIZE,SIZE))
     x,y = (xx-256)/scale-offset[0],(256-yy)/scale-offset[1]
     relation = spec.relation
     if relation in ('REL_CLOSER','REL_FACING'):
-        center = np.array([0.,extent if relation=='REL_FACING' else 0.])
-        vec = points-center
+        facing = relation=='REL_FACING'
+        ring = SIZE/(3*scale) if facing else 0.
+        center = np.array([0.,ring])
+        jac = np.repeat(np.eye(2)[None],len(points),axis=0)
+        if facing:
+            norms = np.linalg.norm(points,axis=1)
+            if np.min(norms)<1e-9:
+                return unavailable(row,up,flags)
+            unit = points/norms[:,None]
+            draw_points = ring*unit
+            jac = np.array([ring*(np.eye(2)-np.outer(u,u))/r for u,r in zip(unit,norms)])
+        if not up:
+            draw_points = separate_radii(draw_points,center,offset,scale)
+        vec = draw_points-center
         ds = np.linalg.norm(vec,axis=1)
         radius = float(np.mean(ds))
+        if not up and not facing:
+            radius = min(radius,(SIZE/2-11.5)/scale)
         field = radius-np.hypot(x-center[0],y-center[1])
         signed = radius-ds
-        grad = vec/np.maximum(ds[:,None],1e-9)
-        errors = np.array([math.sqrt(max(0,g@v@g)+(center[1]*g[0]*noise)**2) for g,v in zip(grad,cov)])
-        band = np.hypot(float(np.max(errors)),center[1]*noise*x/np.maximum(np.hypot(x,y-center[1]),1e-6))
+        radial = vec/np.maximum(ds[:,None],1e-9)
+        grad = np.einsum('ni,nij->nj',radial,jac)
+        rotation_grad = ring*radial[:,0]
+        errors = np.array([math.sqrt(max(0,g@v@g)+(d*noise)**2)
+                           for g,v,d in zip(grad,cov,rotation_grad)])
+        degenerate = ds<1e-9
+        for j in np.flatnonzero(degenerate):
+            transformed = jac[j]@cov[j]@jac[j].T
+            errors[j] = math.hypot(math.sqrt(max(0,np.linalg.eigvalsh(transformed)[-1])),ring*noise)
+        # Propagate the observed radius uncertainty and the independent
+        # rotation of the forward-axis circle center at each canvas pixel.
+        band = np.hypot(max(math.sqrt(max(0,g@v@g)) for g,v in zip(grad,cov)),
+                        ring*noise*x/np.maximum(np.hypot(x,y-ring),1e-6))
     else:
         axis = 0 if relation=='REL_LR' else 1
         projected = points[:,axis]
@@ -411,13 +459,17 @@ def render_layout(row,frames,mode='UP-SymPL'):
         # translation is shared, so its variance cancels for a linear cut.
         if relation in ('REL_CLOSER','REL_FACING'):
             gradients = grad @ plane
-            a = center[1]*(grad[0,0]-grad[1,0])
+            a = rotation_grad[0]-rotation_grad[1]
         else:
             gradients = np.stack((plane[axis],plane[axis]))
             a = 0. if vertical else points[0,1-axis]-points[1,1-axis]
         var = sum(np.dot(g*t['sigma_p'],g*t['sigma_p']) for g,t in zip(gradients,targets))
         shared = (gradients[0]-gradients[1])*sd
-        errors = np.full(2,math.sqrt(var+np.dot(shared,shared)+(a*noise)**2)/2)
+        pair_sd = math.sqrt(var+np.dot(shared,shared)+(a*noise)**2)/2
+        if relation in ('REL_CLOSER','REL_FACING') and np.any(degenerate):
+            # At a circle focus the norm has no unique derivative.
+            pair_sd = max(pair_sd,sum(errors)/2)
+        errors = np.full(2,pair_sd)
     m = min(margin(v,e) for v,e in zip(signed,errors))
     if m<.5:
         flags.add('narrow_wedge')
@@ -432,7 +484,7 @@ def render_layout(row,frames,mode='UP-SymPL'):
     colors = {i:j for j,i in enumerate(sorted(range(len(points)),key=lambda k:spec.target_entities[k]))}
     if not choose and np.any(offset):
         ellipse(draw,256+scale*offset[0],256-scale*offset[1],8,COLORS[1] if up else 'blue','white' if up else None)
-    for i,(px,py) in enumerate(points+offset):
+    for i,(px,py) in enumerate(draw_points+offset):
         col = colors[i]
         ellipse(draw,256+px*scale,256-py*scale,10,COLORS[col] if up else DOTS[col],'white' if up else None)
     if up:

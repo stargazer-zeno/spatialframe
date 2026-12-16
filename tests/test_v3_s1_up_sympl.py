@@ -183,3 +183,17 @@ class RecountTests(unittest.TestCase):
         self.assertEqual(derived_answer(b,'Dev-Screen'),1)
         self.assertEqual(derived_answer(b,'Dev-Allo'),0)
         self.assertIsNone(derived_answer(dict(b,target=[45,45,55,55]),'Dev-Screen'))
+
+
+class FacingGeometryTests(unittest.TestCase):
+    def test_alignment_is_independent_of_target_range(self):
+        from mirrorframe.up_sympl_layout import render_layout
+        row = dict(id='u',benchmark='3DSRBench',subset='multi_object_facing',
+                   question='Which object is the dog facing towards, the cup or the desk?',options=['cup','desk'])
+        cache = dict(legacy={},detections={'dog':[0],'cup':[1],'desk':[2]},
+                     objects=[observed([0,0,30]),observed([0,0,3]),observed([1,0,29])])
+        for mode in ('SymPL-Det','UP-SymPL'):
+            self.assertEqual(render_layout(row,[cache],mode).geometric_index,0)
+        cache['objects'][1]['p'] = [0,0,29.9]
+        for mode in ('SymPL-Det','UP-SymPL'):
+            self.assertEqual(render_layout(row,[cache],mode).geometric_index,0)
