@@ -166,6 +166,7 @@ def score(run,report):
         p=inp.read('blind/'+model+'.receipt.json')['path']
         base={r['id']:{m:r[m]['prediction'] for m in METHODS} for r in map(json.loads,checked(S1/p,inp.seals[p]).splitlines()) if r['id'] in dev}
         by_seed={}
+        seed_hits=defaultdict(list)
         for seed in seeds:
             preds=defaultdict(dict)
             for line in (run/'blind'/f'{model}_seed_{seed}.jsonl').open():
@@ -177,6 +178,7 @@ def score(run,report):
             for kind,pred in preds.items():
                 require(set(pred)==set(gold),'dev view coverage')
                 hits={k:int(v==gold[k]) for k,v in pred.items()}
+                seed_hits[kind].append(hits)
                 ci={}
                 for m in METHODS:
                     diff={k:x-int(base[k][m]==gold[k]) for k,x in hits.items()}
@@ -184,7 +186,15 @@ def score(run,report):
                 clean_delta={k:value-int(preds['clean'][k]==gold[k]) for k,value in hits.items()}
                 by_seed[seed][kind]=dict(paired_vs_own_clean=paired_interval(clean_delta,groups),**fraction(list(hits.values())),paired_vs_clean_S1=ci,
                      applied=sum(ev[k+'-'+kind]['applicable'] for k in gold))
-        out[model]=by_seed
+        averages={kind:{uid:sum(h[uid] for h in records)/len(records) for uid in gold}
+                  for kind,records in seed_hits.items()}
+        combined={}
+        for kind,hits in averages.items():
+            differences={m:{uid:value-int(base[uid][m]==gold[uid]) for uid,value in hits.items()} for m in METHODS}
+            differences['own_clean']={uid:value-averages['clean'][uid] for uid,value in hits.items()}
+            combined[kind]=dict(questions=len(gold),seeds=len(seeds),mean_accuracy=sum(hits.values())/len(gold),
+                                paired={k:paired_interval(v,groups) for k,v in differences.items()})
+        out[model]=dict(by_seed=by_seed,mean_over_seeds=combined)
     save_new(report/'training_audit.json',dict(adapters=proofs,oof=oof))
     save_new(report/'dev_metrics.json',out)
     save_new(report/'independent_recount.json',dict(source_groups=len({r['source_group'] for r in train.values()}),
