@@ -197,3 +197,18 @@ class FacingGeometryTests(unittest.TestCase):
         cache['objects'][1]['p'] = [0,0,29.9]
         for mode in ('SymPL-Det','UP-SymPL'):
             self.assertEqual(render_layout(row,[cache],mode).geometric_index,0)
+
+
+class BlindGateTests(unittest.TestCase):
+    def test_modified_blind_seal_stops_before_label_access(self):
+        import tempfile
+        from pathlib import Path
+        from v3_s1_recount import dev_gold
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root/'blind').mkdir()
+            (root/'blind/seal.json').write_text('{"files":{}}')
+            (root/'blind_seal.json').write_text('{"files":{"changed":"digest"}}')
+            # No label file is present. The seal failure must be the first error.
+            with self.assertRaisesRegex(ValueError,'digest mismatch'):
+                dev_gold(root,root,{'dev-example'})

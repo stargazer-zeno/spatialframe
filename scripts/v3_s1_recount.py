@@ -313,8 +313,8 @@ def release(run,report):
     blind = json.loads(checked(run/'blind/seal.json',file_hash(report/'blind_seal.json')))
     require(dev['blind_seal']==file_hash(run/'blind/seal.json'),'dev seal mismatch')
     log = (report/'unittest.log').read_text()
-    n = re.search(r'^Ran (\d+) tests? in ',log,re.M)
-    require(n and int(n[1])>=620 and log.strip().endswith('OK'),'full test suite did not pass')
+    n = re.search(r'^Ran (\d+) tests? in [^\n]+\n\s*OK\s*$',log,re.M)
+    require(n and int(n[1])>=620,'full test suite did not pass')
     for name,sha in blind['files'].items():
         require(file_hash(run/name)==sha,'blind receipt changed before release')
     jobs = json.loads((run/'s1_jobs.json').read_bytes())
