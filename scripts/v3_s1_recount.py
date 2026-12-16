@@ -305,10 +305,58 @@ def recount(run,report):
     save_new(report/'independent_recount.json',result)
 
 
+def release(run,report):
+    """Bind independently verified scores, full test log and physical jobs to the report."""
+    import re
+    checks = json.loads((report/'independent_recount.json').read_bytes())
+    dev = json.loads((report/'dev_diagnostics.json').read_bytes())
+    blind = json.loads(checked(run/'blind/seal.json',file_hash(report/'blind_seal.json')))
+    require(dev['blind_seal']==file_hash(run/'blind/seal.json'),'dev seal mismatch')
+    log = (report/'unittest.log').read_text()
+    n = re.search(r'^Ran (\d+) tests? in ',log,re.M)
+    require(n and int(n[1])>=620 and log.strip().endswith('OK'),'full test suite did not pass')
+    for name,sha in blind['files'].items():
+        require(file_hash(run/name)==sha,'blind receipt changed before release')
+    jobs = json.loads((run/'s1_jobs.json').read_bytes())
+    physical = {}
+    for mode,job in jobs.items():
+        folder = Path('/root/nas/experiments/gpuq')/job
+        worker = json.loads((folder/'worker-status.json').read_bytes())
+        source = json.loads((folder/'source.json').read_bytes())
+        require(worker['state']=='succeeded' and worker['exit_code']==0,job)
+        physical[mode] = dict(job=job,source_commit=source['commit'],source_manifest=file_hash(folder/'source.json'),
+                              worker=file_hash(folder/'worker-status.json'),host=worker['host'],
+                              device=worker['gpu_uuids'],started=worker['started'],finished=worker['finished'])
+    table = ['## MirrorQA dev 实测','',
+        '| 模型 | Direct-Cyclic | SymPL-Det | UP-SymPL 画布 | UP − Det（95% 配对区间） |',
+        '|---|---:|---:|---:|---:|']
+    for model,metrics in dev['models'].items():
+        vals = [metrics['symbolic_and_direct'][m] for m in METHODS]
+        ci = metrics['up_minus_det']
+        table.append('| '+model+' | '+' | '.join(f"{v['correct']}/556 ({v['accuracy']:.2%})" for v in vals)+
+            f" | {100*ci['delta']:+.2f} pp [{100*ci['lower']:+.2f}, {100*ci['upper']:+.2f}] |")
+    raw,fused = dev['geometry']['raw'],dev['geometry']['fused']
+    table.extend(['',f"同候选几何直接读出使用 raw OA 时为 {raw['correct']}/556，使用姿态融合时为 {fused['correct']}/556。"+
+                  f"融合独对 {dev['fusion_changes']['fused_only']} 道，raw OA 独对 {dev['fusion_changes']['raw_only']} 道。"+
+                  '缺失计入总分母。详细几何可用率、边际分箱、全旋转正确数和框派生诊断见[开发集结果](dev_diagnostics.json)。',
+                  '',f"完整验证包括 {checks['images']:,} 份深度图与逐图后验、{checks['layouts']:,} 张正式画布和 12 份真实样张。"+
+                  '逐基准质量标志、公共分母与逐模型独立计数见[复算回执](independent_recount.json)。',
+                  '',f"NAS 运行目录为 `{run}`。全量 unittest 通过 {n[1]} 项。"])
+    doc = report/'README.md'
+    base = doc.read_text().split('\n## MirrorQA dev 实测\n')[0].rstrip()
+    doc.write_text(base+'\n\n'+'\n'.join(table)+'\n')
+    files = {str(f.relative_to(report)):file_hash(f) for f in sorted(report.rglob('*'))
+             if f.is_file() and f.name!='seal.json'}
+    save_new(report/'seal.json',dict(stage='S1',status='complete',run=str(run),gpu_jobs=physical,
+                  files=files,samples=json.loads((run/'samples.json').read_bytes()),
+                  blind=file_hash(run/'blind/seal.json'),remote_assets=blind['files'],
+                  dev_only=True,external_gold_opened=False,evidence_verified=False,unittest=int(n[1])))
+
+
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('action',choices=['seal','diagnose','recount'])
+    p.add_argument('action',choices=['seal','diagnose','recount','release'])
     p.add_argument('run',type=Path)
     p.add_argument('report',type=Path)
     args = p.parse_args()
-    {'seal':seal,'diagnose':diagnose,'recount':recount}[args.action](args.run,args.report)
+    {'seal':seal,'diagnose':diagnose,'recount':recount,'release':release}[args.action](args.run,args.report)
