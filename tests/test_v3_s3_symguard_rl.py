@@ -31,6 +31,8 @@ class PublicGeometry(unittest.TestCase):
                     raise AssertionError(key)
                 return super().__getitem__(key)
             def get(self,key,default=None):
+                if key in ('p','f_px','oa','fusion','sigma_p'):
+                    raise AssertionError(key)
                 return self[key] if key in self else default
         pts=np.zeros((133,3))
         pts[[5,6,11,12]]=[[70,30,1],[30,30,1],[70,70,1],[30,70,1]]
@@ -108,16 +110,20 @@ class Guards(unittest.TestCase):
         row=fixture()
         raw=np.tile([.8,.1,.1],(3,1))
         logits=np.eye(3)
-        bundle=([row],{'q':raw},{'q':{'logits':logits}},{'q':(None,0.,('requires_3d',))},{})
+        soft=dict(row,id='soft',margin=.2,kind='depth_swap')
+        bundle=([row,soft],{'q':raw,'soft':raw},{k:{'logits':logits} for k in ('q','soft')},
+                {'q':(None,0.,('requires_3d',)),'soft':(1,.2,('narrow_wedge',))},{})
         d=datasets(bundle,4,[.75])[.75]
         nets=[]
         for method in ('CE','RL'):
             torch.manual_seed(123)
             net=Policy(d)
-            loss=objective(net,d,torch.tensor([2]),method,.12)
+            loss=objective(net,d,torch.tensor([2,0]),method,.12)
             loss.backward()
             self.assertTrue(all(p.grad is not None and p.grad.isfinite().all() for p in net.parameters()))
             self.assertGreater(net.route[-1].bias.grad.abs().sum().item(),0)
+            for head in net.heads:
+                self.assertGreater(head[-1].weight.grad.abs().sum().item(),0)
             nets.append(net)
         for p,q in zip(nets[0].parameters(),nets[1].parameters()):
             self.assertTrue(torch.equal(p,q))
