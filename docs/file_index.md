@@ -6,6 +6,12 @@
 
 - [盲前向采集](../scripts/v3_s3_gpu_prep.py) 读取 S1 公开观测与 S2 发布清单，prepare 生成分层故障画布，forward 在 gpuq 单卡采集循环矩阵。生成物保存在 artifacts/runs/v3_s3_* 的 blind 与 canvas 目录。
 
+- [策略实现](../src/mirrorframe/symguard_rl_v3.py) 供 CPU 训练及延迟调用入口使用，输入原图循环概率和分层观测，输出合法答案、动作、早退和成本。
+- [训练与封存](../scripts/v3_s3_symguard_rl.py) 从冻结 S1/S2/S3 矩阵生成二维观测、嵌套 OOF 工作点、策略权重及盲预测。
+- [独立复算](../scripts/v3_s3_recount.py) 验证完整封存后，用原始专家矩阵与策略权重逐题执行并对照训练和 MirrorQA dev 标量与聚类区间。
+- [离线单测](../tests/test_v3_s3_symguard_rl.py) 用合成观测检验几何、置换、掩码定理、配对优化和开封门禁。
+- [S3 报告目录](../reports/v3_s3_symguard_rl/README.md) 维护复现命令及冻结协议，生成报告按目录归档。全量模型矩阵与策略权重由训练脚本写入 NAS 运行目录。
+
 ## SymGuard S0
 
 | 路径 | 状态、调用及输入输出 |
