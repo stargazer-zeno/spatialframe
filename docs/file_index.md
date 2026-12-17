@@ -2,6 +2,10 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SymGuard S3
+
+- [盲前向采集](../scripts/v3_s3_gpu_prep.py) 读取 S1 公开观测与 S2 发布清单，prepare 生成分层故障画布，forward 在 gpuq 单卡采集循环矩阵。生成物保存在 artifacts/runs/v3_s3_* 的 blind 与 canvas 目录。
+
 ## SymGuard S0
 
 | 路径 | 状态、调用及输入输出 |
