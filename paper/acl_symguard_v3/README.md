@@ -6,8 +6,6 @@ Purpose and use. Build the anonymous English paper and its Chinese counterpart f
 conda run -n spatialframe python paper/acl_symguard_v3/scripts/build_symguard_paper.py
 conda run -n spatialframe python paper/acl_symguard_v3/scripts/render_figures.py
 TMPDIR=/tmp conda run -n spatialframe python paper/acl_symguard_v3/scripts/verify_symguard_paper.py
-mkdir -p /tmp/acl_symguard_v3_preview
-pdftoppm -png -r 150 paper/acl_symguard_v3/main.pdf /tmp/acl_symguard_v3_preview/page
 TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v >paper/acl_symguard_v3/unittest.log 2>&1
 ```
 
@@ -21,4 +19,4 @@ Tables 1–5 use 7B / 4B order. The P5 union and protocol-specific scores have d
 
 ## References and delivery
 
-Each bibliography key is associated with primary metadata in bib_audit.json. arXiv dates describe the preprint, while meeting years in the new BibTeX entries describe the cited proceedings. For MirrorQA, the publisher's BibTeX resolves the order of Jie Zhai's name. The review package reuses the official style and bibliography style bytes from the earlier project. Git stores the finished paper, editable sources, compact exhibits, audit and test log. Rebuilding from another storage system requires transfer of the frozen runs described in the stage reports. S6b is the separate human page-by-page review.
+Each bibliography key is associated with primary metadata in bib_audit.json. arXiv dates describe the preprint, while meeting years in the new BibTeX entries describe the cited proceedings. For MirrorQA, the publisher's BibTeX resolves the order of Jie Zhai's name. The review package reuses the official style and bibliography style bytes from the earlier project. Git stores the finished paper, editable sources, compact exhibits, audit and test log. Rebuilding from another storage system requires transfer of the frozen runs described in the stage reports. The S6b review is recorded in paper_audit.json. The verifier renders all pages at 150 DPI in /tmp/acl_symguard_v3_preview and retains the review only when the rebuilt PDF matches the reviewed SHA-256. Run these commands from the SymGuard research checkout with the package under paper/acl_symguard_v3.

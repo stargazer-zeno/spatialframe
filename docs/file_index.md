@@ -2,11 +2,11 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
-## SymGuard S6a
+## SymGuard S6a/S6b · 已定稿交付
 
 - [README.md](../paper/acl_symguard_v3/README.md)（active）构建、阅读与跨存储复现入口，说明所需的 NAS 源工件和 CPU / TeX 命令。
 - [main.tex](../paper/acl_symguard_v3/main.tex)（active）匿名双栏入口，从节文件、宏、图表与参考文献编译英文 PDF。
-- [main.pdf](../paper/acl_symguard_v3/main.pdf)（generated）匿名排印交付件，由隔离编译与布局核验产生，交 S6b 按页审阅。
+- [main.pdf](../paper/acl_symguard_v3/main.pdf)（generated）匿名排印交付件，由隔离编译与布局核验产生，已完成 S6b 逐页审阅与题注复核。
 - [manuscript_zh.md.in](../paper/acl_symguard_v3/manuscript_zh.md.in)（active）与各英文章节对应的中文源模板，引用数值与全部表格占位符。
 - [manuscript_zh.md](../paper/acl_symguard_v3/manuscript_zh.md)（generated）数值绑定后的可读中文全文，包括全部表格及四图链接。
 - [custom.bib](../paper/acl_symguard_v3/custom.bib)（active）由出版方与 arXiv 元数据合并的 BibTeX 库，供主稿引用。
@@ -14,7 +14,7 @@
 - [acl.sty](../paper/acl_symguard_v3/acl.sty)（active）匿名审稿官方 ACL 样式，生成器与前作做字节比对。
 - [acl_natbib.bst](../paper/acl_symguard_v3/acl_natbib.bst)（active）官方 ACL 参考文献排版，供 BibTeX 使用。
 - [numbers.tex](../paper/acl_symguard_v3/numbers.tex)（generated）从 S0–S5 的密封结果绑定正文宏。由 build_symguard_paper.py 重建。
-- [paper_audit.json](../paper/acl_symguard_v3/paper_audit.json)（generated）源封存、重建摘要、页边界、双语工件与 PDF 核验回执。
+- [paper_audit.json](../paper/acl_symguard_v3/paper_audit.json)（generated）源封存、重建摘要、页边界、双语工件、PDF 核验回执与绑定 PDF 摘要的终审记录。
 - [unittest.log](../paper/acl_symguard_v3/unittest.log)（generated）完整 unittest discovery 的交付日志。
 - [scripts/build_symguard_paper.py](../paper/acl_symguard_v3/scripts/build_symguard_paper.py)（active）读取冻结 JSON 与逐题矩阵，产生全部表格、宏和双语对应数值。
 - [scripts/render_figures.py](../paper/acl_symguard_v3/scripts/render_figures.py)（active）读取哈希绑定的原图、画布、三维缓存和真实策略，输出四张 PDF 与 300 DPI PNG。
@@ -198,21 +198,21 @@
 
 [GRPO 成本复算](../scripts/interactive_grpo_cost.py)在 CPU 上读取实际采样路径、更新次数和封存的评测记录，按原图、裁剪与原处理器复算每个模型的前向及输入 token；冒烟和全量结果分别保存于运行目录的 `cost/smoke.json` 与 `cost/full.json`。
 
-[GRPO 数据准备](../scripts/interactive_grpo_data.py)核验三份增强 Agent、原题清单和配平 LoRA，写入公开输入、动作与独立监督。[训练入口](../scripts/interactive_grpo_train.py)使用真实视图计算两步轨迹奖励、按批断点保存 GRPO 和匹配监督。[服务器控制器](../scripts/run_interactive_grpo.py)顺序调度冒烟、训练、审计和评测。[审计入口](../scripts/interactive_grpo_audit.py)独立复算采样结果及匹配权重。[评测入口](../scripts/interactive_grpo_eval.py)对冻结权重执行路由与回答交叉干预、逐题封存和来源配对统计。[单元测试](../tests/test_interactive_grpo.py)覆盖分数修正、奖励、概率比与输入隔离。[NAS 运行目录](../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/)保存协议、日志、断点和后续结果。
+[GRPO 数据准备](../scripts/interactive_grpo_data.py)核验三份增强 Agent、原题清单和配平 LoRA，写入公开输入、动作与独立监督。[训练入口](../scripts/interactive_grpo_train.py)使用真实视图计算两步轨迹奖励、按批断点保存 GRPO 和匹配监督。[服务器控制器](../scripts/run_interactive_grpo.py)顺序调度冒烟、训练、审计和评测。[审计入口](../scripts/interactive_grpo_audit.py)独立复算采样结果及匹配权重。[评测入口](../scripts/interactive_grpo_eval.py)对冻结权重执行路由与回答交叉干预、逐题封存和来源配对统计。[单元测试](../tests/test_interactive_grpo.py)覆盖分数修正、奖励、概率比与输入隔离。NAS 运行目录（历史路径 `../artifacts/runs/interactive_grpo_20261205T091135Z_pengxingchen-91/`）保存协议、日志、断点和后续结果。
 
 [增强 Agent 的交互 GRPO 实验方案](interactive_grpo_v2_plan.md)为当前执行设计。以冻结的强 Agent、配平语言 LoRA 和官方原题为输入，规定起点复现、两步策略更新、匹配监督、调用贡献检验、成本估算及最终交付。
 
-[跨种子请求策略](../scripts/native_pooled_request.py)训练使用原图语义和分组动作收益的请求覆盖策略，读取真实缓存，输出按来源排除的选型及开发预测。[研究成绩](../reports/native_tool_readout_v1/metrics.json)汇总读出、组合及共享训练反馈的请求策略。[读出运行](../artifacts/runs/request_readout_20261205T083204Z_pengxingchen-91/)和[分组请求运行](../artifacts/runs/pooled_request_20261205T083634Z_pengxingchen-91/)包含训练工件和测试记录。
+[跨种子请求策略](../scripts/native_pooled_request.py)训练使用原图语义和分组动作收益的请求覆盖策略，读取真实缓存，输出按来源排除的选型及开发预测。[研究成绩](../reports/native_tool_readout_v1/metrics.json)汇总读出、组合及共享训练反馈的请求策略。读出运行（历史路径 `../artifacts/runs/request_readout_20261205T083204Z_pengxingchen-91/`）和分组请求运行（历史路径 `../artifacts/runs/pooled_request_20261205T083634Z_pengxingchen-91/`）包含训练工件和测试记录。
 
 [工具调用与读出实验](../reports/native_tool_readout_v1/README.md)记录同请求下的 RL 与监督对照，以及叠加冻结语言回退后的贡献。逐题表与权重路径见报告。
 
 [工具读出策略](../scripts/native_tool_readout_policy.py)使用真实原图和标记读出训练两动作策略，按训练来源排除选择配置，输出三种子盲预测。[冻结策略组合](../scripts/native_tool_readout_composition.py)在保留原回退路径时接入已验收语言权重的预测，输出请求与语言更新的分项比较。[工具读出单测](../tests/test_native_tool_readout.py)核验跳过、不可用、读出相同及有分歧时的执行条件。
 
-[多轮训练结果](../reports/native_request_epochs_v1/README.md)记录训练数据量、动作收益、不同轮数、冻结选型和官方对照。[机器可读成绩](../reports/native_request_epochs_v1/metrics.json)包含调用和正确性计数、分项及配对区间。[多轮训练入口](../scripts/native_request_epochs.py)使用旧策略库与冻结双动作结果训练 RL/监督修正量；[本轮运行目录](../artifacts/runs/request_epochs_20261205T021108Z_pengxingchen-91/)保存检查点、训练记录、选择、逐题输出和测试。
+[多轮训练结果](../reports/native_request_epochs_v1/README.md)记录训练数据量、动作收益、不同轮数、冻结选型和官方对照。[机器可读成绩](../reports/native_request_epochs_v1/metrics.json)包含调用和正确性计数、分项及配对区间。[多轮训练入口](../scripts/native_request_epochs.py)使用旧策略库与冻结双动作结果训练 RL/监督修正量；本轮运行目录（历史路径 `../artifacts/runs/request_epochs_20261205T021108Z_pengxingchen-91/`）保存检查点、训练记录、选择、逐题输出和测试。
 
 [调用前 RL 全量测试](../reports/native_request_official_v1/README.md)汇总冻结 Agent、RL 与同输入监督的原题正确率、请求变化和逐题来源。[机器可读汇总](../reports/native_request_official_v1/metrics.json)记录三种子计数与来源配对区间。
 
-[官方请求策略评价入口](../scripts/native_request_official.py)加载训练好的策略与真实官方缓存，从原图特征决定请求，重建冻结读出，封存全部选项后评分。[本轮 NAS 产物](../artifacts/runs/request_official_20261205T013243Z_pengxingchen-91/)保存协议、逐题数据、校验与测试日志。
+[官方请求策略评价入口](../scripts/native_request_official.py)加载训练好的策略与真实官方缓存，从原图特征决定请求，重建冻结读出，封存全部选项后评分。本轮 NAS 产物（历史路径 `../artifacts/runs/request_official_20261205T013243Z_pengxingchen-91/`）保存协议、逐题数据、校验与测试日志。
 
 [调用前 RL 开发实验](../reports/native_request_rl_v1/README.md)汇总线性残差策略、局部策略改进和同输入监督的逐种子动作、正确率与独立执行核验，含两个 NAS 运行入口。[研究资产校验索引](../reports/native_request_rl_v1/assets.sha256)绑定本轮策略、预测和复核运行。
 
@@ -224,7 +224,7 @@
 
 [方法图源文件](../reports/native_fallback_language_v1/pipeline.dot)记录训练和部署路径。[渲染后的 PNG](../reports/native_fallback_language_v1/pipeline.png)用于本阶段报告，由 Graphviz 从同目录 DOT 生成。
 
-[第一阶段证据生成入口](../scripts/build_native_phase1_evidence.py)从冻结盲预测、输入索引、官方答案和案例图像复算计数与区间，生成逐题表和离线案例页。[本次 NAS 输出](../artifacts/runs/phase1_evidence_20261203T022657Z_pengxingchen-91/)集中保存逐题选项、案例来源、图片页面、复算与交付核验记录。
+[第一阶段证据生成入口](../scripts/build_native_phase1_evidence.py)从冻结盲预测、输入索引、官方答案和案例图像复算计数与区间，生成逐题表和离线案例页。本次 NAS 输出（历史路径 `../artifacts/runs/phase1_evidence_20261203T022657Z_pengxingchen-91/`）集中保存逐题选项、案例来源、图片页面、复算与交付核验记录。
 
 [冻结版本资产清单](../reports/native_fallback_language_v1/assets.sha256)是第一阶段现行方法在 NAS 的 SHA-256 索引。从 checkout 根目录校验数据清单、归档权重、配置、策略、协议和评分输出；使用方法见同目录 README。
 

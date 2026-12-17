@@ -2,6 +2,18 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SymGuard S6a/S6b · 已定稿交付
+
+2026-12-17 UTC，主控 pengxingchen-91，共享 NAS，分支 `research/symguard-v3-20261216`。S6b 接续 S6a 提交 `bc6b4d975538fe9e3813cb4753b5de53e51258b8`；冻结证据仍取自 S5 交接 `13b7a3058e9db85fe3ab9307a1b17cd54bcd65d4`。本阶段仅用 CPU，构建、渲染与测试均已退出。
+
+[定稿 PDF](../paper/acl_symguard_v3/main.pdf) 共 11 页，SHA-256 `f5d0567776f902d73dabc552572f52eb6dcde504cc956514dc498f0e699270ba`。[审计与签核](../paper/acl_symguard_v3/paper_audit.json)记录主控对 11 页、4 张图、6 张主表、4 张附表的视觉审阅。第 6 页 Figure 3 已改为 “and early-exit flag”，与[中文稿](../paper/acl_symguard_v3/manuscript_zh.md)“是否早退”一致。交付助手复核最终页图，新旧 150 DPI 页图仅该题注一行有像素变化，待审项为空。主控可直接复看 `/tmp/acl_symguard_v3_preview/page-06.png`。
+
+按[构建说明](../paper/acl_symguard_v3/README.md)核验 S0–S5 封存，隔离重建图表、中文稿与数字宏，逐文件比对通过。独立复算 328 个准确率单元，核对 36 项文献。四步编译后加跑一次 pdfLaTeX，行号稳定；Conclusion 在第 8 页结束（页高 68.26%），Limitations 从第 9 页开始。Overfull 盒、未定义引用、未定义交叉引用均为 0。
+
+论文主结果沿用冻结口径：9,349 道代表题，7B / 4B Balanced 相对 Direct 分别提高 8.54 / 6.49 pp。4B 单卡分阶段实测中，Balanced 与关闭早退在 120/120 题预测一致，相对加速 1.094（95% CI 1.069–1.123），相对 Always-On SymPL-Det 为 0.954（0.928–0.983）。
+
+全仓 `TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v` 通过 660 项，耗时 30.126 秒。[完整日志](../paper/acl_symguard_v3/unittest.log) SHA-256 `0933556f6b778c1be5c64bd936e42e9d7ac67d586dc20705a6ba2eb33c4da611`。主仓归档目录为 `/root/nas/spatialframe/docs/paper_acl_symguard_v3/`，同一交付包包含可编辑源、重建脚本、PDF、签核与测试日志。完整重建依赖前述 NAS 冻结运行。此阶段以归档逐文件 SHA-256 相同、任务分支远端 SHA 等于本地交付提交为验收条件。
+
 ## SymGuard S6a · 论文已编译，待 S6b 主控逐页终审
 
 2026-12-17 UTC，主控 pengxingchen-91，共享 CIFS 工作树，分支 `research/symguard-v3-20261216`。论文构建输入快照为 S5 交接提交 `13b7a3058e9db85fe3ab9307a1b17cd54bcd65d4`；S1–S5 的推理源、run ID、配置及模型身份见下方原交接和各自 seal。S6a 全程 CPU，仅重放冻结的小型预调用路由头，无新模型训练、推理作业或 GPU 等待。TeX、核验、图像导出和测试进程均已结束。

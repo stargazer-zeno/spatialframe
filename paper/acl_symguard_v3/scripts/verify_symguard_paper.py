@@ -1,7 +1,7 @@
 """Verify source seals, independently check tables, rebuild exhibits and compile the ACL copy.
 
 Run with spatialframe Python from the shared checkout. Publishes main.pdf and
-paper_audit.json only after the isolated rebuild, BibTeX and PDF checks succeed.
+paper_audit.json and 150 DPI page previews after the isolated rebuild, BibTeX and PDF checks succeed.
 """
 import hashlib
 import json
@@ -188,6 +188,15 @@ def verify():
         require('Warning--' not in (output/'main.blg').read_text(),'Bibliography warning')
         pages=run('pdftotext','-layout','main.pdf','-').rstrip('\f').split('\f')
         check_layout(pages,aux)
+        require(len(pages) == 11, 'S6b page count')
+        caption = ' '.join(pages[5].split()).partition('Figure 3:')[2].partition('posterior VLM call.')[0]
+        require('projection margin and early-exit flag.' in caption, 'Page 6 Figure 3 caption')
+        preview = Path('/tmp/acl_symguard_v3_preview')
+        run('pdftoppm', '-png', '-r', '150', 'main.pdf', 'page')
+        preview.mkdir(exist_ok=True)
+        for number in range(1, len(pages) + 1):
+            name = f'page-{number:02}.png'
+            shutil.copyfile(output/name, preview/name)
         # Poppler can emit C0 glyph codes for TeX math delimiters inside word text.
         bbox=run('pdftotext','-bbox','main.pdf','-')
         tree=ET.fromstring(re.sub(r'[\x00-\x08\x0b\x0c\x0e-\x1f]','\ufffd',bbox))
@@ -203,11 +212,16 @@ def verify():
         end=max(float(w.get('yMax')) for w in column)/float(page.get('height'))
         require(.60<=end<=.95,'Conclusion position')
         shutil.copyfile(output/'main.pdf',PAPER/'main.pdf')
+        audit_path = PAPER/'paper_audit.json'
+        previous = json.loads(audit_path.read_text()) if audit_path.exists() else {}
+        review = previous.get('human_visual_review')
+        if not isinstance(review, dict) or review.get('reviewed_pdf_sha256') != sha(output/'main.pdf'):
+            review = 'pending S6b'
         audit=dict(source_commit=BASE,source_seals=seals,main_pdf_sha256=sha(PAPER/'main.pdf'),
                    exhibits={str(f):sha(output/f) for f in files},bound_macros=sorted(bindings),independent_scores=cells,
                    bibliography_records=records,pages=len(pages),conclusion_page=8,conclusion_end_fraction=round(end,4),
                    limitations_page=9,overfull_boxes=0,undefined_references=0,undefined_citations=0,
-                   compile_chain=['pdflatex','bibtex','pdflatex','pdflatex','pdflatex'],human_visual_review='pending S6b')
+                   compile_chain=['pdflatex','bibtex','pdflatex','pdflatex','pdflatex'],human_visual_review=review)
         (PAPER/'paper_audit.json').write_text(json.dumps(audit,indent=2)+'\n')
         print(f"Verified {len(pages)} pages, {cells} scores and {records} bibliography records.")
 
