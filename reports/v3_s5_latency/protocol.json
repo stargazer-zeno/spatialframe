@@ -1,0 +1,298 @@
+{
+ "arms": [
+  "Direct-Cyclic",
+  "SymPL-Det",
+  "SymGuard-RL-Balanced-NoEarlyExit",
+  "SymGuard-RL-High",
+  "SymGuard-RL-Balanced"
+ ],
+ "memory": "physical memory.used sampled by nvidia-smi every 20 ms",
+ "peak_vram_mib": 20393,
+ "phases": [
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 4,
+   "free_before_mib": 23827.6875,
+   "mode": "smoke",
+   "monitor": "memory_00_A.csv",
+   "peak_mib": 9513,
+   "stage": "A",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 4,
+   "free_before_mib": 23729.6875,
+   "mode": "smoke",
+   "monitor": "memory_01_B1.csv",
+   "peak_mib": 4147,
+   "stage": "B1",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 1,
+   "free_before_mib": 23721.6875,
+   "mode": "smoke",
+   "monitor": "memory_02_B2.csv",
+   "peak_mib": 18743,
+   "stage": "B2",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 4,
+   "free_before_mib": 23721.6875,
+   "mode": "smoke",
+   "monitor": "memory_03_C.csv",
+   "peak_mib": 7559,
+   "stage": "C",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 4,
+   "free_before_mib": 23711.6875,
+   "mode": "smoke",
+   "monitor": "memory_04_D.csv",
+   "peak_mib": 9539,
+   "stage": "D",
+   "warmups": 2
+  },
+  {
+   "arm": "Direct-Cyclic",
+   "contended": false,
+   "count": 120,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_05_A.csv",
+   "peak_mib": 9673,
+   "stage": "A",
+   "warmups": 2
+  },
+  {
+   "arm": "SymPL-Det",
+   "contended": false,
+   "count": 120,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_06_B1.csv",
+   "peak_mib": 6317,
+   "stage": "B1",
+   "warmups": 2
+  },
+  {
+   "arm": "SymPL-Det",
+   "contended": false,
+   "count": 30,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_07_B2.csv",
+   "peak_mib": 20393,
+   "stage": "B2",
+   "warmups": 2
+  },
+  {
+   "arm": "SymPL-Det",
+   "contended": false,
+   "count": 120,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_08_C.csv",
+   "peak_mib": 7561,
+   "stage": "C",
+   "warmups": 2
+  },
+  {
+   "arm": "SymPL-Det",
+   "contended": false,
+   "count": 120,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_09_D.csv",
+   "peak_mib": 9635,
+   "stage": "D",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced-NoEarlyExit",
+   "contended": false,
+   "count": 120,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_10_A.csv",
+   "peak_mib": 9673,
+   "stage": "A",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced-NoEarlyExit",
+   "contended": false,
+   "count": 109,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_11_B1.csv",
+   "peak_mib": 6317,
+   "stage": "B1",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced-NoEarlyExit",
+   "contended": false,
+   "count": 29,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_12_B2.csv",
+   "peak_mib": 20393,
+   "stage": "B2",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced-NoEarlyExit",
+   "contended": false,
+   "count": 96,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_13_C.csv",
+   "peak_mib": 7561,
+   "stage": "C",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced-NoEarlyExit",
+   "contended": false,
+   "count": 96,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_14_D.csv",
+   "peak_mib": 9807,
+   "stage": "D",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-High",
+   "contended": false,
+   "count": 120,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_15_A.csv",
+   "peak_mib": 9673,
+   "stage": "A",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-High",
+   "contended": false,
+   "count": 120,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_16_B1.csv",
+   "peak_mib": 6317,
+   "stage": "B1",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-High",
+   "contended": false,
+   "count": 30,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_17_B2.csv",
+   "peak_mib": 20393,
+   "stage": "B2",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-High",
+   "contended": false,
+   "count": 114,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_18_C.csv",
+   "peak_mib": 7561,
+   "stage": "C",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-High",
+   "contended": false,
+   "count": 69,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_19_D.csv",
+   "peak_mib": 9789,
+   "stage": "D",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 120,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_20_A.csv",
+   "peak_mib": 9673,
+   "stage": "A",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 109,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_21_B1.csv",
+   "peak_mib": 6317,
+   "stage": "B1",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 29,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_22_B2.csv",
+   "peak_mib": 20393,
+   "stage": "B2",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 96,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_23_C.csv",
+   "peak_mib": 7561,
+   "stage": "C",
+   "warmups": 2
+  },
+  {
+   "arm": "SymGuard-RL-Balanced",
+   "contended": false,
+   "count": 65,
+   "free_before_mib": 23711.6875,
+   "mode": "formal",
+   "monitor": "memory_24_D.csv",
+   "peak_mib": 9789,
+   "stage": "D",
+   "warmups": 2
+  }
+ ],
+ "protocol": "staged_resident_24gib",
+ "sample_sha256": "2b4f20746574272444bd25c9e4e87113e1164707d0d556898a4dc6d8b7f24343",
+ "stage_peak_vram_mib": {
+  "A": 9673,
+  "B1": 6317,
+  "B2": 20393,
+  "C": 7561,
+  "D": 9807
+ },
+ "timing": "CUDA synchronized resident stage wall times; excludes inter-stage model loading"
+}

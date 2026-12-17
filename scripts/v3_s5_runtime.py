@@ -1,7 +1,9 @@
-"""S5 GPU residency checks for the measure command. Read local checkpoint
-tensor headers and frozen weight receipts, and record physical device capacity
-in the supplied NAS run before allocating model weights.
+"""Run S5 on a gpuq RTX 4090 with one resident inference stage at a time.
+
+The measure command consumes the frozen public sample and writes NAS timing records.
 """
+from contextlib import contextmanager
+import gc
 import io
 import json
 import math
@@ -79,44 +81,20 @@ def measure(run):
                      hardware_query=subprocess.check_output(['nvidia-smi','-i',os.environ['CUDA_VISIBLE_DEVICES'],
                      '--query-gpu=name,uuid,memory.total,memory.free,driver_version','--format=csv'],text=True))
     save_new(run/'capacity.json', inventory)
-    if sum(weights.values()) >= total:
-        raise RuntimeError('4B base and frozen 9B LocalSelector alone exceed physical VRAM; see capacity.json')
-    if not 23*2**30 <= total <= 25*2**30 or free < 18432*2**20:
-        raise RuntimeError('device does not satisfy the 24 GiB single-card protocol')
-    memory_log = run/'physical_memory_mib.csv'
-    with memory_log.open('x') as stream:
-        monitor = subprocess.Popen(['nvidia-smi','-i',inventory['device'],'--query-gpu=memory.used',
-                                    '--format=csv,noheader,nounits','-lms','20'], stdout=stream)
-        try:
-            run_trials(run, inventory, policies, adapter)
-        finally:
-            monitor.terminate()
-            monitor.wait()
-    readings = [int(v) for v in memory_log.read_text().splitlines() if v.strip()]
-    inventory.update(peak_vram_mib=max(readings), peak_method='nvidia-smi device memory.used sampled at 20 ms',
-                     allocator_peak_reserved_mib=torch.cuda.max_memory_reserved()/2**20)
-    save_new(run/'device.json', inventory)
+    if inventory['gpu'] != 'NVIDIA GeForce RTX 4090' or free < 18432*2**20:
+        raise RuntimeError('requires a free RTX 4090')
+    inventory['physical_total_mib'] = int(subprocess.check_output(
+        ['nvidia-smi','-i',inventory['device'],'--query-gpu=memory.total','--format=csv,noheader,nounits']))
+    if inventory['physical_total_mib'] != 24564:
+        raise ValueError('unexpected physical VRAM')
+    run_trials(run, inventory, policies, adapter)
 
 
 class Resident:
     def __init__(self, policies, adapter):
         import numpy as np
-        from transformers import AutoProcessor
-        from peft import PeftModel
-        from mirrorframe.local_selector_v2 import Selector
         from mirrorframe.symguard_rl_v3 import Policy
-        from v3_s1_perception import stack
-        from v2_r3_train import restore_fp32
-        self.models = stack()
-        self.selector = Selector(MODEL/SELECTOR)
-        reader = Selector(MODEL/BASE)
-        self.base_proc = reader.proc
-        self.dual_proc = AutoProcessor.from_pretrained(MODEL/BASE, local_files_only=True)
-        self.dual_proc.tokenizer.padding_side = 'left'
-        self.dual_proc.image_processor.max_pixels = 200704
-        self.dual_proc.image_processor.size['longest_edge'] = 200704
-        self.net = PeftModel.from_pretrained(reader.model, adapter, adapter_name='dual').eval()
-        restore_fp32(self.net, 'dual', adapter)
+        self.adapter = adapter
         self.points = {}
         for name in ('SymGuard-RL-High','SymGuard-RL-Balanced'):
             _, tau, _, bias = policies['selection.json']['-1']['points'][name]
@@ -126,6 +104,44 @@ class Resident:
             policy = Policy(shapes).eval()
             policy.load_state_dict(state)
             self.points[name] = policy,tau,bias
+
+    def load(self, stage):
+        from mirrorframe.local_selector_v2 import Selector
+        if stage in ('A','D'):
+            from transformers import AutoProcessor
+            from peft import PeftModel
+            from v2_r3_train import restore_fp32
+            reader = Selector(MODEL/BASE)
+            self.base_proc = reader.proc
+            self.dual_proc = AutoProcessor.from_pretrained(MODEL/BASE, local_files_only=True)
+            self.dual_proc.tokenizer.padding_side = 'left'
+            self.dual_proc.image_processor.max_pixels = 200704
+            self.dual_proc.image_processor.size['longest_edge'] = 200704
+            self.net = PeftModel.from_pretrained(reader.model,self.adapter,adapter_name='dual').eval()
+            restore_fp32(self.net, 'dual', self.adapter)
+        elif stage == 'B1':
+            from v3_s1_perception import CandidateLocator, AnimalPose
+            from rtmlib import RTMPose
+            pose, = (MODEL/'rtmw_pose').glob('*.onnx')
+            checkpoint, = (MODEL/'ap10k_animal_pose').glob('*.pth')
+            locator = CandidateLocator(str(MODEL/'grounding-dino-tiny-a2bb814d'),str(pose),'cuda:0')
+            locator.pose = RTMPose(str(pose),model_input_size=(192,256),to_openpose=False,
+                                   backend='onnxruntime',device='cuda')
+            if locator.pose.session.get_providers()[0] != 'CUDAExecutionProvider':
+                raise RuntimeError('RTMW CUDA provider unavailable')
+            self.models = (None,None,locator,AnimalPose(checkpoint,'cuda:0'))
+        elif stage == 'B2':
+            self.selector = Selector(MODEL/SELECTOR)
+        elif stage == 'C':
+            from v3_s1_perception import Depth3DEstimator, Orient3DEstimator
+            self.models = (Depth3DEstimator(device='cuda'), Orient3DEstimator(device='cuda'), None, None)
+        else:
+            raise ValueError(stage)
+
+    def unload(self):
+        self.net = self.dual_proc = self.base_proc = self.models = self.selector = None
+        gc.collect()
+        torch.cuda.empty_cache()
 
     def rgb(self,row):
         from v3_s1_baselines import rgb
@@ -173,9 +189,7 @@ class Resident:
                 objects = rec['owners']
                 annotate_candidates(rec['candidates'],part,objects)
                 candidates = nms(rec['candidates'],*image.size,limit=8)
-                crops = [view(image,objects[c['owner_index']]['box'],c['box']) for c in candidates]
-                scores = self.selector.score(image,row['question'],crops)
-                legacy[row['id']] = dict(owners=list(range(len(objects))),candidates=candidates,scores=scores)
+                legacy[row['id']] = dict(owners=list(range(len(objects))),candidates=candidates,scores=[])
             else:
                 terms = ANCHORS if spec.frame=='F_XVIEW' else (spec.ref_entity,*spec.target_entities)
                 indices = {}
@@ -197,6 +211,13 @@ class Resident:
                     obj['landmarks'] = animal.landmarks(image,obj['box'])
             frames.append(dict(size=image.size,objects=objects,detections=det,legacy=legacy))
         return frames
+
+    def select(self,row,images,frames):
+        from mirrorframe.local_selector_v2 import view
+        for image,frame in zip(images,frames):
+            local = frame['legacy'][row['id']]
+            crops = [view(image,frame['objects'][c['owner_index']]['box'],c['box']) for c in local['candidates']]
+            local['scores'] = self.selector.score(image,row['question'],crops)
 
     def observe3(self,row,images,frames):
         from v3_s1_perception import object_observation
@@ -272,49 +293,61 @@ class Resident:
 
 @torch.inference_mode()
 def run_trials(run, inventory, policies, adapter):
-    from v3_s5_latency_probe import ARMS, Clock, trial, sample_digest
+    from v3_s5_latency_probe import ARMS, group_trials, sample_digest
     from v2_r6_latency_probe import gpu_contended
-    manifest = json.loads((run/'sample.json').read_bytes())
+    manifest = json.loads(checked(run/'sample.json','95298c39b7073524c4265451b2e3f946c4c11385a9a647b186a8a91d97a7596b'))
     rows = manifest['rows']
     if len(rows)!=120 or sample_digest(rows)!=manifest['sample_sha256']:
         raise ValueError('sample identity')
-    if gpu_contended():
-        raise RuntimeError('shared device')
     runtime = Resident(policies, adapter)
-    torch.cuda.synchronize()
-    inventory['after_init_free_mib'] = torch.cuda.mem_get_info()[0]/2**20
-    def execute(row,arm):
-        return trial(runtime,row,arm,Clock(torch.cuda.synchronize))
-    for row in rows[:2]:
-        for arm in ARMS:
-            execute(row,arm)
-    # Force both geometry branches during smoke only; formal actions are always inferred.
-    for frame in ('F_BODY','F_ALLO','F_XVIEW'):
-        row = next(r for r in rows if r['frame']==frame)
-        images = runtime.rgb(row)
-        raw,_ = runtime.direct(row,images)
-        _,ctx,_ = runtime.route(row,raw,ARMS[4])
-        two = runtime.observe2(row,images)
-        import copy
-        runtime.answer2(row,copy.deepcopy(two),ctx)
-        geom = runtime.observe3(row,images,two)
-        runtime.det(runtime.render(row,geom,'SymPL-Det'))
-        canvas = runtime.render(row,geom,'UP-SymPL')
-        runtime.exit_slot(row,canvas,ctx)
-        runtime.answer3(row,canvas,runtime.dual(row,images,canvas),ctx)
-        torch.cuda.synchronize()
-    other = inventory['total_mib'] - torch.cuda.mem_get_info()[0]/2**20 - torch.cuda.memory_reserved()/2**20
-    def peak():
-        return other + torch.cuda.max_memory_reserved()/2**20
-    if peak() >= inventory['total_mib'] or gpu_contended():
-        raise RuntimeError('smoke memory/occupancy failure')
+    torch.set_num_threads(4)
+    torch.empty(1, device='cuda')
+    records = []
+    def check():
+        if gpu_contended():
+            raise RuntimeError('contended GPU')
+    @contextmanager
+    def resident(stage, arm, count):
+        check()
+        free = torch.cuda.mem_get_info()[0]/2**20
+        minimum = {'A':12000,'D':12000,'B1':4000,'B2':20500,'C':11000}[stage]
+        if free < minimum:
+            raise RuntimeError(f'{stage} has only {free} MiB free')
+        path = run/f'memory_{len(records):02d}_{stage}.csv'
+        print(mode, arm, stage, count, flush=True)
+        with path.open('x') as stream:
+            monitor = subprocess.Popen(['nvidia-smi','-i',inventory['device'],'--query-gpu=memory.used',
+                                       '--format=csv,noheader,nounits','-lms','20'],stdout=stream)
+            try:
+                runtime.load(stage)
+                check()
+                yield check
+                torch.cuda.synchronize()
+                check()
+            finally:
+                monitor.terminate()
+                monitor.wait()
+                runtime.unload()
+        peak = max(map(int,path.read_text().split()))
+        if not 0 < peak < inventory['physical_total_mib']:
+            raise RuntimeError('physical VRAM limit')
+        records.append(dict(stage=stage,arm=arm,mode=mode,count=count,warmups=2,peak_mib=peak,
+                            free_before_mib=free,contended=False,monitor=path.name))
+
+    mode = 'smoke'
+    smoke = [next(row for row in rows if row['frame']==frame) for frame in ('F_BODY','F_ALLO','F_XVIEW','F_CAM')]
+    group_trials(smoke, ARMS[4],runtime,resident,torch.cuda.synchronize,smoke=True)
+    save_new(run/'smoke.json',dict(ids=[r['id'] for r in smoke], phases=records))
+    mode = 'formal'
     with (run/'trials.jsonl').open('x',buffering=1) as stream:
-        for i,row in enumerate(rows):
-            if gpu_contended():
-                raise RuntimeError('contended trial block')
-            for j in range(5):
-                rec = execute(row,ARMS[(i+j)%5])
-                stream.write(json.dumps(rec,allow_nan=False)+'\n')
-    if gpu_contended():
-        raise RuntimeError('contention at final trial')
-    inventory['smoke_and_formal_allocator_bound_mib'] = peak()
+        for arm in ARMS:
+            block = group_trials(rows,arm,runtime,resident,torch.cuda.synchronize)
+            check()
+            stream.writelines(json.dumps(r,allow_nan=False)+'\n' for r in block)
+    peaks = {stage:max(r['peak_mib'] for r in records if r['stage']==stage) for stage in ('A','B1','B2','C','D')}
+    protocol = dict(protocol='staged_resident_24gib',stage_peak_vram_mib=peaks, peak_vram_mib=max(peaks.values()),
+                    phases=records,sample_sha256=manifest['sample_sha256'],arms=ARMS,
+                    timing='CUDA synchronized resident stage wall times; excludes inter-stage model loading',
+                    memory='physical memory.used sampled by nvidia-smi every 20 ms')
+    save_new(run/'protocol.json', protocol)
+    save_new(run/'device.json', dict(inventory, **protocol))

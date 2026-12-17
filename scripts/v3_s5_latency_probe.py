@@ -4,6 +4,7 @@ Usage: v3_s5_latency_probe.py prepare|measure RUN. Inputs are the frozen S1
 population and public RGB files. Outputs are a sample manifest and NAS trials.
 """
 import argparse
+import copy
 from collections import Counter
 import json
 from pathlib import Path
@@ -72,70 +73,96 @@ def prepare(run):
     save_new(REPORT/'sample.json', manifest)
 
 
-class Clock:
-    """Partition one outer synchronized wall clock at contiguous phase boundaries."""
-    def __init__(self, sync, now=perf_counter_ns):
-        self.sync, self.now = sync, now
-        self.elapsed = dict.fromkeys(PARTS, 0)
+def needs_selector(row):
+    return row['frame'] == 'F_BODY' and row['benchmark'].startswith(('MirrorQA', 'P5'))
+
+
+def group_trials(rows, arm, runtime, resident, sync, *, smoke=False, now=perf_counter_ns):
+    """Carry only a single arm's per-question CPU intermediates between model loads."""
+    states = [dict(row=row, action=int(arm == ARMS[1])*2, early_exit=False,
+                   elapsed=dict.fromkeys(PARTS, 0)) for row in rows]
+
+    def call(state, part, fn, *args):
         sync()
-        self.start = self.last = now()
+        start = now()
+        value = fn(*args)
+        sync()
+        state['elapsed'][part] += now() - start
+        return value
 
-    def end(self, phase):
-        self.sync()
-        end = self.now()
-        self.elapsed[phase] += end - self.last
-        self.last = end
+    def pre(state):
+        row = state['row']
+        def direct():
+            state['images'] = runtime.rgb(row)
+            return runtime.direct(row, state['images'])
+        raw, state['prediction'] = call(state, 'pre_vlm', direct)
+        if arm in ARMS[2:]:
+            action, state['ctx'], state['prediction'] = call(state, 'route', runtime.route, row, raw, arm)
+            state['action'] = 2 if smoke else action
 
-    def record(self):
-        return {**{'t_'+k+'_ms': v/1e6 for k,v in self.elapsed.items()},
-                't_total_ms': (self.last-self.start)/1e6}
+    def detect(state):
+        row = state['row']
+        def observe():
+            if arm == ARMS[1]:
+                state['images'] = runtime.rgb(row)
+            return runtime.observe2(row, state['images'])
+        state['two'] = call(state, '2d', observe)
+        if state['action'] == 1 and not needs_selector(row):
+            state['prediction'] = call(state, 'arbiter', runtime.answer2, row, state['two'], state['ctx'])
 
+    def select(state):
+        row = state['row']
+        call(state, '2d', runtime.select, row, state['images'], state['two'])
+        if state['action'] == 1 or smoke:
+            state['prediction'] = call(state, 'arbiter', runtime.answer2, row, copy.deepcopy(state['two'])
+                                       if smoke else state['two'], state['ctx'])
 
-def trial(runtime, row, arm, clock):
-    images = runtime.rgb(row)
-    early = False
-    if arm == ARMS[1]:
-        two = runtime.observe2(row, images)
-        clock.end('2d')
-        geom = runtime.observe3(row, images, two)
-        clock.end('3d')
-        canvas = runtime.render(row, geom, 'SymPL-Det')
-        clock.end('render')
-        prediction = runtime.det(canvas)
-        clock.end('post_vlm')
-        action = 2
-    else:
-        raw, prediction = runtime.direct(row, images)
-        clock.end('pre_vlm')
-        action = 0
-        if arm != ARMS[0]:
-            action, context, prediction = runtime.route(row, raw, arm)
-            clock.end('route')
-            if action:
-                two = runtime.observe2(row, images)
-                clock.end('2d')
-                if action == 1:
-                    prediction = runtime.answer2(row, two, context)
-                    clock.end('arbiter')
-                elif action == 2:
-                    geom = runtime.observe3(row, images, two)
-                    clock.end('3d')
-                    canvas = runtime.render(row, geom, 'UP-SymPL')
-                    clock.end('render')
-                    shortcut = runtime.exit_slot(row, canvas, context) if arm != ARMS[2] else None
-                    early = shortcut is not None
-                    clock.end('arbiter')
-                    if early:
-                        prediction = shortcut
-                    else:
-                        logits = runtime.dual(row, images, canvas)
-                        clock.end('post_vlm')
-                        prediction = runtime.answer3(row, canvas, logits, context)
-                        clock.end('arbiter')
-                else:
-                    raise ValueError('invalid action')
-    return dict(id=row['id'], frame=row['frame'], source_group=row['source_group'], arm=arm,
-                prediction=int(prediction), action=action, early_exit=early, **clock.record())
+    def geometry(state):
+        row = state['row']
+        frames = call(state, '3d', runtime.observe3, row, state['images'], state['two'])
+        mode = 'SymPL-Det' if arm == ARMS[1] else 'UP-SymPL'
+        canvas = state['canvas'] = call(state, 'render', runtime.render, row, frames, mode)
+        if arm in ARMS[3:]:
+            shortcut = call(state, 'arbiter', runtime.exit_slot, row, canvas, state['ctx'])
+            if shortcut is not None and not smoke:
+                state.update(prediction=shortcut, early_exit=True)
+
+    def post(state):
+        row, canvas = state['row'], state['canvas']
+        if arm == ARMS[1]:
+            state['prediction'] = call(state, 'post_vlm', runtime.det, canvas)
+        else:
+            logits = call(state, 'post_vlm', runtime.dual, row, state['images'], canvas)
+            state['prediction'] = call(state, 'arbiter', runtime.answer3, row, canvas, logits, state['ctx'])
+
+    def phase(name, selected, fn):
+        if selected:
+            with resident(name, arm, len(selected)) as check:
+                for i in range(2):
+                    fn(copy.deepcopy(selected[i % len(selected)]))
+                sync()
+                check()
+                for state in selected:
+                    check()
+                    fn(state)
+                    check()
+
+    if arm != ARMS[1]:
+        phase('A', states, pre)
+    active = [s for s in states if s['action'] >= 1]
+    phase('B1', active, detect)
+    phase('B2', [s for s in active if needs_selector(s['row'])], select)
+    tier2 = [s for s in active if s['action'] == 2]
+    phase('C', tier2, geometry)
+    phase('D', [s for s in tier2 if not s['early_exit']], post)
+    records = []
+    for state in states:
+        row = state['row']
+        times = {'t_'+k+'_ms': v/1e6 for k,v in state['elapsed'].items()}
+        records.append(dict(id=row['id'], frame=row['frame'], source_group=row['source_group'],
+                            arm=arm, action=state['action'], early_exit=state['early_exit'],
+                            prediction=int(state['prediction']), t_total_ms=sum(times.values()), **times))
+    return records
 
 
 if __name__ == '__main__':

@@ -4,11 +4,13 @@
 
 ## SymGuard S5
 
-- [延迟采样与五臂控制器](../scripts/v3_s5_latency_probe.py)（active）以 `prepare RUN` 从 S1 冻结 ID 和公开 RGB 生成两份有序清单，以 `measure RUN` 调用单卡运行时。
-- [单卡运行时](../scripts/v3_s5_runtime.py)（active）供 measure 调用，从本地权重和 CUDA 设备生成容量回执；容量允许后执行实时感知、适配器读出与分支计时。
-- [逐试验复算](../scripts/v3_s5_recount.py)（active）以 RUN 为参数，从完整 NAS trials.jsonl 校验 600 次时钟和动作，输出封存、统计及封存后对账。当前缺正式轨迹。
+- [延迟采样与分阶段五臂控制器](../scripts/v3_s5_latency_probe.py)（active）以 `prepare RUN` 从 S1 冻结 ID 和公开 RGB 生成两份有序清单，以 `measure RUN` 调用单卡运行时。
+- [单卡运行时](../scripts/v3_s5_runtime.py)（active）供 measure 调用，从本地权重和 CUDA 设备生成容量回执；在同一卡上按 A、B1、B2、C、D 独立加载与释放冻结模型，记录每段物理显存。
+- [逐试验复算](../scripts/v3_s5_recount.py)（active）以 RUN 为参数，从完整 NAS trials.jsonl 校验 600 次时钟和动作，输出盲封存、按来源组配对的加速比区间及封存后对账。
 - [离线单测](../tests/test_v3_s5_latency.py)（active）用 CPU 合成时钟和模型回调验证短路、数据隔离、相加、分位数与组配对统计。
-- [S5 预检报告](../reports/v3_s5_latency/README.md)（active）记录 120 题公开样本、显存下限与当前阻塞。目录内 sample.json / capacity.json / unittest.log 分别由 prepare、gpuq 作业与全量测试生成。NAS 运行与队列快照位置见报告。
+- [S5 实测报告](../reports/v3_s5_latency/README.md)（active）提供 Table 6、Pareto、五臂对账、硬件与复现命令。目录内 sample.json 和 capacity.json 为冻结样本与旧预检；unittest.log 为全量测试输出。
+- [原始轨迹与设备证据](../reports/v3_s5_latency/trials.jsonl)（generated）由 gpuq measure 从公开 RGB 与冻结权重产生。同行目录 smoke.json、protocol.json、device.json 记录冒烟、阶段顺序和峰值。NAS RUN 的 memory_*.csv 为各次加载期间的物理显存采样。
+- [盲封存及复算](../reports/v3_s5_latency/seal.json)（generated）由 recount 校验原始试验后产生；同目录 latency_metrics.json 与 independent_recount.json 提供延迟分解、加速比区间、Pareto 与封存后预测核对。
 
 ## SymGuard S4
 

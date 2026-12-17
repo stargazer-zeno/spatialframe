@@ -2,6 +2,14 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SymGuard S5 · 单卡分阶段实测与复算已完成
+
+主控 pengxingchen-91，共享 NAS 分支 research/symguard-v3-20261216，推理源为 c003f44c6d99283b0c602f66438e33afaf1f3ec4 加 gpuq 源码快照。运行 `artifacts/runs/v3_s5_20261217T095446Z_pengxingchen-91`，作业 `20261217T095446Z-91-6a6ebe28` 在节点 93 / efc06db748fc / RTX 4090（GPU-6f7e4165-29ee-384a-3134-27ff388f0a97）退出码 0。拥有节点已确认 runner 2458485、child 2458487 与显存监控退出。旧同驻预检保留。冻结样本、权重校验、部署种子、快照摘要、复现命令见[实测报告](../reports/v3_s5_latency/README.md)。
+
+staged_resident_24gib 协议覆盖五臂各 120 题，保留原始 4B、9B、深度、朝向和姿态模型。正式采集前完成三题多分支及追加 F_CAM 冒烟。设备物理采样峰值 20,393 / 24,564 MiB。600 条总时钟与分项和最大差 0 ms。Balanced 与 NoEarlyExit 在同一批现场题上 120/120 同预测；相对后者物理加速比 1.094（95% CI 1.069–1.123），相对 Always-On SymPL-Det 为 0.954（0.928–0.983）。五臂动作与 S3 均完全一致，四个非 Direct 臂各有一题预测偏差。Table 6 的总耗时仅含常驻阶段的同步墙钟，排除阶段间权重加载。
+
+[盲封存](../reports/v3_s5_latency/seal.json) SHA-256 为 `c44915597909003164743cf02290ab59147095bd9faf74e68e0cd03c58bcf395`；[独立复算](../reports/v3_s5_latency/independent_recount.json)记录各系分项、区间及对账；[指标与 Pareto](../reports/v3_s5_latency/latency_metrics.json)供 Figure 4c 调用。全套 655 项测试通过，29.940 秒，[日志](../reports/v3_s5_latency/unittest.log) SHA-256 为 `4d951f797406b6c7057cb1ba1e2cf1f6c03ec3b74872423e6b6b8e4d6041d4fc`。Git 保存源代码、轨迹和紧凑证据；运行目录保留显存原始采样，跨 NAS 做逐阶段独立核验时需转移。无中断或待续 GPU 任务。下一阶段 S6 按[研究路线图](plan/symguard_unified_perspective_reasoning_v3.md)接入封存的 S4/S5 结果，Figure 4c 使用实测均值和对应准确率，并标示分阶段计时边界。
+
 ## SymGuard S5 · 单卡容量预检已执行，实测阻塞
 
 主控 pengxingchen-91，分支 research/symguard-v3-20261216，源码基线 02083b1fad08d0ccc0b2740e2e57339e58d6e792。运行 `artifacts/runs/v3_s5_20261217T094151Z_pengxingchen-91`。CPU 从 S1 正式 9,905 题抽出 120 题，四系各 30 题、118 个来源组。顺序及公开输入摘要 `2b4f20746574272444bd25c9e4e87113e1164707d0d556898a4dc6d8b7f24343`。未开启金标。[预检报告与复现](../reports/v3_s5_latency/README.md) · [抽样](../reports/v3_s5_latency/sample.json) · [容量与权重校验](../reports/v3_s5_latency/capacity.json)。
