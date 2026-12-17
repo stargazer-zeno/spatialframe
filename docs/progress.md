@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SymGuard S4 · CPU 终评已完成
+
+主控 pengxingchen-91，分支 research/symguard-v3-20261216，起点 901c3ddd0e50761fc802fc5f1ccceab509c0f813。S4 读取 S1–S3 既有推理与工作点，来源运行和推理提交见下方各阶段。四份指定回执、S1/S2/S3 各 12/36/218 个绑定文件及 S3 策略源码在开封前校验通过。运行 `artifacts/runs/v3_s4_20261217T092526Z_pengxingchen-91`。本阶段全程 CPU，无新权重或模型推理。开封终评、姿态复算、独立复核及测试进程均已退出。
+
+[终评 Tables 1–5 与误差分解](../reports/v3_s4_benchmark_eval/README.md) · [准确率、路由与配对区间](../reports/v3_s4_benchmark_eval/metrics.json) · [极性消融、角度及故障区间](../reports/v3_s4_benchmark_eval/supplement.json) · [15 个真实案例](../reports/v3_s4_benchmark_eval/qualitative_cases.json)。9,349 个代表题使用两套 P5 标签协议的唯一代表；六基准若限于 CrossConsensus 则为 9,096 题。89 个别名与代表标签不同，P5 保持 evidence_verified=false。两基座 Balanced 在 9,349 题相对 Direct 分别为 +8.54、+6.49 pp，CV-Bench 全集均退化，P5 双题未修复，180° 朝向故障仍导致约 46 pp 准确率损伤。Figure 4a 的原错修复与新增错误分别列出。
+
+CPU 入口依次为 `v3_s4_evaluate.py --prepare / --score / --supplement`、`v3_s4_recount.py RUN`，完整命令见报告。[独立复算](../reports/v3_s4_benchmark_eval/independent_recount.json)核对 5,100 个逐种子准确率及 10 个代表性配对区间，tol=1e-12；85,374 次早退预测比较零差异。完整 `TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v` 通过 651 项，41.697 秒。[测试日志](../reports/v3_s4_benchmark_eval/unittest.log)摘要 7989d519a4939eab345838b805994f52bcb2521577b4d3eea9442907b0ae20f2。[交付封存](../reports/v3_s4_benchmark_eval/seal.json)摘要 41af21cae72439bae5f0a97a3885b20aed160aee0c4b295ee736f67c39ab202a。
+
+Git 保存紧凑报告、源码、测试、输入摘要。NAS 保留 S0–S3 所有冻结输入及 S4 生成的分母与几何逐题证据，中间索引及第一版复核也原样保留。跨非 NAS 主机需依各阶段 seal 转移完整预测与几何缓存；真实图及画布按案例路径和摘要定位。下一阶段按[路线图](plan/symguard_unified_perspective_reasoning_v3.md)开展 S5 常驻单卡、无缓存、同步墙钟延迟实测，验收 P50/P95、三级动作结构与调用开销；S4 的有效成本和节省率不能代替物理时延。S5 尚未运行。
+
 ## SymGuard S3 · 已封存
 
 主控 pengxingchen-91，分支 research/symguard-v3-20261216，S2 起点 f82953686e37a8de48716e48ae95a8d042b0ceed。GPU 源 3948db6b418b27b18fff6e5b44436c5cf82d1250，CPU 策略与复算源码见 c46d4d692cdc22b83bae1c48018b893ce044c6d5。2026-12-17 UTC 单卡作业 20261217T053753Z-91-1d25e413，节点 93 / efc06db748fc / RTX 4090 / GPU-6f7e4165-29ee-384a-3134-27ff388f0a97，05:38:32 至 09:02:07，退出码 0；拥有主机上 runner 2437488 和子进程 2437490 均已退出。控制端 CPU 训练、开封复算、整套测试及监测均结束。

@@ -2,6 +2,14 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SymGuard S4
+
+- [终评入口](../scripts/v3_s4_evaluate.py)（active）用 `--prepare` 校验盲链并重放原始朝向，`--score` 在 S0 标签与 S3 预测上计分，`--supplement` 复算角度、极性及故障区间。
+- [独立标量复核](../scripts/v3_s4_recount.py)（active）从 S0 原 ID 与 S1–S3 专家、策略矩阵重建分母、种子准确率与代表性区间，`--seal` 绑定当前交付文件。
+- [离线测试](../tests/test_v3_s4_benchmark_eval.py)（active）使用合成输入检查封存、翻转对、轨迹、别名、聚类与误差桶。
+- [S4 实测报告](../reports/v3_s4_benchmark_eval/README.md)（active）列出 Tables 1–5、Figure 4a/b 数字及适用边界。目录内生成的 metrics、supplement、真实案例、独立复算、全量测试日志与交付摘要由上述两个入口及 unittest 产生。
+- `artifacts/runs/v3_s4_20261217T092526Z_pengxingchen-91/`（generated，NAS）保存分母索引、公开原始朝向重放及先验校验。正式文件摘要见[封存](../reports/v3_s4_benchmark_eval/seal.json)，早期定性索引及中间复核留在原目录。
+
 ## SymGuard S3
 
 - [盲前向采集](../scripts/v3_s3_gpu_prep.py) 读取 S1 公开观测与 S2 发布清单，prepare 生成分层故障画布，forward 在 gpuq 单卡采集循环矩阵。生成物保存在 artifacts/runs/v3_s3_* 的 blind 与 canvas 目录。
