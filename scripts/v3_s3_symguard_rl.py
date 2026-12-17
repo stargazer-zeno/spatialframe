@@ -311,15 +311,38 @@ def blind(run,model):
 
 def seal_run(run):
     folders=[run/'policies'/model/str(s) for model in MODELS for s in SEEDS]
+    train_rows=inputs('train')
+    evaluation=inputs('eval')
+    faults=json.loads((run/'blind/faults.json').read_bytes())
+    sample=json.loads((run/'blind/sample.json').read_bytes())
+    ids=json.loads((run/'blind/order.json').read_bytes())
+    assert ids==[r['id'] for r in evaluation+faults] and len(set(ids))==14229
+    official={r['parent'] for r in evaluation if r['kind']=='clean'}
+    assert len(official)==9905 and len(set(sample['ids']))==300 and set(sample['ids'])<=official
+    assert len(train_rows)==4322 and len(faults)==2100
+    for kind in ('azimuth_45','azimuth_90','azimuth_135','azimuth_180','depth_swap','wrong_box','remove'):
+        assert {r['parent'] for r in faults if r['kind']==kind}==set(sample['ids'])
     for folder in folders:
         for name,count in [('oof.npz',4322),('blind.npz',14229)]:
             with np.load(folder/name) as data:
+                expected={'Direct-Cyclic','UP-SymPL-Geo','Kinematic-2D-Geo','S2-Dual-Stream',*POINTS,
+                          'SymGuard-RL-Balanced-NoEarlyExit'}
+                if name=='blind.npz':
+                    expected.add('SymPL-Det')
+                assert set(data.files)==expected
+                assert all(data[k].shape==(count,4) for k in expected)
                 p=data['SymGuard-RL-Balanced']
                 assert p.shape==(count,4) and np.array_equal(p[:,0],data['SymGuard-RL-Balanced-NoEarlyExit'][:,0])
     files=[run/'geometry2d.json',*(run/'blind').glob('*'),*(p for f in folders for p in f.iterdir())]
     REPORT.mkdir(exist_ok=True)
     save_new(REPORT/'seal.json',dict(run=str(run),heldout_gold_opened=False,dev_gold_opened=False,
              official=9905,dev_extra=2224,external_extra=2100,source_s2=file_hash(ROOT/'reports/v3_s2_oof_dual_stream/seal.json'),
+             source_s1=file_hash(ROOT/'reports/v3_s1_up_sympl/blind_seal.json'),
+             source_s0=file_hash(ROOT/'reports/v3_s0_readiness/seal.json'),
+             train_order='S2 train_release.json order',eval_order='blind/order.json',
+             matrix_columns=['original_option_or_minus_one','action','early_exit','cost_hundredths'],
+             policy_code={name:file_hash(ROOT/name) for name in ('scripts/v3_s3_symguard_rl.py',
+                          'src/mirrorframe/symguard_rl_v3.py','scripts/v3_s3_gpu_prep.py')},
              files={str(p.relative_to(run)):file_hash(p) for p in files}))
 
 

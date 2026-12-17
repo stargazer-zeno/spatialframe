@@ -131,6 +131,26 @@ class Guards(unittest.TestCase):
         full=route_question(nets[0],row,raw,4,.75,0,forbidden,lambda:(0,.99,('clean',)),lambda:logits,False)
         self.assertEqual(full,(0,2,False,100))
 
+    def test_published_population_equivalence(self):
+        from v3_s3_symguard_rl import MODELS,REPORT,SEEDS
+        if not (REPORT/'seal.json').exists():
+            self.skipTest('S3 predictions have not yet been sealed')
+        seal=json.loads((REPORT/'seal.json').read_bytes())
+        run=Path(seal['run'])
+        if not run.exists():
+            self.skipTest('full matrices require the indexed NAS run')
+        self.assertIs(seal['heldout_gold_opened'],False)
+        for model in MODELS:
+            for seed in SEEDS:
+                for name,size in [('oof',4322),('blind',9905+2224+2100)]:
+                    path=run/'policies'/model/str(seed)/(name+'.npz')
+                    with np.load(path) as result:
+                        early=result['SymGuard-RL-Balanced']
+                        full=result['SymGuard-RL-Balanced-NoEarlyExit']
+                        self.assertEqual(len(early),size)
+                        np.testing.assert_array_equal(early[:,:2],full[:,:2])
+                        np.testing.assert_array_equal(full[:,3]-early[:,3],40*early[:,2])
+
     def test_gold_gate_requires_complete_blind_archive(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)

@@ -5,6 +5,7 @@ training labels are opened. Detailed per-seed and pooled cells are written as JS
 """
 import argparse
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from mirrorframe.symguard_rl_v3 import Policy, route_question
 from v3_s1_extract_and_baseline import checked,digest,save_new
 from v3_s1_recount import file_hash
 from v3_s2_build_corpus import Inputs
-from v3_s3_symguard_rl import MODELS, POINTS, REPORT, ROOT, SEEDS, baseline, expert_inputs, inputs, kmaximum
+from v3_s3_symguard_rl import MODELS, POINTS, REPORT, ROOT, SEEDS, expert_inputs, inputs, kmaximum
 
 
 def require_seal(run,report):
@@ -44,8 +45,27 @@ def dev_labels():
 
 def replay(run,model,seed,split,bundle,archive,kmax):
     rows,raw,dual,geo,det=bundle
-    for name,a in baseline(bundle).items():
-        np.testing.assert_array_equal(archive[name],a)
+    from mirrorframe.symguard_rl_v3 import semantic_order
+    for i,r in enumerate(rows):
+        uid=r['id']
+        n=len(r['options'])
+        semantic=semantic_order(r['options'])
+        # Sum probabilities in original slots. S2 columns are displayed letters.
+        probabilities=np.asarray(raw[uid],dtype=float)
+        original=probabilities.sum(axis=0)
+        votes=[0.]*n
+        for shift,letters in enumerate(dual[uid]['logits']):
+            exp=[math.exp(float(v)-max(letters)) for v in letters]
+            for j,value in enumerate(exp):
+                votes[(shift+j)%n]+=value/sum(exp)
+        counts={'Direct-Cyclic':int(max(semantic,key=original.__getitem__)),
+                'S2-Dual-Stream':int(max(semantic,key=votes.__getitem__)),
+                'UP-SymPL-Geo':r['proposal'],'Kinematic-2D-Geo':geo.get(uid,(None,))[0]}
+        if det:
+            counts['SymPL-Det']=det[uid]
+        for method,value in counts.items():
+            if archive[method][i,0]!=(-1 if value is None else value):
+                raise ValueError(('baseline replay',uid,method))
     # Separate, one-question execution via callbacks. Full-mode recomputes the mask
     # even when the public short circuit already determines the only legal slot.
     folder=run/'policies'/model/str(seed)
@@ -181,6 +201,64 @@ def compare(a,b):
         np.testing.assert_allclose(a,b,atol=1e-12,rtol=0)
 
 
+def write_report(report):
+    """Render verified seed-pooled numerators into compact report tables."""
+    def read(name):
+        return json.loads((report/name).read_bytes())
+    metrics=read('metrics.json')
+    route=read('routing.json')
+    seal=read('seal.json')
+    run=Path(seal['run'])
+    s=['','## 实测结果','',
+       '表中准确率和调用比例均为三种子合并结果。准确率分母为每个条件的题数乘三。三次策略评测共享题目，配对区间按来源组重采样，每次同时保留该组的全部题目与种子。完整逐种子准确率、纠错与致错计数、动作计数、有效成本及配对区间见 [metrics.json](metrics.json)。全盲正式题的路由统计见 [routing.json](routing.json)。']
+    methods=['Direct-Cyclic','Kinematic-2D-Geo','UP-SymPL-Geo','S2-Dual-Stream','CE-High','CE-Balanced','CE-Budget-Aligned','SymGuard-RL-High','SymGuard-RL-Balanced']
+    def pct(v):
+        return f'{v*100:.2f}'
+    def difference(c):
+        return f"{100*c['delta']:+.2f} [{100*c['ci'][0]:+.2f}, {100*c['ci'][1]:+.2f}]"
+    for model,both in metrics.items():
+        s+=['',f'### {model}','']
+        for split in ('train','eval'):
+            cells=both[split]
+            keys=(['all','F_BODY','F_CAM','F_ALLO','F_XVIEW','clean','narrow_wedge','azimuth_flip','depth_swap','wrong_box']
+                  if split=='train' else ['clean','remove','side_flip','azimuth_flip','wrong_box'])
+            labels=methods.copy()
+            if split=='eval':
+                labels.insert(1,'SymPL-Det')
+            s+=['五折 OOF，准确率 %。' if split=='train' else 'MirrorQA dev，准确率 %。','',
+                '| 条件 | 题数 | '+' | '.join(labels)+' |','|---|---:|'+'---:|'*len(labels)]
+            for key in keys:
+                s+=['| '+key+' | '+str(cells[key][labels[0]]['n'])+' | '+' | '.join(pct(cells[key][m]['accuracy']) for m in labels)+' |']
+            s+=['','| 条件 | High RL−CE [95% CI] pp | Balanced RL−同预算 CE [95% CI] pp | 纠错 / 致错¹ | Skip / 2D / 3D (%) | 节省后验 / 已选三维 | 有效成本 |',
+                '|---|---:|---:|---:|---:|---:|---:|']
+            for key in keys:
+                cell=cells[key]
+                rl=cell['SymGuard-RL-Balanced']
+                totals=sum(rl['actions'])
+                actions=' / '.join(pct(x/totals) for x in rl['actions'])
+                s+=[f"| {key} | "+difference(cell['SymGuard-RL-High vs CE-High'])+' | '+
+                    difference(cell['SymGuard-RL-Balanced vs CE-Budget-Aligned'])+
+                    f" | {rl['helped']} / {rl['harmed']} | {actions} | {rl['early_exits']} / {rl['actions'][2]} | {rl['mean_cost']:.4f} |"]
+            s+=['','¹ 相对同题 Direct-Cyclic，计数跨三种子求和。','']
+        a=route[model]['SymGuard-RL-Balanced']
+        s+=[f"正式盲题 9,905 × 3，Balanced 后验节省 {a['saved']}/{a['tier2']} 次三维调用（{pct(a['saved_rate'])}%），占全部路由决策 {pct(a['saved_per_question'])}%。逐题短路与完整输出差异 0。"]
+        s+=['','| 策略种子 | RL-Balanced 清洁选点成本 | CE-Budget-Aligned 清洁选点成本 | 预算差 CE−RL |','|---|---:|---:|---:|']
+        for folder in sorted((run/'policies'/model).iterdir()):
+            choice=json.loads((folder/'selection.json').read_bytes())['-1']
+            grid={tuple(r[:4]):r[-1] for r in choice['grid']}
+            cost=[grid[tuple(choice['points'][m])] for m in ('SymGuard-RL-Balanced','CE-Budget-Aligned')]
+            s+=[f'| {folder.name} | {cost[0]:.4f} | {cost[1]:.4f} | {cost[1]-cost[0]:+.4f} |']
+    s+=['','## 盲三维干预','','| 条件 | 适用 / 300 | 建议改变 / 300 | 改变比例 |','|---|---:|---:|---:|']
+    faults=json.loads((run/'blind/faults.json').read_bytes())
+    for kind in dict.fromkeys(r['kind'] for r in faults):
+        part=[r for r in faults if r['kind']==kind]
+        changed=sum(r['proposal_changed'] for r in part)
+        s+=[f"| {kind} | {sum(r['applicable'] for r in part)} | {changed} | {pct(changed/300)}% |"]
+    s+=['','第三桶抽得 multi_object_facing 60、multi_object_same_direction 23、multi_object_parallel 17。上述改变仅衡量公开几何响应。六个保留测试基准的金标仍由 S4 开封。','']
+    p=report/'README.md'
+    p.write_text(p.read_text().split('\n## 实测结果')[0].rstrip()+'\n'+'\n'.join(s))
+
+
 def score(run):
     seal=require_seal(run,REPORT)
     gold=dev_labels()
@@ -242,6 +320,8 @@ def score(run):
              weights_and_raw_replay=counts,heldout_gold_opened=False,official=seal['official'],
              early_exit_differences=0,bootstrap_draws=2000,bootstrap_seed=20260920,tolerance=1e-12,
              metrics_sha256=file_hash(REPORT/'metrics.json'),routing_sha256=file_hash(REPORT/'routing.json')))
+
+    write_report(REPORT)
 
 
 if __name__=='__main__':

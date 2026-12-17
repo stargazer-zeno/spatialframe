@@ -2,6 +2,12 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SymGuard S3 · 执行中
+
+主控 pengxingchen-91，分支 research/symguard-v3-20261216，承接 f82953686e37a8de48716e48ae95a8d042b0ceed。单卡作业 20261217T053753Z-91-1d25e413 在节点 93 使用 GPU-6f7e4165-29ee-384a-3134-27ff388f0a97，采集源 3948db6b；精确脚本摘要在 gpuq/source.json。运行目录 `artifacts/runs/v3_s3_20261217T053457Z_pengxingchen-91`。三个公开桶各抽 100 题，已写出 2,100 个干预视图与两套画布，盲抽样记录在 blind/sample.json。S3 未读取评测金标。
+
+CPU 训练和部署流程见[阶段协议](../reports/v3_s3_symguard_rl/README.md)。当前由本主控执行，待完整 GPU 回执、按组嵌套 OOF 对照、全分母封存、逐题重放、全套测试与远端验证。跨服务器迁移需完整 NAS 专家矩阵与策略权重。
+
 ## SymGuard S2 · 已封存
 
 主控 pengxingchen-91，任务分支 research/symguard-v3-20261216，S1 交接 b4f7a2f7。正式计算源提交 d924c14faf17da402b58d3a34e80f0684f2852b6，单卡 gpuq 作业 20261216T121318Z-91-3ca31d44 在节点 93 成功退出。完整运行目录为 `artifacts/runs/v3_s2_20261216T115733Z_pengxingchen-91`。所有 14 份正式适配器均有逐权重校验及重载前后全词表 logits；两基座各产生 4,322 条真实折外矩阵，四个部署种子各产生 9,905 条正式题及 2,224 条 dev 干预矩阵。

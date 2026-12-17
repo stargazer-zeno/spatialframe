@@ -78,11 +78,16 @@ def kinematic_2d_operator(row,frames,spec=None):
         if np.min(joints[:,2])<.3:
             return missing
         left,right=joints[[0,2],:2].mean(0),joints[[1,3],:2].mean(0)
-        axis=left-right
-        norm=np.linalg.norm(axis)
+        longitudinal=joints[:2,:2].mean(0)-joints[2:,:2].mean(0)
+        length=np.linalg.norm(longitudinal)
+        if length<1:
+            return missing
+        transverse=np.array([-longitudinal[1],longitudinal[0]])/length
+        polarity=np.dot(left-right,transverse)
+        norm=abs(polarity)
         if norm<1:
             return missing
-        delta=np.dot(point-(left+right)/2,axis/norm)
+        delta=np.dot(point-(left+right)/2,transverse)*np.sign(polarity)
         side='left' if delta>=0 else 'right'
         scale=max(1.,norm*.2)
         if any('hind' in o or 'front' in o for o in opts):
@@ -251,8 +256,13 @@ def objective(model,d,y,method,cost):
         p=z.softmax(1)
         hit=p.gather(1,y[:,None]).flatten()
         anchor=(d['clean'] & (d['g'+str(t)]==y)) | (~d['clean'] & (d['g'+str(t)]!=y) & (d['raw']==y))
-        ref=d['mask'+str(t)].float()
-        ref/=ref.sum(1,keepdim=True)
+        allowed=d['mask'+str(t)].float()
+        uniform=allowed/allowed.sum(1,keepdim=True)
+        # Anchor the answer distribution to the available frozen visual expert.
+        # Mixing on the legal support also covers a singleton with zero expert mass.
+        prior=d['post'+str(t)][:,:,0 if t==1 else 6]
+        ref=(.9*prior+.1*uniform)*allowed
+        ref=ref/ref.sum(1,keepdim=True)
         kl=(p*(z.log_softmax(1)-ref.clamp_min(1e-20).log())).sum(1)
         utility.append(hit-.5*anchor*(1-hit)-.025*kl)
     pi=route.softmax(1)
