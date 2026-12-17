@@ -2,6 +2,14 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SymGuard S5
+
+- [延迟采样与五臂控制器](../scripts/v3_s5_latency_probe.py)（active）以 `prepare RUN` 从 S1 冻结 ID 和公开 RGB 生成两份有序清单，以 `measure RUN` 调用单卡运行时。
+- [单卡运行时](../scripts/v3_s5_runtime.py)（active）供 measure 调用，从本地权重和 CUDA 设备生成容量回执；容量允许后执行实时感知、适配器读出与分支计时。
+- [逐试验复算](../scripts/v3_s5_recount.py)（active）以 RUN 为参数，从完整 NAS trials.jsonl 校验 600 次时钟和动作，输出封存、统计及封存后对账。当前缺正式轨迹。
+- [离线单测](../tests/test_v3_s5_latency.py)（active）用 CPU 合成时钟和模型回调验证短路、数据隔离、相加、分位数与组配对统计。
+- [S5 预检报告](../reports/v3_s5_latency/README.md)（active）记录 120 题公开样本、显存下限与当前阻塞。目录内 sample.json / capacity.json / unittest.log 分别由 prepare、gpuq 作业与全量测试生成。NAS 运行与队列快照位置见报告。
+
 ## SymGuard S4
 
 - [终评入口](../scripts/v3_s4_evaluate.py)（active）用 `--prepare` 校验盲链并重放原始朝向，`--score` 在 S0 标签与 S3 预测上计分，`--supplement` 复算角度、极性及故障区间。

@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SymGuard S5 · 单卡容量预检已执行，实测阻塞
+
+主控 pengxingchen-91，分支 research/symguard-v3-20261216，源码基线 02083b1fad08d0ccc0b2740e2e57339e58d6e792。运行 `artifacts/runs/v3_s5_20261217T094151Z_pengxingchen-91`。CPU 从 S1 正式 9,905 题抽出 120 题，四系各 30 题、118 个来源组。顺序及公开输入摘要 `2b4f20746574272444bd25c9e4e87113e1164707d0d556898a4dc6d8b7f24343`。未开启金标。[预检报告与复现](../reports/v3_s5_latency/README.md) · [抽样](../reports/v3_s5_latency/sample.json) · [容量与权重校验](../reports/v3_s5_latency/capacity.json)。
+
+单卡 gpuq 作业 20261217T094242Z-91-d7d49596，节点 93 / efc06db748fc，RTX 4090，GPU-6f7e4165-29ee-384a-3134-27ff388f0a97。节点实测总容量 24,564 MiB，4B 基座与冻结 9B 局部选择器仅 bf16 权重已需至少 27,299.82 MiB。S2 部署种子 20261125 的 LoRA 和 S3 六份策略、工作点核验成功。退出码 1；在拥有节点核对 boot ID 与 PID 2457607、2457609，runner/child 均已退出，无监控或排队。该次提交快照由 gpuq/source.json 绑定，具体位置见报告。NAS 保留原始预检及日志，Git 保存样本、设备回执、五臂实现、复算脚本、测试与报告。
+
+全量 `TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v` 通过 655 项，耗时 36.653 秒，日志 SHA-256 为 `e14e0974c8a9051de6b67f4e5942edba4181e3040d2ce7423dcb6649f59ce2b2`。[测试日志](../reports/v3_s5_latency/unittest.log)
+
+预热、冒烟、600 次计时、盲封存、Pareto 与正式复算尚未完成。下一步需确定是否改变 24 GiB 硬件或选择器模型。若批准新口径，使用新 RUN、核对 ORT GPU provider 并重做常驻与显存冒烟，以 600 条真实轨迹、封存后零缓存对账及独立复算为验收条件。Table 6 / Figure 4c 仍缺实测数据。
+
 ## SymGuard S4 · CPU 终评已完成
 
 主控 pengxingchen-91，分支 research/symguard-v3-20261216，起点 901c3ddd0e50761fc802fc5f1ccceab509c0f813。S4 读取 S1–S3 既有推理与工作点，来源运行和推理提交见下方各阶段。四份指定回执、S1/S2/S3 各 12/36/218 个绑定文件及 S3 策略源码在开封前校验通过。运行 `artifacts/runs/v3_s4_20261217T092526Z_pengxingchen-91`。本阶段全程 CPU，无新权重或模型推理。开封终评、姿态复算、独立复核及测试进程均已退出。
