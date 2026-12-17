@@ -2,11 +2,15 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## SymGuard S3 · 执行中
+## SymGuard S3 · 已封存
 
-主控 pengxingchen-91，分支 research/symguard-v3-20261216，承接 f82953686e37a8de48716e48ae95a8d042b0ceed。单卡作业 20261217T053753Z-91-1d25e413 在节点 93 使用 GPU-6f7e4165-29ee-384a-3134-27ff388f0a97，采集源 3948db6b；精确脚本摘要在 gpuq/source.json。运行目录 `artifacts/runs/v3_s3_20261217T053457Z_pengxingchen-91`。三个公开桶各抽 100 题，已写出 2,100 个干预视图与两套画布，盲抽样记录在 blind/sample.json。S3 未读取评测金标。
+主控 pengxingchen-91，分支 research/symguard-v3-20261216，S2 起点 f82953686e37a8de48716e48ae95a8d042b0ceed。GPU 源 3948db6b418b27b18fff6e5b44436c5cf82d1250，CPU 策略与复算源码见 c46d4d692cdc22b83bae1c48018b893ce044c6d5。2026-12-17 UTC 单卡作业 20261217T053753Z-91-1d25e413，节点 93 / efc06db748fc / RTX 4090 / GPU-6f7e4165-29ee-384a-3134-27ff388f0a97，05:38:32 至 09:02:07，退出码 0；拥有主机上 runner 2437488 和子进程 2437490 均已退出。控制端 CPU 训练、开封复算、整套测试及监测均结束。
 
-CPU 训练和部署流程见[阶段协议](../reports/v3_s3_symguard_rl/README.md)。当前由本主控执行，待完整 GPU 回执、按组嵌套 OOF 对照、全分母封存、逐题重放、全套测试与远端验证。跨服务器迁移需完整 NAS 专家矩阵与策略权重。
+共享 NAS 运行目录 `artifacts/runs/v3_s3_20261217T053457Z_pengxingchen-91`。S2 两个基座、4B 三个部署适配器与 7B 一个部署适配器沿用冻结权重。各基座新增 4,322 条训练原图循环矩阵。公开 3DSRBench 三桶各 100 题，7 个条件共 2,100 个故障视图；训练与正式评测最大选项数为 4。六组策略各完成嵌套五折工作点选择，覆盖 4,322 条 OOF、9,905 条正式题、2,224 条 dev 额外视图及 2,100 条外部额外视图。盲预测封存后仅打开 MirrorQA dev，外部与 MirrorQA test 金标留至 S4。两份早期二维几何原型保存在同一运行目录，正式输入为 seal 绑定的 geometry2d.json。
+
+[报告与复现](../reports/v3_s3_symguard_rl/README.md) · [盲封存](../reports/v3_s3_symguard_rl/seal.json) · [配对统计](../reports/v3_s3_symguard_rl/metrics.json) · [正式题路由](../reports/v3_s3_symguard_rl/routing.json) · [独立复算](../reports/v3_s3_symguard_rl/independent_recount.json)。封存 SHA-256 为 c5daddede385a5b980623d17868a5f83f80b3e1a7f0ecd9e540855fd1c8c57e7，绑定 218 个输入矩阵、工作点、策略权重、预测等文件；另绑定 S0/S1/S2 回执与正式源码。独立复算 SHA-256 为 01c7f53ba1f7347e500928f6ed1df849dd78f18656dad823a2c23054d1e0b2b4，逐题重放 556,530 个工作点决策，所有准确率与 2,000 次组配对区间复核通过（容差 1e-12）。Balanced 早退与完整实现零差异。4B、7B 在正式题已选三维动作中分别省去 7,992/20,426 和 9,876/23,004 次后验调用。OOF 对等预算候选的优势未在清洁 dev 复现，深度交换与错误框仍有显著实测损伤。
+
+最终 `TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v` 通过 645 项，31.829 秒，[日志](../reports/v3_s3_symguard_rl/unittest.log) SHA-256 为 16ddef03c74ccb885ea200bf67f1170fe0932a359d0605fc2695fdfc6789a3a9。Git 保存紧凑报告和索引；NAS 保存完整画布、逐旋转原始矩阵及折内/部署策略。跨非 NAS 服务器需按 seal 转移本次运行及必要的 S0/S1/S2 冻结工件，未上传大文件。下一阶段 S4 按[设计路线图](plan/symguard_unified_perspective_reasoning_v3.md)验证全部工件与分母后，在冻结预测上用 CPU 一次性开封评分；不得重新选工作点。
 
 ## SymGuard S2 · 已封存
 
