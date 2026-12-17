@@ -1,0 +1,28 @@
+% Specify the deployed mask, counterfactual training objective and singleton proof.
+\section{Acquisition and Arbitration}
+\paragraph{Separate evidence before and after a call.}
+We rotate options, map each prediction back to its semantic choice and average probabilities. The pre-call head uses the frame, predicate, wording, option count and cyclic RGB statistics, with ties resolved in canonical text order. Detections, geometry confidence and dual scores become available only after their respective computations.
+
+The pre-call policy $\pi(a\mid s_{\rm pre})$ selects \emph{skip}, \emph{kinematic 2D}, or \emph{3D UP-SymPL}. Skip returns the cyclic RGB choice. Kinematic inference uses pixel landmarks and supported camera-plane relations; it does not silently promote an unsupported request to three dimensions. The 3D branch can consult the dual expert with a shared image and symbolic context. The final masked score combines public geometry, the original-image distribution and, when acquired, the dual posterior. The high and balanced working points are selected on training folds with an action cost and a deployment bias.
+
+\paragraph{Five-fold cross-fitting.}
+We train low-rank visual--symbolic adapters \citep{lora} on source-grouped folds of MirrorQA training data and derived examples. A clean view and its transformations stay in one fold. Every training row supplied to the downstream policy receives predictions from an adapter that did not train on its source. Interventions corrupt boxes, headings, depths or boundary margins where applicable. The expert learns from both layout and image; held-out benchmarks never enter fitting or working-point selection.
+
+\paragraph{Consensus guard.}
+Let $y$ be the RGB winner, $g$ the geometric proposal and $\mathcal M$ the allowed answer set. Missing, ambiguous or unsupported geometry is invalid. Outside the body frame an invalid 3D proposal forces $\{y\}$; inside the body frame it leaves room for the dual expert. For valid geometry, a sufficiently large margin and the absence of narrow-boundary and high-entropy flags establish a confident proposal. The default feasible answer is then $g$. If $y\ne g$, sufficiently strong unanimous RGB evidence or corroborating dual and RGB margins may admit $y$ as a veto. Uncertain valid geometry leaves competing answers available. These rules expose the boundary between confidence in an estimated measurement and confidence that it measures the correct entity.
+
+\paragraph{Proposition 1 (lossless short circuit).}
+Fix the inputs, working point and deterministic decoding rule. On a selected 3D action, if (i) the valid, confident proposal equals the RGB winner or (ii) geometry is invalid outside the body frame, returning $y$ before computing the dual posterior yields exactly the same answer as full masked decoding.
+
+\emph{Proof.} For any possible posterior $d$, condition (i) starts with $\mathcal M(d)=\{g\}$ and the only possible veto slot is $y=g$. Thus admitting a veto cannot enlarge the set. Under (ii) the invalid-geometry rule assigns $\mathcal M(d)=\{y\}$ independently of $d$. In either case the argmax restricted to the singleton is $y$. Skipping computation of $d$ preserves the selected slot and its mapping back to the original options. $\square$
+
+A high margin alone is insufficient: disagreement can still admit a veto. Conversely, agreement on a wrong answer reproduces the error. The proposition concerns labels, not confidence or runtime.
+
+\WideTab{\exhibit{tab3_ego_summary}\par\medskip\exhibit{budget}}{Camera and cross-view scores, union micro, CrossConsensus-only micro (CC) and equal-benchmark macro. Below, paired union differences for Balanced with percentile confidence intervals, and mean normalized action cost for Balanced.}{tab:ego}
+\paragraph{Counterfactual objective.}
+For each training question the frozen experts supply observations for alternative actions. Let $u_a$ be the probability assigned to the training label after masking, with a penalty for breaking a clean correct geometric anchor or discarding a correct RGB answer under injected error. The posterior is regularized toward the available visual expert on the legal support. With per-action cost $c_a$ and a uniform action prior $U$, the routing loss is
+\[
+ -\sum_a\pi(a\mid s_{\rm pre})(u_a-\lambda c_a)
+ +\beta\,D_{\rm KL}(\pi\Vert U).
+\]
+The skip utility is the indicator that the RGB answer is correct. The 3D cost distinguishes a short circuit from a full posterior. Summing over the small action set avoids sampling an unobserved return. Matched CE uses masked answer cross-entropy and supervises the pre-call head on the highest realized correct-answer utility after cost. It uses the same candidate experts, features and interventions. Budget alignment refers to fold-local selection; actual mean costs on the retained population may differ.

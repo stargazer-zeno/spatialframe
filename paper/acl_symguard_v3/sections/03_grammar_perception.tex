@@ -1,0 +1,27 @@
+% Define the operators and uncertainty calculations implemented by the frozen perception stack.
+\WideTab{\exhibit{tab1_allocentric}}{Allocentric reasoning and consistency. Every accuracy cell reports Qwen2.5-VL-7B / Qwen3.5-4B, in percent, averaged across policy seeds. RGB, Det, Geo, Dual and CE denote Direct-Cyclic, SymPL-Det, UP-SymPL-Geo, unguarded dual-stream and budget-aligned CE. FlipEval and Trajectory12 require every member of a complete group to be correct.}{tab:allo}
+\section{From a Question to a Projection}
+\paragraph{Bind the observer first.}
+Let $\mathcal G=\{\mathcal F_{\rm cam},\mathcal F_{\rm allo},\mathcal F_{\rm body},\mathcal F_{\rm xview}\}\times\mathcal R$.
+Parsing yields $(F,R,e_{\rm ref},E_{\rm target},p)$, where $p$ specifies the predicate within a relation family. A rightward relation can use the camera axis, a torso axis, or the identity of an active limb. Sorting joints by their horizontal coordinates can reverse the anatomical answer. Cross-view predicates require sequential observations. Parsing uses public questions and markings; paired outcomes and labels are sealed.
+
+\paragraph{A metric point is a measurement.}
+We localize the named entities and use Depth Pro \citep{depth} to back-project supported pixels into camera coordinates. A depth value $z$ and focal length $f$ map an image location $(u,v)$ to $((u-c_x)z/f,(v-c_y)z/f,z)$. A representative location and componentwise dispersion accompany the returned box. Multiple plausible detections for a named instance, absent entities and unsupported predicates are explicit states. An image can contain enough evidence for the original model even when a detector cannot recover the intended binding.
+
+\WideTab{\exhibit{tab2_body_p5}}{Anatomical and paired body/screen accuracy, in 7B / 4B order. Human and Animal denote the two- and four-choice MirrorQA subsets. Pair requires both answers correct. Both P5 protocols retain \texttt{evidence\_verified=false}.}{tab:body}
+\paragraph{Resolve front/back ambiguity.}
+Orient Anything supplies a circular distribution over azimuth \citep{orient}. Let its resultant have direction $\mu_o$ and concentration $\kappa_o$. For a supported left/right shoulder or hip pair, use transverse displacement $d_x=x_L-x_R$, depth displacement $d_z=z_R-z_L$, and $s^2=d_x^2+d_z^2$. We damp the less reliable depth component by
+\[
+ w_z=\frac{s^2}{s^2+4\sigma_z^2},\qquad
+ v=d_x+\mathrm{i}w_zd_z .
+\]
+A pair with confidence $q$ contributes $2q^2v/|v|$. Reliable transverse cues that agree on the front/back hemisphere can reverse the orientation resultant before summation. The argument of the summed vector gives the fused direction; its magnitude controls angular dispersion. Opposing cues can cancel. With no supported pair we retain the original orientation estimate. RTMW and animal pose estimates supply the named landmarks \citep{rtmw,apten}. These are detector outputs, so the polarity ablation measures the change in answers under fusion, not the correctness of independently annotated yaw angles.
+
+\paragraph{A relation-specific uncertainty band.}
+For a signed relation score $h(\mathbf p,\theta)$, let $J$ be its local Jacobian. The first-order approximation $\sigma_h^2=J\Sigma J^\top$ gives a band in the queried coordinate system. For a Gaussian sign decision the margin
+\[
+ m_{\rm proj}=\operatorname{erf}\!\left(\frac{|h|}{\sqrt{2}\,\sigma_h}\right)
+\]
+is the difference between the two side probabilities. Large displacement in a poorly observed direction can still yield a small margin. The renderer distinguishes a supported side, its opposite and an ambiguous boundary region. Distance and facing predicates use radial or angular geometry; body predicates expose articulated landmarks. The orientation posterior and uncertainty cues remain machine estimates. Correlated errors, a missed limb and a reversed but concentrated heading each violate a different premise of the local calculation.
+
+Figure~\ref{fig:arch} illustrates the resulting operators. Det reads a deterministic layout. Geo decodes the analytical UP-SymPL proposal, counting abstentions as wrong. Dual couples the layout with RGB.

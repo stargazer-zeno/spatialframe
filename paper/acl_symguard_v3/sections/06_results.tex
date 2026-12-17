@@ -1,0 +1,35 @@
+% Interpret the sealed comparisons, fault path recount and conditional physical timing.
+\section{Results}
+\WideTab{\exhibit{tab5_faults}}{Frozen interventions on the same allocentric questions, in 7B / 4B order. Angles are rotations in degrees. Each cell includes every selected question, including cases whose proposal did not change. Off/removal disables geometric evidence; direct inference sees the original image.}{tab:fault}
+\paragraph{Where dots suffice.}
+In Table~\ref{tab:allo}, a deterministic projection beats RGB on 3DSRBench with either backbone. Changing coordinates simplifies observer-relative directions. The deterministic layout also improves complete flip-pair accuracy over RGB. It fails on original COMFORT trajectories, where a sequence of independently plausible frame assignments must be mutually consistent. Balanced improves individual-image and complete-trajectory accuracy over Det on both backbones. CE remains slightly ahead of Balanced on 7B COMFORT.
+
+\paragraph{Where appearance matters.}
+On MirrorQA, Geo improves on Det by \sgSevenBodyGain{} / \sgFourBodyGain{} points (Table~\ref{tab:body}). Attachment to the torso identifies a limb even when its image position crosses the midline. Both rendering and readout change in this comparison.
+
+The P5 results stress the difference between a successful example and transfer. On CrossConsensus, Balanced trails RGB in both-answer pair accuracy on both models. Correctly locating a limb on screen does not identify its anatomical side. Either error loses the pair. The P5-312 ordering differs, especially on 4B. Figure~\ref{fig:matrix} uses the recorded machine label.
+
+\WideTab{\exhibit{tab6_latency}}{Staged RTX 4090 wall clock per question (ms). The speedup columns divide comparator mean by row mean; brackets give paired source-group intervals. Full denotes Balanced with early exit disabled. Timing excludes inter-stage model loading.}{tab:lat}
+\paragraph{Cross-view recovery and the cost of abstention.}
+Table~\ref{tab:ego} shows a sharp 4B recovery on BLINK multi-view motion. The underlying task requires comparing observations, and its raw-image accuracy starts much lower than the corresponding 7B result. On CV-Bench, the public multiplicity flag preserves RGB correctness on every triggered item. A detector can find several cars while the red box still identifies one unambiguously for RGB. On the remaining single-instance depth items a unique binding need not imply a correct ordering. Across CV-Bench, changes are +\sgSevenCameraGain{} / +\sgFourCameraGain{} points versus Dual and \sgSevenCameraLoss{} / \sgFourCameraLoss{} versus RGB.
+
+On 3DSRBench, where RGB is weaker, the same fallback discards useful projections. Both policies trail Dual. Figure~\ref{fig:mech}a counts original Det errors that survive and new errors that arise on originally correct decisions. In the \sgEntity{}-question entity bucket, 7B repairs \sgRepaired{} Det errors but adds \sgAdded{} across seeds. The buckets stratify observable flags, not independently annotated causes.
+
+\paragraph{Orientation evidence is selective.}
+Table~\ref{tab:ablate} keeps the question and geometry readout fixed while changing the heading estimate. On detected human and animal references, fusion repairs more decisions than it damages. The improvement concentrates in the cases where reliable transverse cues reverse the original heading's hemisphere. This small triggered population limits extrapolation. MirrorQA test even shows a small net loss from this particular fusion ablation. The large advantage of the full body-aware analytical readout over Det includes changes besides the yaw estimate.
+
+\paragraph{Which learning signal transfers?}
+On the union, Balanced reaches \sgSevenAcc{}\% / \sgFourAcc{}\% micro and \sgSevenMacro{}\% / \sgFourMacro{}\% macro. Det trails cyclic RGB on this mixed population. Balanced gains \sgSevenDet{} and \sgFourDet{} points over Det. Against matched CE, the OOF advantage transfers on 4B (\sgFourCE{} points). On 7B the interval (\sgSevenCE{}) crosses zero. Both methods share RGB access, the mask and alternative actions.
+
+\paragraph{When the measurement is confidently wrong.}
+Table~\ref{tab:fault} distinguishes losing a sensor from receiving a coherent false measurement. Removal returns the original-image accuracy on both backbones. Exchanging depths or assigning the wrong box leaves a plausible geometric proposal and can be more destructive. A half-turn is particularly damaging. Figure~\ref{fig:teaser}b shows a successful veto despite a sharp projection margin, but the full-denominator curve in Figure~\ref{fig:mech}b shows a steep decline. Confident geometry with a disagreeing RGB winner may still induce the masked head to follow the geometric answer. Even a consulted dual VLM may corroborate it.
+
+ Agreement exits account for \sgSevenLocks{} of \sgSevenFaultErrors{} errors on 7B and \sgFourLocks{} of \sgFourFaultErrors{} on 4B, across seeds. More errors in both cases occur after running the dual expert (Appendix~\ref{app:paths}). These counts locate the failure in the computation. They do not identify how many errors an unconstrained visual veto would fix. Removing only the exact short circuit would reproduce every prediction by construction.
+
+\paragraph{An exact exit saves a conditional call.}
+The frozen replay produced identical decoded answers in \sgChecks{} full/short-circuit comparisons. On selected union 3D calls, posterior savings are \sgSevenSave{}\% and \sgFourSave{}\%. These fractions condition on selected 3D actions. They exclude skips and kinematic calls and do not measure end-to-end speedup.
+
+\paragraph{Physical latency.}
+On the \sgTrials{} live questions, full and short-circuit Balanced again agree on every answer. Table~\ref{tab:lat} reports a mean speedup of \sgSpeed{}$\times$ against full execution, with the largest benefits in the camera and allocentric slices. Body kinematics can dominate total time, and a posterior shortcut leaves that stage intact. Relative to always-on Det, Balanced takes \sgSlower{} ms longer on average. The RGB probe is paid before deciding whether to buy geometry. At this deployment seed the accuracy difference on the union is \sgGain{} points from unrounded scores. The timing sample's accuracy and the union's accuracy are separate estimates. Peak sampled use is \sgPeak{} MiB during a single resident phase. The physical comparison excludes weight reloads, queueing and cold start.
+
+Live actions reproduce the sealed routes; the few live-versus-cache answer discrepancies occur in P5.

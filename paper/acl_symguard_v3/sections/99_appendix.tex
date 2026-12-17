@@ -1,0 +1,16 @@
+% Supplementary data from the frozen tables; local layout keeps captions with their tables.
+\twocolumn[\begin{minipage}{\textwidth}
+% Document all released categories, OOF strata, error paths and staged clocks.
+\section{Released relation categories}
+\begin{center}\small\exhibit{categories}\captionof{table}{All retained 3DSRBench relation categories. Counts refer to individual items, values to accuracy averaged across seeds in 7B / 4B order. Closer, facing, parallel, same direction and viewpoint towards object are the released multi-object categories.}\label{tab:cat}\end{center}
+Table~\ref{tab:cat} preserves the denominator for each relation. The retained population contains both real and synthetic scenes. Differences between strata can reflect both question wording and accuracy of the visual measurements.
+\end{minipage}\medskip]
+\section{Out-of-fold counterfactual comparisons}
+\begin{center}\small\exhibit{oof}\captionof{table}{Training OOF accuracy differences between Balanced and matched-budget CE, in points with paired intervals. Each frame summary includes its observed fault conditions.}\label{tab:oof}\end{center}
+Interventions sharing a source remain in the same fold. Table~\ref{tab:oof} reports only measured frame--condition combinations. Training advantages on these alternatives are not independent estimates of transfer to new labels.
+\section{Error paths under a reversed heading}\label{app:paths}
+\begin{center}\small\exhibit{fault_paths}\captionof{table}{Half-turn errors by executed branch, pooled across synchronized seeds. Agreement exits require a valid confident proposal equal to the original-image winner. Invalid exit refers specifically to the structural RGB fallback.}\label{tab:paths}\end{center}
+A selected 3D action can return immediately after the geometry check. We join its saved exit indicator to the public flags and classify it separately from a full dual call. Each incorrect seed--question decision contributes once.
+\section{Clock and memory accounting}
+\begin{center}\small\exhibit{clocks}\par\smallskip\exhibit{memory}\captionof{table}{Top: Balanced component clocks across the live sample, including zero for components a question skipped. Bottom: sampled peak device usage by resident phase. Quantiles of individual clocks do not sum to the total latency quantile.}\label{tab:clocks}\end{center}
+The original-image probe supplies cyclic features before routing. The selector and geometry stages run only where requested, followed by optional rendering, posterior inference and arbitration. Each segmented clock is synchronized. The sample includes both single-image and two-frame inputs. Weight loading takes place outside the measured stages.

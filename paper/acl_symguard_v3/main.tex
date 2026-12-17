@@ -1,0 +1,42 @@
+% Anonymous review manuscript. Compile after generating the numeric and visual exhibits.
+\documentclass[11pt]{article}
+% Exclude the temporary build directory from the PDF trailer identifier.
+\pdftrailerid{}
+\usepackage[review]{acl}
+\usepackage{times,latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb,adjustbox}
+\input{numbers}
+\renewcommand{\dbltopfraction}{0.86}
+\renewcommand{\textfraction}{0.10}
+\newcommand{\exhibit}[1]{\begin{adjustbox}{max width=\linewidth}\input{tables/#1}\end{adjustbox}}
+\newcommand{\WideFig}[3]{\begin{figure*}[t]\centering\includegraphics[width=\linewidth]{figures/#1.pdf}\caption{#2}\label{#3}\end{figure*}}
+\newcommand{\WideTab}[3]{\begin{table*}[t]\centering\small\setlength{\tabcolsep}{3pt}#1\caption{#2}\label{#3}\end{table*}}
+\title{SymGuard: Grounding Spatial Frames of Reference via Uncertainty-Propagated Symbolic Projection and Counterfactual Routing}
+\author{Anonymous ACL submission}
+\begin{document}
+\makeatletter
+\g@addto@macro\@maketitle{\begin{minipage}{\textwidth}\centering
+\includegraphics[width=\linewidth]{figures/fig1_teaser.pdf}
+\captionof{figure}{A red box distinguishes the queried car from other instances. A reversed heading points away from the intended target. The same policy returns the original-image answer in the first case and invokes its dual-stream expert in the second. Savings count posterior calls among selected three-dimensional actions.}\label{fig:teaser}
+\end{minipage}\par\vspace{1em}}
+\makeatother
+\maketitle
+\begin{abstract}
+A diagram can clarify where an object stands while erasing which object a question names. We study this trade-off across camera, allocentric, anatomical and cross-view questions. SymGuard parses the requested frame, projects uncertain metric measurements into a relation-specific layout, and learns when the image should overrule the layout. On \sgUnion{} held-out representatives, the balanced policy improves over cyclic original-image inference by \sgSevenRGB{} and \sgFourRGB{} percentage points on the 7B and 4B backbones. A singleton answer mask lets the system skip a posterior computation without changing the decoded answer. On a staged GPU measurement this yields a \sgSpeed{}$\times$ speedup over full execution. Two limits qualify the gains. The policy loses to direct inference on paired body/screen questions, and systematically reversed headings can survive even when the posterior expert is consulted.
+\end{abstract}
+\input{sections/01_intro}
+\input{sections/02_related_work}
+\input{sections/03_grammar_perception}
+\input{sections/04_symguard_rl}
+\input{sections/05_setup}
+\input{sections/06_results}
+\input{sections/07_conclusion}
+\clearpage
+\input{sections/08_limitations_ethics}
+\bibliography{custom}
+\clearpage
+\appendix
+\input{sections/99_appendix}
+\end{document}

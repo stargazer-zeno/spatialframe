@@ -2,6 +2,36 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SymGuard S6a
+
+- [README.md](../paper/acl_symguard_v3/README.md)（active）构建、阅读与跨存储复现入口，说明所需的 NAS 源工件和 CPU / TeX 命令。
+- [main.tex](../paper/acl_symguard_v3/main.tex)（active）匿名双栏入口，从节文件、宏、图表与参考文献编译英文 PDF。
+- [main.pdf](../paper/acl_symguard_v3/main.pdf)（generated）匿名排印交付件，由隔离编译与布局核验产生，交 S6b 按页审阅。
+- [manuscript_zh.md.in](../paper/acl_symguard_v3/manuscript_zh.md.in)（active）与各英文章节对应的中文源模板，引用数值与全部表格占位符。
+- [manuscript_zh.md](../paper/acl_symguard_v3/manuscript_zh.md)（generated）数值绑定后的可读中文全文，包括全部表格及四图链接。
+- [custom.bib](../paper/acl_symguard_v3/custom.bib)（active）由出版方与 arXiv 元数据合并的 BibTeX 库，供主稿引用。
+- [bib_audit.json](../paper/acl_symguard_v3/bib_audit.json)（active）逐条索引题名、作者、来源 URL、年份及审核状态，对照 custom.bib。
+- [acl.sty](../paper/acl_symguard_v3/acl.sty)（active）匿名审稿官方 ACL 样式，生成器与前作做字节比对。
+- [acl_natbib.bst](../paper/acl_symguard_v3/acl_natbib.bst)（active）官方 ACL 参考文献排版，供 BibTeX 使用。
+- [numbers.tex](../paper/acl_symguard_v3/numbers.tex)（generated）从 S0–S5 的密封结果绑定正文宏。由 build_symguard_paper.py 重建。
+- [paper_audit.json](../paper/acl_symguard_v3/paper_audit.json)（generated）源封存、重建摘要、页边界、双语工件与 PDF 核验回执。
+- [unittest.log](../paper/acl_symguard_v3/unittest.log)（generated）完整 unittest discovery 的交付日志。
+- [scripts/build_symguard_paper.py](../paper/acl_symguard_v3/scripts/build_symguard_paper.py)（active）读取冻结 JSON 与逐题矩阵，产生全部表格、宏和双语对应数值。
+- [scripts/render_figures.py](../paper/acl_symguard_v3/scripts/render_figures.py)（active）读取哈希绑定的原图、画布、三维缓存和真实策略，输出四张 PDF 与 300 DPI PNG。
+- [scripts/verify_symguard_paper.py](../paper/acl_symguard_v3/scripts/verify_symguard_paper.py)（active）从固定提交与阶段封存独立核验输入、表值、重建字节、文献与 PDF，成功后发布审计。
+- [sections/01_intro.tex](../paper/acl_symguard_v3/sections/01_intro.tex)（active）双案例动机与贡献，供 main.tex 编译。
+- [sections/02_related_work.tex](../paper/acl_symguard_v3/sections/02_related_work.tex)（active）按参考系、布局提示与工具学习定位前作，供主稿引用。
+- [sections/03_grammar_perception.tex](../paper/acl_symguard_v3/sections/03_grammar_perception.tex)（active）参考系语法、信噪阻尼与误差传播推导。
+- [sections/04_symguard_rl.tex](../paper/acl_symguard_v3/sections/04_symguard_rl.tex)（active）折外估计、训练目标、共识掩码与恒等早退证明。
+- [sections/05_setup.tex](../paper/acl_symguard_v3/sections/05_setup.tex)（active）密封分母、P5 别名口径、抽样与分阶段计时协议。
+- [sections/06_results.tex](../paper/acl_symguard_v3/sections/06_results.tex)（active）正负结果、分参考系比较、干预与物理开销分析。
+- [sections/07_conclusion.tex](../paper/acl_symguard_v3/sections/07_conclusion.tex)（active）主文结论及页界标签。
+- [sections/08_limitations_ethics.tex](../paper/acl_symguard_v3/sections/08_limitations_ethics.tex)（active）独立验证局限、伦理及机器标签来源。
+- [sections/99_appendix.tex](../paper/acl_symguard_v3/sections/99_appendix.tex)（active）发布类别、折外故障切片、反向路径与设备时钟附表。
+- [figures/](../paper/acl_symguard_v3/figures/)（generated）四张可缩放 PDF 与检查用 PNG，全部由 render_figures.py 生成，摘要见 paper_audit.json。
+- [tables/](../paper/acl_symguard_v3/tables/)（generated）Tables 1–6、联合表面板及附录，全由 build_symguard_paper.py 从封存证据生成，摘要见 paper_audit.json。
+- [test_v3_acl_paper.py](../tests/test_v3_acl_paper.py)（active）对篡改表值、硬编码、失效引用、匿名设置及 Page 8/9 边界做负向回归。
+
 ## SymGuard S5
 
 - [延迟采样与分阶段五臂控制器](../scripts/v3_s5_latency_probe.py)（active）以 `prepare RUN` 从 S1 冻结 ID 和公开 RGB 生成两份有序清单，以 `measure RUN` 调用单卡运行时。

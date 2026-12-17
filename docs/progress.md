@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SymGuard S6a · 论文已编译，待 S6b 主控逐页终审
+
+2026-12-17 UTC，主控 pengxingchen-91，共享 CIFS 工作树，分支 `research/symguard-v3-20261216`。论文构建输入快照为 S5 交接提交 `13b7a3058e9db85fe3ab9307a1b17cd54bcd65d4`；S1–S5 的推理源、run ID、配置及模型身份见下方原交接和各自 seal。S6a 全程 CPU，仅重放冻结的小型预调用路由头，无新模型训练、推理作业或 GPU 等待。TeX、核验、图像导出和测试进程均已结束。
+
+[英文匿名 PDF](../paper/acl_symguard_v3/main.pdf) · [中文对照稿](../paper/acl_symguard_v3/manuscript_zh.md) · [构建命令](../paper/acl_symguard_v3/README.md) · [核验回执](../paper/acl_symguard_v3/paper_audit.json)。PDF 共 11 页；Conclusion 末行位于第 8 页高度 68.26%，Limitations 起于第 9 页。PDF SHA-256 `f2610e1abbdb1c277bd57e48962aea7f909da1f089b71482c90a800ca355cbf6`。四份矢量图/300 DPI PNG、六张主表、附表、数字宏与双语稿已保存。临时目录重建一致；校验 S0–S5 回执及输入、328 个独立准确率单元、36 项文献元数据、ACL 匿名样式、实际 PDF 边界及稳定行号。0 个越界排版盒、未定义引用或重复标签。参考文献续于第 10 页，附录第 11 页。
+
+实际错误路径与书写口径：反转后的 7B / 4B 错误中，244/636、260/632 属于共识早退，387、372 次错误已调用双流；不能将多数失败归因于短路。实体桶和 CV 全集/多实例切片采用各自的分母。7B COMFORT 有 CE 策略略高于 Balanced。S5 权重下限由 27,299.82 MiB 换算为 26.66 GiB；部署种子相对 Det 的精度差用未舍入值为 +15.17 pp。
+
+已执行 `TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v`，660 项通过，30.218 秒。[全量日志](../paper/acl_symguard_v3/unittest.log) SHA-256 `a73f4cb961a2edd04134b969d475b3fba4da15e550681efb7d27523fe82c305b`。论文源、工件和回执归 Git；完整重建还需各阶段留存的 NAS 归档。主控当前机器上的 11 张 150 DPI 页图位于 `/tmp/acl_symguard_v3_preview/page-01.png` 至 `page-11.png`，已检查全页尺寸、图表及非空页面，可由 PDF 再生成。下一步 S6b 由主控逐页确认匿名版的图表细节、字号、可读性与双语表述，记录真实终审意见。
+
 ## SymGuard S5 · 单卡分阶段实测与复算已完成
 
 主控 pengxingchen-91，共享 NAS 分支 research/symguard-v3-20261216，推理源为 c003f44c6d99283b0c602f66438e33afaf1f3ec4 加 gpuq 源码快照。运行 `artifacts/runs/v3_s5_20261217T095446Z_pengxingchen-91`，作业 `20261217T095446Z-91-6a6ebe28` 在节点 93 / efc06db748fc / RTX 4090（GPU-6f7e4165-29ee-384a-3134-27ff388f0a97）退出码 0。拥有节点已确认 runner 2458485、child 2458487 与显存监控退出。旧同驻预检保留。冻结样本、权重校验、部署种子、快照摘要、复现命令见[实测报告](../reports/v3_s5_latency/README.md)。

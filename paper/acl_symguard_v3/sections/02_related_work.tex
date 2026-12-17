@@ -1,0 +1,10 @@
+% Situate the operators, baselines and routing objective in the cited literature.
+\section{Related Work}
+\paragraph{Reference frames in visual language.}
+COMFORT varies observer and viewpoint in controlled scenes \citep{comfort}. Changing the viewing angle tests whether a prediction respects the designated observer. 3DSRBench tests orientation, distance and facing relations \citep{srbench}; MirrorQA distinguishes body side from screen orientation \citep{mirror}. CV-Bench and BLINK test marked objects, depth and multiple views \citep{cambrian,blink}. Individual answers, flip pairs and complete trajectories measure different invariances.
+
+\paragraph{Changing the visual input.}
+Set-of-Mark prompting gives a language model explicit handles on image regions \citep{som}. Mental imagery simulation changes the perspective before asking a VLM to reason \citep{apc}. Symbolic projective layouts replace photorealistic appearance with positions in the observer's plane \citep{sympl}. A renderer can compute the right projection for the wrong referent, or transform the correct referent under an uncertain heading. We flag the former and propagate measurement error for the latter. Det is our local deterministic implementation with frozen perception.
+
+\paragraph{Tool selection and learning from outcomes.}
+Visual programs decompose a language query into executable operations \citep{visprog,viper}. We train on frozen alternative actions, including interventions that corrupt a measurement. Matched cross-entropy sees the same observations and candidates, controlling for access to counterfactual data.

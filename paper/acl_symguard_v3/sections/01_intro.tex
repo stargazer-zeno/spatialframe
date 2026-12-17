@@ -1,0 +1,10 @@
+% Introduce reference-dependent grounding using the two recorded teaser cases.
+\WideFig{fig2_architecture}{The upper row follows one recorded allocentric question through the deployed pre-call policy and the measured depth and heading channels. The polar plot retains the full azimuth density; the orange ray is the pose-fused direction. The lower row shows relation-specific outputs from different questions and the two possible posterior paths.}{fig:arch}
+\section{Introduction}
+Consider the question in Figure~\ref{fig:teaser}a. Recovering the distances between cars, trucks and pedestrians is useful only after resolving which car the red box denotes. Now consider a different instruction: stand where the man stands and face the way he faces. Projecting the scene into that coordinate system makes a hard linguistic operation almost trivial. Yet the answer changes if the estimated heading turns through half a revolution. In both examples a crisp diagram can give a fluent reader little reason to doubt a mistaken premise.
+
+An allocentric query changes the observer. An anatomical query assigns side to a body whose limbs can cross the midline. Camera-relative questions can mark an instance directly in the pixels. Cross-view questions can ask about camera motion itself. A projection sufficient for one may identify neither the part nor the observer for another.
+
+Our deterministic baseline, inspired by \citet{sympl}, improves allocentric accuracy but trails original-image inference across the retained union. SymGuard keeps RGB available. A policy selects the tool before seeing its output, and a frame-specific mask constrains its influence afterward.
+
+We contribute a shared grammar for binding observer and referents; a pose-fused renderer that exposes projection uncertainty; an out-of-fold visual--symbolic expert with counterfactual routing and a provably lossless exit; and a frozen evaluation linking paired accuracy changes, error paths and measured latency.
