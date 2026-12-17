@@ -2,15 +2,15 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
-## SymGuard S2 · 执行中
+## SymGuard S2 · 已封存
 
-主控 pengxingchen-91，共享 NAS 分支 research/symguard-v3-20261216，S1 交接 b4f7a2f7。S2 的[配置与运行入口](../reports/v3_s2_oof_dual_stream/README.md)使用 R0 来源组五折、S1 的公开观测、原生训练标签与全评测公开题。GPU 训练及验收状态须以本节后续交接与实际回执为准。
+主控 pengxingchen-91，任务分支 research/symguard-v3-20261216，S1 交接 b4f7a2f7。正式计算源提交 d924c14faf17da402b58d3a34e80f0684f2852b6，单卡 gpuq 作业 20261216T121318Z-91-3ca31d44 在节点 93 成功退出。完整运行目录为 `artifacts/runs/v3_s2_20261216T115733Z_pengxingchen-91`。所有 14 份正式适配器均有逐权重校验及重载前后全词表 logits；两基座各产生 4,322 条真实折外矩阵，四个部署种子各产生 9,905 条正式题及 2,224 条 dev 干预矩阵。
 
-运行目录为 `artifacts/runs/v3_s2_20261216T115733Z_pengxingchen-91`。早期目录 `artifacts/runs/v3_s2_20261216T115419Z_pengxingchen-91` 在合成题含 “front paw” 时因自然语言关系解析歧义退出，仅产生部分画布。正式派生题直接向同一渲染器传入结构化关系。初步检查 2,247 训练图像对 9,905 题所有公开输入帧精确像素交集为零。开发集与外部基准评分均待两基座盲封存。
+四参考系样本数为 2,247 / 900 / 900 / 275，共 1,206 条故障样本。五折分母为 852、865、878、867、860。2,246 个 R0 来源组，原生 2,247 张、派生 275 张拼图，评测交集与跨折像素交集均为零。实际机器派生标签 evidence_verified=false。训练输入与监督 SHA-256 分别为 c1e5971a93ffdf179134eabcff3cd179d726edcbcd6df57352fbc8607869a606 和 93ae863e1c79b7bf75b05b35fba1f8dbddc2c5ff601734adf7f7f3c692f278e5。最终清单名带 release；其余语料为筛选中间记录。首轮原型目录 v3_s2_20261216T115419Z_pengxingchen-91 仅有局部草稿画布。首次冒烟 20261216T120809Z-91-79698fec 的 7B 异长填充失败，修正后通过，所有冒烟权重均独立于正式训练。
 
-独立预检已完成。正式语料 4,322 条：Body 2,247、Camera 900、Allo 900、XView 275；五折各 852、865、878、867、860 条，共 2,246 个 R0 来源组。2,247 张原图和 275 张派生拼图对评测集及跨折像素冲突均为零。四类故障共 1,206 条。最终训练清单 SHA-256 `c1e5971a93ffdf179134eabcff3cd179d726edcbcd6df57352fbc8607869a606`，对应标签 `93ae863e1c79b7bf75b05b35fba1f8dbddc2c5ff601734adf7f7f3c692f278e5`。NAS 目录下 corpus_release.json、preflight.json 及 eval.json 固定实际输入。正式训练只读取 release 清单，目录内 train.json、train_complete.json 和 train_qualified.json 是先前的语料筛选记录。
+[实测结果与复现命令](../reports/v3_s2_oof_dual_stream/README.md) · [盲封存](../reports/v3_s2_oof_dual_stream/seal.json) · [训练审计](../reports/v3_s2_oof_dual_stream/training_audit.json) · [开发集配对比较](../reports/v3_s2_oof_dual_stream/dev_metrics.json) · [独立复算](../reports/v3_s2_oof_dual_stream/independent_recount.json)。先封存全部正式结果，再打开 MirrorQA dev，外部测试金标保留至 S4。封存 SHA-256 为 6fb2ab34639d6b12469ebe025f7037f383e8288c78751ad4c2020a5e79626253。最终全套 TMPDIR=/tmp PYTHONPATH=src:scripts conda run -n spatialframe python -m unittest discover -s tests -v：Ran 637 tests in 29.500s，通过，日志 SHA-256 为 9abefac52fe9f743da170b31a76b65915b16ad76e4cccba7cffbb4b27039da60。
 
-2026-12-16 12:14 UTC，gpuq 单卡作业 `20261216T121318Z-91-3ca31d44` 已在节点 93 接受，任务 `20261216T121318Z-91-3ca31d44-bbfe3d5c`，推理源 `d924c14faf17da402b58d3a34e80f0684f2852b6`。命令先做 7B 重载冒烟，随后串行运行正式双基座训练及前向。前序作业 `20261216T120809Z-91-79698fec` 的 4B 冒烟通过，7B 异长 batch 因模板选项覆盖 padding 参数而退出；局部产物位于 smoke/。修复后已用两种真实 processor 离线验证异长左填充。全套 637 项测试通过，详见报告目录 unittest.log。第一次冒烟未进入正式 OOF 与部署适配器。交接前应查阅实际工作节点回执与盲封存。
+Git 保存脚本、协议、测试与紧凑验收报告。跨非 NAS 环境须转移本次完整 NAS 运行中的权重、输入与逐题矩阵，并核验 seal.json。正式计算及队列等待已结束。下一阶段 S3 只能使用按该封存复核通过的 OOF 特征训练路由器，并进行同输入、同预算的 Matched-CE 对照。
 
 ## SymGuard S1 · 已封存
 

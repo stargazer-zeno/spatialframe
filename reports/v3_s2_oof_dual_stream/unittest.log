@@ -524,7 +524,7 @@ test_incomplete_run_cannot_grade (test_v2_r2_local_stack.LocalStackTest) ... ok
 test_interrogative_noun_phrase (test_v2_r2_local_stack.LocalStackTest) ... ok
 test_owner_distance (test_v2_r2_local_stack.LocalStackTest) ... ok
 test_pipeline_reuses_models_across_splits_and_seeds (test_v2_r2_local_stack.LocalStackTest) ... 0 1 0 Counter()
-{"inventory": 1, "bindings": {"supervision.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sources.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "observations.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "animal_inputs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "human_inputs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "excluded.jsonl": "9aab3a2c59719df95da21b9a276aad782ae3d0c5ee6f812a5e3eb2d2a891adf1"}, "counts": {"supervision": 0, "sources": 0, "observations": 0, "animal_inputs": 0, "human_inputs": 0, "excluded": 1}, "split_images": {}, "cross_split_quarantine": [], "observations": {}, "acceptance": {"run": "/tmp/tmpx4dgmrwb/api", "model": "fixture", "sampled": 1, "expanded": 0, "excluded": 1, "input_tokens": 0, "output_tokens": 0, "decisions_sha256": "7055d7011089e3886d01c19a3e17ad2e98467d0d02f4e10945b4669bce2e6a31"}}
+{"inventory": 1, "bindings": {"supervision.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "sources.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "observations.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "animal_inputs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "human_inputs.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "excluded.jsonl": "9aab3a2c59719df95da21b9a276aad782ae3d0c5ee6f812a5e3eb2d2a891adf1"}, "counts": {"supervision": 0, "sources": 0, "observations": 0, "animal_inputs": 0, "human_inputs": 0, "excluded": 1}, "split_images": {}, "cross_split_quarantine": [], "observations": {}, "acceptance": {"run": "/tmp/tmppp900uj2/api", "model": "fixture", "sampled": 1, "expanded": 0, "excluded": 1, "input_tokens": 0, "output_tokens": 0, "decisions_sha256": "7055d7011089e3886d01c19a3e17ad2e98467d0d02f4e10945b4669bce2e6a31"}}
 completed 4B 20261125 train
 completed 4B 20261125 dev
 completed 4B 20261125 test
@@ -644,7 +644,7 @@ test_all_six_terminal_shapes_required (test_visual_sft_delivery.DeliveryTests) .
 test_parse_real_test_count_and_reject_failed_log (test_visual_sft_delivery.DeliveryTests) ... ok
 test_refuse_active_or_failed_stage (test_visual_sft_delivery.DeliveryTests) ... ok
 test_source_snapshot_hashes_not_resource_root_git_metadata (test_visual_sft_delivery.DeliveryTests) ... ok
-test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvaluationTests) ... /tmp/tmpstsw_s7b/version/revisions/1b6481389cf382527ed2
+test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvaluationTests) ... /tmp/tmpdgohsy3c/version/revisions/afc45f1b7513481f56f2
 {
   "status": "passed",
   "scope": "all",
@@ -687,7 +687,7 @@ test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvalua
       "new_component_calls": 0,
       "new_tool_seconds": 0,
       "actual_recorded_component_calls": 0,
-      "render_seconds": 0.0023163575679063797,
+      "render_seconds": 0.0029232967644929886,
       "materialization_seconds_including_render_and_load": 0,
       "questions": 2,
       "status:ok": 2,
@@ -695,8 +695,8 @@ test_complete_report_from_raw_with_failure (test_visual_sft_eval.VisualSFTEvalua
       "points:3": 2
     }
   },
-  "formal_inputs_sha256": "7fbe47b4cd48dae49ce98e167a269677492350e8f3fba369e55908b4cff5a58c",
-  "mapping_sha256": "11bd81afd021c2db773ec045dd9f2461e29d27d270eba551055ad963cba78b30",
+  "formal_inputs_sha256": "2fd5bec3c192d20608a99e20c46ebcc491076d5ad8b91661049f86fcba67f4f0",
+  "mapping_sha256": "dddd13469d0bf43bfa040283d45afe15042b32c5a13f0c7ed0f65c838478f561",
   "evidence_verified": false,
   "meaning": "Engineering consistency, not independent localization accuracy"
 }
@@ -718,6 +718,6 @@ test_invalid_geometry_and_uncertainty (test_vlm_review_api.ReviewTests) ... ok
 test_public_payload (test_vlm_review_api.ReviewTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 637 tests in 31.966s
+Ran 637 tests in 29.500s
 
 OK
