@@ -2,7 +2,21 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
-## SpatialFrame v4 S1 · 当前受控语言试验
+## SpatialFrame v4 S1 · 当前三车视角试验
+
+- scripts/v4_av2_sources.py，传 CACHE RUN，读取 Argoverse 2 公开训练与验证日志，输出种子队列、元数据压缩包和逐段校验摘要。
+- scripts/v4_av2_project.py，传 CACHE RUN，以多相机标定和三维框筛查单日志三车视图，写 scan.jsonl。
+- scripts/v4_av2_frames.py，传 CACHE RUN COCO_RUN，对齐照片、车辆时刻、地图位置和历史指纹，输出 frames 与初筛 pool。最终划分以 packet 为准。
+- scripts/v4_av2_packet.py，传 CACHE RUN，按城市冻结成员、画环、生成对照题、私有预标和人审抽题清单。
+- src/mirrorframe/av2_input_v4.py，供开发脚本调用，从单题、选项和 RGB 解析标记与观察角色，分配检测框和计算五种几何答案。
+- scripts/v4_av2_dev.py，传 RUN，仅读开发公开问题与标记图，执行 CPU Grounding DINO 和 Orient Anything，封存观测和逐题预测。
+- scripts/v4_av2_review.py，传 RUN SPLIT NEW_OUTPUT 和可选真人答卷，生成离线页面、已查与扩审清单。
+- scripts/v4_av2_sites.py，传 CACHE RUN，回查轨迹、标记对象和时间段，生成 site_clusters.json 空间及时间分组。
+- scripts/v4_av2_verify.py，传 CACHE RUN COCO_RUN NEW_REPORT，核验隔离与开发预测，输出配对指标、分组区间和特权信息诊断。
+- tests/test_v4_av2.py，unittest 合成输入覆盖投影、时序、主体变更、朝向、框分配、配对评分与空间聚类。
+- [reports/v4_av2_pilot/README.md](../reports/v4_av2_pilot/README.md)，开发试验、判断与复现入口。pilot-protocol.md 记录开发推理前的比较协议，供核验及重建。该目录内 manifest、audit、predictions、dev JSON 由上述脚本产生。逐题数据、观测、抽检页和日志在 artifacts/runs/*_v4_s1_av2/，标定和照片按日志编号缓存于 /root/nas/datasets/spatialframe_v4/av2_sensor_v1，留 NAS。
+
+## SpatialFrame v4 S1 · 受控语言试验
 
 - src/mirrorframe/spatial_input_v4.py，供开发推理调用，输入 RGB、问题、选项和姿态观测函数，输出三种参考系规则的答案或弃答。
 - scripts/v4_s1_history.py，从旧图清单、原始档案和公开图片生成已知 COCO 编号、历史照片及镜像指纹索引。

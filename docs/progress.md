@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S1 三车视角开发试验已交付，人工与独立终评仍待完成
+
+2026-12-21 UTC 至北京时间 12 月 22 日，pengxingchen-91，NAS /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。运行基于 fa934bffeaa3a8e6530a60fb51858ef53c89473b 加本次新增脚本，推理源码与逐题预测摘要在 [predictions.json](../reports/v4_av2_pilot/predictions.json)。沿用 v3 Grounding DINO tiny 和 Orient Anything 快照。CPU 推理、来源审核、离线页面测试全部结束。GPU 查询无空闲设备，未启动 GPU 任务或等待进程。无训练、终评、论文改动或待恢复计算。
+
+[中文结果和复现命令](../reports/v4_av2_pilot/README.md) · [审计和版本](../reports/v4_av2_pilot/audit.json)。run 为 artifacts/runs/20261221T155622Z_pengxingchen-91_v4_s1_av2，依赖上次 COCO 运行历史索引和 /root/nas/datasets/spatialframe_v4/av2_sensor_v1。审计 SHA-256 15259e1dd0408230b9b5319e00a5d7fa1565d83cbcf917411ff339628984d8e8。专项 12 项、完整 unittest 688 项通过，38.840 秒，run 内 unittest.log SHA-256 1d3127a5f11c9a548cbd4d26c2069ea29bb578a598e9fba05086ecfdce7ca4b7。Git 收录代码和紧凑记录，输入图、逐题预测、轨迹和抽检页保留 NAS，sites.json 为初查，最终分组取 site_clusters.json。许可 CC BY-NC-SA 4.0。
+
+三车开发 60 张图 240 题，近似几何总分 230/240，车内 102/112。相对简单朝向配对净增 2/60，区间跨零。10 道车内错题中有 7 道未通过车辆框匹配代理检查。跨城候选保留 300 张 1200 题未开封，保守时空聚类 182 组。冻结前根据可用规模改用 WDC 和 PAO 开发，按 cohort/manifest.json 及其成员表取数据。AV2 已提供开发 12 题、保留 60 题盲审包，COCO 另有 75 题，均未收到真实审核结果。保持 evidence_verified=false。回传后分别按来源和轮次导入，分歧或不确定整组扩审。
+
+下一步按[实施计划](implementation_plan.md)推进不依赖人工回传的 S2 开发。在 v3 已暴露的真实多实例题和新开发图上做候选实体与朝向、重定位、简单回退和原始边际、等成本查询验证的对照，明确重算受影响的视觉输入与输出。S1 现有两套候选只能做受控验证，正式终评仍需真实强对照的分歧率、来源及人工验收和足量独立组。不得据此宣布方法创新、SOTA 或终评完成。
+
 ## SpatialFrame v4 · S1 受控语言试验已交付，独立终评来源与人工审核待完成
 
 2026-12-21 UTC，pengxingchen-91，NAS /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。基于 e10fc6c43ddad8514c0bee2b45739499e3a3aabb 和本次新增脚本运行，推理时的 dev 与预测接口摘要见 [audit.json](../reports/v4_s1_pilot/audit.json)。交付前增强了审核导入约束、关闭清单读取句柄，补做来源隔离、候补和补抽。原始历史索引首次遇到非 COCO 的 HSSD 档案，已改为仅从 COCO 包补原图，公开输入仍全量索引。最终筛查、预标、CPU RTMW 开发推理、审计和离线页面冒烟已结束，无训练、GPU 占用或等待进程。未改 v3 和原始论文。
