@@ -2,6 +2,15 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 S0 · 当前
+
+- scripts/v4_s0_replay.py，CPU 回放冻结专家、解除指定回退、重训路由对照，传入新目录生成预测数组和分组分数。
+- scripts/v4_s0_geometry.py，传入新目录，从冻结检测框构造候选，生成实体投影、朝向及解析器诊断记录。
+- scripts/v4_s0_verify.py，传入运行根和新报告目录，逐题复核、计算来源组区间并导出汇总与证据索引。
+- tests/test_v4_s0.py，unittest 覆盖约束范围、选项对齐、候选身份、投影方向、加权 AUROC。
+- [reports/v4_s0_diagnostics/README.md](../reports/v4_s0_diagnostics/README.md)，中文决策与复现。该目录的模型 JSON、geometry.json、audit.json 为上述脚本生成的紧凑报告。artifacts/runs/*_v4_s0/ 为同一组脚本生成的逐题记录和测试日志，按 audit.json 寻址。
+- 上述入口使用 v3 只读封存。docs/progress.md 为交接，docs/implementation_plan.md 记录 v4 后续顺序。
+
 ## SymGuard S6a/S6b · 已定稿交付
 
 - [README.md](../paper/acl_symguard_v3/README.md)（active）构建、阅读与跨存储复现入口，说明所需的 NAS 源工件和 CPU / TeX 命令。

@@ -2,6 +2,14 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S0 八组 CPU 诊断完成
+
+2026-12-21 UTC，pengxingchen-91，NAS 独立工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221，基于已交接的 v3 bf4433d300b29e61be598ff97e6e9c6b637fcd2f。沿用 v3 S0–S4 资产、Qwen2.5-VL-7B-Instruct 和 Qwen3.5-4B 预测与路由头。本次只有 CPU 复算和小路由器训练，进程已退出，无 GPU 推理或等待。原工作区和论文未改。
+
+[诊断报告和复现命令](../reports/v4_s0_diagnostics/README.md) · [逐题证据位置、代码和输入摘要](../reports/v4_s0_diagnostics/audit.json)。run 为 artifacts/runs/20261221T153026Z_pengxingchen-91_v4_s0，含从本机临时空间汇入的几何结果。审计 JSON SHA-256 bd7f0eaac6602de48e0ccf2b3c3f4d38f39f8bcd887b455e3ce5b076b3877259。复核 306 个单元。全仓 unittest 665 项通过，45.878 秒，run 内 unittest.log SHA-256 3276c9b89d6538a2446229de8b81db572f42c0e9983be6e02d375690784e84c4。逐题数组、日志与历史大资产留 NAS，代码、汇总和审计摘要随 Git。
+
+S0 结论为仅多实例解锁在 3DSRBench 和 CV-Bench 上方向相反。候选支持度的 AUROC 低于未置零边际。Probe-Allo 在已知结果后追加，E07 只改解析器及决策特征，仍使用旧视觉证据。v3 标签已暴露，P5 保持 evidence_verified=false。下一步按[阶段计划](implementation_plan.md)启动 v4 S1 独立来源和语言对照，不把旧样本或合成故障重新标作盲测。
+
 ## SymGuard S6a/S6b · 已定稿交付
 
 2026-12-17 UTC，主控 pengxingchen-91，共享 NAS，分支 `research/symguard-v3-20261216`。S6b 接续 S6a 提交 `bc6b4d975538fe9e3813cb4753b5de53e51258b8`；冻结证据仍取自 S5 交接 `13b7a3058e9db85fe3ab9307a1b17cd54bcd65d4`。本阶段仅用 CPU，构建、渲染与测试均已退出。
