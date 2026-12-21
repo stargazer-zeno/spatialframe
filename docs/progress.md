@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S1 受控语言试验已交付，独立终评来源与人工审核待完成
+
+2026-12-21 UTC，pengxingchen-91，NAS /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。基于 e10fc6c43ddad8514c0bee2b45739499e3a3aabb 和本次新增脚本运行，推理时的 dev 与预测接口摘要见 [audit.json](../reports/v4_s1_pilot/audit.json)。交付前增强了审核导入约束、关闭清单读取句柄，补做来源隔离、候补和补抽。原始历史索引首次遇到非 COCO 的 HSSD 档案，已改为仅从 COCO 包补原图，公开输入仍全量索引。最终筛查、预标、CPU RTMW 开发推理、审计和离线页面冒烟已结束，无训练、GPU 占用或等待进程。未改 v3 和原始论文。
+
+[中文报告、命令、样本量与下一步](../reports/v4_s1_pilot/README.md)。运行 artifacts/runs/20261221T153743Z_pengxingchen-91_v4_s1。数据 /root/nas/datasets/spatialframe_v4/coco2017_v1，模型 /root/nas/model/rtmw_pose，压缩包、RTMW 和逐题摘要见报告。audit.json SHA-256 abece71ee6e980b7a9a4e8443cf35526684af9e445a34b6cfcc6caef9f8c25ea。专项 11 项通过，完整 unittest 676 项通过，30.200 秒，run 内 unittest-final.log SHA-256 a2177465b32a1e5ace73a06a81fbc22181029a36fcb72393780dd0f4c6be9365。Git 仅收录代码、报告和清单，逐题文件、原图、答卷与日志留在 NAS。原始页摘要见 audit，补充和补抽页分别为 276065d45b531e02ddf1160e128c8fcb7743aeec7879de611899b98a59e451bb、262440f22d962335ccbf9961c7a6462d43516c842417734572792195d4e1d29a。
+
+开发 60 图 240 题，自动预标下规则与姿态模型 234 题正确。候选保留 300 图 1200 题未推理，必须按 supplement/cohort/strict_ids.json 取原批次剔除 9 张和有序候补 9 张的并集。原保留第 9 组需计入 redraw 的重新抽检。四个批次首轮共 75 题，已提供离线盲审页，实际人工审核 0，evidence_verified=false。收到真实答卷后按批次和轮次导入，有错或不确定整组扩审，逐项处理争议。仅凭 COCO 来源无法断言事件或模型训练独立性。
+
+下一步继续 S1 的多实体、观察者和 3D 开发设计，寻找有事件溯源的不同数据源，使用真实竞争方法的开发分歧率重估规模；独立推进不依赖人工回传的几何候选与强基线准备。受控题只用于基础能力检查。独立性与人工验收通过前不得开封终评，不据此宣称 SOTA。后续顺序见[计划](implementation_plan.md)。
+
 ## SpatialFrame v4 · S0 八组 CPU 诊断完成
 
 2026-12-21 UTC，pengxingchen-91，NAS 独立工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221，基于已交接的 v3 bf4433d300b29e61be598ff97e6e9c6b637fcd2f。沿用 v3 S0–S4 资产、Qwen2.5-VL-7B-Instruct 和 Qwen3.5-4B 预测与路由头。本次只有 CPU 复算和小路由器训练，进程已退出，无 GPU 推理或等待。原工作区和论文未改。

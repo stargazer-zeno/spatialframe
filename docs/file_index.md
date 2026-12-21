@@ -2,7 +2,21 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
-## SpatialFrame v4 S0 · 当前
+## SpatialFrame v4 S1 · 当前受控语言试验
+
+- src/mirrorframe/spatial_input_v4.py，供开发推理调用，输入 RGB、问题、选项和姿态观测函数，输出三种参考系规则的答案或弃答。
+- scripts/v4_s1_history.py，从旧图清单、原始档案和公开图片生成已知 COCO 编号、历史照片及镜像指纹索引。
+- scripts/v4_s1_sources.py，传缓存和运行目录，按关键点标注冻结下载顺序，生成图片缓存和校验清单。
+- scripts/v4_s1_packet.py，传运行目录，筛查来源和重复图，生成原始划分、公开题目、私有预标及分组抽检表。
+- scripts/v4_s1_dev.py，传缓存和运行目录，CPU RTMW 仅推理开发集，保存预测后评分和计算配对样本量。
+- scripts/v4_s1_review.py，传缓存、批次目录、划分和新输出目录，可按轮次追加人工答卷，输出盲审页面、抽检和扩审状态。
+- scripts/v4_s1_verify.py，传缓存、运行根和新报告目录，核验公开题、来源和开发指标，输出审计及来源隔离表。
+- scripts/v4_s1_supplement.py，传运行根、报告目录和新批次目录，按隔离表顺序加入候补，产生补充批次及严格成员表。
+- scripts/v4_s1_redraw.py，传运行根、报告目录和新批次目录，从被隔离抽检题所在组的剩余题目中重抽，生成独立补抽清单。
+- tests/test_v4_s1.py，unittest 合成测试输入边界、配对计分、筛查、尾组补抽、候补和审核升级，测试答卷不进入数据。
+- [reports/v4_s1_pilot/README.md](../reports/v4_s1_pilot/README.md)，中文试验决策与复现指南。同目录 manifest、audit、pilot、quarantine、supplement 和 redraw JSON 由上述脚本生成。artifacts/runs/*_v4_s1/ 收录对应原始清单、预测、离线审核页、日志和补充批次，原图及标注源缓存位于 /root/nas/datasets/spatialframe_v4/coco2017_v1，均留 NAS。
+
+## SpatialFrame v4 S0 · 前序诊断
 
 - scripts/v4_s0_replay.py，CPU 回放冻结专家、解除指定回退、重训路由对照，传入新目录生成预测数组和分组分数。
 - scripts/v4_s0_geometry.py，传入新目录，从冻结检测框构造候选，生成实体投影、朝向及解析器诊断记录。
