@@ -2,7 +2,20 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
-## SpatialFrame v4 S1 · 当前三车视角试验
+## SpatialFrame v4 S2 · 当前多假设与视觉验证
+
+- src/mirrorframe/verification_v4.py，供 S2 重放调用，根据检测框、三维方位和查询轴构造有限状态、计算答案条件信息量及探测后验。
+- scripts/v4_s2_extract.py，传 RUN，从只读 v3 观测和 S0 范围复核 915 个问题，生成不含答案的 queries.json。
+- scripts/v4_s2_views.py，传 RUN 和工作数，读取问题、公开图像和首选框，新测双短语定位与镜像方向，输出 views.jsonl 和摘要。
+- scripts/v4_s2_replay.py，传 RUN，按边际、信息增益、随机或固定策略分配开销，输出用量表、条件决策与 3DSR 逐题答案。
+- scripts/v4_s2_probes.py，传 AV2_RUN RUN，使用标记图和开发集原始观测，采集局部检测及镜像朝向反事实，输出 probes 与摘要。
+- scripts/v4_s2_av.py，传 AV2_RUN RUN，限制单题取用的观测，重算解析几何，输出 AV2 调度和逐题结果。
+- scripts/v4_s2_report.py，传 AV2_RUN RUN NEW_REPORT，核对记录、连接开发标签、统计配对区间和旧模型对照，生成紧凑报告。
+- scripts/v4_s2_ceiling.py，主报告后传 RUN REPORT，读取已评分的预测和标签，计算来源组全对率、单次与双次验证的事后覆盖上界，生成 ceiling.json。
+- tests/test_v4_s2.py，unittest 检查答案极性、信息量、调度预算、镜像恢复、局部框坐标以及组内配对。
+- [reports/v4_s2_verification/README.md](../reports/v4_s2_verification/README.md)，方法、结果解读与命令。design.md 记录分阶段设定的比较范围，av2、3dsr、audit JSON 为报告脚本生成的汇总和核验索引。逐题观测、调度和测试日志在 artifacts/runs/*_v4_s2/，按 audit.json 查找。
+
+## SpatialFrame v4 S1 · 三车视角试验
 
 - scripts/v4_av2_sources.py，传 CACHE RUN，读取 Argoverse 2 公开训练与验证日志，输出种子队列、元数据压缩包和逐段校验摘要。
 - scripts/v4_av2_project.py，传 CACHE RUN，以多相机标定和三维框筛查单日志三车视图，写 scan.jsonl。

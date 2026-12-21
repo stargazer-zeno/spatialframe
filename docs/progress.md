@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S2 视觉验证开发实验已完成
+
+2026-12-21 UTC，北京时间 12 月 22 日，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。基于 2982bc26c20658cfcba915d50d08b44a3f939d6a 和本次新增脚本。未修改原始论文与 v3 工作区。只读 v3 固定几何、S0 范围与冻结预测、上一阶段 AV2 开发集，沿用 Grounding DINO tiny a2bb814d 和 Orient Anything ecfa0898。GPU 查询无空闲，CPU 完成实测，3DSR 四个工作进程、AV2 单独进程均已退出，无等待程序。首次准备 3DSR 输入时旧工作树模块路径冲突，修正校验依赖后从头提取成功。未混用中断预测。
+
+[结果、命令及决策](../reports/v4_s2_verification/README.md) · [主审计](../reports/v4_s2_verification/audit.json) · [事后上界](../reports/v4_s2_verification/ceiling.json)。运行 artifacts/runs/20261221T161542Z_pengxingchen-91_v4_s2，审计 SHA-256 10109c406a58dde1d43444b13a30dd79e8c91ca36ce7185234239daad8949477，上界摘要 cfd7d9ef7c6c9051c52486d5dfbd2e230b4367f1cbc642a23e0f091042ecb91e。专项 11 项及全仓 unittest 699 项通过，29.924 秒，run 内 unittest-final.log SHA-256 0b338cc0720cee8fa66313df0c4e0f2a90f187bfc79c5315847320078c33c60b。摘要、脚本随 Git，逐题观测、动作和结果留 NAS。
+
+915 题上多假设解析几何 699 正确，首选 692。相同 180 次联合重检、180 次镜像核验下，信息增益 685、边际优先 693。可事后择优的单次和双次上界均为 713，双次独有纠错 0。AV2 开发集每类检查 24 次，按信息量 229/240、边际 232/240，原方案 230/240。S2 不支持启动序列 RL。多假设相对首选的改善区间跨零，旧 Probe-Allo 仅为历史回放。
+
+下一步按[计划](implementation_plan.md)推进 S3。先核对原 SymPL 代码和协议及完整可得数据集，实施同协议对照、视觉提示、空间专用模型及几何 Agent 基线，实际复现和外部引文分列。保留无画布解析、未置零边际和简单回退的强对照。不宣称 SOTA。S1 两套盲审包仍待实际回传，未用保留集调参，正式终评继续要求来源与人工验收及样本量复核。收到答卷可按下方两轮记录独立处理。
+
 ## SpatialFrame v4 · S1 三车视角开发试验已交付，人工与独立终评仍待完成
 
 2026-12-21 UTC 至北京时间 12 月 22 日，pengxingchen-91，NAS /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。运行基于 fa934bffeaa3a8e6530a60fb51858ef53c89473b 加本次新增脚本，推理源码与逐题预测摘要在 [predictions.json](../reports/v4_av2_pilot/predictions.json)。沿用 v3 Grounding DINO tiny 和 Orient Anything 快照。CPU 推理、来源审核、离线页面测试全部结束。GPU 查询无空闲设备，未启动 GPU 任务或等待进程。无训练、终评、论文改动或待恢复计算。
