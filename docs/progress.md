@@ -2,6 +2,20 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3d 全量几何与画布对照，S3 尚未完成
+
+2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221，源提交 55f2fea8cb1482f2d403fe780b1e15da4931f228 加本次脚本。原论文和前序运行只读。阅读[开发报告与复现命令](../reports/v4_s3d_fullscope/README.md)、[场景审计](../reports/v4_s3d_fullscope/scene/audit.json)、[渲染复算](../reports/v4_s3d_fullscope/scene/canvas.json)及[身体读出](../reports/v4_s3d_fullscope/body/audit.json)。
+
+运行 artifacts/runs/20261222T072837Z_pengxingchen-91_v4_s3d_fullscope。按 S3a 冻结范围完成 3DSRBench 3,267/5,157、HSSD 1,010/1,666 和 MirrorQA 779/1,107 的开发几何对照。1,394 个有效场景的完整解析和画布颜色读出逐题一致。联合选框的净增需拆开共同可答时的纠错与覆盖变化。局部图像在 MirrorQA 原图净增 28 题，镜像成对仅净增 1 题。未打开独立终评，未新增人审证据。
+
+检测 PID 39053、朝向 PID 40248、姿态、局部视觉、深度、重放、轮换及评分已正常完成。全量检测、深度、朝向、重放及画布摘要见运行目录各 seal.json，scene/audit.json 的 SHA-256 为 4ebb71a1aed4abbfea43f03259d496386a000f06aa314c9002480130aa5f17ee，body/audit.json 为 e1cafaa088d1ce30922b7ba27822605f7698b7a9d515e5b3ad8e2b52f4080b84。事后反向读出首轮遗漏批次文件、深度回退首轮容器类型不一致，在核验阶段中止，修正后全量复核通过。targeted5.log 35 项、tests2.log 774 项通过，tests2.log SHA-256 1d4cd191c5466e244a432911b1312e96c3b21f5748db8408e5748b76194b553b。portable-verify.log 记录重新解包后全量离线评分一致。
+
+NAS 留存 /root/nas/model/SpatialReasoner-7b77d2e6、/root/nas/model/depth-anything-v2-small-5426e4f0、/root/nas/model/clip-vit-b-32-laion2b-1a25a446 及原 S3b 权重。下载 PID 40977 已正常退出，24 个文件和 729 个张量通过核验，摘要及处理器版本见 sr-demo/protocol.json。使用报告中 overlay-direct.tar 和源码归档，临时目录可重建。GPU 单卡两次启动均在生成前失败，见报告中的作业编号和 NAS 日志。最终资源快照 resources-final.log，未运行 GPU 等待器。原版和直答均不能以部分输出计分。
+
+空间专用模型首个 CPU 示例在 128 个 token 被截断，保留当时代码于 sr-demo。完整示例 PID 46473 正常退出，使用 512 个 token 上限，189 个 token 后返回可解析标签。sr-demo-full/seal.json 摘要 276c0e6c8052892fa1779cc6e75b1ab4ce09c466cbabf8a94db4d0090db52362。单例无金标。两次 GPU 尝试均已退出，调度器恢复原停用状态，未留运行或等待任务。
+
+下一步继续[实施计划 S3](implementation_plan.md)，按[报告](../reports/v4_s3d_fullscope/README.md)在一张空闲 GPU 上先完成 SymPL 1,039 题，再执行视觉提示 4,040 次和六集合直答控制。三个启用节点共 16 卡本次结束时均忙或状态未知。直答计划 19,540 题、含轮换 41,208 次调用，SHA-256 b36ac00beda08a6b5705ae58372e3b8aed9aa3dd022bcc4fdd9f806aea62ef72，尚无基准答案。COMFORT 扩展完整数据未核实。S1 独立人工核验尚未回传，S4、多基座三种子及 ACL 英中终稿仍未完成。
+
 ## SpatialFrame v4 · S3c 三组几何对照已交付，S3 仍在进行
 
 2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。源版本 62172929fda6c35c0caafea122b116b9b5de8567 加同次新增的推理入口和工具，具体代码摘要见[主审计](../reports/v4_s3c_geometry/audit.json)与[追加诊断](../reports/v4_s3c_geometry/parallax.json)。原论文与前序运行只读。[结果、限制与复现命令](../reports/v4_s3c_geometry/README.md)。

@@ -2,7 +2,39 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
-## SpatialFrame v4 S3c · 当前几何工具对照
+## SpatialFrame v4 S3d · 全量几何对照和空间模型适配
+
+以下为当前开发入口。用法和运行目录见[复现说明](../reports/v4_s3d_fullscope/README.md)，T 为 S3a 范围，D 为本次运行，W 为 SymPL 权重。封存后再离线计分。
+
+- src/mirrorframe/scene_queries_v4.py，由检测及轮换核查调用，从题干及无序词表提取关系和参与实体。
+- src/mirrorframe/entity_binding_v4.py，由朝向估计和场景回放调用，从候选框给出独立或联合分配与所需裁剪。
+- src/mirrorframe/scene_geometry_v4.py，由场景回放调用，依据框、深度图和朝向计算位置和六种几何答案。
+- src/mirrorframe/body_geometry_v4.py，由姿态、局部图像排序与核查调用，将文本、关键点与相似度转为身体侧别或屏幕侧别。
+- scripts/v4_s3d_detect.py，传 T 和新目录，按图像与实体表输出 Grounding DINO 检测分片和题目映射。
+- scripts/v4_s3d_depth.py，传 T 和新目录，可加 --fetch，输出 Depth Anything V2 相对逆深度图压缩包与批次记录。
+- scripts/v4_s3d_heading.py，传 T、W、检测目录和新目录，输出 Orient Anything 角度与裁剪框。并发时 --pid 指向检测主进程。
+- scripts/v4_s3d_verify.py，由回放及评分调用，核验协议、代码、输出摘要和逐题覆盖。
+- scripts/v4_s3d_replay.py，传 T、D 和新目录，读取三种感知记录并输出场景、六种逐题决策和摘要。
+- scripts/v4_s3d_circular.py，传 T 和新目录，核对两个官方 TSV 的题干、图片与轮换顺序，输出无答案排列及核查记录。
+- scripts/v4_s3d_scene_score.py，传 T、D 和新目录，重算逐题决策，核验轮换答案与翻转配对，输出分组成绩和审计。
+- scripts/v4_s3d_attribution.py，传 T、D 和新 JSON，拆分实体绑定、覆盖率和共同作答的净效应。
+- scripts/v4_s3d_depth_check.py，传 T、D 和新 JSON，在深度中位数为零的同一批题上比较两种事后回退。
+- scripts/v4_s3d_canvas.py，传 T、D、W 和新目录，用相同的场景渲染 SymPL 画布，保存语义读出与 PNG。
+- scripts/v4_s3d_canvas_score.py，传 T、D、W、画布目录和新 JSON，逐图重绘核验并分离朝向与绘图的差异。
+- scripts/v4_s3d_pose.py，传 T 和新目录，输出原图及镜像的 RTMW 或 AP-10K 关键点及候选。
+- scripts/v4_s3d_patch_assets.py，传输出 JSON，可加 --fetch，核验或下载固定的 CLIP 权重与处理器。
+- scripts/v4_s3d_patch.py，传 T、姿态目录和新目录，用局部图像和问题生成相似度与五种答案。
+- scripts/v4_s3d_body_score.py，传 T、D 和新目录，复核姿态排序和题目映射，输出 MirrorQA 汇总和镜像诊断。
+- scripts/v4_s3d_identity.py，传 T、D 和新 JSON，事后比较反转屏幕左右和四选一错误成分。
+- scripts/v4_s3d_specialist.py，prepare 传 T、轮换目录、作者源码压缩包、新目录以固定直答任务，verify 传模型目录与新 JSON 核对权重和张量索引。
+- scripts/v4_s3d_processor.py，传模型、源码包、范围、计划目录及新 JSON，检查选项回映和每个集合的真实输入张量。
+- scripts/v4_s3d_direct.py，传模型目录、源码包、新目录，demo 加 W 或 benchmark 加 T、计划目录和数据集，生成 SpatialReasoner 回答及运行封存。
+- scripts/v4_s3d_direct_score.py，传 T、计划目录、完整模型运行及新目录，核对顺序与来源，输出原序和轮换一致性成绩。
+- scripts/v4_s3d_gpu.sh，gpuq 工作区入口，传模式、范围、权重、环境归档及摘要、输出目录等，在单卡运行 SymPL、视觉提示或直答。
+- tests/test_v4_s3d.py，unittest 发现，以构造样本验证角色、几何、反射、回答还原、覆盖和封存失败。
+- reports/v4_s3d_fullscope/README.md，当前开发结果、来源和复现命令。其下 body、scene 为评分及归因脚本生成的汇总，specialist_files.json 为固定模型仓库清单，processor.json 为六组真实输入核查，demo.json 汇总 sr-demo 和 sr-demo-full 的封存摘要、耗时及严格解析结果。计划、日志和感知记录位于 artifacts/runs/*_v4_s3d_fullscope，具体运行及摘要见进度。
+
+## SpatialFrame v4 S3c · 几何工具对照
 
 - src/mirrorframe/plane_tools_v4.py，供合成场景入口调用，输入 RGB 和显式视角题，输出目标及观察者位置、工具选择与六组几何判定。
 - src/mirrorframe/metric_tools_v4.py，供自然图像入口调用，输入题干、无序选项、像素或感知观测，返回语义答案、简化对照与失败原因。
