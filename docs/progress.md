@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3a 固定感知对照已完成，S3 继续
+
+2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。基于 bfdfc3f178435fcc6610b75f079915427608cdc4 加本次新增脚本，旧 v3 和原论文只读。[报告与命令](../reports/v4_s3_sympl/README.md) · [主表](../reports/v4_s3_sympl/audit.json) · [配对分解](../reports/v4_s3_sympl/binding.json) · [视觉输入](../reports/v4_s3_sympl/visual_seal.json)。
+
+运行 artifacts/runs/20261221T163303Z_pengxingchen-91_v4_s3_sympl，评测清单 SHA-256 9842cc92ed30500345ef7c3279a55b93b6cc82e0ee147cc51f9ea226ae9073c6，主表 2fe9bf2b901c9b891ebf512bd74398757b2b7ab039874900905d0c7591e05aa9，配对分解 973b5c47518a78f068fe96a0cf8c9e5fb1a87c539a707d00defbf5daec04e80e。旧观测几何在 1,029 题中画布 754、连续 738，966 题均可判时分别 737 和 738。按作者取点得到全分母 743 和 734，共同可判 735 和 734。画布主要多答了退化题。尚无证据支持画布独立提升，也不支持宣称等效或 SOTA。
+
+/root/nas/model/sympl_v1 留存三份权重、六份源码归档，[资产清单](../reports/v4_s3_sympl/assets.json) SHA-256 6019fc86c129a8e5080d3978fc19678e9f0fa00fbe7f1483f574120670fd460d。网络中断后只续传权重分片，最终全部校验通过。Open3D 0.19.0 CPU 与 libGL 使用本机 /tmp/sf4s3 隔离目录，未改全局环境。首次视觉包出现编号遮挡，保留 visual 作废，切换 visual_v2，seal SHA-256 90594ca7a0ad84e76452ccfb7686e27eaac64deba288dad2690c24045a891d6e。4,040 份输入逐一解码，四种提示各一例处理器通过，见 check_v2.log。早期全仓测试在 Open3D 用例处退出 143，修订版重新完整跑通专项 13 项及全仓 712 项，49.314 秒，unittest-v2.log SHA-256 c94a9cc4d5bc082741fb59adbc55bf03834ea7f34fad7030544818d5b17985d3。所有本次下载、核验和 CPU 任务已退出，未运行 GPU 推理，无等待任务。
+
+续接 S3 时先按[实施计划](implementation_plan.md)和报告检查实际资源。gpuq 记录 resources-v2.log 显示 91、188、93 共 16 张卡均 busy/unknown。可用卡上用上述 RUN 和新输出目录跑四条件 7B，核实 4,040 份原始回答及缺失分母。另需完成原 SymPL 的真实 Qwen 解析、候选精修、原权重感知及读图，另列可比性与失败，确认 COMFORT# 等扩展可得性。还需补空间专用模型和几何 Agent，对完整 19,540 题及排重范围按适用协议实测。未完成 S3 或 S4。S1 两套盲审包仍待实际人工回传，保留集不得用于调参。
+
 ## SpatialFrame v4 · S2 视觉验证开发实验已完成
 
 2026-12-21 UTC，北京时间 12 月 22 日，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。基于 2982bc26c20658cfcba915d50d08b44a3f939d6a 和本次新增脚本。未修改原始论文与 v3 工作区。只读 v3 固定几何、S0 范围与冻结预测、上一阶段 AV2 开发集，沿用 Grounding DINO tiny a2bb814d 和 Orient Anything ecfa0898。GPU 查询无空闲，CPU 完成实测，3DSR 四个工作进程、AV2 单独进程均已退出，无等待程序。首次准备 3DSR 输入时旧工作树模块路径冲突，修正校验依赖后从头提取成功。未混用中断预测。

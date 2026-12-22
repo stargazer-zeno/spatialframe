@@ -2,7 +2,21 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
-## SpatialFrame v4 S2 · 当前多假设与视觉验证
+## SpatialFrame v4 S3a · 当前对照与复现准备
+
+- scripts/v4_s3_population.py，传 RUN，读 v3 封存清单及排重表，分开输出问题、图像索引、SymPL 改写和评分标签。
+- scripts/v4_s3_assets.py，传 ASSET_ROOT OUTPUT_JSON，校验外部源码和权重，--fetch 补齐缺失项，输出摘要。
+- scripts/v4_s3_layout.py，供重放和诊断调用，读取固定上游 Python 函数与几何观测，输出画布、确定性读出及解析结果。
+- scripts/v4_s3_replay.py，传 RUN ASSET_ROOT，从 v3 已核验观测生成 layout 图包与逐题记录。
+- scripts/v4_s3_reproject.py，传 RUN ASSET_ROOT，固定候选框，用作者取点函数及原深度重新生成 reproject 记录和图包。
+- scripts/v4_s3_score.py，传 RUN，复核两组渲染和原题映射，离线评分并输出 audit.json。
+- scripts/v4_s3_binding.py，传 RUN ASSET_ROOT，复算交换顺序和替换重叠框，保存选择记录及 binding.json。
+- scripts/v4_s3_visual.py，prepare RUN ASSET_ROOT 生成 visual_v2 四条件输入，infer RUN ASSET_ROOT NEW_OUTPUT 供 gpuq 单卡运行，输出原始回答及模型耗时。
+- scripts/v4_s3_visual_score.py，传 RUN REPLIES_DIR，复核完整性、解析四条件回答并输出 visual_metrics.json，待推理。
+- tests/test_v4_s3.py，unittest 发现，验证范围、方向、候选冲突、绘图编号和分母；有外部缓存时实测作者内核。
+- reports/v4_s3_sympl/README.md，当前诊断、限制、复核命令。目录下生成的 JSON 来自上述冻结、资产、评分、绑定及视觉准备脚本。实际观测和图像在 artifacts/runs/*_v4_s3_sympl/，位置见 progress.md。外部资产在 /root/nas/model/sympl_v1，仅摘要随 Git。
+
+## SpatialFrame v4 S2 · 多假设与视觉验证
 
 - src/mirrorframe/verification_v4.py，供 S2 重放调用，根据检测框、三维方位和查询轴构造有限状态、计算答案条件信息量及探测后验。
 - scripts/v4_s2_extract.py，传 RUN，从只读 v3 观测和 S0 范围复核 915 个问题，生成不含答案的 queries.json。
