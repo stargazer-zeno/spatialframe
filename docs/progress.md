@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3i 观察车替换开发实验完成，S3 五集合 GPU 和真实人工回传仍受阻
+
+2026-12-22，pengxingchen-91，共享 NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。源版本 700491663a9f5acf5d47a6327b2155d6531ce80a 加本次脚本，未改动旧代码、数据、前序运行和论文。[报告、复算与审核说明](../reports/v4_s3i_spatial/README.md)、[预先固定的开发口径](../reports/v4_s3i_spatial/protocol.md)、[数据审计](../reports/v4_s3i_spatial/data/audit.json)。
+
+运行 artifacts/runs/20261222T145721Z_pengxingchen-91_v4_s3i_spatial。CPU 85365 及评分、独立校核、页面测试和全仓测试均已退出。measure/seal.json 摘要 cdbea86a8648befb5bcc19def55a64d2472e42ad334ed6cb17d198f0ba31aad0，scored/cohort/manifest.json 摘要 9e704b5823cd97b8e1e97a2d2a98ffc05e806000f701acc9424cfdd9695f2a3e。独立复核初次缺 SciPy，改用四元数乘法，check2.log 记录成功。target2.log 6 项通过。final-tests.log 共 818 项，817 项通过、1 项缺独立 Open3D 跳过，摘要 9dfead0f0b506eb31240a8af423fc733a7567b11d79883c196dadcd6945f8148。首次单测导入路径错误，显式配置后 depth2.log 该项通过，摘要 41c4e502dbbf431c31222f628fc7829afc8518a686645e7fe6d5ca71ccb9323a。
+
+60 张开发图 360 个方向已封存，按预定几何条件计入 282 题。观察者替换 103 对，原几何 98 对双对，重定位观察车 96 对双对。196 个新题干上重定位净少 2 题。不使用保留集。review/dev.html 为新批次 15 题，核实人工来源后以本轮 scored 和报告 data 按时间顺序导入答卷。两轮车辆开发抽检有一题重合。交付区 /mnt/data/SpatialFrame-v4-Review.zip 包含 S1、AV2、S3i 七个盲审页，SHA-256 4f310f9516b88a4f88b751dac572378e22bbd871b9c390b03c57c98cc418b0c9。答卷尚未回传。HTML、私有自动预标、原始模型与完整运行留在 Git 外。
+
+下一步继续[实施计划 S3](implementation_plan.md)。S3g 与 S3h 两次 BLINK 加载遇到同卡竞争，本轮 resources.log 与 handoff-resources.log 记录 91、188、93 三个启用节点 16 张卡均忙或未知。未提交作业，调度器保持停用，未留等待进程。具备稳定空闲单卡时按 S3f/S3h 用新目录跑 BLINK、CV-Bench、MirrorQA、3DSRBench、COMFORT，17,874 题共 37,676 次，完整封存后按 S3g 评分。COMFORT 扩展完整分发未核实。独立人工审核、多基座三种子 S4 与 ACL 双语终稿未完成。
+
 ## SpatialFrame v4 · S3h 同题对照与镜像分解完成，S3 的五集合直答仍缺 GPU
 
 2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。源版本 51accc8b7cdf9245f0b2429beacfb6f81cf50b11 加同次离线工具，原论文、旧代码和封存未改。[报告与复现](../reports/v4_s3h_spatial/README.md)、[主表](../reports/v4_s3h_spatial/matched/results.json)、[镜像图](../reports/v4_s3h_spatial/figures/mirror.pdf)。

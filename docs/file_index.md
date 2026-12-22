@@ -2,6 +2,19 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 S3i · 同一左右题型的角色替换
+
+当前开发入口。见[使用命令和限制](../reports/v4_s3i_spatial/README.md)。AV 为 AV2 开发运行，S 为 S2 运行。
+
+- scripts/v4_s3i_observe.py，传 AV、S 和新目录，核实标记图和检测缓存，测量新裁剪，输出全部有序角色的回答和封存。
+- scripts/v4_s3i_score.py，传 AV、S、观测目录、新私有结果目录和新报告目录，回放预测并绑定开发集三维框，生成配对结果、匿名预测及分组盲审清单。
+- scripts/v4_s3i_check.py，传 AV、观测目录、私有评分目录、报告目录和新 JSON，用逆旋转和轨迹重新核对预标与双对计数。
+- scripts/v4_s3i_review.py，传 AV、评分目录、报告目录、新输出目录及可选的真实人工 JSON，生成离线盲审 HTML 和待办状态。
+- tests/test_v4_s3i.py，unittest 发现运行，合成车辆与试题验证方向、角色绑定、计费、分组复核及变换计分。
+- reports/v4_s3i_spatial/protocol.md，开发预测前固定的问题范围、几何门槛与比较方式。
+- reports/v4_s3i_spatial/README.md，包含方法、试验结果、风险与复现流程。
+- reports/v4_s3i_spatial/data/，评分与校核工具生成的统计、证据摘要及匿名语义预测，原图和完整工作资料留在 NAS。
+
 ## SpatialFrame v4 S3h · 同题比较与镜像双失
 
 当前开发入口。见[复算命令、图和限制](../reports/v4_s3h_spatial/README.md)。
