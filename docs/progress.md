@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3h 同题对照与镜像分解完成，S3 的五集合直答仍缺 GPU
+
+2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。源版本 51accc8b7cdf9245f0b2429beacfb6f81cf50b11 加同次离线工具，原论文、旧代码和封存未改。[报告与复现](../reports/v4_s3h_spatial/README.md)、[主表](../reports/v4_s3h_spatial/matched/results.json)、[镜像图](../reports/v4_s3h_spatial/figures/mirror.pdf)。
+
+运行 artifacts/runs/20261222T144427Z_pengxingchen-91_v4_s3h_spatial。91 节点 20261222T144429Z-91-f3d8e07f 加载模型时另一进程占用 18.46 GiB 后失败，BLINK 仅有配置，零预测。after.log 记录复查无空闲候选，调度器已恢复停用，GPU 任务、CPU 审计、本机暂存和测试均已退出。暂存进程 84418 核实 24 个文件与 729 个张量，自动清理，未测 GPU 启动。target.log 7 项通过，final-tests.log 全仓 812 项通过，摘要 538bcfa90f3dbe403edfce21734d894b5c7f4ac98196dde5874be01e1c86235a。
+
+S2 与 SymPL 在 687 道相同真实图题上分别答对 543 和 539，340 对镜像多 20 组双对和 16 组双失。应变和应保持与题型完全重合。HSSD 的 228 题另报，后验 156 对专用模型 169。主审计 ad1bcd5982884e7f747327371f7768322c36c3e7b535799f2f6e2548605783cd，事后分解 21f7b8f0570fcdeac0aa1499ad717d6c7c38e548d0af3bbf879b2ea6b81d016a。均仅用于开发。
+
+下一步继续 [S3](implementation_plan.md)。五集合 17,874 题、37,676 次直答待执行。先 BLINK，后 CV-Bench、MirrorQA、3DSRBench、COMFORT。按 S3f 入口使用全新输出目录，可按 S3h 报告先在同一工作节点暂存权重，单卡资源不足则不留副本或等待器。仅完整封存后按 S3g 计分。COMFORT 扩展完整包待核实。S1 六项审核状态均无真实答卷，S4 多基座三种子及 ACL 英中稿未完成。
+
 ## SpatialFrame v4 · S3g 空间模型评分与轮换诊断完成，五集合 GPU 推理待续
 
 2026-12-22，pengxingchen-91，共享 NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。来源 c5248a0c8a5879d763ae77892b92f4177199de47 加同次离线工具。[报告与续跑命令](../reports/v4_s3g_specialist/README.md)、[交互图](../reports/v4_s3g_specialist/HSSD/view.html)、[配对审计](../reports/v4_s3g_specialist/HSSD/audit.json)。原论文、原始数据、S3a 至 S3f 运行未改。

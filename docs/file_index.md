@@ -2,6 +2,19 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 S3h · 同题比较与镜像双失
+
+当前开发入口。见[复算命令、图和限制](../reports/v4_s3h_spatial/README.md)。
+
+- scripts/v4_s3h_overlap.py，传 S2 与 S3a 运行和新目录，绑定历史封存和同一批问题，输出多方法、种子及镜像双对结果和压缩索引。
+- scripts/v4_s3h_pairs.py，传 S3a、上一步目录及输出路径，按来源核对双对和双失，输出矩阵与区间。
+- scripts/v4_s3h_figure.py，传比较报告和新目录，读取配对结果及主表，渲染英文 PDF 与 PNG。
+- scripts/v4_s3h_stage.py，传 SpatialReasoner 权重目录和新收据路径，将固定清单文件临时复制到本机内存盘，校验后默认清理，不提交 GPU 作业。
+- tests/test_v4_s3h.py，unittest 发现运行，使用合成题和临时文件验证对齐、种子配对、双失分解和安全暂存。
+- reports/v4_s3h_spatial/protocol.md，记录已知交集、比较对象、分组及追加分析边界。
+- reports/v4_s3h_spatial/README.md，真实图和 HSSD 结果、运行复现与后续启动说明。
+- reports/v4_s3h_spatial/ 下 matched、figures、pairs.json、staging.json 为以上入口生成的聚合统计、语义索引、图表和校验收据。大模型、原始生成和前序运行留在 NAS。
+
 ## SpatialFrame v4 S3g · 选项次序与解析诊断
 
 当前开发入口。T、C、D 为 S3a、S3c、S3d 运行，见[复现说明](../reports/v4_s3g_specialist/README.md)。
