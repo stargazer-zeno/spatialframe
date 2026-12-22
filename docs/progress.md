@@ -2,6 +2,14 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3b 原版流程单例跑通，S3 全量评测未完成
+
+2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。来源 422fdc3f2bd27a99744eeb581ecea1caea641f8e 加本次新增脚本，单例封存记录了运行入口及适配代码摘要。未改原论文和前序运行。见[报告、环境与命令](../reports/v4_s3b_runtime/README.md)、[六次调用](../reports/v4_s3b_runtime/demo.json)、[输入核验](../reports/v4_s3b_runtime/inputs.json)。
+
+运行 artifacts/runs/20261222T065328Z_pengxingchen-91_v4_s3b_sympl。复用 /root/nas/model/sympl_v1，新增经核验的本地 BERT 词表及配置。独立依赖见报告。本轮先发现上游检测模块第 367 行未配对引号，check1.log 记录失败，内存修复后 check2.log 记录三份感知权重实测。Qwen2.5-VL-7B、DINOv2 与固定上游文件通过校验。CPU 只运行作者示例一题，控制器解析、定位、精修、投影和读图均完成。Left 与解析结果一致，不计为准确率。demo1/seal.json SHA-256 d3752c0c080e964552420f590cf0b7f1635a19d71d652cc0be4e28cee244e410，demo.json 767cc79eda7bb8370ff92b0907778ac27b329283fa5233afe55fc45c09d1bb4c。外层 zsh 在推理和首次全仓测试完毕后写入只读 status 变量失败，已独立复核示例封存、调用与最终像素，未重复跑模型。专项 11 项通过，重新执行全仓 723 项，29.983 秒，退出 0，unittest-confirmed.log SHA-256 b9d108c85106b3b77b04a5623455200e751abc05ccad292adffc82efe6cdab0b。下载、测试与 CPU 作业已结束，没有 GPU 等待器。
+
+下一步继续 [S3](implementation_plan.md)。已逐一核验 1,039 题的 937 张不同图像及提示。gpuq 的 resources.log 显示可调度节点无空闲卡，未生成正式模型预测。单卡可用时按报告使用 S3a 的冻结 RUN，先验证真实 GPU 兼容性与显存，再完成 S3b 1,039 题和排重 1,029 题计分，另在原环境跑 S3a 四条件 4,040 次推理。保留原始模型失败，不因解析或漏答缩小分母。还需空间专用模型、独立几何 Agent、全范围评测和可得扩展核验；无卡可继续完成这些对照的独立实现。S1 两套真实人工审阅结果仍未回传，S4 正式评测和双语论文未完成。
+
 ## SpatialFrame v4 · S3a 固定感知对照已完成，S3 继续
 
 2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。基于 bfdfc3f178435fcc6610b75f079915427608cdc4 加本次新增脚本，旧 v3 和原论文只读。[报告与命令](../reports/v4_s3_sympl/README.md) · [主表](../reports/v4_s3_sympl/audit.json) · [配对分解](../reports/v4_s3_sympl/binding.json) · [视觉输入](../reports/v4_s3_sympl/visual_seal.json)。

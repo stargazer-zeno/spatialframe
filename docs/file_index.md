@@ -2,7 +2,18 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
-## SpatialFrame v4 S3a · 当前对照与复现准备
+## SpatialFrame v4 S3b · 当前 SymPL 端到端适配
+
+- scripts/v4_s3b_requirements.txt，供隔离目录的 pip --no-deps --target 安装，固定叠加在 spatialframe 环境上的库版本。
+- scripts/v4_s3b_prepare.py，传 ROOT 校验 BERT 配置与词表，可用 --fetch 补齐，输出文件摘要。
+- scripts/v4_s3b_runtime.py，供运行脚本从上游归档和已核验的本地权重构造原控制器和视觉模块，含检测源码兼容修复。
+- scripts/v4_s3b_run.py，传 demo ROOT OUT 或 benchmark ROOT OUT --scope S3A_RUN，运行单例或单卡正式预测，输出无标签逐题调用与封存。
+- scripts/v4_s3b_score.py，传 S3A_RUN BENCHMARK_OUTPUT，离线核验并汇总基准结果和共享场景的解析对照，仅接收完整单卡输出。
+- scripts/v4_s3b_verify.py，传 inputs 或 demo、ROOT、输入目录及输出文件，核验实际图像、题干映射或示例调用和画布。
+- tests/test_v4_s3b.py，unittest 发现，检查示例、上游兼容修复、类别映射、解析方向、输入约束及失败分母。
+- reports/v4_s3b_runtime/README.md，当前边界、单例证据和复核命令。目录中的 demo.json、inputs.json 和 layout.png 来自上述运行及验证脚本，dependencies.json 汇总本次实测库版本及 BERT 摘要。原始日志位于 artifacts/runs/*_v4_s3b_sympl/，见 progress.md。
+
+## SpatialFrame v4 S3a · 固定感知与复现准备
 
 - scripts/v4_s3_population.py，传 RUN，读 v3 封存清单及排重表，分开输出问题、图像索引、SymPL 改写和评分标签。
 - scripts/v4_s3_assets.py，传 ASSET_ROOT OUTPUT_JSON，校验外部源码和权重，--fetch 补齐缺失项，输出摘要。
