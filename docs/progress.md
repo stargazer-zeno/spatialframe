@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3g 空间模型评分与轮换诊断完成，五集合 GPU 推理待续
+
+2026-12-22，pengxingchen-91，共享 NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。来源 c5248a0c8a5879d763ae77892b92f4177199de47 加同次离线工具。[报告与续跑命令](../reports/v4_s3g_specialist/README.md)、[交互图](../reports/v4_s3g_specialist/HSSD/view.html)、[配对审计](../reports/v4_s3g_specialist/HSSD/audit.json)。原论文、原始数据、S3a 至 S3f 运行未改。
+
+NAS 运行 artifacts/runs/20261222T143116Z_pengxingchen-91_v4_s3g_specialist。BLINK 作业 20261222T143125Z-91-de06a798 在节点 93 加载权重时发生同卡竞争并退出，只有 protocol.json，未生成预测。next.log 三个启用节点无空闲候选，调度器已恢复停用，无本任务运行、排队或等待进程。CPU 复核、浏览器及测试均结束。target3.log 8 项通过，final-tests.log 全仓 805 项通过，摘要 69ae9092bda211e66e367c79cd81061f0944fa83e8a6d72ffed2b24ef419e436。view.log 记录两种宽度和四种交互状态。
+
+复用 S3f 的 HSSD3，确认两版正确数及原序成对差值一致。敏感性解析下原序正确而循环未全对的 76 题中，63 题另有有效错误，13 题只有解析失败。字母位置、未知答案上限为事后诊断。HSSD/bounds.json 摘要 c7738defe02997b675f240f514d6e6e07edb21d1bcbf88afa0a9852b34b8f6bd，view.html 摘要 02a17e08e4fbe3a9e28234600d01424465d390c532a27536f9722b9a75bbf496。
+
+下一步继续 [实施计划 S3](implementation_plan.md)。空闲单卡可用时按 S3f 给出的清单传递命令另建目录从 BLINK 重试，然后 CV-Bench、MirrorQA、3DSRBench、COMFORT。共 17,874 题、37,676 次模型调用待运行，按 S3g 新入口计分。不要重跑已完成的 HSSD。COMFORT 扩展尚无已核实的完整包。S1 六个审核记录均无真实核验回传，S4 多基座三种子与 ACL 双语稿未完成。
+
 ## SpatialFrame v4 · S3f 真实图 SymPL、视觉对照和 HSSD 专用模型已交付，S3 仍在进行
 
 2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。来源 ec8e1a54b6d7fe0bd17631e8f5fdf1d320c9ee39 加本次离线诊断，未修改原稿、旧代码及前序运行。[结果、限制及复现命令](../reports/v4_s3f_sympl/README.md)、[运行中固定的口径](../reports/v4_s3f_sympl/protocol.md)、[真实图配对](../reports/v4_s3f_sympl/matched/summary.json)、[HSSD 诊断](../reports/v4_s3f_sympl/hssd/analysis.json)。

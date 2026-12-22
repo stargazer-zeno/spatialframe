@@ -2,6 +2,18 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 S3g · 选项次序与解析诊断
+
+当前开发入口。T、C、D 为 S3a、S3c、S3d 运行，见[复现说明](../reports/v4_s3g_specialist/README.md)。
+
+- scripts/v4_s3g_specialist.py，传 T、C、D、专用模型运行、严格评分目录和新目录，校验完整轮换与固定几何，生成两套配对结果和匿名逐题索引。
+- scripts/v4_s3g_bounds.py，传 T、D、上一步的目录和新 JSON 路径，按已知错误计算未知回答的补分上限，并按实际展示位置配对。
+- scripts/v4_s3g_view.py，传上下限 JSON 和新 HTML 路径，生成可离线切换的题型分数图。
+- tests/test_v4_s3g.py，unittest 发现运行，合成选择序列、成组输入和批次信息验证解析、补分上限、位置对齐与计时。
+- reports/v4_s3g_specialist/protocol.md，本轮推理开始后固定的补充口径，说明模型、集合和几何对照选择。
+- reports/v4_s3g_specialist/README.md，HSSD 诊断、限制、运行记录及后续复算方式。
+- reports/v4_s3g_specialist/HSSD/，以上三个脚本生成的封存审计、压缩预测、计分、上下限与图表。原始模型回答仅存 NAS 的上一轮运行。
+
 ## SpatialFrame v4 S3f · 真实图控制器、固定视觉提示与 HSSD 直答
 
 当前开发入口。[报告和复现命令](../reports/v4_s3f_sympl/README.md)中 T、D、F 分别表示 S3a、S3d、本轮运行目录。
