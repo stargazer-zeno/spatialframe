@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3c 三组几何对照已交付，S3 仍在进行
+
+2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。源版本 62172929fda6c35c0caafea122b116b9b5de8567 加同次新增的推理入口和工具，具体代码摘要见[主审计](../reports/v4_s3c_geometry/audit.json)与[追加诊断](../reports/v4_s3c_geometry/parallax.json)。原论文与前序运行只读。[结果、限制与复现命令](../reports/v4_s3c_geometry/README.md)。
+
+NAS 运行 artifacts/runs/20261222T070940Z_pengxingchen-91_v4_s3c_comfort。S3a 范围不变，复用 S3b 的 Orient Anything 和 v3 感知缓存，详见报告。CPU 的 main（PID 36975）、natural、parallax 运行、评分与测试均已正常退出，未留等待进程。主审计 SHA-256 3286c4c897522536be2b458f545b11891a7a9606a9d0e89cf821c3743f6ed82f，追加汇总 7d82569f746ad688bf46b7a3d07ac8a5e87c63c16687707ce7469a2b43b72f39。targeted2.log 16 项、tests2.log 739 项全部通过，主运行及追加运行的封存值保存在两份审计中。
+
+按题切换视角使 COMFORT 的同图三题全对达到 2,469/2,880，但固定图心可达 2,590/2,880。自行车、笔记本电脑占物体视角错误的 250/315。CV-Bench 三项 1,682/1,850，BLINK 三项 219/400。已保留多视角 33/133 及后续诊断。沿用已接触数据，仅供开发。未据此调整正式协议。
+
+下一步继续 [S3](implementation_plan.md)。resources.log 记录三个启用节点共 16 卡均 busy/unknown。具备资源时按 S3b、S3a 既定入口完成 1,039 道原版 SymPL 和 4,040 次视觉对照，核查覆盖与失败，区分完整和排重结果。可独立推进空间专用模型适配、3DSRBench 全量与 HSSD 及 MirrorQA 的几何对照、COMFORT 扩展可得性核查。新来源应加入偏心、多实例和非侧向反事实，单列自行车与笔记本电脑朝向错误的裁剪核验。S1 实际人工核验未回传，S4 及双语稿仍待完成。
+
 ## SpatialFrame v4 · S3b 原版流程单例跑通，S3 全量评测未完成
 
 2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。来源 422fdc3f2bd27a99744eeb581ecea1caea641f8e 加本次新增脚本，单例封存记录了运行入口及适配代码摘要。未改原论文和前序运行。见[报告、环境与命令](../reports/v4_s3b_runtime/README.md)、[六次调用](../reports/v4_s3b_runtime/demo.json)、[输入核验](../reports/v4_s3b_runtime/inputs.json)。

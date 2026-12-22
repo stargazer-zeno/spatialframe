@@ -2,6 +2,17 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 S3c · 当前几何工具对照
+
+- src/mirrorframe/plane_tools_v4.py，供合成场景入口调用，输入 RGB 和显式视角题，输出目标及观察者位置、工具选择与六组几何判定。
+- src/mirrorframe/metric_tools_v4.py，供自然图像入口调用，输入题干、无序选项、像素或感知观测，返回语义答案、简化对照与失败原因。
+- scripts/v4_s3c_run.py，传 S3A_RUN MODEL_ROOT NEW_OUTPUT，处理 COMFORT 的 3,600 张图像，写入观测、预测、批次时间和封存。
+- scripts/v4_s3c_natural.py，传 S3A_RUN NEW_OUTPUT，核验 v3 感知缓存，写出 CV-Bench 与 BLINK 全部分题预测和封存。
+- scripts/v4_s3c_score.py，传 S3A_RUN S3C_RUN NEW_OUTPUT，核验来源与观测重放，离线计算准确率、配对差、视角切换和耗时。
+- scripts/v4_s3c_parallax.py，传 predict S3A_RUN NEW_OUTPUT 或 score S3A_RUN OUTPUT S3C_RUN，追加 BLINK 双向视差诊断，输出独立封存与 parallax.json。
+- tests/test_v4_s3c.py，由 unittest 发现，使用合成框与像素校验视角变换、退化处理、缓存筛选、配对及封存。
+- reports/v4_s3c_geometry/README.md，记录当前结论、比较边界与重跑命令。目录中的 comfort.json、natural.json、timings.json 和 audit.json 由评分脚本生成，最后一项包含输入和汇总的 SHA-256。parallax.json 由追加诊断脚本生成，独立摘要见 progress.md。逐题文件和日志存于 artifacts/runs/*_v4_s3c_comfort/，见 progress.md。
+
 ## SpatialFrame v4 S3b · 当前 SymPL 端到端适配
 
 - scripts/v4_s3b_requirements.txt，供隔离目录的 pip --no-deps --target 安装，固定叠加在 spatialframe 环境上的库版本。
