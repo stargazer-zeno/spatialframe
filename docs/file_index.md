@@ -2,6 +2,17 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 S3f · 真实图控制器、固定视觉提示与 HSSD 直答
+
+当前开发入口。[报告和复现命令](../reports/v4_s3f_sympl/README.md)中 T、D、F 分别表示 S3a、S3d、本轮运行目录。
+
+- scripts/v4_s3f_compare.py，用 T、D、SymPL 权重目录、封存输出和新目录运行，可附加视觉对照。输出同轨迹读出、镜像双对、覆盖和分组区间。
+- scripts/v4_s3f_hssd.py，传 T、D、完整直答运行、原始评分和新目录。核查严格解码、轮换和几何对照，另存事后完整选项匹配结果。
+- tests/test_v4_s3f.py，unittest 发现执行，使用已核验的示例及合成输入检查颜色、名称、失败、配对、时间与轮换映射。
+- reports/v4_s3f_sympl/protocol.md，运行中、查看基准预测前固定的追加分析说明，定义输入校验、范围与解释边界。
+- reports/v4_s3f_sympl/README.md，实验解释、限制、资源与复现入口，包含调度器清单传递修正。
+- reports/v4_s3f_sympl/ 下生成的 JSON 和 controller、matched、hssd 目录由 S3b、S3a 视觉、S3d 直答、S3e 核验及上述两入口生成，保存评分、封存信息和压缩逐题语义索引。完整原文、图片、日志与模型留在 NAS。
+
 ## SpatialFrame v4 S3e · 最终像素与模型读出
 
 当前开发入口。T、D、E 为 S3a、S3d、S3e 的运行目录。详见[复现命令和解释](../reports/v4_s3e_readout/README.md)。

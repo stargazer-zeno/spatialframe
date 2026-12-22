@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3f 真实图 SymPL、视觉对照和 HSSD 专用模型已交付，S3 仍在进行
+
+2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。来源 ec8e1a54b6d7fe0bd17631e8f5fdf1d320c9ee39 加本次离线诊断，未修改原稿、旧代码及前序运行。[结果、限制及复现命令](../reports/v4_s3f_sympl/README.md)、[运行中固定的口径](../reports/v4_s3f_sympl/protocol.md)、[真实图配对](../reports/v4_s3f_sympl/matched/summary.json)、[HSSD 诊断](../reports/v4_s3f_sympl/hssd/analysis.json)。
+
+运行 artifacts/runs/20261222T091629Z_pengxingchen-91_v4_s3f_gpu。93 节点 20261222T091632Z-91-b625f4a6 和 20261222T112807Z-91-b880d511 成功，SymPL 1,039 题、Qwen 视觉提示 4,040 次。封存 SHA-256 分别为 2d077ff4c343fb80d7c523cfb02c0040a0796f939e73e823446782df73fa2a45、df377e00b081311dea6c87c582a71d59369c92b90dd810a5f097e016a0659fad。HSSD 前两次因清单缺失和运行时同卡竞争退出，未产出答案。91 节点 20261222T115915Z-91-2b0b831f 的 HSSD3 成功，3,532 次调用完整封存 f35a170b874d1afe4cc13c99abea3bffe85318d674acd7006bff58b83b1ab99d。专用模型权重及依赖沿用 S3d，匿名预测已压缩入库。target2.log 8 项通过，final-tests.log 全仓 797 项通过，摘要 4145243237067a27247e4199a5f2706fdc3ed48e0a6bd51957bf195ee02c6f05。
+
+真实图排重三类 1,029 题，SymPL 771、同画布像素规则 765，共同返回的 1,001 题净差零。固定视觉输入共同 991 题，颜色画布 745，几何分区 743，原图 512。HSSD 专用模型按冻结解析原序 900、循环 794，事后完整选项匹配分别 991、915。不得将格式差异解释为几何推理优势。三次完整运行、两次失败尝试及本次测试均已结束。available.log 显示启用节点无空闲卡，调度器恢复原停用状态，未留排队或等待进程。
+
+下一步继续 [S3](implementation_plan.md)。按 S3f 报告从 BLINK 开始逐集合运行 SpatialReasoner，须使用已验证的工作节点清单传递命令。剩余五集合 17,874 题、37,676 次调用。沿用冻结评分，将格式敏感性另列。COMFORT 扩展仍需核实。S1 实际人工核验未回传，S4、多基座三种子和 ACL 双语稿仍未完成。
+
 ## SpatialFrame v4 · S3e 最终像素与冻结 CLIP 对照已交付，S3 仍在进行
 
 2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221，来源 91c9452ed956e920583e4339ec4ae87ea411f580 加同次入口，未修改旧论文、原始数据、S3a 至 S3d 的代码或预测。[结果与复现](../reports/v4_s3e_readout/README.md)、[事先固定的开发诊断](../reports/v4_s3e_readout/protocol.md)、[分数](../reports/v4_s3e_readout/results/summary.json)及[事后检查](../reports/v4_s3e_readout/results/balance.json)。
