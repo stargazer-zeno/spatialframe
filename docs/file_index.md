@@ -2,6 +2,22 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 S3e · 最终像素与模型读出
+
+当前开发入口。T、D、E 为 S3a、S3d、S3e 的运行目录。详见[复现命令和解释](../reports/v4_s3e_readout/README.md)。
+
+- src/mirrorframe/canvas_pixels_v4.py，由读出和核验脚本调用，接收最终 RGB，返回局部背景票数、颜色答案和测试变体。
+- scripts/v4_s3e_readout.py，传 T、D 和新目录，输出三套画布的像素规则答案、原图与变体的 CLIP 得分和封存。
+- scripts/v4_s3e_score.py，传 T、D、预测目录和新目录，重建输入和实体顺序，输出读出及原题配对指标。
+- scripts/v4_s3e_balance.py，传 T、预测目录和新 JSON，检查换色后的文本、图像张量及事后双次读出。
+- scripts/v4_s3e_browser.py，传 T、预测目录和新 HTML，生成 991 组仅含符号画布与模型分数的离线页。
+- scripts/v4_s3e_record.py，传 T、权重及新目录，调用 S3b 单卡预测并在计时后存档最后一张画布，输出单独摘要。
+- scripts/v4_s3e_gpu.sh，传 T、权重、依赖归档及新目录，在 gpuq 单卡工作区调用带存档的 SymPL。
+- scripts/v4_s3e_gpu_score.py，传 demo、sympl 或 visual 和相应运行目录及输出 JSON，复核最后调用、输入图像或视觉对照逐题分数。
+- tests/test_v4_s3e.py，unittest 发现，构造颜色、错配、翻转、歧义、对照与归档测试。
+- reports/v4_s3e_readout/protocol.md，运行前固定像素诊断和 CLIP 变换、评分规则，供读出脚本核对。
+- reports/v4_s3e_readout/README.md，当前结论、限制、复现入口。results 由 score 和 balance 生成，demo.json 由 gpu_score 核验历史示例，两个 jsonl.gz 来自 E/main 原始记录的无损压缩。NAS 的 E/readout.html 由 browser 生成，日志、预测和封存路径在进度中。
+
 ## SpatialFrame v4 S3d · 全量几何对照和空间模型适配
 
 以下为当前开发入口。用法和运行目录见[复现说明](../reports/v4_s3d_fullscope/README.md)，T 为 S3a 范围，D 为本次运行，W 为 SymPL 权重。封存后再离线计分。

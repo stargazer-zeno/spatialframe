@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3e 最终像素与冻结 CLIP 对照已交付，S3 仍在进行
+
+2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221，来源 91c9452ed956e920583e4339ec4ae87ea411f580 加同次入口，未修改旧论文、原始数据、S3a 至 S3d 的代码或预测。[结果与复现](../reports/v4_s3e_readout/README.md)、[事先固定的开发诊断](../reports/v4_s3e_readout/protocol.md)、[分数](../reports/v4_s3e_readout/results/summary.json)及[事后检查](../reports/v4_s3e_readout/results/balance.json)。
+
+运行 artifacts/runs/20261222T085914Z_pengxingchen-91_v4_s3e_readout。CPU 主进程 47488、评分 47968、事后检查 48130 及测试已结束。复用 S3a、S3d 的封存和 CLIP，依赖与重建命令见报告。main/seal.json SHA-256 d56379d42f65aa6bb1fb8108e1faaa2be4ece3b81704b99d23f39aa270fa069d。已检查 3,376 张画布与 7,013 次 CLIP 匹配，逐题压缩记录入 Git。readout.html SHA-256 82907bf6e00cc238913f8890b694344012d751a4302dffd99e948df7d8416063。初次 Chromium 缺 libatk，使用既有浏览器库后 1280 与 390 宽度实测通过。target2.log 15 项，final-tests.log 789 项通过，后者摘要 0efc15239e5c70b447567eb79c3a9cc65ffa2f19406366baa83cf707d64750c0。
+
+纯像素规则在三套渲染的有效 PNG 上全部还原分区。重投影共同题 991 道，返回原生答案后像素规则 743、CLIP 原图 531、CLIP 画布 435。CLIP 在原画布与交换颜色两次都答对分区的为 0 / 991。更换颜色后每组预处理张量和分差都改变，但首选不变。该结果仅适用于本次模型与提示。单例已验证记录器的图像对齐，尚无正式运行成绩。
+
+下一步继续 [S3](implementation_plan.md)。resources-ready.log 的 3 个启用节点 16 张卡全部 busy/unknown，当前无本任务排队、运行作业或资源等待器。出现空闲单卡后优先用 S3e 的新入口跑完整 SymPL 1,039 题，并核查模型实际接收的最终图。随后按 S3d 跑原定 Qwen 视觉提示 4,040 次和六集合 SpatialReasoner 41,208 次。核验全分母、失败和来源组配对，不能用 CLIP 替代这些结果。未在配置的审核目录及交付区发现新的真实答卷，S1、AV2 人工状态不变。S4 及 ACL 英中终稿未完成。
+
 ## SpatialFrame v4 · S3d 全量几何与画布对照，S3 尚未完成
 
 2026-12-22，pengxingchen-91，NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221，源提交 55f2fea8cb1482f2d403fe780b1e15da4931f228 加本次脚本。原论文和前序运行只读。阅读[开发报告与复现命令](../reports/v4_s3d_fullscope/README.md)、[场景审计](../reports/v4_s3d_fullscope/scene/audit.json)、[渲染复算](../reports/v4_s3d_fullscope/scene/canvas.json)及[身体读出](../reports/v4_s3d_fullscope/body/audit.json)。
