@@ -2,6 +2,14 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · BLINK 让卡退出后已新建支持自动重排的作业
+
+2026-12-23 14:24 北京时间，pengxingchen-91，research/spatialframe-v4-20261221，交接前 HEAD 74468cba7ebeeb3bac808df4e294755c4a8e8b5d。旧作业 20261223T020751Z-91-a7d887ca 于 11:23 在 93 节点启动，11:25 检测到同卡多进程，加载权重阶段主动退出，退出码 −15。已确认旧 runner、子进程和会话成员均已退出，日志已同步，仅有 protocol.json，无预测。原记录保留。131 已通过 CUDA 验收，133 的验收作业 20261223T020751Z-91-3c0f2f97 仍在排队。
+
+**请先在 91 查 `gpuq attempts 20261223T062318Z-91-c774435d --json`，不要重复提交。** 个人调度器 gpuq-dispatcher 继续后台运行。新作业正在等待单卡，保留原有 23200 MiB 门槛和 S3f 参数，20 个源文件核验一致。NAS 目录 /root/nas/experiments/gpuq/20261223T062318Z-91-c774435d。submission.json 摘要 90fc27a23c74e15df25d47203f641ad19c1203f8d231d1e642be605508b0a9b8，source.json 摘要 6589ebafa405e1a4109b62feb635bda7540d09dcf68e5226a5e81a5881dff89c。调度器位于 /root/nas/env/gpu_dispatch，见 README.md 和 yield-rollout.json。5 台个人容器已核对版本，40 项测试通过，竞争场景使用模拟 GPU 状态。
+
+仅经核实的让卡允许额外重排 5 次。沿用同一作业 ID，每次使用独立目录从头执行。后续从 `gpuq attempts` 的 run_dir 下取 output/BLINK，仅对 succeeded 且 seal.json 验证通过的结果按 [S3g](../reports/v4_s3g_specialist/README.md) 评分。不得拼接不同尝试的回答。若失败或配额耗尽，先核实终态和原因。CV-Bench、MirrorQA、3DSRBench、COMFORT 未入队，S1 人工验收、S4 与双语终稿仍待完成。
+
 ## SpatialFrame v4 · S3 的 BLINK 已在个人队列中，续接先核实任务
 
 2026-12-23 10:08 北京时间，pengxingchen-91，共享 NAS 分支 research/spatialframe-v4-20261221。按用户本次指示开启跨服务器后台自动排队，限全局单卡。控制器 gpuq-dispatcher 正在 91 个人容器运行，三项任务均在排队，未占卡。此轮明确保留后台队列。项目脚本、论文和之前运行均未变动。调度器独立保存在 NAS 的 /root/nas/env/gpu_dispatch，使用说明和部署记录见其中的 README.md 和 shared-rollout.json。29 项调度测试通过，5 台个人容器均通过工作程序摘要和环境导入检查。131 和 133 在首次通过 CUDA 验收之前只接验收任务，编号分别为 20261223T020751Z-91-ab46d399 和 20261223T020751Z-91-3c0f2f97。
