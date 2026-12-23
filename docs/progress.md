@@ -2,6 +2,14 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · S3 的 BLINK 已在个人队列中，续接先核实任务
+
+2026-12-23 10:08 北京时间，pengxingchen-91，共享 NAS 分支 research/spatialframe-v4-20261221。按用户本次指示开启跨服务器后台自动排队，限全局单卡。控制器 gpuq-dispatcher 正在 91 个人容器运行，三项任务均在排队，未占卡。此轮明确保留后台队列。项目脚本、论文和之前运行均未变动。调度器独立保存在 NAS 的 /root/nas/env/gpu_dispatch，使用说明和部署记录见其中的 README.md 和 shared-rollout.json。29 项调度测试通过，5 台个人容器均通过工作程序摘要和环境导入检查。131 和 133 在首次通过 CUDA 验收之前只接验收任务，编号分别为 20261223T020751Z-91-ab46d399 和 20261223T020751Z-91-3c0f2f97。
+
+**不要重复提交 BLINK。** 在 91 上使用 `gpuq jobs` 和 `gpuq logs 20261223T020751Z-91-a7d887ca` 核实。作业 20261223T020751Z-91-a7d887ca 使用上次 S3h 的 20 个冻结源文件，已逐项对照 3a01b4bfdf377f561e7f21be4c5a5ddf4667ddde，沿用 S3f 单卡参数与 23200 MiB 可用显存要求，自动选择节点。新作业目录 /root/nas/experiments/gpuq/20261223T020751Z-91-a7d887ca，submission.json 摘要 9cc867be3fe5ed86552558ea82c49f6d1a35591eee9fdc588e10a9721da5ed5d，source.json 摘要 fcb9787817a6949e499c94eef38f0c47f1ae8482b4516572da2fad5589a6c035。结果写入该目录下 output/BLINK。
+
+下一步先核实远端状态与输出完整性。作业成功并验证 seal.json 后按 [S3g 评分](../reports/v4_s3g_specialist/README.md)。若运行中因同卡竞争退出，保留现场，核实已结束后用新任务目录按 [S3f](../reports/v4_s3f_sympl/README.md) 重跑，不拼接答案。其余 CV-Bench、MirrorQA、3DSRBench、COMFORT 尚未入队。独立人工验收、S4 和双语终稿仍待完成。
+
 ## SpatialFrame v4 · S3i 观察车替换开发实验完成，S3 五集合 GPU 和真实人工回传仍受阻
 
 2026-12-22，pengxingchen-91，共享 NAS 工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221。源版本 700491663a9f5acf5d47a6327b2155d6531ce80a 加本次脚本，未改动旧代码、数据、前序运行和论文。[报告、复算与审核说明](../reports/v4_s3i_spatial/README.md)、[预先固定的开发口径](../reports/v4_s3i_spatial/protocol.md)、[数据审计](../reports/v4_s3i_spatial/data/audit.json)。
