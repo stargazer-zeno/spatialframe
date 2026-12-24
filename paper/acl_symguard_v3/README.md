@@ -1,5 +1,7 @@
 # SymGuard ACL review copy
 
+> **[请先读双语勘误 / Read the bilingual errata](ERRATA.md)** — v3 解析器使用基准及子集元数据。表 2 前两行按选项数分组。The parser uses benchmark and subset metadata. Table 2 groups MirrorQA questions by choice count. The frozen PDF and scores are unchanged.
+
 Purpose and use. Build the anonymous English paper and its Chinese counterpart from the frozen S0–S5 evidence. The project root is the working directory for these commands. The full build needs the shared NAS geometry, canvas, image and policy archives, the spatialframe Conda environment, pdfLaTeX, BibTeX and Poppler. It runs on CPU and does not run model inference. The architecture figure replays a small frozen routing head on recorded RGB probabilities.
 
 ```sh

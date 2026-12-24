@@ -1,0 +1,277 @@
+{
+  "checkpoint_sha256": "33222b44f16ac9ea04aa9fc83d93672654f4e9c9181747ee99239b7ce7399122",
+  "torch_cpu": "2.6.0+cu124",
+  "exploratory": true,
+  "train": {
+    "direct": {
+      "correct": 498,
+      "total": 1024,
+      "four": 22,
+      "units": 256,
+      "constant": 180
+    },
+    "direct-mlp": {
+      "correct": 530,
+      "total": 1024,
+      "four": 20,
+      "units": 256,
+      "constant": 195
+    },
+    "answer": {
+      "correct": 510,
+      "total": 1024,
+      "four": 18,
+      "units": 256,
+      "constant": 192,
+      "mean_displacement_cos": -0.011187034659087658,
+      "mean_heading_cos": 0.04322785884141922,
+      "true_displacement": {
+        "correct": 522,
+        "total": 1024,
+        "four": 25,
+        "units": 256,
+        "constant": 125
+      },
+      "true_heading": {
+        "correct": 516,
+        "total": 1024,
+        "four": 31,
+        "units": 256,
+        "constant": 131
+      },
+      "true_both": {
+        "correct": 1024,
+        "total": 1024,
+        "four": 256,
+        "units": 256,
+        "constant": 38
+      }
+    },
+    "geometry": {
+      "correct": 521,
+      "total": 1024,
+      "four": 21,
+      "units": 256,
+      "constant": 205,
+      "mean_displacement_cos": -0.01109546422958374,
+      "mean_heading_cos": 0.04597405716776848,
+      "true_displacement": {
+        "correct": 524,
+        "total": 1024,
+        "four": 26,
+        "units": 256,
+        "constant": 125
+      },
+      "true_heading": {
+        "correct": 518,
+        "total": 1024,
+        "four": 31,
+        "units": 256,
+        "constant": 128
+      },
+      "true_both": {
+        "correct": 1024,
+        "total": 1024,
+        "four": 256,
+        "units": 256,
+        "constant": 38
+      }
+    },
+    "consistency": {
+      "correct": 523,
+      "total": 1024,
+      "four": 22,
+      "units": 256,
+      "constant": 209,
+      "mean_displacement_cos": -0.018269486725330353,
+      "mean_heading_cos": 0.05023879557847977,
+      "true_displacement": {
+        "correct": 525,
+        "total": 1024,
+        "four": 24,
+        "units": 256,
+        "constant": 129
+      },
+      "true_heading": {
+        "correct": 516,
+        "total": 1024,
+        "four": 34,
+        "units": 256,
+        "constant": 138
+      },
+      "true_both": {
+        "correct": 1024,
+        "total": 1024,
+        "four": 256,
+        "units": 256,
+        "constant": 38
+      }
+    },
+    "interchange": {
+      "correct": 514,
+      "total": 1024,
+      "four": 15,
+      "units": 256,
+      "constant": 156,
+      "mean_displacement_cos": -0.01072351448237896,
+      "mean_heading_cos": 0.04405843839049339,
+      "true_displacement": {
+        "correct": 522,
+        "total": 1024,
+        "four": 25,
+        "units": 256,
+        "constant": 125
+      },
+      "true_heading": {
+        "correct": 517,
+        "total": 1024,
+        "four": 31,
+        "units": 256,
+        "constant": 130
+      },
+      "true_both": {
+        "correct": 1024,
+        "total": 1024,
+        "four": 256,
+        "units": 256,
+        "constant": 38
+      }
+    }
+  },
+  "dev": {
+    "direct": {
+      "correct": 201,
+      "total": 384,
+      "four": 11,
+      "units": 96,
+      "constant": 70
+    },
+    "direct-mlp": {
+      "correct": 194,
+      "total": 384,
+      "four": 7,
+      "units": 96,
+      "constant": 82
+    },
+    "answer": {
+      "correct": 184,
+      "total": 384,
+      "four": 6,
+      "units": 96,
+      "constant": 69,
+      "mean_displacement_cos": 0.043980132788419724,
+      "mean_heading_cos": -0.021847808733582497,
+      "true_displacement": {
+        "correct": 196,
+        "total": 384,
+        "four": 8,
+        "units": 96,
+        "constant": 48
+      },
+      "true_heading": {
+        "correct": 202,
+        "total": 384,
+        "four": 17,
+        "units": 96,
+        "constant": 45
+      },
+      "true_both": {
+        "correct": 384,
+        "total": 384,
+        "four": 96,
+        "units": 96,
+        "constant": 16
+      }
+    },
+    "geometry": {
+      "correct": 190,
+      "total": 384,
+      "four": 7,
+      "units": 96,
+      "constant": 75,
+      "mean_displacement_cos": 0.046884436160326004,
+      "mean_heading_cos": -0.024295112118124962,
+      "true_displacement": {
+        "correct": 190,
+        "total": 384,
+        "four": 7,
+        "units": 96,
+        "constant": 47
+      },
+      "true_heading": {
+        "correct": 203,
+        "total": 384,
+        "four": 17,
+        "units": 96,
+        "constant": 44
+      },
+      "true_both": {
+        "correct": 384,
+        "total": 384,
+        "four": 96,
+        "units": 96,
+        "constant": 16
+      }
+    },
+    "consistency": {
+      "correct": 193,
+      "total": 384,
+      "four": 9,
+      "units": 96,
+      "constant": 87,
+      "mean_displacement_cos": 0.053256142884492874,
+      "mean_heading_cos": -0.0294534619897604,
+      "true_displacement": {
+        "correct": 181,
+        "total": 384,
+        "four": 5,
+        "units": 96,
+        "constant": 51
+      },
+      "true_heading": {
+        "correct": 196,
+        "total": 384,
+        "four": 15,
+        "units": 96,
+        "constant": 44
+      },
+      "true_both": {
+        "correct": 384,
+        "total": 384,
+        "four": 96,
+        "units": 96,
+        "constant": 16
+      }
+    },
+    "interchange": {
+      "correct": 190,
+      "total": 384,
+      "four": 4,
+      "units": 96,
+      "constant": 48,
+      "mean_displacement_cos": 0.04497471824288368,
+      "mean_heading_cos": -0.022571012377738953,
+      "true_displacement": {
+        "correct": 194,
+        "total": 384,
+        "four": 8,
+        "units": 96,
+        "constant": 47
+      },
+      "true_heading": {
+        "correct": 202,
+        "total": 384,
+        "four": 17,
+        "units": 96,
+        "constant": 45
+      },
+      "true_both": {
+        "correct": 384,
+        "total": 384,
+        "four": 96,
+        "units": 96,
+        "constant": 16
+      }
+    }
+  }
+}
