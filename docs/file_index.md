@@ -2,6 +2,11 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 · S3 专用模型四集合队列和 BLINK 复算
+
+- reports/v4_s3g_specialist/README.md 为现行复算入口，新增 BLINK 成绩和分母说明。reports/v4_s3g_specialist/BLINK/ 为 S3g 固定脚本读入整套轮换回答、S3c 自然图像几何封存后生成的比较、压缩预测、审计、补分上限与离线图表。
+- artifacts/runs/20261224T070828Z_pengxingchen-91_v4_s3_queue/ 为 NAS 运行记录，含 receipts.json、batch.json、每集合 verified.json、评分结果和个人调度器本批命令快照，均在 Git 外。操作顺序和恢复入口见 [进度](progress.md)。
+
 ## SpatialFrame v4 S3i · 同一左右题型的角色替换
 
 当前开发入口。见[使用命令和限制](../reports/v4_s3i_spatial/README.md)。AV 为 AV2 开发运行，S 为 S2 运行。

@@ -55,6 +55,18 @@
 - 已核验 BLINK、CV-Bench、MirrorQA、COMFORT 的几何入口，各有 367/400、1,786/1,850、1,076/1,107、9,360/9,360 个可用几何答案。这些是覆盖量，不是正确数。三维入口复算了 S3d 场景。原始基准、模型、环境和完整运行目录由 NAS 保管，模型与源码摘要见 [S3d](../v4_s3d_fullscope/README.md)。
 - 再核对 [SymPL 项目页](https://airlabkhu.github.io/SymPL/)、[仓库发布页](https://github.com/AIRLABkhu/SymPL/releases)和[论文附录](https://openaccess.thecvf.com/content/CVPR2026/supplemental/Jang_Keep_it_SymPL_CVPR_2026_supplemental.pdf)，本轮只定位到示例和生成描述，未核实 COMFORT#、VI、Multi 全套图像、问题与答案。不能据此断言作者从未提供数据。
 
+## BLINK 复算
+
+在下文复算命令中将 RUN 设为 `/root/nas/experiments/gpuq/20261223T062318Z-91-c774435d/output/BLINK`。本次使用 400 道空间题，每题原序与交换选项各一次。交换选项是项目诊断。见[完整计数](BLINK/comparison.json)、[上限诊断](BLINK/bounds.json)、[离线图表](BLINK/view.html)和[审计](BLINK/audit.json)。
+
+| 口径 | 原序正确 / 400 | 原序未解析或未答 | 两次都正确 / 400 |
+|---|---:|---:|---:|
+| SpatialReasoner 冻结解析 | 120 | 214 | 104 |
+| SpatialReasoner 补充接受完整选项 | 206 | 62 | 147 |
+| S3c 几何对照 | 219 | 33 | 未测 |
+
+几何与补充解析的原序差为 +3.25 个百分点，按 398 个来源组重抽的 95% 区间为 [−3.52, 9.75]。只计双方可答的 320 题，几何正确 180，直答 193，差 −4.06 个百分点 [−11.01, 2.81]。单方覆盖净多 26 题，抵消了共同子集的 13 题差距。两种分母均不足以支持稳定领先。原序 124 道相对深度题在冻结口径下全部未解析，不能将其零分直接解释为缺少深度推理能力。
+
 ## 复算
 
 在 spatialframe 环境的 v4 项目根运行，独立依赖按 S3d 准备。以下命令只读旧运行，写入临时目录。后续五集合按 [S3f 的单卡命令](../v4_s3f_sympl/README.md)使用全新输出路径，完整封存后将 RUN 指向对应模型目录。传入直答引用的源计划，不能将不完整生成拼接。

@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>选项轮换与解析失败 · SpatialFrame</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#18343c;font:16px/1.65 system-ui,sans-serif}
+main{max-width:980px;margin:auto;padding:34px 24px}h1{font-size:clamp(24px,4vw,38px);line-height:1.3;margin:8px 0}
+h2{font-size:19px;margin:0 0 7px}p{margin:7px 0 14px}small,label{color:#456069;font-size:14px}
+header{border-top:4px solid #165c62;padding:14px 0}header small{font-weight:700;letter-spacing:.08em}
+.controls{display:flex;gap:16px;flex-wrap:wrap}label{flex:auto}select{display:block;width:100%;margin-top:4px;
+padding:9px;background:white;color:#18343c;border:1px solid #809ba1;border-radius:5px;font:inherit}
+section{padding:19px 22px;margin:20px 0;background:#fff;border:1px solid #d6dfdb;border-radius:10px}
+.key{display:flex;flex-wrap:wrap;gap:5px 19px;margin:12px 0;color:#38515a;font-size:14px}
+i{display:inline-block;height:11px;width:16px;margin-right:5px}.ok{background:#137469}
+.unk{background:repeating-linear-gradient(125deg,#ffd39c 0 4px,#b76419 4px 6px)}
+i.geom{width:3px;background:#402078}article{padding:10px 0;border-top:1px solid #dee4df}
+.line{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 13px}
+strong{font-size:26px;color:#12685d}b{font-size:15px;overflow-wrap:anywhere}
+span{font-size:14px;font-variant-numeric:tabular-nums}
+.bar{margin:9px 0 6px;height:15px;background:#e9efed;position:relative;display:flex}
+.geom{width:3px;height:23px;background:#402078;position:absolute;top:-4px;transform:translateX(-50%)}
+#why{border-left:4px solid #b76419;padding-left:12px}
+@media(max-width:560px){main{padding:17px 12px}section{padding:15px 12px}label{width:100%}.controls{gap:8px}}
+</style><main><header><small id="ds"></small>
+<h1>有多少失分可能来自答案格式？</h1>
+<p>切换评分规则，查看同一批回答的变化。斜纹表示即使让所有无法解析的轮次都答对，最多还能增加的正确题数。它不能计入实测成绩。</p></header>
+<div class="controls">
+<label>答案解析<select id="mode"><option value="strict">冻结规则</option><option value="displayed">另接受完整选项 · 敏感性分析</option></select></label>
+<label>正确条件<select id="metric"><option value="native">原序答对</option><option value="circular">所有轮换均答对</option></select></label>
+</div>
+<section aria-live="polite"><h2>整体结果</h2><div class="key"><span><i class="ok"></i>专用模型实测</span>
+<span><i class="unk"></i>最多可补</span><span><i class="geom"></i>几何原序参照</span></div>
+<div id="main"></div><p id="why"></p><small>几何方法不读取选项顺序。竖线只表示它在原题上的正确率。每行横轴均为 0% 至 100%。</small></section>
+<section><h2>各题型的正确题数</h2><div id="rows"></div></section>
+<section><h2>二选一题的位置变化</h2><p id="pos"></p><small>只看交换前后都能解析的题。区间由同一来源整组重采样 10,000 次得到。未做多重比较校正，仅用于开发诊断。</small></section>
+<small>SpatialFrame v4 · S3g · 离线汇总，无需加载图像或模型。未作独立人工终评。</small>
+</main><script>
+const data={"dataset": "BLINK", "evidence_verified": false, "posthoc": true, "results": {"clean": {"displayed": {"circular": {"ceiling": 258, "certainly_wrong": 142, "geometry_minus_ceiling": {"both_valid_changes": 167, "changed": 167, "ci95_pp": [-16.08040201005025, -3.2663316582914574], "losses": 103, "net_pp": -9.75, "wins": 64}, "observed": 147, "unresolved": 111}, "geometry": 219, "groups": 398, "n": 400, "native": {"ceiling": 268, "certainly_wrong": 132, "geometry_minus_ceiling": {"both_valid_changes": 167, "changed": 167, "ci95_pp": [-18.592964824120603, -5.969778897077892], "losses": 108, "net_pp": -12.25, "wins": 59}, "observed": 206, "unresolved": 62}, "native_to_circular_loss": {"invalid_only": 49, "valid_error": 10}, "positions": {"2": {"all_A_minus_B": {"both_valid_changes": 75, "changed": 75, "ci95_pp": [6.7164179104477615, 14.963528678304227], "losses": 16, "net_pp": 10.75, "wins": 59}, "all_valid": 274, "always_same_letter": [9, 14], "both_valid_A_minus_B": {"both_valid_changes": 23, "changed": 23, "ci95_pp": [-5.147058823529412, 1.465201465201465], "losses": 14, "net_pp": -1.824817518248175, "wins": 9}, "correct_by_target": [206, 163], "groups": 398, "invalid_by_target": [75, 110], "n": 400, "valid_correct_by_target": [156, 161]}}}, "strict": {"circular": {"ceiling": 316, "certainly_wrong": 84, "geometry_minus_ceiling": {"both_valid_changes": 183, "changed": 183, "ci95_pp": [-30.576441102756892, -17.953995607994955], "losses": 140, "net_pp": -24.25, "wins": 43}, "observed": 104, "unresolved": 212}, "geometry": 219, "groups": 398, "n": 400, "native": {"ceiling": 334, "certainly_wrong": 66, "geometry_minus_ceiling": {"both_valid_changes": 191, "changed": 191, "ci95_pp": [-34.92462311557789, -22.49922839506174], "losses": 153, "net_pp": -28.749999999999996, "wins": 38}, "observed": 120, "unresolved": 214}, "native_to_circular_loss": {"invalid_only": 12, "valid_error": 4}, "positions": {"2": {"all_A_minus_B": {"both_valid_changes": 35, "changed": 35, "ci95_pp": [-3.7406483790523692, 2.25], "losses": 19, "net_pp": -0.75, "wins": 16}, "all_valid": 168, "always_same_letter": [6, 6], "both_valid_A_minus_B": {"both_valid_changes": 12, "changed": 12, "ci95_pp": [-4.166666666666667, 4.166666666666667], "losses": 6, "net_pp": 0.0, "wins": 6}, "correct_by_target": [120, 123], "groups": 398, "invalid_by_target": [208, 213], "n": 400, "valid_correct_by_target": [110, 110]}}}}, "full": {"displayed": {"circular": {"ceiling": 258, "certainly_wrong": 142, "geometry_minus_ceiling": {"both_valid_changes": 167, "changed": 167, "ci95_pp": [-16.08040201005025, -3.2663316582914574], "losses": 103, "net_pp": -9.75, "wins": 64}, "observed": 147, "unresolved": 111}, "geometry": 219, "groups": 398, "n": 400, "native": {"ceiling": 268, "certainly_wrong": 132, "geometry_minus_ceiling": {"both_valid_changes": 167, "changed": 167, "ci95_pp": [-18.592964824120603, -5.969778897077892], "losses": 108, "net_pp": -12.25, "wins": 59}, "observed": 206, "unresolved": 62}, "native_to_circular_loss": {"invalid_only": 49, "valid_error": 10}, "positions": {"2": {"all_A_minus_B": {"both_valid_changes": 75, "changed": 75, "ci95_pp": [6.7164179104477615, 14.963528678304227], "losses": 16, "net_pp": 10.75, "wins": 59}, "all_valid": 274, "always_same_letter": [9, 14], "both_valid_A_minus_B": {"both_valid_changes": 23, "changed": 23, "ci95_pp": [-5.147058823529412, 1.465201465201465], "losses": 14, "net_pp": -1.824817518248175, "wins": 9}, "correct_by_target": [206, 163], "groups": 398, "invalid_by_target": [75, 110], "n": 400, "valid_correct_by_target": [156, 161]}}}, "strict": {"circular": {"ceiling": 316, "certainly_wrong": 84, "geometry_minus_ceiling": {"both_valid_changes": 183, "changed": 183, "ci95_pp": [-30.576441102756892, -17.953995607994955], "losses": 140, "net_pp": -24.25, "wins": 43}, "observed": 104, "unresolved": 212}, "geometry": 219, "groups": 398, "n": 400, "native": {"ceiling": 334, "certainly_wrong": 66, "geometry_minus_ceiling": {"both_valid_changes": 191, "changed": 191, "ci95_pp": [-34.92462311557789, -22.49922839506174], "losses": 153, "net_pp": -28.749999999999996, "wins": 38}, "observed": 120, "unresolved": 214}, "native_to_circular_loss": {"invalid_only": 12, "valid_error": 4}, "positions": {"2": {"all_A_minus_B": {"both_valid_changes": 35, "changed": 35, "ci95_pp": [-3.7406483790523692, 2.25], "losses": 19, "net_pp": -0.75, "wins": 16}, "all_valid": 168, "always_same_letter": [6, 6], "both_valid_A_minus_B": {"both_valid_changes": 12, "changed": 12, "ci95_pp": [-4.166666666666667, 4.166666666666667], "losses": 6, "net_pp": 0.0, "wins": 6}, "correct_by_target": [120, 123], "groups": 398, "invalid_by_target": [208, 213], "n": 400, "valid_correct_by_target": [110, 110]}}}}, "subset/Multi-view_Reasoning": {"displayed": {"circular": {"ceiling": 54, "certainly_wrong": 79, "observed": 54, "unresolved": 0}, "geometry": 33, "groups": 133, "n": 133, "native": {"ceiling": 60, "certainly_wrong": 73, "observed": 60, "unresolved": 0}, "native_to_circular_loss": {"valid_error": 6}}, "strict": {"circular": {"ceiling": 98, "certainly_wrong": 35, "observed": 11, "unresolved": 87}, "geometry": 33, "groups": 133, "n": 133, "native": {"ceiling": 112, "certainly_wrong": 21, "observed": 23, "unresolved": 89}, "native_to_circular_loss": {"invalid_only": 12}}}, "subset/Relative_Depth": {"displayed": {"circular": {"ceiling": 110, "certainly_wrong": 14, "observed": 0, "unresolved": 110}, "geometry": 83, "groups": 124, "n": 124, "native": {"ceiling": 110, "certainly_wrong": 14, "observed": 49, "unresolved": 61}, "native_to_circular_loss": {"invalid_only": 49}}, "strict": {"circular": {"ceiling": 124, "certainly_wrong": 0, "observed": 0, "unresolved": 124}, "geometry": 83, "groups": 124, "n": 124, "native": {"ceiling": 124, "certainly_wrong": 0, "observed": 0, "unresolved": 124}, "native_to_circular_loss": {}}}, "subset/Spatial_Relation": {"displayed": {"circular": {"ceiling": 94, "certainly_wrong": 49, "observed": 93, "unresolved": 1}, "geometry": 103, "groups": 141, "n": 143, "native": {"ceiling": 98, "certainly_wrong": 45, "observed": 97, "unresolved": 1}, "native_to_circular_loss": {"valid_error": 4}}, "strict": {"circular": {"ceiling": 94, "certainly_wrong": 49, "observed": 93, "unresolved": 1}, "geometry": 103, "groups": 141, "n": 143, "native": {"ceiling": 98, "certainly_wrong": 45, "observed": 97, "unresolved": 1}, "native_to_circular_loss": {"valid_error": 4}}}}, "script": "0a91550cbea72de90e05fdc3af57d8bbbdf303a39065221a516e3edf42aeee52", "source": "21fcd40cb695e14483334b23b65e429b93bf64d3e0a5890f31daab7ed9084010"}, get=id=>document.getElementById(id);
+const names={height_higher:'高度',location_above:'上下位置',location_closer_to_camera:'距相机更近',
+location_next_to:'相邻关系',multi_object_closer_to:'多物体距离',multi_object_facing:'多物体朝向',
+multi_object_parallel:'平行关系',multi_object_same_direction:'朝向相同',orientation_in_front_of:'前后关系',
+orientation_on_the_left:'左右关系',orientation_viewpoint:'观察视角'};
+function el(parent,tag,text,cls){
+ const a=document.createElement(tag);a.textContent=text;if(cls)a.className=cls;parent.append(a);return a;
+}
+function draw(parent,title,v,key){
+ const r=v[key],n=v.n,pct=k=>(100*k/n).toFixed(2)+'%';
+ const a=el(parent,'article',''),line=el(a,'div','','line');
+ el(line,title?'b':'strong',title||pct(r.observed));
+ el(line,'span','答对 '+r.observed+' / '+n+'　最多可补 '+r.unresolved+'　几何 '+v.geometry);
+ const bar=el(a,'div','','bar');
+ el(bar,'div','','ok').style.width=pct(r.observed);
+ el(bar,'div','','unk').style.width=pct(r.unresolved);
+ el(bar,'div','','geom').style.left=pct(v.geometry);
+ if(!title)el(a,'small','即使全部补对也只有 '+r.ceiling+' 题，仍有 '+r.certainly_wrong+' 题存在明确错误。');
+}
+function redraw(){
+ const m=get('mode').value,k=get('metric').value,v=data.results.full[m],loss=v.native_to_circular_loss;
+ get('ds').textContent=data.dataset+'  /  '+v.n+' 题  /  '+v.groups+' 个来源组';
+ get('main').replaceChildren();get('rows').replaceChildren();draw(get('main'),'',v,k);
+ get('why').textContent='原序答对、轮换未全对的 '+(v.native.observed-v.circular.observed)+' 题中，'+
+ (loss.valid_error||0)+' 题另有可解析的错误，'+(loss.invalid_only||0)+' 题仅因回答无法解析而失分。';
+ for(const [label,r] of Object.entries(data.results)){
+  if(label.startsWith('subset/'))draw(get('rows'),names[label.slice(7)]||label.slice(7),r[m],k);
+ }
+ const p=v.positions['2'],d=p?.both_valid_A_minus_B;
+ get('pos').textContent=d?'共同作答 '+p.all_valid+' 题。两次都选 A 的有 '+p.always_same_letter[0]+
+ ' 题，两次都选 B 的有 '+p.always_same_letter[1]+' 题。正确选项放在 A 相对 B 的准确率差为 '+
+ d.net_pp.toFixed(2)+' 个百分点，95% 区间为 ['+d.ci95_pp.map(x=>x.toFixed(2)).join(', ')+']。':'没有可比的二选一题。';
+}
+for(const id of ['mode','metric'])get(id).onchange=redraw;redraw();
+</script></html>
