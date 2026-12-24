@@ -2,6 +2,15 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 · GitHub 独立接管
+
+- [reports/v4_github/README.md](../reports/v4_github/README.md) 是当前无 NAS 入口，说明核验、回放、数据范围以及工作分支与 91 的分工。根 README 和迁移指南链接到此处。
+- [docs/research_update_20261224.md](research_update_20261224.md) 是 12 月 24 日的研究汇报，区分 v3 成稿和 v4 后续开发实验。
+- scripts/v4_github_export.py 仅供生产端在旧封存可用时使用，传入新目录，从 S2、S3a、S3c、S3d、S3e 与 S3g 批次提取紧凑记录，生成 reports/v4_github/data/ 所示文件和 manifest.json。该目录只含 2026-12-24 的固定快照，receipts.json 是四项提交回执的副本。
+- scripts/v4_github_check.py 是当前只读自检入口，读取 Git 内清单、压缩数据和历史对照，用 --replay 可从已有几何观测重算四种 S2 决策，输出检查摘要。
+- tests/test_v4_github.py 用 unittest 验证回放、摘要、轮换缺失、重复、标签字段和多图顺序。
+- reports/v4_s3e_readout/readout.html 是由 scripts/v4_s3e_browser.py 从抽象画布和测量记录生成的离线页面，下载或克隆后打开。
+
 ## SpatialFrame v4 · S3 专用模型四集合队列和 BLINK 复算
 
 - reports/v4_s3g_specialist/README.md 为现行复算入口，新增 BLINK 成绩和分母说明。reports/v4_s3g_specialist/BLINK/ 为 S3g 固定脚本读入整套轮换回答、S3c 自然图像几何封存后生成的比较、压缩预测、审计、补分上限与离线图表。

@@ -4,6 +4,8 @@
 
 **当前阶段、完成状态与下一动作以[进度顶部交接摘要](docs/progress.md)为准。** 新服务器使用[共享NAS提示词](docs/next_stage_server_guide.md#共享nas提示词)或[仅GitHub提示词](docs/next_stage_server_guide.md#仅github同步提示词)，不用重新描述整个项目。
 
+**没有 NAS 的服务器**请先读 [GitHub 独立接管与 CPU 回放](reports/v4_github/README.md)。在工作树根目录运行 `python3 -B -I scripts/v4_github_check.py` 即可核对记录。另见 [12 月 24 日研究汇报](docs/research_update_20261224.md)。
+
 ## 主要入口
 
 - [迁移与执行指南](docs/next_stage_server_guide.md)：两种存储场景、Conda、固定模型、运行限制和完成／暂停交接。

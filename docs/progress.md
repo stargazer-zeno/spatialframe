@@ -2,6 +2,16 @@
 
 用途：保存当前阶段、证据位置和可交接的下一步；续接时先读本页。
 
+## SpatialFrame v4 · 仅 GitHub 接管，91 继续执行 S3g 队列
+
+2026-12-24 17:42 北京时间，pengxingchen-91，工作树 /root/nas/spatialframe_tasks/spatialframe-v4，分支 research/spatialframe-v4-20261221，交接来源 7fa36b3e3662948314fc08eed8c8280f3e9e2644。新机按[仅 GitHub 说明](../reports/v4_github/README.md)检查。代码及开发记录可独立使用，实验调度权仍在 91。未连接公司服务器。未更改冻结评分或重启任何实验。
+
+**91 端。** 17:42 调度器运行，独立评分 PID 144106 仍在工作。CV-Bench、MirrorQA、3DSRBench、COMFORT 均 queued，前两项各已让卡一次。作业号、输出位置、验收条件和恢复命令详见紧接下方的 BLINK 交接记录。保留原队列及评分进程，替换服务器时先核实原机状态。只有已完成且 verified.json 和封存相符的结果才可发布。S1 人工验收、COMFORT 扩展、S4 和英文中文终稿仍未完成。
+
+**新机。** 只需克隆本分支，在独立工作分支做离线分析。Git 里包含 [S3g 结果](../reports/v4_s3g_specialist/README.md)、[S3h 匹配](../reports/v4_s3h_spatial/README.md)与[汇报](research_update_20261224.md)。建议先按交接页核对 340 道前后题的 252 道预测相同、84 道分歧和 4 道至少一方未答，检查候选冲突、朝向与距离边界。此处是离线预测对照，无逐题金标或原图。不要把分歧方向当作谁对谁错，不开启保留集。后续通过 Git 接收 91 新的结果提交。
+
+交接清单 reports/v4_github/data/manifest.json 的 SHA-256 为 dd6bc588f0d11be650587ffeee7ede8bfdd307f7938732776dca0b04d08ddd5a。工作目录之外的隔离回放和仓库内 Python -I 回放均重现 915 题的 3,660 个 S2 决策。专项 6 项、全仓 824 项通过，91 本地临时日志 /tmp/sf-git-7fa36b3e/tests.log 摘要 67ffd6fc87be08fd32d74f36457455a97b74cdc3ab0575dbae8bcbc6848e8c01。完整运行、权重和私有输入仍由原机保管，不随本次提交。
+
 ## SpatialFrame v4 · BLINK 已评分，余下四项 S3 直答已排队并开启独立评分
 
 2026-12-24 15:10 北京时间，pengxingchen-91，共享 NAS 分支 research/spatialframe-v4-20261221，来源版本 8383e1d6249d4a1d552733daebac99ad14b2cfbf。用户要求空卡时尽量依次执行。保留个人调度器及下述评分会话，**请先查 `gpuq jobs`，不要重复提交**。不改模型、推理参数或既有几何对照。
