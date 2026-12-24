@@ -7,6 +7,7 @@ parsed requests, endpoint scoring components, timings and digests.
 from collections import Counter
 from dataclasses import asdict
 import json
+import os
 from pathlib import Path
 import sys
 import time
@@ -24,7 +25,7 @@ from v4_s3_population import write
 from v4_s3_replay import inputs, SCOPE_SHA
 from v4_s3d_detect import load
 
-ROOT = Path('/root/nas/model')
+ROOT = Path(os.environ.get('SPATIALFRAME_MODEL_ROOT', '/root/nas/model'))
 WEIGHTS = {
     'rtmw_pose/rtmw-dw-x-l_simcc-cocktail14_270e-256x192_20231122.onnx':
         '9a9bc17c13ff0a1e37507f45a037a21bc410cd08374b0e664c57d0080843aa58',

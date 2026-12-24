@@ -4,7 +4,7 @@
 
 当前阶段只以[进度顶部交接摘要](progress.md)为准，任务顺序见[实施计划](implementation_plan.md)，研究要求见[实验协议](experiment_protocol.md)。本指南不固定“下一阶段”为某个历史实验。新续接指令解除该任务的暂停：未完成则继续当前阶段，已完成则推进下一已授权阶段，每次交付一个阶段；明确的人工核查要求和未授权范围仍须遵守。单纯更新文档不解除实验暂停。
 
-v4 无共享磁盘的当前入口见 [GitHub 独立核验和回放](../reports/v4_github/README.md)。新机做独立开发时，原机的排队和评分状态仍以原机记录为准，不能在两台机器上启动同一批实验。
+2026-12-24 起，SpatialFrame v4 的开发和后续任务集中在当前接管机，使用 `research/spatialframe-v4-secondary-20261224T102252Z`。先读[本机恢复报告](../reports/v4_local_restore/README.md)和本地运行目录的 `README.local.md`。无原图也可做 [GitHub 独立核验和回放](../reports/v4_github/README.md)。不连接 91，不依赖其调度、评分或同步。旧回执仅证明当时提交过任务，未知状态按未知保留。历史结果与本机新运行分别封存。
 
 ## 1. 接管仓库：先区分存储方式
 

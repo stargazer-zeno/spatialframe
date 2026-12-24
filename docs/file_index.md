@@ -2,6 +2,15 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 · 单机资源恢复
+
+- [恢复说明和验收范围](../reports/v4_local_restore/README.md)对应[当前进度](progress.md)。根 README、[迁移指南](next_stage_server_guide.md)、[原始 Git 快照说明](../reports/v4_github/README.md)和[轴向分析资源清单](../reports/v4_axis_audit/resources.md)均标明当前单机分工。历史交接只作溯源。
+- 先配置持久模型根、数据根和私有工作目录，再 source [v4_local_env.sh](../scripts/v4_local_env.sh)。[下载与回执](../scripts/v4_restore_downloads.py)从 S0 与 SymPL 固定源按组恢复原始对象，默认每组最多四路，保留连续断点。用[辅助资产脚本](../scripts/v4_restore_aux.py)按摘要核对检测、相对深度、CLIP、姿态和 BERT，显式 `--fetch` 才取缺失项。Tiny 检测器需预置。
+- [MirrorQA](../scripts/v4_restore_mirrorqa.py)按原始图像 SHA、来源索引和审核切分重建，输出图像映射、隔离清单及训练监督。[S0 生成器入口](../scripts/v4_restore_s0.py)将已校验数据转成内容寻址图像和四对输入、标签。带 `--originals --plan RUN` 的[完整性检查](../scripts/v4_restore_check.py)读取图像、历史索引和重建目录，复核原图、组排除及任务文件。
+- [S3 评测范围生成](../scripts/v4_s3_population.py)可用 `--mirror-test` 单独核验已恢复的 MirrorQA 测试集。用[原轮换核验](../scripts/v4_s3d_circular.py)、[原计划生成](../scripts/v4_s3d_specialist.py)和[处理器核验](../scripts/v4_s3d_processor.py)分别恢复或核对 `scope/`、`circular/`、`specialist/` 和 `processor.json`，均为本地衍生物。
+- [视觉控制](../scripts/v4_s3_visual.py)、[SymPL 后端](../scripts/v4_s3b_runtime.py)、[检测](../scripts/v4_s3d_detect.py)、[相对深度](../scripts/v4_s3d_depth.py)、[姿态](../scripts/v4_s3d_pose.py)、[CLIP](../scripts/v4_s3d_patch_assets.py)、[米制深度](../src/mirrorframe/depth_3d_local.py)与[朝向](../src/mirrorframe/orient_3d_local.py)可读取配置的本机路径。原输入身份与历史默认值保留。
+- [恢复回归](../tests/test_v4_restore.py)覆盖区间、断点、冲突和标签对齐。[R2](../tests/test_v2_r2_local_stack.py)及[视觉代理](../tests/test_visual_agent_v1.py)的真实分词器、处理器测试支持本机路径。使用 unittest discovery。日志、CPU 环境锁、模型核验和本地入口按批保存在 `artifacts/runs/20261224T105700Z_*_restore/`，见该目录 `README.local.md`。该目录、两类外部资产及临时依赖不入库。
+
 ## SpatialFrame v4 · 无金标的前后与左右诊断
 
 - [scripts/v4_axis_audit.py](../scripts/v4_axis_audit.py) 为当前离线入口。用 Python 3.10 与 NumPy 运行并传入新目录，读取 Git-only S2 几何和决策、分组、S3d 预测及 S3h 匿名索引，输出统计与图。可选 `--rows` 生成仅本地的诊断明细。

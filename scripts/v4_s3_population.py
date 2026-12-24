@@ -1,15 +1,25 @@
 """Freeze S3 populations. Run with a new RUN path to write RUN/scope.
 
-Read v3 sealed public inputs, answers and the pixel-overlap audit. Split lookup
+Use --mirror-test for the separately restored, pinned MirrorQA test split.
+Set SPATIALFRAME_ASSETS to the local data root. Both routes must reproduce the
+same scope. Read v3 sealed public inputs, answers and the pixel-overlap audit. Split lookup
 metadata and labels from question payloads. This does not execute any predictor.
 """
+import argparse
 from collections import Counter
 from hashlib import sha256
 import json
 from pathlib import Path
-import sys
+import os
 
-ASSETS = Path('/root/nas/datasets/spatial_benchmarks_v3/v1')
+ASSETS = Path(os.environ.get('SPATIALFRAME_ASSETS', '/root/nas/datasets/spatial_benchmarks_v3/v1'))
+# The separate test split excludes the legacy P5 archive. The final digest
+# was committed before this migration in v4_s3_replay.SCOPE_SHA.
+MIRROR_TEST = {
+    'public_inputs': '98b23cc569d134d252b559f9f3bc5250496141314752bfd56fa2689fd2e86291',
+    'sealed_gold': '1fc1c380cad0b9a29b9938a5f21590d10b2c9f596874811451844ff00639f739',
+}
+MIGRATION_SCOPE = '9842cc92ed30500345ef7c3279a55b93b6cc82e0ee147cc51f9ea226ae9073c6'
 REPORT = Path('reports/v3_s0_readiness')
 PINS = {'seal.json': 'f3523f79fe9923fa4a4eb22bb77c32d0397fab2ec0dbd0341e775a133ef33435',
         'readiness.json': 'c7b19b4922b737021bf16e5dc29bd47e579f8812cbc60830b63035baa5fc374d'}
@@ -51,7 +61,7 @@ def population(row, gold):
     return name if name in EXPECTED else None
 
 
-def freeze(run):
+def freeze(run, *, mirror_test=False):
     target = run/'scope'
     target.mkdir(parents=True)
     pins = json.loads(checked(REPORT/'seal.json', PINS['seal.json']))['manifests']
@@ -60,6 +70,9 @@ def freeze(run):
     full, clean, subsets, core, core_clean = (Counter() for _ in range(5))
     for name in ('3DSRBench', 'COMFORT', 'BLINK', 'CV-Bench', 'legacy'):
         def rows(dirname):
+            if name == 'legacy' and mirror_test:
+                data = checked(ASSETS/dirname/'MirrorQA_test.jsonl', MIRROR_TEST[dirname])
+                return map(json.loads, data.splitlines())
             file = f'{dirname}/{name}.jsonl'
             return map(json.loads, checked(ASSETS/file, pins[file]).splitlines())
 
@@ -98,8 +111,15 @@ def freeze(run):
     summary = dict(full=full, disjoint_from_train=clean, full_by_task=subsets,
                    sympl_real=core, sympl_disjoint=core_clean, input_pins=PINS,
                    files=hashes, evidence_verified=False)
-    print(write(target/'population.json', summary), full, clean, core, core_clean)
+    digest = write(target/'population.json', summary)
+    if mirror_test and digest != MIGRATION_SCOPE:
+        raise ValueError('restored scope differs from the original release')
+    print(digest, full, clean, core, core_clean)
 
 
 if __name__ == '__main__':
-    freeze(Path(sys.argv[1]))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('run', type=Path)
+    parser.add_argument('--mirror-test', action='store_true')
+    args = parser.parse_args()
+    freeze(args.run, mirror_test=args.mirror_test)

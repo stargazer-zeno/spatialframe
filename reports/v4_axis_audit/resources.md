@@ -12,7 +12,7 @@
 | 复查观察者替换 | [AV2 试点](../v4_av2_pilot/README.md)与 [S3i 对照](../v4_s3i_spatial/README.md)保留开发记录。要复算角色真值需要核对原三维标注、相机参数、目标轨迹及版本。自动预标与人工验收分开记录，保持保留集关闭。 |
 | 恢复感知与基线 | S0 含 DepthPro-hf、DINOv2、Orient Anything 和 Qwen2.5-VL-7B-Instruct `cc594898` 的来源。[SymPL 清单](../v4_s3_sympl/assets.json)另列源码 `384c75d0`、GroundingDINO、Depth Pro 和朝向权重等共 9 项，约 3.91 GB。两套朝向权重子目录不同。另查 [S3d](../v4_s3d_fullscope/README.md) 的检测、相对深度、姿态及 CLIP 对照。 |
 | 恢复专用直答 | [SpatialReasoner 清单](../v4_s3d_fullscope/specialist_files.json)含 `7b77d2e6` 的 24 个文件，约 16.60 GB。核对作者代码 `adf1c0b7`、专用 Transformers `d4a6b409` 与张量索引。大小按清单字节求和，另留缓存和解包空间。 |
-| 追溯原作业 | 未入库的完整原始回答、感知缓存、私有审核材料、训练断点和运行日志需原封存与校验记录。公开权重无法还原这些记录。可用生成器重建的页面另存并比对摘要。原机继续负责 CV-Bench、MirrorQA、3DSRBench 和 COMFORT 的队列、封存与评分，本机只接收已核验的 Git 更新。 |
+| 追溯原作业 | 未入库的完整原始回答、感知缓存、私有审核材料、训练断点和运行日志需原封存与校验记录。公开权重无法还原这些记录。可用生成器重建的页面另存并比对摘要。本次轴向诊断时的双机安排已被[单机接管记录](../v4_local_restore/README.md)取代，历史回执仅供溯源。 |
 
 ## 先做离线核验
 

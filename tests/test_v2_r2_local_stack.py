@@ -37,8 +37,10 @@ class LocalStackTest(unittest.TestCase):
     def test_binary_ids_from_local_tokenizer(self):
         from transformers import AutoTokenizer
         from pathlib import Path
-        path = Path('/root/nas/model/Qwen3.5-9B')
-        if path.is_dir():
+        import os
+        configured = os.environ.get('SPATIALFRAME_QWEN9_TOKENIZER')
+        path = Path(configured or '/root/nas/model/Qwen3.5-9B')
+        if configured or path.is_dir():
             tok = AutoTokenizer.from_pretrained(path, local_files_only=True)
             yes, no = (tok.encode(x,add_special_tokens=False) for x in ('Yes','No'))
             self.assertEqual((len(yes),len(no)),(1,1))

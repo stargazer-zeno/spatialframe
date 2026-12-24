@@ -1,4 +1,5 @@
 """Local 902-bin Orient Anything inference and torso fusion for SymGuard crops. Circular outputs are radians."""
+import os
 from pathlib import Path
 
 import numpy as np
@@ -26,9 +27,13 @@ def circular_stats(prob):
 
 
 class Orient3DEstimator:
-    def __init__(self, path='/root/nas/model/orient_anything', device='cpu'):
+    def __init__(self, path=None, device='cpu', *, backbone=None):
+        if path is None:
+            path = os.environ.get('SPATIALFRAME_ORIENT', '/root/nas/model/orient_anything')
+            if backbone is None:
+                backbone = os.environ.get('SPATIALFRAME_DINOV2')
         from transformers import AutoImageProcessor, Dinov2Config, Dinov2Model
-        backbone = Path(path)/'dinov2-large'
+        backbone = Path(backbone) if backbone is not None else Path(path)/'dinov2-large'
         self.processor = AutoImageProcessor.from_pretrained(backbone, local_files_only=True)
         self.model = nn.Module()
         self.model.dinov2 = Dinov2Model(Dinov2Config.from_pretrained(backbone, local_files_only=True))

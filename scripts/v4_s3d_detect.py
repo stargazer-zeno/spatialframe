@@ -25,7 +25,7 @@ from v4_s3_population import ASSETS, checked, write
 from v4_s3_assets import sha
 from v4_s3_replay import SCOPE_SHA, inputs
 
-DETECTOR = Path('/root/nas/model/grounding-dino-tiny-a2bb814d')
+DETECTOR = Path(os.environ.get('SPATIALFRAME_DETECTOR', '/root/nas/model/grounding-dino-tiny-a2bb814d'))
 PIN = 'e4a070c81bffb829a3b9ead0938493fd33c1b389f0674e1859138c02afaede76'
 WORKERS = 5
 THREADS = 5
@@ -137,7 +137,8 @@ def execute(scope, out):
     import importlib.metadata as metadata
     out.mkdir(parents=True)
     tasks, mapping = plan(scope)
-    manifest = json.loads(checked(DETECTOR/'download_manifest.json', PIN))
+    receipt = os.environ.get('SPATIALFRAME_DETECTOR_MANIFEST')
+    manifest = json.loads(checked(Path(receipt) if receipt else DETECTOR/'download_manifest.json', PIN))
     for f in manifest['files']:
         if sha(DETECTOR/f['file']) != f['sha256']:
             raise ValueError('detector drift')

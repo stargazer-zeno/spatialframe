@@ -1,0 +1,21 @@
+# Source from the repository root after activating the chosen CPU environment.
+# Required: SPATIALFRAME_MODEL_ROOT, SPATIALFRAME_ASSETS and an ignored work directory.
+# Maps fixed inputs without modifying any NAS-era protocol. Does not start a job.
+: "${SPATIALFRAME_MODEL_ROOT:?set the model collection directory}"
+: "${SPATIALFRAME_ASSETS:?set the restored S0 v1 directory}"
+: "${SPATIALFRAME_WORK:?set an ignored, private working directory}"
+export SPATIALFRAME_MODEL_ROOT SPATIALFRAME_ASSETS SPATIALFRAME_WORK
+export SPATIALFRAME_QWEN25="$SPATIALFRAME_MODEL_ROOT/Qwen2.5-VL-7B-Instruct/versions/cc594898137f460bfe9f0759e9844b3ce807cfb5"
+export SPATIALFRAME_MODEL_DIR="$SPATIALFRAME_MODEL_ROOT/Qwen3.5-4B"
+export SPATIALFRAME_QWEN9_TOKENIZER="$SPATIALFRAME_MODEL_ROOT/Qwen3.5-9B/processors/c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+export SYMPL_ROOT="$SPATIALFRAME_MODEL_ROOT/SymPL/versions/384c75d0219dfaaf33280e01ebe5f0d2e19eeed3"
+export SPATIALFRAME_DEPTH_PRO="$SPATIALFRAME_MODEL_ROOT/DepthPro-hf/versions/de816c8ce7168afcb231f96d501d72b869d0beda"
+export SPATIALFRAME_ORIENT="$SPATIALFRAME_MODEL_ROOT/Orient-Anything/versions/ecfa089828d9fab521d47133bedbdbfdef151cd4"
+export SPATIALFRAME_DINOV2="$SPATIALFRAME_MODEL_ROOT/dinov2-large/versions/47b73eefe95e8d44ec3623f8890bd894b6ea2d6c"
+export SPATIALFRAME_DETECTOR="$SPATIALFRAME_MODEL_ROOT/grounding-dino-tiny"
+export SPATIALFRAME_DETECTOR_MANIFEST="$SPATIALFRAME_WORK/grounding_manifest.json"
+export SPATIALFRAME_REL_DEPTH="$SPATIALFRAME_MODEL_ROOT/Depth-Anything-V2-Small-hf/versions/5426e4f0f36572d16453bbda7a8389317b1bef99"
+export SPATIALFRAME_CLIP="$SPATIALFRAME_MODEL_ROOT/CLIP-ViT-B-32-laion2B-s34B-b79K/versions/1a25a446712ba5ee05982a381eed697ef9b435cf"
+export HF_HOME="$SPATIALFRAME_WORK/hf" TORCH_HOME="$SPATIALFRAME_WORK/torch"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_IMPLICIT_TOKEN=1
+export PYTHONPATH="$PWD/src:$PWD/scripts${PYTHONPATH:+:$PYTHONPATH}"

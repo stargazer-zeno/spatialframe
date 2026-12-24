@@ -5,6 +5,7 @@ Hub commit. With --fetch, retrieve only tokenizer, configs and safetensors.
 """
 import argparse
 from hashlib import sha1
+import os
 from pathlib import Path
 
 from v3_s0_fetch import download
@@ -13,7 +14,7 @@ from v4_s3_population import write
 
 REPO = 'laion/CLIP-ViT-B-32-laion2B-s34B-b79K'
 REV = '1a25a446712ba5ee05982a381eed697ef9b435cf'
-BASE = Path('/root/nas/model/clip-vit-b-32-laion2b-1a25a446')
+BASE = Path(os.environ.get('SPATIALFRAME_CLIP', '/root/nas/model/clip-vit-b-32-laion2b-1a25a446'))
 PINS = {
     'config.json': (4355, 'd26170f0026871b515cf2bd1107a3143f0530a65'),
     'merges.txt': (524618, '80954e3a66452c700b68842dcebc85e08dd3306a'),

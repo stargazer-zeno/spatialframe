@@ -8,6 +8,7 @@ from argparse import ArgumentParser
 from collections import defaultdict
 import io
 import json
+import os
 from pathlib import Path
 import time
 from zipfile import ZipFile
@@ -22,7 +23,7 @@ from v4_s3_population import write
 from v4_s3_replay import SCOPE_SHA
 from v4_s3d_detect import plan, load
 
-ROOT = Path('/root/nas/model/depth-anything-v2-small-5426e4f0')
+ROOT = Path(os.environ.get('SPATIALFRAME_REL_DEPTH', '/root/nas/model/depth-anything-v2-small-5426e4f0'))
 REVISION = '5426e4f0f36572d16453bbda7a8389317b1bef99'
 MODEL = 'depth-anything/Depth-Anything-V2-Small-hf'
 FILES = {

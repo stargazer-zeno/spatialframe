@@ -78,7 +78,10 @@ class VisualAgentTests(unittest.TestCase):
         from transformers import AutoProcessor
         from PIL import Image
         import torch
-        processor=AutoProcessor.from_pretrained('/root/nas/model/Qwen3.5-4B',local_files_only=True)
+        import os
+        from mirrorframe.model_paths import resolve_model_path
+        path = resolve_model_path(os.environ.get('SPATIALFRAME_MODEL_DIR') or '/root/nas/model/Qwen3.5-4B')
+        processor=AutoProcessor.from_pretrained(path,local_files_only=True)
         processor.image_processor.max_pixels=262144;processor.image_processor.size['longest_edge']=262144
         with tempfile.TemporaryDirectory() as temp:
             p=Path(temp)/'original.png';q=Path(temp)/'v3.png'

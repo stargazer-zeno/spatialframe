@@ -29,7 +29,7 @@ from v4_s3_population import checked
 from v4_s3_reproject import unprojector
 from v4_s3_visual import MODEL, SNAPSHOT, upstream
 
-DINO = Path('/root/nas/model/orient_anything/dinov2-large')
+DINO = Path(os.environ.get('SPATIALFRAME_DINOV2', '/root/nas/model/orient_anything/dinov2-large'))
 DINO_PIN = '42dea827871ec35b587dfe245f7d4e815f713199cf217491f9f4a6279f53ce61'
 BERT_REV = '86b5e0934494bd15c9632b12f734a8a67f723594'
 BERT = {

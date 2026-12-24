@@ -4,6 +4,8 @@
 
 **当前阶段、完成状态与下一动作以[进度顶部交接摘要](docs/progress.md)为准。** 新服务器使用[共享NAS提示词](docs/next_stage_server_guide.md#共享nas提示词)或[仅GitHub提示词](docs/next_stage_server_guide.md#仅github同步提示词)，不用重新描述整个项目。
 
+**SpatialFrame v4 当前只在接管机推进。** 使用分支 `research/spatialframe-v4-secondary-20261224T102252Z`。模型与数据分开保存，路径、固定版本、可复现命令和验收边界见[本机恢复报告](reports/v4_local_restore/README.md)。本机私有路径及入口见 `artifacts/runs/20261224T105700Z_*_restore/README.local.md`。不再使用 91，历史队列记录只作溯源。
+
 **没有 NAS 的服务器**请先读 [GitHub 独立接管与 CPU 回放](reports/v4_github/README.md)。在工作树根目录运行 `python3 -B -I scripts/v4_github_check.py` 即可核对记录。另见 [12 月 24 日研究汇报](docs/research_update_20261224.md)。
 
 ## 主要入口

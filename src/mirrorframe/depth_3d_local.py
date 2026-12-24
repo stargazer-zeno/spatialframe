@@ -1,4 +1,6 @@
 """Local Depth Pro inference for SymGuard. Estimate metric depth and box positions from RGB and pixel xyxy boxes."""
+import os
+
 import numpy as np
 import torch
 
@@ -33,7 +35,9 @@ def project_box(depth, focal, box):
 
 
 class Depth3DEstimator:
-    def __init__(self, path='/root/nas/model/depth_pro', device='cpu'):
+    def __init__(self, path=None, device='cpu'):
+        if path is None:
+            path = os.environ.get('SPATIALFRAME_DEPTH_PRO', '/root/nas/model/depth_pro')
         from transformers import AutoImageProcessor, DepthProForDepthEstimation
         self.processor = AutoImageProcessor.from_pretrained(path, local_files_only=True)
         self.model = DepthProForDepthEstimation.from_pretrained(path, local_files_only=True).to(device).eval()

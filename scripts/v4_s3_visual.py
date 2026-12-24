@@ -26,7 +26,7 @@ from v4_s3_replay import SCOPE_SHA, inputs, parse
 from v4_s3_score import verify
 
 
-MODEL = Path('/root/nas/model/Qwen2.5-VL-7B-Instruct')
+MODEL = Path(os.environ.get('SPATIALFRAME_QWEN25', '/root/nas/model/Qwen2.5-VL-7B-Instruct'))
 SNAPSHOT = '743fe797a3669504d321814da74cfcdafd5a5e6e6aa1ee8cd358798c2f06c24d'
 
 
