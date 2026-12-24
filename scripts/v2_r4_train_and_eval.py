@@ -22,7 +22,12 @@ R3 = ROOT/'artifacts/runs/v2_r3_20261213T175950Z_pengxingchen-91'
 R3_HASH = '2af3bcb542c1313757b7297bb78aa916a90f69902b0b3ef821b19408ce3416e1'
 R2_HASH = 'bb7ab5cc5a1c6c1553519a734ff66955b1065dc4ac61ec976e3c3f982a935072'
 TRACKS = ('local', 'hybrid')
-P6 = Path(read(ROOT/'reports/paper_p6_mechanisms/audit.json')['source_run'])/'intervene'
+
+
+@lru_cache(maxsize=1)
+def intervention_dir():
+    # Importing pure routing functions does not require the old NAS.
+    return Path(read(ROOT/'reports/paper_p6_mechanisms/audit.json')['source_run'])/'intervene'
 
 
 def listed(folder, name, seal):
@@ -65,7 +70,6 @@ CONDITIONS = ('clean','flip','wrong_box','remove')
 METHODS = ('SFT-Cyclic','Hard-Rule','R3-Pooled-Cyclic','CE-High','CE-Balanced',
            'CE-Budget-Aligned','RL-High','RL-Balanced')
 REPORT = ROOT/'reports/v2_r4_frameguard_rl'
-R1_SEAL = read(ROOT/'reports/v2_r1_dual_frame/seal.json')['files']
 
 
 def cyclic(logits, temperature=1.):
@@ -125,11 +129,12 @@ def axes(run,seed,split):
     else:
         freeze = read(checked(P1/'ablation_inputs/seal.json','08f912919a2f1594b58c0c84fcc6ff2eec27823e4d3d1e16d0eb56c395ddd8fc'))
         raws = read(listed(P1,f'ablation_inputs/{seed}/{split}.json',freeze))
-        geos = read(listed(R1,f'geometry/{split}.json',R1_SEAL))
-        prior = read(listed(R1,f'blind/{split}/4B/{seed}.json',R1_SEAL))
+        r1_seal = read(ROOT/'reports/v2_r1_dual_frame/seal.json')['files']
+        geos = read(listed(R1,f'geometry/{split}.json',r1_seal))
+        prior = read(listed(R1,f'blind/{split}/4B/{seed}.json',r1_seal))
     wrong = [None]*len(items)
     if split=='dev':
-        folder = P6/str(seed)
+        folder = intervention_dir()/str(seed)
         wrong = lines(checked(folder/'scores.jsonl',read(folder/'seal.json')['rows']))
     joined = list(zip(items,raws,dual,local,obs,geos,prior,wrong,strict=True))
     if len(joined)!=COUNTS[split] or len({it['id'] for it in items})!=len(items):
@@ -141,7 +146,7 @@ def axes(run,seed,split):
 def historical_policy(seed):
     from run_native_joint_evidence import OLD
     path = OLD/str(seed)/'policy.json'
-    assets = read(P6.parent/'source_freeze.json')['assets']
+    assets = read(intervention_dir().parent/'source_freeze.json')['assets']
     return gate.Policy.from_dict(read(checked(path,assets[str(path)])))
 
 

@@ -2,6 +2,15 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## SpatialFrame v4 · 无金标的前后与左右诊断
+
+- [scripts/v4_axis_audit.py](../scripts/v4_axis_audit.py) 为当前离线入口。用 Python 3.10 与 NumPy 运行并传入新目录，读取 Git-only S2 几何和决策、分组、S3d 预测及 S3h 匿名索引，输出统计与图。可选 `--rows` 生成仅本地的诊断明细。
+- [tests/test_v4_axis_audit.py](../tests/test_v4_axis_audit.py) 用 unittest 验证合成边界、重合点、候选极性、并列与篡改、缺答、来源组自举和历史快照。
+- [reports/v4_axis_audit/README.md](../reports/v4_axis_audit/README.md) 为本轮分析入口。包含公式、案例、历史成绩与无标签统计的边界和复算命令。
+- [reports/v4_axis_audit/data/](../reports/v4_axis_audit/data/) 为上面入口生成的固定输出。stats.json 保存输入摘要、脚本摘要、方向与分层、跨轴差值和区间，disagreement.svg 可离线查看。逐题明细与日志仅留在本机 `artifacts/runs/*_v4_axis/`。
+- [reports/v4_axis_audit/resources.md](../reports/v4_axis_audit/resources.md) 为无 NAS 环境的资源分类、依赖和路径适配清单。[research.md](../reports/v4_axis_audit/research.md) 基于 v3 论文和 v4 开发记录，列出尚待验证的研究假说、对照、消融和否证条件。
+- 兼容性维护涉及 [v2 路由入口](../scripts/v2_r4_train_and_eval.py) 与[历史交接脚本](../scripts/handoff_native_chain_replication.py)。分别延迟读取 R1、P6 的 NAS 记录，在旧运行库上保持 Linux x86-64 的 pidfd 语义。原有使用方式不变。
+
 ## SpatialFrame v4 · GitHub 独立接管
 
 - [reports/v4_github/README.md](../reports/v4_github/README.md) 是当前无 NAS 入口，说明核验、回放、数据范围以及工作分支与 91 的分工。根 README 和迁移指南链接到此处。

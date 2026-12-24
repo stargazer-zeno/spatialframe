@@ -1,0 +1,1008 @@
+{
+  "checked": 915,
+  "draws": 10000,
+  "evidence_verified": false,
+  "front_minus_lr": {
+    "none_vs_sympl": {
+      "ci95_pp": [
+        -4.8058,
+        9.742
+      ],
+      "gap_pp": 2.4194,
+      "no": {
+        "different": 77,
+        "groups": 155,
+        "n": 341
+      },
+      "valid_draws": 10000,
+      "yes": {
+        "different": 84,
+        "groups": 154,
+        "n": 336
+      }
+    },
+    "s3d_vs_s3d_planar": {
+      "ci95_pp": [
+        3.9982,
+        17.0568
+      ],
+      "gap_pp": 10.4623,
+      "no": {
+        "different": 31,
+        "groups": 156,
+        "n": 342
+      },
+      "valid_draws": 10000,
+      "yes": {
+        "different": 66,
+        "groups": 155,
+        "n": 338
+      }
+    },
+    "sympl_vs_analytic": {
+      "ci95_pp": [
+        -2.6353,
+        1.6816
+      ],
+      "gap_pp": -0.5224,
+      "no": {
+        "different": 7,
+        "groups": 156,
+        "n": 342
+      },
+      "valid_draws": 10000,
+      "yes": {
+        "different": 5,
+        "groups": 151,
+        "n": 328
+      }
+    }
+  },
+  "inputs": {
+    "groups.json.gz": "653fa68d4736e4c1e90886a34f5fe43e9d8644a7891ddee599b41afb02b55460",
+    "manifest": "dd6bc588f0d11be650587ffeee7ede8bfdd307f7938732776dca0b04d08ddd5a",
+    "matched": "39558f84c8eec78438e51e5c3b8cc7d3db4e29a8b8dbcab279f166ce37f39dc3",
+    "s2_decisions.json.gz": "0a1ec9eb560ef9ff5936d822104c99047a5f53764ae74e9c912cdf2f1c647861",
+    "s2_geometry.json.gz": "eaa4a82f170eb819c403ebee4d14dd724187fa08e914ca5f3c000ee1a8c0c0c2",
+    "s3d_predictions.jsonl.gz": "0988a563d3deaf5d14809a0092dbc87c02def174e2b513edaeb260884362c30f"
+  },
+  "real": {
+    "REL_LR": {
+      "different": 77,
+      "directions": {
+        "0->1": 43,
+        "1->0": 34
+      },
+      "flips": 26,
+      "groups": 158,
+      "missing": 6,
+      "n": 347,
+      "pairwise": {
+        "analytic_vs_pixel": {
+          "different": 1,
+          "missing": 5,
+          "same": 341
+        },
+        "none_vs_all": {
+          "different": 13,
+          "missing": 2,
+          "same": 332
+        },
+        "none_vs_analytic": {
+          "different": 79,
+          "missing": 7,
+          "same": 261
+        },
+        "none_vs_first": {
+          "different": 26,
+          "missing": 2,
+          "same": 319
+        },
+        "none_vs_joint": {
+          "different": 7,
+          "missing": 94,
+          "same": 246
+        },
+        "none_vs_mirror": {
+          "different": 6,
+          "missing": 2,
+          "same": 339
+        },
+        "none_vs_raw": {
+          "different": 226,
+          "missing": 2,
+          "same": 119
+        },
+        "none_vs_s3d": {
+          "different": 77,
+          "missing": 5,
+          "same": 265
+        },
+        "s3d_vs_s3d_independent": {
+          "different": 2,
+          "missing": 6,
+          "same": 339
+        },
+        "s3d_vs_s3d_planar": {
+          "different": 31,
+          "missing": 5,
+          "same": 311
+        },
+        "sympl_vs_analytic": {
+          "different": 7,
+          "missing": 5,
+          "same": 335
+        },
+        "sympl_vs_pixel": {
+          "different": 9,
+          "missing": 4,
+          "same": 334
+        },
+        "sympl_vs_raw": {
+          "different": 204,
+          "missing": 4,
+          "same": 139
+        }
+      },
+      "s2_missing": 2,
+      "same": 264,
+      "sections": {
+        "different": {
+          "all": {
+            "different": 6,
+            "missing": 0,
+            "same": 71
+          },
+          "analytic": {
+            "different": 74,
+            "missing": 1,
+            "same": 2
+          },
+          "angular": 31,
+          "any_conflict": 27,
+          "axis_gap_quartiles": [
+            0.11051,
+            1.073801,
+            2.010839
+          ],
+          "both_roles": 4,
+          "certainty_quartiles": [
+            0.066823,
+            0.363572,
+            0.689434
+          ],
+          "change": 12,
+          "coincident": 6,
+          "color": {
+            "different": 21,
+            "missing": 0,
+            "same": 56
+          },
+          "conflict": 25,
+          "depth": 12,
+          "first": {
+            "different": 12,
+            "missing": 0,
+            "same": 65
+          },
+          "groups": 53,
+          "joint": {
+            "different": 4,
+            "missing": 20,
+            "same": 53
+          },
+          "lateral": 19,
+          "margin_quartiles": [
+            0.166349,
+            0.802494,
+            0.997389
+          ],
+          "mass_quartiles": [
+            0.807236,
+            0.916527,
+            0.972319
+          ],
+          "mechanisms": {
+            "opposed/angle0/depth0": 12,
+            "opposed/angle0/depth1": 1,
+            "opposed/angle1/depth0": 8,
+            "opposed/angle1/depth1": 2,
+            "single/angle0/depth0": 7,
+            "single/angle0/depth1": 1,
+            "single/angle1/depth0": 9,
+            "single/angle1/depth1": 1,
+            "unanimous/angle0/depth0": 19,
+            "unanimous/angle1/depth0": 10,
+            "unanimous/angle1/depth1": 1
+          },
+          "mirror": {
+            "different": 4,
+            "missing": 0,
+            "same": 73
+          },
+          "n": 77,
+          "near": 38,
+          "overlap": 9,
+          "pixel": {
+            "different": 74,
+            "missing": 0,
+            "same": 3
+          },
+          "raw": {
+            "different": 50,
+            "missing": 0,
+            "same": 27
+          },
+          "ref_only": 17,
+          "s3d": {
+            "different": 31,
+            "missing": 1,
+            "same": 45
+          },
+          "s3d_vs_independent": {
+            "different": 0,
+            "missing": 2,
+            "same": 75
+          },
+          "s3d_vs_planar": {
+            "different": 10,
+            "missing": 1,
+            "same": 66
+          },
+          "sigma_deg_quartiles": [
+            28.812658,
+            38.690859,
+            57.103811
+          ],
+          "strict_conflict": 23,
+          "target_only": 13,
+          "turn_deg_quartiles": [
+            22.680611,
+            56.570226,
+            73.502647
+          ],
+          "unchallenged": 24,
+          "weak": 13
+        },
+        "same": {
+          "all": {
+            "different": 7,
+            "missing": 0,
+            "same": 257
+          },
+          "analytic": {
+            "different": 5,
+            "missing": 0,
+            "same": 259
+          },
+          "angular": 68,
+          "any_conflict": 81,
+          "axis_gap_quartiles": [
+            0.319071,
+            0.978501,
+            2.607285
+          ],
+          "both_roles": 12,
+          "certainty_quartiles": [
+            0.369788,
+            0.627571,
+            0.876157
+          ],
+          "change": 14,
+          "coincident": 6,
+          "color": {
+            "different": 30,
+            "missing": 0,
+            "same": 234
+          },
+          "conflict": 72,
+          "depth": 18,
+          "first": {
+            "different": 14,
+            "missing": 0,
+            "same": 250
+          },
+          "groups": 142,
+          "joint": {
+            "different": 3,
+            "missing": 72,
+            "same": 189
+          },
+          "lateral": 32,
+          "margin_quartiles": [
+            0.581447,
+            0.95152,
+            0.999956
+          ],
+          "mass_quartiles": [
+            0.90876,
+            0.972836,
+            0.992028
+          ],
+          "mechanisms": {
+            "opposed/angle0/depth0": 46,
+            "opposed/angle0/depth1": 3,
+            "opposed/angle1/depth0": 16,
+            "opposed/angle1/depth1": 4,
+            "single/angle0/depth0": 63,
+            "single/angle1/depth0": 7,
+            "single/angle1/depth1": 2,
+            "unanimous/angle0/depth0": 77,
+            "unanimous/angle0/depth1": 1,
+            "unanimous/angle1/depth0": 37,
+            "unanimous/angle1/depth1": 2
+          },
+          "mirror": {
+            "different": 2,
+            "missing": 0,
+            "same": 262
+          },
+          "n": 264,
+          "near": 80,
+          "overlap": 13,
+          "pixel": {
+            "different": 6,
+            "missing": 0,
+            "same": 258
+          },
+          "raw": {
+            "different": 175,
+            "missing": 0,
+            "same": 89
+          },
+          "ref_only": 32,
+          "s3d": {
+            "different": 46,
+            "missing": 2,
+            "same": 216
+          },
+          "s3d_vs_independent": {
+            "different": 2,
+            "missing": 2,
+            "same": 260
+          },
+          "s3d_vs_planar": {
+            "different": 21,
+            "missing": 2,
+            "same": 241
+          },
+          "sigma_deg_quartiles": [
+            24.646823,
+            28.456611,
+            35.25317
+          ],
+          "strict_conflict": 67,
+          "target_only": 45,
+          "turn_deg_quartiles": [
+            34.0571,
+            56.578284,
+            73.39403
+          ],
+          "unchallenged": 135,
+          "weak": 18
+        }
+      },
+      "strata": {
+        "angular": {
+          "ci95_pp": [
+            3.0994,
+            24.7151
+          ],
+          "gap_pp": 13.9218,
+          "no": {
+            "different": 40,
+            "groups": 119,
+            "n": 230
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 31,
+            "groups": 61,
+            "n": 99
+          }
+        },
+        "change": {
+          "ci95_pp": [
+            5.0654,
+            46.4381
+          ],
+          "gap_pp": 25.5189,
+          "no": {
+            "different": 65,
+            "groups": 150,
+            "n": 315
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 12,
+            "groups": 17,
+            "n": 26
+          }
+        },
+        "conflict": {
+          "ci95_pp": [
+            -6.8951,
+            16.2534
+          ],
+          "gap_pp": 4.4617,
+          "no": {
+            "different": 52,
+            "groups": 126,
+            "n": 244
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 25,
+            "groups": 62,
+            "n": 97
+          }
+        },
+        "depth": {
+          "ci95_pp": [
+            -7.9121,
+            34.5336
+          ],
+          "gap_pp": 12.433,
+          "no": {
+            "different": 65,
+            "groups": 147,
+            "n": 311
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 6,
+            "groups": 15,
+            "n": 18
+          }
+        },
+        "lateral": {
+          "ci95_pp": [
+            -2.1658,
+            29.9754
+          ],
+          "gap_pp": 13.3333,
+          "no": {
+            "different": 58,
+            "groups": 144,
+            "n": 290
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 13,
+            "groups": 30,
+            "n": 39
+          }
+        },
+        "near": {
+          "ci95_pp": [
+            2.8621,
+            22.414
+          ],
+          "gap_pp": 12.6999,
+          "no": {
+            "different": 39,
+            "groups": 116,
+            "n": 223
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 32,
+            "groups": 62,
+            "n": 106
+          }
+        },
+        "overlap": {
+          "ci95_pp": [
+            -6.4467,
+            44.8277
+          ],
+          "gap_pp": 19.5925,
+          "no": {
+            "different": 68,
+            "groups": 150,
+            "n": 319
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 9,
+            "groups": 13,
+            "n": 22
+          }
+        },
+        "weak": {
+          "ci95_pp": [
+            2.692,
+            39.0219
+          ],
+          "gap_pp": 21.2903,
+          "no": {
+            "different": 64,
+            "groups": 148,
+            "n": 310
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 13,
+            "groups": 20,
+            "n": 31
+          }
+        }
+      },
+      "support": {
+        "opposed": 97,
+        "single": 92,
+        "unanimous": 156
+      },
+      "sympl_missing": 4
+    },
+    "REL_VIS": {
+      "different": 84,
+      "directions": {
+        "0->1": 45,
+        "1->0": 39
+      },
+      "flips": 37,
+      "groups": 156,
+      "missing": 4,
+      "n": 340,
+      "pairwise": {
+        "analytic_vs_pixel": {
+          "different": 0,
+          "missing": 12,
+          "same": 328
+        },
+        "none_vs_all": {
+          "different": 20,
+          "missing": 4,
+          "same": 316
+        },
+        "none_vs_analytic": {
+          "different": 85,
+          "missing": 16,
+          "same": 239
+        },
+        "none_vs_first": {
+          "different": 37,
+          "missing": 4,
+          "same": 299
+        },
+        "none_vs_joint": {
+          "different": 17,
+          "missing": 123,
+          "same": 200
+        },
+        "none_vs_mirror": {
+          "different": 7,
+          "missing": 4,
+          "same": 329
+        },
+        "none_vs_raw": {
+          "different": 156,
+          "missing": 4,
+          "same": 180
+        },
+        "none_vs_s3d": {
+          "different": 108,
+          "missing": 6,
+          "same": 226
+        },
+        "s3d_vs_s3d_independent": {
+          "different": 0,
+          "missing": 2,
+          "same": 338
+        },
+        "s3d_vs_s3d_planar": {
+          "different": 66,
+          "missing": 2,
+          "same": 272
+        },
+        "sympl_vs_analytic": {
+          "different": 5,
+          "missing": 12,
+          "same": 323
+        },
+        "sympl_vs_pixel": {
+          "different": 5,
+          "missing": 12,
+          "same": 323
+        },
+        "sympl_vs_raw": {
+          "different": 161,
+          "missing": 0,
+          "same": 179
+        }
+      },
+      "s2_missing": 4,
+      "same": 252,
+      "sections": {
+        "different": {
+          "all": {
+            "different": 7,
+            "missing": 0,
+            "same": 77
+          },
+          "analytic": {
+            "different": 80,
+            "missing": 4,
+            "same": 0
+          },
+          "angular": 37,
+          "any_conflict": 34,
+          "axis_gap_quartiles": [
+            0.087736,
+            0.804056,
+            2.218886
+          ],
+          "both_roles": 7,
+          "certainty_quartiles": [
+            0.081674,
+            0.217508,
+            0.573342
+          ],
+          "change": 16,
+          "coincident": 2,
+          "color": {
+            "different": 28,
+            "missing": 2,
+            "same": 54
+          },
+          "conflict": 32,
+          "depth": 14,
+          "first": {
+            "different": 16,
+            "missing": 0,
+            "same": 68
+          },
+          "groups": 62,
+          "joint": {
+            "different": 6,
+            "missing": 28,
+            "same": 50
+          },
+          "lateral": 22,
+          "margin_quartiles": [
+            0.181516,
+            0.482121,
+            0.997548
+          ],
+          "mass_quartiles": [
+            0.763826,
+            0.909337,
+            0.982524
+          ],
+          "mechanisms": {
+            "opposed/angle0/depth0": 18,
+            "opposed/angle1/depth0": 11,
+            "opposed/angle1/depth1": 1,
+            "single/angle0/depth0": 9,
+            "single/angle0/depth1": 2,
+            "single/angle1/depth0": 13,
+            "single/angle1/depth1": 4,
+            "unanimous/angle0/depth0": 12,
+            "unanimous/angle0/depth1": 4,
+            "unanimous/angle1/depth0": 7,
+            "unanimous/angle1/depth1": 1
+          },
+          "mirror": {
+            "different": 3,
+            "missing": 0,
+            "same": 81
+          },
+          "n": 84,
+          "near": 45,
+          "overlap": 7,
+          "pixel": {
+            "different": 80,
+            "missing": 4,
+            "same": 0
+          },
+          "raw": {
+            "different": 41,
+            "missing": 0,
+            "same": 43
+          },
+          "ref_only": 25,
+          "s3d": {
+            "different": 50,
+            "missing": 2,
+            "same": 32
+          },
+          "s3d_vs_independent": {
+            "different": 0,
+            "missing": 2,
+            "same": 82
+          },
+          "s3d_vs_planar": {
+            "different": 22,
+            "missing": 2,
+            "same": 60
+          },
+          "sigma_deg_quartiles": [
+            27.325071,
+            32.997087,
+            53.853025
+          ],
+          "strict_conflict": 32,
+          "target_only": 11,
+          "turn_deg_quartiles": [
+            18.793086,
+            39.148055,
+            78.014596
+          ],
+          "unchallenged": 21,
+          "weak": 20
+        },
+        "same": {
+          "all": {
+            "different": 13,
+            "missing": 0,
+            "same": 239
+          },
+          "analytic": {
+            "different": 5,
+            "missing": 8,
+            "same": 239
+          },
+          "angular": 61,
+          "any_conflict": 77,
+          "axis_gap_quartiles": [
+            0.458487,
+            1.415419,
+            4.24828
+          ],
+          "both_roles": 9,
+          "certainty_quartiles": [
+            0.263258,
+            0.707106,
+            0.917222
+          ],
+          "change": 21,
+          "coincident": 2,
+          "color": {
+            "different": 19,
+            "missing": 0,
+            "same": 233
+          },
+          "conflict": 71,
+          "depth": 20,
+          "first": {
+            "different": 21,
+            "missing": 0,
+            "same": 231
+          },
+          "groups": 137,
+          "joint": {
+            "different": 11,
+            "missing": 91,
+            "same": 150
+          },
+          "lateral": 20,
+          "margin_quartiles": [
+            0.662851,
+            0.992373,
+            1.0
+          ],
+          "mass_quartiles": [
+            0.867838,
+            0.967471,
+            0.989547
+          ],
+          "mechanisms": {
+            "opposed/angle0/depth0": 47,
+            "opposed/angle0/depth1": 2,
+            "opposed/angle1/depth0": 14,
+            "opposed/angle1/depth1": 6,
+            "single/angle0/depth0": 68,
+            "single/angle0/depth1": 1,
+            "single/angle1/depth0": 17,
+            "single/angle1/depth1": 5,
+            "unanimous/angle0/depth0": 69,
+            "unanimous/angle0/depth1": 2,
+            "unanimous/angle1/depth0": 17,
+            "unanimous/angle1/depth1": 2
+          },
+          "mirror": {
+            "different": 4,
+            "missing": 0,
+            "same": 248
+          },
+          "n": 252,
+          "near": 64,
+          "overlap": 8,
+          "pixel": {
+            "different": 5,
+            "missing": 8,
+            "same": 239
+          },
+          "raw": {
+            "different": 115,
+            "missing": 0,
+            "same": 137
+          },
+          "ref_only": 41,
+          "s3d": {
+            "different": 58,
+            "missing": 0,
+            "same": 194
+          },
+          "s3d_vs_independent": {
+            "different": 0,
+            "missing": 0,
+            "same": 252
+          },
+          "s3d_vs_planar": {
+            "different": 44,
+            "missing": 0,
+            "same": 208
+          },
+          "sigma_deg_quartiles": [
+            25.145433,
+            30.04805,
+            37.591519
+          ],
+          "strict_conflict": 71,
+          "target_only": 34,
+          "turn_deg_quartiles": [
+            38.538193,
+            63.757213,
+            79.728663
+          ],
+          "unchallenged": 137,
+          "weak": 25
+        }
+      },
+      "strata": {
+        "angular": {
+          "ci95_pp": [
+            6.824,
+            30.1422
+          ],
+          "gap_pp": 18.5243,
+          "no": {
+            "different": 45,
+            "groups": 121,
+            "n": 234
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 37,
+            "groups": 59,
+            "n": 98
+          }
+        },
+        "change": {
+          "ci95_pp": [
+            0.6753,
+            39.775
+          ],
+          "gap_pp": 20.5008,
+          "no": {
+            "different": 68,
+            "groups": 147,
+            "n": 299
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 16,
+            "groups": 30,
+            "n": 37
+          }
+        },
+        "conflict": {
+          "ci95_pp": [
+            -2.8779,
+            20.5944
+          ],
+          "gap_pp": 8.7504,
+          "no": {
+            "different": 52,
+            "groups": 123,
+            "n": 233
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 32,
+            "groups": 65,
+            "n": 103
+          }
+        },
+        "depth": {
+          "ci95_pp": [
+            3.3029,
+            33.9649
+          ],
+          "gap_pp": 16.8212,
+          "no": {
+            "different": 70,
+            "groups": 143,
+            "n": 302
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 12,
+            "groups": 17,
+            "n": 30
+          }
+        },
+        "lateral": {
+          "ci95_pp": [
+            16.265,
+            47.7251
+          ],
+          "gap_pp": 31.5431,
+          "no": {
+            "different": 62,
+            "groups": 140,
+            "n": 294
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 20,
+            "groups": 24,
+            "n": 38
+          }
+        },
+        "near": {
+          "ci95_pp": [
+            13.11,
+            34.405
+          ],
+          "gap_pp": 23.7718,
+          "no": {
+            "different": 39,
+            "groups": 119,
+            "n": 227
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 43,
+            "groups": 63,
+            "n": 105
+          }
+        },
+        "overlap": {
+          "ci95_pp": null,
+          "gap_pp": 22.6791,
+          "no": {
+            "different": 77,
+            "groups": 147,
+            "n": 321
+          },
+          "valid_draws": 9996,
+          "yes": {
+            "different": 7,
+            "groups": 8,
+            "n": 15
+          }
+        },
+        "weak": {
+          "ci95_pp": [
+            5.7692,
+            38.6716
+          ],
+          "gap_pp": 22.4513,
+          "no": {
+            "different": 64,
+            "groups": 139,
+            "n": 291
+          },
+          "valid_draws": 10000,
+          "yes": {
+            "different": 20,
+            "groups": 27,
+            "n": 45
+          }
+        }
+      },
+      "support": {
+        "opposed": 103,
+        "single": 119,
+        "unanimous": 114
+      },
+      "sympl_missing": 0
+    }
+  },
+  "script": "1368a4bb0b17eaf05da76c3b3ae4ea5eccb539ebf9555363695d066edd9f5b36",
+  "seed": 20261224,
+  "supported": 901
+}

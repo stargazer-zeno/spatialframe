@@ -36,7 +36,14 @@ def open_pid(pid):
     if hasattr(os,"pidfd_open"):
         return os.pidfd_open(pid)
     lib=ctypes.CDLL(None,use_errno=True)
-    fd=lib.pidfd_open(pid,0)
+    if hasattr(lib, "pidfd_open"):
+        fd=lib.pidfd_open(pid,0)
+    elif sys.platform == "linux" and os.uname().machine == "x86_64" and ctypes.sizeof(ctypes.c_void_p) == 8:
+        # Linux x86-64 __NR_pidfd_open. Older glibc and some Conda builds
+        # lack the wrapper even on kernels supporting the same pidfd API.
+        fd=lib.syscall(ctypes.c_long(434), ctypes.c_int(pid), ctypes.c_uint(0))
+    else:
+        raise NotImplementedError("pidfd_open requires a supported Linux ABI")
     if fd<0:
         error=ctypes.get_errno()
         raise OSError(error,os.strerror(error))
