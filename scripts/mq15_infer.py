@@ -31,6 +31,11 @@ def inputs(task, plan):
     return rows,seal
 
 
+def budget_ok(wall, sleeping):
+    """Cap projected non-sleep time at one hour and wall time at two hours."""
+    return 0 <= sleeping < wall <= 7200 and wall - sleeping <= 3600
+
+
 def infer(task, data, plan, out, path, batch=4):
     import torch
     import transformers
@@ -126,16 +131,19 @@ def infer(task, data, plan, out, path, batch=4):
                     rest += time.monotonic()-end
                     if torch.cuda.mem_get_info()[0] < 10 * 1024**3:
                         raise RuntimeError("Low shared GPU headroom, ending this run")
+                if not budget_ok(time.monotonic()-start, rest):
+                    raise RuntimeError("Exceeded the active or wall budget")
             f.flush()
             done = (k+batch)*len(modes)
             elapsed = time.monotonic()-loaded
             if k==0:
                 estimate = time.monotonic()-start+elapsed*(total-done)/done
-                dump(out/"throughput.json",dict(contexts=done,seconds=elapsed,
+                pause = rest*total/done
+                dump(out/"throughput.json",dict(contexts=done,seconds=elapsed,estimated_rest_s=pause,
                      estimated_total_s=estimate,visual_tokens=visual_tokens))
                 print("first batch projected seconds",round(estimate,1),flush=True)
-                if estimate>3600:
-                    raise RuntimeError("First batch projects more than one hour per split/model")
+                if not budget_ok(estimate, pause):
+                    raise RuntimeError("First batch exceeds the active or wall budget")
             print(done,total,round(elapsed,1),flush=True)
     assert sum(x["n"] for x in costs.values())==total
     dump(out/"cost.json",costs)

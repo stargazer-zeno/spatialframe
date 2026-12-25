@@ -18,7 +18,7 @@ from mq8_data import digest, dump
 from mq10_crops import REVISIONS
 from mq14_data import require
 import mq15_around as around
-from mq15_infer import CLASSES, LIMITS, N
+from mq15_infer import CLASSES, LIMITS, N, budget_ok
 from mq15_inputs import ARMS, order
 from mq15_stats import SEED, summarize
 import mq15_video as video
@@ -27,6 +27,8 @@ RUN_FILES = ("config.json", "logits.jsonl", "throughput.json", "cost.json")
 PLAN_FILES = ("public.jsonl", "public.seal.json", "labels.jsonl", "split.json")
 TRAIN = {"around": around.TRAIN, "video": video.TRAIN}
 BATCH = 4
+# Development ran before separating projected sleep and active time.
+DEV_INFER = "c4ad17e47a94f84ea9d3d1f9dc9a5e0117fce889075949f35d69e82cf4badc88"
 
 
 def code(name):
@@ -90,13 +92,17 @@ def costs(root, files, seal, modes, n, throttle):
         require(integer(seal[k]) and seal[k] == sum(r[k] for r in arms.values()), "Wrong total " + k)
     elapsed, rest = seal["elapsed"], seal.get("rest", 0)
     require(integer(seal["peak"]) and seal["peak"] > 0 and number(elapsed)
-            and number(rest) and rest >= 0 and (throttle > 0) == (rest > 0)
+            and number(rest) and budget_ok(elapsed,rest) and (throttle > 0) == (rest > 0)
             and rest + sum(r["seconds"] for r in arms.values()) <= elapsed + 1e-6,
             "Invalid wall time, rest or peak memory")
-    require(set(batch) == {"contexts","seconds","estimated_total_s","visual_tokens"}
+    fields = {"contexts","seconds","estimated_total_s","visual_tokens"}
+    pause = batch.get("estimated_rest_s",0)
+    require(set(batch) in (fields,fields|{"estimated_rest_s"})
             and integer(batch["contexts"]) and batch["contexts"] == BATCH*len(modes)
             and number(batch["seconds"]) and 0 < batch["seconds"] <= elapsed
-            and number(batch["estimated_total_s"]) and batch["seconds"] <= batch["estimated_total_s"] <= 3600
+            and number(batch["estimated_total_s"]) and batch["seconds"] <= batch["estimated_total_s"]
+            and number(pause) and budget_ok(batch["estimated_total_s"],pause)
+            and (pause == 0 or (throttle > 0 and pause*batch["contexts"]/seal["n"] <= min(rest,batch["seconds"])))
             and integer(batch["visual_tokens"]) and 0 < batch["visual_tokens"] <= seal["visual_tokens"],
             "Invalid first batch")
     return dict(n=seal["n"], input_tokens=seal["input_tokens"], visual_tokens=seal["visual_tokens"],
@@ -112,6 +118,8 @@ def load_model(root, model, meta, jobs):
     expected = dict(batch=BATCH, task=task, split=meta["split"], seed=SEED, model=model,
                     revision=REVISIONS[model], code=code("infer"), renderer=code("inputs"),
                     jobs=jobs, pixels=list(LIMITS[task]), arms=list(modes), labels=CLASSES, dtype="bfloat16")
+    if meta["split"] == "dev" and cfg["code"] == DEV_INFER:
+        expected["code"] = DEV_INFER
     require(all(cfg[k] == v for k,v in expected.items()), "Model, code, plan or inference config mismatch")
     tokens = cfg["tokens"]
     require(len(tokens) == 4 and all(isinstance(t,list) and len(t)==1 and integer(t[0]) for t in tokens)
@@ -137,7 +145,7 @@ def load_model(root, model, meta, jobs):
         # The rendered letter j denotes the original option order(mode)[j].
         # Role exchange already inverts the option contents in place.
         scores[mode][i,order(mode)] = values
-    return dict(revision=cfg["revision"], env=env, tokens=tokens, hashes={**files,"seal.json":h},
+    return dict(revision=cfg["revision"], inference_code=cfg["code"], env=env, tokens=tokens, hashes={**files,"seal.json":h},
                 cost=cost, strata={}), scores
 
 
@@ -241,6 +249,8 @@ def score(task, stage):
     for name in REVISIONS:
         models[name], scores[name] = load_model(stage/"gpu"/name, name, dict(meta,task=task), jobs)
 
+    builds = {item["inference_code"] for item in models.values()}
+    require(len(builds)==1, "Different inference builds for one task")
     # Neither the answer manifest nor the answers are read above this line.
     labels, manifest, inputs = load_labels(plan, meta, public, {**files,"public.seal.json":h})
     if task=="around":
@@ -264,6 +274,7 @@ def score(task, stage):
         gate[typ] = dict(visual=all(g["visual"] for g in gates),
                          method=all(g["method"] for g in gates) if task=="video" else None)
     hashes = {k:code(k) for k in (task,"inputs","infer","stats","read")}
+    hashes["infer"] = builds.pop()
     return dict(task=task, split=split, n=n, seed=SEED, train=TRAIN[task], inputs=inputs,
                 hashes=hashes, scoring_env=dict(python=sys.version.split()[0], numpy=np.__version__),
                 models=models, gate=gate, **extra)

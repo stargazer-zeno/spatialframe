@@ -228,6 +228,44 @@ class TestRead(unittest.TestCase):
                 seal.write_text(json.dumps(dict(original,files=files)))
                 read.score("video",stage)
 
+    def test_sleep_budget(self):
+        self.assertTrue(read.budget_ok(6000,3600))
+        self.assertTrue(read.budget_ok(3600,0))
+        for wall, rest in ((3601,0),(7201,6000),(5500,1000),(5000,5001),(1,-1)):
+            self.assertFalse(read.budget_ok(wall,rest))
+        stage = fixture(self.base)
+        root = stage/"gpu"/next(iter(REVISIONS))
+        path, seal = root/"throughput.json",root/"seal.json"
+        alter(path,"seconds",16.,seal)
+        alter(path,"estimated_total_s",3700.,seal)
+        with self.assertRaises(ValueError):
+            read.score("video",stage)
+        alter(path,"estimated_rest_s",180.,seal)
+        with patch.object(read,"summarize",return_value={"gate":dict(visual=False,method=False)}):
+            self.assertEqual(read.score("video",stage)["n"],64)
+        alter(path,"estimated_rest_s",2500.,seal)
+        with self.assertRaises(ValueError):
+            read.score("video",stage)
+
+    def test_development_build_is_split_specific(self):
+        dev = fixture(self.base)
+        hold = fixture(self.base,"video","hold")
+        for stage in (dev,hold):
+            for model in REVISIONS:
+                root = stage/"gpu"/model
+                alter(root/"config.json","code",read.DEV_INFER,root/"seal.json")
+                with self.assertRaises(ValueError):
+                    read.score("video",stage)
+                break
+            root = stage/"gpu"/list(REVISIONS)[1]
+            alter(root/"config.json","code",read.DEV_INFER,root/"seal.json")
+            if stage==hold:
+                with self.assertRaises(ValueError):
+                    read.score("video",stage)
+            else:
+                with patch.object(read,"summarize",return_value={"gate":dict(visual=False,method=False)}):
+                    self.assertEqual(read.score("video",stage)["hashes"]["infer"],read.DEV_INFER)
+
     def test_hold_locks_dev_pool(self):
         dev = fixture(self.base,only_plan=True)
         stage = fixture(self.base,"video","hold")
