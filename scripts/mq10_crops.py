@@ -136,7 +136,9 @@ def infer(src,folder,out,path,batch):
     assert rev==REVISIONS[path.name]
     pro = transformers.AutoProcessor.from_pretrained(path,local_files_only=True)
     pro.tokenizer.padding_side = "left"
-    pro.image_processor.size.update(shortest_edge=65536,longest_edge=131072)
+    # Transformers 5 also uses SizeDict, which supports item assignment only.
+    pro.image_processor.size["shortest_edge"] = 65536
+    pro.image_processor.size["longest_edge"] = 131072
     tokens = [pro.tokenizer.encode(v,add_special_tokens=False) for v in "AB"]
     assert all(len(t)==1 for t in tokens) and tokens[0]!=tokens[1]
     dump(out/"config.json",dict(batch=batch,revision=rev,model=path.name,

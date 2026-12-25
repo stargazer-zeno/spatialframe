@@ -7,6 +7,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"scripts"))
 from mq10_evidence import contact_pairs, distances, metrics, paired
 from mq10_crops import plan, summarize
 from mq10_audit import options
+from mq10_crop_audit import diagnose
 
 
 def synthetic():
@@ -22,6 +23,17 @@ def synthetic():
 
 
 class P0(unittest.TestCase):
+    def test_letter_bias_and_paired_diagnostic(self):
+        # B always wins, but the correct assignment has higher total utility.
+        frame = {0: [(0, 2), (0, 4)], 1: [(0, 4), (0, 2)]}
+        s, a = diagnose([frame], True)
+        self.assertEqual((s["fixed_B"], s["changed"], s["strict"], s["joint"]), (2, 2, 0, 1))
+        self.assertEqual(a["positive_in_both_orders"], 1)
+        s, a = diagnose([{0: frame[0], 1: frame[0]}], True)
+        self.assertEqual((s["same_crop"], a["sum_tied"], a["sum_positive"]), (1, 1, 0))
+        s, a = diagnose([{0: [(1, 1), (2, 2)]}], False)
+        self.assertEqual((s["individual_ties"], s["hit"], s["changed"], a), (2, 0, 0, {}))
+
     def test_exact_groups(self):
         def frame(name,side,sha):
             return dict(object_name=name,contact_side=side,sha256=sha,
