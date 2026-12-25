@@ -1,7 +1,7 @@
 """Frozen original, cyclic, visual and anonymous marker probes. No train/eval gold.
 
 Run on one free CUDA device: python -B scripts/mq8_vlm.py RUN MODEL NEW_DIR
-or add --external to read an isolated external manifest (contact task only).
+or add --external for contact data, --identity-only for anonymous paired-view data.
 The output directory receives raw scores and per-image features for supervised probes.
 """
 import argparse
@@ -54,7 +54,14 @@ def requests(rows, regions, i, external):
                 yield kind+str(rot),i,prompt,rot
 
 
-def run(root,model_path,out,batch,external):
+def identity_requests(i):
+    q = "Which marked hand is the person's own anatomical left hand?"
+    for rot in range(2):
+        prompt = q+"\nIdentify the hand by the color of the ring on it. Respond with a single color word."
+        yield "idn"+str(rot),i,prompt,rot
+
+
+def run(root,model_path,out,batch,external,identity_only=False):
     import torch
     import numpy as np
     import transformers
@@ -64,7 +71,9 @@ def run(root,model_path,out,batch,external):
     rows=checked(root,"public.jsonl","inputs.seal.json")
     regions={r["id"]:r["points"] for r in checked(root,"regions.jsonl","pose.seal.json")}
     assert len(rows)==len(regions) and all(r['id'] in regions for r in rows)
-    assert all(set(r)==({'id','object','image','sha'} if external else
+    assert not (identity_only and external)
+    assert all(set(r)==({'id','image','sha'} if identity_only else
+                         {'id','object','image','sha'} if external else
                          {'id','image','fold','sha','question','options','group'}) for r in rows)
     assert torch.cuda.device_count()==1 and "A100" in torch.cuda.get_device_name()
     torch.set_num_threads(2)
@@ -101,15 +110,20 @@ def run(root,model_path,out,batch,external):
                 batch=batch,pid=os.getpid(),seed=20261225,host=os.uname().nodename,
                 public=digest(root/'public.jsonl'),regions=digest(root/'regions.jsonl'),
                 pixels=[65536,524288],attention="sdpa",dtype="bfloat16",thinking=False)
+    if identity_only:
+        config["identity_only"]=True
     dump(out/"config.json",config)
     print('loading',config["model"],rev,len(rows),flush=True)
     model=cls.from_pretrained(model_path,local_files_only=True,dtype=torch.bfloat16,
                                attn_implementation='sdpa',device_map={'':'cuda:0'}).eval()
     params=model.get_output_embeddings().weight[ids].float().detach()
-    workload=[(i,*job) for i in range(len(rows)) for job in requests(rows,regions,i,external)]
+    workload=[(i,*job) for i in range(len(rows)) for job in (
+        identity_requests(i) if identity_only else requests(rows,regions,i,external))]
     print("forward",len(workload),round(time.monotonic()-start,1),flush=True)
     shapes=([len(rows),params.shape[1]])
     pools={k:np.zeros(shapes,dtype=np.float32) for k in ('word0','act0','idn0') if not external or k!='word0'}
+    if identity_only:
+        pools={"idn0":pools["idn0"]}
     first=time.monotonic()
     with torch.inference_mode(),(out/"logits.jsonl").open("x") as f:
         for offset in range(0,len(workload),batch):
@@ -156,5 +170,6 @@ if __name__=='__main__':
     parser.add_argument("output",type=Path)
     parser.add_argument("--batch",type=int,default=4)
     parser.add_argument("--external",action="store_true")
+    parser.add_argument("--identity-only",action="store_true")
     a=parser.parse_args()
-    run(a.run,a.model,a.output,a.batch,a.external)
+    run(a.run,a.model,a.output,a.batch,a.external,a.identity_only)
