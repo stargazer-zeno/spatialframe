@@ -1,0 +1,210 @@
+{
+  "columns": [
+    "correct",
+    "opposite_side",
+    "background_proxy",
+    "opposite_background_proxy"
+  ],
+  "models": {
+    "Qwen3-VL-8B-Instruct": {
+      "background_full_vs_text": {
+        "both": 59,
+        "ci_pp": [
+          36.71875,
+          55.859375
+        ],
+        "clusters_lose": 0,
+        "clusters_win": 16,
+        "control_only": 8,
+        "delta_pp": 45.703125,
+        "full_only": 125,
+        "neither": 64
+      },
+      "modes": {
+        "full": {
+          "counts": [
+            23,
+            17,
+            184,
+            32
+          ],
+          "same_both_background": 74,
+          "same_both_sides": 90,
+          "tie": 0
+        },
+        "options": {
+          "counts": [
+            73,
+            64,
+            67,
+            52
+          ],
+          "same_both_background": 11,
+          "same_both_sides": 46,
+          "tie": 0
+        },
+        "roll": {
+          "counts": [
+            29,
+            15,
+            187,
+            25
+          ],
+          "same_both_background": 80,
+          "same_both_sides": 95,
+          "tie": 0
+        },
+        "swap": {
+          "counts": [
+            26,
+            18,
+            195,
+            17
+          ],
+          "same_both_background": 82,
+          "same_both_sides": 93,
+          "tie": 0
+        },
+        "text": {
+          "counts": [
+            64,
+            62,
+            67,
+            63
+          ],
+          "same_both_background": 19,
+          "same_both_sides": 70,
+          "tie": 0
+        },
+        "wrong": {
+          "counts": [
+            49,
+            54,
+            79,
+            74
+          ],
+          "same_both_background": 26,
+          "same_both_sides": 83,
+          "tie": 0
+        }
+      },
+      "swap": {
+        "change": {
+          "both_background": 77,
+          "n": 128,
+          "new_background_after_swap": 102,
+          "old_background_after_swap": 5
+        },
+        "hold": {
+          "both_background": 83,
+          "n": 128,
+          "new_background_after_swap": 93,
+          "old_background_after_swap": 93
+        }
+      }
+    },
+    "Qwen3.5-4B": {
+      "background_full_vs_text": {
+        "both": 58,
+        "ci_pp": [
+          17.96875,
+          33.59375
+        ],
+        "clusters_lose": 0,
+        "clusters_win": 15,
+        "control_only": 11,
+        "delta_pp": 25.78125,
+        "full_only": 77,
+        "neither": 110
+      },
+      "modes": {
+        "full": {
+          "counts": [
+            44,
+            36,
+            135,
+            41
+          ],
+          "same_both_background": 39,
+          "same_both_sides": 51,
+          "tie": 0
+        },
+        "options": {
+          "counts": [
+            62,
+            73,
+            64,
+            57
+          ],
+          "same_both_background": 6,
+          "same_both_sides": 30,
+          "tie": 0
+        },
+        "roll": {
+          "counts": [
+            36,
+            32,
+            146,
+            42
+          ],
+          "same_both_background": 44,
+          "same_both_sides": 52,
+          "tie": 0
+        },
+        "swap": {
+          "counts": [
+            40,
+            45,
+            135,
+            36
+          ],
+          "same_both_background": 37,
+          "same_both_sides": 51,
+          "tie": 0
+        },
+        "text": {
+          "counts": [
+            63,
+            58,
+            69,
+            66
+          ],
+          "same_both_background": 14,
+          "same_both_sides": 58,
+          "tie": 0
+        },
+        "wrong": {
+          "counts": [
+            62,
+            57,
+            63,
+            74
+          ],
+          "same_both_background": 11,
+          "same_both_sides": 46,
+          "tie": 0
+        }
+      },
+      "swap": {
+        "change": {
+          "both_background": 29,
+          "n": 128,
+          "new_background_after_swap": 65,
+          "old_background_after_swap": 15
+        },
+        "hold": {
+          "both_background": 61,
+          "n": 128,
+          "new_background_after_swap": 70,
+          "old_background_after_swap": 70
+        }
+      }
+    }
+  },
+  "observer_behind": {
+    "available": 125,
+    "matched": 125,
+    "missing": 3
+  },
+  "post_hoc": true
+}
