@@ -1,0 +1,253 @@
+{
+  "status": "exploratory audit on frozen records, no new model training or inference",
+  "basis": "6eff9db4169c0081b397acd70089e4a1a6173ef2",
+  "bootstrap": {
+    "seed": 20261224,
+    "replicates": 10000,
+    "unit": "dev scene"
+  },
+  "input_sha256": {
+    "run.json": "1c575c912fff5655a14e431fb5670f2bb573c40d7f09708c0f19b43e2fb15db4",
+    "results.json": "825a4b80c3fde5eebbf4025b77b3f8cbfa61d49ea1c3d57762379f68e250aad6",
+    "v5_generate.py": "2a7f2acb5a2b336301015443814189b22bbe09afdc9f85daf6e1ff352ec93c74",
+    "reference_frame_v5.py": "88f6f02fc73660a8ee62010415ee370f39f12be41680e9018b90fd3dce247451",
+    "eval48.jsonl": "0079cac661461df4966ef1c6264b01087885a33eeda7a3f8db22cf2264a70e20",
+    "summary.json": "a0274ae61768ee5d8bb16bb94fce1b356dcfc8be8b75fccbb83cee7d55a1d410"
+  },
+  "local_audit_sha256": {
+    "audit.py": "5b4ae0adb1405619c2e7195df2bf874d8876bf54450f0c100396a7a0c6c5b971",
+    "crosscheck.py": "189cdb2b36ca3a3aca68ca6049b8f78db8a5e342cd9d8d77cbaae2a254fd4410",
+    "feasibility.py": "2ebad6137b5330fce881ddaa22c20f89621251e825d0d8dedcdfc5032874b54d",
+    "joint_camera.py": "fac979bae17b53551ea38b2b519eadbe4938c0f42fb031cda2acb4b8f63ba5b3"
+  },
+  "pattern_order": [
+    "constant",
+    "origin only",
+    "heading only",
+    "checkerboard",
+    "3-to-1"
+  ],
+  "swap_order": [
+    "original",
+    "both",
+    "displacement only",
+    "heading only"
+  ],
+  "statistics": {
+    "runtime": [
+      "3.10.21",
+      "1.26.4",
+      "2.6.0+cu124"
+    ],
+    "train_only": {
+      "variance_share": {
+        "scene": 0.07076330491956599,
+        "axis": 0.8912644418467726,
+        "origin": 0.005556776429024552,
+        "heading": 0.002459901716496557,
+        "axO": 0.0019786328872524695,
+        "axH": 0.0016601012481072459,
+        "OH": 0.019783672923326757,
+        "axOH": 0.0065331680294538836
+      },
+      "cos_single_change": {
+        "axis": 0.7435538180594345,
+        "origin": 0.9903695027421195,
+        "heading": 0.9913411386323658
+      },
+      "unique": 1024
+    },
+    "algebra_check_train": {
+      "max_score_abs_error": [
+        0.0,
+        0.0,
+        1.414213485325531,
+        1.414213485325531
+      ],
+      "sign_changes": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "n": 1024
+    },
+    "post_hoc_dev": {
+      "patterns": [
+        16,
+        18,
+        15,
+        13,
+        34
+      ],
+      "n_flip": 186,
+      "n_stay": 198,
+      "methods": {
+        "geometry": {
+          "correct_flip": 24,
+          "false_flip": 28,
+          "balanced": 0.4938090583251873,
+          "by_pattern": [
+            6,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "consistency": {
+          "correct_flip": 9,
+          "false_flip": 9,
+          "balanced": 0.501466275659824,
+          "by_pattern": [
+            9,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "interchange": {
+          "correct_flip": 53,
+          "false_flip": 53,
+          "balanced": 0.508634734441186,
+          "by_pattern": [
+            1,
+            0,
+            0,
+            0,
+            3
+          ]
+        },
+        "direct": {
+          "correct_flip": 29,
+          "false_flip": 23,
+          "balanced": 0.5198761811665038,
+          "by_pattern": [
+            9,
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "direct-mlp": {
+          "correct_flip": 23,
+          "false_flip": 21,
+          "balanced": 0.5087976539589443,
+          "by_pattern": [
+            6,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        "answer": {
+          "correct_flip": 30,
+          "false_flip": 32,
+          "balanced": 0.4998370804822418,
+          "by_pattern": [
+            4,
+            0,
+            0,
+            0,
+            2
+          ]
+        }
+      },
+      "paired_ci95_pp_interchange_minus_geometry": [
+        -3.03014229994428,
+        6.304363763865875
+      ]
+    }
+  },
+  "loss_check": {
+    "truth": {
+      "answer": 0.07076369971036911,
+      "geometry": 0.0,
+      "interchange": 0.07076369971036911,
+      "consistency": 0.0
+    },
+    "cross_rotation": {
+      "answer": 0.07076369971036911,
+      "geometry": 0.5,
+      "interchange": 0.07076369971036911,
+      "consistency": 0.5
+    },
+    "changed": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "global_axis_over_total": 0.8754932841529784
+  },
+  "fixed_camera": {
+    "sha256_sealed_train": "52af04a791d80adc11ee5b757d56a8341116b9671411349253ce21caf10a14da",
+    "settings": {
+      "turn": [
+        0,
+        90
+      ],
+      "orbit": [
+        90,
+        0
+      ],
+      "cancel": [
+        90,
+        90
+      ],
+      "amplify": [
+        90,
+        -90
+      ]
+    },
+    "fold": "train",
+    "n": 128,
+    "feasible": {
+      "turn": {
+        "inside": 117,
+        "clear": 128,
+        "margin": 128,
+        "all": 117
+      },
+      "orbit": {
+        "inside": 50,
+        "clear": 85,
+        "margin": 128,
+        "all": 18
+      },
+      "cancel": {
+        "inside": 48,
+        "clear": 87,
+        "margin": 128,
+        "all": 20
+      },
+      "amplify": {
+        "inside": 48,
+        "clear": 87,
+        "margin": 128,
+        "all": 20
+      }
+    },
+    "all_four": 13,
+    "n_label_comparisons": 4096,
+    "bce_mean_abs_gap": 0.00026009584728040194,
+    "bce_max_abs_gap": 0.000502169132232666,
+    "image_side_px": 320
+  },
+  "joint_camera": {
+    "n": 128,
+    "old_ok": 13,
+    "new_ok": 83,
+    "new_inside": 128,
+    "both": 13,
+    "valid_min_short_side_quantiles_px": [
+      25.018605656277288,
+      41.50323666602489,
+      64.6954330455572
+    ],
+    "valid_focal_ratio_median": 0.9014998921268651
+  }
+}
