@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+<title id="title">Does the student benefit from teacher supervision?</title>
+<desc id="desc">MirrorQA hand subset. The gain over answer-only training is clear only on Qwen3-VL-8B. Both point estimates against a linear readout are below zero.</desc>
+<style>text{font-family:Inter,"DejaVu Sans",sans-serif;fill:#1b3146;font-size:15px}.head{font-weight:bold;font-size:23px}.sub{font-size:13px;fill:#415d72}.axis{font-size:12px;fill:#49637a;text-anchor:middle}.delta{font-size:14px;font-variant-numeric:tabular-nums}</style>
+<rect width="960" height="480" rx="12" fill="#fff"/>
+<text x="30" y="42" class="head">How much does the teacher add?</text>
+<text x="30" y="69" class="sub">MirrorQA training split  /  264 held-out predictions per seed  /  accuracy difference in percentage points</text>
+<circle cx="36" cy="100" r="6" fill="#1767bf"/><text x="51" y="105">Qwen3-VL-8B</text>
+<circle cx="226" cy="100" r="6" fill="#c45320"/><text x="241" y="105">Qwen3.5-4B</text>
+<text x="696" y="105" class="sub">Estimate and paired 95% interval</text>
+<path d="M275 136 V392" stroke="#dce5ed" stroke-width="1"/><text x="275" y="413" class="axis">-15</text>
+<path d="M340 136 V392" stroke="#dce5ed" stroke-width="1"/><text x="340" y="413" class="axis">-10</text>
+<path d="M405 136 V392" stroke="#dce5ed" stroke-width="1"/><text x="405" y="413" class="axis">-5</text>
+<path d="M470 136 V392" stroke="#475e72" stroke-width="1.8"/><text x="470" y="413" class="axis">0</text>
+<path d="M535 136 V392" stroke="#dce5ed" stroke-width="1"/><text x="535" y="413" class="axis">+5</text>
+<path d="M600 136 V392" stroke="#dce5ed" stroke-width="1"/><text x="600" y="413" class="axis">+10</text>
+<path d="M665 136 V392" stroke="#dce5ed" stroke-width="1"/><text x="665" y="413" class="axis">+15</text>
+<text x="30" y="184">vs. answer only</text><path d="M520.88 164 H668.61 M520.88 159 v10 M668.61 159 v10" stroke="#1767bf" stroke-width="2.4"/><circle cx="593.11" cy="164" r="6" fill="#1767bf"/><text x="702" y="169" class="delta">+9.47   [+3.91, +15.28]</text><path d="M425.68 194 H563.56 M425.68 189 v10 M563.56 189 v10" stroke="#c45320" stroke-width="2.4"/><circle cx="494.62" cy="194" r="6" fill="#c45320"/><text x="702" y="199" class="delta">+1.89   [-3.41, +7.20]</text>
+<text x="30" y="268">vs. shuffled teacher</text><path d="M433.89 248 H575.05 M433.89 243 v10 M575.05 243 v10" stroke="#1767bf" stroke-width="2.4"/><circle cx="506.11" cy="248" r="6" fill="#1767bf"/><text x="702" y="253" class="delta">+2.78   [-2.78, +8.08]</text><path d="M492.98 278 H635.82 M492.98 273 v10 M635.82 273 v10" stroke="#c45320" stroke-width="2.4"/><circle cx="565.20" cy="278" r="6" fill="#c45320"/><text x="702" y="283" class="delta">+7.32   [+1.77, +12.76]</text>
+<text x="30" y="352">vs. image linear readout</text><path d="M351.82 332 H525.85 M351.82 327 v10 M525.85 327 v10" stroke="#1767bf" stroke-width="2.4"/><circle cx="438.81" cy="332" r="6" fill="#1767bf"/><text x="702" y="337" class="delta">-2.40   [-9.09, +4.30]</text><path d="M287.80 362 H470.00 M287.80 357 v10 M470.00 357 v10" stroke="#c45320" stroke-width="2.4"/><circle cx="381.36" cy="362" r="6" fill="#c45320"/><text x="702" y="367" class="delta">-6.82   [-14.02, 0.00]</text>
+<text x="30" y="451" class="sub">Positive values favor the teacher. Three seeds are averaged within each source before 10,000 paired resamples.</text>
+</svg>
