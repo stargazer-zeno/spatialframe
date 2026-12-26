@@ -1,0 +1,3990 @@
+{
+  "backbones": {
+    "q4": "Qwen3.5-4B",
+    "q8": "Qwen3-VL-8B-Instruct"
+  },
+  "criteria": {
+    "budget": false,
+    "correction": false,
+    "correspondence": true,
+    "upgrade": false
+  },
+  "draws": 10000,
+  "inputs": {
+    "B": {
+      "high": 368,
+      "low": 112,
+      "total": 480
+    },
+    "BB": {
+      "high": 368,
+      "low": 112,
+      "total": 480
+    },
+    "BBh": {
+      "high": 368,
+      "low": 112,
+      "total": 480
+    },
+    "M": {
+      "high": 184,
+      "low": 296,
+      "total": 480
+    },
+    "S": {
+      "high": 0,
+      "low": 480,
+      "total": 480
+    },
+    "SA": {
+      "high": 184,
+      "low": 296,
+      "total": 480
+    },
+    "SS": {
+      "high": 0,
+      "low": 480,
+      "total": 480
+    },
+    "add": {
+      "high": 184,
+      "low": 296,
+      "total": 480
+    },
+    "anchor": {
+      "high": 368,
+      "low": 480,
+      "total": 848
+    },
+    "b": {
+      "high": 184,
+      "low": 112,
+      "total": 296
+    },
+    "centered": {
+      "high": 184,
+      "low": 296,
+      "total": 480
+    },
+    "fixed": {
+      "high": 184,
+      "low": 296,
+      "total": 480
+    },
+    "interaction": {
+      "high": 184,
+      "low": 296,
+      "total": 480
+    },
+    "pooled": {
+      "high": 184,
+      "low": 296,
+      "total": 480
+    },
+    "s": {
+      "high": 0,
+      "low": 296,
+      "total": 296
+    },
+    "sh": {
+      "high": 0,
+      "low": 296,
+      "total": 296
+    }
+  },
+  "models": {
+    "q4": {
+      "arms": {
+        "B": {
+          "accuracy": 0.8416666666666667,
+          "all": 202,
+          "by_fold": [
+            66.0,
+            45.0,
+            42.0,
+            49.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 23.0,
+            "usual": 135.0
+          },
+          "correct": 202.0,
+          "correct_by_cell": [
+            202,
+            202,
+            202,
+            202
+          ],
+          "fail_any": 38,
+          "none": 38,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "BB": {
+          "accuracy": 0.8333333333333334,
+          "all": 200,
+          "by_fold": [
+            66.0,
+            44.0,
+            41.0,
+            49.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 21.0,
+            "usual": 135.0
+          },
+          "correct": 200.0,
+          "correct_by_cell": [
+            200,
+            200,
+            200,
+            200
+          ],
+          "fail_any": 40,
+          "none": 40,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "BBh": {
+          "accuracy": 0.8416666666666667,
+          "all": 202,
+          "by_fold": [
+            68.0,
+            45.0,
+            39.0,
+            50.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 22.0,
+            "usual": 136.0
+          },
+          "correct": 202.0,
+          "correct_by_cell": [
+            202,
+            202,
+            202,
+            202
+          ],
+          "fail_any": 38,
+          "none": 38,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "M": {
+          "accuracy": 0.8708333333333333,
+          "all": 196,
+          "by_fold": [
+            68.75,
+            47.0,
+            43.0,
+            50.25
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 22.5,
+            "usual": 142.5
+          },
+          "correct": 209.0,
+          "correct_by_cell": [
+            207,
+            206,
+            212,
+            211
+          ],
+          "fail_any": 44,
+          "none": 21,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "accuracy": 0.825,
+          "all": 198,
+          "by_fold": [
+            62.0,
+            48.0,
+            42.0,
+            46.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 18.0,
+            "usual": 136.0
+          },
+          "correct": 198.0,
+          "correct_by_cell": [
+            198,
+            198,
+            198,
+            198
+          ],
+          "fail_any": 42,
+          "none": 42,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "SA": {
+          "accuracy": 0.8302083333333333,
+          "all": 187,
+          "by_fold": [
+            64.75,
+            46.75,
+            41.25,
+            46.5
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 16.25,
+            "usual": 139.0
+          },
+          "correct": 199.25,
+          "correct_by_cell": [
+            197,
+            200,
+            201,
+            199
+          ],
+          "fail_any": 53,
+          "none": 31,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "SS": {
+          "accuracy": 0.8208333333333333,
+          "all": 197,
+          "by_fold": [
+            63.0,
+            47.0,
+            41.0,
+            46.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 18.0,
+            "usual": 135.0
+          },
+          "correct": 197.0,
+          "correct_by_cell": [
+            197,
+            197,
+            197,
+            197
+          ],
+          "fail_any": 43,
+          "none": 43,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "add": {
+          "accuracy": 0.821875,
+          "all": 189,
+          "by_fold": [
+            64.75,
+            45.0,
+            39.5,
+            48.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 11.5,
+            "usual": 141.75
+          },
+          "correct": 197.25,
+          "correct_by_cell": [
+            196,
+            198,
+            196,
+            199
+          ],
+          "fail_any": 51,
+          "none": 33,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor": {
+          "accuracy": 0.8833333333333333,
+          "all": 212,
+          "by_fold": [
+            70.0,
+            48.0,
+            43.0,
+            51.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 25.0,
+            "usual": 143.0
+          },
+          "correct": 212.0,
+          "correct_by_cell": [
+            212,
+            212,
+            212,
+            212
+          ],
+          "fail_any": 28,
+          "none": 28,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "b": {
+          "accuracy": 0.8229166666666666,
+          "all": 185,
+          "by_fold": [
+            65.0,
+            43.0,
+            41.0,
+            48.5
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 20.5,
+            "usual": 133.0
+          },
+          "correct": 197.5,
+          "correct_by_cell": [
+            194,
+            201,
+            194,
+            201
+          ],
+          "fail_any": 55,
+          "none": 30,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "centered": {
+          "accuracy": 0.8802083333333334,
+          "all": 199,
+          "by_fold": [
+            69.5,
+            47.75,
+            43.0,
+            51.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 23.25,
+            "usual": 144.0
+          },
+          "correct": 211.25,
+          "correct_by_cell": [
+            210,
+            212,
+            210,
+            213
+          ],
+          "fail_any": 41,
+          "none": 21,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "accuracy": 0.8291666666666667,
+          "all": 192,
+          "by_fold": [
+            65.25,
+            46.25,
+            39.5,
+            48.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 13.25,
+            "usual": 141.75
+          },
+          "correct": 199.0,
+          "correct_by_cell": [
+            196,
+            201,
+            200,
+            199
+          ],
+          "fail_any": 48,
+          "none": 33,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "interaction": {
+          "accuracy": 0.8760416666666667,
+          "all": 200,
+          "by_fold": [
+            69.5,
+            48.0,
+            42.0,
+            50.75
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 23.25,
+            "usual": 143.0
+          },
+          "correct": 210.25,
+          "correct_by_cell": [
+            207,
+            210,
+            211,
+            213
+          ],
+          "fail_any": 40,
+          "none": 23,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pooled": {
+          "accuracy": 0.8729166666666667,
+          "all": 195,
+          "by_fold": [
+            69.0,
+            47.5,
+            43.0,
+            50.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 23.25,
+            "usual": 142.25
+          },
+          "correct": 209.5,
+          "correct_by_cell": [
+            207,
+            211,
+            210,
+            210
+          ],
+          "fail_any": 45,
+          "none": 20,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "s": {
+          "accuracy": 0.8270833333333333,
+          "all": 190,
+          "by_fold": [
+            62.5,
+            47.5,
+            42.0,
+            46.5
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 18.0,
+            "usual": 136.5
+          },
+          "correct": 198.5,
+          "correct_by_cell": [
+            198,
+            198,
+            199,
+            199
+          ],
+          "fail_any": 50,
+          "none": 33,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "sh": {
+          "accuracy": 0.8208333333333333,
+          "all": 189,
+          "by_fold": [
+            63.0,
+            46.5,
+            41.5,
+            46.0
+          ],
+          "by_order": {
+            "missing": 44.0,
+            "rare": 17.5,
+            "usual": 135.5
+          },
+          "correct": 197.0,
+          "correct_by_cell": [
+            197,
+            197,
+            197,
+            197
+          ],
+          "fail_any": 51,
+          "none": 35,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "controls": {
+        "B_identity": {
+          "by_fold": [
+            {
+              "gains": 10.27272727272727,
+              "losses": 2.4545454545454546,
+              "n": 77
+            },
+            {
+              "gains": 10.216216216216218,
+              "losses": 1.5135135135135136,
+              "n": 55
+            },
+            {
+              "gains": 9.09090909090909,
+              "losses": 1.0909090909090908,
+              "n": 52
+            },
+            {
+              "gains": 9.34090909090909,
+              "losses": 1.2954545454545454,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 19.933046683046683,
+              "losses": 2.7045454545454546,
+              "n": 26
+            },
+            "usual": {
+              "gains": 18.987714987714988,
+              "losses": 3.6498771498771494,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            8.763435756342194,
+            18.73518295731141
+          ],
+          "delta_pp": 13.569307944307946,
+          "expected_correct": 169.43366093366095,
+          "gains": 38.920761670761664,
+          "losses": 6.354422604422604,
+          "n": 240,
+          "net_by_cell": [
+            32.566339066339076,
+            32.566339066339076,
+            32.566339066339076,
+            32.566339066339076
+          ],
+          "pairs": 8930,
+          "reference": "B",
+          "valid": 10000
+        },
+        "action": {
+          "by_fold": [
+            {
+              "gains": 17.436440677966104,
+              "losses": 1.6419491525423728,
+              "n": 77
+            },
+            {
+              "gains": 8.424999999999999,
+              "losses": 2.525,
+              "n": 55
+            },
+            {
+              "gains": 9.674074074074076,
+              "losses": 1.9500000000000002,
+              "n": 52
+            },
+            {
+              "gains": 14.727631578947367,
+              "losses": 1.3421052631578947,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 9.024999999999999,
+              "losses": 1.4083333333333334,
+              "n": 26
+            },
+            "usual": {
+              "gains": 41.23814633098755,
+              "losses": 6.050721082366935,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            14.156467868960332,
+            21.518054529012957
+          ],
+          "delta_pp": 17.83503829803637,
+          "expected_correct": 166.19590808471273,
+          "gains": 50.263146330987546,
+          "losses": 7.459054415700267,
+          "n": 240,
+          "net_by_cell": [
+            39.41967158951994,
+            43.90154293454918,
+            41.88845607427231,
+            46.006697062807675
+          ],
+          "pairs": 6852,
+          "reference": "M",
+          "valid": 9318
+        },
+        "identity": {
+          "by_fold": [
+            {
+              "gains": 5.803030303030304,
+              "losses": 0.5606060606060606,
+              "n": 77
+            },
+            {
+              "gains": 5.716216216216218,
+              "losses": 0.7972972972972974,
+              "n": 55
+            },
+            {
+              "gains": 6.924242424242424,
+              "losses": 0.5757575757575757,
+              "n": 52
+            },
+            {
+              "gains": 5.8806818181818175,
+              "losses": 0.17045454545454544,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 13.20173013923014,
+              "losses": 1.0855855855855856,
+              "n": 26
+            },
+            "usual": {
+              "gains": 11.122440622440623,
+              "losses": 1.0185298935298936,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            6.006537616262978,
+            12.804626074033326
+          ],
+          "delta_pp": 9.258356367731366,
+          "expected_correct": 186.77994471744472,
+          "gains": 24.32417076167076,
+          "losses": 2.104115479115479,
+          "n": 240,
+          "net_by_cell": [
+            20.237510237510236,
+            23.623054873054873,
+            20.19226044226044,
+            24.827395577395578
+          ],
+          "pairs": 8930,
+          "reference": "M",
+          "valid": 10000
+        }
+      },
+      "criteria": {
+        "budget": false,
+        "correction": false,
+        "correspondence": true,
+        "upgrade": false
+      },
+      "pairs": {
+        "M_vs_B": {
+          "by_fold": [
+            {
+              "gains": 6.25,
+              "losses": 3.5,
+              "n": 77
+            },
+            {
+              "gains": 3.0,
+              "losses": 1.0,
+              "n": 55
+            },
+            {
+              "gains": 2.5,
+              "losses": 1.5,
+              "n": 52
+            },
+            {
+              "gains": 3.25,
+              "losses": 2.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 3.0,
+              "losses": 3.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 12.0,
+              "losses": 4.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.43103448275862066,
+            6.324140435258822
+          ],
+          "delta_pp": 2.9166666666666665,
+          "gains": 15.0,
+          "losses": 8.0,
+          "n": 240,
+          "net_by_cell": [
+            5,
+            4,
+            10,
+            9
+          ],
+          "valid": 10000
+        },
+        "M_vs_BB": {
+          "by_fold": [
+            {
+              "gains": 6.25,
+              "losses": 3.5,
+              "n": 77
+            },
+            {
+              "gains": 4.0,
+              "losses": 1.0,
+              "n": 55
+            },
+            {
+              "gains": 3.0,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 3.25,
+              "losses": 2.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 4.5,
+              "losses": 3.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 12.0,
+              "losses": 4.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            0.3177630873203176,
+            7.229113823715913
+          ],
+          "delta_pp": 3.75,
+          "gains": 16.5,
+          "losses": 7.5,
+          "n": 240,
+          "net_by_cell": [
+            7,
+            6,
+            12,
+            11
+          ],
+          "valid": 10000
+        },
+        "M_vs_BBh": {
+          "by_fold": [
+            {
+              "gains": 4.5,
+              "losses": 3.75,
+              "n": 77
+            },
+            {
+              "gains": 3.0,
+              "losses": 1.0,
+              "n": 55
+            },
+            {
+              "gains": 4.5,
+              "losses": 0.5,
+              "n": 52
+            },
+            {
+              "gains": 2.25,
+              "losses": 2.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 3.0,
+              "losses": 2.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 11.25,
+              "losses": 4.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.3099495044751552,
+            6.300020325203252
+          ],
+          "delta_pp": 2.9166666666666665,
+          "gains": 14.25,
+          "losses": 7.25,
+          "n": 240,
+          "net_by_cell": [
+            5,
+            4,
+            10,
+            9
+          ],
+          "valid": 10000
+        },
+        "M_vs_S": {
+          "by_fold": [
+            {
+              "gains": 8.25,
+              "losses": 1.5,
+              "n": 77
+            },
+            {
+              "gains": 1.0,
+              "losses": 2.0,
+              "n": 55
+            },
+            {
+              "gains": 2.5,
+              "losses": 1.5,
+              "n": 52
+            },
+            {
+              "gains": 5.5,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 6.0,
+              "losses": 1.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 11.25,
+              "losses": 4.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.2,
+            8.091286307053942
+          ],
+          "delta_pp": 4.583333333333333,
+          "gains": 17.25,
+          "losses": 6.25,
+          "n": 240,
+          "net_by_cell": [
+            9,
+            8,
+            14,
+            13
+          ],
+          "valid": 10000
+        },
+        "M_vs_SA": {
+          "by_fold": [
+            {
+              "gains": 5.75,
+              "losses": 1.75,
+              "n": 77
+            },
+            {
+              "gains": 2.0,
+              "losses": 1.75,
+              "n": 55
+            },
+            {
+              "gains": 3.5,
+              "losses": 1.75,
+              "n": 52
+            },
+            {
+              "gains": 5.75,
+              "losses": 2.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 7.25,
+              "losses": 1.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 9.75,
+              "losses": 6.25,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.1061946902654867,
+            7.142857142857142
+          ],
+          "delta_pp": 4.0625,
+          "gains": 17.0,
+          "losses": 7.25,
+          "n": 240,
+          "net_by_cell": [
+            10,
+            6,
+            11,
+            12
+          ],
+          "valid": 10000
+        },
+        "M_vs_SS": {
+          "by_fold": [
+            {
+              "gains": 7.25,
+              "losses": 1.5,
+              "n": 77
+            },
+            {
+              "gains": 2.0,
+              "losses": 2.0,
+              "n": 55
+            },
+            {
+              "gains": 3.5,
+              "losses": 1.5,
+              "n": 52
+            },
+            {
+              "gains": 5.5,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 6.0,
+              "losses": 1.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 12.25,
+              "losses": 4.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.5503675763982319,
+            8.55563063063063
+          ],
+          "delta_pp": 5.0,
+          "gains": 18.25,
+          "losses": 6.25,
+          "n": 240,
+          "net_by_cell": [
+            10,
+            9,
+            15,
+            14
+          ],
+          "valid": 10000
+        },
+        "M_vs_add": {
+          "by_fold": [
+            {
+              "gains": 5.0,
+              "losses": 1.0,
+              "n": 77
+            },
+            {
+              "gains": 3.5,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 3.75,
+              "losses": 0.25,
+              "n": 52
+            },
+            {
+              "gains": 3.5,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 12.0,
+              "losses": 1.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 3.75,
+              "losses": 3.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            2.1459227467811157,
+            7.98765815250663
+          ],
+          "delta_pp": 4.895833333333333,
+          "gains": 15.75,
+          "losses": 4.0,
+          "n": 240,
+          "net_by_cell": [
+            11,
+            8,
+            16,
+            12
+          ],
+          "valid": 10000
+        },
+        "M_vs_anchor": {
+          "by_fold": [
+            {
+              "gains": 1.0,
+              "losses": 2.25,
+              "n": 77
+            },
+            {
+              "gains": 0.5,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 1.0,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 1.25,
+              "losses": 2.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 0.5,
+              "losses": 3.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 3.25,
+              "losses": 3.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -3.1645569620253164,
+            0.6302521008403361
+          ],
+          "delta_pp": -1.25,
+          "gains": 3.75,
+          "losses": 6.75,
+          "n": 240,
+          "net_by_cell": [
+            -5,
+            -6,
+            0,
+            -1
+          ],
+          "valid": 10000
+        },
+        "M_vs_b": {
+          "by_fold": [
+            {
+              "gains": 6.0,
+              "losses": 2.25,
+              "n": 77
+            },
+            {
+              "gains": 4.0,
+              "losses": 0.0,
+              "n": 55
+            },
+            {
+              "gains": 3.0,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 3.25,
+              "losses": 1.5,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 3.5,
+              "losses": 1.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 12.75,
+              "losses": 3.25,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.8924302788844622,
+            7.87248569640622
+          ],
+          "delta_pp": 4.791666666666667,
+          "gains": 16.25,
+          "losses": 4.75,
+          "n": 240,
+          "net_by_cell": [
+            13,
+            5,
+            18,
+            10
+          ],
+          "valid": 10000
+        },
+        "M_vs_centered": {
+          "by_fold": [
+            {
+              "gains": 0.5,
+              "losses": 1.25,
+              "n": 77
+            },
+            {
+              "gains": 0.0,
+              "losses": 0.75,
+              "n": 55
+            },
+            {
+              "gains": 0.75,
+              "losses": 0.75,
+              "n": 52
+            },
+            {
+              "gains": 0.5,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 1.5,
+              "losses": 2.25,
+              "n": 26
+            },
+            "usual": {
+              "gains": 0.25,
+              "losses": 1.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -1.9067796610169492,
+            -0.10080645161290322
+          ],
+          "delta_pp": -0.9375,
+          "gains": 1.75,
+          "losses": 4.0,
+          "n": 240,
+          "net_by_cell": [
+            -3,
+            -6,
+            2,
+            -2
+          ],
+          "valid": 10000
+        },
+        "M_vs_fixed": {
+          "by_fold": [
+            {
+              "gains": 4.5,
+              "losses": 1.0,
+              "n": 77
+            },
+            {
+              "gains": 2.25,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 3.75,
+              "losses": 0.25,
+              "n": 52
+            },
+            {
+              "gains": 3.5,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 10.25,
+              "losses": 1.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 3.75,
+              "losses": 3.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.550387596899225,
+            7.081545064377683
+          ],
+          "delta_pp": 4.166666666666666,
+          "gains": 14.0,
+          "losses": 4.0,
+          "n": 240,
+          "net_by_cell": [
+            11,
+            5,
+            12,
+            12
+          ],
+          "valid": 10000
+        },
+        "M_vs_interaction": {
+          "by_fold": [
+            {
+              "gains": 1.0,
+              "losses": 1.75,
+              "n": 77
+            },
+            {
+              "gains": 0.0,
+              "losses": 1.0,
+              "n": 55
+            },
+            {
+              "gains": 1.0,
+              "losses": 0.0,
+              "n": 52
+            },
+            {
+              "gains": 0.25,
+              "losses": 0.75,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 1.25,
+              "losses": 2.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 1.0,
+              "losses": 1.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -1.6666666666666667,
+            0.5838299273874787
+          ],
+          "delta_pp": -0.5208333333333333,
+          "gains": 2.25,
+          "losses": 3.5,
+          "n": 240,
+          "net_by_cell": [
+            0,
+            -4,
+            1,
+            -2
+          ],
+          "valid": 10000
+        },
+        "M_vs_pooled": {
+          "by_fold": [
+            {
+              "gains": 1.75,
+              "losses": 2.0,
+              "n": 77
+            },
+            {
+              "gains": 0.0,
+              "losses": 0.5,
+              "n": 55
+            },
+            {
+              "gains": 0.25,
+              "losses": 0.25,
+              "n": 52
+            },
+            {
+              "gains": 0.75,
+              "losses": 0.5,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 0.25,
+              "losses": 1.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 2.5,
+              "losses": 2.25,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -1.2245695153061225,
+            0.7510931298202584
+          ],
+          "delta_pp": -0.20833333333333334,
+          "gains": 2.75,
+          "losses": 3.25,
+          "n": 240,
+          "net_by_cell": [
+            0,
+            -5,
+            2,
+            1
+          ],
+          "valid": 10000
+        },
+        "M_vs_s": {
+          "by_fold": [
+            {
+              "gains": 7.25,
+              "losses": 1.0,
+              "n": 77
+            },
+            {
+              "gains": 1.75,
+              "losses": 2.25,
+              "n": 55
+            },
+            {
+              "gains": 3.0,
+              "losses": 2.0,
+              "n": 52
+            },
+            {
+              "gains": 5.0,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 5.75,
+              "losses": 1.25,
+              "n": 26
+            },
+            "usual": {
+              "gains": 11.25,
+              "losses": 5.25,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.416905034324943,
+            7.5314150116022
+          ],
+          "delta_pp": 4.375,
+          "gains": 17.0,
+          "losses": 6.5,
+          "n": 240,
+          "net_by_cell": [
+            9,
+            8,
+            13,
+            12
+          ],
+          "valid": 10000
+        },
+        "M_vs_sh": {
+          "by_fold": [
+            {
+              "gains": 7.0,
+              "losses": 1.25,
+              "n": 77
+            },
+            {
+              "gains": 2.0,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 3.25,
+              "losses": 1.75,
+              "n": 52
+            },
+            {
+              "gains": 5.5,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 6.25,
+              "losses": 1.25,
+              "n": 26
+            },
+            "usual": {
+              "gains": 11.5,
+              "losses": 4.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            2.0127118644067794,
+            8.125
+          ],
+          "delta_pp": 5.0,
+          "gains": 17.75,
+          "losses": 5.75,
+          "n": 240,
+          "net_by_cell": [
+            10,
+            9,
+            15,
+            14
+          ],
+          "valid": 10000
+        },
+        "anchor_vs_S": {
+          "by_fold": [
+            {
+              "gains": 9.0,
+              "losses": 1.0,
+              "n": 77
+            },
+            {
+              "gains": 1.0,
+              "losses": 1.0,
+              "n": 55
+            },
+            {
+              "gains": 3.0,
+              "losses": 2.0,
+              "n": 52
+            },
+            {
+              "gains": 6.0,
+              "losses": 1.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 7.0,
+              "losses": 0.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 12.0,
+              "losses": 5.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.9839309241483154,
+            9.82905982905983
+          ],
+          "delta_pp": 5.833333333333333,
+          "gains": 19.0,
+          "losses": 5.0,
+          "n": 240,
+          "net_by_cell": [
+            14,
+            14,
+            14,
+            14
+          ],
+          "valid": 10000
+        },
+        "centered_vs_M": {
+          "by_fold": [
+            {
+              "gains": 1.25,
+              "losses": 0.5,
+              "n": 77
+            },
+            {
+              "gains": 0.75,
+              "losses": 0.0,
+              "n": 55
+            },
+            {
+              "gains": 0.75,
+              "losses": 0.75,
+              "n": 52
+            },
+            {
+              "gains": 1.25,
+              "losses": 0.5,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 2.25,
+              "losses": 1.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 1.75,
+              "losses": 0.25,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            0.10080645161290322,
+            1.9067796610169492
+          ],
+          "delta_pp": 0.9375,
+          "gains": 4.0,
+          "losses": 1.75,
+          "n": 240,
+          "net_by_cell": [
+            3,
+            6,
+            -2,
+            2
+          ],
+          "valid": 10000
+        },
+        "centered_vs_SA": {
+          "by_fold": [
+            {
+              "gains": 6.5,
+              "losses": 1.75,
+              "n": 77
+            },
+            {
+              "gains": 2.5,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 3.5,
+              "losses": 1.75,
+              "n": 52
+            },
+            {
+              "gains": 5.5,
+              "losses": 1.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 8.25,
+              "losses": 1.25,
+              "n": 26
+            },
+            "usual": {
+              "gains": 9.75,
+              "losses": 4.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            2.0160436030617825,
+            8.193277310924369
+          ],
+          "delta_pp": 5.0,
+          "gains": 18.0,
+          "losses": 6.0,
+          "n": 240,
+          "net_by_cell": [
+            13,
+            12,
+            9,
+            14
+          ],
+          "valid": 10000
+        },
+        "centered_vs_pooled": {
+          "by_fold": [
+            {
+              "gains": 2.0,
+              "losses": 1.5,
+              "n": 77
+            },
+            {
+              "gains": 0.5,
+              "losses": 0.25,
+              "n": 55
+            },
+            {
+              "gains": 1.0,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 2.0,
+              "losses": 1.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 1.25,
+              "losses": 1.25,
+              "n": 26
+            },
+            "usual": {
+              "gains": 4.25,
+              "losses": 2.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.32902014438751737,
+            1.8398583006141143
+          ],
+          "delta_pp": 0.7291666666666666,
+          "gains": 5.5,
+          "losses": 3.75,
+          "n": 240,
+          "net_by_cell": [
+            3,
+            1,
+            0,
+            3
+          ],
+          "valid": 10000
+        },
+        "interaction_vs_M": {
+          "by_fold": [
+            {
+              "gains": 1.75,
+              "losses": 1.0,
+              "n": 77
+            },
+            {
+              "gains": 1.0,
+              "losses": 0.0,
+              "n": 55
+            },
+            {
+              "gains": 0.0,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 0.75,
+              "losses": 0.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 2.0,
+              "losses": 1.25,
+              "n": 26
+            },
+            "usual": {
+              "gains": 1.5,
+              "losses": 1.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.5838299273874811,
+            1.6666666666666667
+          ],
+          "delta_pp": 0.5208333333333333,
+          "gains": 3.5,
+          "losses": 2.25,
+          "n": 240,
+          "net_by_cell": [
+            0,
+            4,
+            -1,
+            2
+          ],
+          "valid": 10000
+        },
+        "interaction_vs_add": {
+          "by_fold": [
+            {
+              "gains": 6.0,
+              "losses": 1.25,
+              "n": 77
+            },
+            {
+              "gains": 4.0,
+              "losses": 1.0,
+              "n": 55
+            },
+            {
+              "gains": 3.0,
+              "losses": 0.5,
+              "n": 52
+            },
+            {
+              "gains": 3.5,
+              "losses": 0.75,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 12.5,
+              "losses": 0.75,
+              "n": 26
+            },
+            "usual": {
+              "gains": 4.0,
+              "losses": 2.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            2.531613539691488,
+            8.709133307258007
+          ],
+          "delta_pp": 5.416666666666667,
+          "gains": 16.5,
+          "losses": 3.5,
+          "n": 240,
+          "net_by_cell": [
+            11,
+            12,
+            15,
+            14
+          ],
+          "valid": 10000
+        },
+        "pooled_vs_SA": {
+          "by_fold": [
+            {
+              "gains": 6.0,
+              "losses": 1.75,
+              "n": 77
+            },
+            {
+              "gains": 2.25,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 3.5,
+              "losses": 1.75,
+              "n": 52
+            },
+            {
+              "gains": 6.0,
+              "losses": 2.5,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 7.75,
+              "losses": 0.75,
+              "n": 26
+            },
+            "usual": {
+              "gains": 10.0,
+              "losses": 6.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.3598326359832638,
+            7.371926229508195
+          ],
+          "delta_pp": 4.270833333333333,
+          "gains": 17.75,
+          "losses": 7.5,
+          "n": 240,
+          "net_by_cell": [
+            10,
+            11,
+            9,
+            11
+          ],
+          "valid": 10000
+        }
+      },
+      "shifts": [
+        [
+          0.04678387439875445,
+          -1.1256187102248867
+        ],
+        [
+          0.07710189489676435,
+          -0.9866846646177772
+        ],
+        [
+          0.060472983653894495,
+          -0.980309318829724
+        ],
+        [
+          0.06082140131601657,
+          -0.9388864869092737
+        ]
+      ]
+    },
+    "q8": {
+      "arms": {
+        "B": {
+          "accuracy": 0.8291666666666667,
+          "all": 199,
+          "by_fold": [
+            65.0,
+            46.0,
+            42.0,
+            46.0
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 19.0,
+            "usual": 135.0
+          },
+          "correct": 199.0,
+          "correct_by_cell": [
+            199,
+            199,
+            199,
+            199
+          ],
+          "fail_any": 41,
+          "none": 41,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "BB": {
+          "accuracy": 0.825,
+          "all": 198,
+          "by_fold": [
+            65.0,
+            45.0,
+            41.0,
+            47.0
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 20.0,
+            "usual": 133.0
+          },
+          "correct": 198.0,
+          "correct_by_cell": [
+            198,
+            198,
+            198,
+            198
+          ],
+          "fail_any": 42,
+          "none": 42,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "BBh": {
+          "accuracy": 0.8416666666666667,
+          "all": 202,
+          "by_fold": [
+            65.0,
+            46.0,
+            42.0,
+            49.0
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 22.0,
+            "usual": 135.0
+          },
+          "correct": 202.0,
+          "correct_by_cell": [
+            202,
+            202,
+            202,
+            202
+          ],
+          "fail_any": 38,
+          "none": 38,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "M": {
+          "accuracy": 0.8770833333333333,
+          "all": 201,
+          "by_fold": [
+            66.75,
+            50.5,
+            41.5,
+            51.75
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 21.0,
+            "usual": 144.5
+          },
+          "correct": 210.5,
+          "correct_by_cell": [
+            214,
+            208,
+            212,
+            208
+          ],
+          "fail_any": 39,
+          "none": 22,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "accuracy": 0.825,
+          "all": 198,
+          "by_fold": [
+            62.0,
+            49.0,
+            38.0,
+            49.0
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 14.0,
+            "usual": 139.0
+          },
+          "correct": 198.0,
+          "correct_by_cell": [
+            198,
+            198,
+            198,
+            198
+          ],
+          "fail_any": 42,
+          "none": 42,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "SA": {
+          "accuracy": 0.834375,
+          "all": 193,
+          "by_fold": [
+            64.0,
+            47.75,
+            39.0,
+            49.5
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 15.0,
+            "usual": 140.25
+          },
+          "correct": 200.25,
+          "correct_by_cell": [
+            205,
+            201,
+            198,
+            197
+          ],
+          "fail_any": 47,
+          "none": 31,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "SS": {
+          "accuracy": 0.8291666666666667,
+          "all": 199,
+          "by_fold": [
+            64.0,
+            47.0,
+            38.0,
+            50.0
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 13.0,
+            "usual": 141.0
+          },
+          "correct": 199.0,
+          "correct_by_cell": [
+            199,
+            199,
+            199,
+            199
+          ],
+          "fail_any": 41,
+          "none": 41,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "add": {
+          "accuracy": 0.8395833333333333,
+          "all": 193,
+          "by_fold": [
+            63.25,
+            49.25,
+            38.75,
+            50.25
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 11.5,
+            "usual": 145.0
+          },
+          "correct": 201.5,
+          "correct_by_cell": [
+            203,
+            202,
+            200,
+            201
+          ],
+          "fail_any": 47,
+          "none": 32,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "anchor": {
+          "accuracy": 0.8875,
+          "all": 213,
+          "by_fold": [
+            68.0,
+            52.0,
+            41.0,
+            52.0
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 21.0,
+            "usual": 147.0
+          },
+          "correct": 213.0,
+          "correct_by_cell": [
+            213,
+            213,
+            213,
+            213
+          ],
+          "fail_any": 27,
+          "none": 27,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "b": {
+          "accuracy": 0.8166666666666667,
+          "all": 182,
+          "by_fold": [
+            64.5,
+            45.0,
+            40.0,
+            46.5
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 20.5,
+            "usual": 130.5
+          },
+          "correct": 196.0,
+          "correct_by_cell": [
+            196,
+            196,
+            196,
+            196
+          ],
+          "fail_any": 58,
+          "none": 30,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "centered": {
+          "accuracy": 0.8770833333333333,
+          "all": 203,
+          "by_fold": [
+            66.5,
+            50.5,
+            41.75,
+            51.75
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 20.5,
+            "usual": 145.0
+          },
+          "correct": 210.5,
+          "correct_by_cell": [
+            214,
+            208,
+            211,
+            209
+          ],
+          "fail_any": 37,
+          "none": 22,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "accuracy": 0.84375,
+          "all": 194,
+          "by_fold": [
+            63.75,
+            49.25,
+            39.25,
+            50.25
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 12.25,
+            "usual": 145.25
+          },
+          "correct": 202.5,
+          "correct_by_cell": [
+            202,
+            204,
+            200,
+            204
+          ],
+          "fail_any": 46,
+          "none": 31,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "interaction": {
+          "accuracy": 0.8729166666666667,
+          "all": 199,
+          "by_fold": [
+            68.0,
+            50.25,
+            40.25,
+            51.0
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 20.75,
+            "usual": 143.75
+          },
+          "correct": 209.5,
+          "correct_by_cell": [
+            211,
+            208,
+            209,
+            210
+          ],
+          "fail_any": 41,
+          "none": 23,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "pooled": {
+          "accuracy": 0.8760416666666667,
+          "all": 199,
+          "by_fold": [
+            67.0,
+            50.75,
+            41.0,
+            51.5
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 21.0,
+            "usual": 144.25
+          },
+          "correct": 210.25,
+          "correct_by_cell": [
+            213,
+            207,
+            212,
+            209
+          ],
+          "fail_any": 41,
+          "none": 22,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "s": {
+          "accuracy": 0.8270833333333333,
+          "all": 195,
+          "by_fold": [
+            62.5,
+            47.5,
+            38.0,
+            50.5
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 13.0,
+            "usual": 140.5
+          },
+          "correct": 198.5,
+          "correct_by_cell": [
+            199,
+            199,
+            198,
+            198
+          ],
+          "fail_any": 45,
+          "none": 38,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "sh": {
+          "accuracy": 0.8229166666666666,
+          "all": 194,
+          "by_fold": [
+            62.5,
+            47.5,
+            37.0,
+            50.5
+          ],
+          "by_order": {
+            "missing": 45.0,
+            "rare": 12.5,
+            "usual": 140.0
+          },
+          "correct": 197.5,
+          "correct_by_cell": [
+            198,
+            198,
+            197,
+            197
+          ],
+          "fail_any": 46,
+          "none": 39,
+          "ties": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "controls": {
+        "B_identity": {
+          "by_fold": [
+            {
+              "gains": 10.060606060606057,
+              "losses": 2.6666666666666665,
+              "n": 77
+            },
+            {
+              "gains": 9.56756756756757,
+              "losses": 2.1621621621621623,
+              "n": 55
+            },
+            {
+              "gains": 8.121212121212121,
+              "losses": 2.0606060606060606,
+              "n": 52
+            },
+            {
+              "gains": 8.045454545454545,
+              "losses": 2.590909090909091,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 16.511875511875513,
+              "losses": 6.125716625716626,
+              "n": 26
+            },
+            "usual": {
+              "gains": 19.282964782964783,
+              "losses": 3.3546273546273544,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            6.260810020453302,
+            16.051140715489755
+          ],
+          "delta_pp": 10.964373464373464,
+          "expected_correct": 172.68550368550368,
+          "gains": 35.79484029484029,
+          "losses": 9.480343980343982,
+          "n": 240,
+          "net_by_cell": [
+            26.314496314496317,
+            26.314496314496317,
+            26.314496314496317,
+            26.314496314496317
+          ],
+          "pairs": 8930,
+          "reference": "B",
+          "valid": 10000
+        },
+        "action": {
+          "by_fold": [
+            {
+              "gains": 16.05508474576271,
+              "losses": 3.1991525423728815,
+              "n": 77
+            },
+            {
+              "gains": 9.891666666666667,
+              "losses": 1.9333333333333333,
+              "n": 55
+            },
+            {
+              "gains": 9.435185185185185,
+              "losses": 1.7166666666666666,
+              "n": 52
+            },
+            {
+              "gains": 11.557894736842105,
+              "losses": 0.7355263157894737,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 10.691666666666668,
+              "losses": 2.533333333333333,
+              "n": 26
+            },
+            "usual": {
+              "gains": 36.24816466778999,
+              "losses": 5.0513455248290215,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            12.688289442199588,
+            20.099643710394773
+          ],
+          "delta_pp": 16.397980198455965,
+          "expected_correct": 171.1448475237057,
+          "gains": 46.93983133445667,
+          "losses": 7.584678858162356,
+          "n": 240,
+          "net_by_cell": [
+            44.774549839759466,
+            37.31504278587241,
+            40.725463375954014,
+            34.60555390359138
+          ],
+          "pairs": 6852,
+          "reference": "M",
+          "valid": 9318
+        },
+        "identity": {
+          "by_fold": [
+            {
+              "gains": 6.6856060606060606,
+              "losses": 1.5757575757575757,
+              "n": 77
+            },
+            {
+              "gains": 6.9324324324324325,
+              "losses": 1.216216216216216,
+              "n": 55
+            },
+            {
+              "gains": 6.257575757575758,
+              "losses": 1.121212121212121,
+              "n": 52
+            },
+            {
+              "gains": 6.1022727272727275,
+              "losses": 0.5454545454545454,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 15.401310401310404,
+              "losses": 3.4931408681408684,
+              "n": 26
+            },
+            "usual": {
+              "gains": 10.576576576576576,
+              "losses": 0.9654995904995904,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            5.226918805834454,
+            12.960614529430671
+          ],
+          "delta_pp": 8.966352716352715,
+          "expected_correct": 188.98075348075346,
+          "gains": 25.977886977886975,
+          "losses": 4.458640458640459,
+          "n": 240,
+          "net_by_cell": [
+            25.727272727272727,
+            19.614045864045863,
+            23.11384111384111,
+            17.62182637182637
+          ],
+          "pairs": 8930,
+          "reference": "M",
+          "valid": 10000
+        }
+      },
+      "criteria": {
+        "budget": false,
+        "correction": false,
+        "correspondence": true,
+        "upgrade": false
+      },
+      "pairs": {
+        "M_vs_B": {
+          "by_fold": [
+            {
+              "gains": 4.75,
+              "losses": 3.0,
+              "n": 77
+            },
+            {
+              "gains": 4.75,
+              "losses": 0.25,
+              "n": 55
+            },
+            {
+              "gains": 1.0,
+              "losses": 1.5,
+              "n": 52
+            },
+            {
+              "gains": 6.75,
+              "losses": 1.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 3.0,
+              "losses": 1.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 14.25,
+              "losses": 4.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.0548523206751055,
+            8.950769174686496
+          ],
+          "delta_pp": 4.791666666666667,
+          "gains": 17.25,
+          "losses": 5.75,
+          "n": 240,
+          "net_by_cell": [
+            15,
+            9,
+            13,
+            9
+          ],
+          "valid": 10000
+        },
+        "M_vs_BB": {
+          "by_fold": [
+            {
+              "gains": 4.75,
+              "losses": 3.0,
+              "n": 77
+            },
+            {
+              "gains": 5.75,
+              "losses": 0.25,
+              "n": 55
+            },
+            {
+              "gains": 1.75,
+              "losses": 1.25,
+              "n": 52
+            },
+            {
+              "gains": 5.75,
+              "losses": 1.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 2.0,
+              "losses": 1.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 16.0,
+              "losses": 4.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.4227642276422763,
+            9.274193548387096
+          ],
+          "delta_pp": 5.208333333333334,
+          "gains": 18.0,
+          "losses": 5.5,
+          "n": 240,
+          "net_by_cell": [
+            16,
+            10,
+            14,
+            10
+          ],
+          "valid": 10000
+        },
+        "M_vs_BBh": {
+          "by_fold": [
+            {
+              "gains": 4.75,
+              "losses": 3.0,
+              "n": 77
+            },
+            {
+              "gains": 4.75,
+              "losses": 0.25,
+              "n": 55
+            },
+            {
+              "gains": 1.25,
+              "losses": 1.75,
+              "n": 52
+            },
+            {
+              "gains": 4.25,
+              "losses": 1.5,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 1.0,
+              "losses": 2.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 14.0,
+              "losses": 4.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.10917030567685589,
+            7.549019607843137
+          ],
+          "delta_pp": 3.5416666666666665,
+          "gains": 15.0,
+          "losses": 6.5,
+          "n": 240,
+          "net_by_cell": [
+            12,
+            6,
+            10,
+            6
+          ],
+          "valid": 10000
+        },
+        "M_vs_S": {
+          "by_fold": [
+            {
+              "gains": 8.0,
+              "losses": 3.25,
+              "n": 77
+            },
+            {
+              "gains": 4.0,
+              "losses": 2.5,
+              "n": 55
+            },
+            {
+              "gains": 4.5,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 3.5,
+              "losses": 0.75,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 10.5,
+              "losses": 3.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 9.5,
+              "losses": 4.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.5020922746781116,
+            9.25531914893617
+          ],
+          "delta_pp": 5.208333333333334,
+          "gains": 20.0,
+          "losses": 7.5,
+          "n": 240,
+          "net_by_cell": [
+            16,
+            10,
+            14,
+            10
+          ],
+          "valid": 10000
+        },
+        "M_vs_SA": {
+          "by_fold": [
+            {
+              "gains": 6.0,
+              "losses": 3.25,
+              "n": 77
+            },
+            {
+              "gains": 4.5,
+              "losses": 1.75,
+              "n": 55
+            },
+            {
+              "gains": 4.0,
+              "losses": 1.5,
+              "n": 52
+            },
+            {
+              "gains": 3.0,
+              "losses": 0.75,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 9.25,
+              "losses": 3.25,
+              "n": 26
+            },
+            "usual": {
+              "gains": 8.25,
+              "losses": 4.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.0329515695677314,
+            7.959742966150729
+          ],
+          "delta_pp": 4.270833333333333,
+          "gains": 17.5,
+          "losses": 7.25,
+          "n": 240,
+          "net_by_cell": [
+            9,
+            7,
+            14,
+            11
+          ],
+          "valid": 10000
+        },
+        "M_vs_SS": {
+          "by_fold": [
+            {
+              "gains": 6.5,
+              "losses": 3.75,
+              "n": 77
+            },
+            {
+              "gains": 5.0,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 4.5,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 3.0,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 10.5,
+              "losses": 2.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 8.5,
+              "losses": 5.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.144939184694815,
+            8.841463414634147
+          ],
+          "delta_pp": 4.791666666666667,
+          "gains": 19.0,
+          "losses": 7.5,
+          "n": 240,
+          "net_by_cell": [
+            15,
+            9,
+            13,
+            9
+          ],
+          "valid": 10000
+        },
+        "M_vs_add": {
+          "by_fold": [
+            {
+              "gains": 5.25,
+              "losses": 1.75,
+              "n": 77
+            },
+            {
+              "gains": 3.25,
+              "losses": 2.0,
+              "n": 55
+            },
+            {
+              "gains": 3.75,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 2.5,
+              "losses": 1.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 12.25,
+              "losses": 2.75,
+              "n": 26
+            },
+            "usual": {
+              "gains": 2.5,
+              "losses": 3.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            0.738319061801936,
+            6.991634407477155
+          ],
+          "delta_pp": 3.75,
+          "gains": 14.75,
+          "losses": 5.75,
+          "n": 240,
+          "net_by_cell": [
+            11,
+            6,
+            12,
+            7
+          ],
+          "valid": 10000
+        },
+        "M_vs_anchor": {
+          "by_fold": [
+            {
+              "gains": 0.75,
+              "losses": 2.0,
+              "n": 77
+            },
+            {
+              "gains": 0.0,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 1.0,
+              "losses": 0.5,
+              "n": 52
+            },
+            {
+              "gains": 0.5,
+              "losses": 0.75,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 1.5,
+              "losses": 1.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 0.75,
+              "losses": 3.25,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -2.5104716705340664,
+            0.40816326530612246
+          ],
+          "delta_pp": -1.0416666666666665,
+          "gains": 2.25,
+          "losses": 4.75,
+          "n": 240,
+          "net_by_cell": [
+            1,
+            -5,
+            -1,
+            -5
+          ],
+          "valid": 10000
+        },
+        "M_vs_b": {
+          "by_fold": [
+            {
+              "gains": 4.25,
+              "losses": 2.0,
+              "n": 77
+            },
+            {
+              "gains": 5.5,
+              "losses": 0.0,
+              "n": 55
+            },
+            {
+              "gains": 2.0,
+              "losses": 0.5,
+              "n": 52
+            },
+            {
+              "gains": 6.25,
+              "losses": 1.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 1.0,
+              "losses": 0.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 17.0,
+              "losses": 3.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            2.674897119341564,
+            9.751037344398341
+          ],
+          "delta_pp": 6.041666666666667,
+          "gains": 18.0,
+          "losses": 3.5,
+          "n": 240,
+          "net_by_cell": [
+            18,
+            12,
+            16,
+            12
+          ],
+          "valid": 10000
+        },
+        "M_vs_centered": {
+          "by_fold": [
+            {
+              "gains": 0.25,
+              "losses": 0.0,
+              "n": 77
+            },
+            {
+              "gains": 0.25,
+              "losses": 0.25,
+              "n": 55
+            },
+            {
+              "gains": 0.25,
+              "losses": 0.5,
+              "n": 52
+            },
+            {
+              "gains": 0.5,
+              "losses": 0.5,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 1.0,
+              "losses": 0.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 0.25,
+              "losses": 0.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.4149377593360996,
+            0.42194092827004215
+          ],
+          "delta_pp": 0.0,
+          "gains": 1.25,
+          "losses": 1.25,
+          "n": 240,
+          "net_by_cell": [
+            0,
+            0,
+            1,
+            -1
+          ],
+          "valid": 10000
+        },
+        "M_vs_fixed": {
+          "by_fold": [
+            {
+              "gains": 5.25,
+              "losses": 2.25,
+              "n": 77
+            },
+            {
+              "gains": 3.75,
+              "losses": 2.5,
+              "n": 55
+            },
+            {
+              "gains": 3.75,
+              "losses": 1.5,
+              "n": 52
+            },
+            {
+              "gains": 2.25,
+              "losses": 0.75,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 12.75,
+              "losses": 4.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 2.25,
+              "losses": 3.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            0.27752196688070413,
+            6.652382147307213
+          ],
+          "delta_pp": 3.3333333333333335,
+          "gains": 15.0,
+          "losses": 7.0,
+          "n": 240,
+          "net_by_cell": [
+            12,
+            4,
+            12,
+            4
+          ],
+          "valid": 10000
+        },
+        "M_vs_interaction": {
+          "by_fold": [
+            {
+              "gains": 0.0,
+              "losses": 1.25,
+              "n": 77
+            },
+            {
+              "gains": 0.25,
+              "losses": 0.0,
+              "n": 55
+            },
+            {
+              "gains": 1.25,
+              "losses": 0.0,
+              "n": 52
+            },
+            {
+              "gains": 1.25,
+              "losses": 0.5,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 2.0,
+              "losses": 1.75,
+              "n": 26
+            },
+            "usual": {
+              "gains": 0.75,
+              "losses": 0.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.8298755186721992,
+            1.829333999158956
+          ],
+          "delta_pp": 0.4166666666666667,
+          "gains": 2.75,
+          "losses": 1.75,
+          "n": 240,
+          "net_by_cell": [
+            3,
+            0,
+            3,
+            -2
+          ],
+          "valid": 10000
+        },
+        "M_vs_pooled": {
+          "by_fold": [
+            {
+              "gains": 0.0,
+              "losses": 0.25,
+              "n": 77
+            },
+            {
+              "gains": 0.0,
+              "losses": 0.25,
+              "n": 55
+            },
+            {
+              "gains": 0.5,
+              "losses": 0.0,
+              "n": 52
+            },
+            {
+              "gains": 0.5,
+              "losses": 0.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 0.25,
+              "losses": 0.25,
+              "n": 26
+            },
+            "usual": {
+              "gains": 0.75,
+              "losses": 0.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.425531914893617,
+            0.6437768240343348
+          ],
+          "delta_pp": 0.10416666666666667,
+          "gains": 1.0,
+          "losses": 0.75,
+          "n": 240,
+          "net_by_cell": [
+            1,
+            1,
+            0,
+            -1
+          ],
+          "valid": 10000
+        },
+        "M_vs_s": {
+          "by_fold": [
+            {
+              "gains": 6.75,
+              "losses": 2.5,
+              "n": 77
+            },
+            {
+              "gains": 4.5,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 4.75,
+              "losses": 1.25,
+              "n": 52
+            },
+            {
+              "gains": 2.5,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 10.5,
+              "losses": 2.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 8.0,
+              "losses": 4.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.5690376569037656,
+            8.836206896551724
+          ],
+          "delta_pp": 5.0,
+          "gains": 18.5,
+          "losses": 6.5,
+          "n": 240,
+          "net_by_cell": [
+            15,
+            9,
+            14,
+            10
+          ],
+          "valid": 10000
+        },
+        "M_vs_sh": {
+          "by_fold": [
+            {
+              "gains": 6.75,
+              "losses": 2.5,
+              "n": 77
+            },
+            {
+              "gains": 4.5,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 5.5,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 2.5,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 10.75,
+              "losses": 2.25,
+              "n": 26
+            },
+            "usual": {
+              "gains": 8.5,
+              "losses": 4.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            1.948051948051948,
+            9.297520661157025
+          ],
+          "delta_pp": 5.416666666666667,
+          "gains": 19.25,
+          "losses": 6.25,
+          "n": 240,
+          "net_by_cell": [
+            16,
+            10,
+            15,
+            11
+          ],
+          "valid": 10000
+        },
+        "anchor_vs_S": {
+          "by_fold": [
+            {
+              "gains": 10.0,
+              "losses": 4.0,
+              "n": 77
+            },
+            {
+              "gains": 4.0,
+              "losses": 1.0,
+              "n": 55
+            },
+            {
+              "gains": 4.0,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 3.0,
+              "losses": 0.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 11.0,
+              "losses": 4.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 10.0,
+              "losses": 2.0,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            2.2318948412698414,
+            10.549037768858694
+          ],
+          "delta_pp": 6.25,
+          "gains": 21.0,
+          "losses": 6.0,
+          "n": 240,
+          "net_by_cell": [
+            15,
+            15,
+            15,
+            15
+          ],
+          "valid": 10000
+        },
+        "centered_vs_M": {
+          "by_fold": [
+            {
+              "gains": 0.0,
+              "losses": 0.25,
+              "n": 77
+            },
+            {
+              "gains": 0.25,
+              "losses": 0.25,
+              "n": 55
+            },
+            {
+              "gains": 0.5,
+              "losses": 0.25,
+              "n": 52
+            },
+            {
+              "gains": 0.5,
+              "losses": 0.5,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 0.5,
+              "losses": 1.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 0.75,
+              "losses": 0.25,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.42194092827004215,
+            0.4149377593360996
+          ],
+          "delta_pp": 0.0,
+          "gains": 1.25,
+          "losses": 1.25,
+          "n": 240,
+          "net_by_cell": [
+            0,
+            0,
+            -1,
+            1
+          ],
+          "valid": 10000
+        },
+        "centered_vs_SA": {
+          "by_fold": [
+            {
+              "gains": 6.0,
+              "losses": 3.5,
+              "n": 77
+            },
+            {
+              "gains": 4.5,
+              "losses": 1.75,
+              "n": 55
+            },
+            {
+              "gains": 3.75,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 3.0,
+              "losses": 0.75,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 9.0,
+              "losses": 3.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 8.25,
+              "losses": 3.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            0.98918197457844,
+            7.929515418502203
+          ],
+          "delta_pp": 4.270833333333333,
+          "gains": 17.25,
+          "losses": 7.0,
+          "n": 240,
+          "net_by_cell": [
+            9,
+            7,
+            13,
+            12
+          ],
+          "valid": 10000
+        },
+        "centered_vs_pooled": {
+          "by_fold": [
+            {
+              "gains": 0.0,
+              "losses": 0.5,
+              "n": 77
+            },
+            {
+              "gains": 0.25,
+              "losses": 0.5,
+              "n": 55
+            },
+            {
+              "gains": 0.75,
+              "losses": 0.0,
+              "n": 52
+            },
+            {
+              "gains": 0.75,
+              "losses": 0.5,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 0.25,
+              "losses": 0.75,
+              "n": 26
+            },
+            "usual": {
+              "gains": 1.5,
+              "losses": 0.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -0.5252100840336135,
+            0.720164609053498
+          ],
+          "delta_pp": 0.10416666666666667,
+          "gains": 1.75,
+          "losses": 1.5,
+          "n": 240,
+          "net_by_cell": [
+            1,
+            1,
+            -1,
+            0
+          ],
+          "valid": 10000
+        },
+        "interaction_vs_M": {
+          "by_fold": [
+            {
+              "gains": 1.25,
+              "losses": 0.0,
+              "n": 77
+            },
+            {
+              "gains": 0.0,
+              "losses": 0.25,
+              "n": 55
+            },
+            {
+              "gains": 0.0,
+              "losses": 1.25,
+              "n": 52
+            },
+            {
+              "gains": 0.5,
+              "losses": 1.25,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 1.75,
+              "losses": 2.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 0.0,
+              "losses": 0.75,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            -1.829333999158957,
+            0.8298755186721992
+          ],
+          "delta_pp": -0.4166666666666667,
+          "gains": 1.75,
+          "losses": 2.75,
+          "n": 240,
+          "net_by_cell": [
+            -3,
+            0,
+            -3,
+            2
+          ],
+          "valid": 10000
+        },
+        "interaction_vs_add": {
+          "by_fold": [
+            {
+              "gains": 5.75,
+              "losses": 1.0,
+              "n": 77
+            },
+            {
+              "gains": 3.25,
+              "losses": 2.25,
+              "n": 55
+            },
+            {
+              "gains": 2.5,
+              "losses": 1.0,
+              "n": 52
+            },
+            {
+              "gains": 1.5,
+              "losses": 0.75,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 10.75,
+              "losses": 1.5,
+              "n": 26
+            },
+            "usual": {
+              "gains": 2.25,
+              "losses": 3.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            0.560413552566019,
+            6.331877729257641
+          ],
+          "delta_pp": 3.3333333333333335,
+          "gains": 13.0,
+          "losses": 5.0,
+          "n": 240,
+          "net_by_cell": [
+            8,
+            6,
+            9,
+            9
+          ],
+          "valid": 10000
+        },
+        "pooled_vs_SA": {
+          "by_fold": [
+            {
+              "gains": 6.25,
+              "losses": 3.25,
+              "n": 77
+            },
+            {
+              "gains": 4.5,
+              "losses": 1.5,
+              "n": 55
+            },
+            {
+              "gains": 3.75,
+              "losses": 1.75,
+              "n": 52
+            },
+            {
+              "gains": 3.0,
+              "losses": 1.0,
+              "n": 56
+            }
+          ],
+          "by_order": {
+            "missing": {
+              "gains": 0.0,
+              "losses": 0.0,
+              "n": 56
+            },
+            "rare": {
+              "gains": 9.0,
+              "losses": 3.0,
+              "n": 26
+            },
+            "usual": {
+              "gains": 8.5,
+              "losses": 4.5,
+              "n": 158
+            }
+          },
+          "ci_pp": [
+            0.9375,
+            7.825327887712836
+          ],
+          "delta_pp": 4.166666666666666,
+          "gains": 17.5,
+          "losses": 7.5,
+          "n": 240,
+          "net_by_cell": [
+            8,
+            6,
+            14,
+            12
+          ],
+          "valid": 10000
+        }
+      },
+      "shifts": [
+        [
+          0.005349917478980988,
+          0.8589057337313541
+        ],
+        [
+          -0.008511379775223545,
+          0.8837761664790078
+        ],
+        [
+          0.008721507366749134,
+          0.7599878838296652
+        ],
+        [
+          0.0004109355145166587,
+          0.8765393338440389
+        ]
+      ]
+    }
+  },
+  "protocol": "563b6251aad70be30f5d215ab07bf0dd515e4a9bdeb0a7afac270d4fb57d6b2f",
+  "scripts": {
+    "mq16_score": "fcf0046fdc2c4b3f608c631d82cfc1facc42b75cf45e9d5d91a05ecfca2e8e05",
+    "mq29_fit": "836cda6ee7bb948c091cd90272187234159eed12d4b47fae93fa20c6b4ad13bf",
+    "mq29_heads": "adb4e485f6151696657197067e3fe1639ef1ea39e8c542b8efd48ab48248192a",
+    "mq29_score": "d59c66b5eafdfdcc4609c4178fa47675367d97e380b92728ccbf424f0245dbd0",
+    "mq29_stats": "88fe1672b7ad44e2e86cb2768d526385681a1a172537cd113b2b46081659744b"
+  },
+  "seed": 20261226,
+  "support": {
+    "all": {
+      "folds": [
+        77,
+        55,
+        52,
+        56
+      ],
+      "n": 240,
+      "prompts": 199
+    },
+    "missing": {
+      "folds": [
+        10,
+        17,
+        18,
+        11
+      ],
+      "n": 56,
+      "prompts": 51
+    },
+    "rare": {
+      "folds": [
+        7,
+        7,
+        6,
+        6
+      ],
+      "n": 26,
+      "prompts": 26
+    },
+    "usual": {
+      "folds": [
+        60,
+        31,
+        28,
+        39
+      ],
+      "n": 158,
+      "prompts": 138
+    }
+  }
+}
