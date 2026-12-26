@@ -1,0 +1,3399 @@
+{
+  "backbones": {
+    "q4": "Qwen3.5-4B",
+    "q8": "Qwen3-VL-8B-Instruct"
+  },
+  "draws": 10000,
+  "fusion": false,
+  "models": {
+    "q4": {
+      "common": {
+        "AB": {
+          "arms": {
+            "always": {
+              "ci_pp": [
+                -2.2028868270242876,
+                8.403361344537815
+              ],
+              "correct": 195,
+              "delta_pp": 2.9166666666666665,
+              "flip_correct": 70,
+              "gains": 25,
+              "inputs": 480,
+              "losses": 18,
+              "selected": 184,
+              "ties": 0
+            },
+            "confidence": {
+              "ci_pp": [
+                -0.4048994437312794,
+                9.67741935483871
+              ],
+              "correct": 199,
+              "delta_pp": 4.583333333333333,
+              "flip_correct": 114,
+              "gains": 24,
+              "inputs": 756,
+              "losses": 13,
+              "selected": 138,
+              "ties": 0
+            },
+            "fixed_confidence": {
+              "ci_pp": [
+                -0.8368200836820083,
+                6.751054852320674
+              ],
+              "correct": 195,
+              "delta_pp": 2.9166666666666665,
+              "flip_correct": 182,
+              "gains": 14,
+              "inputs": 572,
+              "losses": 7,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_low": {
+              "ci_pp": [
+                0.4329004329004329,
+                7.296137339055794
+              ],
+              "correct": 197,
+              "delta_pp": 3.75,
+              "flip_correct": 174,
+              "gains": 13,
+              "inputs": 572,
+              "losses": 4,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_main": {
+              "ci_pp": [
+                -0.8264462809917356,
+                6.800000000000001
+              ],
+              "correct": 195,
+              "delta_pp": 2.9166666666666665,
+              "flip_correct": 178,
+              "gains": 14,
+              "inputs": 572,
+              "losses": 7,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_pose": {
+              "ci_pp": [
+                -0.3952961289917811,
+                7.112970711297072
+              ],
+              "correct": 196,
+              "delta_pp": 3.3333333333333335,
+              "flip_correct": 178,
+              "gains": 14,
+              "inputs": 572,
+              "losses": 6,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_response": {
+              "ci_pp": [
+                -1.2605042016806722,
+                5.579399141630901
+              ],
+              "correct": 193,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 172,
+              "gains": 11,
+              "inputs": 572,
+              "losses": 6,
+              "selected": 46,
+              "ties": 0
+            },
+            "main": {
+              "ci_pp": [
+                -2.1834061135371177,
+                6.550218340611353
+              ],
+              "correct": 193,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 158,
+              "gains": 17,
+              "inputs": 636,
+              "losses": 12,
+              "selected": 78,
+              "ties": 0
+            },
+            "matched_low": {
+              "ci_pp": [
+                0.0,
+                9.615585774058577
+              ],
+              "correct": 199,
+              "delta_pp": 4.583333333333333,
+              "flip_correct": 134,
+              "gains": 23,
+              "inputs": 712,
+              "losses": 12,
+              "selected": 116,
+              "ties": 0
+            },
+            "never": {
+              "ci_pp": [
+                0.0,
+                0.0
+              ],
+              "correct": 188,
+              "delta_pp": 0.0,
+              "flip_correct": 188,
+              "gains": 0,
+              "inputs": 480,
+              "losses": 0,
+              "selected": 0,
+              "ties": 0
+            },
+            "pose": {
+              "ci_pp": [
+                -2.586206896551724,
+                6.073226544622421
+              ],
+              "correct": 192,
+              "delta_pp": 1.6666666666666667,
+              "flip_correct": 161,
+              "gains": 16,
+              "inputs": 626,
+              "losses": 12,
+              "selected": 73,
+              "ties": 0
+            },
+            "rare": {
+              "ci_pp": [
+                1.9455252918287937,
+                7.630522088353414
+              ],
+              "correct": 199,
+              "delta_pp": 4.583333333333333,
+              "flip_correct": 190,
+              "gains": 12,
+              "inputs": 532,
+              "losses": 1,
+              "selected": 26,
+              "ties": 0
+            },
+            "response": {
+              "ci_pp": [
+                -0.4048994437312794,
+                9.67741935483871
+              ],
+              "correct": 199,
+              "delta_pp": 4.583333333333333,
+              "flip_correct": 120,
+              "gains": 24,
+              "inputs": 744,
+              "losses": 13,
+              "selected": 132,
+              "ties": 0
+            },
+            "unstable": {
+              "ci_pp": [
+                0.8064516129032258,
+                10.416666666666668
+              ],
+              "correct": 201,
+              "delta_pp": 5.416666666666667,
+              "flip_correct": 134,
+              "gains": 24,
+              "inputs": 712,
+              "losses": 11,
+              "selected": 116,
+              "ties": 0
+            }
+          },
+          "diagnostic": {
+            "all": {
+              "stable": {
+                "correct": 66,
+                "gains": 1,
+                "losses": 7,
+                "n": 68,
+                "ties": 0,
+                "wrong": 2
+              },
+              "unstable": {
+                "correct": 85,
+                "gains": 24,
+                "losses": 11,
+                "n": 116,
+                "ties": 0,
+                "wrong": 31
+              }
+            },
+            "rare": {
+              "stable": {
+                "correct": 5,
+                "gains": 1,
+                "losses": 1,
+                "n": 6,
+                "ties": 0,
+                "wrong": 1
+              },
+              "unstable": {
+                "correct": 7,
+                "gains": 11,
+                "losses": 0,
+                "n": 20,
+                "ties": 0,
+                "wrong": 13
+              }
+            },
+            "usual": {
+              "stable": {
+                "correct": 61,
+                "gains": 0,
+                "losses": 6,
+                "n": 62,
+                "ties": 0,
+                "wrong": 1
+              },
+              "unstable": {
+                "correct": 78,
+                "gains": 13,
+                "losses": 11,
+                "n": 96,
+                "ties": 0,
+                "wrong": 18
+              }
+            }
+          },
+          "expected_random_net": 1.7111111111111112,
+          "vs": {
+            "fixed_main_vs_fixed_low": {
+              "ci_pp": [
+                -3.91304347826087,
+                2.1459227467811157
+              ],
+              "delta_pp": -0.8333333333333334,
+              "gains": 6,
+              "losses": 8
+            },
+            "fixed_main_vs_fixed_pose": {
+              "ci_pp": [
+                -1.968698453207183,
+                0.8620689655172413
+              ],
+              "delta_pp": -0.4166666666666667,
+              "gains": 1,
+              "losses": 2
+            },
+            "main_vs_always": {
+              "ci_pp": [
+                -4.166666666666666,
+                2.2731609993060315
+              ],
+              "delta_pp": -0.8333333333333334,
+              "gains": 6,
+              "losses": 8
+            },
+            "main_vs_pose": {
+              "ci_pp": [
+                0.0,
+                1.3157894736842104
+              ],
+              "delta_pp": 0.4166666666666667,
+              "gains": 1,
+              "losses": 0
+            },
+            "unstable_vs_matched_low": {
+              "ci_pp": [
+                0.0,
+                2.1459227467811157
+              ],
+              "delta_pp": 0.8333333333333334,
+              "gains": 2,
+              "losses": 0
+            }
+          }
+        },
+        "BA": {
+          "arms": {
+            "always": {
+              "ci_pp": [
+                -8.403361344537815,
+                2.202886827024284
+              ],
+              "correct": 188,
+              "delta_pp": -2.9166666666666665,
+              "flip_correct": 63,
+              "gains": 18,
+              "inputs": 480,
+              "losses": 25,
+              "selected": 184,
+              "ties": 0
+            },
+            "confidence": {
+              "ci_pp": [
+                -5.17258551998901,
+                2.553191489361702
+              ],
+              "correct": 192,
+              "delta_pp": -1.25,
+              "flip_correct": 177,
+              "gains": 10,
+              "inputs": 576,
+              "losses": 13,
+              "selected": 48,
+              "ties": 0
+            },
+            "fixed_confidence": {
+              "ci_pp": [
+                -5.284552845528456,
+                2.564102564102564
+              ],
+              "correct": 192,
+              "delta_pp": -1.25,
+              "flip_correct": 177,
+              "gains": 10,
+              "inputs": 572,
+              "losses": 13,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_low": {
+              "ci_pp": [
+                -2.941176470588235,
+                4.395714285714284
+              ],
+              "correct": 197,
+              "delta_pp": 0.8333333333333334,
+              "flip_correct": 181,
+              "gains": 11,
+              "inputs": 572,
+              "losses": 9,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_main": {
+              "ci_pp": [
+                -0.8850540806293018,
+                5.263157894736842
+              ],
+              "correct": 200,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 175,
+              "gains": 10,
+              "inputs": 572,
+              "losses": 5,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_pose": {
+              "ci_pp": [
+                -1.953125,
+                4.405595952090295
+              ],
+              "correct": 198,
+              "delta_pp": 1.25,
+              "flip_correct": 177,
+              "gains": 9,
+              "inputs": 572,
+              "losses": 6,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_response": {
+              "ci_pp": [
+                -3.0172413793103448,
+                3.765690376569038
+              ],
+              "correct": 196,
+              "delta_pp": 0.4166666666666667,
+              "flip_correct": 175,
+              "gains": 9,
+              "inputs": 572,
+              "losses": 8,
+              "selected": 46,
+              "ties": 0
+            },
+            "main": {
+              "ci_pp": [
+                -1.694915254237288,
+                5.769444444444441
+              ],
+              "correct": 200,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 141,
+              "gains": 14,
+              "inputs": 668,
+              "losses": 9,
+              "selected": 94,
+              "ties": 0
+            },
+            "matched_low": {
+              "ci_pp": [
+                -0.4016064257028112,
+                5.3061224489795915
+              ],
+              "correct": 201,
+              "delta_pp": 2.5,
+              "flip_correct": 197,
+              "gains": 9,
+              "inputs": 528,
+              "losses": 3,
+              "selected": 24,
+              "ties": 0
+            },
+            "never": {
+              "ci_pp": [
+                0.0,
+                0.0
+              ],
+              "correct": 195,
+              "delta_pp": 0.0,
+              "flip_correct": 195,
+              "gains": 0,
+              "inputs": 480,
+              "losses": 0,
+              "selected": 0,
+              "ties": 0
+            },
+            "pose": {
+              "ci_pp": [
+                -1.2875536480686696,
+                6.278556548144479
+              ],
+              "correct": 201,
+              "delta_pp": 2.5,
+              "flip_correct": 138,
+              "gains": 15,
+              "inputs": 678,
+              "losses": 9,
+              "selected": 99,
+              "ties": 0
+            },
+            "rare": {
+              "ci_pp": [
+                -7.630522088353414,
+                -1.9455252918287937
+              ],
+              "correct": 184,
+              "delta_pp": -4.583333333333333,
+              "flip_correct": 175,
+              "gains": 1,
+              "inputs": 532,
+              "losses": 12,
+              "selected": 26,
+              "ties": 0
+            },
+            "response": {
+              "ci_pp": [
+                -5.241935483870968,
+                2.5210084033613445
+              ],
+              "correct": 192,
+              "delta_pp": -1.25,
+              "flip_correct": 159,
+              "gains": 10,
+              "inputs": 608,
+              "losses": 13,
+              "selected": 64,
+              "ties": 0
+            },
+            "unstable": {
+              "ci_pp": [
+                -2.2123893805309733,
+                3.076923076923077
+              ],
+              "correct": 196,
+              "delta_pp": 0.4166666666666667,
+              "flip_correct": 191,
+              "gains": 7,
+              "inputs": 528,
+              "losses": 6,
+              "selected": 24,
+              "ties": 0
+            }
+          },
+          "diagnostic": {
+            "all": {
+              "stable": {
+                "correct": 144,
+                "gains": 11,
+                "losses": 19,
+                "n": 160,
+                "ties": 0,
+                "wrong": 16
+              },
+              "unstable": {
+                "correct": 14,
+                "gains": 7,
+                "losses": 6,
+                "n": 24,
+                "ties": 0,
+                "wrong": 10
+              }
+            },
+            "rare": {
+              "stable": {
+                "correct": 20,
+                "gains": 1,
+                "losses": 9,
+                "n": 23,
+                "ties": 0,
+                "wrong": 3
+              },
+              "unstable": {
+                "correct": 3,
+                "gains": 0,
+                "losses": 3,
+                "n": 3,
+                "ties": 0,
+                "wrong": 0
+              }
+            },
+            "usual": {
+              "stable": {
+                "correct": 124,
+                "gains": 10,
+                "losses": 10,
+                "n": 137,
+                "ties": 0,
+                "wrong": 13
+              },
+              "unstable": {
+                "correct": 11,
+                "gains": 7,
+                "losses": 3,
+                "n": 21,
+                "ties": 0,
+                "wrong": 10
+              }
+            }
+          },
+          "expected_random_net": -1.7111111111111112,
+          "vs": {
+            "fixed_main_vs_fixed_low": {
+              "ci_pp": [
+                -2.0746887966804977,
+                4.700854700854701
+              ],
+              "delta_pp": 1.25,
+              "gains": 9,
+              "losses": 6
+            },
+            "fixed_main_vs_fixed_pose": {
+              "ci_pp": [
+                -1.2195121951219512,
+                2.9787234042553195
+              ],
+              "delta_pp": 0.8333333333333334,
+              "gains": 4,
+              "losses": 2
+            },
+            "main_vs_always": {
+              "ci_pp": [
+                1.6194331983805668,
+                8.658008658008658
+              ],
+              "delta_pp": 5.0,
+              "gains": 16,
+              "losses": 4
+            },
+            "main_vs_pose": {
+              "ci_pp": [
+                -1.7857142857142856,
+                0.8771929824561403
+              ],
+              "delta_pp": -0.4166666666666667,
+              "gains": 1,
+              "losses": 2
+            },
+            "unstable_vs_matched_low": {
+              "ci_pp": [
+                -4.313725490196078,
+                0.0
+              ],
+              "delta_pp": -2.083333333333333,
+              "gains": 1,
+              "losses": 6
+            }
+          }
+        },
+        "BS": {
+          "arms": {
+            "always": {
+              "ci_pp": [
+                -6.837606837606838,
+                3.463495963495959
+              ],
+              "correct": 198,
+              "delta_pp": -1.6666666666666667,
+              "flip_correct": 70,
+              "gains": 19,
+              "inputs": 480,
+              "losses": 23,
+              "selected": 184,
+              "ties": 0
+            },
+            "confidence": {
+              "ci_pp": [
+                0.4132231404958678,
+                6.382978723404255
+              ],
+              "correct": 210,
+              "delta_pp": 3.3333333333333335,
+              "flip_correct": 162,
+              "gains": 11,
+              "inputs": 624,
+              "losses": 3,
+              "selected": 72,
+              "ties": 0
+            },
+            "fixed_confidence": {
+              "ci_pp": [
+                0.851063829787234,
+                6.722689075630252
+              ],
+              "correct": 211,
+              "delta_pp": 3.75,
+              "flip_correct": 186,
+              "gains": 11,
+              "inputs": 572,
+              "losses": 2,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_low": {
+              "ci_pp": [
+                -1.3157894736842104,
+                5.577689243027888
+              ],
+              "correct": 207,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 188,
+              "gains": 12,
+              "inputs": 572,
+              "losses": 7,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_main": {
+              "ci_pp": [
+                0.4166666666666667,
+                6.4106425702811185
+              ],
+              "correct": 210,
+              "delta_pp": 3.3333333333333335,
+              "flip_correct": 190,
+              "gains": 11,
+              "inputs": 572,
+              "losses": 3,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_pose": {
+              "ci_pp": [
+                0.851063829787234,
+                6.722689075630252
+              ],
+              "correct": 211,
+              "delta_pp": 3.75,
+              "flip_correct": 188,
+              "gains": 11,
+              "inputs": 572,
+              "losses": 2,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_response": {
+              "ci_pp": [
+                0.4166666666666667,
+                6.4106425702811185
+              ],
+              "correct": 210,
+              "delta_pp": 3.3333333333333335,
+              "flip_correct": 188,
+              "gains": 11,
+              "inputs": 572,
+              "losses": 3,
+              "selected": 46,
+              "ties": 0
+            },
+            "main": {
+              "ci_pp": [
+                -0.4184539924756513,
+                6.274550824513906
+              ],
+              "correct": 209,
+              "delta_pp": 2.9166666666666665,
+              "flip_correct": 160,
+              "gains": 12,
+              "inputs": 636,
+              "losses": 5,
+              "selected": 78,
+              "ties": 0
+            },
+            "matched_low": {
+              "ci_pp": [
+                -0.4273504273504274,
+                5.439534050762742
+              ],
+              "correct": 208,
+              "delta_pp": 2.5,
+              "flip_correct": 204,
+              "gains": 10,
+              "inputs": 528,
+              "losses": 4,
+              "selected": 24,
+              "ties": 0
+            },
+            "never": {
+              "ci_pp": [
+                0.0,
+                0.0
+              ],
+              "correct": 202,
+              "delta_pp": 0.0,
+              "flip_correct": 202,
+              "gains": 0,
+              "inputs": 480,
+              "losses": 0,
+              "selected": 0,
+              "ties": 0
+            },
+            "pose": {
+              "ci_pp": [
+                0.0,
+                6.087221633085893
+              ],
+              "correct": 209,
+              "delta_pp": 2.9166666666666665,
+              "flip_correct": 160,
+              "gains": 11,
+              "inputs": 628,
+              "losses": 4,
+              "selected": 74,
+              "ties": 0
+            },
+            "rare": {
+              "ci_pp": [
+                -4.878048780487805,
+                0.4444444444444444
+              ],
+              "correct": 197,
+              "delta_pp": -2.083333333333333,
+              "flip_correct": 182,
+              "gains": 3,
+              "inputs": 532,
+              "losses": 8,
+              "selected": 26,
+              "ties": 0
+            },
+            "response": {
+              "ci_pp": [
+                -0.4184539924756513,
+                6.274550824513906
+              ],
+              "correct": 209,
+              "delta_pp": 2.9166666666666665,
+              "flip_correct": 163,
+              "gains": 12,
+              "inputs": 630,
+              "losses": 5,
+              "selected": 75,
+              "ties": 0
+            },
+            "unstable": {
+              "ci_pp": [
+                -1.2001204819277107,
+                4.489795918367347
+              ],
+              "correct": 206,
+              "delta_pp": 1.6666666666666667,
+              "flip_correct": 198,
+              "gains": 8,
+              "inputs": 528,
+              "losses": 4,
+              "selected": 24,
+              "ties": 0
+            }
+          },
+          "diagnostic": {
+            "all": {
+              "stable": {
+                "correct": 144,
+                "gains": 11,
+                "losses": 19,
+                "n": 160,
+                "ties": 0,
+                "wrong": 16
+              },
+              "unstable": {
+                "correct": 14,
+                "gains": 8,
+                "losses": 4,
+                "n": 24,
+                "ties": 0,
+                "wrong": 10
+              }
+            },
+            "rare": {
+              "stable": {
+                "correct": 20,
+                "gains": 3,
+                "losses": 7,
+                "n": 23,
+                "ties": 0,
+                "wrong": 3
+              },
+              "unstable": {
+                "correct": 3,
+                "gains": 0,
+                "losses": 1,
+                "n": 3,
+                "ties": 0,
+                "wrong": 0
+              }
+            },
+            "usual": {
+              "stable": {
+                "correct": 124,
+                "gains": 8,
+                "losses": 12,
+                "n": 137,
+                "ties": 0,
+                "wrong": 13
+              },
+              "unstable": {
+                "correct": 11,
+                "gains": 8,
+                "losses": 3,
+                "n": 21,
+                "ties": 0,
+                "wrong": 10
+              }
+            }
+          },
+          "expected_random_net": -0.9587850222571354,
+          "vs": {
+            "fixed_main_vs_fixed_low": {
+              "ci_pp": [
+                -1.6666666666666667,
+                4.225650513248981
+              ],
+              "delta_pp": 1.25,
+              "gains": 8,
+              "losses": 5
+            },
+            "fixed_main_vs_fixed_pose": {
+              "ci_pp": [
+                -1.3100436681222707,
+                0.0
+              ],
+              "delta_pp": -0.4166666666666667,
+              "gains": 0,
+              "losses": 1
+            },
+            "main_vs_always": {
+              "ci_pp": [
+                0.8129258418090255,
+                8.438818565400844
+              ],
+              "delta_pp": 4.583333333333333,
+              "gains": 18,
+              "losses": 7
+            },
+            "main_vs_pose": {
+              "ci_pp": [
+                -1.2296346893341428,
+                1.2244897959183674
+              ],
+              "delta_pp": 0.0,
+              "gains": 1,
+              "losses": 1
+            },
+            "unstable_vs_matched_low": {
+              "ci_pp": [
+                -2.904564315352697,
+                1.214574898785425
+              ],
+              "delta_pp": -0.8333333333333334,
+              "gains": 2,
+              "losses": 4
+            }
+          }
+        },
+        "SB": {
+          "arms": {
+            "always": {
+              "ci_pp": [
+                -3.463495963495963,
+                6.837606837606838
+              ],
+              "correct": 202,
+              "delta_pp": 1.6666666666666667,
+              "flip_correct": 74,
+              "gains": 23,
+              "inputs": 480,
+              "losses": 19,
+              "selected": 184,
+              "ties": 0
+            },
+            "confidence": {
+              "ci_pp": [
+                1.3510497104247106,
+                9.322033898305085
+              ],
+              "correct": 211,
+              "delta_pp": 5.416666666666667,
+              "flip_correct": 152,
+              "gains": 19,
+              "inputs": 660,
+              "losses": 6,
+              "selected": 90,
+              "ties": 0
+            },
+            "fixed_confidence": {
+              "ci_pp": [
+                2.9166666666666665,
+                9.607398001132808
+              ],
+              "correct": 213,
+              "delta_pp": 6.25,
+              "flip_correct": 190,
+              "gains": 17,
+              "inputs": 572,
+              "losses": 2,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_low": {
+              "ci_pp": [
+                0.8333333333333334,
+                7.555742296918765
+              ],
+              "correct": 208,
+              "delta_pp": 4.166666666666666,
+              "flip_correct": 182,
+              "gains": 14,
+              "inputs": 572,
+              "losses": 4,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_main": {
+              "ci_pp": [
+                1.6597510373443984,
+                8.334125475285159
+              ],
+              "correct": 210,
+              "delta_pp": 5.0,
+              "flip_correct": 184,
+              "gains": 15,
+              "inputs": 572,
+              "losses": 3,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_pose": {
+              "ci_pp": [
+                2.5529210241615576,
+                9.166666666666666
+              ],
+              "correct": 212,
+              "delta_pp": 5.833333333333333,
+              "flip_correct": 188,
+              "gains": 16,
+              "inputs": 572,
+              "losses": 2,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_response": {
+              "ci_pp": [
+                1.276595744680851,
+                7.851465227904288
+              ],
+              "correct": 209,
+              "delta_pp": 4.583333333333333,
+              "flip_correct": 182,
+              "gains": 14,
+              "inputs": 572,
+              "losses": 3,
+              "selected": 46,
+              "ties": 0
+            },
+            "main": {
+              "ci_pp": [
+                2.3904382470119523,
+                10.21300236406619
+              ],
+              "correct": 213,
+              "delta_pp": 6.25,
+              "flip_correct": 156,
+              "gains": 21,
+              "inputs": 664,
+              "losses": 6,
+              "selected": 92,
+              "ties": 0
+            },
+            "matched_low": {
+              "ci_pp": [
+                -1.3333333333333335,
+                2.1739130434782608
+              ],
+              "correct": 199,
+              "delta_pp": 0.4166666666666667,
+              "flip_correct": 191,
+              "gains": 3,
+              "inputs": 510,
+              "losses": 2,
+              "selected": 15,
+              "ties": 0
+            },
+            "never": {
+              "ci_pp": [
+                0.0,
+                0.0
+              ],
+              "correct": 198,
+              "delta_pp": 0.0,
+              "flip_correct": 198,
+              "gains": 0,
+              "inputs": 480,
+              "losses": 0,
+              "selected": 0,
+              "ties": 0
+            },
+            "pose": {
+              "ci_pp": [
+                1.2448132780082988,
+                9.583333333333334
+              ],
+              "correct": 211,
+              "delta_pp": 5.416666666666667,
+              "flip_correct": 152,
+              "gains": 21,
+              "inputs": 668,
+              "losses": 8,
+              "selected": 94,
+              "ties": 0
+            },
+            "rare": {
+              "ci_pp": [
+                -0.4444444444444444,
+                4.878048780487805
+              ],
+              "correct": 203,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 188,
+              "gains": 8,
+              "inputs": 532,
+              "losses": 3,
+              "selected": 26,
+              "ties": 0
+            },
+            "response": {
+              "ci_pp": [
+                2.0408163265306123,
+                9.70464135021097
+              ],
+              "correct": 212,
+              "delta_pp": 5.833333333333333,
+              "flip_correct": 157,
+              "gains": 19,
+              "inputs": 654,
+              "losses": 5,
+              "selected": 87,
+              "ties": 0
+            },
+            "trigger": {
+              "ci_pp": [
+                2.553191489361702,
+                9.243697478991598
+              ],
+              "correct": 212,
+              "delta_pp": 5.833333333333333,
+              "flip_correct": 156,
+              "gains": 16,
+              "inputs": 664,
+              "losses": 2,
+              "selected": 92,
+              "ties": 0
+            },
+            "unstable": {
+              "ci_pp": [
+                -1.3100436681222707,
+                2.232142857142857
+              ],
+              "correct": 199,
+              "delta_pp": 0.4166666666666667,
+              "flip_correct": 191,
+              "gains": 3,
+              "inputs": 510,
+              "losses": 2,
+              "selected": 15,
+              "ties": 0
+            }
+          },
+          "diagnostic": {
+            "all": {
+              "stable": {
+                "correct": 143,
+                "gains": 20,
+                "losses": 17,
+                "n": 169,
+                "ties": 0,
+                "wrong": 26
+              },
+              "unstable": {
+                "correct": 11,
+                "gains": 3,
+                "losses": 2,
+                "n": 15,
+                "ties": 0,
+                "wrong": 4
+              }
+            },
+            "rare": {
+              "stable": {
+                "correct": 16,
+                "gains": 8,
+                "losses": 3,
+                "n": 24,
+                "ties": 0,
+                "wrong": 8
+              },
+              "unstable": {
+                "correct": 2,
+                "gains": 0,
+                "losses": 0,
+                "n": 2,
+                "ties": 0,
+                "wrong": 0
+              }
+            },
+            "usual": {
+              "stable": {
+                "correct": 127,
+                "gains": 12,
+                "losses": 14,
+                "n": 145,
+                "ties": 0,
+                "wrong": 18
+              },
+              "unstable": {
+                "correct": 9,
+                "gains": 3,
+                "losses": 2,
+                "n": 13,
+                "ties": 0,
+                "wrong": 4
+              }
+            }
+          },
+          "expected_random_net": 0.9587850222571354,
+          "vs": {
+            "fixed_main_vs_fixed_low": {
+              "ci_pp": [
+                -1.3333333333333335,
+                3.1393669454207522
+              ],
+              "delta_pp": 0.8333333333333334,
+              "gains": 5,
+              "losses": 3
+            },
+            "fixed_main_vs_fixed_pose": {
+              "ci_pp": [
+                -2.564102564102564,
+                0.796812749003984
+              ],
+              "delta_pp": -0.8333333333333334,
+              "gains": 1,
+              "losses": 3
+            },
+            "main_vs_always": {
+              "ci_pp": [
+                1.6666666666666667,
+                7.6923076923076925
+              ],
+              "delta_pp": 4.583333333333333,
+              "gains": 13,
+              "losses": 2
+            },
+            "main_vs_pose": {
+              "ci_pp": [
+                0.0,
+                2.100840336134454
+              ],
+              "delta_pp": 0.8333333333333334,
+              "gains": 2,
+              "losses": 0
+            },
+            "unstable_vs_matched_low": {
+              "ci_pp": [
+                -1.6597510373443984,
+                1.680672268907563
+              ],
+              "delta_pp": 0.0,
+              "gains": 2,
+              "losses": 2
+            }
+          }
+        }
+      },
+      "full_SB": {
+        "arms": {
+          "always": {
+            "ci_pp": [
+              -2.5725084992491176,
+              5.047318611987381
+            ],
+            "correct": 274,
+            "delta_pp": 1.2345679012345678,
+            "flip_correct": 146,
+            "gains": 23,
+            "inputs": 648,
+            "losses": 19,
+            "selected": 184,
+            "ties": 0
+          },
+          "confidence": {
+            "ci_pp": [
+              1.1211028876021039,
+              7.096823974512145
+            ],
+            "correct": 283,
+            "delta_pp": 4.012345679012346,
+            "flip_correct": 224,
+            "gains": 19,
+            "inputs": 828,
+            "losses": 6,
+            "selected": 90,
+            "ties": 0
+          },
+          "fixed_confidence": {
+            "ci_pp": [
+              2.1806853582554515,
+              7.2784810126582276
+            ],
+            "correct": 285,
+            "delta_pp": 4.62962962962963,
+            "flip_correct": 262,
+            "gains": 17,
+            "inputs": 740,
+            "losses": 2,
+            "selected": 46,
+            "ties": 0
+          },
+          "fixed_low": {
+            "ci_pp": [
+              0.6211180124223602,
+              5.688622754491018
+            ],
+            "correct": 280,
+            "delta_pp": 3.0864197530864197,
+            "flip_correct": 254,
+            "gains": 14,
+            "inputs": 740,
+            "losses": 4,
+            "selected": 46,
+            "ties": 0
+          },
+          "fixed_main": {
+            "ci_pp": [
+              1.2538205329153604,
+              6.250466417910441
+            ],
+            "correct": 282,
+            "delta_pp": 3.7037037037037033,
+            "flip_correct": 256,
+            "gains": 15,
+            "inputs": 740,
+            "losses": 3,
+            "selected": 46,
+            "ties": 0
+          },
+          "fixed_pose": {
+            "ci_pp": [
+              1.9047619047619049,
+              6.896810603707151
+            ],
+            "correct": 284,
+            "delta_pp": 4.320987654320987,
+            "flip_correct": 260,
+            "gains": 16,
+            "inputs": 740,
+            "losses": 2,
+            "selected": 46,
+            "ties": 0
+          },
+          "fixed_response": {
+            "ci_pp": [
+              0.9433962264150944,
+              5.864197530864197
+            ],
+            "correct": 281,
+            "delta_pp": 3.3950617283950617,
+            "flip_correct": 254,
+            "gains": 14,
+            "inputs": 740,
+            "losses": 3,
+            "selected": 46,
+            "ties": 0
+          },
+          "main": {
+            "ci_pp": [
+              1.791044776119403,
+              7.6923076923076925
+            ],
+            "correct": 285,
+            "delta_pp": 4.62962962962963,
+            "flip_correct": 228,
+            "gains": 21,
+            "inputs": 832,
+            "losses": 6,
+            "selected": 92,
+            "ties": 0
+          },
+          "matched_low": {
+            "ci_pp": [
+              -0.9741052921020347,
+              1.68402777777777
+            ],
+            "correct": 271,
+            "delta_pp": 0.30864197530864196,
+            "flip_correct": 263,
+            "gains": 3,
+            "inputs": 678,
+            "losses": 2,
+            "selected": 15,
+            "ties": 0
+          },
+          "never": {
+            "ci_pp": [
+              0.0,
+              0.0
+            ],
+            "correct": 270,
+            "delta_pp": 0.0,
+            "flip_correct": 270,
+            "gains": 0,
+            "inputs": 648,
+            "losses": 0,
+            "selected": 0,
+            "ties": 0
+          },
+          "pose": {
+            "ci_pp": [
+              0.9375,
+              7.1899841017488
+            ],
+            "correct": 283,
+            "delta_pp": 4.012345679012346,
+            "flip_correct": 224,
+            "gains": 21,
+            "inputs": 836,
+            "losses": 8,
+            "selected": 94,
+            "ties": 0
+          },
+          "rare": {
+            "ci_pp": [
+              -0.31951441795690994,
+              3.5832643475444033
+            ],
+            "correct": 275,
+            "delta_pp": 1.5432098765432098,
+            "flip_correct": 260,
+            "gains": 8,
+            "inputs": 700,
+            "losses": 3,
+            "selected": 26,
+            "ties": 0
+          },
+          "response": {
+            "ci_pp": [
+              1.5197568389057752,
+              7.348483229508369
+            ],
+            "correct": 284,
+            "delta_pp": 4.320987654320987,
+            "flip_correct": 229,
+            "gains": 19,
+            "inputs": 822,
+            "losses": 5,
+            "selected": 87,
+            "ties": 0
+          },
+          "trigger": {
+            "ci_pp": [
+              1.8925956788286413,
+              6.896810603707151
+            ],
+            "correct": 284,
+            "delta_pp": 4.320987654320987,
+            "flip_correct": 228,
+            "gains": 16,
+            "inputs": 832,
+            "losses": 2,
+            "selected": 92,
+            "ties": 0
+          },
+          "unstable": {
+            "ci_pp": [
+              -0.964630225080386,
+              1.7142857142857144
+            ],
+            "correct": 271,
+            "delta_pp": 0.30864197530864196,
+            "flip_correct": 263,
+            "gains": 3,
+            "inputs": 678,
+            "losses": 2,
+            "selected": 15,
+            "ties": 0
+          }
+        },
+        "diagnostic": {
+          "all": {
+            "stable": {
+              "correct": 143,
+              "gains": 20,
+              "losses": 17,
+              "n": 169,
+              "ties": 0,
+              "wrong": 26
+            },
+            "unstable": {
+              "correct": 11,
+              "gains": 3,
+              "losses": 2,
+              "n": 15,
+              "ties": 0,
+              "wrong": 4
+            }
+          },
+          "rare": {
+            "stable": {
+              "correct": 16,
+              "gains": 8,
+              "losses": 3,
+              "n": 24,
+              "ties": 0,
+              "wrong": 8
+            },
+            "unstable": {
+              "correct": 2,
+              "gains": 0,
+              "losses": 0,
+              "n": 2,
+              "ties": 0,
+              "wrong": 0
+            }
+          },
+          "usual": {
+            "stable": {
+              "correct": 127,
+              "gains": 12,
+              "losses": 14,
+              "n": 145,
+              "ties": 0,
+              "wrong": 18
+            },
+            "unstable": {
+              "correct": 9,
+              "gains": 3,
+              "losses": 2,
+              "n": 13,
+              "ties": 0,
+              "wrong": 4
+            }
+          }
+        },
+        "expected_random_net": 0.9587850222571354,
+        "vs": {
+          "fixed_main_vs_fixed_low": {
+            "ci_pp": [
+              -0.9804725168756026,
+              2.3055943922922535
+            ],
+            "delta_pp": 0.6172839506172839,
+            "gains": 5,
+            "losses": 3
+          },
+          "fixed_main_vs_fixed_pose": {
+            "ci_pp": [
+              -1.9047619047619049,
+              0.6006006006006006
+            ],
+            "delta_pp": -0.6172839506172839,
+            "gains": 1,
+            "losses": 3
+          },
+          "main_vs_always": {
+            "ci_pp": [
+              1.2232415902140672,
+              5.7324840764331215
+            ],
+            "delta_pp": 3.3950617283950617,
+            "gains": 13,
+            "losses": 2
+          },
+          "main_vs_pose": {
+            "ci_pp": [
+              0.0,
+              1.5479876160990713
+            ],
+            "delta_pp": 0.6172839506172839,
+            "gains": 2,
+            "losses": 0
+          },
+          "unstable_vs_matched_low": {
+            "ci_pp": [
+              -1.2345679012345678,
+              1.2461059190031152
+            ],
+            "delta_pp": 0.0,
+            "gains": 2,
+            "losses": 2
+          }
+        }
+      },
+      "fusion": {
+        "arms": {
+          "AB_extended": {
+            "ci_pp": [
+              0.0,
+              7.623318385650224
+            ],
+            "correct": 197,
+            "delta_pp": 3.75,
+            "flip_correct": 70,
+            "gains": 15,
+            "inputs": 848,
+            "losses": 6,
+            "selected": 184,
+            "ties": 0
+          },
+          "AB_plain": {
+            "ci_pp": [
+              0.39832763806434346,
+              9.876665202752157
+            ],
+            "correct": 200,
+            "delta_pp": 5.0,
+            "flip_correct": 70,
+            "gains": 23,
+            "inputs": 848,
+            "losses": 11,
+            "selected": 184,
+            "ties": 0
+          },
+          "SA_extended": {
+            "ci_pp": [
+              -4.147513241677343,
+              4.68101728723404
+            ],
+            "correct": 199,
+            "delta_pp": 0.4166666666666667,
+            "flip_correct": 74,
+            "gains": 14,
+            "inputs": 848,
+            "losses": 13,
+            "selected": 184,
+            "ties": 0
+          },
+          "SA_plain": {
+            "ci_pp": [
+              -2.1459227467811157,
+              3.829787234042553
+            ],
+            "correct": 200,
+            "delta_pp": 0.8333333333333334,
+            "flip_correct": 74,
+            "gains": 8,
+            "inputs": 848,
+            "losses": 6,
+            "selected": 184,
+            "ties": 0
+          },
+          "SB_extended": {
+            "ci_pp": [
+              1.7316017316017316,
+              9.130434782608695
+            ],
+            "correct": 211,
+            "delta_pp": 5.416666666666667,
+            "flip_correct": 74,
+            "gains": 17,
+            "inputs": 848,
+            "losses": 4,
+            "selected": 184,
+            "ties": 0
+          },
+          "SB_plain": {
+            "ci_pp": [
+              1.9839309241483154,
+              9.82905982905983
+            ],
+            "correct": 212,
+            "delta_pp": 5.833333333333333,
+            "flip_correct": 74,
+            "gains": 19,
+            "inputs": 848,
+            "losses": 5,
+            "selected": 184,
+            "ties": 0
+          }
+        },
+        "vs": {
+          "S": {
+            "ci_pp": [
+              1.7316017316017316,
+              9.130434782608695
+            ],
+            "delta_pp": 5.416666666666667,
+            "gains": 17,
+            "losses": 4
+          },
+          "SA_extended": {
+            "ci_pp": [
+              0.8438818565400843,
+              9.361702127659575
+            ],
+            "delta_pp": 5.0,
+            "gains": 19,
+            "losses": 7
+          },
+          "SB_plain": {
+            "ci_pp": [
+              -1.915893015030946,
+              0.8583690987124464
+            ],
+            "delta_pp": -0.4166666666666667,
+            "gains": 1,
+            "losses": 2
+          }
+        }
+      },
+      "pass_fusion": false,
+      "pass_review": false
+    },
+    "q8": {
+      "common": {
+        "AB": {
+          "arms": {
+            "always": {
+              "ci_pp": [
+                10.788068750894263,
+                23.348333574059357
+              ],
+              "correct": 193,
+              "delta_pp": 17.083333333333332,
+              "flip_correct": 110,
+              "gains": 60,
+              "inputs": 480,
+              "losses": 19,
+              "selected": 184,
+              "ties": 0
+            },
+            "confidence": {
+              "ci_pp": [
+                9.6,
+                22.0
+              ],
+              "correct": 190,
+              "delta_pp": 15.833333333333332,
+              "flip_correct": 115,
+              "gains": 57,
+              "inputs": 826,
+              "losses": 19,
+              "selected": 173,
+              "ties": 0
+            },
+            "fixed_confidence": {
+              "ci_pp": [
+                3.124652777777778,
+                11.196988416988416
+              ],
+              "correct": 169,
+              "delta_pp": 7.083333333333333,
+              "flip_correct": 154,
+              "gains": 20,
+              "inputs": 572,
+              "losses": 3,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_low": {
+              "ci_pp": [
+                3.3472803347280333,
+                11.11111111111111
+              ],
+              "correct": 169,
+              "delta_pp": 7.083333333333333,
+              "flip_correct": 156,
+              "gains": 20,
+              "inputs": 572,
+              "losses": 3,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_main": {
+              "ci_pp": [
+                2.5316455696202533,
+                10.080645161290322
+              ],
+              "correct": 167,
+              "delta_pp": 6.25,
+              "flip_correct": 150,
+              "gains": 18,
+              "inputs": 572,
+              "losses": 3,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_pose": {
+              "ci_pp": [
+                3.7344398340248963,
+                11.440677966101696
+              ],
+              "correct": 170,
+              "delta_pp": 7.5,
+              "flip_correct": 154,
+              "gains": 20,
+              "inputs": 572,
+              "losses": 2,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_response": {
+              "ci_pp": [
+                2.380717108977979,
+                10.26615969581749
+              ],
+              "correct": 167,
+              "delta_pp": 6.25,
+              "flip_correct": 152,
+              "gains": 19,
+              "inputs": 572,
+              "losses": 4,
+              "selected": 46,
+              "ties": 0
+            },
+            "main": {
+              "ci_pp": [
+                8.749092323651453,
+                20.52401746724891
+              ],
+              "correct": 187,
+              "delta_pp": 14.583333333333334,
+              "flip_correct": 113,
+              "gains": 49,
+              "inputs": 794,
+              "losses": 14,
+              "selected": 157,
+              "ties": 0
+            },
+            "matched_low": {
+              "ci_pp": [
+                2.564102564102564,
+                9.282933796348154
+              ],
+              "correct": 166,
+              "delta_pp": 5.833333333333333,
+              "flip_correct": 157,
+              "gains": 16,
+              "inputs": 554,
+              "losses": 2,
+              "selected": 37,
+              "ties": 0
+            },
+            "never": {
+              "ci_pp": [
+                0.0,
+                0.0
+              ],
+              "correct": 152,
+              "delta_pp": 0.0,
+              "flip_correct": 152,
+              "gains": 0,
+              "inputs": 480,
+              "losses": 0,
+              "selected": 0,
+              "ties": 0
+            },
+            "pose": {
+              "ci_pp": [
+                11.062824593734295,
+                23.17596566523605
+              ],
+              "correct": 193,
+              "delta_pp": 17.083333333333332,
+              "flip_correct": 123,
+              "gains": 56,
+              "inputs": 806,
+              "losses": 15,
+              "selected": 163,
+              "ties": 0
+            },
+            "rare": {
+              "ci_pp": [
+                -2.9787234042553195,
+                3.1746031746031744
+              ],
+              "correct": 152,
+              "delta_pp": 0.0,
+              "flip_correct": 140,
+              "gains": 7,
+              "inputs": 532,
+              "losses": 7,
+              "selected": 26,
+              "ties": 0
+            },
+            "response": {
+              "ci_pp": [
+                7.954545454545454,
+                20.346320346320347
+              ],
+              "correct": 186,
+              "delta_pp": 14.166666666666666,
+              "flip_correct": 106,
+              "gains": 52,
+              "inputs": 820,
+              "losses": 18,
+              "selected": 170,
+              "ties": 0
+            },
+            "unstable": {
+              "ci_pp": [
+                2.1551724137931036,
+                8.189655172413794
+              ],
+              "correct": 164,
+              "delta_pp": 5.0,
+              "flip_correct": 151,
+              "gains": 14,
+              "inputs": 554,
+              "losses": 2,
+              "selected": 37,
+              "ties": 0
+            }
+          },
+          "diagnostic": {
+            "all": {
+              "stable": {
+                "correct": 94,
+                "gains": 46,
+                "losses": 17,
+                "n": 147,
+                "ties": 0,
+                "wrong": 53
+              },
+              "unstable": {
+                "correct": 19,
+                "gains": 14,
+                "losses": 2,
+                "n": 37,
+                "ties": 0,
+                "wrong": 18
+              }
+            },
+            "rare": {
+              "stable": {
+                "correct": 18,
+                "gains": 5,
+                "losses": 7,
+                "n": 23,
+                "ties": 0,
+                "wrong": 5
+              },
+              "unstable": {
+                "correct": 1,
+                "gains": 2,
+                "losses": 0,
+                "n": 3,
+                "ties": 0,
+                "wrong": 2
+              }
+            },
+            "usual": {
+              "stable": {
+                "correct": 76,
+                "gains": 41,
+                "losses": 10,
+                "n": 124,
+                "ties": 0,
+                "wrong": 48
+              },
+              "unstable": {
+                "correct": 18,
+                "gains": 12,
+                "losses": 2,
+                "n": 34,
+                "ties": 0,
+                "wrong": 16
+              }
+            }
+          },
+          "expected_random_net": 10.274765491428308,
+          "vs": {
+            "fixed_main_vs_fixed_low": {
+              "ci_pp": [
+                -4.782608695652174,
+                2.9535864978902953
+              ],
+              "delta_pp": -0.8333333333333334,
+              "gains": 9,
+              "losses": 11
+            },
+            "fixed_main_vs_fixed_pose": {
+              "ci_pp": [
+                -3.60009009009009,
+                0.4630167958656322
+              ],
+              "delta_pp": -1.25,
+              "gains": 1,
+              "losses": 4
+            },
+            "main_vs_always": {
+              "ci_pp": [
+                -5.7524400014567165,
+                0.823045267489712
+              ],
+              "delta_pp": -2.5,
+              "gains": 5,
+              "losses": 11
+            },
+            "main_vs_pose": {
+              "ci_pp": [
+                -4.958677685950414,
+                -0.411522633744856
+              ],
+              "delta_pp": -2.5,
+              "gains": 1,
+              "losses": 7
+            },
+            "unstable_vs_matched_low": {
+              "ci_pp": [
+                -3.8461538461538463,
+                2.1741503702297287
+              ],
+              "delta_pp": -0.8333333333333334,
+              "gains": 7,
+              "losses": 9
+            }
+          }
+        },
+        "BA": {
+          "arms": {
+            "always": {
+              "ci_pp": [
+                -23.348333574059364,
+                -10.788068750894269
+              ],
+              "correct": 152,
+              "delta_pp": -17.083333333333332,
+              "flip_correct": 69,
+              "gains": 19,
+              "inputs": 480,
+              "losses": 60,
+              "selected": 184,
+              "ties": 0
+            },
+            "confidence": {
+              "ci_pp": [
+                -1.3100436681222707,
+                3.9844621513944167
+              ],
+              "correct": 196,
+              "delta_pp": 1.25,
+              "flip_correct": 185,
+              "gains": 7,
+              "inputs": 556,
+              "losses": 4,
+              "selected": 38,
+              "ties": 0
+            },
+            "fixed_confidence": {
+              "ci_pp": [
+                -2.553191489361702,
+                3.3472803347280333
+              ],
+              "correct": 194,
+              "delta_pp": 0.4166666666666667,
+              "flip_correct": 177,
+              "gains": 7,
+              "inputs": 572,
+              "losses": 6,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_low": {
+              "ci_pp": [
+                -3.0438105183216253,
+                3.9840637450199203
+              ],
+              "correct": 194,
+              "delta_pp": 0.4166666666666667,
+              "flip_correct": 183,
+              "gains": 11,
+              "inputs": 572,
+              "losses": 10,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_main": {
+              "ci_pp": [
+                -0.8888888888888888,
+                5.2845976146986136
+              ],
+              "correct": 198,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 181,
+              "gains": 11,
+              "inputs": 572,
+              "losses": 6,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_pose": {
+              "ci_pp": [
+                -0.8849557522123894,
+                5.349794238683128
+              ],
+              "correct": 198,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 181,
+              "gains": 10,
+              "inputs": 572,
+              "losses": 5,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_response": {
+              "ci_pp": [
+                -4.661016949152542,
+                2.083551255230122
+              ],
+              "correct": 190,
+              "delta_pp": -1.25,
+              "flip_correct": 177,
+              "gains": 7,
+              "inputs": 572,
+              "losses": 10,
+              "selected": 46,
+              "ties": 0
+            },
+            "main": {
+              "ci_pp": [
+                -1.2875536480686696,
+                4.741379310344827
+              ],
+              "correct": 197,
+              "delta_pp": 1.6666666666666667,
+              "flip_correct": 181,
+              "gains": 9,
+              "inputs": 552,
+              "losses": 5,
+              "selected": 36,
+              "ties": 0
+            },
+            "matched_low": {
+              "ci_pp": [
+                -1.2658227848101267,
+                4.782608695652174
+              ],
+              "correct": 197,
+              "delta_pp": 1.6666666666666667,
+              "flip_correct": 190,
+              "gains": 10,
+              "inputs": 550,
+              "losses": 6,
+              "selected": 35,
+              "ties": 0
+            },
+            "never": {
+              "ci_pp": [
+                0.0,
+                0.0
+              ],
+              "correct": 193,
+              "delta_pp": 0.0,
+              "flip_correct": 193,
+              "gains": 0,
+              "inputs": 480,
+              "losses": 0,
+              "selected": 0,
+              "ties": 0
+            },
+            "pose": {
+              "ci_pp": [
+                -2.1645021645021645,
+                3.8461538461538463
+              ],
+              "correct": 195,
+              "delta_pp": 0.8333333333333334,
+              "flip_correct": 184,
+              "gains": 8,
+              "inputs": 562,
+              "losses": 6,
+              "selected": 41,
+              "ties": 0
+            },
+            "rare": {
+              "ci_pp": [
+                -3.1746031746031744,
+                2.9787234042553195
+              ],
+              "correct": 193,
+              "delta_pp": 0.0,
+              "flip_correct": 181,
+              "gains": 7,
+              "inputs": 532,
+              "losses": 7,
+              "selected": 26,
+              "ties": 0
+            },
+            "response": {
+              "ci_pp": [
+                -2.928870292887029,
+                2.880658436213992
+              ],
+              "correct": 193,
+              "delta_pp": 0.0,
+              "flip_correct": 181,
+              "gains": 6,
+              "inputs": 548,
+              "losses": 6,
+              "selected": 34,
+              "ties": 0
+            },
+            "unstable": {
+              "ci_pp": [
+                -4.201680672268908,
+                2.564102564102564
+              ],
+              "correct": 191,
+              "delta_pp": -0.8333333333333334,
+              "flip_correct": 186,
+              "gains": 9,
+              "inputs": 550,
+              "losses": 11,
+              "selected": 35,
+              "ties": 0
+            }
+          },
+          "diagnostic": {
+            "all": {
+              "stable": {
+                "correct": 133,
+                "gains": 10,
+                "losses": 49,
+                "n": 149,
+                "ties": 0,
+                "wrong": 16
+              },
+              "unstable": {
+                "correct": 21,
+                "gains": 9,
+                "losses": 11,
+                "n": 35,
+                "ties": 0,
+                "wrong": 14
+              }
+            },
+            "rare": {
+              "stable": {
+                "correct": 18,
+                "gains": 3,
+                "losses": 6,
+                "n": 21,
+                "ties": 0,
+                "wrong": 3
+              },
+              "unstable": {
+                "correct": 1,
+                "gains": 4,
+                "losses": 1,
+                "n": 5,
+                "ties": 0,
+                "wrong": 4
+              }
+            },
+            "usual": {
+              "stable": {
+                "correct": 115,
+                "gains": 7,
+                "losses": 43,
+                "n": 128,
+                "ties": 0,
+                "wrong": 13
+              },
+              "unstable": {
+                "correct": 20,
+                "gains": 5,
+                "losses": 10,
+                "n": 30,
+                "ties": 0,
+                "wrong": 10
+              }
+            }
+          },
+          "expected_random_net": -10.274765491428308,
+          "vs": {
+            "fixed_main_vs_fixed_low": {
+              "ci_pp": [
+                -1.6736401673640167,
+                5.02092050209205
+              ],
+              "delta_pp": 1.6666666666666667,
+              "gains": 11,
+              "losses": 7
+            },
+            "fixed_main_vs_fixed_pose": {
+              "ci_pp": [
+                -2.575107296137339,
+                2.5423728813559325
+              ],
+              "delta_pp": 0.0,
+              "gains": 5,
+              "losses": 5
+            },
+            "main_vs_always": {
+              "ci_pp": [
+                12.775096072734089,
+                24.696356275303643
+              ],
+              "delta_pp": 18.75,
+              "gains": 55,
+              "losses": 10
+            },
+            "main_vs_pose": {
+              "ci_pp": [
+                -1.3274336283185841,
+                3.2388663967611335
+              ],
+              "delta_pp": 0.8333333333333334,
+              "gains": 5,
+              "losses": 3
+            },
+            "unstable_vs_matched_low": {
+              "ci_pp": [
+                -5.200434782608696,
+                0.0
+              ],
+              "delta_pp": -2.5,
+              "gains": 2,
+              "losses": 8
+            }
+          }
+        },
+        "BS": {
+          "arms": {
+            "always": {
+              "ci_pp": [
+                -6.303060749991696,
+                5.577689243027888
+              ],
+              "correct": 198,
+              "delta_pp": -0.4166666666666667,
+              "flip_correct": 75,
+              "gains": 23,
+              "inputs": 480,
+              "losses": 24,
+              "selected": 184,
+              "ties": 0
+            },
+            "confidence": {
+              "ci_pp": [
+                -0.8583690987124464,
+                8.560311284046692
+              ],
+              "correct": 208,
+              "delta_pp": 3.75,
+              "flip_correct": 155,
+              "gains": 19,
+              "inputs": 664,
+              "losses": 10,
+              "selected": 92,
+              "ties": 0
+            },
+            "fixed_confidence": {
+              "ci_pp": [
+                1.3157894736842104,
+                8.16326530612245
+              ],
+              "correct": 210,
+              "delta_pp": 4.583333333333333,
+              "flip_correct": 185,
+              "gains": 12,
+              "inputs": 572,
+              "losses": 1,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_low": {
+              "ci_pp": [
+                0.4273049645390072,
+                8.163644640012134
+              ],
+              "correct": 209,
+              "delta_pp": 4.166666666666666,
+              "flip_correct": 189,
+              "gains": 14,
+              "inputs": 572,
+              "losses": 4,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_main": {
+              "ci_pp": [
+                -1.2711864406779663,
+                5.737704918032787
+              ],
+              "correct": 204,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 181,
+              "gains": 9,
+              "inputs": 572,
+              "losses": 4,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_pose": {
+              "ci_pp": [
+                1.3157894736842104,
+                8.16326530612245
+              ],
+              "correct": 210,
+              "delta_pp": 4.583333333333333,
+              "flip_correct": 185,
+              "gains": 12,
+              "inputs": 572,
+              "losses": 1,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_response": {
+              "ci_pp": [
+                -1.3513513513513513,
+                5.932203389830509
+              ],
+              "correct": 204,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 183,
+              "gains": 10,
+              "inputs": 572,
+              "losses": 5,
+              "selected": 46,
+              "ties": 0
+            },
+            "main": {
+              "ci_pp": [
+                -1.3397402230122812,
+                7.489262114537441
+              ],
+              "correct": 206,
+              "delta_pp": 2.9166666666666665,
+              "flip_correct": 157,
+              "gains": 16,
+              "inputs": 648,
+              "losses": 9,
+              "selected": 84,
+              "ties": 0
+            },
+            "matched_low": {
+              "ci_pp": [
+                0.8298755186721992,
+                8.064516129032258
+              ],
+              "correct": 209,
+              "delta_pp": 4.166666666666666,
+              "flip_correct": 196,
+              "gains": 13,
+              "inputs": 550,
+              "losses": 3,
+              "selected": 35,
+              "ties": 0
+            },
+            "never": {
+              "ci_pp": [
+                0.0,
+                0.0
+              ],
+              "correct": 199,
+              "delta_pp": 0.0,
+              "flip_correct": 199,
+              "gains": 0,
+              "inputs": 480,
+              "losses": 0,
+              "selected": 0,
+              "ties": 0
+            },
+            "pose": {
+              "ci_pp": [
+                -1.2295081967213115,
+                7.924652979802176
+              ],
+              "correct": 207,
+              "delta_pp": 3.3333333333333335,
+              "flip_correct": 154,
+              "gains": 17,
+              "inputs": 658,
+              "losses": 9,
+              "selected": 89,
+              "ties": 0
+            },
+            "rare": {
+              "ci_pp": [
+                -5.508474576271186,
+                1.255361977426952
+              ],
+              "correct": 194,
+              "delta_pp": -2.083333333333333,
+              "flip_correct": 187,
+              "gains": 6,
+              "inputs": 532,
+              "losses": 11,
+              "selected": 26,
+              "ties": 0
+            },
+            "response": {
+              "ci_pp": [
+                -0.8333333333333334,
+                8.438818565400844
+              ],
+              "correct": 208,
+              "delta_pp": 3.75,
+              "flip_correct": 157,
+              "gains": 18,
+              "inputs": 656,
+              "losses": 9,
+              "selected": 88,
+              "ties": 0
+            },
+            "unstable": {
+              "ci_pp": [
+                -0.8695652173913043,
+                5.310187871753947
+              ],
+              "correct": 204,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 192,
+              "gains": 10,
+              "inputs": 550,
+              "losses": 5,
+              "selected": 35,
+              "ties": 0
+            }
+          },
+          "diagnostic": {
+            "all": {
+              "stable": {
+                "correct": 133,
+                "gains": 13,
+                "losses": 19,
+                "n": 149,
+                "ties": 0,
+                "wrong": 16
+              },
+              "unstable": {
+                "correct": 21,
+                "gains": 10,
+                "losses": 5,
+                "n": 35,
+                "ties": 0,
+                "wrong": 14
+              }
+            },
+            "rare": {
+              "stable": {
+                "correct": 18,
+                "gains": 3,
+                "losses": 10,
+                "n": 21,
+                "ties": 0,
+                "wrong": 3
+              },
+              "unstable": {
+                "correct": 1,
+                "gains": 3,
+                "losses": 1,
+                "n": 5,
+                "ties": 0,
+                "wrong": 4
+              }
+            },
+            "usual": {
+              "stable": {
+                "correct": 115,
+                "gains": 10,
+                "losses": 9,
+                "n": 128,
+                "ties": 0,
+                "wrong": 13
+              },
+              "unstable": {
+                "correct": 20,
+                "gains": 7,
+                "losses": 4,
+                "n": 30,
+                "ties": 0,
+                "wrong": 10
+              }
+            }
+          },
+          "expected_random_net": -0.17956348289512192,
+          "vs": {
+            "fixed_main_vs_fixed_low": {
+              "ci_pp": [
+                -4.680851063829787,
+                0.4016064257028112
+              ],
+              "delta_pp": -2.083333333333333,
+              "gains": 2,
+              "losses": 7
+            },
+            "fixed_main_vs_fixed_pose": {
+              "ci_pp": [
+                -4.959192071602483,
+                -0.4081217852994863
+              ],
+              "delta_pp": -2.5,
+              "gains": 1,
+              "losses": 7
+            },
+            "main_vs_always": {
+              "ci_pp": [
+                -0.41841004184100417,
+                7.203389830508475
+              ],
+              "delta_pp": 3.3333333333333335,
+              "gains": 15,
+              "losses": 7
+            },
+            "main_vs_pose": {
+              "ci_pp": [
+                -1.984126984126984,
+                0.8695652173913043
+              ],
+              "delta_pp": -0.4166666666666667,
+              "gains": 1,
+              "losses": 2
+            },
+            "unstable_vs_matched_low": {
+              "ci_pp": [
+                -4.838709677419355,
+                0.4291845493562232
+              ],
+              "delta_pp": -2.083333333333333,
+              "gains": 2,
+              "losses": 7
+            }
+          }
+        },
+        "SB": {
+          "arms": {
+            "always": {
+              "ci_pp": [
+                -5.577689243027888,
+                6.303060749991689
+              ],
+              "correct": 199,
+              "delta_pp": 0.4166666666666667,
+              "flip_correct": 76,
+              "gains": 24,
+              "inputs": 480,
+              "losses": 23,
+              "selected": 184,
+              "ties": 0
+            },
+            "confidence": {
+              "ci_pp": [
+                -0.8368200836820083,
+                7.563025210084033
+              ],
+              "correct": 206,
+              "delta_pp": 3.3333333333333335,
+              "flip_correct": 140,
+              "gains": 17,
+              "inputs": 680,
+              "losses": 9,
+              "selected": 100,
+              "ties": 0
+            },
+            "fixed_confidence": {
+              "ci_pp": [
+                -2.904564315352697,
+                2.8688524590163933
+              ],
+              "correct": 198,
+              "delta_pp": 0.0,
+              "flip_correct": 170,
+              "gains": 6,
+              "inputs": 572,
+              "losses": 6,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_low": {
+              "ci_pp": [
+                -0.819672131147541,
+                6.779661016949152
+              ],
+              "correct": 205,
+              "delta_pp": 2.9166666666666665,
+              "flip_correct": 186,
+              "gains": 14,
+              "inputs": 572,
+              "losses": 7,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_main": {
+              "ci_pp": [
+                -1.3100436681222707,
+                5.676855895196507
+              ],
+              "correct": 203,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 180,
+              "gains": 12,
+              "inputs": 572,
+              "losses": 7,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_pose": {
+              "ci_pp": [
+                -2.390677290836653,
+                4.149377593360995
+              ],
+              "correct": 200,
+              "delta_pp": 0.8333333333333334,
+              "flip_correct": 174,
+              "gains": 9,
+              "inputs": 572,
+              "losses": 7,
+              "selected": 46,
+              "ties": 0
+            },
+            "fixed_response": {
+              "ci_pp": [
+                -0.8849557522123894,
+                5.2845976146986136
+              ],
+              "correct": 203,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 176,
+              "gains": 10,
+              "inputs": 572,
+              "losses": 5,
+              "selected": 46,
+              "ties": 0
+            },
+            "main": {
+              "ci_pp": [
+                -1.2821888412017166,
+                7.258064516129033
+              ],
+              "correct": 205,
+              "delta_pp": 2.9166666666666665,
+              "flip_correct": 142,
+              "gains": 17,
+              "inputs": 676,
+              "losses": 10,
+              "selected": 98,
+              "ties": 0
+            },
+            "matched_low": {
+              "ci_pp": [
+                -1.2875536480686696,
+                2.34375
+              ],
+              "correct": 199,
+              "delta_pp": 0.4166666666666667,
+              "flip_correct": 197,
+              "gains": 3,
+              "inputs": 494,
+              "losses": 2,
+              "selected": 7,
+              "ties": 0
+            },
+            "never": {
+              "ci_pp": [
+                0.0,
+                0.0
+              ],
+              "correct": 198,
+              "delta_pp": 0.0,
+              "flip_correct": 198,
+              "gains": 0,
+              "inputs": 480,
+              "losses": 0,
+              "selected": 0,
+              "ties": 0
+            },
+            "pose": {
+              "ci_pp": [
+                -0.8368200836820083,
+                7.563025210084033
+              ],
+              "correct": 206,
+              "delta_pp": 3.3333333333333335,
+              "flip_correct": 139,
+              "gains": 17,
+              "inputs": 682,
+              "losses": 9,
+              "selected": 101,
+              "ties": 0
+            },
+            "rare": {
+              "ci_pp": [
+                -1.2553619774269538,
+                5.508474576271186
+              ],
+              "correct": 203,
+              "delta_pp": 2.083333333333333,
+              "flip_correct": 196,
+              "gains": 11,
+              "inputs": 532,
+              "losses": 6,
+              "selected": 26,
+              "ties": 0
+            },
+            "response": {
+              "ci_pp": [
+                -0.8368200836820083,
+                7.600582959641247
+              ],
+              "correct": 206,
+              "delta_pp": 3.3333333333333335,
+              "flip_correct": 144,
+              "gains": 17,
+              "inputs": 672,
+              "losses": 9,
+              "selected": 96,
+              "ties": 0
+            },
+            "trigger": {
+              "ci_pp": [
+                0.781174002918288,
+                7.929515418502203
+              ],
+              "correct": 208,
+              "delta_pp": 4.166666666666666,
+              "flip_correct": 142,
+              "gains": 15,
+              "inputs": 676,
+              "losses": 5,
+              "selected": 98,
+              "ties": 0
+            },
+            "unstable": {
+              "ci_pp": [
+                -1.2987012987012987,
+                2.3346303501945527
+              ],
+              "correct": 199,
+              "delta_pp": 0.4166666666666667,
+              "flip_correct": 197,
+              "gains": 3,
+              "inputs": 494,
+              "losses": 2,
+              "selected": 7,
+              "ties": 0
+            }
+          },
+          "diagnostic": {
+            "all": {
+              "stable": {
+                "correct": 149,
+                "gains": 21,
+                "losses": 21,
+                "n": 177,
+                "ties": 0,
+                "wrong": 28
+              },
+              "unstable": {
+                "correct": 4,
+                "gains": 3,
+                "losses": 2,
+                "n": 7,
+                "ties": 0,
+                "wrong": 3
+              }
+            },
+            "rare": {
+              "stable": {
+                "correct": 12,
+                "gains": 10,
+                "losses": 5,
+                "n": 23,
+                "ties": 0,
+                "wrong": 11
+              },
+              "unstable": {
+                "correct": 2,
+                "gains": 1,
+                "losses": 1,
+                "n": 3,
+                "ties": 0,
+                "wrong": 1
+              }
+            },
+            "usual": {
+              "stable": {
+                "correct": 137,
+                "gains": 11,
+                "losses": 16,
+                "n": 154,
+                "ties": 0,
+                "wrong": 17
+              },
+              "unstable": {
+                "correct": 2,
+                "gains": 2,
+                "losses": 1,
+                "n": 4,
+                "ties": 0,
+                "wrong": 2
+              }
+            }
+          },
+          "expected_random_net": 0.17956348289512192,
+          "vs": {
+            "fixed_main_vs_fixed_low": {
+              "ci_pp": [
+                -4.313725490196078,
+                2.6200873362445414
+              ],
+              "delta_pp": -0.8333333333333334,
+              "gains": 8,
+              "losses": 10
+            },
+            "fixed_main_vs_fixed_pose": {
+              "ci_pp": [
+                -0.425531914893617,
+                3.1533757077235305
+              ],
+              "delta_pp": 1.25,
+              "gains": 4,
+              "losses": 1
+            },
+            "main_vs_always": {
+              "ci_pp": [
+                -1.3215859030837005,
+                6.79264150943396
+              ],
+              "delta_pp": 2.5,
+              "gains": 13,
+              "losses": 7
+            },
+            "main_vs_pose": {
+              "ci_pp": [
+                -1.9020617797034802,
+                0.8695652173913043
+              ],
+              "delta_pp": -0.4166666666666667,
+              "gains": 1,
+              "losses": 2
+            },
+            "unstable_vs_matched_low": {
+              "ci_pp": [
+                -1.680672268907563,
+                1.6530640238674918
+              ],
+              "delta_pp": 0.0,
+              "gains": 2,
+              "losses": 2
+            }
+          }
+        }
+      },
+      "full_SB": {
+        "arms": {
+          "always": {
+            "ci_pp": [
+              -4.093567251461988,
+              4.776119402985075
+            ],
+            "correct": 262,
+            "delta_pp": 0.30864197530864196,
+            "flip_correct": 139,
+            "gains": 24,
+            "inputs": 648,
+            "losses": 23,
+            "selected": 184,
+            "ties": 0
+          },
+          "confidence": {
+            "ci_pp": [
+              -0.6006006006006006,
+              5.607476635514018
+            ],
+            "correct": 269,
+            "delta_pp": 2.4691358024691357,
+            "flip_correct": 203,
+            "gains": 17,
+            "inputs": 848,
+            "losses": 9,
+            "selected": 100,
+            "ties": 0
+          },
+          "fixed_confidence": {
+            "ci_pp": [
+              -2.1148036253776437,
+              2.127659574468085
+            ],
+            "correct": 261,
+            "delta_pp": 0.0,
+            "flip_correct": 233,
+            "gains": 6,
+            "inputs": 740,
+            "losses": 6,
+            "selected": 46,
+            "ties": 0
+          },
+          "fixed_low": {
+            "ci_pp": [
+              -0.600645826549441,
+              5.059523809523809
+            ],
+            "correct": 268,
+            "delta_pp": 2.1604938271604937,
+            "flip_correct": 249,
+            "gains": 14,
+            "inputs": 740,
+            "losses": 7,
+            "selected": 46,
+            "ties": 0
+          },
+          "fixed_main": {
+            "ci_pp": [
+              -0.967741935483871,
+              4.191665056982807
+            ],
+            "correct": 266,
+            "delta_pp": 1.5432098765432098,
+            "flip_correct": 243,
+            "gains": 12,
+            "inputs": 740,
+            "losses": 7,
+            "selected": 46,
+            "ties": 0
+          },
+          "fixed_pose": {
+            "ci_pp": [
+              -1.812688821752266,
+              3.058103975535168
+            ],
+            "correct": 263,
+            "delta_pp": 0.6172839506172839,
+            "flip_correct": 237,
+            "gains": 9,
+            "inputs": 740,
+            "losses": 7,
+            "selected": 46,
+            "ties": 0
+          },
+          "fixed_response": {
+            "ci_pp": [
+              -0.6600660066006601,
+              3.896103896103896
+            ],
+            "correct": 266,
+            "delta_pp": 1.5432098765432098,
+            "flip_correct": 239,
+            "gains": 10,
+            "inputs": 740,
+            "losses": 5,
+            "selected": 46,
+            "ties": 0
+          },
+          "main": {
+            "ci_pp": [
+              -0.9345794392523363,
+              5.329153605015674
+            ],
+            "correct": 268,
+            "delta_pp": 2.1604938271604937,
+            "flip_correct": 205,
+            "gains": 17,
+            "inputs": 844,
+            "losses": 10,
+            "selected": 98,
+            "ties": 0
+          },
+          "matched_low": {
+            "ci_pp": [
+              -0.974025974025974,
+              1.6556748746844236
+            ],
+            "correct": 262,
+            "delta_pp": 0.30864197530864196,
+            "flip_correct": 260,
+            "gains": 3,
+            "inputs": 662,
+            "losses": 2,
+            "selected": 7,
+            "ties": 0
+          },
+          "never": {
+            "ci_pp": [
+              0.0,
+              0.0
+            ],
+            "correct": 261,
+            "delta_pp": 0.0,
+            "flip_correct": 261,
+            "gains": 0,
+            "inputs": 648,
+            "losses": 0,
+            "selected": 0,
+            "ties": 0
+          },
+          "pose": {
+            "ci_pp": [
+              -0.6006006006006006,
+              5.607476635514018
+            ],
+            "correct": 269,
+            "delta_pp": 2.4691358024691357,
+            "flip_correct": 202,
+            "gains": 17,
+            "inputs": 850,
+            "losses": 9,
+            "selected": 101,
+            "ties": 0
+          },
+          "rare": {
+            "ci_pp": [
+              -0.911854103343465,
+              4.0625
+            ],
+            "correct": 266,
+            "delta_pp": 1.5432098765432098,
+            "flip_correct": 259,
+            "gains": 11,
+            "inputs": 700,
+            "losses": 6,
+            "selected": 26,
+            "ties": 0
+          },
+          "response": {
+            "ci_pp": [
+              -0.6172839506172839,
+              5.574132111861132
+            ],
+            "correct": 269,
+            "delta_pp": 2.4691358024691357,
+            "flip_correct": 207,
+            "gains": 17,
+            "inputs": 840,
+            "losses": 9,
+            "selected": 96,
+            "ties": 0
+          },
+          "trigger": {
+            "ci_pp": [
+              0.5796266132063652,
+              5.806550261418565
+            ],
+            "correct": 271,
+            "delta_pp": 3.0864197530864197,
+            "flip_correct": 205,
+            "gains": 15,
+            "inputs": 844,
+            "losses": 5,
+            "selected": 98,
+            "ties": 0
+          },
+          "unstable": {
+            "ci_pp": [
+              -0.9771986970684038,
+              1.678135769998182
+            ],
+            "correct": 262,
+            "delta_pp": 0.30864197530864196,
+            "flip_correct": 260,
+            "gains": 3,
+            "inputs": 662,
+            "losses": 2,
+            "selected": 7,
+            "ties": 0
+          }
+        },
+        "diagnostic": {
+          "all": {
+            "stable": {
+              "correct": 149,
+              "gains": 21,
+              "losses": 21,
+              "n": 177,
+              "ties": 0,
+              "wrong": 28
+            },
+            "unstable": {
+              "correct": 4,
+              "gains": 3,
+              "losses": 2,
+              "n": 7,
+              "ties": 0,
+              "wrong": 3
+            }
+          },
+          "rare": {
+            "stable": {
+              "correct": 12,
+              "gains": 10,
+              "losses": 5,
+              "n": 23,
+              "ties": 0,
+              "wrong": 11
+            },
+            "unstable": {
+              "correct": 2,
+              "gains": 1,
+              "losses": 1,
+              "n": 3,
+              "ties": 0,
+              "wrong": 1
+            }
+          },
+          "usual": {
+            "stable": {
+              "correct": 137,
+              "gains": 11,
+              "losses": 16,
+              "n": 154,
+              "ties": 0,
+              "wrong": 17
+            },
+            "unstable": {
+              "correct": 2,
+              "gains": 2,
+              "losses": 1,
+              "n": 4,
+              "ties": 0,
+              "wrong": 2
+            }
+          }
+        },
+        "expected_random_net": 0.17956348289512192,
+        "vs": {
+          "fixed_main_vs_fixed_low": {
+            "ci_pp": [
+              -3.2352941176470593,
+              1.8927444794952681
+            ],
+            "delta_pp": -0.6172839506172839,
+            "gains": 8,
+            "losses": 10
+          },
+          "fixed_main_vs_fixed_pose": {
+            "ci_pp": [
+              -0.3154823703230443,
+              2.381130063965882
+            ],
+            "delta_pp": 0.9259259259259258,
+            "gains": 4,
+            "losses": 1
+          },
+          "main_vs_always": {
+            "ci_pp": [
+              -0.9934599898792106,
+              4.95362806776846
+            ],
+            "delta_pp": 1.8518518518518516,
+            "gains": 13,
+            "losses": 7
+          },
+          "main_vs_pose": {
+            "ci_pp": [
+              -1.4535943114787442,
+              0.6472491909385114
+            ],
+            "delta_pp": -0.30864197530864196,
+            "gains": 1,
+            "losses": 2
+          },
+          "unstable_vs_matched_low": {
+            "ci_pp": [
+              -1.238390092879257,
+              1.2461059190031152
+            ],
+            "delta_pp": 0.0,
+            "gains": 2,
+            "losses": 2
+          }
+        }
+      },
+      "fusion": {
+        "arms": {
+          "AB_extended": {
+            "ci_pp": [
+              13.36206896551724,
+              25.777864583333333
+            ],
+            "correct": 199,
+            "delta_pp": 19.583333333333332,
+            "flip_correct": 110,
+            "gains": 57,
+            "inputs": 848,
+            "losses": 10,
+            "selected": 184,
+            "ties": 0
+          },
+          "AB_plain": {
+            "ci_pp": [
+              14.344262295081966,
+              26.52196095829636
+            ],
+            "correct": 201,
+            "delta_pp": 20.416666666666668,
+            "flip_correct": 110,
+            "gains": 58,
+            "inputs": 848,
+            "losses": 9,
+            "selected": 184,
+            "ties": 0
+          },
+          "SA_extended": {
+            "ci_pp": [
+              -1.3215859030837005,
+              2.2222222222222223
+            ],
+            "correct": 199,
+            "delta_pp": 0.4166666666666667,
+            "flip_correct": 76,
+            "gains": 3,
+            "inputs": 848,
+            "losses": 2,
+            "selected": 184,
+            "ties": 0
+          },
+          "SA_plain": {
+            "ci_pp": [
+              -1.2295081967213115,
+              3.7344398340248963
+            ],
+            "correct": 201,
+            "delta_pp": 1.25,
+            "flip_correct": 76,
+            "gains": 6,
+            "inputs": 848,
+            "losses": 3,
+            "selected": 184,
+            "ties": 0
+          },
+          "SB_extended": {
+            "ci_pp": [
+              0.8,
+              9.54356846473029
+            ],
+            "correct": 210,
+            "delta_pp": 5.0,
+            "flip_correct": 76,
+            "gains": 21,
+            "inputs": 848,
+            "losses": 9,
+            "selected": 184,
+            "ties": 0
+          },
+          "SB_plain": {
+            "ci_pp": [
+              2.2318948412698414,
+              10.549037768858694
+            ],
+            "correct": 213,
+            "delta_pp": 6.25,
+            "flip_correct": 76,
+            "gains": 21,
+            "inputs": 848,
+            "losses": 6,
+            "selected": 184,
+            "ties": 0
+          }
+        },
+        "vs": {
+          "S": {
+            "ci_pp": [
+              0.8,
+              9.54356846473029
+            ],
+            "delta_pp": 5.0,
+            "gains": 21,
+            "losses": 9
+          },
+          "SA_extended": {
+            "ci_pp": [
+              0.8032128514056224,
+              8.695652173913043
+            ],
+            "delta_pp": 4.583333333333333,
+            "gains": 18,
+            "losses": 7
+          },
+          "SB_plain": {
+            "ci_pp": [
+              -3.4782608695652173,
+              0.8403361344537815
+            ],
+            "delta_pp": -1.25,
+            "gains": 2,
+            "losses": 5
+          }
+        }
+      },
+      "pass_fusion": false,
+      "pass_review": false
+    }
+  },
+  "protocol": "7c3682f829c27e7fa9d57ebe1f3a0f15805fe3b3ddf103f7cc1372ba28f85a4c",
+  "quotas": [
+    17,
+    10,
+    8,
+    11
+  ],
+  "review": false,
+  "scripts": {
+    "mq16_score": "fcf0046fdc2c4b3f608c631d82cfc1facc42b75cf45e9d5d91a05ecfca2e8e05",
+    "mq28_fit": "7122f36a95a5b6f01f653166be7cf6715599961f4a64e4ff2a84b882079e8131",
+    "mq28_heads": "f6e5fe715bec4f4f0b2d6f4975533784d47f9e519e4c8c3b214423343da71197",
+    "mq28_score": "e50c9ebff3ed67a46be623a76b033e8812b1b41cf3ba01e26b4d639a292f109d"
+  },
+  "seed": 20261226,
+  "support": {
+    "available": {
+      "folds": [
+        67,
+        38,
+        34,
+        45
+      ],
+      "n": 184,
+      "prompts": 158
+    },
+    "common": {
+      "folds": [
+        77,
+        55,
+        52,
+        56
+      ],
+      "n": 240,
+      "prompts": 199
+    },
+    "full": {
+      "folds": [
+        101,
+        78,
+        70,
+        75
+      ],
+      "n": 324,
+      "prompts": 252
+    }
+  }
+}
