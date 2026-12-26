@@ -1,0 +1,1989 @@
+{
+  "code": "eb4441e1bd606cd6e770ba44c389d50d86fe74b2797a7287eb603f5d95a72b90",
+  "draws": 10000,
+  "features": {
+    "Qwen3-VL-8B-Instruct": "cda4f2d7c6920734c2d626f379055d4085e4c5b6c4d1d2d1a99588686ad38bba",
+    "Qwen3.5-4B": "5db50e793818530d837b910c52dcaba469d9a07af8b4866a352787bd281bc9fb"
+  },
+  "gate": false,
+  "hand_overlap": {
+    "center": {
+      "both_wrong_twice": 5,
+      "changed": {
+        "both": 0,
+        "first": 1,
+        "neither": 31,
+        "second": 2
+      },
+      "common_wrong_left": 4,
+      "decisions_wrong_both": 10,
+      "four": {
+        "both": 7,
+        "first": 2,
+        "neither": 6,
+        "second": 2
+      },
+      "images": 34,
+      "pairs_with_common_miss": 5,
+      "two_wrong": {
+        "both": 5,
+        "first": 2,
+        "neither": 26,
+        "second": 1
+      }
+    },
+    "dual": {
+      "both_wrong_twice": 5,
+      "changed": {
+        "both": 0,
+        "first": 1,
+        "neither": 31,
+        "second": 2
+      },
+      "common_wrong_left": 4,
+      "decisions_wrong_both": 10,
+      "four": {
+        "both": 7,
+        "first": 2,
+        "neither": 6,
+        "second": 2
+      },
+      "images": 34,
+      "pairs_with_common_miss": 5,
+      "two_wrong": {
+        "both": 5,
+        "first": 2,
+        "neither": 26,
+        "second": 1
+      }
+    },
+    "gap": {
+      "both_wrong_twice": 5,
+      "changed": {
+        "both": 0,
+        "first": 2,
+        "neither": 30,
+        "second": 2
+      },
+      "common_wrong_left": 4,
+      "decisions_wrong_both": 10,
+      "four": {
+        "both": 7,
+        "first": 2,
+        "neither": 6,
+        "second": 2
+      },
+      "images": 34,
+      "pairs_with_common_miss": 5,
+      "two_wrong": {
+        "both": 5,
+        "first": 1,
+        "neither": 27,
+        "second": 1
+      }
+    },
+    "shuffle": {
+      "both_wrong_twice": 5,
+      "changed": {
+        "both": 0,
+        "first": 1,
+        "neither": 31,
+        "second": 2
+      },
+      "common_wrong_left": 4,
+      "decisions_wrong_both": 10,
+      "four": {
+        "both": 7,
+        "first": 2,
+        "neither": 6,
+        "second": 2
+      },
+      "images": 34,
+      "pairs_with_common_miss": 5,
+      "two_wrong": {
+        "both": 5,
+        "first": 2,
+        "neither": 26,
+        "second": 1
+      }
+    },
+    "weight": {
+      "both_wrong_twice": 5,
+      "changed": {
+        "both": 0,
+        "first": 1,
+        "neither": 31,
+        "second": 2
+      },
+      "common_wrong_left": 4,
+      "decisions_wrong_both": 10,
+      "four": {
+        "both": 7,
+        "first": 2,
+        "neither": 6,
+        "second": 2
+      },
+      "images": 34,
+      "pairs_with_common_miss": 5,
+      "two_wrong": {
+        "both": 5,
+        "first": 2,
+        "neither": 26,
+        "second": 1
+      }
+    }
+  },
+  "model_order": [
+    "Qwen3-VL-8B-Instruct",
+    "Qwen3.5-4B"
+  ],
+  "models": {
+    "Qwen3-VL-8B-Instruct": {
+      "arms": {
+        "center": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.503671577055313,
+              "joint_only": 0.25095365527894536,
+              "neither": 0.1797544234322473,
+              "one_order": 0.029500302903207494,
+              "order_change": 0.12455605001059547,
+              "same_at_least_once": 0.453114513490689,
+              "sign_tie": 0.0,
+              "threshold": 0.28707369660923227,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 728,
+              "four": 107,
+              "joint_only": 44,
+              "n": 175,
+              "neither": 20,
+              "one_order": 2,
+              "order_change": 16,
+              "questions": 1072,
+              "same_at_least_once": 61,
+              "sign_tie": 0,
+              "threshold": 46,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 26,
+              "four": 0,
+              "joint_only": 1,
+              "n": 1,
+              "neither": 0,
+              "one_order": 0,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 1,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 183,
+              "four": 60,
+              "joint_only": 19,
+              "n": 84,
+              "neither": 5,
+              "one_order": 0,
+              "order_change": 4,
+              "questions": 213,
+              "same_at_least_once": 22,
+              "sign_tie": 0,
+              "threshold": 19,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 105,
+              "four": 30,
+              "joint_only": 14,
+              "n": 49,
+              "neither": 3,
+              "one_order": 1,
+              "order_change": 5,
+              "questions": 131,
+              "same_at_least_once": 18,
+              "sign_tie": 0,
+              "threshold": 15,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 105,
+              "four": 5,
+              "joint_only": 4,
+              "n": 18,
+              "neither": 8,
+              "one_order": 1,
+              "order_change": 5,
+              "questions": 245,
+              "same_at_least_once": 10,
+              "sign_tie": 0,
+              "threshold": 4,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 251,
+              "four": 9,
+              "joint_only": 6,
+              "n": 17,
+              "neither": 1,
+              "one_order": 0,
+              "order_change": 1,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 7,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 58,
+              "four": 3,
+              "joint_only": 0,
+              "n": 6,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 1,
+              "questions": 124,
+              "same_at_least_once": 2,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 440,
+              "four": 17,
+              "joint_only": 11,
+              "n": 42,
+              "neither": 12,
+              "one_order": 1,
+              "order_change": 7,
+              "questions": 728,
+              "same_at_least_once": 21,
+              "sign_tie": 0,
+              "threshold": 12,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.707089552238806,
+            "balanced": 0.7069859027305836,
+            "both": 113,
+            "both_wrong": 8,
+            "correct": 758,
+            "correct_left": 364,
+            "correct_right": 394,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 54,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.710820895522388,
+            "balanced": 0.711053025946643,
+            "both": 113,
+            "both_wrong": 10,
+            "correct": 762,
+            "correct_left": 371,
+            "correct_right": 391,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 52,
+            "unresolved": 0
+          }
+        },
+        "dual": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.5050432802525741,
+              "joint_only": 0.25035764553343504,
+              "neither": 0.1791538533457362,
+              "one_order": 0.029037994592175414,
+              "order_change": 0.09035288988267044,
+              "same_at_least_once": 0.43964877242398914,
+              "sign_tie": 0.0,
+              "threshold": 0.28676487180951443,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 731,
+              "four": 108,
+              "joint_only": 44,
+              "n": 175,
+              "neither": 20,
+              "one_order": 2,
+              "order_change": 14,
+              "questions": 1072,
+              "same_at_least_once": 59,
+              "sign_tie": 0,
+              "threshold": 45,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 26,
+              "four": 0,
+              "joint_only": 1,
+              "n": 1,
+              "neither": 0,
+              "one_order": 0,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 1,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 181,
+              "four": 60,
+              "joint_only": 19,
+              "n": 84,
+              "neither": 5,
+              "one_order": 0,
+              "order_change": 5,
+              "questions": 213,
+              "same_at_least_once": 22,
+              "sign_tie": 0,
+              "threshold": 19,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 106,
+              "four": 31,
+              "joint_only": 14,
+              "n": 49,
+              "neither": 3,
+              "one_order": 1,
+              "order_change": 4,
+              "questions": 131,
+              "same_at_least_once": 17,
+              "sign_tie": 0,
+              "threshold": 14,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 105,
+              "four": 5,
+              "joint_only": 4,
+              "n": 18,
+              "neither": 8,
+              "one_order": 1,
+              "order_change": 3,
+              "questions": 245,
+              "same_at_least_once": 9,
+              "sign_tie": 0,
+              "threshold": 4,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 254,
+              "four": 9,
+              "joint_only": 6,
+              "n": 17,
+              "neither": 1,
+              "one_order": 0,
+              "order_change": 1,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 7,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 59,
+              "four": 3,
+              "joint_only": 0,
+              "n": 6,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 1,
+              "questions": 124,
+              "same_at_least_once": 2,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 444,
+              "four": 17,
+              "joint_only": 11,
+              "n": 42,
+              "neither": 12,
+              "one_order": 1,
+              "order_change": 5,
+              "questions": 728,
+              "same_at_least_once": 20,
+              "sign_tie": 0,
+              "threshold": 12,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.7024253731343284,
+            "balanced": 0.7023489640510917,
+            "both": 112,
+            "both_wrong": 10,
+            "correct": 753,
+            "correct_left": 362,
+            "correct_right": 391,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 53,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.7136194029850746,
+            "balanced": 0.7140205969993204,
+            "both": 114,
+            "both_wrong": 10,
+            "correct": 765,
+            "correct_left": 375,
+            "correct_right": 390,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 51,
+            "unresolved": 0
+          }
+        },
+        "gap": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.48363221336977086,
+              "joint_only": 0.27490503664444704,
+              "neither": 0.18406005346772863,
+              "one_order": 0.02964784160937938,
+              "order_change": 0.14659951333932522,
+              "same_at_least_once": 0.47371870683541994,
+              "sign_tie": 0.0,
+              "threshold": 0.3026598915531211,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 727,
+              "four": 103,
+              "joint_only": 48,
+              "n": 175,
+              "neither": 17,
+              "one_order": 6,
+              "order_change": 24,
+              "questions": 1072,
+              "same_at_least_once": 66,
+              "sign_tie": 0,
+              "threshold": 49,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 25,
+              "four": 0,
+              "joint_only": 1,
+              "n": 1,
+              "neither": 0,
+              "one_order": 0,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 1,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 181,
+              "four": 58,
+              "joint_only": 21,
+              "n": 84,
+              "neither": 3,
+              "one_order": 2,
+              "order_change": 8,
+              "questions": 213,
+              "same_at_least_once": 25,
+              "sign_tie": 0,
+              "threshold": 21,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 105,
+              "four": 30,
+              "joint_only": 14,
+              "n": 49,
+              "neither": 3,
+              "one_order": 2,
+              "order_change": 5,
+              "questions": 131,
+              "same_at_least_once": 17,
+              "sign_tie": 0,
+              "threshold": 14,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 105,
+              "four": 4,
+              "joint_only": 5,
+              "n": 18,
+              "neither": 7,
+              "one_order": 1,
+              "order_change": 7,
+              "questions": 245,
+              "same_at_least_once": 12,
+              "sign_tie": 0,
+              "threshold": 6,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 253,
+              "four": 9,
+              "joint_only": 6,
+              "n": 17,
+              "neither": 1,
+              "one_order": 1,
+              "order_change": 2,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 6,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 58,
+              "four": 2,
+              "joint_only": 1,
+              "n": 6,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 2,
+              "questions": 124,
+              "same_at_least_once": 3,
+              "sign_tie": 0,
+              "threshold": 1,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 441,
+              "four": 15,
+              "joint_only": 13,
+              "n": 42,
+              "neither": 11,
+              "one_order": 2,
+              "order_change": 11,
+              "questions": 728,
+              "same_at_least_once": 24,
+              "sign_tie": 0,
+              "threshold": 14,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.7117537313432836,
+            "balanced": 0.7118877097600502,
+            "both": 111,
+            "both_wrong": 9,
+            "correct": 763,
+            "correct_left": 370,
+            "correct_right": 393,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 55,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.7164179104477612,
+            "balanced": 0.7167895167895169,
+            "both": 113,
+            "both_wrong": 9,
+            "correct": 768,
+            "correct_left": 376,
+            "correct_right": 392,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 53,
+            "unresolved": 0
+          }
+        },
+        "shuffle": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.5022530025959863,
+              "joint_only": 0.25277289108306045,
+              "neither": 0.1785881784496407,
+              "one_order": 0.029093348358069118,
+              "order_change": 0.09636758226099919,
+              "same_at_least_once": 0.4450014075092445,
+              "sign_tie": 0.0,
+              "threshold": 0.290065470596304,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 728,
+              "four": 106,
+              "joint_only": 45,
+              "n": 175,
+              "neither": 20,
+              "one_order": 2,
+              "order_change": 16,
+              "questions": 1072,
+              "same_at_least_once": 62,
+              "sign_tie": 0,
+              "threshold": 47,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 26,
+              "four": 0,
+              "joint_only": 1,
+              "n": 1,
+              "neither": 0,
+              "one_order": 0,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 1,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 182,
+              "four": 60,
+              "joint_only": 19,
+              "n": 84,
+              "neither": 5,
+              "one_order": 0,
+              "order_change": 5,
+              "questions": 213,
+              "same_at_least_once": 22,
+              "sign_tie": 0,
+              "threshold": 19,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 105,
+              "four": 30,
+              "joint_only": 14,
+              "n": 49,
+              "neither": 3,
+              "one_order": 1,
+              "order_change": 4,
+              "questions": 131,
+              "same_at_least_once": 18,
+              "sign_tie": 0,
+              "threshold": 15,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 105,
+              "four": 4,
+              "joint_only": 5,
+              "n": 18,
+              "neither": 8,
+              "one_order": 1,
+              "order_change": 5,
+              "questions": 245,
+              "same_at_least_once": 11,
+              "sign_tie": 0,
+              "threshold": 5,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 251,
+              "four": 9,
+              "joint_only": 6,
+              "n": 17,
+              "neither": 1,
+              "one_order": 0,
+              "order_change": 1,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 7,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 59,
+              "four": 3,
+              "joint_only": 0,
+              "n": 6,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 1,
+              "questions": 124,
+              "same_at_least_once": 2,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 441,
+              "four": 16,
+              "joint_only": 12,
+              "n": 42,
+              "neither": 12,
+              "one_order": 1,
+              "order_change": 7,
+              "questions": 728,
+              "same_at_least_once": 22,
+              "sign_tie": 0,
+              "threshold": 13,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.7014925373134329,
+            "balanced": 0.7015142802376845,
+            "both": 110,
+            "both_wrong": 9,
+            "correct": 752,
+            "correct_left": 363,
+            "correct_right": 389,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 56,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.7098880597014925,
+            "balanced": 0.7100196908707548,
+            "both": 113,
+            "both_wrong": 10,
+            "correct": 761,
+            "correct_left": 369,
+            "correct_right": 392,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 52,
+            "unresolved": 0
+          }
+        },
+        "weight": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.5041222078642147,
+              "joint_only": 0.23619104668153523,
+              "neither": 0.17920823532336325,
+              "one_order": 0.03574824407282338,
+              "order_change": 0.1057506944017208,
+              "same_at_least_once": 0.44354505142391865,
+              "sign_tie": 0.0,
+              "threshold": 0.2809213127395987,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 731,
+              "four": 106,
+              "joint_only": 43,
+              "n": 175,
+              "neither": 18,
+              "one_order": 5,
+              "order_change": 16,
+              "questions": 1072,
+              "same_at_least_once": 61,
+              "sign_tie": 0,
+              "threshold": 46,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 26,
+              "four": 0,
+              "joint_only": 1,
+              "n": 1,
+              "neither": 0,
+              "one_order": 0,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 1,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 182,
+              "four": 59,
+              "joint_only": 19,
+              "n": 84,
+              "neither": 4,
+              "one_order": 2,
+              "order_change": 5,
+              "questions": 213,
+              "same_at_least_once": 23,
+              "sign_tie": 0,
+              "threshold": 19,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 106,
+              "four": 31,
+              "joint_only": 13,
+              "n": 49,
+              "neither": 2,
+              "one_order": 2,
+              "order_change": 3,
+              "questions": 131,
+              "same_at_least_once": 16,
+              "sign_tie": 0,
+              "threshold": 14,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 106,
+              "four": 4,
+              "joint_only": 4,
+              "n": 18,
+              "neither": 8,
+              "one_order": 1,
+              "order_change": 6,
+              "questions": 245,
+              "same_at_least_once": 11,
+              "sign_tie": 0,
+              "threshold": 5,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 251,
+              "four": 9,
+              "joint_only": 6,
+              "n": 17,
+              "neither": 1,
+              "one_order": 0,
+              "order_change": 1,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 7,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 60,
+              "four": 3,
+              "joint_only": 0,
+              "n": 6,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 1,
+              "questions": 124,
+              "same_at_least_once": 2,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 443,
+              "four": 16,
+              "joint_only": 11,
+              "n": 42,
+              "neither": 12,
+              "one_order": 1,
+              "order_change": 8,
+              "questions": 728,
+              "same_at_least_once": 22,
+              "sign_tie": 0,
+              "threshold": 13,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.7098880597014925,
+            "balanced": 0.7097548225207799,
+            "both": 112,
+            "both_wrong": 8,
+            "correct": 761,
+            "correct_left": 365,
+            "correct_right": 396,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 55,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.7145522388059702,
+            "balanced": 0.7147890637252339,
+            "both": 113,
+            "both_wrong": 11,
+            "correct": 766,
+            "correct_left": 373,
+            "correct_right": 393,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 51,
+            "unresolved": 0
+          }
+        }
+      },
+      "center_vs": {
+        "dual": {
+          "paired": {
+            "ci_pp": [
+              -1.7964071856287425,
+              0.0
+            ],
+            "delta_pp": -0.5714285714285714,
+            "gains": 0,
+            "losses": 1
+          },
+          "questions": {
+            "ci_pp": [
+              -0.9336341955248769,
+              0.3167940464256966
+            ],
+            "delta_pp": -0.2798507462686567,
+            "gains": 4,
+            "losses": 7
+          }
+        },
+        "gap": {
+          "paired": {
+            "ci_pp": [
+              0.0,
+              5.333333333333334
+            ],
+            "delta_pp": 2.2857142857142856,
+            "gains": 7,
+            "losses": 3
+          },
+          "questions": {
+            "ci_pp": [
+              -0.9372291023032787,
+              1.101935275509697
+            ],
+            "delta_pp": 0.09328358208955223,
+            "gains": 17,
+            "losses": 16
+          }
+        },
+        "shuffle": {
+          "paired": {
+            "ci_pp": [
+              0.0,
+              2.1739130434782608
+            ],
+            "delta_pp": 0.5714285714285714,
+            "gains": 1,
+            "losses": 0
+          },
+          "questions": {
+            "ci_pp": [
+              -0.476647263811042,
+              0.4318069667810596
+            ],
+            "delta_pp": 0.0,
+            "gains": 3,
+            "losses": 3
+          }
+        },
+        "weight": {
+          "paired": {
+            "ci_pp": [
+              -1.3793103448275863,
+              2.586206896551724
+            ],
+            "delta_pp": 0.5714285714285714,
+            "gains": 4,
+            "losses": 3
+          },
+          "questions": {
+            "ci_pp": [
+              -0.9118679697379805,
+              0.31315444437723455
+            ],
+            "delta_pp": -0.2798507462686567,
+            "gains": 6,
+            "losses": 9
+          }
+        }
+      },
+      "checks": {
+        "above_controls": true,
+        "gain": false,
+        "interval": false,
+        "no_hand_loss": true,
+        "no_limb_loss": true,
+        "no_total_loss": false
+      },
+      "matching": [
+        {
+          "k": 128,
+          "n": 804,
+          "retained": 10
+        },
+        {
+          "k": 129,
+          "n": 804,
+          "retained": 6
+        },
+        {
+          "k": 130,
+          "n": 804,
+          "retained": 2
+        },
+        {
+          "k": 138,
+          "n": 804,
+          "retained": 1
+        }
+      ],
+      "passes": false
+    },
+    "Qwen3.5-4B": {
+      "arms": {
+        "center": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.3305352599756364,
+              "joint_only": 0.25698852403189665,
+              "neither": 0.27851381290032673,
+              "one_order": 0.10783935123001703,
+              "order_change": 0.21746008948640513,
+              "same_at_least_once": 0.6371225084342453,
+              "sign_tie": 0.0,
+              "threshold": 0.2831115758940198,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 678,
+              "four": 65,
+              "joint_only": 51,
+              "n": 175,
+              "neither": 29,
+              "one_order": 20,
+              "order_change": 56,
+              "questions": 1072,
+              "same_at_least_once": 106,
+              "sign_tie": 0,
+              "threshold": 61,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 20,
+              "four": 0,
+              "joint_only": 0,
+              "n": 1,
+              "neither": 0,
+              "one_order": 1,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 150,
+              "four": 39,
+              "joint_only": 24,
+              "n": 84,
+              "neither": 6,
+              "one_order": 5,
+              "order_change": 32,
+              "questions": 213,
+              "same_at_least_once": 45,
+              "sign_tie": 0,
+              "threshold": 34,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 79,
+              "four": 16,
+              "joint_only": 15,
+              "n": 49,
+              "neither": 8,
+              "one_order": 10,
+              "order_change": 16,
+              "questions": 131,
+              "same_at_least_once": 31,
+              "sign_tie": 0,
+              "threshold": 15,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 110,
+              "four": 0,
+              "joint_only": 7,
+              "n": 18,
+              "neither": 10,
+              "one_order": 1,
+              "order_change": 4,
+              "questions": 245,
+              "same_at_least_once": 16,
+              "sign_tie": 0,
+              "threshold": 7,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 259,
+              "four": 9,
+              "joint_only": 5,
+              "n": 17,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 2,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 5,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 60,
+              "four": 1,
+              "joint_only": 0,
+              "n": 6,
+              "neither": 2,
+              "one_order": 3,
+              "order_change": 2,
+              "questions": 124,
+              "same_at_least_once": 5,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 449,
+              "four": 10,
+              "joint_only": 12,
+              "n": 42,
+              "neither": 15,
+              "one_order": 5,
+              "order_change": 8,
+              "questions": 728,
+              "same_at_least_once": 30,
+              "sign_tie": 0,
+              "threshold": 12,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.6949626865671642,
+            "balanced": 0.692956592956593,
+            "both": 86,
+            "both_wrong": 10,
+            "correct": 745,
+            "correct_left": 329,
+            "correct_right": 416,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 79,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.6977611940298507,
+            "balanced": 0.6973809399341314,
+            "both": 87,
+            "both_wrong": 9,
+            "correct": 748,
+            "correct_left": 355,
+            "correct_right": 393,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 79,
+            "unresolved": 0
+          }
+        },
+        "dual": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.3084329505633034,
+              "joint_only": 0.2626014513715643,
+              "neither": 0.28798803674464685,
+              "one_order": 0.0946122694806913,
+              "order_change": 0.22668395007452666,
+              "same_at_least_once": 0.6600689982957267,
+              "sign_tie": 0.0,
+              "threshold": 0.3089667432113584,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 677,
+              "four": 64,
+              "joint_only": 50,
+              "n": 175,
+              "neither": 33,
+              "one_order": 18,
+              "order_change": 52,
+              "questions": 1072,
+              "same_at_least_once": 108,
+              "sign_tie": 0,
+              "threshold": 60,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 22,
+              "four": 0,
+              "joint_only": 0,
+              "n": 1,
+              "neither": 0,
+              "one_order": 1,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 151,
+              "four": 40,
+              "joint_only": 24,
+              "n": 84,
+              "neither": 7,
+              "one_order": 5,
+              "order_change": 25,
+              "questions": 213,
+              "same_at_least_once": 44,
+              "sign_tie": 0,
+              "threshold": 32,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 77,
+              "four": 14,
+              "joint_only": 14,
+              "n": 49,
+              "neither": 10,
+              "one_order": 10,
+              "order_change": 19,
+              "questions": 131,
+              "same_at_least_once": 33,
+              "sign_tie": 0,
+              "threshold": 15,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 113,
+              "four": 0,
+              "joint_only": 7,
+              "n": 18,
+              "neither": 10,
+              "one_order": 1,
+              "order_change": 4,
+              "questions": 245,
+              "same_at_least_once": 17,
+              "sign_tie": 0,
+              "threshold": 7,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 255,
+              "four": 9,
+              "joint_only": 5,
+              "n": 17,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 2,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 5,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 59,
+              "four": 1,
+              "joint_only": 0,
+              "n": 6,
+              "neither": 3,
+              "one_order": 1,
+              "order_change": 2,
+              "questions": 124,
+              "same_at_least_once": 5,
+              "sign_tie": 0,
+              "threshold": 1,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 449,
+              "four": 10,
+              "joint_only": 12,
+              "n": 42,
+              "neither": 16,
+              "one_order": 3,
+              "order_change": 8,
+              "questions": 728,
+              "same_at_least_once": 31,
+              "sign_tie": 0,
+              "threshold": 13,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.6847014925373134,
+            "balanced": 0.683046683046683,
+            "both": 80,
+            "both_wrong": 10,
+            "correct": 734,
+            "correct_left": 329,
+            "correct_right": 405,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 85,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.6996268656716418,
+            "balanced": 0.6991827417359332,
+            "both": 86,
+            "both_wrong": 7,
+            "correct": 750,
+            "correct_left": 355,
+            "correct_right": 395,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 82,
+            "unresolved": 0
+          }
+        },
+        "gap": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.34687021584465566,
+              "joint_only": 0.24218796544272567,
+              "neither": 0.28760830222235645,
+              "one_order": 0.09149446925752149,
+              "order_change": 0.16675139707713035,
+              "same_at_least_once": 0.6213618696670573,
+              "sign_tie": 0.0,
+              "threshold": 0.27402701267546636,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 684,
+              "four": 68,
+              "joint_only": 47,
+              "n": 175,
+              "neither": 32,
+              "one_order": 19,
+              "order_change": 49,
+              "questions": 1072,
+              "same_at_least_once": 99,
+              "sign_tie": 0,
+              "threshold": 56,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 21,
+              "four": 0,
+              "joint_only": 0,
+              "n": 1,
+              "neither": 0,
+              "one_order": 1,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 150,
+              "four": 42,
+              "joint_only": 23,
+              "n": 84,
+              "neither": 6,
+              "one_order": 6,
+              "order_change": 29,
+              "questions": 213,
+              "same_at_least_once": 41,
+              "sign_tie": 0,
+              "threshold": 30,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 79,
+              "four": 14,
+              "joint_only": 13,
+              "n": 49,
+              "neither": 9,
+              "one_order": 11,
+              "order_change": 15,
+              "questions": 131,
+              "same_at_least_once": 30,
+              "sign_tie": 0,
+              "threshold": 15,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 113,
+              "four": 1,
+              "joint_only": 6,
+              "n": 18,
+              "neither": 11,
+              "one_order": 0,
+              "order_change": 2,
+              "questions": 245,
+              "same_at_least_once": 15,
+              "sign_tie": 0,
+              "threshold": 6,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 255,
+              "four": 9,
+              "joint_only": 5,
+              "n": 17,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 2,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 5,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 66,
+              "four": 2,
+              "joint_only": 0,
+              "n": 6,
+              "neither": 3,
+              "one_order": 1,
+              "order_change": 1,
+              "questions": 124,
+              "same_at_least_once": 4,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 455,
+              "four": 12,
+              "joint_only": 11,
+              "n": 42,
+              "neither": 17,
+              "one_order": 2,
+              "order_change": 5,
+              "questions": 728,
+              "same_at_least_once": 28,
+              "sign_tie": 0,
+              "threshold": 11,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.6847014925373134,
+            "balanced": 0.6825831634342272,
+            "both": 82,
+            "both_wrong": 13,
+            "correct": 734,
+            "correct_left": 322,
+            "correct_right": 412,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 80,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.7061567164179104,
+            "balanced": 0.7057539163922142,
+            "both": 92,
+            "both_wrong": 7,
+            "correct": 757,
+            "correct_left": 359,
+            "correct_right": 398,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 76,
+            "unresolved": 0
+          }
+        },
+        "shuffle": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.33637864123626676,
+              "joint_only": 0.2340218217433543,
+              "neither": 0.27808108347097,
+              "one_order": 0.1262240875491784,
+              "order_change": 0.2044483309504456,
+              "same_at_least_once": 0.6325113134221888,
+              "sign_tie": 0.0,
+              "threshold": 0.2593161877435848,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 679,
+              "four": 67,
+              "joint_only": 48,
+              "n": 175,
+              "neither": 29,
+              "one_order": 23,
+              "order_change": 51,
+              "questions": 1072,
+              "same_at_least_once": 103,
+              "sign_tie": 0,
+              "threshold": 56,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 20,
+              "four": 0,
+              "joint_only": 0,
+              "n": 1,
+              "neither": 0,
+              "one_order": 1,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 149,
+              "four": 39,
+              "joint_only": 26,
+              "n": 84,
+              "neither": 5,
+              "one_order": 7,
+              "order_change": 29,
+              "questions": 213,
+              "same_at_least_once": 44,
+              "sign_tie": 0,
+              "threshold": 33,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 82,
+              "four": 18,
+              "joint_only": 11,
+              "n": 49,
+              "neither": 9,
+              "one_order": 10,
+              "order_change": 14,
+              "questions": 131,
+              "same_at_least_once": 28,
+              "sign_tie": 0,
+              "threshold": 12,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 111,
+              "four": 0,
+              "joint_only": 6,
+              "n": 18,
+              "neither": 10,
+              "one_order": 2,
+              "order_change": 4,
+              "questions": 245,
+              "same_at_least_once": 17,
+              "sign_tie": 0,
+              "threshold": 6,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 258,
+              "four": 9,
+              "joint_only": 5,
+              "n": 17,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 2,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 5,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 59,
+              "four": 1,
+              "joint_only": 0,
+              "n": 6,
+              "neither": 2,
+              "one_order": 3,
+              "order_change": 2,
+              "questions": 124,
+              "same_at_least_once": 5,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 448,
+              "four": 10,
+              "joint_only": 11,
+              "n": 42,
+              "neither": 15,
+              "one_order": 6,
+              "order_change": 8,
+              "questions": 728,
+              "same_at_least_once": 31,
+              "sign_tie": 0,
+              "threshold": 11,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.6902985074626866,
+            "balanced": 0.6886507397145696,
+            "both": 86,
+            "both_wrong": 11,
+            "correct": 740,
+            "correct_left": 332,
+            "correct_right": 408,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 78,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.7014925373134329,
+            "balanced": 0.7012494118877097,
+            "both": 87,
+            "both_wrong": 8,
+            "correct": 752,
+            "correct_left": 359,
+            "correct_right": 393,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 80,
+            "unresolved": 0
+          }
+        },
+        "weight": {
+          "all_matches": {
+            "combinations": 3296,
+            "macro": {
+              "four": 0.3330054000309721,
+              "joint_only": 0.23774087488202397,
+              "neither": 0.29248121903625934,
+              "one_order": 0.087131345545329,
+              "order_change": 0.19603756444399345,
+              "same_at_least_once": 0.635772497363451,
+              "sign_tie": 0.0,
+              "threshold": 0.2873820353874395,
+              "tied": 0.0
+            },
+            "prompts": 55
+          },
+          "groups": {
+            "all": {
+              "dual_hits": 677,
+              "four": 70,
+              "joint_only": 43,
+              "n": 175,
+              "neither": 30,
+              "one_order": 21,
+              "order_change": 48,
+              "questions": 1072,
+              "same_at_least_once": 98,
+              "sign_tie": 0,
+              "threshold": 54,
+              "tied": 0
+            },
+            "arm": {
+              "dual_hits": 21,
+              "four": 0,
+              "joint_only": 0,
+              "n": 1,
+              "neither": 0,
+              "one_order": 1,
+              "order_change": 0,
+              "questions": 35,
+              "same_at_least_once": 1,
+              "sign_tie": 0,
+              "threshold": 0,
+              "tied": 0
+            },
+            "ear": {
+              "dual_hits": 152,
+              "four": 42,
+              "joint_only": 21,
+              "n": 84,
+              "neither": 6,
+              "one_order": 8,
+              "order_change": 28,
+              "questions": 213,
+              "same_at_least_once": 41,
+              "sign_tie": 0,
+              "threshold": 28,
+              "tied": 0
+            },
+            "eye": {
+              "dual_hits": 83,
+              "four": 17,
+              "joint_only": 11,
+              "n": 49,
+              "neither": 8,
+              "one_order": 10,
+              "order_change": 13,
+              "questions": 131,
+              "same_at_least_once": 28,
+              "sign_tie": 0,
+              "threshold": 14,
+              "tied": 0
+            },
+            "foot": {
+              "dual_hits": 109,
+              "four": 1,
+              "joint_only": 6,
+              "n": 18,
+              "neither": 10,
+              "one_order": 1,
+              "order_change": 3,
+              "questions": 245,
+              "same_at_least_once": 15,
+              "sign_tie": 0,
+              "threshold": 6,
+              "tied": 0
+            },
+            "hand": {
+              "dual_hits": 254,
+              "four": 9,
+              "joint_only": 5,
+              "n": 17,
+              "neither": 3,
+              "one_order": 0,
+              "order_change": 2,
+              "questions": 324,
+              "same_at_least_once": 8,
+              "sign_tie": 0,
+              "threshold": 5,
+              "tied": 0
+            },
+            "leg": {
+              "dual_hits": 58,
+              "four": 1,
+              "joint_only": 0,
+              "n": 6,
+              "neither": 3,
+              "one_order": 1,
+              "order_change": 2,
+              "questions": 124,
+              "same_at_least_once": 5,
+              "sign_tie": 0,
+              "threshold": 1,
+              "tied": 0
+            },
+            "limbs": {
+              "dual_hits": 442,
+              "four": 11,
+              "joint_only": 11,
+              "n": 42,
+              "neither": 16,
+              "one_order": 3,
+              "order_change": 7,
+              "questions": 728,
+              "same_at_least_once": 29,
+              "sign_tie": 0,
+              "threshold": 12,
+              "tied": 0
+            }
+          },
+          "original": {
+            "accuracy": 0.6875,
+            "balanced": 0.685683168661892,
+            "both": 87,
+            "both_wrong": 11,
+            "correct": 737,
+            "correct_left": 328,
+            "correct_right": 409,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 77,
+            "unresolved": 0
+          },
+          "swapped": {
+            "accuracy": 0.7014925373134329,
+            "balanced": 0.7009845435377351,
+            "both": 91,
+            "both_wrong": 7,
+            "correct": 752,
+            "correct_left": 355,
+            "correct_right": 397,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 77,
+            "unresolved": 0
+          }
+        }
+      },
+      "center_vs": {
+        "dual": {
+          "paired": {
+            "ci_pp": [
+              -2.0408163265306123,
+              4.424778761061947
+            ],
+            "delta_pp": 0.5714285714285714,
+            "gains": 4,
+            "losses": 3
+          },
+          "questions": {
+            "ci_pp": [
+              -1.0380847526176245,
+              1.196969499521088
+            ],
+            "delta_pp": 0.09328358208955223,
+            "gains": 14,
+            "losses": 13
+          }
+        },
+        "gap": {
+          "paired": {
+            "ci_pp": [
+              -7.476794456100196,
+              3.7037037037037033
+            ],
+            "delta_pp": -1.7142857142857144,
+            "gains": 7,
+            "losses": 10
+          },
+          "questions": {
+            "ci_pp": [
+              -2.0193373595480706,
+              0.8058020255449343
+            ],
+            "delta_pp": -0.5597014925373134,
+            "gains": 33,
+            "losses": 39
+          }
+        },
+        "shuffle": {
+          "paired": {
+            "ci_pp": [
+              -4.232804232804233,
+              2.91981474367183
+            ],
+            "delta_pp": -1.1428571428571428,
+            "gains": 3,
+            "losses": 5
+          },
+          "questions": {
+            "ci_pp": [
+              -1.0886602009174573,
+              1.023908269456722
+            ],
+            "delta_pp": -0.09328358208955223,
+            "gains": 10,
+            "losses": 11
+          }
+        },
+        "weight": {
+          "paired": {
+            "ci_pp": [
+              -6.25,
+              0.6452660242982808
+            ],
+            "delta_pp": -2.857142857142857,
+            "gains": 2,
+            "losses": 7
+          },
+          "questions": {
+            "ci_pp": [
+              -0.897906566344833,
+              1.2357939741740704
+            ],
+            "delta_pp": 0.09328358208955223,
+            "gains": 22,
+            "losses": 21
+          }
+        }
+      },
+      "checks": {
+        "above_controls": false,
+        "gain": false,
+        "interval": false,
+        "no_hand_loss": true,
+        "no_limb_loss": true,
+        "no_total_loss": true
+      },
+      "matching": [
+        {
+          "k": 128,
+          "n": 804,
+          "retained": 10
+        },
+        {
+          "k": 129,
+          "n": 804,
+          "retained": 6
+        },
+        {
+          "k": 130,
+          "n": 804,
+          "retained": 2
+        },
+        {
+          "k": 138,
+          "n": 804,
+          "retained": 1
+        }
+      ],
+      "passes": false
+    }
+  },
+  "plan": "e3bbe01d2d0307c23f9c60ea9efbab15f64fdc48291a57727341d92a321593da",
+  "seed": 20261226,
+  "training": "671a42ecfdaafef60766bd65253ee23e07d9c0641759531743d4b27cad8722f1"
+}

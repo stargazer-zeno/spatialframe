@@ -1,0 +1,710 @@
+{
+  "code": "5734c515f9bae5dbff3608fb2cbf19666c67df4fec2281ea7828f77e0d03df61",
+  "coverage": {
+    "arm": {
+      "images": 17,
+      "none": 3,
+      "one": 11,
+      "two": 3
+    },
+    "assisted": {
+      "images": 3,
+      "none": 14,
+      "one": 3,
+      "two": 0
+    },
+    "hand": {
+      "images": 20,
+      "none": 2,
+      "one": 10,
+      "two": 5
+    },
+    "separate": {
+      "images": 8,
+      "none": 10,
+      "one": 6,
+      "two": 1
+    }
+  },
+  "model_order": [
+    "Qwen3-VL-8B-Instruct",
+    "Qwen3.5-4B"
+  ],
+  "models": {
+    "Qwen3-VL-8B-Instruct": {
+      "batch_changes": 0,
+      "dual": {
+        "all": {
+          "four": 108,
+          "joint_only": 44,
+          "n": 175,
+          "neither": 20,
+          "one_order": 2,
+          "order_change": 14,
+          "same_at_least_once": 59,
+          "sign_tie": 0,
+          "threshold": 45,
+          "tied": 0
+        },
+        "all_hand_matches": {
+          "combinations": 28,
+          "macro": {
+            "four": 0.4882352941176471,
+            "joint_only": 0.3647058823529412,
+            "neither": 0.08823529411764706,
+            "one_order": 0.0,
+            "order_change": 0.058823529411764705,
+            "same_at_least_once": 0.5117647058823529,
+            "sign_tie": 0.0,
+            "threshold": 0.4235294117647059,
+            "tied": 0.0
+          },
+          "prompts": 17
+        },
+        "arm": {
+          "four": 0,
+          "joint_only": 1,
+          "n": 1,
+          "neither": 0,
+          "one_order": 0,
+          "order_change": 0,
+          "same_at_least_once": 1,
+          "sign_tie": 0,
+          "threshold": 1,
+          "tied": 0
+        },
+        "ear": {
+          "four": 60,
+          "joint_only": 19,
+          "n": 84,
+          "neither": 5,
+          "one_order": 0,
+          "order_change": 5,
+          "same_at_least_once": 22,
+          "sign_tie": 0,
+          "threshold": 19,
+          "tied": 0
+        },
+        "eye": {
+          "four": 31,
+          "joint_only": 14,
+          "n": 49,
+          "neither": 3,
+          "one_order": 1,
+          "order_change": 4,
+          "same_at_least_once": 17,
+          "sign_tie": 0,
+          "threshold": 14,
+          "tied": 0
+        },
+        "foot": {
+          "four": 5,
+          "joint_only": 4,
+          "n": 18,
+          "neither": 8,
+          "one_order": 1,
+          "order_change": 3,
+          "same_at_least_once": 9,
+          "sign_tie": 0,
+          "threshold": 4,
+          "tied": 0
+        },
+        "hand": {
+          "four": 9,
+          "joint_only": 6,
+          "n": 17,
+          "neither": 1,
+          "one_order": 0,
+          "order_change": 1,
+          "same_at_least_once": 8,
+          "sign_tie": 0,
+          "threshold": 7,
+          "tied": 0
+        },
+        "leg": {
+          "four": 3,
+          "joint_only": 0,
+          "n": 6,
+          "neither": 3,
+          "one_order": 0,
+          "order_change": 1,
+          "same_at_least_once": 2,
+          "sign_tie": 0,
+          "threshold": 0,
+          "tied": 0
+        },
+        "limbs": {
+          "four": 17,
+          "joint_only": 11,
+          "n": 42,
+          "neither": 12,
+          "one_order": 1,
+          "order_change": 5,
+          "same_at_least_once": 20,
+          "sign_tie": 0,
+          "threshold": 12,
+          "tied": 0
+        }
+      },
+      "linked": {
+        "all": {
+          "action": 8,
+          "arm": {
+            "decisions": 68,
+            "images": 17,
+            "mean": -0.013608408347043443,
+            "positive": 6,
+            "real_changed": 3,
+            "real_hits": 53,
+            "ref_changed": 2,
+            "ref_hits": 54
+          },
+          "both": 6,
+          "hand": {
+            "decisions": 80,
+            "images": 20,
+            "mean": 0.05353660404642172,
+            "positive": 13,
+            "real_changed": 4,
+            "real_hits": 60,
+            "ref_changed": 0,
+            "ref_hits": 64
+          },
+          "identity": 11,
+          "images": 20
+        },
+        "four": {
+          "action": 2,
+          "arm": {
+            "decisions": 36,
+            "images": 9,
+            "mean": 0.005805140913982916,
+            "positive": 4,
+            "real_changed": 3,
+            "real_hits": 33,
+            "ref_changed": 2,
+            "ref_hits": 34
+          },
+          "both": 2,
+          "hand": {
+            "decisions": 44,
+            "images": 11,
+            "mean": 0.03638359802229673,
+            "positive": 7,
+            "real_changed": 4,
+            "real_hits": 40,
+            "ref_changed": 0,
+            "ref_hits": 44
+          },
+          "identity": 6,
+          "images": 11
+        },
+        "miss": {
+          "action": 6,
+          "arm": {
+            "decisions": 32,
+            "images": 8,
+            "mean": -0.03544865126569809,
+            "positive": 2,
+            "real_changed": 0,
+            "real_hits": 20,
+            "ref_changed": 0,
+            "ref_hits": 20
+          },
+          "both": 4,
+          "hand": {
+            "decisions": 36,
+            "images": 9,
+            "mean": 0.07450138918701896,
+            "positive": 6,
+            "real_changed": 0,
+            "real_hits": 20,
+            "ref_changed": 0,
+            "ref_hits": 20
+          },
+          "identity": 5,
+          "images": 9
+        }
+      },
+      "native": {
+        "all": {
+          "four": 3,
+          "joint_only": 9,
+          "n": 175,
+          "neither": 83,
+          "one_order": 70,
+          "order_change": 115,
+          "same_at_least_once": 152,
+          "sign_tie": 0,
+          "threshold": 19,
+          "tied": 0
+        },
+        "all_hand_matches": {
+          "combinations": 28,
+          "macro": {
+            "four": 0.09411764705882353,
+            "joint_only": 0.23529411764705882,
+            "neither": 0.4235294117647059,
+            "one_order": 0.23529411764705882,
+            "order_change": 0.27647058823529413,
+            "same_at_least_once": 0.8176470588235294,
+            "sign_tie": 0.0,
+            "threshold": 0.24705882352941178,
+            "tied": 0.0
+          },
+          "prompts": 17
+        },
+        "arm": {
+          "four": 0,
+          "joint_only": 0,
+          "n": 1,
+          "neither": 0,
+          "one_order": 1,
+          "order_change": 1,
+          "same_at_least_once": 1,
+          "sign_tie": 0,
+          "threshold": 0,
+          "tied": 0
+        },
+        "ear": {
+          "four": 0,
+          "joint_only": 1,
+          "n": 84,
+          "neither": 48,
+          "one_order": 34,
+          "order_change": 54,
+          "same_at_least_once": 74,
+          "sign_tie": 0,
+          "threshold": 2,
+          "tied": 0
+        },
+        "eye": {
+          "four": 0,
+          "joint_only": 1,
+          "n": 49,
+          "neither": 25,
+          "one_order": 20,
+          "order_change": 34,
+          "same_at_least_once": 42,
+          "sign_tie": 0,
+          "threshold": 4,
+          "tied": 0
+        },
+        "foot": {
+          "four": 0,
+          "joint_only": 2,
+          "n": 18,
+          "neither": 3,
+          "one_order": 9,
+          "order_change": 16,
+          "same_at_least_once": 17,
+          "sign_tie": 0,
+          "threshold": 6,
+          "tied": 0
+        },
+        "hand": {
+          "four": 3,
+          "joint_only": 4,
+          "n": 17,
+          "neither": 7,
+          "one_order": 3,
+          "order_change": 5,
+          "same_at_least_once": 12,
+          "sign_tie": 0,
+          "threshold": 4,
+          "tied": 0
+        },
+        "leg": {
+          "four": 0,
+          "joint_only": 1,
+          "n": 6,
+          "neither": 0,
+          "one_order": 3,
+          "order_change": 5,
+          "same_at_least_once": 6,
+          "sign_tie": 0,
+          "threshold": 3,
+          "tied": 0
+        },
+        "limbs": {
+          "four": 3,
+          "joint_only": 7,
+          "n": 42,
+          "neither": 10,
+          "one_order": 16,
+          "order_change": 27,
+          "same_at_least_once": 36,
+          "sign_tie": 0,
+          "threshold": 13,
+          "tied": 0
+        }
+      }
+    },
+    "Qwen3.5-4B": {
+      "batch_changes": 0,
+      "dual": {
+        "all": {
+          "four": 64,
+          "joint_only": 50,
+          "n": 175,
+          "neither": 33,
+          "one_order": 18,
+          "order_change": 52,
+          "same_at_least_once": 108,
+          "sign_tie": 0,
+          "threshold": 60,
+          "tied": 0
+        },
+        "all_hand_matches": {
+          "combinations": 28,
+          "macro": {
+            "four": 0.5176470588235295,
+            "joint_only": 0.3058823529411765,
+            "neither": 0.17647058823529413,
+            "one_order": 0.0,
+            "order_change": 0.11764705882352941,
+            "same_at_least_once": 0.48235294117647054,
+            "sign_tie": 0.0,
+            "threshold": 0.3058823529411765,
+            "tied": 0.0
+          },
+          "prompts": 17
+        },
+        "arm": {
+          "four": 0,
+          "joint_only": 0,
+          "n": 1,
+          "neither": 0,
+          "one_order": 1,
+          "order_change": 0,
+          "same_at_least_once": 1,
+          "sign_tie": 0,
+          "threshold": 0,
+          "tied": 0
+        },
+        "ear": {
+          "four": 40,
+          "joint_only": 24,
+          "n": 84,
+          "neither": 7,
+          "one_order": 5,
+          "order_change": 25,
+          "same_at_least_once": 44,
+          "sign_tie": 0,
+          "threshold": 32,
+          "tied": 0
+        },
+        "eye": {
+          "four": 14,
+          "joint_only": 14,
+          "n": 49,
+          "neither": 10,
+          "one_order": 10,
+          "order_change": 19,
+          "same_at_least_once": 33,
+          "sign_tie": 0,
+          "threshold": 15,
+          "tied": 0
+        },
+        "foot": {
+          "four": 0,
+          "joint_only": 7,
+          "n": 18,
+          "neither": 10,
+          "one_order": 1,
+          "order_change": 4,
+          "same_at_least_once": 17,
+          "sign_tie": 0,
+          "threshold": 7,
+          "tied": 0
+        },
+        "hand": {
+          "four": 9,
+          "joint_only": 5,
+          "n": 17,
+          "neither": 3,
+          "one_order": 0,
+          "order_change": 2,
+          "same_at_least_once": 8,
+          "sign_tie": 0,
+          "threshold": 5,
+          "tied": 0
+        },
+        "leg": {
+          "four": 1,
+          "joint_only": 0,
+          "n": 6,
+          "neither": 3,
+          "one_order": 1,
+          "order_change": 2,
+          "same_at_least_once": 5,
+          "sign_tie": 0,
+          "threshold": 1,
+          "tied": 0
+        },
+        "limbs": {
+          "four": 10,
+          "joint_only": 12,
+          "n": 42,
+          "neither": 16,
+          "one_order": 3,
+          "order_change": 8,
+          "same_at_least_once": 31,
+          "sign_tie": 0,
+          "threshold": 13,
+          "tied": 0
+        }
+      },
+      "linked": {
+        "all": {
+          "action": 5,
+          "arm": {
+            "decisions": 68,
+            "images": 17,
+            "mean": -0.002689255470361191,
+            "positive": 10,
+            "real_changed": 2,
+            "real_hits": 48,
+            "ref_changed": 7,
+            "ref_hits": 45
+          },
+          "both": 1,
+          "hand": {
+            "decisions": 80,
+            "images": 20,
+            "mean": 0.03232431043653036,
+            "positive": 15,
+            "real_changed": 7,
+            "real_hits": 55,
+            "ref_changed": 7,
+            "ref_hits": 57
+          },
+          "identity": 7,
+          "images": 20
+        },
+        "four": {
+          "action": 1,
+          "arm": {
+            "decisions": 32,
+            "images": 8,
+            "mean": 0.0004939833551957477,
+            "positive": 5,
+            "real_changed": 2,
+            "real_hits": 30,
+            "ref_changed": 4,
+            "ref_hits": 28
+          },
+          "both": 0,
+          "hand": {
+            "decisions": 40,
+            "images": 10,
+            "mean": 0.034542386863761675,
+            "positive": 8,
+            "real_changed": 5,
+            "real_hits": 35,
+            "ref_changed": 5,
+            "ref_hits": 35
+          },
+          "identity": 4,
+          "images": 10
+        },
+        "miss": {
+          "action": 4,
+          "arm": {
+            "decisions": 36,
+            "images": 9,
+            "mean": -0.005518801093078469,
+            "positive": 5,
+            "real_changed": 0,
+            "real_hits": 18,
+            "ref_changed": 3,
+            "ref_hits": 17
+          },
+          "both": 1,
+          "hand": {
+            "decisions": 40,
+            "images": 10,
+            "mean": 0.030106234009299054,
+            "positive": 7,
+            "real_changed": 2,
+            "real_hits": 20,
+            "ref_changed": 2,
+            "ref_hits": 22
+          },
+          "identity": 3,
+          "images": 10
+        }
+      },
+      "native": {
+        "all": {
+          "four": 3,
+          "joint_only": 3,
+          "n": 175,
+          "neither": 10,
+          "one_order": 44,
+          "order_change": 171,
+          "same_at_least_once": 172,
+          "sign_tie": 0,
+          "threshold": 118,
+          "tied": 0
+        },
+        "all_hand_matches": {
+          "combinations": 28,
+          "macro": {
+            "four": 0.14705882352941177,
+            "joint_only": 0.011764705882352941,
+            "neither": 0.11764705882352941,
+            "one_order": 0.14705882352941177,
+            "order_change": 0.8529411764705882,
+            "same_at_least_once": 0.8529411764705882,
+            "sign_tie": 0.0,
+            "threshold": 0.5882352941176471,
+            "tied": 0.0
+          },
+          "prompts": 17
+        },
+        "arm": {
+          "four": 0,
+          "joint_only": 0,
+          "n": 1,
+          "neither": 0,
+          "one_order": 0,
+          "order_change": 1,
+          "same_at_least_once": 1,
+          "sign_tie": 0,
+          "threshold": 1,
+          "tied": 0
+        },
+        "ear": {
+          "four": 0,
+          "joint_only": 0,
+          "n": 84,
+          "neither": 3,
+          "one_order": 19,
+          "order_change": 84,
+          "same_at_least_once": 84,
+          "sign_tie": 0,
+          "threshold": 62,
+          "tied": 0
+        },
+        "eye": {
+          "four": 0,
+          "joint_only": 3,
+          "n": 49,
+          "neither": 1,
+          "one_order": 10,
+          "order_change": 48,
+          "same_at_least_once": 49,
+          "sign_tie": 0,
+          "threshold": 38,
+          "tied": 0
+        },
+        "foot": {
+          "four": 0,
+          "joint_only": 0,
+          "n": 18,
+          "neither": 3,
+          "one_order": 10,
+          "order_change": 18,
+          "same_at_least_once": 18,
+          "sign_tie": 0,
+          "threshold": 5,
+          "tied": 0
+        },
+        "hand": {
+          "four": 3,
+          "joint_only": 0,
+          "n": 17,
+          "neither": 2,
+          "one_order": 2,
+          "order_change": 14,
+          "same_at_least_once": 14,
+          "sign_tie": 0,
+          "threshold": 10,
+          "tied": 0
+        },
+        "leg": {
+          "four": 0,
+          "joint_only": 0,
+          "n": 6,
+          "neither": 1,
+          "one_order": 3,
+          "order_change": 6,
+          "same_at_least_once": 6,
+          "sign_tie": 0,
+          "threshold": 2,
+          "tied": 0
+        },
+        "limbs": {
+          "four": 3,
+          "joint_only": 0,
+          "n": 42,
+          "neither": 6,
+          "one_order": 15,
+          "order_change": 39,
+          "same_at_least_once": 39,
+          "sign_tie": 0,
+          "threshold": 18,
+          "tied": 0
+        }
+      }
+    }
+  },
+  "overlap": {
+    "four": {
+      "both": 7,
+      "first": 2,
+      "neither": 6,
+      "second": 2
+    },
+    "joint_only": {
+      "both": 3,
+      "first": 3,
+      "neither": 9,
+      "second": 2
+    },
+    "neither": {
+      "both": 1,
+      "first": 0,
+      "neither": 14,
+      "second": 2
+    },
+    "one_order": {
+      "both": 0,
+      "first": 0,
+      "neither": 17,
+      "second": 0
+    },
+    "order_change": {
+      "both": 0,
+      "first": 1,
+      "neither": 14,
+      "second": 2
+    },
+    "same_at_least_once": {
+      "both": 6,
+      "first": 2,
+      "neither": 7,
+      "second": 2
+    },
+    "sign_tie": {
+      "both": 0,
+      "first": 0,
+      "neither": 17,
+      "second": 0
+    },
+    "threshold": {
+      "both": 3,
+      "first": 4,
+      "neither": 8,
+      "second": 2
+    },
+    "tied": {
+      "both": 0,
+      "first": 0,
+      "neither": 17,
+      "second": 0
+    }
+  },
+  "prompts": 17
+}
