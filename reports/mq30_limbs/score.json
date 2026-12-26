@@ -1,0 +1,3681 @@
+{
+  "assisted": {
+    "foot": {
+      "conflicts": 1,
+      "independently_verified": 0,
+      "matched": [
+        13,
+        5,
+        0
+      ],
+      "n": 22
+    },
+    "leg": {
+      "conflicts": 2,
+      "independently_verified": 0,
+      "matched": [
+        5,
+        1,
+        0
+      ],
+      "n": 12
+    }
+  },
+  "backbones": {
+    "q4": "Qwen3.5-4B",
+    "q8": "Qwen3-VL-8B-Instruct"
+  },
+  "changes": {
+    "global": {
+      "max": [
+        132,
+        148,
+        152,
+        146
+      ],
+      "mean": [
+        110.89779559118236,
+        120.77354709418837,
+        125.87575150300601,
+        121.89579158316633
+      ],
+      "min": [
+        90,
+        98,
+        100,
+        96
+      ]
+    },
+    "prompt": {
+      "max": [
+        20,
+        28,
+        20,
+        28
+      ],
+      "mean": [
+        12.348697394789578,
+        17.498997995991985,
+        12.360721442885772,
+        17.53507014028056
+      ],
+      "min": [
+        4,
+        6,
+        2,
+        6
+      ]
+    }
+  },
+  "draws": 10000,
+  "models": {
+    "q4": {
+      "parts": {
+        "foot": {
+          "H_vs": {
+            "P": {
+              "ci_pp": [
+                -1.702127659574468,
+                3.43384638153026
+              ],
+              "delta_pp": 0.8163265306122449,
+              "gains": 6,
+              "losses": 4
+            },
+            "majority": {
+              "ci_pp": [
+                -7.774057829536236,
+                2.703008438302551
+              ],
+              "delta_pp": -2.4489795918367347,
+              "gains": 19,
+              "losses": 25
+            },
+            "native": {
+              "ci_pp": [
+                -12.400077519379845,
+                8.064516129032258
+              ],
+              "delta_pp": -2.4489795918367347,
+              "gains": 65,
+              "losses": 71
+            },
+            "residual": {
+              "ci_pp": [
+                -7.239819004524888,
+                7.531380753138076
+              ],
+              "delta_pp": 0.0,
+              "gains": 42,
+              "losses": 42
+            },
+            "text": {
+              "ci_pp": [
+                -12.363636363636363,
+                10.699588477366255
+              ],
+              "delta_pp": -1.2244897959183674,
+              "gains": 76,
+              "losses": 79
+            },
+            "word": {
+              "ci_pp": [
+                -15.102187637644986,
+                8.97499999999999
+              ],
+              "delta_pp": -3.6734693877551026,
+              "gains": 78,
+              "losses": 87
+            }
+          },
+          "arms": {
+            "H": {
+              "accuracy": 0.46530612244897956,
+              "balanced": 0.4718333333333333,
+              "balanced_ci_pct": [
+                42.445592366821465,
+                52.23257821032922
+              ],
+              "both": 107,
+              "changed": 11,
+              "correct": 114,
+              "correct_by_fold": [
+                28,
+                27,
+                25,
+                34
+              ],
+              "correct_by_side": [
+                19,
+                95
+              ],
+              "orders": [
+                112,
+                113
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 99,
+                "four": 0,
+                "losses": 7,
+                "n": 18,
+                "prompt_rank": 0.3612029384756657,
+                "prompts": 11,
+                "rank": 0.6111111111111112,
+                "rank_ci_pct": [
+                  30.76923076923077,
+                  81.81818181818183
+                ],
+                "sign_tail": 0.2403411865234375,
+                "ties": 0,
+                "wins": 11
+              },
+              "right_prediction": 201,
+              "ties": 0,
+              "unique_correct": 114
+            },
+            "P": {
+              "accuracy": 0.45714285714285713,
+              "balanced": 0.46299999999999997,
+              "balanced_ci_pct": [
+                41.22813854134354,
+                51.56257113216137
+              ],
+              "both": 110,
+              "changed": 10,
+              "correct": 112,
+              "correct_by_fold": [
+                28,
+                25,
+                24,
+                35
+              ],
+              "correct_by_side": [
+                22,
+                90
+              ],
+              "orders": [
+                115,
+                115
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 99,
+                "four": 0,
+                "losses": 6,
+                "n": 18,
+                "prompt_rank": 0.3816192225283135,
+                "prompts": 11,
+                "rank": 0.6666666666666666,
+                "rank_ci_pct": [
+                  35.714285714285715,
+                  86.95652173913044
+                ],
+                "sign_tail": 0.1189422607421875,
+                "ties": 0,
+                "wins": 12
+              },
+              "right_prediction": 193,
+              "ties": 0,
+              "unique_correct": 112
+            },
+            "majority": {
+              "accuracy": 0.4897959183673469,
+              "balanced": 0.5,
+              "balanced_ci_pct": [
+                50.0,
+                50.0
+              ],
+              "correct": 120,
+              "correct_by_fold": [
+                29,
+                33,
+                25,
+                33
+              ],
+              "correct_by_side": [
+                0,
+                120
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 99,
+                "four": null,
+                "losses": 0,
+                "n": 18,
+                "prompt_rank": 0.5,
+                "prompts": 11,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 18,
+                "wins": 0
+              },
+              "right_prediction": 245,
+              "ties": 0,
+              "unique_correct": 120
+            },
+            "native": {
+              "accuracy": 0.4897959183673469,
+              "balanced": 0.488,
+              "balanced_ci_pct": [
+                41.84205957602339,
+                55.54709350840652
+              ],
+              "both": 0,
+              "changed": 243,
+              "correct": 120,
+              "correct_by_fold": [
+                33,
+                29,
+                27,
+                31
+              ],
+              "correct_by_side": [
+                72,
+                48
+              ],
+              "orders": [
+                120,
+                123
+              ],
+              "pairs": {
+                "both": 4,
+                "combinations": 99,
+                "four": 0,
+                "losses": 10,
+                "n": 18,
+                "prompt_rank": 0.5295531068258341,
+                "prompts": 11,
+                "rank": 0.4444444444444444,
+                "rank_ci_pct": [
+                  21.052631578947366,
+                  71.42857142857143
+                ],
+                "sign_tail": 0.7596588134765625,
+                "ties": 0,
+                "wins": 8
+              },
+              "right_prediction": 101,
+              "ties": 0,
+              "unique_correct": 119
+            },
+            "residual": {
+              "accuracy": 0.46530612244897956,
+              "balanced": 0.469,
+              "balanced_ci_pct": [
+                41.00249530005785,
+                52.91881858715731
+              ],
+              "both": 105,
+              "changed": 22,
+              "correct": 114,
+              "correct_by_fold": [
+                26,
+                28,
+                25,
+                35
+              ],
+              "correct_by_side": [
+                36,
+                78
+              ],
+              "orders": [
+                118,
+                114
+              ],
+              "pairs": {
+                "both": 2,
+                "combinations": 99,
+                "four": 1,
+                "losses": 11,
+                "n": 18,
+                "prompt_rank": 0.3250382614018978,
+                "prompts": 11,
+                "rank": 0.3888888888888889,
+                "rank_ci_pct": [
+                  8.333333333333332,
+                  62.96783625730987
+                ],
+                "sign_tail": 0.8810577392578125,
+                "ties": 0,
+                "wins": 7
+              },
+              "right_prediction": 167,
+              "ties": 0,
+              "unique_correct": 114
+            },
+            "text": {
+              "accuracy": 0.4775510204081633,
+              "balanced": 0.47383333333333333,
+              "balanced_ci_pct": [
+                40.70629644324697,
+                54.00184185633034
+              ],
+              "correct": 117,
+              "correct_by_fold": [
+                27,
+                30,
+                25,
+                35
+              ],
+              "correct_by_side": [
+                82,
+                35
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 99,
+                "four": null,
+                "losses": 0,
+                "n": 18,
+                "prompt_rank": 0.5,
+                "prompts": 11,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 18,
+                "wins": 0
+              },
+              "right_prediction": 78,
+              "ties": 0,
+              "unique_correct": 116
+            },
+            "word": {
+              "accuracy": 0.5020408163265306,
+              "balanced": 0.49549999999999994,
+              "balanced_ci_pct": [
+                43.70792303759521,
+                54.87220161891214
+              ],
+              "correct": 123,
+              "correct_by_fold": [
+                27,
+                23,
+                32,
+                41
+              ],
+              "correct_by_side": [
+                102,
+                21
+              ],
+              "pairs": {
+                "both": 2,
+                "combinations": 99,
+                "four": null,
+                "losses": 6,
+                "n": 18,
+                "prompt_rank": 0.6943067033976125,
+                "prompts": 11,
+                "rank": 0.6666666666666666,
+                "rank_ci_pct": [
+                  47.61904761904761,
+                  87.5
+                ],
+                "sign_tail": 0.1189422607421875,
+                "ties": 0,
+                "wins": 12
+              },
+              "right_prediction": 44,
+              "ties": 0,
+              "unique_correct": 122
+            }
+          },
+          "clusters": 179,
+          "folds": [
+            56,
+            59,
+            56,
+            74
+          ],
+          "left": 125,
+          "n": 245,
+          "passed": false,
+          "right": 120,
+          "shuffles": {
+            "global": {
+              "balanced": {
+                "ge": 423,
+                "mean": 0.4984418837675351,
+                "observed": 0.4718333333333333,
+                "p05_p95": [
+                  0.45095,
+                  0.5437333333333333
+                ]
+              },
+              "correct": {
+                "ge": 442,
+                "mean": 121.48496993987976,
+                "observed": 114.0,
+                "p05_p95": [
+                  110.0,
+                  133.0
+                ]
+              },
+              "rank": {
+                "ge": 123,
+                "mean": 0.5017813404586953,
+                "observed": 0.6111111111111112,
+                "p05_p95": [
+                  0.2777777777777778,
+                  0.7222222222222222
+                ]
+              }
+            },
+            "prompt": {
+              "balanced": {
+                "ge": 357,
+                "mean": 0.480124916499666,
+                "observed": 0.4718333333333333,
+                "p05_p95": [
+                  0.459,
+                  0.5031833333333333
+                ]
+              },
+              "correct": {
+                "ge": 404,
+                "mean": 116.23847695390782,
+                "observed": 114.0,
+                "p05_p95": [
+                  111.0,
+                  122.0
+                ]
+              },
+              "rank": {
+                "ge": 375,
+                "mean": 0.6222444889779559,
+                "observed": 0.6111111111111112,
+                "p05_p95": [
+                  0.5,
+                  0.7222222222222222
+                ]
+              }
+            }
+          },
+          "unique_n": 244
+        },
+        "hand": {
+          "H_vs": {
+            "P": {
+              "ci_pp": [
+                -2.43161094224924,
+                1.1662660051489255
+              ],
+              "delta_pp": -0.6172839506172839,
+              "gains": 3,
+              "losses": 5
+            },
+            "majority": {
+              "ci_pp": [
+                17.350157728706623,
+                30.9375
+              ],
+              "delta_pp": 24.074074074074073,
+              "gains": 98,
+              "losses": 20
+            },
+            "native": {
+              "ci_pp": [
+                -0.9317495791490102,
+                11.280607271198102
+              ],
+              "delta_pp": 5.246913580246913,
+              "gains": 54,
+              "losses": 37
+            },
+            "residual": {
+              "ci_pp": [
+                5.66023697214735,
+                17.956656346749224
+              ],
+              "delta_pp": 11.728395061728394,
+              "gains": 72,
+              "losses": 34
+            },
+            "text": {
+              "ci_pp": [
+                24.92581602373887,
+                41.53846153846154
+              ],
+              "delta_pp": 33.33333333333333,
+              "gains": 148,
+              "losses": 40
+            },
+            "word": {
+              "ci_pp": [
+                1.7595307917888565,
+                12.5
+              ],
+              "delta_pp": 7.098765432098765,
+              "gains": 51,
+              "losses": 28
+            }
+          },
+          "arms": {
+            "H": {
+              "accuracy": 0.7993827160493827,
+              "balanced": 0.7874087238728122,
+              "balanced_ci_pct": [
+                74.12583937220919,
+                83.07165186756156
+              ],
+              "both": 241,
+              "changed": 35,
+              "correct": 259,
+              "correct_by_fold": [
+                78,
+                67,
+                56,
+                58
+              ],
+              "correct_by_side": [
+                98,
+                161
+              ],
+              "orders": [
+                254,
+                263
+              ],
+              "pairs": {
+                "both": 8,
+                "combinations": 28,
+                "four": 7,
+                "losses": 1,
+                "n": 17,
+                "prompt_rank": 0.9411764705882353,
+                "prompts": 17,
+                "rank": 0.9411764705882353,
+                "rank_ci_pct": [
+                  82.35294117647058,
+                  100.0
+                ],
+                "sign_tail": 0.0001373291015625,
+                "ties": 0,
+                "wins": 16
+              },
+              "right_prediction": 206,
+              "ties": 0,
+              "unique_correct": 259
+            },
+            "P": {
+              "accuracy": 0.8055555555555556,
+              "balanced": 0.7929335857512654,
+              "balanced_ci_pct": [
+                74.85525754511558,
+                83.64685884944507
+              ],
+              "both": 240,
+              "changed": 32,
+              "correct": 261,
+              "correct_by_fold": [
+                77,
+                68,
+                58,
+                58
+              ],
+              "correct_by_side": [
+                98,
+                163
+              ],
+              "orders": [
+                255,
+                257
+              ],
+              "pairs": {
+                "both": 7,
+                "combinations": 28,
+                "four": 7,
+                "losses": 0,
+                "n": 17,
+                "prompt_rank": 1.0,
+                "prompts": 17,
+                "rank": 1.0,
+                "rank_ci_pct": [
+                  100.0,
+                  100.0
+                ],
+                "sign_tail": 7.62939453125e-06,
+                "ties": 0,
+                "wins": 17
+              },
+              "right_prediction": 208,
+              "ties": 0,
+              "unique_correct": 261
+            },
+            "majority": {
+              "accuracy": 0.558641975308642,
+              "balanced": 0.5,
+              "balanced_ci_pct": [
+                50.0,
+                50.0
+              ],
+              "correct": 181,
+              "correct_by_fold": [
+                59,
+                42,
+                40,
+                40
+              ],
+              "correct_by_side": [
+                0,
+                181
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 28,
+                "four": null,
+                "losses": 0,
+                "n": 17,
+                "prompt_rank": 0.5,
+                "prompts": 17,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 17,
+                "wins": 0
+              },
+              "right_prediction": 324,
+              "ties": 0,
+              "unique_correct": 181
+            },
+            "native": {
+              "accuracy": 0.7469135802469136,
+              "balanced": 0.7610014295097168,
+              "balanced_ci_pct": [
+                71.71368037585746,
+                80.52009920983134
+              ],
+              "both": 94,
+              "changed": 224,
+              "correct": 242,
+              "correct_by_fold": [
+                78,
+                56,
+                53,
+                55
+              ],
+              "correct_by_side": [
+                126,
+                116
+              ],
+              "orders": [
+                242,
+                170
+              ],
+              "pairs": {
+                "both": 12,
+                "combinations": 28,
+                "four": 3,
+                "losses": 3,
+                "n": 17,
+                "prompt_rank": 0.7941176470588235,
+                "prompts": 17,
+                "rank": 0.8235294117647058,
+                "rank_ci_pct": [
+                  64.70588235294117,
+                  100.0
+                ],
+                "sign_tail": 0.0063629150390625,
+                "ties": 0,
+                "wins": 14
+              },
+              "right_prediction": 133,
+              "ties": 0,
+              "unique_correct": 242
+            },
+            "residual": {
+              "accuracy": 0.6820987654320988,
+              "balanced": 0.6853726384113125,
+              "balanced_ci_pct": [
+                63.2477346982562,
+                73.64441605351224
+              ],
+              "both": 198,
+              "changed": 56,
+              "correct": 221,
+              "correct_by_fold": [
+                74,
+                53,
+                40,
+                54
+              ],
+              "correct_by_side": [
+                102,
+                119
+              ],
+              "orders": [
+                227,
+                225
+              ],
+              "pairs": {
+                "both": 9,
+                "combinations": 28,
+                "four": 8,
+                "losses": 4,
+                "n": 17,
+                "prompt_rank": 0.7529411764705882,
+                "prompts": 17,
+                "rank": 0.7647058823529411,
+                "rank_ci_pct": [
+                  52.94117647058824,
+                  94.11764705882352
+                ],
+                "sign_tail": 0.0245208740234375,
+                "ties": 0,
+                "wins": 13
+              },
+              "right_prediction": 160,
+              "ties": 0,
+              "unique_correct": 221
+            },
+            "text": {
+              "accuracy": 0.4660493827160494,
+              "balanced": 0.5052157786964417,
+              "balanced_ci_pct": [
+                46.11570738979342,
+                54.89791636586512
+              ],
+              "correct": 151,
+              "correct_by_fold": [
+                42,
+                37,
+                37,
+                35
+              ],
+              "correct_by_side": [
+                120,
+                31
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 28,
+                "four": null,
+                "losses": 0,
+                "n": 17,
+                "prompt_rank": 0.5,
+                "prompts": 17,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 17,
+                "wins": 0
+              },
+              "right_prediction": 54,
+              "ties": 0,
+              "unique_correct": 151
+            },
+            "word": {
+              "accuracy": 0.7283950617283951,
+              "balanced": 0.7363520457443109,
+              "balanced_ci_pct": [
+                68.50193820448953,
+                78.4715690068951
+              ],
+              "correct": 236,
+              "correct_by_fold": [
+                73,
+                59,
+                52,
+                52
+              ],
+              "correct_by_side": [
+                115,
+                121
+              ],
+              "pairs": {
+                "both": 7,
+                "combinations": 28,
+                "four": null,
+                "losses": 2,
+                "n": 17,
+                "prompt_rank": 0.8529411764705882,
+                "prompts": 17,
+                "rank": 0.8823529411764706,
+                "rank_ci_pct": [
+                  70.58823529411765,
+                  100.0
+                ],
+                "sign_tail": 0.0011749267578125,
+                "ties": 0,
+                "wins": 15
+              },
+              "right_prediction": 149,
+              "ties": 0,
+              "unique_correct": 236
+            }
+          },
+          "clusters": 252,
+          "folds": [
+            101,
+            78,
+            70,
+            75
+          ],
+          "left": 143,
+          "n": 324,
+          "passed": false,
+          "right": 181,
+          "shuffles": {
+            "global": {
+              "balanced": {
+                "ge": 0,
+                "mean": 0.5019381962162551,
+                "observed": 0.7874087238728122,
+                "p05_p95": [
+                  0.4414693041764865,
+                  0.5594540818297724
+                ]
+              },
+              "correct": {
+                "ge": 0,
+                "mean": 168.8196392785571,
+                "observed": 259.0,
+                "p05_p95": [
+                  149.9,
+                  187.0
+                ]
+              },
+              "rank": {
+                "ge": 0,
+                "mean": 0.5089001532476718,
+                "observed": 0.9411764705882353,
+                "p05_p95": [
+                  0.29411764705882354,
+                  0.7058823529411765
+                ]
+              }
+            },
+            "prompt": {
+              "balanced": {
+                "ge": 96,
+                "mean": 0.7795231927363594,
+                "observed": 0.7874087238728122,
+                "p05_p95": [
+                  0.7656956303365143,
+                  0.7929335857512654
+                ]
+              },
+              "correct": {
+                "ge": 156,
+                "mean": 257.0821643286573,
+                "observed": 259.0,
+                "p05_p95": [
+                  253.0,
+                  261.0
+                ]
+              },
+              "rank": {
+                "ge": 416,
+                "mean": 0.956501237769657,
+                "observed": 0.9411764705882353,
+                "p05_p95": [
+                  0.8823529411764706,
+                  1.0
+                ]
+              }
+            }
+          },
+          "unique_n": 324
+        },
+        "leg": {
+          "H_vs": {
+            "P": {
+              "ci_pp": [
+                -10.236220472440944,
+                -1.5625
+              ],
+              "delta_pp": -5.64516129032258,
+              "gains": 1,
+              "losses": 8
+            },
+            "majority": {
+              "ci_pp": [
+                -13.076923076923078,
+                6.666666666666667
+              ],
+              "delta_pp": -3.225806451612903,
+              "gains": 16,
+              "losses": 20
+            },
+            "native": {
+              "ci_pp": [
+                -16.535433070866144,
+                12.096774193548388
+              ],
+              "delta_pp": -2.4193548387096775,
+              "gains": 35,
+              "losses": 38
+            },
+            "residual": {
+              "ci_pp": [
+                -15.25456074524518,
+                8.264462809917356
+              ],
+              "delta_pp": -3.225806451612903,
+              "gains": 25,
+              "losses": 29
+            },
+            "text": {
+              "ci_pp": [
+                -12.0,
+                16.666666666666664
+              ],
+              "delta_pp": 2.4193548387096775,
+              "gains": 37,
+              "losses": 34
+            },
+            "word": {
+              "ci_pp": [
+                -15.384615384615385,
+                6.086956521739131
+              ],
+              "delta_pp": -4.838709677419355,
+              "gains": 18,
+              "losses": 24
+            }
+          },
+          "arms": {
+            "H": {
+              "accuracy": 0.47580645161290325,
+              "balanced": 0.47241738225344787,
+              "balanced_ci_pct": [
+                38.90317830357735,
+                55.67720170454545
+              ],
+              "both": 56,
+              "changed": 13,
+              "correct": 59,
+              "correct_by_fold": [
+                13,
+                17,
+                14,
+                15
+              ],
+              "correct_by_side": [
+                16,
+                43
+              ],
+              "orders": [
+                61,
+                64
+              ],
+              "pairs": {
+                "both": 1,
+                "combinations": 7,
+                "four": 1,
+                "losses": 4,
+                "n": 6,
+                "prompt_rank": 0.3333333333333333,
+                "prompts": 6,
+                "rank": 0.3333333333333333,
+                "rank_ci_pct": [
+                  0.0,
+                  66.66666666666666
+                ],
+                "sign_tail": 0.890625,
+                "ties": 0,
+                "wins": 2
+              },
+              "right_prediction": 88,
+              "ties": 0,
+              "unique_correct": 59
+            },
+            "P": {
+              "accuracy": 0.532258064516129,
+              "balanced": 0.5290137913088733,
+              "balanced_ci_pct": [
+                45.131390677319686,
+                60.87239159930241
+              ],
+              "both": 60,
+              "changed": 8,
+              "correct": 66,
+              "correct_by_fold": [
+                14,
+                18,
+                15,
+                19
+              ],
+              "correct_by_side": [
+                20,
+                46
+              ],
+              "orders": [
+                62,
+                66
+              ],
+              "pairs": {
+                "both": 1,
+                "combinations": 7,
+                "four": 1,
+                "losses": 4,
+                "n": 6,
+                "prompt_rank": 0.3333333333333333,
+                "prompts": 6,
+                "rank": 0.3333333333333333,
+                "rank_ci_pct": [
+                  0.0,
+                  66.66666666666666
+                ],
+                "sign_tail": 0.890625,
+                "ties": 0,
+                "wins": 2
+              },
+              "right_prediction": 87,
+              "ties": 0,
+              "unique_correct": 66
+            },
+            "majority": {
+              "accuracy": 0.5080645161290323,
+              "balanced": 0.5,
+              "balanced_ci_pct": [
+                50.0,
+                50.0
+              ],
+              "correct": 63,
+              "correct_by_fold": [
+                15,
+                19,
+                14,
+                15
+              ],
+              "correct_by_side": [
+                0,
+                63
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 7,
+                "four": null,
+                "losses": 0,
+                "n": 6,
+                "prompt_rank": 0.5,
+                "prompts": 6,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 6,
+                "wins": 0
+              },
+              "right_prediction": 124,
+              "ties": 0,
+              "unique_correct": 63
+            },
+            "native": {
+              "accuracy": 0.5,
+              "balanced": 0.5032526671870934,
+              "balanced_ci_pct": [
+                42.34803017849259,
+                58.38240993998865
+              ],
+              "both": 2,
+              "changed": 122,
+              "correct": 62,
+              "correct_by_fold": [
+                16,
+                16,
+                18,
+                12
+              ],
+              "correct_by_side": [
+                43,
+                19
+              ],
+              "orders": [
+                63,
+                63
+              ],
+              "pairs": {
+                "both": 2,
+                "combinations": 7,
+                "four": 0,
+                "losses": 2,
+                "n": 6,
+                "prompt_rank": 0.6666666666666666,
+                "prompts": 6,
+                "rank": 0.6666666666666666,
+                "rank_ci_pct": [
+                  33.33333333333333,
+                  100.0
+                ],
+                "sign_tail": 0.34375,
+                "ties": 0,
+                "wins": 4
+              },
+              "right_prediction": 37,
+              "ties": 0,
+              "unique_correct": 62
+            },
+            "residual": {
+              "accuracy": 0.5080645161290323,
+              "balanced": 0.5080666146239916,
+              "balanced_ci_pct": [
+                42.15658774028545,
+                59.84860396416999
+              ],
+              "both": 55,
+              "changed": 13,
+              "correct": 63,
+              "correct_by_fold": [
+                16,
+                16,
+                18,
+                13
+              ],
+              "correct_by_side": [
+                31,
+                32
+              ],
+              "orders": [
+                60,
+                63
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 7,
+                "four": 0,
+                "losses": 4,
+                "n": 6,
+                "prompt_rank": 0.25,
+                "prompts": 6,
+                "rank": 0.3333333333333333,
+                "rank_ci_pct": [
+                  0.0,
+                  66.66666666666666
+                ],
+                "sign_tail": 0.890625,
+                "ties": 0,
+                "wins": 2
+              },
+              "right_prediction": 62,
+              "ties": 0,
+              "unique_correct": 63
+            },
+            "text": {
+              "accuracy": 0.45161290322580644,
+              "balanced": 0.45615404631798073,
+              "balanced_ci_pct": [
+                38.0271452900936,
+                52.99287966037423
+              ],
+              "correct": 56,
+              "correct_by_fold": [
+                14,
+                10,
+                18,
+                14
+              ],
+              "correct_by_side": [
+                45,
+                11
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 7,
+                "four": null,
+                "losses": 0,
+                "n": 6,
+                "prompt_rank": 0.5,
+                "prompts": 6,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 6,
+                "wins": 0
+              },
+              "right_prediction": 27,
+              "ties": 0,
+              "unique_correct": 56
+            },
+            "word": {
+              "accuracy": 0.5241935483870968,
+              "balanced": 0.519255789747593,
+              "balanced_ci_pct": [
+                44.762834978927074,
+                58.92571655020704
+              ],
+              "correct": 65,
+              "correct_by_fold": [
+                14,
+                18,
+                17,
+                16
+              ],
+              "correct_by_side": [
+                13,
+                52
+              ],
+              "pairs": {
+                "both": 1,
+                "combinations": 7,
+                "four": null,
+                "losses": 3,
+                "n": 6,
+                "prompt_rank": 0.5,
+                "prompts": 6,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  16.666666666666664,
+                  83.33333333333334
+                ],
+                "sign_tail": 0.65625,
+                "ties": 0,
+                "wins": 3
+              },
+              "right_prediction": 100,
+              "ties": 0,
+              "unique_correct": 65
+            }
+          },
+          "clusters": 106,
+          "folds": [
+            29,
+            30,
+            36,
+            29
+          ],
+          "left": 61,
+          "n": 124,
+          "passed": false,
+          "right": 63,
+          "shuffles": {
+            "global": {
+              "balanced": {
+                "ge": 377,
+                "mean": 0.5030315640388244,
+                "observed": 0.47241738225344787,
+                "p05_p95": [
+                  0.4252667187093417,
+                  0.5710642727036169
+                ]
+              },
+              "correct": {
+                "ge": 385,
+                "mean": 62.62525050100201,
+                "observed": 59.0,
+                "p05_p95": [
+                  53.0,
+                  71.0
+                ]
+              },
+              "rank": {
+                "ge": 457,
+                "mean": 0.4956579826319305,
+                "observed": 0.3333333333333333,
+                "p05_p95": [
+                  0.16666666666666666,
+                  0.8333333333333334
+                ]
+              }
+            },
+            "prompt": {
+              "balanced": {
+                "ge": 448,
+                "mean": 0.4959202818856553,
+                "observed": 0.47241738225344787,
+                "p05_p95": [
+                  0.45755919854280513,
+                  0.5292740046838408
+                ]
+              },
+              "correct": {
+                "ge": 448,
+                "mean": 61.83567134268537,
+                "observed": 59.0,
+                "p05_p95": [
+                  57.0,
+                  66.0
+                ]
+              },
+              "rank": {
+                "ge": 499,
+                "mean": 0.38744154976619904,
+                "observed": 0.3333333333333333,
+                "p05_p95": [
+                  0.3333333333333333,
+                  0.5
+                ]
+              }
+            }
+          },
+          "unique_n": 124
+        },
+        "lower": {
+          "H_vs": {
+            "P": {
+              "ci_pp": [
+                -3.6939313984168867,
+                0.8547008547008548
+              ],
+              "delta_pp": -1.3550135501355014,
+              "gains": 7,
+              "losses": 12
+            },
+            "majority": {
+              "ci_pp": [
+                -7.532561641257293,
+                1.9338355703157262
+              ],
+              "delta_pp": -2.710027100271003,
+              "gains": 35,
+              "losses": 45
+            },
+            "native": {
+              "ci_pp": [
+                -10.483870967741936,
+                5.753528435035283
+              ],
+              "delta_pp": -2.4390243902439024,
+              "gains": 100,
+              "losses": 109
+            },
+            "residual": {
+              "ci_pp": [
+                -7.254103105913682,
+                5.277798142717497
+              ],
+              "delta_pp": -1.084010840108401,
+              "gains": 67,
+              "losses": 71
+            },
+            "text": {
+              "ci_pp": [
+                -8.60215053763441,
+                8.994959753253587
+              ],
+              "delta_pp": 0.0,
+              "gains": 113,
+              "losses": 113
+            },
+            "word": {
+              "ci_pp": [
+                -12.500738770685578,
+                4.941860465116279
+              ],
+              "delta_pp": -4.0650406504065035,
+              "gains": 96,
+              "losses": 111
+            }
+          },
+          "arms": {
+            "H": {
+              "accuracy": 0.46883468834688347,
+              "balanced": 0.4711352018332452,
+              "balanced_ci_pct": [
+                42.840088358405474,
+                51.458483260325416
+              ],
+              "both": 163,
+              "changed": 24,
+              "correct": 173,
+              "correct_by_fold": [
+                41,
+                44,
+                39,
+                49
+              ],
+              "correct_by_side": [
+                35,
+                138
+              ],
+              "orders": [
+                173,
+                177
+              ],
+              "pairs": {
+                "both": 1,
+                "combinations": 106,
+                "four": 1,
+                "losses": 11,
+                "n": 24,
+                "prompt_rank": 0.3513666072489602,
+                "prompts": 17,
+                "rank": 0.5416666666666666,
+                "rank_ci_pct": [
+                  27.77777777777778,
+                  74.07407407407408
+                ],
+                "sign_tail": 0.4194098711013794,
+                "ties": 0,
+                "wins": 13
+              },
+              "right_prediction": 289,
+              "ties": 0,
+              "unique_correct": 173
+            },
+            "P": {
+              "accuracy": 0.4823848238482385,
+              "balanced": 0.48448792526000356,
+              "balanced_ci_pct": [
+                44.1868325364522,
+                52.92785177870468
+              ],
+              "both": 170,
+              "changed": 18,
+              "correct": 178,
+              "correct_by_fold": [
+                42,
+                43,
+                39,
+                54
+              ],
+              "correct_by_side": [
+                42,
+                136
+              ],
+              "orders": [
+                177,
+                181
+              ],
+              "pairs": {
+                "both": 1,
+                "combinations": 106,
+                "four": 1,
+                "losses": 10,
+                "n": 24,
+                "prompt_rank": 0.3645771439889087,
+                "prompts": 17,
+                "rank": 0.5833333333333334,
+                "rank_ci_pct": [
+                  31.57894736842105,
+                  78.12839673913038
+                ],
+                "sign_tail": 0.27062809467315674,
+                "ties": 0,
+                "wins": 14
+              },
+              "right_prediction": 280,
+              "ties": 0,
+              "unique_correct": 178
+            },
+            "majority": {
+              "accuracy": 0.4959349593495935,
+              "balanced": 0.5,
+              "balanced_ci_pct": [
+                50.0,
+                50.0
+              ],
+              "correct": 183,
+              "correct_by_fold": [
+                44,
+                52,
+                39,
+                48
+              ],
+              "correct_by_side": [
+                0,
+                183
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 106,
+                "four": null,
+                "losses": 0,
+                "n": 24,
+                "prompt_rank": 0.5,
+                "prompts": 17,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 24,
+                "wins": 0
+              },
+              "right_prediction": 369,
+              "ties": 0,
+              "unique_correct": 183
+            },
+            "native": {
+              "accuracy": 0.4932249322493225,
+              "balanced": 0.4921998942358541,
+              "balanced_ci_pct": [
+                43.84362769561869,
+                54.49403650533507
+              ],
+              "both": 2,
+              "changed": 365,
+              "correct": 182,
+              "correct_by_fold": [
+                49,
+                45,
+                45,
+                43
+              ],
+              "correct_by_side": [
+                115,
+                67
+              ],
+              "orders": [
+                183,
+                186
+              ],
+              "pairs": {
+                "both": 6,
+                "combinations": 106,
+                "four": 0,
+                "losses": 12,
+                "n": 24,
+                "prompt_rank": 0.577946127946128,
+                "prompts": 17,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  29.166666666666668,
+                  72.72727272727273
+                ],
+                "sign_tail": 0.5805901288986206,
+                "ties": 0,
+                "wins": 12
+              },
+              "right_prediction": 138,
+              "ties": 0,
+              "unique_correct": 181
+            },
+            "residual": {
+              "accuracy": 0.4796747967479675,
+              "balanced": 0.48065397496915213,
+              "balanced_ci_pct": [
+                43.10155524691063,
+                53.13584072496251
+              ],
+              "both": 160,
+              "changed": 35,
+              "correct": 177,
+              "correct_by_fold": [
+                42,
+                44,
+                43,
+                48
+              ],
+              "correct_by_side": [
+                67,
+                110
+              ],
+              "orders": [
+                178,
+                177
+              ],
+              "pairs": {
+                "both": 2,
+                "combinations": 106,
+                "four": 1,
+                "losses": 15,
+                "n": 24,
+                "prompt_rank": 0.2985541691424044,
+                "prompts": 17,
+                "rank": 0.375,
+                "rank_ci_pct": [
+                  15.0,
+                  58.06451612903226
+                ],
+                "sign_tail": 0.9242051839828491,
+                "ties": 0,
+                "wins": 9
+              },
+              "right_prediction": 229,
+              "ties": 0,
+              "unique_correct": 177
+            },
+            "text": {
+              "accuracy": 0.46883468834688347,
+              "balanced": 0.46708090957165516,
+              "balanced_ci_pct": [
+                41.59004618065456,
+                51.83324016337638
+              ],
+              "correct": 173,
+              "correct_by_fold": [
+                41,
+                40,
+                43,
+                49
+              ],
+              "correct_by_side": [
+                127,
+                46
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 106,
+                "four": null,
+                "losses": 0,
+                "n": 24,
+                "prompt_rank": 0.5,
+                "prompts": 17,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 24,
+                "wins": 0
+              },
+              "right_prediction": 105,
+              "ties": 0,
+              "unique_correct": 172
+            },
+            "word": {
+              "accuracy": 0.5094850948509485,
+              "balanced": 0.5085933368588049,
+              "balanced_ci_pct": [
+                45.34721383521202,
+                56.166982850065594
+              ],
+              "correct": 188,
+              "correct_by_fold": [
+                41,
+                41,
+                49,
+                57
+              ],
+              "correct_by_side": [
+                115,
+                73
+              ],
+              "pairs": {
+                "both": 3,
+                "combinations": 106,
+                "four": null,
+                "losses": 9,
+                "n": 24,
+                "prompt_rank": 0.6257278669043375,
+                "prompts": 17,
+                "rank": 0.625,
+                "rank_ci_pct": [
+                  44.44444444444444,
+                  80.76923076923077
+                ],
+                "sign_tail": 0.15372812747955322,
+                "ties": 0,
+                "wins": 15
+              },
+              "right_prediction": 144,
+              "ties": 0,
+              "unique_correct": 187
+            }
+          },
+          "clusters": 285,
+          "folds": [
+            85,
+            89,
+            92,
+            103
+          ],
+          "left": 186,
+          "n": 369,
+          "passed": false,
+          "right": 183,
+          "shuffles": {
+            "global": {
+              "balanced": {
+                "ge": 432,
+                "mean": 0.49996829548396987,
+                "observed": 0.4711352018332452,
+                "p05_p95": [
+                  0.45850520007050943,
+                  0.5425171866737176
+                ]
+              },
+              "correct": {
+                "ge": 440,
+                "mean": 184.11022044088176,
+                "observed": 173.0,
+                "p05_p95": [
+                  168.9,
+                  200.0
+                ]
+              },
+              "rank": {
+                "ge": 213,
+                "mean": 0.500250501002004,
+                "observed": 0.5416666666666666,
+                "p05_p95": [
+                  0.3333333333333333,
+                  0.6666666666666666
+                ]
+              }
+            },
+            "prompt": {
+              "balanced": {
+                "ge": 426,
+                "mean": 0.4845562798433108,
+                "observed": 0.4711352018332452,
+                "p05_p95": [
+                  0.4653181738057465,
+                  0.5035739467653798
+                ]
+              },
+              "correct": {
+                "ge": 447,
+                "mean": 178.0741482965932,
+                "observed": 173.0,
+                "p05_p95": [
+                  171.0,
+                  185.0
+                ]
+              },
+              "rank": {
+                "ge": 410,
+                "mean": 0.5635437541750167,
+                "observed": 0.5416666666666666,
+                "p05_p95": [
+                  0.5,
+                  0.625
+                ]
+              }
+            }
+          },
+          "unique_n": 368
+        }
+      },
+      "pass_transfer": false,
+      "source_only": {
+        "BBh": {
+          "cells": [
+            202,
+            202,
+            202,
+            202
+          ],
+          "correct": 202.0,
+          "inputs": 480
+        },
+        "H": {
+          "cells": [
+            191,
+            191,
+            191,
+            191
+          ],
+          "correct": 191.0,
+          "inputs": 480
+        },
+        "M": {
+          "cells": [
+            207,
+            210,
+            208,
+            211
+          ],
+          "correct": 209.0,
+          "inputs": 480
+        },
+        "SA": {
+          "cells": [
+            196,
+            200,
+            197,
+            200
+          ],
+          "correct": 198.25,
+          "inputs": 480
+        },
+        "fixed": {
+          "cells": [
+            198,
+            199,
+            195,
+            196
+          ],
+          "correct": 197.0,
+          "inputs": 480
+        }
+      }
+    },
+    "q8": {
+      "parts": {
+        "foot": {
+          "H_vs": {
+            "P": {
+              "ci_pp": [
+                -6.504065040650407,
+                2.0981971614882964
+              ],
+              "delta_pp": -2.0408163265306123,
+              "gains": 10,
+              "losses": 15
+            },
+            "majority": {
+              "ci_pp": [
+                -13.658953512612051,
+                0.7722755978569922
+              ],
+              "delta_pp": -6.122448979591836,
+              "gains": 30,
+              "losses": 45
+            },
+            "native": {
+              "ci_pp": [
+                -17.578671874999998,
+                1.1677765644945413
+              ],
+              "delta_pp": -8.571428571428571,
+              "gains": 50,
+              "losses": 71
+            },
+            "residual": {
+              "ci_pp": [
+                -19.081339519326733,
+                2.8692465321563625
+              ],
+              "delta_pp": -8.571428571428571,
+              "gains": 54,
+              "losses": 75
+            },
+            "text": {
+              "ci_pp": [
+                -10.212765957446807,
+                7.720623722461958
+              ],
+              "delta_pp": -1.2244897959183674,
+              "gains": 44,
+              "losses": 47
+            },
+            "word": {
+              "ci_pp": [
+                -12.5,
+                5.88235294117647
+              ],
+              "delta_pp": -3.2653061224489797,
+              "gains": 50,
+              "losses": 58
+            }
+          },
+          "arms": {
+            "H": {
+              "accuracy": 0.42857142857142855,
+              "balanced": 0.4325,
+              "balanced_ci_pct": [
+                37.23443863914061,
+                49.45323576701823
+              ],
+              "both": 100,
+              "changed": 18,
+              "correct": 105,
+              "correct_by_fold": [
+                22,
+                32,
+                21,
+                30
+              ],
+              "correct_by_side": [
+                30,
+                75
+              ],
+              "orders": [
+                106,
+                112
+              ],
+              "pairs": {
+                "both": 4,
+                "combinations": 99,
+                "four": 2,
+                "losses": 6,
+                "n": 18,
+                "prompt_rank": 0.6336394245485155,
+                "prompts": 11,
+                "rank": 0.6666666666666666,
+                "rank_ci_pct": [
+                  42.857142857142854,
+                  85.71428571428571
+                ],
+                "sign_tail": 0.1189422607421875,
+                "ties": 0,
+                "wins": 12
+              },
+              "right_prediction": 170,
+              "ties": 0,
+              "unique_correct": 104
+            },
+            "P": {
+              "accuracy": 0.4489795918367347,
+              "balanced": 0.45399999999999996,
+              "balanced_ci_pct": [
+                39.938816996138854,
+                51.348113682759355
+              ],
+              "both": 103,
+              "changed": 19,
+              "correct": 110,
+              "correct_by_fold": [
+                25,
+                27,
+                24,
+                34
+              ],
+              "correct_by_side": [
+                26,
+                84
+              ],
+              "orders": [
+                111,
+                114
+              ],
+              "pairs": {
+                "both": 3,
+                "combinations": 99,
+                "four": 1,
+                "losses": 5,
+                "n": 18,
+                "prompt_rank": 0.614279155188246,
+                "prompts": 11,
+                "rank": 0.7222222222222222,
+                "rank_ci_pct": [
+                  46.666666666666664,
+                  90.47619047619048
+                ],
+                "sign_tail": 0.048126220703125,
+                "ties": 0,
+                "wins": 13
+              },
+              "right_prediction": 183,
+              "ties": 0,
+              "unique_correct": 109
+            },
+            "majority": {
+              "accuracy": 0.4897959183673469,
+              "balanced": 0.5,
+              "balanced_ci_pct": [
+                50.0,
+                50.0
+              ],
+              "correct": 120,
+              "correct_by_fold": [
+                29,
+                33,
+                25,
+                33
+              ],
+              "correct_by_side": [
+                0,
+                120
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 99,
+                "four": null,
+                "losses": 0,
+                "n": 18,
+                "prompt_rank": 0.5,
+                "prompts": 11,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 18,
+                "wins": 0
+              },
+              "right_prediction": 245,
+              "ties": 0,
+              "unique_correct": 120
+            },
+            "native": {
+              "accuracy": 0.5142857142857142,
+              "balanced": 0.517,
+              "balanced_ci_pct": [
+                45.44886927517338,
+                57.56821655486273
+              ],
+              "both": 43,
+              "changed": 148,
+              "correct": 126,
+              "correct_by_fold": [
+                29,
+                28,
+                28,
+                41
+              ],
+              "correct_by_side": [
+                48,
+                78
+              ],
+              "orders": [
+                116,
+                118
+              ],
+              "pairs": {
+                "both": 8,
+                "combinations": 99,
+                "four": 0,
+                "losses": 5,
+                "n": 18,
+                "prompt_rank": 0.6171258034894399,
+                "prompts": 11,
+                "rank": 0.7222222222222222,
+                "rank_ci_pct": [
+                  55.55555555555556,
+                  87.5
+                ],
+                "sign_tail": 0.048126220703125,
+                "ties": 0,
+                "wins": 13
+              },
+              "right_prediction": 155,
+              "ties": 0,
+              "unique_correct": 126
+            },
+            "residual": {
+              "accuracy": 0.5142857142857142,
+              "balanced": 0.5096666666666667,
+              "balanced_ci_pct": [
+                44.842758282092724,
+                56.621732623288395
+              ],
+              "both": 113,
+              "changed": 21,
+              "correct": 126,
+              "correct_by_fold": [
+                30,
+                27,
+                27,
+                42
+              ],
+              "correct_by_side": [
+                92,
+                34
+              ],
+              "orders": [
+                125,
+                122
+              ],
+              "pairs": {
+                "both": 4,
+                "combinations": 99,
+                "four": 4,
+                "losses": 10,
+                "n": 18,
+                "prompt_rank": 0.6117845117845118,
+                "prompts": 11,
+                "rank": 0.4444444444444444,
+                "rank_ci_pct": [
+                  23.076923076923077,
+                  71.42857142857143
+                ],
+                "sign_tail": 0.7596588134765625,
+                "ties": 0,
+                "wins": 8
+              },
+              "right_prediction": 67,
+              "ties": 0,
+              "unique_correct": 125
+            },
+            "text": {
+              "accuracy": 0.44081632653061226,
+              "balanced": 0.44566666666666666,
+              "balanced_ci_pct": [
+                38.8538352014995,
+                50.75330998001564
+              ],
+              "correct": 108,
+              "correct_by_fold": [
+                27,
+                26,
+                23,
+                32
+              ],
+              "correct_by_side": [
+                26,
+                82
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 99,
+                "four": null,
+                "losses": 0,
+                "n": 18,
+                "prompt_rank": 0.5,
+                "prompts": 11,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 18,
+                "wins": 0
+              },
+              "right_prediction": 181,
+              "ties": 0,
+              "unique_correct": 108
+            },
+            "word": {
+              "accuracy": 0.46122448979591835,
+              "balanced": 0.4646666666666667,
+              "balanced_ci_pct": [
+                40.32387260960621,
+                52.92624280269241
+              ],
+              "correct": 113,
+              "correct_by_fold": [
+                26,
+                21,
+                31,
+                35
+              ],
+              "correct_by_side": [
+                37,
+                76
+              ],
+              "pairs": {
+                "both": 2,
+                "combinations": 99,
+                "four": null,
+                "losses": 9,
+                "n": 18,
+                "prompt_rank": 0.3930976430976431,
+                "prompts": 11,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  23.52941176470588,
+                  68.75
+                ],
+                "sign_tail": 0.5927352905273438,
+                "ties": 0,
+                "wins": 9
+              },
+              "right_prediction": 164,
+              "ties": 0,
+              "unique_correct": 113
+            }
+          },
+          "clusters": 179,
+          "folds": [
+            56,
+            59,
+            56,
+            74
+          ],
+          "left": 125,
+          "n": 245,
+          "passed": false,
+          "right": 120,
+          "shuffles": {
+            "global": {
+              "balanced": {
+                "ge": 496,
+                "mean": 0.4953229792919171,
+                "observed": 0.4325,
+                "p05_p95": [
+                  0.45466666666666666,
+                  0.5372666666666667
+                ]
+              },
+              "correct": {
+                "ge": 496,
+                "mean": 120.00200400801603,
+                "observed": 105.0,
+                "p05_p95": [
+                  110.0,
+                  131.0
+                ]
+              },
+              "rank": {
+                "ge": 55,
+                "mean": 0.5025606769093743,
+                "observed": 0.6666666666666666,
+                "p05_p95": [
+                  0.3277777777777779,
+                  0.6722222222222203
+                ]
+              }
+            },
+            "prompt": {
+              "balanced": {
+                "ge": 487,
+                "mean": 0.46140614562458243,
+                "observed": 0.4325,
+                "p05_p95": [
+                  0.4378333333333333,
+                  0.48651666666666665
+                ]
+              },
+              "correct": {
+                "ge": 487,
+                "mean": 111.8496993987976,
+                "observed": 105.0,
+                "p05_p95": [
+                  106.0,
+                  118.0
+                ]
+              },
+              "rank": {
+                "ge": 497,
+                "mean": 0.7093075038966822,
+                "observed": 0.6666666666666666,
+                "p05_p95": [
+                  0.6666666666666666,
+                  0.7222222222222222
+                ]
+              }
+            }
+          },
+          "unique_n": 244
+        },
+        "hand": {
+          "H_vs": {
+            "P": {
+              "ci_pp": [
+                -1.9047619047619049,
+                2.4769724823567847
+              ],
+              "delta_pp": 0.30864197530864196,
+              "gains": 7,
+              "losses": 6
+            },
+            "majority": {
+              "ci_pp": [
+                15.264671076586964,
+                29.129129129129126
+              ],
+              "delta_pp": 21.91358024691358,
+              "gains": 94,
+              "losses": 23
+            },
+            "native": {
+              "ci_pp": [
+                8.187001594896332,
+                20.552147239263803
+              ],
+              "delta_pp": 14.19753086419753,
+              "gains": 75,
+              "losses": 29
+            },
+            "residual": {
+              "ci_pp": [
+                3.75,
+                17.21859306536484
+              ],
+              "delta_pp": 10.493827160493826,
+              "gains": 73,
+              "losses": 39
+            },
+            "text": {
+              "ci_pp": [
+                13.49687944466852,
+                26.969941348973606
+              ],
+              "delta_pp": 20.061728395061728,
+              "gains": 85,
+              "losses": 20
+            },
+            "word": {
+              "ci_pp": [
+                28.39869829547574,
+                42.4780207068078
+              ],
+              "delta_pp": 35.49382716049383,
+              "gains": 146,
+              "losses": 31
+            }
+          },
+          "arms": {
+            "H": {
+              "accuracy": 0.7777777777777778,
+              "balanced": 0.7651354170691187,
+              "balanced_ci_pct": [
+                71.65457342332124,
+                81.21728290198408
+              ],
+              "both": 246,
+              "changed": 15,
+              "correct": 252,
+              "correct_by_fold": [
+                73,
+                67,
+                52,
+                60
+              ],
+              "correct_by_side": [
+                94,
+                158
+              ],
+              "orders": [
+                255,
+                252
+              ],
+              "pairs": {
+                "both": 8,
+                "combinations": 28,
+                "four": 8,
+                "losses": 2,
+                "n": 17,
+                "prompt_rank": 0.8529411764705882,
+                "prompts": 17,
+                "rank": 0.8823529411764706,
+                "rank_ci_pct": [
+                  70.58823529411765,
+                  100.0
+                ],
+                "sign_tail": 0.0011749267578125,
+                "ties": 0,
+                "wins": 15
+              },
+              "right_prediction": 207,
+              "ties": 0,
+              "unique_correct": 252
+            },
+            "P": {
+              "accuracy": 0.7746913580246914,
+              "balanced": 0.7601707684580612,
+              "balanced_ci_pct": [
+                71.27038521775363,
+                80.51418396590722
+              ],
+              "both": 243,
+              "changed": 15,
+              "correct": 251,
+              "correct_by_fold": [
+                68,
+                67,
+                54,
+                62
+              ],
+              "correct_by_side": [
+                91,
+                160
+              ],
+              "orders": [
+                254,
+                247
+              ],
+              "pairs": {
+                "both": 7,
+                "combinations": 28,
+                "four": 7,
+                "losses": 2,
+                "n": 17,
+                "prompt_rank": 0.8235294117647058,
+                "prompts": 17,
+                "rank": 0.8823529411764706,
+                "rank_ci_pct": [
+                  70.58823529411765,
+                  100.0
+                ],
+                "sign_tail": 0.0011749267578125,
+                "ties": 0,
+                "wins": 15
+              },
+              "right_prediction": 212,
+              "ties": 0,
+              "unique_correct": 251
+            },
+            "majority": {
+              "accuracy": 0.558641975308642,
+              "balanced": 0.5,
+              "balanced_ci_pct": [
+                50.0,
+                50.0
+              ],
+              "correct": 181,
+              "correct_by_fold": [
+                59,
+                42,
+                40,
+                40
+              ],
+              "correct_by_side": [
+                0,
+                181
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 28,
+                "four": null,
+                "losses": 0,
+                "n": 17,
+                "prompt_rank": 0.5,
+                "prompts": 17,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 17,
+                "wins": 0
+              },
+              "right_prediction": 324,
+              "ties": 0,
+              "unique_correct": 181
+            },
+            "native": {
+              "accuracy": 0.6358024691358025,
+              "balanced": 0.6131051269172816,
+              "balanced_ci_pct": [
+                56.47797952980822,
+                66.17090728596878
+              ],
+              "both": 171,
+              "changed": 64,
+              "correct": 206,
+              "correct_by_fold": [
+                60,
+                50,
+                47,
+                49
+              ],
+              "correct_by_side": [
+                60,
+                146
+              ],
+              "orders": [
+                206,
+                200
+              ],
+              "pairs": {
+                "both": 5,
+                "combinations": 28,
+                "four": 3,
+                "losses": 9,
+                "n": 17,
+                "prompt_rank": 0.4294117647058823,
+                "prompts": 17,
+                "rank": 0.47058823529411764,
+                "rank_ci_pct": [
+                  23.52941176470588,
+                  70.58823529411765
+                ],
+                "sign_tail": 0.6854705810546875,
+                "ties": 0,
+                "wins": 8
+              },
+              "right_prediction": 229,
+              "ties": 0,
+              "unique_correct": 206
+            },
+            "residual": {
+              "accuracy": 0.6728395061728395,
+              "balanced": 0.6763512730363559,
+              "balanced_ci_pct": [
+                62.1357880887667,
+                73.01169503702125
+              ],
+              "both": 193,
+              "changed": 39,
+              "correct": 218,
+              "correct_by_fold": [
+                74,
+                58,
+                39,
+                47
+              ],
+              "correct_by_side": [
+                101,
+                117
+              ],
+              "orders": [
+                214,
+                211
+              ],
+              "pairs": {
+                "both": 10,
+                "combinations": 28,
+                "four": 8,
+                "losses": 3,
+                "n": 17,
+                "prompt_rank": 0.7823529411764706,
+                "prompts": 17,
+                "rank": 0.8235294117647058,
+                "rank_ci_pct": [
+                  64.70588235294117,
+                  100.0
+                ],
+                "sign_tail": 0.0063629150390625,
+                "ties": 0,
+                "wins": 14
+              },
+              "right_prediction": 159,
+              "ties": 0,
+              "unique_correct": 218
+            },
+            "text": {
+              "accuracy": 0.5771604938271605,
+              "balanced": 0.5290538191090678,
+              "balanced_ci_pct": [
+                49.62430559870752,
+                56.46032614107604
+              ],
+              "correct": 187,
+              "correct_by_fold": [
+                59,
+                47,
+                40,
+                41
+              ],
+              "correct_by_side": [
+                17,
+                170
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 28,
+                "four": null,
+                "losses": 0,
+                "n": 17,
+                "prompt_rank": 0.5,
+                "prompts": 17,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 17,
+                "wins": 0
+              },
+              "right_prediction": 296,
+              "ties": 0,
+              "unique_correct": 187
+            },
+            "word": {
+              "accuracy": 0.4228395061728395,
+              "balanced": 0.41001815863694313,
+              "balanced_ci_pct": [
+                35.35885731704161,
+                46.75359146062271
+              ],
+              "correct": 137,
+              "correct_by_fold": [
+                37,
+                35,
+                33,
+                32
+              ],
+              "correct_by_side": [
+                43,
+                94
+              ],
+              "pairs": {
+                "both": 1,
+                "combinations": 28,
+                "four": null,
+                "losses": 14,
+                "n": 17,
+                "prompt_rank": 0.18823529411764706,
+                "prompts": 17,
+                "rank": 0.17647058823529413,
+                "rank_ci_pct": [
+                  0.0,
+                  35.294117647058826
+                ],
+                "sign_tail": 0.9988250732421875,
+                "ties": 0,
+                "wins": 3
+              },
+              "right_prediction": 194,
+              "ties": 0,
+              "unique_correct": 137
+            }
+          },
+          "clusters": 252,
+          "folds": [
+            101,
+            78,
+            70,
+            75
+          ],
+          "left": 143,
+          "n": 324,
+          "passed": true,
+          "right": 181,
+          "shuffles": {
+            "global": {
+              "balanced": {
+                "ge": 0,
+                "mean": 0.500955626045585,
+                "observed": 0.7651354170691187,
+                "p05_p95": [
+                  0.44652860951203494,
+                  0.5571784569022139
+                ]
+              },
+              "correct": {
+                "ge": 0,
+                "mean": 173.43887775551102,
+                "observed": 252.0,
+                "p05_p95": [
+                  155.9,
+                  191.09999999999997
+                ]
+              },
+              "rank": {
+                "ge": 1,
+                "mean": 0.5027702463751031,
+                "observed": 0.8823529411764706,
+                "p05_p95": [
+                  0.29411764705882354,
+                  0.7647058823529411
+                ]
+              }
+            },
+            "prompt": {
+              "balanced": {
+                "ge": 101,
+                "mean": 0.7574879310837416,
+                "observed": 0.7651354170691187,
+                "p05_p95": [
+                  0.7427887030096975,
+                  0.7706602789475717
+                ]
+              },
+              "correct": {
+                "ge": 161,
+                "mean": 250.09218436873746,
+                "observed": 252.0,
+                "p05_p95": [
+                  245.0,
+                  254.0
+                ]
+              },
+              "rank": {
+                "ge": 348,
+                "mean": 0.8679712365908289,
+                "observed": 0.8823529411764706,
+                "p05_p95": [
+                  0.8235294117647058,
+                  0.9411764705882353
+                ]
+              }
+            }
+          },
+          "unique_n": 324
+        },
+        "leg": {
+          "H_vs": {
+            "P": {
+              "ci_pp": [
+                -4.0,
+                5.6000000000000005
+              ],
+              "delta_pp": 0.8064516129032258,
+              "gains": 5,
+              "losses": 4
+            },
+            "majority": {
+              "ci_pp": [
+                -7.8125,
+                12.307692307692308
+              ],
+              "delta_pp": 2.4193548387096775,
+              "gains": 22,
+              "losses": 19
+            },
+            "native": {
+              "ci_pp": [
+                -15.0,
+                10.257936507936485
+              ],
+              "delta_pp": -2.4193548387096775,
+              "gains": 31,
+              "losses": 34
+            },
+            "residual": {
+              "ci_pp": [
+                -10.002100840336132,
+                17.829457364341085
+              ],
+              "delta_pp": 4.032258064516129,
+              "gains": 33,
+              "losses": 28
+            },
+            "text": {
+              "ci_pp": [
+                -2.5423728813559325,
+                18.803418803418804
+              ],
+              "delta_pp": 8.064516129032258,
+              "gains": 29,
+              "losses": 19
+            },
+            "word": {
+              "ci_pp": [
+                -7.377049180327869,
+                18.4
+              ],
+              "delta_pp": 5.64516129032258,
+              "gains": 33,
+              "losses": 26
+            }
+          },
+          "arms": {
+            "H": {
+              "accuracy": 0.532258064516129,
+              "balanced": 0.5295342180588082,
+              "balanced_ci_pct": [
+                44.20441138384507,
+                61.313030056778594
+              ],
+              "both": 59,
+              "changed": 13,
+              "correct": 66,
+              "correct_by_fold": [
+                13,
+                20,
+                21,
+                12
+              ],
+              "correct_by_side": [
+                22,
+                44
+              ],
+              "orders": [
+                67,
+                64
+              ],
+              "pairs": {
+                "both": 2,
+                "combinations": 7,
+                "four": 2,
+                "losses": 4,
+                "n": 6,
+                "prompt_rank": 0.3333333333333333,
+                "prompts": 6,
+                "rank": 0.3333333333333333,
+                "rank_ci_pct": [
+                  0.0,
+                  66.66666666666666
+                ],
+                "sign_tail": 0.890625,
+                "ties": 0,
+                "wins": 2
+              },
+              "right_prediction": 83,
+              "ties": 0,
+              "unique_correct": 66
+            },
+            "P": {
+              "accuracy": 0.5241935483870968,
+              "balanced": 0.5208170699973979,
+              "balanced_ci_pct": [
+                43.3435173343917,
+                60.54215709036582
+              ],
+              "both": 63,
+              "changed": 5,
+              "correct": 65,
+              "correct_by_fold": [
+                12,
+                19,
+                22,
+                12
+              ],
+              "correct_by_side": [
+                19,
+                46
+              ],
+              "orders": [
+                65,
+                66
+              ],
+              "pairs": {
+                "both": 2,
+                "combinations": 7,
+                "four": 2,
+                "losses": 4,
+                "n": 6,
+                "prompt_rank": 0.3333333333333333,
+                "prompts": 6,
+                "rank": 0.3333333333333333,
+                "rank_ci_pct": [
+                  0.0,
+                  66.66666666666666
+                ],
+                "sign_tail": 0.890625,
+                "ties": 0,
+                "wins": 2
+              },
+              "right_prediction": 88,
+              "ties": 0,
+              "unique_correct": 65
+            },
+            "majority": {
+              "accuracy": 0.5080645161290323,
+              "balanced": 0.5,
+              "balanced_ci_pct": [
+                50.0,
+                50.0
+              ],
+              "correct": 63,
+              "correct_by_fold": [
+                15,
+                19,
+                14,
+                15
+              ],
+              "correct_by_side": [
+                0,
+                63
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 7,
+                "four": null,
+                "losses": 0,
+                "n": 6,
+                "prompt_rank": 0.5,
+                "prompts": 6,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 6,
+                "wins": 0
+              },
+              "right_prediction": 124,
+              "ties": 0,
+              "unique_correct": 63
+            },
+            "native": {
+              "accuracy": 0.5564516129032258,
+              "balanced": 0.554384595368202,
+              "balanced_ci_pct": [
+                47.20991419018049,
+                63.36870026525199
+              ],
+              "both": 15,
+              "changed": 96,
+              "correct": 69,
+              "correct_by_fold": [
+                16,
+                16,
+                22,
+                15
+              ],
+              "correct_by_side": [
+                26,
+                43
+              ],
+              "orders": [
+                61,
+                65
+              ],
+              "pairs": {
+                "both": 1,
+                "combinations": 7,
+                "four": 0,
+                "losses": 1,
+                "n": 6,
+                "prompt_rank": 0.8333333333333334,
+                "prompts": 6,
+                "rank": 0.8333333333333334,
+                "rank_ci_pct": [
+                  50.0,
+                  100.0
+                ],
+                "sign_tail": 0.109375,
+                "ties": 0,
+                "wins": 5
+              },
+              "right_prediction": 78,
+              "ties": 0,
+              "unique_correct": 69
+            },
+            "residual": {
+              "accuracy": 0.49193548387096775,
+              "balanced": 0.495576372625553,
+              "balanced_ci_pct": [
+                41.64433602105634,
+                57.60359172077921
+              ],
+              "both": 56,
+              "changed": 8,
+              "correct": 61,
+              "correct_by_fold": [
+                15,
+                11,
+                19,
+                16
+              ],
+              "correct_by_side": [
+                44,
+                17
+              ],
+              "orders": [
+                60,
+                60
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 7,
+                "four": 0,
+                "losses": 5,
+                "n": 6,
+                "prompt_rank": 0.16666666666666666,
+                "prompts": 6,
+                "rank": 0.16666666666666666,
+                "rank_ci_pct": [
+                  0.0,
+                  50.0
+                ],
+                "sign_tail": 0.984375,
+                "ties": 0,
+                "wins": 1
+              },
+              "right_prediction": 34,
+              "ties": 0,
+              "unique_correct": 61
+            },
+            "text": {
+              "accuracy": 0.45161290322580644,
+              "balanced": 0.4478272183190216,
+              "balanced_ci_pct": [
+                36.872033899902114,
+                52.718765202683585
+              ],
+              "correct": 56,
+              "correct_by_fold": [
+                12,
+                15,
+                15,
+                14
+              ],
+              "correct_by_side": [
+                13,
+                43
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 7,
+                "four": null,
+                "losses": 0,
+                "n": 6,
+                "prompt_rank": 0.5,
+                "prompts": 6,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 6,
+                "wins": 0
+              },
+              "right_prediction": 91,
+              "ties": 0,
+              "unique_correct": 56
+            },
+            "word": {
+              "accuracy": 0.47580645161290325,
+              "balanced": 0.470856102003643,
+              "balanced_ci_pct": [
+                39.538656019970276,
+                54.62388859447684
+              ],
+              "correct": 59,
+              "correct_by_fold": [
+                13,
+                16,
+                13,
+                17
+              ],
+              "correct_by_side": [
+                10,
+                49
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 7,
+                "four": null,
+                "losses": 2,
+                "n": 6,
+                "prompt_rank": 0.6666666666666666,
+                "prompts": 6,
+                "rank": 0.6666666666666666,
+                "rank_ci_pct": [
+                  33.33333333333333,
+                  100.0
+                ],
+                "sign_tail": 0.34375,
+                "ties": 0,
+                "wins": 4
+              },
+              "right_prediction": 100,
+              "ties": 0,
+              "unique_correct": 59
+            }
+          },
+          "clusters": 106,
+          "folds": [
+            29,
+            30,
+            36,
+            29
+          ],
+          "left": 61,
+          "n": 124,
+          "passed": false,
+          "right": 63,
+          "shuffles": {
+            "global": {
+              "balanced": {
+                "ge": 134,
+                "mean": 0.5071266655090039,
+                "observed": 0.5295342180588082,
+                "p05_p95": [
+                  0.4451340098881082,
+                  0.5777257351027842
+                ]
+              },
+              "correct": {
+                "ge": 162,
+                "mean": 63.42284569138277,
+                "observed": 66.0,
+                "p05_p95": [
+                  55.900000000000006,
+                  72.0
+                ]
+              },
+              "rank": {
+                "ge": 454,
+                "mean": 0.4933199732798931,
+                "observed": 0.3333333333333333,
+                "p05_p95": [
+                  0.16666666666666666,
+                  0.8333333333333334
+                ]
+              }
+            },
+            "prompt": {
+              "balanced": {
+                "ge": 68,
+                "mean": 0.5186151642342715,
+                "observed": 0.5295342180588082,
+                "p05_p95": [
+                  0.49674733281290656,
+                  0.5443924017694509
+                ]
+              },
+              "correct": {
+                "ge": 158,
+                "mean": 64.72144288577154,
+                "observed": 66.0,
+                "p05_p95": [
+                  62.0,
+                  68.0
+                ]
+              },
+              "rank": {
+                "ge": 499,
+                "mean": 0.3583834335337341,
+                "observed": 0.3333333333333333,
+                "p05_p95": [
+                  0.3333333333333333,
+                  0.5
+                ]
+              }
+            }
+          },
+          "unique_n": 124
+        },
+        "lower": {
+          "H_vs": {
+            "P": {
+              "ci_pp": [
+                -4.322766570605188,
+                2.083575581395345
+              ],
+              "delta_pp": -1.084010840108401,
+              "gains": 15,
+              "losses": 19
+            },
+            "majority": {
+              "ci_pp": [
+                -9.166666666666666,
+                2.3195876288659796
+              ],
+              "delta_pp": -3.2520325203252036,
+              "gains": 52,
+              "losses": 64
+            },
+            "native": {
+              "ci_pp": [
+                -13.854312827188252,
+                1.0753412746717668
+              ],
+              "delta_pp": -6.504065040650407,
+              "gains": 81,
+              "losses": 105
+            },
+            "residual": {
+              "ci_pp": [
+                -12.79379555269573,
+                4.53257790368272
+              ],
+              "delta_pp": -4.336043360433604,
+              "gains": 87,
+              "losses": 103
+            },
+            "text": {
+              "ci_pp": [
+                -4.956382403763445,
+                8.757647788342283
+              ],
+              "delta_pp": 1.8970189701897018,
+              "gains": 73,
+              "losses": 66
+            },
+            "word": {
+              "ci_pp": [
+                -7.859230839499406,
+                7.2948944385114585
+              ],
+              "delta_pp": -0.27100271002710025,
+              "gains": 83,
+              "losses": 84
+            }
+          },
+          "arms": {
+            "H": {
+              "accuracy": 0.4634146341463415,
+              "balanced": 0.464921558258417,
+              "balanced_ci_pct": [
+                41.665379698233366,
+                51.61832918854195
+              ],
+              "both": 159,
+              "changed": 31,
+              "correct": 171,
+              "correct_by_fold": [
+                35,
+                52,
+                42,
+                42
+              ],
+              "correct_by_side": [
+                52,
+                119
+              ],
+              "orders": [
+                173,
+                176
+              ],
+              "pairs": {
+                "both": 6,
+                "combinations": 106,
+                "four": 4,
+                "losses": 10,
+                "n": 24,
+                "prompt_rank": 0.5276490394137452,
+                "prompts": 17,
+                "rank": 0.5833333333333334,
+                "rank_ci_pct": [
+                  35.294117647058826,
+                  77.27272727272727
+                ],
+                "sign_tail": 0.27062809467315674,
+                "ties": 0,
+                "wins": 14
+              },
+              "right_prediction": 253,
+              "ties": 0,
+              "unique_correct": 170
+            },
+            "P": {
+              "accuracy": 0.4742547425474255,
+              "balanced": 0.476158998766085,
+              "balanced_ci_pct": [
+                42.96499247180273,
+                52.40369173975101
+              ],
+              "both": 166,
+              "changed": 24,
+              "correct": 175,
+              "correct_by_fold": [
+                37,
+                46,
+                46,
+                46
+              ],
+              "correct_by_side": [
+                45,
+                130
+              ],
+              "orders": [
+                176,
+                180
+              ],
+              "pairs": {
+                "both": 5,
+                "combinations": 106,
+                "four": 3,
+                "losses": 9,
+                "n": 24,
+                "prompt_rank": 0.5151218062982769,
+                "prompts": 17,
+                "rank": 0.625,
+                "rank_ci_pct": [
+                  38.88888888888889,
+                  80.77380952380946
+                ],
+                "sign_tail": 0.15372812747955322,
+                "ties": 0,
+                "wins": 15
+              },
+              "right_prediction": 271,
+              "ties": 0,
+              "unique_correct": 174
+            },
+            "majority": {
+              "accuracy": 0.4959349593495935,
+              "balanced": 0.5,
+              "balanced_ci_pct": [
+                50.0,
+                50.0
+              ],
+              "correct": 183,
+              "correct_by_fold": [
+                44,
+                52,
+                39,
+                48
+              ],
+              "correct_by_side": [
+                0,
+                183
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 106,
+                "four": null,
+                "losses": 0,
+                "n": 24,
+                "prompt_rank": 0.5,
+                "prompts": 17,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 24,
+                "wins": 0
+              },
+              "right_prediction": 369,
+              "ties": 0,
+              "unique_correct": 183
+            },
+            "native": {
+              "accuracy": 0.5284552845528455,
+              "balanced": 0.5295258240789705,
+              "balanced_ci_pct": [
+                48.1690457769577,
+                57.630062120010564
+              ],
+              "both": 58,
+              "changed": 244,
+              "correct": 195,
+              "correct_by_fold": [
+                45,
+                44,
+                50,
+                56
+              ],
+              "correct_by_side": [
+                74,
+                121
+              ],
+              "orders": [
+                177,
+                183
+              ],
+              "pairs": {
+                "both": 9,
+                "combinations": 106,
+                "four": 0,
+                "losses": 6,
+                "n": 24,
+                "prompt_rank": 0.6934343434343433,
+                "prompts": 17,
+                "rank": 0.75,
+                "rank_ci_pct": [
+                  60.0,
+                  89.47368421052632
+                ],
+                "sign_tail": 0.011327922344207764,
+                "ties": 0,
+                "wins": 18
+              },
+              "right_prediction": 233,
+              "ties": 0,
+              "unique_correct": 195
+            },
+            "residual": {
+              "accuracy": 0.5067750677506775,
+              "balanced": 0.5049356601445443,
+              "balanced_ci_pct": [
+                45.85631477480042,
+                55.12381721910773
+              ],
+              "both": 169,
+              "changed": 29,
+              "correct": 187,
+              "correct_by_fold": [
+                45,
+                38,
+                46,
+                58
+              ],
+              "correct_by_side": [
+                136,
+                51
+              ],
+              "orders": [
+                185,
+                182
+              ],
+              "pairs": {
+                "both": 4,
+                "combinations": 106,
+                "four": 4,
+                "losses": 15,
+                "n": 24,
+                "prompt_rank": 0.45468409586056646,
+                "prompts": 17,
+                "rank": 0.375,
+                "rank_ci_pct": [
+                  19.047619047619047,
+                  58.333333333333336
+                ],
+                "sign_tail": 0.9242051839828491,
+                "ties": 0,
+                "wins": 9
+              },
+              "right_prediction": 101,
+              "ties": 0,
+              "unique_correct": 186
+            },
+            "text": {
+              "accuracy": 0.4444444444444444,
+              "balanced": 0.4463687643222281,
+              "balanced_ci_pct": [
+                39.99768696786891,
+                49.486602496846025
+              ],
+              "correct": 164,
+              "correct_by_fold": [
+                39,
+                41,
+                38,
+                46
+              ],
+              "correct_by_side": [
+                39,
+                125
+              ],
+              "pairs": {
+                "both": 0,
+                "combinations": 106,
+                "four": null,
+                "losses": 0,
+                "n": 24,
+                "prompt_rank": 0.5,
+                "prompts": 17,
+                "rank": 0.5,
+                "rank_ci_pct": [
+                  50.0,
+                  50.0
+                ],
+                "sign_tail": null,
+                "ties": 24,
+                "wins": 0
+              },
+              "right_prediction": 272,
+              "ties": 0,
+              "unique_correct": 164
+            },
+            "word": {
+              "accuracy": 0.46612466124661245,
+              "balanced": 0.4678741406663141,
+              "balanced_ci_pct": [
+                41.8508861681465,
+                51.8023926896038
+              ],
+              "correct": 172,
+              "correct_by_fold": [
+                39,
+                37,
+                44,
+                52
+              ],
+              "correct_by_side": [
+                47,
+                125
+              ],
+              "pairs": {
+                "both": 2,
+                "combinations": 106,
+                "four": null,
+                "losses": 11,
+                "n": 24,
+                "prompt_rank": 0.48965141612200425,
+                "prompts": 17,
+                "rank": 0.5416666666666666,
+                "rank_ci_pct": [
+                  33.33333333333333,
+                  71.42857142857143
+                ],
+                "sign_tail": 0.4194098711013794,
+                "ties": 0,
+                "wins": 13
+              },
+              "right_prediction": 264,
+              "ties": 0,
+              "unique_correct": 172
+            }
+          },
+          "clusters": 285,
+          "folds": [
+            85,
+            89,
+            92,
+            103
+          ],
+          "left": 186,
+          "n": 369,
+          "passed": false,
+          "right": 183,
+          "shuffles": {
+            "global": {
+              "balanced": {
+                "ge": 474,
+                "mean": 0.499283336636255,
+                "observed": 0.464921558258417,
+                "p05_p95": [
+                  0.4653578353604795,
+                  0.5334390974792879
+                ]
+              },
+              "correct": {
+                "ge": 474,
+                "mean": 183.4248496993988,
+                "observed": 171.0,
+                "p05_p95": [
+                  170.9,
+                  196.0
+                ]
+              },
+              "rank": {
+                "ge": 123,
+                "mean": 0.500250501002004,
+                "observed": 0.5833333333333334,
+                "p05_p95": [
+                  0.3333333333333333,
+                  0.6666666666666666
+                ]
+              }
+            },
+            "prompt": {
+              "balanced": {
+                "ge": 464,
+                "mean": 0.4803706655334289,
+                "observed": 0.464921558258417,
+                "p05_p95": [
+                  0.4624537281861449,
+                  0.4978847170809096
+                ]
+              },
+              "correct": {
+                "ge": 464,
+                "mean": 176.57114228456913,
+                "observed": 171.0,
+                "p05_p95": [
+                  170.0,
+                  183.0
+                ]
+              },
+              "rank": {
+                "ge": 497,
+                "mean": 0.6215764863059453,
+                "observed": 0.5833333333333334,
+                "p05_p95": [
+                  0.5833333333333334,
+                  0.6666666666666666
+                ]
+              }
+            }
+          },
+          "unique_n": 368
+        }
+      },
+      "pass_transfer": false,
+      "source_only": {
+        "BBh": {
+          "cells": [
+            198,
+            198,
+            198,
+            198
+          ],
+          "correct": 198.0,
+          "inputs": 480
+        },
+        "H": {
+          "cells": [
+            187,
+            187,
+            187,
+            187
+          ],
+          "correct": 187.0,
+          "inputs": 480
+        },
+        "M": {
+          "cells": [
+            205,
+            201,
+            203,
+            202
+          ],
+          "correct": 202.75,
+          "inputs": 480
+        },
+        "SA": {
+          "cells": [
+            186,
+            184,
+            188,
+            186
+          ],
+          "correct": 186.0,
+          "inputs": 480
+        },
+        "fixed": {
+          "cells": [
+            194,
+            195,
+            192,
+            196
+          ],
+          "correct": 194.25,
+          "inputs": 480
+        }
+      }
+    }
+  },
+  "pass_transfer": false,
+  "scripts": {
+    "16_score": "fcf0046fdc2c4b3f608c631d82cfc1facc42b75cf45e9d5d91a05ecfca2e8e05",
+    "20_evidence": "23ed91788515598fb247a293bb8cbb7a88151c6b05610cde89ea95298df6caa7",
+    "30_score": "b860d4edfff0ccbacc469bffc3aab4f89dffa558029f905d21fda3c1fd3296b9",
+    "30_stats": "c5aee5fb1f621e23bb0ddb286d8007490d2984d678f2fbfdb470611a48117bba"
+  },
+  "seed": 20261226,
+  "shuffles": 499,
+  "sizes": [
+    [
+      223,
+      117,
+      186,
+      77
+    ],
+    [
+      246,
+      146,
+      167,
+      55
+    ],
+    [
+      254,
+      150,
+      162,
+      52
+    ],
+    [
+      249,
+      139,
+      178,
+      56
+    ]
+  ],
+  "sources": {
+    "code": {
+      "16_data": "43c645a416ba638e3d5152aa7e80c694e023537c8e9b0a55c4d269b231231f5c",
+      "16_features": "56fbf7555b83ecb828b5a04df5bc73c72f3118d266661496b6e1cec42c6ee93e",
+      "16_fit": "cd0709e4a885b84c5a093b2a70514557939187f571b34eb1b2470858fd8d43ca",
+      "25_fit": "6677ba51f89cae4efd3b803c350ddee37477cd7914df0e8692dc971e1630ded5",
+      "25_heads": "731841f001f35d2aa1723eac5388d473c37ca9b7f363e36d9c64b818e7b14e69",
+      "25_score": "e715d5719af00b0a8f94f655b9507c5b0ae1c1eecf64a6cdf9ae787f019de58c",
+      "28_heads": "f6e5fe715bec4f4f0b2d6f4975533784d47f9e519e4c8c3b214423343da71197",
+      "29_heads": "adb4e485f6151696657197067e3fe1639ef1ea39e8c542b8efd48ab48248192a",
+      "30_data": "e4f60506941acbaa18a0b8c5e308448a01fca47daebeb96d0b85f15cafa61150",
+      "30_fit": "84ceb8e8d9c09f49a30f7efbbd9852e5b42d19f497f91e253545c17cceb1279a",
+      "8_data": "4ada3a33335fb3ac1a9e7bf98d1d80419c3d87046a836bd64847ae43dd9982b6"
+    },
+    "draws": 499,
+    "mq16": {
+      "Qwen3-VL-8B-Instruct/seal.json": "cda4f2d7c6920734c2d626f379055d4085e4c5b6c4d1d2d1a99588686ad38bba",
+      "Qwen3.5-4B/seal.json": "5db50e793818530d837b910c52dcaba469d9a07af8b4866a352787bd281bc9fb",
+      "plan/seal.json": "e3bbe01d2d0307c23f9c60ea9efbab15f64fdc48291a57727341d92a321593da"
+    },
+    "mq28": {
+      "fit/seal.json": "293161b9a01bcaa7a9d4ce8dd7ad171a6d521aa0a03a754fea26cb7dc3e50403",
+      "score.json": "8dbd154f31c9092a6a7d03bc955b53537a698ace3226bf5845df7327473b91e5"
+    },
+    "protocol": "18efbe9743422787e4e6180b3b3efc5aa7aeade62748ded338ffe0b266da7606",
+    "seed": 20261226
+  }
+}
