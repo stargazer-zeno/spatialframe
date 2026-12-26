@@ -1,0 +1,1113 @@
+{
+  "costs": {
+    "q4": {
+      "formal": 208,
+      "forward": 99.48028569482267,
+      "peak_mib": 8938.0078125,
+      "seconds": 119.46631918847561,
+      "smoke": 8,
+      "tokens": 67160
+    },
+    "q8": {
+      "formal": 208,
+      "forward": 153.10880228690803,
+      "peak_mib": 16920.94287109375,
+      "seconds": 173.6225333120674,
+      "smoke": 8,
+      "tokens": 66120
+    }
+  },
+  "gate": {
+    "mean": false,
+    "original": false,
+    "unary": false
+  },
+  "models": {
+    "q4": {
+      "anchor_truth": 19,
+      "gaps": {
+        "A-R": {
+          "all": {
+            "ci": [
+              -3.571428571428571,
+              8.928571428571429
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 4,
+            "positive": 7,
+            "pp": 2.6785714285714284
+          },
+          "single": {
+            "ci": [
+              -14.285714285714285,
+              39.130434782608695
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 4,
+            "positive": 7,
+            "pp": 11.538461538461538
+          }
+        },
+        "C-W": {
+          "all": {
+            "ci": [
+              -4.464285714285714,
+              2.6785714285714284
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 3,
+            "positive": 2,
+            "pp": -0.8928571428571428
+          },
+          "single": {
+            "ci": [
+              -20.833333333333336,
+              13.043478260869565
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 3,
+            "positive": 2,
+            "pp": -3.8461538461538463
+          }
+        },
+        "M-R": {
+          "all": {
+            "ci": [
+              0.0,
+              11.607142857142858
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 3,
+            "positive": 9,
+            "pp": 5.357142857142857
+          },
+          "single": {
+            "ci": [
+              0.0,
+              47.82608695652174
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 3,
+            "positive": 9,
+            "pp": 23.076923076923077
+          }
+        },
+        "S-A": {
+          "all": {
+            "ci": [
+              -10.714285714285714,
+              3.571428571428571
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 9,
+            "positive": 5,
+            "pp": -3.571428571428571
+          },
+          "single": {
+            "ci": [
+              -41.37931034482759,
+              15.009615384615245
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 9,
+            "positive": 5,
+            "pp": -15.384615384615385
+          }
+        },
+        "S-R": {
+          "all": {
+            "ci": [
+              -8.928571428571429,
+              6.25
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 9,
+            "positive": 8,
+            "pp": -0.8928571428571428
+          },
+          "single": {
+            "ci": [
+              -36.0,
+              28.57142857142857
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 9,
+            "positive": 8,
+            "pp": -3.8461538461538463
+          }
+        },
+        "S-U": {
+          "all": {
+            "ci": [
+              -12.5,
+              -1.7857142857142856
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 9,
+            "positive": 1,
+            "pp": -7.142857142857142
+          },
+          "single": {
+            "ci": [
+              -48.148148148148145,
+              -10.0
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 9,
+            "positive": 1,
+            "pp": -30.76923076923077
+          }
+        },
+        "S-W": {
+          "all": {
+            "ci": [
+              -14.285714285714285,
+              -1.7857142857142856
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 10,
+            "positive": 2,
+            "pp": -7.142857142857142
+          },
+          "single": {
+            "ci": [
+              -53.57142857142857,
+              -7.4074074074074066
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 10,
+            "positive": 2,
+            "pp": -30.76923076923077
+          }
+        },
+        "S-Z": {
+          "all": {
+            "ci": [
+              -7.142857142857142,
+              3.571428571428571
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 5,
+            "positive": 3,
+            "pp": -1.7857142857142856
+          },
+          "single": {
+            "ci": [
+              -28.57142857142857,
+              17.857142857142858
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 5,
+            "positive": 3,
+            "pp": -7.6923076923076925
+          }
+        },
+        "U-A": {
+          "all": {
+            "ci": [
+              -1.7857142857142856,
+              8.928571428571429
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 2,
+            "positive": 6,
+            "pp": 3.571428571428571
+          },
+          "single": {
+            "ci": [
+              -7.142857142857142,
+              39.130434782608695
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 2,
+            "positive": 6,
+            "pp": 15.384615384615385
+          }
+        },
+        "U-M": {
+          "all": {
+            "ci": [
+              0.0,
+              2.6785714285714284
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 0,
+            "positive": 1,
+            "pp": 0.8928571428571428
+          },
+          "single": {
+            "ci": [
+              0.0,
+              12.5
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 0,
+            "positive": 1,
+            "pp": 3.8461538461538463
+          }
+        },
+        "U-R": {
+          "all": {
+            "ci": [
+              0.8928571428571428,
+              12.5
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 2,
+            "positive": 9,
+            "pp": 6.25
+          },
+          "single": {
+            "ci": [
+              3.571428571428571,
+              50.0
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 2,
+            "positive": 9,
+            "pp": 26.923076923076923
+          }
+        },
+        "U-W": {
+          "all": {
+            "ci": [
+              -2.6785714285714284,
+              2.6785714285714284
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 1,
+            "positive": 1,
+            "pp": 0.0
+          },
+          "single": {
+            "ci": [
+              -10.344827586206897,
+              11.538461538461538
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 1,
+            "positive": 1,
+            "pp": 0.0
+          }
+        },
+        "W-A": {
+          "all": {
+            "ci": [
+              -1.7857142857142856,
+              9.821428571428571
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 3,
+            "positive": 7,
+            "pp": 3.571428571428571
+          },
+          "single": {
+            "ci": [
+              -9.090909090909092,
+              39.285714285714285
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 3,
+            "positive": 7,
+            "pp": 15.384615384615385
+          }
+        },
+        "W-M": {
+          "all": {
+            "ci": [
+              0.0,
+              2.6785714285714284
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 0,
+            "positive": 1,
+            "pp": 0.8928571428571428
+          },
+          "single": {
+            "ci": [
+              0.0,
+              11.11111111111111
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 0,
+            "positive": 1,
+            "pp": 3.8461538461538463
+          }
+        },
+        "W-R": {
+          "all": {
+            "ci": [
+              0.8928571428571428,
+              11.607142857142858
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 2,
+            "positive": 9,
+            "pp": 6.25
+          },
+          "single": {
+            "ci": [
+              6.896551724137931,
+              48.0
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 2,
+            "positive": 9,
+            "pp": 26.923076923076923
+          }
+        },
+        "Z-A": {
+          "all": {
+            "ci": [
+              -7.142857142857142,
+              3.571428571428571
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 5,
+            "positive": 3,
+            "pp": -1.7857142857142856
+          },
+          "single": {
+            "ci": [
+              -28.000000000000004,
+              14.814814814814813
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 5,
+            "positive": 3,
+            "pp": -7.6923076923076925
+          }
+        }
+      },
+      "groups": 16,
+      "opposite_truth": 7,
+      "single": 26,
+      "stats": {
+        "A": {
+          "all_four": 9,
+          "anchor_correct": 19,
+          "correct": 90,
+          "opposite_correct": 0,
+          "picked_anchor": 26,
+          "subset": 19,
+          "ties": 0
+        },
+        "C": {
+          "all_four": 12,
+          "anchor_correct": 16,
+          "correct": 93,
+          "geometry": {
+            "action": 16,
+            "both_right": 16,
+            "both_wrong": 3,
+            "identity": 17,
+            "located": 15,
+            "located_identity": 13,
+            "n": 20
+          },
+          "opposite_correct": 6,
+          "picked_anchor": 17,
+          "subset": 22,
+          "ties": 0
+        },
+        "M": {
+          "all_four": 11,
+          "anchor_correct": 16,
+          "correct": 93,
+          "geometry": {
+            "action": 20,
+            "both_right": 19,
+            "both_wrong": 3,
+            "identity": 22,
+            "located": 19,
+            "located_identity": 17,
+            "n": 26
+          },
+          "opposite_correct": 6,
+          "picked_anchor": 17,
+          "subset": 22,
+          "ties": 0
+        },
+        "O": {
+          "all_four": 8,
+          "anchor_correct": 0,
+          "correct": 78,
+          "opposite_correct": 7,
+          "picked_anchor": 0,
+          "subset": 7,
+          "ties": 0
+        },
+        "R": {
+          "all_four": 10,
+          "anchor_correct": 12,
+          "correct": 87,
+          "opposite_correct": 4,
+          "picked_anchor": 15,
+          "subset": 16,
+          "ties": 0
+        },
+        "S": {
+          "all_four": 10,
+          "anchor_correct": 10,
+          "correct": 86,
+          "opposite_correct": 5,
+          "picked_anchor": 12,
+          "subset": 15,
+          "ties": 0
+        },
+        "U": {
+          "all_four": 12,
+          "anchor_correct": 17,
+          "correct": 94,
+          "geometry": {
+            "action": 20,
+            "both_right": 20,
+            "both_wrong": 3,
+            "identity": 23,
+            "located": 18,
+            "located_identity": 16,
+            "n": 26
+          },
+          "opposite_correct": 6,
+          "picked_anchor": 18,
+          "subset": 23,
+          "ties": 0
+        },
+        "W": {
+          "all_four": 12,
+          "anchor_correct": 16,
+          "correct": 94,
+          "geometry": {
+            "action": 20,
+            "both_right": 20,
+            "both_wrong": 3,
+            "identity": 23,
+            "located": 16,
+            "located_identity": 14,
+            "n": 26
+          },
+          "opposite_correct": 7,
+          "picked_anchor": 16,
+          "subset": 23,
+          "ties": 0
+        },
+        "Z": {
+          "all_four": 10,
+          "anchor_correct": 14,
+          "correct": 88,
+          "opposite_correct": 3,
+          "picked_anchor": 18,
+          "subset": 17,
+          "ties": 0
+        }
+      }
+    },
+    "q8": {
+      "anchor_truth": 19,
+      "gaps": {
+        "A-R": {
+          "all": {
+            "ci": [
+              -0.8928571428571428,
+              13.392857142857142
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 4,
+            "positive": 11,
+            "pp": 6.25
+          },
+          "single": {
+            "ci": [
+              -3.8461538461538463,
+              55.55555555555556
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 4,
+            "positive": 11,
+            "pp": 26.923076923076923
+          }
+        },
+        "C-W": {
+          "all": {
+            "ci": [
+              -5.357142857142857,
+              1.7857142857142856
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 3,
+            "positive": 1,
+            "pp": -1.7857142857142856
+          },
+          "single": {
+            "ci": [
+              -22.727272727272727,
+              7.4074074074074066
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 3,
+            "positive": 1,
+            "pp": -7.6923076923076925
+          }
+        },
+        "M-R": {
+          "all": {
+            "ci": [
+              0.8928571428571428,
+              12.5
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 3,
+            "positive": 10,
+            "pp": 6.25
+          },
+          "single": {
+            "ci": [
+              3.842592592592596,
+              52.17391304347826
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 3,
+            "positive": 10,
+            "pp": 26.923076923076923
+          }
+        },
+        "S-A": {
+          "all": {
+            "ci": [
+              -5.357142857142857,
+              1.7857142857142856
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 4,
+            "positive": 2,
+            "pp": -1.7857142857142856
+          },
+          "single": {
+            "ci": [
+              -23.809523809523807,
+              7.4074074074074066
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 4,
+            "positive": 2,
+            "pp": -7.6923076923076925
+          }
+        },
+        "S-R": {
+          "all": {
+            "ci": [
+              -1.7857142857142856,
+              10.714285714285714
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 4,
+            "positive": 9,
+            "pp": 4.464285714285714
+          },
+          "single": {
+            "ci": [
+              -8.695652173913043,
+              44.827586206896555
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 4,
+            "positive": 9,
+            "pp": 19.230769230769234
+          }
+        },
+        "S-U": {
+          "all": {
+            "ci": [
+              -9.821428571428571,
+              0.0
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 6,
+            "positive": 1,
+            "pp": -4.464285714285714
+          },
+          "single": {
+            "ci": [
+              -38.46153846153847,
+              0.0
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 6,
+            "positive": 1,
+            "pp": -19.230769230769234
+          }
+        },
+        "S-W": {
+          "all": {
+            "ci": [
+              -10.714285714285714,
+              -1.7857142857142856
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 6,
+            "positive": 0,
+            "pp": -5.357142857142857
+          },
+          "single": {
+            "ci": [
+              -40.0,
+              -8.0
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 6,
+            "positive": 0,
+            "pp": -23.076923076923077
+          }
+        },
+        "S-Z": {
+          "all": {
+            "ci": [
+              -4.464285714285714,
+              2.6785714285714284
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 3,
+            "positive": 2,
+            "pp": -0.8928571428571428
+          },
+          "single": {
+            "ci": [
+              -22.727272727272727,
+              11.538461538461538
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 3,
+            "positive": 2,
+            "pp": -3.8461538461538463
+          }
+        },
+        "U-A": {
+          "all": {
+            "ci": [
+              -2.6785714285714284,
+              8.928571428571429
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 3,
+            "positive": 6,
+            "pp": 2.6785714285714284
+          },
+          "single": {
+            "ci": [
+              -13.636363636363635,
+              34.61538461538461
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 3,
+            "positive": 6,
+            "pp": 11.538461538461538
+          }
+        },
+        "U-M": {
+          "all": {
+            "ci": [
+              -1.7857142857142856,
+              8.035714285714286
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 1,
+            "positive": 4,
+            "pp": 2.6785714285714284
+          },
+          "single": {
+            "ci": [
+              -7.699999999999993,
+              27.590996168582304
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 1,
+            "positive": 4,
+            "pp": 11.538461538461538
+          }
+        },
+        "U-R": {
+          "all": {
+            "ci": [
+              1.7857142857142856,
+              16.964285714285715
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 3,
+            "positive": 13,
+            "pp": 8.928571428571429
+          },
+          "single": {
+            "ci": [
+              8.695652173913043,
+              62.5
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 3,
+            "positive": 13,
+            "pp": 38.46153846153847
+          }
+        },
+        "U-W": {
+          "all": {
+            "ci": [
+              -2.6785714285714284,
+              0.0
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 1,
+            "positive": 0,
+            "pp": -0.8928571428571428
+          },
+          "single": {
+            "ci": [
+              -12.5,
+              0.0
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 1,
+            "positive": 0,
+            "pp": -3.8461538461538463
+          }
+        },
+        "W-A": {
+          "all": {
+            "ci": [
+              -1.7857142857142856,
+              8.928571428571429
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 2,
+            "positive": 6,
+            "pp": 3.571428571428571
+          },
+          "single": {
+            "ci": [
+              -8.0,
+              36.0
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 2,
+            "positive": 6,
+            "pp": 15.384615384615385
+          }
+        },
+        "W-M": {
+          "all": {
+            "ci": [
+              -0.8928571428571428,
+              8.928571428571429
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 1,
+            "positive": 5,
+            "pp": 3.571428571428571
+          },
+          "single": {
+            "ci": [
+              -4.545454545454546,
+              32.142857142857146
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 1,
+            "positive": 5,
+            "pp": 15.384615384615385
+          }
+        },
+        "W-R": {
+          "all": {
+            "ci": [
+              2.6785714285714284,
+              16.964285714285715
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 2,
+            "positive": 13,
+            "pp": 9.821428571428571
+          },
+          "single": {
+            "ci": [
+              15.994736842105269,
+              64.0
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 2,
+            "positive": 13,
+            "pp": 42.30769230769231
+          }
+        },
+        "Z-A": {
+          "all": {
+            "ci": [
+              -3.571428571428571,
+              1.7857142857142856
+            ],
+            "draws": 10000,
+            "groups": 28,
+            "n": 112,
+            "negative": 2,
+            "positive": 1,
+            "pp": -0.8928571428571428
+          },
+          "single": {
+            "ci": [
+              -16.0,
+              9.523809523809524
+            ],
+            "draws": 10000,
+            "groups": 16,
+            "n": 26,
+            "negative": 2,
+            "positive": 1,
+            "pp": -3.8461538461538463
+          }
+        }
+      },
+      "groups": 16,
+      "opposite_truth": 7,
+      "single": 26,
+      "stats": {
+        "A": {
+          "all_four": 7,
+          "anchor_correct": 19,
+          "correct": 82,
+          "opposite_correct": 0,
+          "picked_anchor": 26,
+          "subset": 19,
+          "ties": 0
+        },
+        "C": {
+          "all_four": 8,
+          "anchor_correct": 15,
+          "correct": 84,
+          "geometry": {
+            "action": 15,
+            "both_right": 15,
+            "both_wrong": 3,
+            "identity": 17,
+            "located": 15,
+            "located_identity": 13,
+            "n": 20
+          },
+          "opposite_correct": 6,
+          "picked_anchor": 16,
+          "subset": 21,
+          "ties": 0
+        },
+        "M": {
+          "all_four": 8,
+          "anchor_correct": 14,
+          "correct": 82,
+          "geometry": {
+            "action": 19,
+            "both_right": 17,
+            "both_wrong": 2,
+            "identity": 22,
+            "located": 19,
+            "located_identity": 17,
+            "n": 26
+          },
+          "opposite_correct": 5,
+          "picked_anchor": 16,
+          "subset": 19,
+          "ties": 0
+        },
+        "O": {
+          "all_four": 5,
+          "anchor_correct": 0,
+          "correct": 70,
+          "opposite_correct": 7,
+          "picked_anchor": 0,
+          "subset": 7,
+          "ties": 0
+        },
+        "R": {
+          "all_four": 4,
+          "anchor_correct": 8,
+          "correct": 75,
+          "opposite_correct": 4,
+          "picked_anchor": 11,
+          "subset": 12,
+          "ties": 0
+        },
+        "S": {
+          "all_four": 6,
+          "anchor_correct": 15,
+          "correct": 80,
+          "opposite_correct": 2,
+          "picked_anchor": 20,
+          "subset": 17,
+          "ties": 0
+        },
+        "U": {
+          "all_four": 9,
+          "anchor_correct": 16,
+          "correct": 85,
+          "geometry": {
+            "action": 19,
+            "both_right": 19,
+            "both_wrong": 3,
+            "identity": 23,
+            "located": 18,
+            "located_identity": 16,
+            "n": 26
+          },
+          "opposite_correct": 6,
+          "picked_anchor": 17,
+          "subset": 22,
+          "ties": 0
+        },
+        "W": {
+          "all_four": 9,
+          "anchor_correct": 17,
+          "correct": 86,
+          "geometry": {
+            "action": 20,
+            "both_right": 20,
+            "both_wrong": 3,
+            "identity": 23,
+            "located": 16,
+            "located_identity": 14,
+            "n": 26
+          },
+          "opposite_correct": 6,
+          "picked_anchor": 18,
+          "subset": 23,
+          "ties": 0
+        },
+        "Z": {
+          "all_four": 8,
+          "anchor_correct": 17,
+          "correct": 81,
+          "opposite_correct": 1,
+          "picked_anchor": 23,
+          "subset": 18,
+          "ties": 0
+        }
+      }
+    }
+  }
+}
