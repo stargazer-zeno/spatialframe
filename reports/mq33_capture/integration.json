@@ -1,0 +1,48 @@
+{
+  "forward": false,
+  "full": {
+    "calls": 428,
+    "distinct_images": 369,
+    "max_crops": 3321,
+    "rows": 369
+  },
+  "image_sizes": 93,
+  "images_checked": 369,
+  "interface": {
+    "architecture": "GroundingDinoForObjectDetection",
+    "model_forward": false,
+    "processor": "GroundingDinoProcessor",
+    "synthetic_classes": {
+      "bag": 1,
+      "baseball_bat": 2,
+      "dog": 1,
+      "frisbee": 3,
+      "person": 1,
+      "skateboard": 2,
+      "sports_ball": 2,
+      "surfboard": 2,
+      "umbrella": 1
+    },
+    "synthetic_pose_crops": 3,
+    "tensors": 990,
+    "versions": {
+      "numpy": "2.2.6",
+      "onnxruntime": "1.23.2",
+      "pillow": "10.4.0",
+      "rtmlib": "0.0.16",
+      "safetensors": "0.8.0",
+      "torch": "2.6.0+cu124",
+      "torchvision": "0.21.0+cu124",
+      "transformers": "5.14.1"
+    }
+  },
+  "kind": "integration-only",
+  "smoke": {
+    "calls": 29,
+    "distinct_images": 20,
+    "max_crops": 180,
+    "rows": 20
+  },
+  "synthetic_renders": 850,
+  "synthetic_replays": 369
+}
