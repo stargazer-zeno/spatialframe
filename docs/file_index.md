@@ -2,6 +2,11 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## TASK-MQ51 MirrorQA 原图候选局部特征读取 · 2026-12-26
+
+- [方案](../reports/mq51_grid/protocol.md)规定几何可分判据、对照与范围。[实验报告](../reports/mq51_grid/README.md)解释默认和模拟预算下的可分性、模型先导限制与下一步。
+- [处理器核验](../scripts/mq51_grid.py)以 MQ47 和 MQ48 的封存及训练图生成私有网格。[局部读取](../scripts/mq51_pool.py)按匿名位置生成插值映射与[分组计数](../reports/mq51_grid/summary.json)。[独立复算](../scripts/mq51_audit.py)以 grid_sample 和模型处理器验证权重、前后置问题及[试跑用量](../reports/mq51_grid/audit.json)。[单测](../tests/test_mq51_grid.py)合成测试坐标、回退分母和位置交换。代码在用，JSON 为生成产物。
+
 ## SpatialFrame v4 · 单机资源恢复
 
 - [恢复说明和验收范围](../reports/v4_local_restore/README.md)对应[当前进度](progress.md)。根 README、[迁移指南](next_stage_server_guide.md)、[原始 Git 快照说明](../reports/v4_github/README.md)和[轴向分析资源清单](../reports/v4_axis_audit/resources.md)均标明当前单机分工。历史交接只作溯源。
