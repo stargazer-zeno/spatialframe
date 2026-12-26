@@ -36,6 +36,11 @@ def decode(proc, raw, ids, size):
     boxes = result["boxes"].tolist()
     labels = result["text_labels"]
     scores = result["scores"].tolist()
+    # Transformers 5.14.1 batch_decode([]) produces [""] on zero detections.
+    # Confirm against raw logits before accepting this exact placeholder.
+    if not boxes and not scores and labels == [""]:
+        ensure(not (torch.sigmoid(raw.logits) > .25).any(), "missing retained detection")
+        return []
     ensure(len(labels) == len(scores) == len(boxes), "detector length")
     return [dict(box=b, label=l, score=s) for b, l, s in zip(boxes, labels, scores)]
 
