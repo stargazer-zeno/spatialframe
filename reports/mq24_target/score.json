@@ -1,0 +1,1798 @@
+{
+  "code": "7b175a9b9346377cff909fbf3d9bfbd19d20d9a388f1c4a40d44c6655fdf252c",
+  "coverage": "d446344a4a7e3f1eb05b9fcaaf1f0e349542a711719a69dd84cd78e75d16ab8b",
+  "draws": 10000,
+  "fit": {
+    "mq23_arms.py": "9a33ea64ffdf432e36bca3deb918f89bf9c7db266c7dbdb5a2ae1300c071e986",
+    "mq24_fit.py": "6cc16876cdcf964954b61385ffeb2b275f64a4ba7a45f00fd915b2fb0a417ee1",
+    "mq24_geometry.py": "c211f3fce6fd3be6b76cdae5ff8f6c21895d9764c3ea17fe36b2f11523c3b006"
+  },
+  "gate": {
+    "conditional": {
+      "arm": false,
+      "fingers": true
+    },
+    "criteria": {
+      "W": true,
+      "center": false,
+      "mean_hand": false,
+      "rect_center": true,
+      "substitution": true
+    },
+    "passed": false
+  },
+  "main": {
+    "conditional": {
+      "WA": {
+        "broken": 9,
+        "component": {
+          "ci": [
+            0.20766503925223823,
+            2.2224917715909482
+          ],
+          "groups": 41,
+          "largest": 4
+        },
+        "fixed": 25,
+        "level": 0.975,
+        "losses": 2,
+        "macro_pp": 1.1401386730733583,
+        "micro_pp": 1.2251148545176112,
+        "n": 1306,
+        "noun": {
+          "ci": [
+            0.2974323911246701,
+            2.1489727910824103
+          ],
+          "groups": 47,
+          "largest": 1
+        },
+        "wins": 16
+      },
+      "WF": {
+        "broken": 12,
+        "component": {
+          "ci": [
+            -1.4180729808705725,
+            2.3868543926627233
+          ],
+          "groups": 41,
+          "largest": 4
+        },
+        "fixed": 19,
+        "level": 0.975,
+        "losses": 3,
+        "macro_pp": 0.4392383447216931,
+        "micro_pp": 0.5359877488514548,
+        "n": 1306,
+        "noun": {
+          "ci": [
+            -1.4186372676335057,
+            2.3468184595797115
+          ],
+          "groups": 47,
+          "largest": 1
+        },
+        "wins": 9
+      },
+      "swap_arm": {
+        "broken": 18,
+        "component": {
+          "ci": [
+            -1.842625333596985,
+            1.7175932303414478
+          ],
+          "groups": 41,
+          "largest": 4
+        },
+        "fixed": 13,
+        "level": 0.975,
+        "losses": 6,
+        "macro_pp": -0.11916868926081814,
+        "micro_pp": -0.38284839203675347,
+        "n": 1306,
+        "noun": {
+          "ci": [
+            -1.8122540680016532,
+            1.693953530076664
+          ],
+          "groups": 47,
+          "largest": 1
+        },
+        "wins": 4
+      },
+      "swap_dense": {
+        "broken": 10,
+        "component": {
+          "ci": [
+            0.07156789401948037,
+            3.5380103613365703
+          ],
+          "groups": 41,
+          "largest": 4
+        },
+        "fixed": 24,
+        "level": 0.975,
+        "losses": 3,
+        "macro_pp": 1.3909368876436337,
+        "micro_pp": 1.0719754977029097,
+        "n": 1306,
+        "noun": {
+          "ci": [
+            0.16659116938057797,
+            3.4327131237520994
+          ],
+          "groups": 47,
+          "largest": 1
+        },
+        "wins": 12
+      }
+    },
+    "dual": {
+      "both": {
+        "W": 4,
+        "WA": 4,
+        "WAF": 4,
+        "WF": 4,
+        "center": 4,
+        "rect_center": 4
+      },
+      "n": 4
+    },
+    "folds": {
+      "count": 52,
+      "max_gradient": 8.808578211456919e-10,
+      "purged": 19
+    },
+    "incidence": [
+      51,
+      3,
+      74,
+      82,
+      4,
+      130,
+      124,
+      21,
+      8,
+      6,
+      45,
+      6,
+      184,
+      6,
+      1,
+      82,
+      23,
+      1,
+      19,
+      49,
+      237,
+      16,
+      56,
+      1,
+      1,
+      2,
+      230,
+      15,
+      6,
+      3,
+      21,
+      2,
+      1,
+      34,
+      28,
+      87,
+      16,
+      119,
+      26,
+      61,
+      89,
+      108,
+      11,
+      14,
+      81,
+      29,
+      99,
+      13,
+      78,
+      398,
+      6,
+      75
+    ],
+    "strata": {
+      "0": {
+        "images": 199,
+        "methods": {
+          "W": {
+            "hits": 148,
+            "macro": 0.7180596456089067,
+            "ties": 0
+          },
+          "WA": {
+            "hits": 149,
+            "macro": 0.752041583211534,
+            "ties": 0
+          },
+          "WAF": {
+            "hits": 151,
+            "macro": 0.7625177736877244,
+            "ties": 0
+          },
+          "WF": {
+            "hits": 152,
+            "macro": 0.759488217037478,
+            "ties": 0
+          },
+          "backward": {
+            "hits": 149,
+            "macro": 0.7349094624587235,
+            "ties": 0
+          },
+          "center": {
+            "hits": 152,
+            "macro": 0.7490120265612876,
+            "ties": 0
+          },
+          "forward": {
+            "hits": 150,
+            "macro": 0.774865885346181,
+            "ties": 0
+          },
+          "mean_hand": {
+            "hits": 156,
+            "macro": 0.8037410906006965,
+            "ties": 0
+          },
+          "minus": {
+            "hits": 173,
+            "macro": 0.8985385878489327,
+            "ties": 0
+          },
+          "nearest_dense": {
+            "hits": 152,
+            "macro": 0.7647263122755733,
+            "ties": 0
+          },
+          "noun_vote": {
+            "hits": 199,
+            "macro": 1.0,
+            "ties": 0
+          },
+          "plus": {
+            "hits": 115,
+            "macro": 0.5928328732023314,
+            "ties": 0
+          },
+          "rect_center": {
+            "hits": 148,
+            "macro": 0.7075834551327163,
+            "ties": 0
+          },
+          "rectangle": {
+            "hits": 137,
+            "macro": 0.6494407152781537,
+            "ties": 20
+          },
+          "screen": {
+            "hits": 133,
+            "macro": 0.6149583025075634,
+            "ties": 0
+          },
+          "screen0": {
+            "hits": 199,
+            "macro": 1.0,
+            "ties": 0
+          },
+          "screen1": {
+            "hits": 0,
+            "macro": 0.0,
+            "ties": 0
+          },
+          "slots": {
+            "hits": 153,
+            "macro": 0.752549441527274,
+            "ties": 0
+          },
+          "swap_arm": {
+            "hits": 148,
+            "macro": 0.7279184936574099,
+            "ties": 0
+          },
+          "swap_dense": {
+            "hits": 148,
+            "macro": 0.7558511070210578,
+            "ties": 0
+          },
+          "whole": {
+            "hits": 107,
+            "macro": 0.531359055558563,
+            "ties": 0
+          }
+        },
+        "n": 199,
+        "names": 35,
+        "target1": 0
+      },
+      "1": {
+        "images": 950,
+        "methods": {
+          "W": {
+            "hits": 740,
+            "macro": 0.828053338610448,
+            "ties": 0
+          },
+          "WA": {
+            "hits": 743,
+            "macro": 0.8615107718805096,
+            "ties": 0
+          },
+          "WAF": {
+            "hits": 746,
+            "macro": 0.8679202904309485,
+            "ties": 0
+          },
+          "WF": {
+            "hits": 742,
+            "macro": 0.8491889953476374,
+            "ties": 0
+          },
+          "backward": {
+            "hits": 726,
+            "macro": 0.803230173680407,
+            "ties": 0
+          },
+          "center": {
+            "hits": 745,
+            "macro": 0.8312745083797122,
+            "ties": 0
+          },
+          "forward": {
+            "hits": 746,
+            "macro": 0.8484219264649854,
+            "ties": 0
+          },
+          "mean_hand": {
+            "hits": 743,
+            "macro": 0.8493512190659861,
+            "ties": 0
+          },
+          "minus": {
+            "hits": 556,
+            "macro": 0.6286936093595169,
+            "ties": 0
+          },
+          "nearest_dense": {
+            "hits": 741,
+            "macro": 0.8403041157278609,
+            "ties": 0
+          },
+          "noun_vote": {
+            "hits": 0,
+            "macro": 0.0,
+            "ties": 0
+          },
+          "plus": {
+            "hits": 838,
+            "macro": 0.9295809412974876,
+            "ties": 0
+          },
+          "rect_center": {
+            "hits": 736,
+            "macro": 0.8239366173342187,
+            "ties": 0
+          },
+          "rectangle": {
+            "hits": 687,
+            "macro": 0.7435353171414285,
+            "ties": 84
+          },
+          "screen": {
+            "hits": 428,
+            "macro": 0.5012752658212014,
+            "ties": 0
+          },
+          "screen0": {
+            "hits": 0,
+            "macro": 0.0,
+            "ties": 0
+          },
+          "screen1": {
+            "hits": 954,
+            "macro": 1.0,
+            "ties": 0
+          },
+          "slots": {
+            "hits": 733,
+            "macro": 0.8760062842541522,
+            "ties": 0
+          },
+          "swap_arm": {
+            "hits": 754,
+            "macro": 0.8624421707673076,
+            "ties": 0
+          },
+          "swap_dense": {
+            "hits": 738,
+            "macro": 0.8590231199205495,
+            "ties": 0
+          },
+          "whole": {
+            "hits": 547,
+            "macro": 0.6278152925446617,
+            "ties": 0
+          }
+        },
+        "n": 954,
+        "names": 45,
+        "target1": 954
+      },
+      "2": {
+        "images": 1294,
+        "methods": {
+          "W": {
+            "hits": 1105,
+            "macro": 0.8358007334450089,
+            "ties": 0
+          },
+          "WA": {
+            "hits": 1117,
+            "macro": 0.8289313588156851,
+            "ties": 0
+          },
+          "WAF": {
+            "hits": 1138,
+            "macro": 0.8566088548040879,
+            "ties": 0
+          },
+          "WF": {
+            "hits": 1126,
+            "macro": 0.849783606276193,
+            "ties": 0
+          },
+          "backward": {
+            "hits": 1061,
+            "macro": 0.8019950224504889,
+            "ties": 0
+          },
+          "center": {
+            "hits": 1091,
+            "macro": 0.8190321638849608,
+            "ties": 0
+          },
+          "forward": {
+            "hits": 1110,
+            "macro": 0.8260517500490615,
+            "ties": 0
+          },
+          "mean_hand": {
+            "hits": 1119,
+            "macro": 0.8477656340071074,
+            "ties": 0
+          },
+          "minus": {
+            "hits": 1237,
+            "macro": 0.9586067226146942,
+            "ties": 0
+          },
+          "nearest_dense": {
+            "hits": 1115,
+            "macro": 0.8331842675968838,
+            "ties": 0
+          },
+          "noun_vote": {
+            "hits": 1309,
+            "macro": 1.0,
+            "ties": 0
+          },
+          "plus": {
+            "hits": 876,
+            "macro": 0.6329876538528122,
+            "ties": 0
+          },
+          "rect_center": {
+            "hits": 1102,
+            "macro": 0.8464852461489889,
+            "ties": 0
+          },
+          "rectangle": {
+            "hits": 1040,
+            "macro": 0.7955975719951858,
+            "ties": 98
+          },
+          "screen": {
+            "hits": 909,
+            "macro": 0.6837613938496753,
+            "ties": 0
+          },
+          "screen0": {
+            "hits": 1309,
+            "macro": 1.0,
+            "ties": 0
+          },
+          "screen1": {
+            "hits": 0,
+            "macro": 0.0,
+            "ties": 0
+          },
+          "slots": {
+            "hits": 1093,
+            "macro": 0.8202114359791264,
+            "ties": 0
+          },
+          "swap_arm": {
+            "hits": 1139,
+            "macro": 0.8623504483011957,
+            "ties": 0
+          },
+          "swap_dense": {
+            "hits": 1121,
+            "macro": 0.8576429524447403,
+            "ties": 0
+          },
+          "whole": {
+            "hits": 751,
+            "macro": 0.5324468049918942,
+            "ties": 0
+          }
+        },
+        "n": 1309,
+        "names": 47,
+        "target1": 0
+      },
+      "3": {
+        "images": 418,
+        "methods": {
+          "W": {
+            "hits": 343,
+            "macro": 0.8855004522899559,
+            "ties": 0
+          },
+          "WA": {
+            "hits": 335,
+            "macro": 0.8677701958772155,
+            "ties": 0
+          },
+          "WAF": {
+            "hits": 341,
+            "macro": 0.8823955275009063,
+            "ties": 0
+          },
+          "WF": {
+            "hits": 348,
+            "macro": 0.89289932019607,
+            "ties": 0
+          },
+          "backward": {
+            "hits": 335,
+            "macro": 0.8400962308755646,
+            "ties": 0
+          },
+          "center": {
+            "hits": 342,
+            "macro": 0.8541507231141396,
+            "ties": 0
+          },
+          "forward": {
+            "hits": 338,
+            "macro": 0.8384185368984451,
+            "ties": 0
+          },
+          "mean_hand": {
+            "hits": 350,
+            "macro": 0.8912731551641079,
+            "ties": 0
+          },
+          "minus": {
+            "hits": 255,
+            "macro": 0.6790191826014622,
+            "ties": 0
+          },
+          "nearest_dense": {
+            "hits": 341,
+            "macro": 0.8629669415718868,
+            "ties": 0
+          },
+          "noun_vote": {
+            "hits": 0,
+            "macro": 0.0,
+            "ties": 0
+          },
+          "plus": {
+            "hits": 386,
+            "macro": 0.9642855629313727,
+            "ties": 0
+          },
+          "rect_center": {
+            "hits": 339,
+            "macro": 0.8621617885928209,
+            "ties": 0
+          },
+          "rectangle": {
+            "hits": 309,
+            "macro": 0.8221502329972985,
+            "ties": 47
+          },
+          "screen": {
+            "hits": 175,
+            "macro": 0.47630007160816984,
+            "ties": 0
+          },
+          "screen0": {
+            "hits": 0,
+            "macro": 0.0,
+            "ties": 0
+          },
+          "screen1": {
+            "hits": 420,
+            "macro": 1.0,
+            "ties": 0
+          },
+          "slots": {
+            "hits": 351,
+            "macro": 0.8766297709986264,
+            "ties": 0
+          },
+          "swap_arm": {
+            "hits": 342,
+            "macro": 0.8353865421260375,
+            "ties": 0
+          },
+          "swap_dense": {
+            "hits": 335,
+            "macro": 0.8470602910787134,
+            "ties": 0
+          },
+          "whole": {
+            "hits": 224,
+            "macro": 0.529770302117425,
+            "ties": 0
+          }
+        },
+        "n": 420,
+        "names": 36,
+        "target1": 420
+      },
+      "arm": {
+        "images": 2562,
+        "methods": {
+          "W": {
+            "hits": 2150,
+            "macro": 0.8396558573847934,
+            "ties": 0
+          },
+          "WA": {
+            "hits": 2163,
+            "macro": 0.8648910284186756,
+            "ties": 0
+          },
+          "WAF": {
+            "hits": 2181,
+            "macro": 0.8720308942805352,
+            "ties": 0
+          },
+          "WF": {
+            "hits": 2172,
+            "macro": 0.8582193844323384,
+            "ties": 0
+          },
+          "backward": {
+            "hits": 2096,
+            "macro": 0.817276207001939,
+            "ties": 0
+          },
+          "center": {
+            "hits": 2155,
+            "macro": 0.8473058869027361,
+            "ties": 0
+          },
+          "forward": {
+            "hits": 2169,
+            "macro": 0.8636456674335283,
+            "ties": 0
+          },
+          "mean_hand": {
+            "hits": 2168,
+            "macro": 0.8736372127983074,
+            "ties": 0
+          },
+          "minus": {
+            "hits": 2047,
+            "macro": 0.810794466895252,
+            "ties": 0
+          },
+          "nearest_dense": {
+            "hits": 2164,
+            "macro": 0.8458707181545008,
+            "ties": 0
+          },
+          "noun_vote": {
+            "hits": 1375,
+            "macro": 0.5250664002185714,
+            "ties": 0
+          },
+          "plus": {
+            "hits": 2030,
+            "macro": 0.8053926944603855,
+            "ties": 0
+          },
+          "rect_center": {
+            "hits": 2143,
+            "macro": 0.8346547281107493,
+            "ties": 0
+          },
+          "rectangle": {
+            "hits": 1999,
+            "macro": 0.7598996179846339,
+            "ties": 232
+          },
+          "screen": {
+            "hits": 1505,
+            "macro": 0.584042718615892,
+            "ties": 0
+          },
+          "screen0": {
+            "hits": 1375,
+            "macro": 0.5250664002185714,
+            "ties": 0
+          },
+          "screen1": {
+            "hits": 1226,
+            "macro": 0.4749335997814285,
+            "ties": 0
+          },
+          "slots": {
+            "hits": 2139,
+            "macro": 0.853469802363344,
+            "ties": 0
+          },
+          "swap_arm": {
+            "hits": 2188,
+            "macro": 0.8645870861002432,
+            "ties": 0
+          },
+          "swap_dense": {
+            "hits": 2167,
+            "macro": 0.8656724776339915,
+            "ties": 0
+          },
+          "whole": {
+            "hits": 1485,
+            "macro": 0.5748764951108879,
+            "ties": 0
+          }
+        },
+        "n": 2601,
+        "names": 52,
+        "target1": 1226
+      },
+      "both": {
+        "images": 1291,
+        "methods": {
+          "W": {
+            "hits": 1084,
+            "macro": 0.8702324799724386,
+            "ties": 0
+          },
+          "WA": {
+            "hits": 1095,
+            "macro": 0.884524974924756,
+            "ties": 0
+          },
+          "WAF": {
+            "hits": 1111,
+            "macro": 0.8959263616554898,
+            "ties": 0
+          },
+          "WF": {
+            "hits": 1104,
+            "macro": 0.8915339782082726,
+            "ties": 0
+          },
+          "backward": {
+            "hits": 1053,
+            "macro": 0.8370788532945228,
+            "ties": 0
+          },
+          "center": {
+            "hits": 1089,
+            "macro": 0.8641988910971005,
+            "ties": 0
+          },
+          "forward": {
+            "hits": 1105,
+            "macro": 0.8845455594230616,
+            "ties": 0
+          },
+          "mean_hand": {
+            "hits": 1102,
+            "macro": 0.8854520146336075,
+            "ties": 0
+          },
+          "minus": {
+            "hits": 1058,
+            "macro": 0.8547736720021207,
+            "ties": 0
+          },
+          "nearest_dense": {
+            "hits": 1105,
+            "macro": 0.887210299445206,
+            "ties": 0
+          },
+          "noun_vote": {
+            "hits": 718,
+            "macro": 0.5871814790018282,
+            "ties": 0
+          },
+          "plus": {
+            "hits": 1034,
+            "macro": 0.7924758409287248,
+            "ties": 0
+          },
+          "rect_center": {
+            "hits": 1084,
+            "macro": 0.8694931114739307,
+            "ties": 0
+          },
+          "rectangle": {
+            "hits": 1038,
+            "macro": 0.8252213392134187,
+            "ties": 73
+          },
+          "screen": {
+            "hits": 774,
+            "macro": 0.6132068072558471,
+            "ties": 0
+          },
+          "screen0": {
+            "hits": 718,
+            "macro": 0.5871814790018282,
+            "ties": 0
+          },
+          "screen1": {
+            "hits": 588,
+            "macro": 0.41281852099817185,
+            "ties": 0
+          },
+          "slots": {
+            "hits": 1078,
+            "macro": 0.8602098015006739,
+            "ties": 0
+          },
+          "swap_arm": {
+            "hits": 1116,
+            "macro": 0.8971180485480977,
+            "ties": 0
+          },
+          "swap_dense": {
+            "hits": 1097,
+            "macro": 0.8820169927790531,
+            "ties": 0
+          },
+          "whole": {
+            "hits": 746,
+            "macro": 0.5744000108614498,
+            "ties": 0
+          }
+        },
+        "n": 1306,
+        "names": 47,
+        "target1": 588
+      },
+      "familiar": {
+        "images": 2099,
+        "methods": {
+          "W": {
+            "hits": 1691,
+            "macro": 0.8552405385100192,
+            "ties": 0
+          },
+          "WA": {
+            "hits": 1689,
+            "macro": 0.863017742766383,
+            "ties": 0
+          },
+          "WAF": {
+            "hits": 1713,
+            "macro": 0.8819334061803856,
+            "ties": 0
+          },
+          "WF": {
+            "hits": 1715,
+            "macro": 0.8795106484862586,
+            "ties": 0
+          },
+          "backward": {
+            "hits": 1635,
+            "macro": 0.818460567526041,
+            "ties": 0
+          },
+          "center": {
+            "hits": 1687,
+            "macro": 0.8487082041580093,
+            "ties": 0
+          },
+          "forward": {
+            "hits": 1697,
+            "macro": 0.8629677387172404,
+            "ties": 0
+          },
+          "mean_hand": {
+            "hits": 1712,
+            "macro": 0.8684901207115384,
+            "ties": 0
+          },
+          "minus": {
+            "hits": 1616,
+            "macro": 0.8353657314537359,
+            "ties": 0
+          },
+          "nearest_dense": {
+            "hits": 1697,
+            "macro": 0.864869019704242,
+            "ties": 0
+          },
+          "noun_vote": {
+            "hits": 1124,
+            "macro": 0.5460353828949359,
+            "ties": 0
+          },
+          "plus": {
+            "hits": 1592,
+            "macro": 0.8106829799761225,
+            "ties": 0
+          },
+          "rect_center": {
+            "hits": 1678,
+            "macro": 0.8439424477232027,
+            "ties": 0
+          },
+          "rectangle": {
+            "hits": 1564,
+            "macro": 0.7974171067713479,
+            "ties": 165
+          },
+          "screen": {
+            "hits": 1229,
+            "macro": 0.6283458719924637,
+            "ties": 0
+          },
+          "screen0": {
+            "hits": 1124,
+            "macro": 0.5460353828949359,
+            "ties": 0
+          },
+          "screen1": {
+            "hits": 1009,
+            "macro": 0.45396461710506403,
+            "ties": 0
+          },
+          "slots": {
+            "hits": 1678,
+            "macro": 0.8710580770170874,
+            "ties": 0
+          },
+          "swap_arm": {
+            "hits": 1724,
+            "macro": 0.8799208399435623,
+            "ties": 0
+          },
+          "swap_dense": {
+            "hits": 1688,
+            "macro": 0.8649487510361691,
+            "ties": 0
+          },
+          "whole": {
+            "hits": 1232,
+            "macro": 0.6138886297669747,
+            "ties": 0
+          }
+        },
+        "n": 2133,
+        "names": 28,
+        "target1": 1009
+      },
+      "fingers": {
+        "images": 1479,
+        "methods": {
+          "W": {
+            "hits": 1208,
+            "macro": 0.8556041789285566,
+            "ties": 0
+          },
+          "WA": {
+            "hits": 1215,
+            "macro": 0.8616566659050222,
+            "ties": 0
+          },
+          "WAF": {
+            "hits": 1246,
+            "macro": 0.8869503156448877,
+            "ties": 0
+          },
+          "WF": {
+            "hits": 1238,
+            "macro": 0.8825568449924199,
+            "ties": 0
+          },
+          "backward": {
+            "hits": 1166,
+            "macro": 0.823783527654323,
+            "ties": 0
+          },
+          "center": {
+            "hits": 1202,
+            "macro": 0.8463176833767528,
+            "ties": 0
+          },
+          "forward": {
+            "hits": 1218,
+            "macro": 0.8599772179524415,
+            "ties": 0
+          },
+          "mean_hand": {
+            "hits": 1240,
+            "macro": 0.8939407296036174,
+            "ties": 0
+          },
+          "minus": {
+            "hits": 1175,
+            "macro": 0.8406227727312342,
+            "ties": 0
+          },
+          "nearest_dense": {
+            "hits": 1230,
+            "macro": 0.8775738453577079,
+            "ties": 0
+          },
+          "noun_vote": {
+            "hits": 806,
+            "macro": 0.5637310132468115,
+            "ties": 0
+          },
+          "plus": {
+            "hits": 1158,
+            "macro": 0.7914653762235389,
+            "ties": 0
+          },
+          "rect_center": {
+            "hits": 1206,
+            "macro": 0.8579414042680757,
+            "ties": 0
+          },
+          "rectangle": {
+            "hits": 1157,
+            "macro": 0.8154612027223265,
+            "ties": 81
+          },
+          "screen": {
+            "hits": 861,
+            "macro": 0.6129862650630202,
+            "ties": 0
+          },
+          "screen0": {
+            "hits": 806,
+            "macro": 0.5637310132468115,
+            "ties": 0
+          },
+          "screen1": {
+            "hits": 688,
+            "macro": 0.43626898675318854,
+            "ties": 0
+          },
+          "slots": {
+            "hits": 1212,
+            "macro": 0.8672243718012668,
+            "ties": 0
+          },
+          "swap_arm": {
+            "hits": 1251,
+            "macro": 0.8877461863757703,
+            "ties": 0
+          },
+          "swap_dense": {
+            "hits": 1212,
+            "macro": 0.8622247309668837,
+            "ties": 0
+          },
+          "whole": {
+            "hits": 839,
+            "macro": 0.583070876284493,
+            "ties": 0
+          }
+        },
+        "n": 1494,
+        "names": 47,
+        "target1": 688
+      }
+    },
+    "substitution": {
+      "total": {
+        "images": 2835,
+        "methods": {
+          "WAF": {
+            "hits": 2372,
+            "macro": 0.8619758266853927,
+            "ties": 0
+          },
+          "wrong": {
+            "hits": 1620,
+            "macro": 0.5449162779915869,
+            "ties": 0
+          }
+        },
+        "n": 2877,
+        "names": 47,
+        "target1": 1371
+      },
+      "versus": {
+        "broken": 206,
+        "component": {
+          "ci": [
+            26.028489689000686,
+            37.51043512360921
+          ],
+          "groups": 41,
+          "largest": 4
+        },
+        "fixed": 958,
+        "level": 0.95,
+        "losses": 1,
+        "macro_pp": 31.70595486938057,
+        "micro_pp": 26.13833854709767,
+        "n": 2877,
+        "noun": {
+          "ci": [
+            26.25799981898806,
+            37.4435868295158
+          ],
+          "groups": 47,
+          "largest": 1
+        },
+        "wins": 43
+      }
+    },
+    "total": {
+      "images": 2840,
+      "methods": {
+        "W": {
+          "hits": 2336,
+          "macro": 0.8217824079975927,
+          "ties": 0
+        },
+        "WA": {
+          "hits": 2344,
+          "macro": 0.8408015929914847,
+          "ties": 0
+        },
+        "WAF": {
+          "hits": 2376,
+          "macro": 0.856016612581028,
+          "ties": 0
+        },
+        "WF": {
+          "hits": 2368,
+          "macro": 0.8440283497939087,
+          "ties": 0
+        },
+        "backward": {
+          "hits": 2271,
+          "macro": 0.800289889194737,
+          "ties": 0
+        },
+        "center": {
+          "hits": 2330,
+          "macro": 0.8267706658984921,
+          "ties": 0
+        },
+        "forward": {
+          "hits": 2344,
+          "macro": 0.8379636834966138,
+          "ties": 0
+        },
+        "mean_hand": {
+          "hits": 2368,
+          "macro": 0.853712988854869,
+          "ties": 0
+        },
+        "minus": {
+          "hits": 2221,
+          "macro": 0.7876466172482753,
+          "ties": 0
+        },
+        "nearest_dense": {
+          "hits": 2349,
+          "macro": 0.8315038933975968,
+          "ties": 0
+        },
+        "noun_vote": {
+          "hits": 1508,
+          "macro": 0.5033141954780452,
+          "ties": 0
+        },
+        "plus": {
+          "hits": 2215,
+          "macro": 0.7901392051540397,
+          "ties": 0
+        },
+        "rect_center": {
+          "hits": 2325,
+          "macro": 0.8187382984902153,
+          "ties": 0
+        },
+        "rectangle": {
+          "hits": 2173,
+          "macro": 0.7444351093869356,
+          "ties": 249
+        },
+        "screen": {
+          "hits": 1645,
+          "macro": 0.5761123394301015,
+          "ties": 0
+        },
+        "screen0": {
+          "hits": 1508,
+          "macro": 0.5033141954780452,
+          "ties": 0
+        },
+        "screen1": {
+          "hits": 1374,
+          "macro": 0.49668580452195477,
+          "ties": 0
+        },
+        "slots": {
+          "hits": 2330,
+          "macro": 0.8405924493814949,
+          "ties": 0
+        },
+        "swap_arm": {
+          "hits": 2383,
+          "macro": 0.8502835250154139,
+          "ties": 0
+        },
+        "swap_dense": {
+          "hits": 2342,
+          "macro": 0.8427843813311148,
+          "ties": 0
+        },
+        "whole": {
+          "hits": 1629,
+          "macro": 0.5697985340251968,
+          "ties": 0
+        }
+      },
+      "n": 2882,
+      "names": 52,
+      "target1": 1374
+    },
+    "versus": {
+      "W": {
+        "broken": 59,
+        "component": {
+          "ci": [
+            1.589188486803784,
+            5.574297476266986
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 99,
+        "level": 0.95,
+        "losses": 6,
+        "macro_pp": 3.42342045834353,
+        "micro_pp": 1.3879250520471893,
+        "n": 2882,
+        "noun": {
+          "ci": [
+            1.6240237263286759,
+            5.489972489644893
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 27
+      },
+      "center": {
+        "broken": 70,
+        "component": {
+          "ci": [
+            1.5992285635167756,
+            4.381293554693545
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 116,
+        "level": 0.95,
+        "losses": 4,
+        "macro_pp": 2.9245946682535955,
+        "micro_pp": 1.5961138098542678,
+        "n": 2882,
+        "noun": {
+          "ci": [
+            1.5360189223346183,
+            4.427421154393501
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 26
+      },
+      "mean_hand": {
+        "broken": 62,
+        "component": {
+          "ci": [
+            -2.2105229091067518,
+            1.9041950726044317
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 70,
+        "level": 0.95,
+        "losses": 4,
+        "macro_pp": 0.23036237261588624,
+        "micro_pp": 0.2775850104094379,
+        "n": 2882,
+        "noun": {
+          "ci": [
+            -2.175331726443229,
+            1.8758317894805951
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 17
+      },
+      "rect_center": {
+        "broken": 78,
+        "component": {
+          "ci": [
+            2.0060303431966373,
+            5.742198220885977
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 129,
+        "level": 0.95,
+        "losses": 5,
+        "macro_pp": 3.7278314090812876,
+        "micro_pp": 1.7696044413601664,
+        "n": 2882,
+        "noun": {
+          "ci": [
+            2.01212291369993,
+            5.731037307745173
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 28
+      }
+    }
+  },
+  "offset": {
+    "dual": {
+      "both": {
+        "W": 4,
+        "WA": 4,
+        "WAF": 4,
+        "WF": 4,
+        "center": 4,
+        "rect_center": 4
+      },
+      "n": 4
+    },
+    "folds": {
+      "count": 52,
+      "max_gradient": 8.078831611937204e-10,
+      "purged": 19
+    },
+    "total": {
+      "images": 2839,
+      "methods": {
+        "W": {
+          "hits": 2339,
+          "macro": 0.8222401553855625,
+          "ties": 0
+        },
+        "WA": {
+          "hits": 2348,
+          "macro": 0.8415536030815451,
+          "ties": 0
+        },
+        "WAF": {
+          "hits": 2376,
+          "macro": 0.8556031124681908,
+          "ties": 0
+        },
+        "WF": {
+          "hits": 2371,
+          "macro": 0.8436862220449238,
+          "ties": 0
+        },
+        "backward": {
+          "hits": 2277,
+          "macro": 0.7996196113118814,
+          "ties": 0
+        },
+        "center": {
+          "hits": 2334,
+          "macro": 0.82912524417822,
+          "ties": 2
+        },
+        "forward": {
+          "hits": 2348,
+          "macro": 0.8388736364084738,
+          "ties": 0
+        },
+        "mean_hand": {
+          "hits": 2372,
+          "macro": 0.8544555428655418,
+          "ties": 1
+        },
+        "nearest_dense": {
+          "hits": 2350,
+          "macro": 0.831788014687982,
+          "ties": 1
+        },
+        "noun_vote": {
+          "hits": 1507,
+          "macro": 0.503101175299933,
+          "ties": 0
+        },
+        "rect_center": {
+          "hits": 2329,
+          "macro": 0.819285277690285,
+          "ties": 0
+        },
+        "rectangle": {
+          "hits": 2172,
+          "macro": 0.7444347195794083,
+          "ties": 254
+        },
+        "screen": {
+          "hits": 1644,
+          "macro": 0.5798009487426709,
+          "ties": 0
+        },
+        "screen0": {
+          "hits": 1507,
+          "macro": 0.503101175299933,
+          "ties": 0
+        },
+        "screen1": {
+          "hits": 1374,
+          "macro": 0.4968988247000669,
+          "ties": 0
+        },
+        "slots": {
+          "hits": 2326,
+          "macro": 0.8399890016106117,
+          "ties": 0
+        }
+      },
+      "n": 2881,
+      "names": 52,
+      "target1": 1374
+    },
+    "versus": {
+      "W": {
+        "broken": 60,
+        "component": {
+          "ci": [
+            1.4625200556329745,
+            5.50253274463586
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 97,
+        "level": 0.95,
+        "losses": 7,
+        "macro_pp": 3.336295708262814,
+        "micro_pp": 1.2842762929538354,
+        "n": 2881,
+        "noun": {
+          "ci": [
+            1.4966479237865,
+            5.405716494581853
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 26
+      },
+      "center": {
+        "broken": 75,
+        "component": {
+          "ci": [
+            1.2617600161793865,
+            4.16760111775395
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 117,
+        "level": 0.95,
+        "losses": 5,
+        "macro_pp": 2.6477868289970754,
+        "micro_pp": 1.4578271433530026,
+        "n": 2881,
+        "noun": {
+          "ci": [
+            1.2362613196618286,
+            4.1756910828225
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 24
+      },
+      "mean_hand": {
+        "broken": 69,
+        "component": {
+          "ci": [
+            -2.344754369307811,
+            1.8064198763331185
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 73,
+        "level": 0.95,
+        "losses": 8,
+        "macro_pp": 0.11475696026488384,
+        "micro_pp": 0.13884068031933355,
+        "n": 2881,
+        "noun": {
+          "ci": [
+            -2.3236273570170214,
+            1.7903275340866032
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 16
+      },
+      "rect_center": {
+        "broken": 79,
+        "component": {
+          "ci": [
+            1.8821279525543466,
+            5.641272145307631
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 126,
+        "level": 0.95,
+        "losses": 7,
+        "macro_pp": 3.631783477790578,
+        "micro_pp": 1.6313779937521693,
+        "n": 2881,
+        "noun": {
+          "ci": [
+            1.8769888466219364,
+            5.65279230180652
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 27
+      }
+    }
+  },
+  "photo": {
+    "dual": {
+      "both": {
+        "W": 4,
+        "WA": 4,
+        "WAF": 4,
+        "WF": 4,
+        "center": 4,
+        "rect_center": 4
+      },
+      "n": 4
+    },
+    "folds": {
+      "count": 4,
+      "max_gradient": 9.985904555510905e-10,
+      "purged": 0
+    },
+    "total": {
+      "images": 2840,
+      "methods": {
+        "W": {
+          "hits": 2334,
+          "macro": 0.8257662521066553,
+          "ties": 0
+        },
+        "WA": {
+          "hits": 2351,
+          "macro": 0.8434491611073953,
+          "ties": 0
+        },
+        "WAF": {
+          "hits": 2376,
+          "macro": 0.8511666084044192,
+          "ties": 0
+        },
+        "WF": {
+          "hits": 2378,
+          "macro": 0.8463303995087456,
+          "ties": 0
+        },
+        "backward": {
+          "hits": 2271,
+          "macro": 0.800289889194737,
+          "ties": 0
+        },
+        "center": {
+          "hits": 2330,
+          "macro": 0.8267706658984921,
+          "ties": 0
+        },
+        "forward": {
+          "hits": 2344,
+          "macro": 0.8379636834966138,
+          "ties": 0
+        },
+        "mean_hand": {
+          "hits": 2368,
+          "macro": 0.853712988854869,
+          "ties": 0
+        },
+        "nearest_dense": {
+          "hits": 2349,
+          "macro": 0.8315038933975968,
+          "ties": 0
+        },
+        "noun_vote": {
+          "hits": 1730,
+          "macro": 0.5510847978888551,
+          "ties": 0
+        },
+        "rect_center": {
+          "hits": 2325,
+          "macro": 0.8187382984902153,
+          "ties": 0
+        },
+        "rectangle": {
+          "hits": 2173,
+          "macro": 0.7444351093869356,
+          "ties": 249
+        },
+        "screen": {
+          "hits": 1693,
+          "macro": 0.5897836011509454,
+          "ties": 0
+        },
+        "screen0": {
+          "hits": 1508,
+          "macro": 0.5033141954780452,
+          "ties": 0
+        },
+        "screen1": {
+          "hits": 1374,
+          "macro": 0.49668580452195477,
+          "ties": 0
+        },
+        "slots": {
+          "hits": 2381,
+          "macro": 0.8464024794671468,
+          "ties": 0
+        }
+      },
+      "n": 2882,
+      "names": 52,
+      "target1": 1374
+    },
+    "versus": {
+      "W": {
+        "broken": 60,
+        "component": {
+          "ci": [
+            1.1028306545375235,
+            4.061672933691251
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 102,
+        "level": 0.95,
+        "losses": 4,
+        "macro_pp": 2.5400356297763595,
+        "micro_pp": 1.457321304649549,
+        "n": 2882,
+        "noun": {
+          "ci": [
+            1.1818841120099222,
+            4.019301155215758
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 26
+      },
+      "center": {
+        "broken": 73,
+        "component": {
+          "ci": [
+            0.615012735995339,
+            4.15371432962787
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 119,
+        "level": 0.95,
+        "losses": 5,
+        "macro_pp": 2.4395942505926853,
+        "micro_pp": 1.5961138098542678,
+        "n": 2882,
+        "noun": {
+          "ci": [
+            0.607597064240656,
+            4.1938192161715095
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 26
+      },
+      "mean_hand": {
+        "broken": 63,
+        "component": {
+          "ci": [
+            -2.9246352145363788,
+            1.6441381634813126
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 71,
+        "level": 0.95,
+        "losses": 5,
+        "macro_pp": -0.25463804504502474,
+        "micro_pp": 0.2775850104094379,
+        "n": 2882,
+        "noun": {
+          "ci": [
+            -2.857867163512029,
+            1.666346430800744
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 16
+      },
+      "rect_center": {
+        "broken": 82,
+        "component": {
+          "ci": [
+            1.1175323465232256,
+            5.452898001495273
+          ],
+          "groups": 46,
+          "largest": 4
+        },
+        "fixed": 133,
+        "level": 0.95,
+        "losses": 5,
+        "macro_pp": 3.242830991420377,
+        "micro_pp": 1.7696044413601664,
+        "n": 2882,
+        "noun": {
+          "ci": [
+            1.0920983144550376,
+            5.4286579489429085
+          ],
+          "groups": 52,
+          "largest": 1
+        },
+        "wins": 27
+      }
+    }
+  },
+  "seed": 20261226
+}
