@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 930 386" role="img" aria-labelledby="title desc">
+<title id="title">MirrorQA training folds, robust accuracy across answer orders</title>
+<desc id="desc">Correct in both orders out of 1072. Randomizing the training order helps 4B. Both models remain weak on lower limbs.</desc>
+<rect width="930" height="386" fill="#f9fbfc"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#132a3b">
+<text x="22" y="33" font-weight="bold" font-size="20">Correct under both answer orders</text>
+<text x="22" y="57" fill="#43566a" font-size="14">MirrorQA  ·  1,072 human questions  ·  out-of-fold linear readout  ·  training split only</text>
+<text x="184" y="91" font-size="16" font-weight="bold">Qwen3-VL-8B-Instruct</text>
+<path d="M184 108 V198 M184 230 V319" stroke="#d1dce6"/>
+<text x="184" y="339" font-size="12" text-anchor="middle" fill="#536982">0%</text>
+<path d="M256 108 V198 M256 230 V319" stroke="#d1dce6"/>
+<text x="256" y="339" font-size="12" text-anchor="middle" fill="#536982">25%</text>
+<path d="M328 108 V198 M328 230 V319" stroke="#d1dce6"/>
+<text x="328" y="339" font-size="12" text-anchor="middle" fill="#536982">50%</text>
+<path d="M400 108 V198 M400 230 V319" stroke="#d1dce6"/>
+<text x="400" y="339" font-size="12" text-anchor="middle" fill="#536982">75%</text>
+<path d="M472 108 V198 M472 230 V319" stroke="#d1dce6"/>
+<text x="472" y="339" font-size="12" text-anchor="middle" fill="#536982">100%</text>
+<text x="22" y="127" font-size="13" >Original order</text>
+<rect x="184" y="113" width="194.51" height="18" rx="2" fill="#536982"/>
+<text x="385.5074626865671" y="127" font-size="13" font-weight="bold">67.5%</text>
+<text x="22" y="158" font-size="13" >Random order</text>
+<rect x="184" y="144" width="193.70" height="18" rx="2" fill="#ce5e23"/>
+<text x="384.70149253731347" y="158" font-size="13" font-weight="bold">67.3%</text>
+<text x="22" y="189" font-size="13" >Both orders</text>
+<rect x="184" y="175" width="196.39" height="18" rx="2" fill="#06796f"/>
+<text x="387.3880597014926" y="189" font-size="13" font-weight="bold">68.2%</text>
+<text x="22" y="250" font-size="13" >Hand  (n=324)</text>
+<rect x="184" y="236" width="225.78" height="18" rx="2" fill="#06796f"/>
+<text x="416.77777777777777" y="250" font-size="13" font-weight="bold">78.4%</text>
+<text x="22" y="281" font-size="13" >Foot  (n=245)</text>
+<rect x="184" y="267" width="123.43" height="18" rx="2" fill="#06796f"/>
+<text x="314.42857142857144" y="281" font-size="13" font-weight="bold">42.9%</text>
+<text x="22" y="312" font-size="13" >Leg  (n=124)</text>
+<rect x="184" y="298" width="137.03" height="18" rx="2" fill="#06796f"/>
+<text x="328.0322580645161" y="312" font-size="13" font-weight="bold">47.6%</text>
+<text x="559" y="91" font-size="16" font-weight="bold">Qwen3.5-4B</text>
+<path d="M559 108 V198 M559 230 V319" stroke="#d1dce6"/>
+<text x="559" y="339" font-size="12" text-anchor="middle" fill="#536982">0%</text>
+<path d="M631 108 V198 M631 230 V319" stroke="#d1dce6"/>
+<text x="631" y="339" font-size="12" text-anchor="middle" fill="#536982">25%</text>
+<path d="M703 108 V198 M703 230 V319" stroke="#d1dce6"/>
+<text x="703" y="339" font-size="12" text-anchor="middle" fill="#536982">50%</text>
+<path d="M775 108 V198 M775 230 V319" stroke="#d1dce6"/>
+<text x="775" y="339" font-size="12" text-anchor="middle" fill="#536982">75%</text>
+<path d="M847 108 V198 M847 230 V319" stroke="#d1dce6"/>
+<text x="847" y="339" font-size="12" text-anchor="middle" fill="#536982">100%</text>
+<rect x="559" y="113" width="120.63" height="18" rx="2" fill="#536982"/>
+<text x="686.6268656716418" y="127" font-size="13" font-weight="bold">41.9%</text>
+<rect x="559" y="144" width="179.73" height="18" rx="2" fill="#ce5e23"/>
+<text x="745.7313432835821" y="158" font-size="13" font-weight="bold">62.4%</text>
+<rect x="559" y="175" width="181.88" height="18" rx="2" fill="#06796f"/>
+<text x="747.8805970149253" y="189" font-size="13" font-weight="bold">63.2%</text>
+<rect x="559" y="236" width="226.67" height="18" rx="2" fill="#06796f"/>
+<text x="792.6666666666666" y="250" font-size="13" font-weight="bold">78.7%</text>
+<rect x="559" y="267" width="132.83" height="18" rx="2" fill="#06796f"/>
+<text x="698.8326530612245" y="281" font-size="13" font-weight="bold">46.1%</text>
+<rect x="559" y="298" width="137.03" height="18" rx="2" fill="#06796f"/>
+<text x="703.0322580645161" y="312" font-size="13" font-weight="bold">47.6%</text>
+<text x="22" y="216" font-size="13" font-weight="bold">By part, using both orders for training</text>
+<text x="22" y="370" font-size="13" fill="#43566a">Each prompt is evaluated independently. The order controls were added after the primary analysis.</text>
+</g></svg>
