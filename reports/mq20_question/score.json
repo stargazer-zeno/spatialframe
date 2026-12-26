@@ -1,0 +1,1628 @@
+{
+  "code": "75f4924546aa0c33d6543fca15c74e6c38fcbc8292f477a96f32bdf199bf538b",
+  "draws": 10000,
+  "eligible": 55,
+  "fit": "f84fbd1893a9621c4b9b8964a28fe4f54c0f774912f8e43693335c71b97b5d1d",
+  "gate": false,
+  "models": {
+    "Qwen3-VL-8B-Instruct": {
+      "arms": {
+        "base": {
+          "groups": {
+            "all": {
+              "dual": 731,
+              "four": 108,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 26,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 181,
+              "four": 60,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 106,
+              "four": 31,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 105,
+              "four": 5,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 254,
+              "four": 9,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 59,
+              "four": 3,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 444,
+              "four": 17,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.1642827737010979,
+          "mse": 0.05766107560531012,
+          "original": {
+            "accuracy": 0.7024253731343284,
+            "balanced": 0.7023489640510917,
+            "both": 112,
+            "both_wrong": 10,
+            "correct": 753,
+            "correct_left": 362,
+            "correct_right": 391,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 53,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.7136194029850746,
+            "balanced": 0.7140205969993204,
+            "both": 114,
+            "both_wrong": 10,
+            "correct": 765,
+            "correct_left": 375,
+            "correct_right": 390,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 51,
+            "unresolved": 0
+          }
+        },
+        "constant": {
+          "groups": {
+            "all": {
+              "dual": 727,
+              "four": 106,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 26,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 181,
+              "four": 59,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 104,
+              "four": 30,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 106,
+              "four": 5,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 250,
+              "four": 9,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 60,
+              "four": 3,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 442,
+              "four": 17,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.16666000425372413,
+          "mse": 0.058991640055174877,
+          "original": {
+            "accuracy": 0.7014925373134329,
+            "balanced": 0.7019777998501402,
+            "both": 110,
+            "both_wrong": 11,
+            "correct": 752,
+            "correct_left": 370,
+            "correct_right": 382,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 54,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.7117537313432836,
+            "balanced": 0.712351229372506,
+            "both": 111,
+            "both_wrong": 10,
+            "correct": 763,
+            "correct_left": 377,
+            "correct_right": 386,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 54,
+            "unresolved": 0
+          }
+        },
+        "part": {
+          "groups": {
+            "all": {
+              "dual": 721,
+              "four": 96,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 24,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 179,
+              "four": 56,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 103,
+              "four": 28,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 108,
+              "four": 1,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 246,
+              "four": 10,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 61,
+              "four": 1,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 439,
+              "four": 12,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.1557170812577071,
+          "mse": 0.047883258874110664,
+          "original": {
+            "accuracy": 0.6958955223880597,
+            "balanced": 0.6947183159949117,
+            "both": 107,
+            "both_wrong": 6,
+            "correct": 746,
+            "correct_left": 342,
+            "correct_right": 404,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 62,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.707089552238806,
+            "balanced": 0.7057277780682036,
+            "both": 103,
+            "both_wrong": 7,
+            "correct": 758,
+            "correct_left": 345,
+            "correct_right": 413,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 65,
+            "unresolved": 0
+          }
+        },
+        "question": {
+          "groups": {
+            "all": {
+              "dual": 738,
+              "four": 102,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 26,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 182,
+              "four": 57,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 105,
+              "four": 28,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 110,
+              "four": 4,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 253,
+              "four": 10,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 62,
+              "four": 3,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 451,
+              "four": 17,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.16002926230892214,
+          "mse": 0.05648025855709834,
+          "original": {
+            "accuracy": 0.7164179104477612,
+            "balanced": 0.7167232997020231,
+            "both": 113,
+            "both_wrong": 7,
+            "correct": 768,
+            "correct_left": 375,
+            "correct_right": 393,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 55,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.7201492537313433,
+            "balanced": 0.7211215083555509,
+            "both": 107,
+            "both_wrong": 5,
+            "correct": 772,
+            "correct_left": 387,
+            "correct_right": 385,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 63,
+            "unresolved": 0
+          }
+        },
+        "subtract": {
+          "groups": {
+            "all": {
+              "dual": 732,
+              "four": 87,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 25,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 177,
+              "four": 55,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 96,
+              "four": 20,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 125,
+              "four": 1,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 242,
+              "four": 10,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 67,
+              "four": 1,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 459,
+              "four": 12,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.21169342577878994,
+          "mse": 0.07673797927379727,
+          "original": {
+            "accuracy": 0.7052238805970149,
+            "balanced": 0.7053165351037691,
+            "both": 95,
+            "both_wrong": 3,
+            "correct": 756,
+            "correct_left": 366,
+            "correct_right": 390,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 77,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.7080223880597015,
+            "balanced": 0.7081516719814592,
+            "both": 92,
+            "both_wrong": 3,
+            "correct": 759,
+            "correct_left": 368,
+            "correct_right": 391,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 80,
+            "unresolved": 0
+          }
+        },
+        "unbalanced": {
+          "groups": {
+            "all": {
+              "dual": 738,
+              "four": 99,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 26,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 180,
+              "four": 56,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 103,
+              "four": 29,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 117,
+              "four": 2,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 251,
+              "four": 9,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 61,
+              "four": 3,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 455,
+              "four": 14,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.16062007881211485,
+          "mse": 0.05632602339809875,
+          "original": {
+            "accuracy": 0.7182835820895522,
+            "balanced": 0.7196507919912176,
+            "both": 115,
+            "both_wrong": 8,
+            "correct": 770,
+            "correct_left": 392,
+            "correct_right": 378,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 52,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.7238805970149254,
+            "balanced": 0.7256521511840661,
+            "both": 104,
+            "both_wrong": 8,
+            "correct": 776,
+            "correct_left": 401,
+            "correct_right": 375,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 63,
+            "unresolved": 0
+          }
+        }
+      },
+      "batch_check": {
+        "changed": 3,
+        "max_shift": 0.020047336319353293,
+        "unshared": {
+          "dual": 737,
+          "four": 102,
+          "n": 1072,
+          "n_pairs": 175
+        }
+      },
+      "checks": {
+        "mechanism": {
+          "below_constant": true,
+          "below_null": false,
+          "below_part": false,
+          "positive_interval": false
+        },
+        "passes": false,
+        "performance": {
+          "beats_controls": false,
+          "beats_null": false,
+          "gain": false,
+          "interval": false,
+          "no_hand_loss": true,
+          "no_limb_loss": true,
+          "no_total_loss": true
+        }
+      },
+      "cost": {
+        "native": {
+          "seconds": 35.06790519878268,
+          "tokens": 195037,
+          "visual": 153814
+        },
+        "swap": {
+          "seconds": 33.91922233439982,
+          "tokens": 195037,
+          "visual": 153814
+        },
+        "text": {
+          "seconds": 6.215944048017263,
+          "tokens": 39079,
+          "visual": 0
+        }
+      },
+      "folds": [
+        {
+          "constant": -0.013138639914410812,
+          "eligible": 41,
+          "mobile": 38,
+          "n": 804,
+          "part": {
+            "arm": -0.37228889075769833,
+            "ear": -0.06219245038229367,
+            "eye": 0.014938148220708436,
+            "foot": -0.1314836256982061,
+            "hand": 0.1482558493182804,
+            "leg": -0.025626234640030117
+          },
+          "prompts": 455,
+          "question": [
+            0.0063886373166629935,
+            0.061008365246463934
+          ],
+          "unbalanced": [
+            0.006917125857667507,
+            0.09546951335354767
+          ]
+        },
+        {
+          "constant": 0.010334980271953126,
+          "eligible": 44,
+          "mobile": 42,
+          "n": 804,
+          "part": {
+            "ear": -0.07649302467978353,
+            "eye": 0.08311850766711178,
+            "foot": -0.1469579634752427,
+            "hand": 0.07990050971951404,
+            "leg": 0.07577826601530854
+          },
+          "prompts": 456,
+          "question": [
+            0.010441866415791843,
+            0.054835235116597714
+          ],
+          "unbalanced": [
+            0.023711043006239406,
+            0.058774004682425496
+          ]
+        },
+        {
+          "constant": 0.020673961523362167,
+          "eligible": 37,
+          "mobile": 33,
+          "n": 804,
+          "part": {
+            "arm": -0.24440907093173397,
+            "ear": 0.01092437829957659,
+            "eye": 0.02245932548791064,
+            "foot": -0.12009533105482373,
+            "hand": 0.10933692263278026,
+            "leg": 0.13904388643741017
+          },
+          "prompts": 453,
+          "question": [
+            0.02670136308593583,
+            0.08657495992159951
+          ],
+          "unbalanced": [
+            0.05433765505134271,
+            0.0725320476685633
+          ]
+        },
+        {
+          "constant": 0.026193235457670817,
+          "eligible": 43,
+          "mobile": 40,
+          "n": 804,
+          "part": {
+            "arm": -0.17710837525411516,
+            "ear": -0.04649014632835451,
+            "eye": -0.055682003506459514,
+            "foot": -0.12309346609690726,
+            "hand": 0.16285890592590016,
+            "leg": 0.11209733773288275
+          },
+          "prompts": 451,
+          "question": [
+            0.02947506751301913,
+            0.04632138231642342
+          ],
+          "unbalanced": [
+            0.051369686703623456,
+            0.043694375010935066
+          ]
+        }
+      ],
+      "null": {
+        "dual": {
+          "mean": 734.074074074074,
+          "median": 734.0,
+          "p05": 726.0,
+          "p95": 743.0
+        },
+        "four": {
+          "mean": 105.5955955955956,
+          "median": 106.0,
+          "p05": 103.0,
+          "p95": 108.0
+        },
+        "four_better_or_tie": 989,
+        "mse": {
+          "mean": 0.057703036457460374,
+          "median": 0.05765817611675999,
+          "p05": 0.05553988336176208,
+          "p95": 0.060310238347132436
+        },
+        "mse_better_or_tie": 217
+      },
+      "question_vs": {
+        "base": {
+          "dual": {
+            "ci_pp": [
+              -0.7486906665196538,
+              2.1968894634658023
+            ],
+            "delta_pp": 0.6529850746268656,
+            "gains": 39,
+            "losses": 32
+          },
+          "error": {
+            "ci": [
+              -0.006077291869574593,
+              0.007827520561672574
+            ],
+            "reduction": 0.001180817048211775
+          },
+          "four": {
+            "ci_pp": [
+              -6.428571428571428,
+              0.6803885937936801
+            ],
+            "delta_pp": -3.428571428571429,
+            "gains": 3,
+            "losses": 9
+          }
+        },
+        "constant": {
+          "dual": {
+            "ci_pp": [
+              -0.33414133915247496,
+              2.5233871699482804
+            ],
+            "delta_pp": 1.0261194029850746,
+            "gains": 39,
+            "losses": 28
+          },
+          "error": {
+            "ci": [
+              -0.006175453182538287,
+              0.010434148516712429
+            ],
+            "reduction": 0.0025113814980765314
+          },
+          "four": {
+            "ci_pp": [
+              -5.357142857142857,
+              1.9230769230769231
+            ],
+            "delta_pp": -2.2857142857142856,
+            "gains": 5,
+            "losses": 9
+          }
+        },
+        "part": {
+          "dual": {
+            "ci_pp": [
+              -0.8000892857142857,
+              3.899812055378943
+            ],
+            "delta_pp": 1.585820895522388,
+            "gains": 84,
+            "losses": 67
+          },
+          "error": {
+            "ci": [
+              -0.024052794445461358,
+              0.006058483307011295
+            ],
+            "reduction": -0.008596999682987671
+          },
+          "four": {
+            "ci_pp": [
+              -4.026980948257198,
+              11.805555555555555
+            ],
+            "delta_pp": 3.428571428571429,
+            "gains": 18,
+            "losses": 12
+          }
+        },
+        "subtract": {
+          "dual": {
+            "ci_pp": [
+              -2.222278395685878,
+              2.9686300641269727
+            ],
+            "delta_pp": 0.5597014925373134,
+            "gains": 71,
+            "losses": 65
+          },
+          "error": {
+            "ci": [
+              0.0028815884110975493,
+              0.03931005714410196
+            ],
+            "reduction": 0.020257720716698954
+          },
+          "four": {
+            "ci_pp": [
+              3.2466654966654964,
+              15.032679738562091
+            ],
+            "delta_pp": 8.571428571428571,
+            "gains": 21,
+            "losses": 6
+          }
+        },
+        "unbalanced": {
+          "dual": {
+            "ci_pp": [
+              -1.2008815584143095,
+              1.1265490415814228
+            ],
+            "delta_pp": 0.0,
+            "gains": 17,
+            "losses": 17
+          },
+          "error": {
+            "ci": [
+              -0.0038328409809997056,
+              0.0034699140640025157
+            ],
+            "reduction": -0.00015423515899958676
+          },
+          "four": {
+            "ci_pp": [
+              -0.7142857142857143,
+              4.651162790697675
+            ],
+            "delta_pp": 1.7142857142857144,
+            "gains": 4,
+            "losses": 1
+          }
+        }
+      }
+    },
+    "Qwen3.5-4B": {
+      "arms": {
+        "base": {
+          "groups": {
+            "all": {
+              "dual": 677,
+              "four": 64,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 22,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 151,
+              "four": 40,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 77,
+              "four": 14,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 113,
+              "four": 0,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 255,
+              "four": 9,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 59,
+              "four": 1,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 449,
+              "four": 10,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.24372809821016575,
+          "mse": 0.10175439535829012,
+          "original": {
+            "accuracy": 0.6847014925373134,
+            "balanced": 0.683046683046683,
+            "both": 80,
+            "both_wrong": 10,
+            "correct": 734,
+            "correct_left": 329,
+            "correct_right": 405,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 85,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.6996268656716418,
+            "balanced": 0.6991827417359332,
+            "both": 86,
+            "both_wrong": 7,
+            "correct": 750,
+            "correct_left": 355,
+            "correct_right": 395,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 82,
+            "unresolved": 0
+          }
+        },
+        "constant": {
+          "groups": {
+            "all": {
+              "dual": 672,
+              "four": 60,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 22,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 144,
+              "four": 35,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 80,
+              "four": 15,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 112,
+              "four": 0,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 257,
+              "four": 9,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 57,
+              "four": 1,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 448,
+              "four": 10,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.2514089436064547,
+          "mse": 0.10625338621029419,
+          "original": {
+            "accuracy": 0.6856343283582089,
+            "balanced": 0.6846097548225207,
+            "both": 81,
+            "both_wrong": 11,
+            "correct": 735,
+            "correct_left": 339,
+            "correct_right": 396,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 83,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.6884328358208955,
+            "balanced": 0.6888354505375782,
+            "both": 80,
+            "both_wrong": 7,
+            "correct": 738,
+            "correct_left": 362,
+            "correct_right": 376,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 88,
+            "unresolved": 0
+          }
+        },
+        "part": {
+          "groups": {
+            "all": {
+              "dual": 676,
+              "four": 65,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 23,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 146,
+              "four": 38,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 79,
+              "four": 17,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 113,
+              "four": 0,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 248,
+              "four": 9,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 67,
+              "four": 1,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 451,
+              "four": 10,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.25279128618021945,
+          "mse": 0.10350883679488773,
+          "original": {
+            "accuracy": 0.6875,
+            "balanced": 0.6856169515743984,
+            "both": 76,
+            "both_wrong": 12,
+            "correct": 737,
+            "correct_left": 327,
+            "correct_right": 410,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 87,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.691231343283582,
+            "balanced": 0.6913395019777998,
+            "both": 92,
+            "both_wrong": 5,
+            "correct": 741,
+            "correct_left": 359,
+            "correct_right": 382,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 78,
+            "unresolved": 0
+          }
+        },
+        "question": {
+          "groups": {
+            "all": {
+              "dual": 674,
+              "four": 63,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 24,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 144,
+              "four": 38,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 75,
+              "four": 13,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 114,
+              "four": 0,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 254,
+              "four": 11,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 63,
+              "four": 1,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 455,
+              "four": 12,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.23124445594501297,
+          "mse": 0.09594732651192184,
+          "original": {
+            "accuracy": 0.6800373134328358,
+            "balanced": 0.6784097443671913,
+            "both": 77,
+            "both_wrong": 14,
+            "correct": 729,
+            "correct_left": 327,
+            "correct_right": 402,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 84,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.6986940298507462,
+            "balanced": 0.6988115775349818,
+            "both": 85,
+            "both_wrong": 8,
+            "correct": 749,
+            "correct_left": 363,
+            "correct_right": 386,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 82,
+            "unresolved": 0
+          }
+        },
+        "subtract": {
+          "groups": {
+            "all": {
+              "dual": 671,
+              "four": 56,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 25,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 143,
+              "four": 34,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 73,
+              "four": 11,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 114,
+              "four": 1,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 251,
+              "four": 9,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 65,
+              "four": 1,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 455,
+              "four": 11,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.2583804910836312,
+          "mse": 0.10915469646416001,
+          "original": {
+            "accuracy": 0.6725746268656716,
+            "balanced": 0.6687525049227176,
+            "both": 65,
+            "both_wrong": 7,
+            "correct": 721,
+            "correct_left": 290,
+            "correct_right": 431,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 103,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.7024253731343284,
+            "balanced": 0.7005611026887623,
+            "both": 85,
+            "both_wrong": 8,
+            "correct": 753,
+            "correct_left": 335,
+            "correct_right": 418,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 82,
+            "unresolved": 0
+          }
+        },
+        "unbalanced": {
+          "groups": {
+            "all": {
+              "dual": 674,
+              "four": 68,
+              "n": 1072,
+              "n_pairs": 175
+            },
+            "arm": {
+              "dual": 22,
+              "four": 0,
+              "n": 35,
+              "n_pairs": 1
+            },
+            "ear": {
+              "dual": 149,
+              "four": 40,
+              "n": 213,
+              "n_pairs": 84
+            },
+            "eye": {
+              "dual": 80,
+              "four": 16,
+              "n": 131,
+              "n_pairs": 49
+            },
+            "foot": {
+              "dual": 110,
+              "four": 0,
+              "n": 245,
+              "n_pairs": 18
+            },
+            "hand": {
+              "dual": 253,
+              "four": 11,
+              "n": 324,
+              "n_pairs": 17
+            },
+            "leg": {
+              "dual": 60,
+              "four": 1,
+              "n": 124,
+              "n_pairs": 6
+            },
+            "limbs": {
+              "dual": 445,
+              "four": 12,
+              "n": 728,
+              "n_pairs": 42
+            }
+          },
+          "mae": 0.22856732875508518,
+          "mse": 0.09055487372966273,
+          "original": {
+            "accuracy": 0.6856343283582089,
+            "balanced": 0.6853381427849513,
+            "both": 82,
+            "both_wrong": 11,
+            "correct": 735,
+            "correct_left": 350,
+            "correct_right": 385,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 82,
+            "unresolved": 0
+          },
+          "swap": {
+            "accuracy": 0.6902985074626866,
+            "balanced": 0.691696725739279,
+            "both": 85,
+            "both_wrong": 10,
+            "correct": 740,
+            "correct_left": 378,
+            "correct_right": 362,
+            "left": 517,
+            "n": 1072,
+            "pairs": 175,
+            "right": 555,
+            "same": 80,
+            "unresolved": 0
+          }
+        }
+      },
+      "batch_check": {
+        "changed": 10,
+        "max_shift": 0.07578012080507601,
+        "unshared": {
+          "dual": 673,
+          "four": 63,
+          "n": 1072,
+          "n_pairs": 175
+        }
+      },
+      "checks": {
+        "mechanism": {
+          "below_constant": true,
+          "below_null": false,
+          "below_part": true,
+          "positive_interval": false
+        },
+        "passes": false,
+        "performance": {
+          "beats_controls": false,
+          "beats_null": false,
+          "gain": false,
+          "interval": false,
+          "no_hand_loss": true,
+          "no_limb_loss": true,
+          "no_total_loss": false
+        }
+      },
+      "cost": {
+        "native": {
+          "seconds": 40.41766964644194,
+          "tokens": 200390,
+          "visual": 153814
+        },
+        "swap": {
+          "seconds": 39.174629241228104,
+          "tokens": 200390,
+          "visual": 153814
+        },
+        "text": {
+          "seconds": 8.753146510571241,
+          "tokens": 44432,
+          "visual": 0
+        }
+      },
+      "folds": [
+        {
+          "constant": 0.019909630261003865,
+          "eligible": 41,
+          "mobile": 38,
+          "n": 804,
+          "part": {
+            "arm": -0.39704737354311487,
+            "ear": -0.12012262885450985,
+            "eye": 0.056290835805437665,
+            "foot": 0.06553165277606982,
+            "hand": 0.13979406654633555,
+            "leg": -0.0800049544041427
+          },
+          "prompts": 455,
+          "question": [
+            0.04023778506315666,
+            0.09722577955070047
+          ],
+          "unbalanced": [
+            0.037038687537034196,
+            0.06221240626288775
+          ]
+        },
+        {
+          "constant": 0.02701592248919298,
+          "eligible": 44,
+          "mobile": 42,
+          "n": 804,
+          "part": {
+            "ear": -0.10895266390344294,
+            "eye": 0.16439563189403217,
+            "foot": -0.11375252573142658,
+            "hand": 0.1343448260321445,
+            "leg": -0.07199906780619547
+          },
+          "prompts": 456,
+          "question": [
+            0.05233478221509324,
+            0.14786418994700037
+          ],
+          "unbalanced": [
+            0.06395013829687446,
+            0.08258475954572864
+          ]
+        },
+        {
+          "constant": -0.009935119107213798,
+          "eligible": 37,
+          "mobile": 33,
+          "n": 804,
+          "part": {
+            "arm": -0.3848952458491306,
+            "ear": -0.09522606385898949,
+            "eye": 0.11835237733910686,
+            "foot": 0.018264667852466027,
+            "hand": 0.019872818746173474,
+            "leg": -0.09773858179178292
+          },
+          "prompts": 453,
+          "question": [
+            0.031737309923143026,
+            0.1670785487915952
+          ],
+          "unbalanced": [
+            0.10431427254109348,
+            0.10936282113336111
+          ]
+        },
+        {
+          "constant": 0.04869985566839997,
+          "eligible": 43,
+          "mobile": 40,
+          "n": 804,
+          "part": {
+            "arm": -0.05221372523789139,
+            "ear": -0.1288302807246812,
+            "eye": -0.0028181812231469127,
+            "foot": 0.04220916236949365,
+            "hand": 0.2331817550729984,
+            "leg": -0.15351057448740782
+          },
+          "prompts": 451,
+          "question": [
+            0.06169208130836897,
+            0.09747275201570844
+          ],
+          "unbalanced": [
+            0.07689382696288441,
+            0.0647565687817103
+          ]
+        }
+      ],
+      "null": {
+        "dual": {
+          "mean": 674.1821821821821,
+          "median": 674.0,
+          "p05": 669.0,
+          "p95": 679.0
+        },
+        "four": {
+          "mean": 63.44244244244244,
+          "median": 64.0,
+          "p05": 59.0,
+          "p95": 67.0
+        },
+        "four_better_or_tie": 630,
+        "mse": {
+          "mean": 0.09863790894665381,
+          "median": 0.09865328805155929,
+          "p05": 0.0943524378727573,
+          "p95": 0.10297089070221291
+        },
+        "mse_better_or_tie": 151
+      },
+      "question_vs": {
+        "base": {
+          "dual": {
+            "ci_pp": [
+              -2.0211963214063293,
+              1.677422361182094
+            ],
+            "delta_pp": -0.2798507462686567,
+            "gains": 58,
+            "losses": 61
+          },
+          "error": {
+            "ci": [
+              -0.014787910552755494,
+              0.025217981971418047
+            ],
+            "reduction": 0.005807068846368253
+          },
+          "four": {
+            "ci_pp": [
+              -6.08399795975146,
+              5.755543713177604
+            ],
+            "delta_pp": -0.5714285714285714,
+            "gains": 9,
+            "losses": 10
+          }
+        },
+        "constant": {
+          "dual": {
+            "ci_pp": [
+              -1.534306964184693,
+              2.101912702705221
+            ],
+            "delta_pp": 0.18656716417910446,
+            "gains": 58,
+            "losses": 56
+          },
+          "error": {
+            "ci": [
+              -0.00998635919340645,
+              0.02959599108985567
+            ],
+            "reduction": 0.010306059698372335
+          },
+          "four": {
+            "ci_pp": [
+              -4.089261574856371,
+              8.16326530612245
+            ],
+            "delta_pp": 1.7142857142857144,
+            "gains": 10,
+            "losses": 7
+          }
+        },
+        "part": {
+          "dual": {
+            "ci_pp": [
+              -2.4086919365535007,
+              2.1798860540004945
+            ],
+            "delta_pp": -0.18656716417910446,
+            "gains": 72,
+            "losses": 74
+          },
+          "error": {
+            "ci": [
+              -0.0192694818256099,
+              0.033645808533212695
+            ],
+            "reduction": 0.007561510282965867
+          },
+          "four": {
+            "ci_pp": [
+              -10.76923076923077,
+              8.696284125379162
+            ],
+            "delta_pp": -1.1428571428571428,
+            "gains": 14,
+            "losses": 16
+          }
+        },
+        "subtract": {
+          "dual": {
+            "ci_pp": [
+              -1.549771109172073,
+              2.135932206737844
+            ],
+            "delta_pp": 0.2798507462686567,
+            "gains": 53,
+            "losses": 50
+          },
+          "error": {
+            "ci": [
+              -0.005517729811762849,
+              0.033046055400324605
+            ],
+            "reduction": 0.013207369952238146
+          },
+          "four": {
+            "ci_pp": [
+              -2.7212430426716137,
+              9.090909090909092
+            ],
+            "delta_pp": 4.0,
+            "gains": 13,
+            "losses": 6
+          }
+        },
+        "unbalanced": {
+          "dual": {
+            "ci_pp": [
+              -1.4867459279905937,
+              1.609662711115176
+            ],
+            "delta_pp": 0.0,
+            "gains": 30,
+            "losses": 30
+          },
+          "error": {
+            "ci": [
+              -0.017245610581886252,
+              0.0040937275711529835
+            ],
+            "reduction": -0.00539245278225915
+          },
+          "four": {
+            "ci_pp": [
+              -6.532745426478799,
+              0.9708737864077669
+            ],
+            "delta_pp": -2.857142857142857,
+            "gains": 2,
+            "losses": 7
+          }
+        }
+      }
+    }
+  },
+  "n": 1072,
+  "pairs": 175,
+  "prompts": 605,
+  "seed": 20261226,
+  "shuffles": 999,
+  "sources": {
+    "Qwen3-VL-8B-Instruct": "cda4f2d7c6920734c2d626f379055d4085e4c5b6c4d1d2d1a99588686ad38bba",
+    "Qwen3.5-4B": "5db50e793818530d837b910c52dcaba469d9a07af8b4866a352787bd281bc9fb"
+  }
+}
