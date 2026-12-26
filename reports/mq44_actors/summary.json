@@ -1,0 +1,680 @@
+{
+  "main": {
+    "flow": {
+      "ambiguous": 17,
+      "bilateral": 8731,
+      "duplicate_name": 209,
+      "interaction_images": 38118,
+      "labels": 117654,
+      "low_iou": 871,
+      "named_hold": 17440,
+      "no_hold_state": 1054,
+      "no_pose": 1660,
+      "no_wrists": 1775,
+      "object_conflict": 241,
+      "one_listed": 7655,
+      "pose_images": 36120,
+      "unique": 17440,
+      "usable": 2882
+    },
+    "groups": {
+      "clustered": {
+        "gains": 23,
+        "lexical": {
+          "holds": {
+            "matched": 45,
+            "n": 177,
+            "nouns": 16,
+            "unique_match": 45
+          },
+          "unilateral_holds": {
+            "matched": 6,
+            "n": 32,
+            "nouns": 6,
+            "unique_match": 6
+          }
+        },
+        "losses": 17,
+        "methods": {
+          "central": {
+            "actor": 80,
+            "answer": 132,
+            "both": 63,
+            "side": 102,
+            "wrong_actor_side_hit": 39
+          },
+          "given": {
+            "actor": 139,
+            "answer": 133,
+            "both": 108,
+            "side": 108,
+            "wrong_actor_side_hit": 0
+          },
+          "joint": {
+            "actor": 97,
+            "answer": 122,
+            "both": 81,
+            "side": 99,
+            "wrong_actor_side_hit": 18
+          },
+          "largest": {
+            "actor": 104,
+            "answer": 133,
+            "both": 81,
+            "side": 106,
+            "wrong_actor_side_hit": 25
+          },
+          "nearest": {
+            "actor": 79,
+            "answer": 132,
+            "both": 65,
+            "side": 103,
+            "wrong_actor_side_hit": 38
+          },
+          "overlap": {
+            "actor": 96,
+            "answer": 133,
+            "both": 75,
+            "side": 106,
+            "wrong_actor_side_hit": 31
+          },
+          "wrist": {
+            "actor": 80,
+            "answer": 103,
+            "both": 64,
+            "side": 79,
+            "wrong_actor_side_hit": 15
+          }
+        },
+        "n": 139,
+        "paired": {
+          "ci95": [
+            -0.05,
+            0.1357142857142857
+          ],
+          "equal_photo": 0.0434782608695652,
+          "photos": 138
+        },
+        "photos": 138
+      },
+      "complete": {
+        "gains": 15,
+        "lexical": {
+          "holds": {
+            "matched": 83,
+            "n": 177,
+            "nouns": 19,
+            "unique_match": 83
+          },
+          "unilateral_holds": {
+            "matched": 11,
+            "n": 32,
+            "nouns": 8,
+            "unique_match": 11
+          }
+        },
+        "losses": 23,
+        "methods": {
+          "central": {
+            "actor": 147,
+            "answer": 294,
+            "both": 116,
+            "side": 203,
+            "wrong_actor_side_hit": 87
+          },
+          "given": {
+            "actor": 297,
+            "answer": 295,
+            "both": 240,
+            "side": 240,
+            "wrong_actor_side_hit": 0
+          },
+          "joint": {
+            "actor": 248,
+            "answer": 277,
+            "both": 200,
+            "side": 220,
+            "wrong_actor_side_hit": 20
+          },
+          "largest": {
+            "actor": 173,
+            "answer": 295,
+            "both": 149,
+            "side": 224,
+            "wrong_actor_side_hit": 75
+          },
+          "nearest": {
+            "actor": 243,
+            "answer": 294,
+            "both": 198,
+            "side": 233,
+            "wrong_actor_side_hit": 35
+          },
+          "overlap": {
+            "actor": 254,
+            "answer": 295,
+            "both": 208,
+            "side": 241,
+            "wrong_actor_side_hit": 33
+          },
+          "wrist": {
+            "actor": 232,
+            "answer": 261,
+            "both": 178,
+            "side": 195,
+            "wrong_actor_side_hit": 17
+          }
+        },
+        "n": 297,
+        "paired": {
+          "ci95": [
+            -0.06756756756756757,
+            0.013245033112582781
+          ],
+          "equal_photo": -0.028000000000000004,
+          "photos": 250
+        },
+        "photos": 250
+      },
+      "multi": {
+        "gains": 45,
+        "lexical": {
+          "holds": {
+            "matched": 84,
+            "n": 177,
+            "nouns": 20,
+            "unique_match": 84
+          },
+          "unilateral_holds": {
+            "matched": 12,
+            "n": 32,
+            "nouns": 9,
+            "unique_match": 12
+          }
+        },
+        "losses": 32,
+        "methods": {
+          "central": {
+            "actor": 282,
+            "answer": 486,
+            "both": 209,
+            "side": 334,
+            "wrong_actor_side_hit": 125
+          },
+          "given": {
+            "actor": 545,
+            "answer": 497,
+            "both": 403,
+            "side": 403,
+            "wrong_actor_side_hit": 0
+          },
+          "joint": {
+            "actor": 428,
+            "answer": 495,
+            "both": 348,
+            "side": 391,
+            "wrong_actor_side_hit": 43
+          },
+          "largest": {
+            "actor": 327,
+            "answer": 508,
+            "both": 263,
+            "side": 376,
+            "wrong_actor_side_hit": 113
+          },
+          "nearest": {
+            "actor": 424,
+            "answer": 487,
+            "both": 315,
+            "side": 376,
+            "wrong_actor_side_hit": 61
+          },
+          "overlap": {
+            "actor": 453,
+            "answer": 495,
+            "both": 335,
+            "side": 393,
+            "wrong_actor_side_hit": 58
+          },
+          "wrist": {
+            "actor": 392,
+            "answer": 465,
+            "both": 312,
+            "side": 352,
+            "wrong_actor_side_hit": 40
+          }
+        },
+        "n": 545,
+        "paired": {
+          "ci95": [
+            -0.00740775097917955,
+            0.055762081784386616
+          ],
+          "equal_photo": 0.024434719183078043,
+          "photos": 457
+        },
+        "photos": 457
+      },
+      "separate": {
+        "gains": 27,
+        "lexical": {
+          "holds": {
+            "matched": 78,
+            "n": 177,
+            "nouns": 19,
+            "unique_match": 78
+          },
+          "unilateral_holds": {
+            "matched": 11,
+            "n": 32,
+            "nouns": 8,
+            "unique_match": 11
+          }
+        },
+        "losses": 12,
+        "methods": {
+          "central": {
+            "actor": 225,
+            "answer": 386,
+            "both": 166,
+            "side": 252,
+            "wrong_actor_side_hit": 86
+          },
+          "given": {
+            "actor": 433,
+            "answer": 396,
+            "both": 323,
+            "side": 323,
+            "wrong_actor_side_hit": 0
+          },
+          "joint": {
+            "actor": 377,
+            "answer": 411,
+            "both": 307,
+            "side": 326,
+            "wrong_actor_side_hit": 19
+          },
+          "largest": {
+            "actor": 268,
+            "answer": 404,
+            "both": 220,
+            "side": 298,
+            "wrong_actor_side_hit": 78
+          },
+          "nearest": {
+            "actor": 369,
+            "answer": 386,
+            "both": 271,
+            "side": 295,
+            "wrong_actor_side_hit": 24
+          },
+          "overlap": {
+            "actor": 391,
+            "answer": 394,
+            "both": 292,
+            "side": 315,
+            "wrong_actor_side_hit": 23
+          },
+          "wrist": {
+            "actor": 360,
+            "answer": 406,
+            "both": 288,
+            "side": 311,
+            "wrong_actor_side_hit": 23
+          }
+        },
+        "n": 433,
+        "paired": {
+          "ci95": [
+            0.006928406466512702,
+            0.06422018348623854
+          ],
+          "equal_photo": 0.03893637226970561,
+          "photos": 351
+        },
+        "photos": 351
+      }
+    },
+    "single": 4112,
+    "total": 4657
+  },
+  "offset": {
+    "flow": {
+      "ambiguous": 17,
+      "bilateral": 8731,
+      "duplicate_name": 206,
+      "interaction_images": 38118,
+      "labels": 117654,
+      "low_iou": 870,
+      "named_hold": 17440,
+      "no_hold_state": 1054,
+      "no_pose": 1660,
+      "no_wrists": 1777,
+      "object_conflict": 244,
+      "one_listed": 7655,
+      "pose_images": 36120,
+      "unique": 17440,
+      "usable": 2881
+    },
+    "groups": {
+      "clustered": {
+        "gains": 23,
+        "lexical": {
+          "holds": {
+            "matched": 45,
+            "n": 177,
+            "nouns": 16,
+            "unique_match": 45
+          },
+          "unilateral_holds": {
+            "matched": 6,
+            "n": 32,
+            "nouns": 6,
+            "unique_match": 6
+          }
+        },
+        "losses": 16,
+        "methods": {
+          "central": {
+            "actor": 80,
+            "answer": 132,
+            "both": 64,
+            "side": 103,
+            "wrong_actor_side_hit": 39
+          },
+          "given": {
+            "actor": 139,
+            "answer": 133,
+            "both": 109,
+            "side": 109,
+            "wrong_actor_side_hit": 0
+          },
+          "joint": {
+            "actor": 97,
+            "answer": 122,
+            "both": 82,
+            "side": 100,
+            "wrong_actor_side_hit": 18
+          },
+          "largest": {
+            "actor": 104,
+            "answer": 133,
+            "both": 81,
+            "side": 106,
+            "wrong_actor_side_hit": 25
+          },
+          "nearest": {
+            "actor": 79,
+            "answer": 132,
+            "both": 66,
+            "side": 104,
+            "wrong_actor_side_hit": 38
+          },
+          "overlap": {
+            "actor": 95,
+            "answer": 133,
+            "both": 75,
+            "side": 107,
+            "wrong_actor_side_hit": 32
+          },
+          "wrist": {
+            "actor": 80,
+            "answer": 103,
+            "both": 64,
+            "side": 79,
+            "wrong_actor_side_hit": 15
+          }
+        },
+        "n": 139,
+        "paired": {
+          "ci95": [
+            -0.036231884057971016,
+            0.13768115942028986
+          ],
+          "equal_photo": 0.05072463768115941,
+          "photos": 138
+        },
+        "photos": 138
+      },
+      "complete": {
+        "gains": 15,
+        "lexical": {
+          "holds": {
+            "matched": 83,
+            "n": 177,
+            "nouns": 19,
+            "unique_match": 83
+          },
+          "unilateral_holds": {
+            "matched": 11,
+            "n": 32,
+            "nouns": 8,
+            "unique_match": 11
+          }
+        },
+        "losses": 22,
+        "methods": {
+          "central": {
+            "actor": 147,
+            "answer": 294,
+            "both": 117,
+            "side": 205,
+            "wrong_actor_side_hit": 88
+          },
+          "given": {
+            "actor": 297,
+            "answer": 295,
+            "both": 242,
+            "side": 242,
+            "wrong_actor_side_hit": 0
+          },
+          "joint": {
+            "actor": 248,
+            "answer": 277,
+            "both": 202,
+            "side": 222,
+            "wrong_actor_side_hit": 20
+          },
+          "largest": {
+            "actor": 173,
+            "answer": 295,
+            "both": 149,
+            "side": 225,
+            "wrong_actor_side_hit": 76
+          },
+          "nearest": {
+            "actor": 243,
+            "answer": 294,
+            "both": 200,
+            "side": 235,
+            "wrong_actor_side_hit": 35
+          },
+          "overlap": {
+            "actor": 253,
+            "answer": 295,
+            "both": 209,
+            "side": 243,
+            "wrong_actor_side_hit": 34
+          },
+          "wrist": {
+            "actor": 232,
+            "answer": 261,
+            "both": 179,
+            "side": 196,
+            "wrong_actor_side_hit": 17
+          }
+        },
+        "n": 297,
+        "paired": {
+          "ci95": [
+            -0.06397306397306397,
+            0.016556291390728478
+          ],
+          "equal_photo": -0.024,
+          "photos": 250
+        },
+        "photos": 250
+      },
+      "multi": {
+        "gains": 45,
+        "lexical": {
+          "holds": {
+            "matched": 84,
+            "n": 177,
+            "nouns": 20,
+            "unique_match": 84
+          },
+          "unilateral_holds": {
+            "matched": 12,
+            "n": 32,
+            "nouns": 9,
+            "unique_match": 12
+          }
+        },
+        "losses": 31,
+        "methods": {
+          "central": {
+            "actor": 282,
+            "answer": 486,
+            "both": 209,
+            "side": 335,
+            "wrong_actor_side_hit": 126
+          },
+          "given": {
+            "actor": 546,
+            "answer": 497,
+            "both": 405,
+            "side": 405,
+            "wrong_actor_side_hit": 0
+          },
+          "joint": {
+            "actor": 429,
+            "answer": 495,
+            "both": 350,
+            "side": 393,
+            "wrong_actor_side_hit": 43
+          },
+          "largest": {
+            "actor": 327,
+            "answer": 508,
+            "both": 262,
+            "side": 376,
+            "wrong_actor_side_hit": 114
+          },
+          "nearest": {
+            "actor": 425,
+            "answer": 487,
+            "both": 317,
+            "side": 378,
+            "wrong_actor_side_hit": 61
+          },
+          "overlap": {
+            "actor": 452,
+            "answer": 495,
+            "both": 336,
+            "side": 395,
+            "wrong_actor_side_hit": 59
+          },
+          "wrist": {
+            "actor": 393,
+            "answer": 465,
+            "both": 313,
+            "side": 353,
+            "wrong_actor_side_hit": 40
+          }
+        },
+        "n": 546,
+        "paired": {
+          "ci95": [
+            -0.005484711814693533,
+            0.05719557195571956
+          ],
+          "equal_photo": 0.026564774381368273,
+          "photos": 458
+        },
+        "photos": 458
+      },
+      "separate": {
+        "gains": 27,
+        "lexical": {
+          "holds": {
+            "matched": 78,
+            "n": 177,
+            "nouns": 19,
+            "unique_match": 78
+          },
+          "unilateral_holds": {
+            "matched": 11,
+            "n": 32,
+            "nouns": 8,
+            "unique_match": 11
+          }
+        },
+        "losses": 12,
+        "methods": {
+          "central": {
+            "actor": 225,
+            "answer": 386,
+            "both": 166,
+            "side": 253,
+            "wrong_actor_side_hit": 87
+          },
+          "given": {
+            "actor": 434,
+            "answer": 396,
+            "both": 325,
+            "side": 325,
+            "wrong_actor_side_hit": 0
+          },
+          "joint": {
+            "actor": 378,
+            "answer": 411,
+            "both": 309,
+            "side": 328,
+            "wrong_actor_side_hit": 19
+          },
+          "largest": {
+            "actor": 268,
+            "answer": 404,
+            "both": 219,
+            "side": 298,
+            "wrong_actor_side_hit": 79
+          },
+          "nearest": {
+            "actor": 370,
+            "answer": 386,
+            "both": 273,
+            "side": 297,
+            "wrong_actor_side_hit": 24
+          },
+          "overlap": {
+            "actor": 391,
+            "answer": 394,
+            "both": 294,
+            "side": 317,
+            "wrong_actor_side_hit": 23
+          },
+          "wrist": {
+            "actor": 361,
+            "answer": 406,
+            "both": 289,
+            "side": 312,
+            "wrong_actor_side_hit": 23
+          }
+        },
+        "n": 434,
+        "paired": {
+          "ci95": [
+            0.00683371298405467,
+            0.06422018348623854
+          ],
+          "equal_photo": 0.03882575757575757,
+          "photos": 352
+        },
+        "photos": 352
+      }
+    },
+    "single": 4112,
+    "total": 4658
+  }
+}
