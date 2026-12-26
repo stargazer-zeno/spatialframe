@@ -1,0 +1,1264 @@
+{
+  "cross": {
+    "all": {
+      "expanded_intersection": 0,
+      "intersection": 10,
+      "n": 240,
+      "q4_only": 9,
+      "q8_only": 12,
+      "same_cell_missing": 40,
+      "single_rescue": 5,
+      "union": 31
+    },
+    "close": {
+      "expanded_intersection": 0,
+      "intersection": 1,
+      "n": 10,
+      "q4_only": 1,
+      "q8_only": 1,
+      "same_cell_missing": 4,
+      "single_rescue": 0,
+      "union": 3
+    },
+    "common": {
+      "expanded_intersection": 0,
+      "intersection": 3,
+      "n": 158,
+      "q4_only": 4,
+      "q8_only": 4,
+      "same_cell_missing": 12,
+      "single_rescue": 0,
+      "union": 11
+    },
+    "fallback": {
+      "expanded_intersection": 0,
+      "intersection": 7,
+      "n": 56,
+      "q4_only": 5,
+      "q8_only": 8,
+      "same_cell_missing": 28,
+      "single_rescue": 5,
+      "union": 20
+    },
+    "left": {
+      "expanded_intersection": 0,
+      "intersection": 5,
+      "n": 13,
+      "q4_only": 1,
+      "q8_only": 1,
+      "same_cell_missing": 20,
+      "single_rescue": 5,
+      "union": 7
+    },
+    "missing": {
+      "expanded_intersection": 0,
+      "intersection": 1,
+      "n": 5,
+      "q4_only": 0,
+      "q8_only": 1,
+      "same_cell_missing": 4,
+      "single_rescue": 0,
+      "union": 2
+    },
+    "one": {
+      "expanded_intersection": 0,
+      "intersection": 5,
+      "n": 41,
+      "q4_only": 4,
+      "q8_only": 6,
+      "same_cell_missing": 20,
+      "single_rescue": 5,
+      "union": 15
+    },
+    "rare": {
+      "expanded_intersection": 0,
+      "intersection": 0,
+      "n": 26,
+      "q4_only": 0,
+      "q8_only": 0,
+      "same_cell_missing": 0,
+      "single_rescue": 0,
+      "union": 0
+    },
+    "right": {
+      "expanded_intersection": 0,
+      "intersection": 0,
+      "n": 28,
+      "q4_only": 3,
+      "q8_only": 5,
+      "same_cell_missing": 0,
+      "single_rescue": 0,
+      "union": 8
+    }
+  },
+  "draws": 10000,
+  "evidence": {
+    "all": {
+      "assisted": 23,
+      "conflicting": 1,
+      "independent": 0,
+      "n": 240,
+      "one_point_in_box": 11
+    },
+    "both_joint": {
+      "assisted": 2,
+      "conflicting": 1,
+      "independent": 0,
+      "n": 10,
+      "one_point_in_box": 0
+    },
+    "close": {
+      "assisted": 2,
+      "conflicting": 0,
+      "independent": 0,
+      "n": 10,
+      "one_point_in_box": 0
+    },
+    "common": {
+      "assisted": 17,
+      "conflicting": 1,
+      "independent": 0,
+      "n": 158,
+      "one_point_in_box": 10
+    },
+    "either_joint": {
+      "assisted": 5,
+      "conflicting": 1,
+      "independent": 0,
+      "n": 31,
+      "one_point_in_box": 1
+    },
+    "fallback": {
+      "assisted": 5,
+      "conflicting": 0,
+      "independent": 0,
+      "n": 56,
+      "one_point_in_box": 0
+    },
+    "left": {
+      "assisted": 1,
+      "conflicting": 0,
+      "independent": 0,
+      "n": 13,
+      "one_point_in_box": 0
+    },
+    "missing": {
+      "assisted": 0,
+      "conflicting": 0,
+      "independent": 0,
+      "n": 5,
+      "one_point_in_box": 0
+    },
+    "one": {
+      "assisted": 3,
+      "conflicting": 0,
+      "independent": 0,
+      "n": 41,
+      "one_point_in_box": 0
+    },
+    "q4_joint": {
+      "assisted": 3,
+      "conflicting": 1,
+      "independent": 0,
+      "n": 19,
+      "one_point_in_box": 0
+    },
+    "q8_joint": {
+      "assisted": 4,
+      "conflicting": 1,
+      "independent": 0,
+      "n": 22,
+      "one_point_in_box": 1
+    },
+    "rare": {
+      "assisted": 1,
+      "conflicting": 0,
+      "independent": 0,
+      "n": 26,
+      "one_point_in_box": 1
+    },
+    "right": {
+      "assisted": 2,
+      "conflicting": 0,
+      "independent": 0,
+      "n": 28,
+      "one_point_in_box": 0
+    }
+  },
+  "models": {
+    "q4": {
+      "stats": {
+        "all": {
+          "M_all": 198,
+          "M_always_wrong": 21,
+          "M_hits": 836,
+          "color_only": 1,
+          "difference": {
+            "all": {
+              "ci": [
+                -1.3157894736842104,
+                4.0650406504065035
+              ],
+              "gains": 7.0,
+              "losses": 4.0,
+              "points": 1.25
+            },
+            "cells": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "mean": {
+              "ci": [
+                -1.3157894736842104,
+                4.0650406504065035
+              ],
+              "gains": 7.0,
+              "losses": 4.0,
+              "points": 1.25
+            }
+          },
+          "direct": {
+            "high": {
+              "hit": 188,
+              "lost": 35,
+              "saved": 32,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 178,
+              "lost": 42,
+              "saved": 29,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 180,
+              "lost": 33,
+              "saved": 22,
+              "unanswered": 0
+            }
+          },
+          "errors": 124,
+          "expanded_joint": 3,
+          "gold_right": 131,
+          "groups": 199,
+          "joint": 19,
+          "missing_cells": 82,
+          "n": 240,
+          "original_rescues": {
+            "high": 13,
+            "low": 10,
+            "word": 11
+          },
+          "partition": {
+            "BBh": 24,
+            "H": 12,
+            "both": 5,
+            "neither": 83
+          },
+          "single": {
+            "all": 201,
+            "hits": 848,
+            "joint_rescue": 7,
+            "lost": 16,
+            "saved": 28
+          }
+        },
+        "close": {
+          "M_all": 8,
+          "M_always_wrong": 2,
+          "M_hits": 32,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 6,
+              "lost": 4,
+              "saved": 2,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 5,
+              "lost": 4,
+              "saved": 1,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 5,
+              "lost": 4,
+              "saved": 1,
+              "unanswered": 0
+            }
+          },
+          "errors": 8,
+          "expanded_joint": 0,
+          "gold_right": 8,
+          "joint": 2,
+          "missing_cells": 8,
+          "n": 10,
+          "original_rescues": {
+            "high": 2,
+            "low": 1,
+            "word": 1
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 8
+          },
+          "single": {
+            "all": 8,
+            "hits": 32,
+            "joint_rescue": 0,
+            "lost": 0,
+            "saved": 0
+          }
+        },
+        "common": {
+          "M_all": 135,
+          "M_always_wrong": 9,
+          "M_hits": 570,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 139,
+              "lost": 12,
+              "saved": 22,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 130,
+              "lost": 18,
+              "saved": 19,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 123,
+              "lost": 18,
+              "saved": 12,
+              "unanswered": 0
+            }
+          },
+          "errors": 62,
+          "expanded_joint": 2,
+          "gold_right": 82,
+          "joint": 7,
+          "missing_cells": 30,
+          "n": 158,
+          "original_rescues": {
+            "high": 4,
+            "low": 1,
+            "word": 3
+          },
+          "partition": {
+            "BBh": 17,
+            "H": 12,
+            "both": 3,
+            "neither": 30
+          },
+          "single": {
+            "all": 135,
+            "hits": 570,
+            "joint_rescue": 0,
+            "lost": 0,
+            "saved": 0
+          }
+        },
+        "fallback": {
+          "M_all": 44,
+          "M_always_wrong": 12,
+          "M_hits": 176,
+          "color_only": 0,
+          "difference": {
+            "all": {
+              "ci": [
+                -6.451612903225806,
+                16.9811320754717
+              ],
+              "gains": 7.0,
+              "losses": 4.0,
+              "points": 5.357142857142857
+            },
+            "cells": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "mean": {
+              "ci": [
+                -6.451612903225806,
+                16.9811320754717
+              ],
+              "gains": 7.0,
+              "losses": 4.0,
+              "points": 5.357142857142857
+            }
+          },
+          "direct": {
+            "high": {
+              "hit": 37,
+              "lost": 16,
+              "saved": 9,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 36,
+              "lost": 17,
+              "saved": 9,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 41,
+              "lost": 11,
+              "saved": 8,
+              "unanswered": 0
+            }
+          },
+          "errors": 48,
+          "expanded_joint": 1,
+          "gold_right": 34,
+          "groups": 51,
+          "joint": 12,
+          "missing_cells": 48,
+          "n": 56,
+          "original_rescues": {
+            "high": 9,
+            "low": 9,
+            "word": 8
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 48
+          },
+          "single": {
+            "all": 47,
+            "hits": 188,
+            "joint_rescue": 7,
+            "lost": 16,
+            "saved": 28
+          }
+        },
+        "left": {
+          "M_all": 7,
+          "M_always_wrong": 6,
+          "M_hits": 28,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 11,
+              "lost": 1,
+              "saved": 5,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 11,
+              "lost": 1,
+              "saved": 5,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 12,
+              "lost": 0,
+              "saved": 5,
+              "unanswered": 0
+            }
+          },
+          "errors": 24,
+          "expanded_joint": 0,
+          "gold_right": 1,
+          "joint": 6,
+          "missing_cells": 24,
+          "n": 13,
+          "original_rescues": {
+            "high": 5,
+            "low": 5,
+            "word": 5
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 24
+          },
+          "single": {
+            "all": 12,
+            "hits": 48,
+            "joint_rescue": 6,
+            "lost": 4,
+            "saved": 24
+          }
+        },
+        "missing": {
+          "M_all": 4,
+          "M_always_wrong": 1,
+          "M_hits": 16,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 5,
+              "lost": 0,
+              "saved": 1,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 5,
+              "lost": 0,
+              "saved": 1,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 5,
+              "lost": 0,
+              "saved": 1,
+              "unanswered": 0
+            }
+          },
+          "errors": 4,
+          "expanded_joint": 0,
+          "gold_right": 2,
+          "joint": 1,
+          "missing_cells": 4,
+          "n": 5,
+          "original_rescues": {
+            "high": 1,
+            "low": 1,
+            "word": 1
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 4
+          },
+          "single": {
+            "all": 4,
+            "hits": 16,
+            "joint_rescue": 0,
+            "lost": 0,
+            "saved": 0
+          }
+        },
+        "one": {
+          "M_all": 32,
+          "M_always_wrong": 9,
+          "M_hits": 128,
+          "color_only": 0,
+          "difference": {
+            "all": {
+              "ci": [
+                -8.88888888888889,
+                23.25581395348837
+              ],
+              "gains": 7.0,
+              "losses": 4.0,
+              "points": 7.317073170731707
+            },
+            "cells": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "mean": {
+              "ci": [
+                -8.88888888888889,
+                23.25581395348837
+              ],
+              "gains": 7.0,
+              "losses": 4.0,
+              "points": 7.317073170731707
+            }
+          },
+          "direct": {
+            "high": {
+              "hit": 26,
+              "lost": 12,
+              "saved": 6,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 26,
+              "lost": 13,
+              "saved": 7,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 31,
+              "lost": 7,
+              "saved": 6,
+              "unanswered": 0
+            }
+          },
+          "errors": 36,
+          "expanded_joint": 1,
+          "gold_right": 24,
+          "groups": 38,
+          "joint": 9,
+          "missing_cells": 36,
+          "n": 41,
+          "original_rescues": {
+            "high": 6,
+            "low": 7,
+            "word": 6
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 36
+          },
+          "single": {
+            "all": 35,
+            "hits": 140,
+            "joint_rescue": 7,
+            "lost": 16,
+            "saved": 28
+          }
+        },
+        "rare": {
+          "M_all": 19,
+          "M_always_wrong": 0,
+          "M_hits": 90,
+          "color_only": 1,
+          "direct": {
+            "high": {
+              "hit": 12,
+              "lost": 7,
+              "saved": 1,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 12,
+              "lost": 7,
+              "saved": 1,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 16,
+              "lost": 4,
+              "saved": 2,
+              "unanswered": 0
+            }
+          },
+          "errors": 14,
+          "expanded_joint": 0,
+          "gold_right": 15,
+          "joint": 0,
+          "missing_cells": 4,
+          "n": 26,
+          "original_rescues": {
+            "high": 0,
+            "low": 0,
+            "word": 0
+          },
+          "partition": {
+            "BBh": 7,
+            "H": 0,
+            "both": 2,
+            "neither": 5
+          },
+          "single": {
+            "all": 19,
+            "hits": 90,
+            "joint_rescue": 0,
+            "lost": 0,
+            "saved": 0
+          }
+        },
+        "right": {
+          "M_all": 25,
+          "M_always_wrong": 3,
+          "M_hits": 100,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 15,
+              "lost": 11,
+              "saved": 1,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 15,
+              "lost": 12,
+              "saved": 2,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 19,
+              "lost": 7,
+              "saved": 1,
+              "unanswered": 0
+            }
+          },
+          "errors": 12,
+          "expanded_joint": 1,
+          "gold_right": 23,
+          "joint": 3,
+          "missing_cells": 12,
+          "n": 28,
+          "original_rescues": {
+            "high": 1,
+            "low": 2,
+            "word": 1
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 12
+          },
+          "single": {
+            "all": 23,
+            "hits": 92,
+            "joint_rescue": 1,
+            "lost": 12,
+            "saved": 4
+          }
+        }
+      },
+      "validate_single": false
+    },
+    "q8": {
+      "stats": {
+        "all": {
+          "M_all": 194,
+          "M_always_wrong": 30,
+          "M_hits": 811,
+          "color_only": 2,
+          "difference": {
+            "all": {
+              "ci": [
+                -0.881057268722467,
+                5.323310789752538
+              ],
+              "gains": 10.0,
+              "losses": 5.0,
+              "points": 2.083333333333333
+            },
+            "cells": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "mean": {
+              "ci": [
+                -0.881057268722467,
+                5.323310789752538
+              ],
+              "gains": 10.0,
+              "losses": 5.0,
+              "points": 2.083333333333333
+            }
+          },
+          "direct": {
+            "high": {
+              "hit": 152,
+              "lost": 54,
+              "saved": 19,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 155,
+              "lost": 51,
+              "saved": 19,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 104,
+              "lost": 106,
+              "saved": 23,
+              "unanswered": 0
+            }
+          },
+          "errors": 149,
+          "expanded_joint": 9,
+          "gold_right": 131,
+          "groups": 199,
+          "joint": 22,
+          "missing_cells": 91,
+          "n": 240,
+          "original_rescues": {
+            "high": 11,
+            "low": 11,
+            "word": 11
+          },
+          "partition": {
+            "BBh": 26,
+            "H": 19,
+            "both": 11,
+            "neither": 93
+          },
+          "single": {
+            "all": 199,
+            "hits": 831,
+            "joint_rescue": 10,
+            "lost": 20,
+            "saved": 40
+          }
+        },
+        "close": {
+          "M_all": 8,
+          "M_always_wrong": 2,
+          "M_hits": 32,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 8,
+              "lost": 1,
+              "saved": 1,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 7,
+              "lost": 2,
+              "saved": 1,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 7,
+              "lost": 3,
+              "saved": 2,
+              "unanswered": 0
+            }
+          },
+          "errors": 8,
+          "expanded_joint": 0,
+          "gold_right": 8,
+          "joint": 2,
+          "missing_cells": 8,
+          "n": 10,
+          "original_rescues": {
+            "high": 1,
+            "low": 1,
+            "word": 2
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 8
+          },
+          "single": {
+            "all": 8,
+            "hits": 32,
+            "joint_rescue": 0,
+            "lost": 0,
+            "saved": 0
+          }
+        },
+        "common": {
+          "M_all": 134,
+          "M_always_wrong": 13,
+          "M_hits": 561,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 94,
+              "lost": 43,
+              "saved": 7,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 96,
+              "lost": 40,
+              "saved": 6,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 52,
+              "lost": 85,
+              "saved": 7,
+              "unanswered": 0
+            }
+          },
+          "errors": 71,
+          "expanded_joint": 4,
+          "gold_right": 82,
+          "joint": 7,
+          "missing_cells": 31,
+          "n": 158,
+          "original_rescues": {
+            "high": 3,
+            "low": 2,
+            "word": 2
+          },
+          "partition": {
+            "BBh": 24,
+            "H": 11,
+            "both": 5,
+            "neither": 31
+          },
+          "single": {
+            "all": 134,
+            "hits": 561,
+            "joint_rescue": 0,
+            "lost": 0,
+            "saved": 0
+          }
+        },
+        "fallback": {
+          "M_all": 41,
+          "M_always_wrong": 15,
+          "M_hits": 164,
+          "color_only": 0,
+          "difference": {
+            "all": {
+              "ci": [
+                -3.7037037037037033,
+                22.641509433962266
+              ],
+              "gains": 10.0,
+              "losses": 5.0,
+              "points": 8.928571428571429
+            },
+            "cells": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "mean": {
+              "ci": [
+                -3.7037037037037033,
+                22.641509433962266
+              ],
+              "gains": 10.0,
+              "losses": 5.0,
+              "points": 8.928571428571429
+            }
+          },
+          "direct": {
+            "high": {
+              "hit": 39,
+              "lost": 10,
+              "saved": 8,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 41,
+              "lost": 9,
+              "saved": 9,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 33,
+              "lost": 17,
+              "saved": 9,
+              "unanswered": 0
+            }
+          },
+          "errors": 60,
+          "expanded_joint": 5,
+          "gold_right": 34,
+          "groups": 51,
+          "joint": 15,
+          "missing_cells": 60,
+          "n": 56,
+          "original_rescues": {
+            "high": 8,
+            "low": 9,
+            "word": 9
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 60
+          },
+          "single": {
+            "all": 46,
+            "hits": 184,
+            "joint_rescue": 10,
+            "lost": 20,
+            "saved": 40
+          }
+        },
+        "left": {
+          "M_all": 7,
+          "M_always_wrong": 6,
+          "M_hits": 28,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 5,
+              "lost": 4,
+              "saved": 2,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 6,
+              "lost": 4,
+              "saved": 3,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 4,
+              "lost": 6,
+              "saved": 3,
+              "unanswered": 0
+            }
+          },
+          "errors": 24,
+          "expanded_joint": 3,
+          "gold_right": 1,
+          "joint": 6,
+          "missing_cells": 24,
+          "n": 13,
+          "original_rescues": {
+            "high": 2,
+            "low": 3,
+            "word": 3
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 24
+          },
+          "single": {
+            "all": 12,
+            "hits": 48,
+            "joint_rescue": 6,
+            "lost": 4,
+            "saved": 24
+          }
+        },
+        "missing": {
+          "M_all": 3,
+          "M_always_wrong": 2,
+          "M_hits": 12,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 4,
+              "lost": 1,
+              "saved": 2,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 4,
+              "lost": 1,
+              "saved": 2,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 4,
+              "lost": 0,
+              "saved": 1,
+              "unanswered": 0
+            }
+          },
+          "errors": 8,
+          "expanded_joint": 0,
+          "gold_right": 2,
+          "joint": 2,
+          "missing_cells": 8,
+          "n": 5,
+          "original_rescues": {
+            "high": 2,
+            "low": 2,
+            "word": 1
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 8
+          },
+          "single": {
+            "all": 3,
+            "hits": 12,
+            "joint_rescue": 0,
+            "lost": 0,
+            "saved": 0
+          }
+        },
+        "one": {
+          "M_all": 30,
+          "M_always_wrong": 11,
+          "M_hits": 120,
+          "color_only": 0,
+          "difference": {
+            "all": {
+              "ci": [
+                -5.263157894736842,
+                30.76923076923077
+              ],
+              "gains": 10.0,
+              "losses": 5.0,
+              "points": 12.195121951219512
+            },
+            "cells": [
+              5,
+              5,
+              5,
+              5
+            ],
+            "mean": {
+              "ci": [
+                -5.263157894736842,
+                30.76923076923077
+              ],
+              "gains": 10.0,
+              "losses": 5.0,
+              "points": 12.195121951219512
+            }
+          },
+          "direct": {
+            "high": {
+              "hit": 27,
+              "lost": 8,
+              "saved": 5,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 30,
+              "lost": 6,
+              "saved": 6,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 22,
+              "lost": 14,
+              "saved": 6,
+              "unanswered": 0
+            }
+          },
+          "errors": 44,
+          "expanded_joint": 5,
+          "gold_right": 24,
+          "groups": 38,
+          "joint": 11,
+          "missing_cells": 44,
+          "n": 41,
+          "original_rescues": {
+            "high": 5,
+            "low": 6,
+            "word": 6
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 44
+          },
+          "single": {
+            "all": 35,
+            "hits": 140,
+            "joint_rescue": 10,
+            "lost": 20,
+            "saved": 40
+          }
+        },
+        "rare": {
+          "M_all": 19,
+          "M_always_wrong": 2,
+          "M_hits": 86,
+          "color_only": 2,
+          "direct": {
+            "high": {
+              "hit": 19,
+              "lost": 1,
+              "saved": 4,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 18,
+              "lost": 2,
+              "saved": 4,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 19,
+              "lost": 4,
+              "saved": 7,
+              "unanswered": 0
+            }
+          },
+          "errors": 18,
+          "expanded_joint": 0,
+          "gold_right": 15,
+          "joint": 0,
+          "missing_cells": 0,
+          "n": 26,
+          "original_rescues": {
+            "high": 0,
+            "low": 0,
+            "word": 0
+          },
+          "partition": {
+            "BBh": 2,
+            "H": 8,
+            "both": 6,
+            "neither": 2
+          },
+          "single": {
+            "all": 19,
+            "hits": 86,
+            "joint_rescue": 0,
+            "lost": 0,
+            "saved": 0
+          }
+        },
+        "right": {
+          "M_all": 23,
+          "M_always_wrong": 5,
+          "M_hits": 92,
+          "color_only": 0,
+          "direct": {
+            "high": {
+              "hit": 22,
+              "lost": 4,
+              "saved": 3,
+              "unanswered": 0
+            },
+            "low": {
+              "hit": 24,
+              "lost": 2,
+              "saved": 3,
+              "unanswered": 0
+            },
+            "word": {
+              "hit": 18,
+              "lost": 8,
+              "saved": 3,
+              "unanswered": 0
+            }
+          },
+          "errors": 20,
+          "expanded_joint": 2,
+          "gold_right": 23,
+          "joint": 5,
+          "missing_cells": 20,
+          "n": 28,
+          "original_rescues": {
+            "high": 3,
+            "low": 3,
+            "word": 3
+          },
+          "partition": {
+            "BBh": 0,
+            "H": 0,
+            "both": 0,
+            "neither": 20
+          },
+          "single": {
+            "all": 23,
+            "hits": 92,
+            "joint_rescue": 4,
+            "lost": 16,
+            "saved": 16
+          }
+        }
+      },
+      "validate_single": false
+    }
+  },
+  "seed": 20261226,
+  "validate_single": false
+}
