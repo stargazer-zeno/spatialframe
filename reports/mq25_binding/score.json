@@ -1,0 +1,2625 @@
+{
+  "code": {
+    "mq16_data.py": "43c645a416ba638e3d5152aa7e80c694e023537c8e9b0a55c4d269b231231f5c",
+    "mq16_features.py": "56fbf7555b83ecb828b5a04df5bc73c72f3118d266661496b6e1cec42c6ee93e",
+    "mq16_fit.py": "cd0709e4a885b84c5a093b2a70514557939187f571b34eb1b2470858fd8d43ca",
+    "mq23_transfer.py": "36f8b86dcef1a99a719a0c3d7a0c7a7058c702c8c58f4e6ef46d699da090b34a",
+    "mq25_data.py": "cc062f2273e77a85b0808f2dbcd2f302b977f94d00420fcd7d99a20e6ac63c04",
+    "mq25_fit.py": "6677ba51f89cae4efd3b803c350ddee37477cd7914df0e8692dc971e1630ded5",
+    "mq25_heads.py": "731841f001f35d2aa1723eac5388d473c37ca9b7f363e36d9c64b818e7b14e69",
+    "mq25_stack.py": "242aa64cbc7d0f76a7289fa0ce791b6aa985f76b9005ee9940adcb89c0a046ee",
+    "mq8_data.py": "4ada3a33335fb3ac1a9e7bf98d1d80419c3d87046a836bd64847ae43dd9982b6",
+    "mq8_read.py": "95261e8c93cab7e2ad594735fea2cf7b5bf8331da9e7acef4c89acaa8be41913",
+    "protocol.md": "a25eb9c48b12a0bc4261a1f527a42fa59bee332bf997bcd08fa8187250ad913f"
+  },
+  "inputs": {
+    "q4": {
+      "action_second": 79,
+      "color_changes": 24,
+      "common": 240,
+      "covered": 184,
+      "folds": [
+        67,
+        38,
+        34,
+        45
+      ],
+      "questions": 158,
+      "rare": 26,
+      "sources": 184,
+      "ties": 0
+    },
+    "q8": {
+      "action_second": 75,
+      "color_changes": 35,
+      "common": 240,
+      "covered": 184,
+      "folds": [
+        67,
+        38,
+        34,
+        45
+      ],
+      "questions": 158,
+      "rare": 26,
+      "sources": 184,
+      "ties": 0
+    }
+  },
+  "models": {
+    "q4": {
+      "agreement": {
+        "centered": {
+          "action": {
+            "balanced": 0.5863773357444244,
+            "both": 108,
+            "changed": 29,
+            "levels": [
+              {
+                "both": 62,
+                "n": 105
+              },
+              {
+                "both": 46,
+                "n": 79
+              }
+            ],
+            "n": 184,
+            "orders": [
+              121,
+              124
+            ],
+            "ties": 0
+          },
+          "both_steps": 68,
+          "composed": {
+            "balanced": 0.4552319309600863,
+            "both": 84,
+            "changed": 47,
+            "levels": [
+              {
+                "both": 36,
+                "n": 81
+              },
+              {
+                "both": 48,
+                "n": 103
+              }
+            ],
+            "n": 184,
+            "orders": [
+              112,
+              103
+            ],
+            "ties": 0
+          },
+          "identity": {
+            "balanced": 0.6567672833495619,
+            "both": 106,
+            "changed": 22,
+            "levels": [
+              {
+                "both": 86,
+                "n": 158
+              },
+              {
+                "both": 20,
+                "n": 26
+              }
+            ],
+            "n": 184,
+            "orders": [
+              121,
+              113
+            ],
+            "ties": 0
+          },
+          "one_each": 1,
+          "two_wrong": 15
+        },
+        "roll": {
+          "action": {
+            "balanced": 0.26654611211573237,
+            "both": 54,
+            "changed": 102,
+            "levels": [
+              {
+                "both": 48,
+                "n": 105
+              },
+              {
+                "both": 6,
+                "n": 79
+              }
+            ],
+            "n": 184,
+            "orders": [
+              136,
+              74
+            ],
+            "ties": 0
+          },
+          "both_steps": 47,
+          "composed": {
+            "balanced": 0.3009109433057653,
+            "both": 59,
+            "changed": 99,
+            "levels": [
+              {
+                "both": 11,
+                "n": 81
+              },
+              {
+                "both": 48,
+                "n": 103
+              }
+            ],
+            "n": 184,
+            "orders": [
+              136,
+              81
+            ],
+            "ties": 0
+          },
+          "identity": {
+            "balanced": 0.497078870496592,
+            "both": 152,
+            "changed": 7,
+            "levels": [
+              {
+                "both": 151,
+                "n": 158
+              },
+              {
+                "both": 1,
+                "n": 26
+              }
+            ],
+            "n": 184,
+            "orders": [
+              158,
+              153
+            ],
+            "ties": 0
+          },
+          "one_each": 4,
+          "two_wrong": 8
+        },
+        "text": {
+          "action": {
+            "balanced": 0.5437613019891501,
+            "both": 103,
+            "changed": 0,
+            "levels": [
+              {
+                "both": 69,
+                "n": 105
+              },
+              {
+                "both": 34,
+                "n": 79
+              }
+            ],
+            "n": 184,
+            "orders": [
+              103,
+              103
+            ],
+            "ties": 0
+          },
+          "both_steps": 91,
+          "composed": {
+            "balanced": 0.5571736785329018,
+            "both": 105,
+            "changed": 0,
+            "levels": [
+              {
+                "both": 36,
+                "n": 81
+              },
+              {
+                "both": 69,
+                "n": 103
+              }
+            ],
+            "n": 184,
+            "orders": [
+              105,
+              105
+            ],
+            "ties": 0
+          },
+          "identity": {
+            "balanced": 0.5,
+            "both": 158,
+            "changed": 0,
+            "levels": [
+              {
+                "both": 158,
+                "n": 158
+              },
+              {
+                "both": 0,
+                "n": 26
+              }
+            ],
+            "n": 184,
+            "orders": [
+              158,
+              158
+            ],
+            "ties": 0
+          },
+          "one_each": 0,
+          "two_wrong": 14
+        },
+        "uv": {
+          "action": {
+            "balanced": 0.5707655213984328,
+            "both": 109,
+            "changed": 30,
+            "levels": [
+              {
+                "both": 76,
+                "n": 105
+              },
+              {
+                "both": 33,
+                "n": 79
+              }
+            ],
+            "n": 184,
+            "orders": [
+              124,
+              124
+            ],
+            "ties": 0
+          },
+          "both_steps": 100,
+          "composed": {
+            "balanced": 0.6070358384274241,
+            "both": 115,
+            "changed": 30,
+            "levels": [
+              {
+                "both": 37,
+                "n": 81
+              },
+              {
+                "both": 78,
+                "n": 103
+              }
+            ],
+            "n": 184,
+            "orders": [
+              130,
+              130
+            ],
+            "ties": 0
+          },
+          "identity": {
+            "balanced": 0.5,
+            "both": 158,
+            "changed": 0,
+            "levels": [
+              {
+                "both": 158,
+                "n": 158
+              },
+              {
+                "both": 0,
+                "n": 26
+              }
+            ],
+            "n": 184,
+            "orders": [
+              158,
+              158
+            ],
+            "ties": 0
+          },
+          "one_each": 0,
+          "two_wrong": 15
+        }
+      },
+      "arms": {
+        "base": {
+          "balanced": 0.7275818104547387,
+          "both": 240,
+          "changed": 42,
+          "folds": [
+            70,
+            63,
+            54,
+            53
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 88,
+              "n": 143
+            },
+            {
+              "both": 152,
+              "n": 181
+            }
+          ],
+          "mse": 0.5994543417633501,
+          "n": 324,
+          "orders": [
+            261,
+            261
+          ],
+          "subsets": {
+            "covered": 135,
+            "hold": 178,
+            "hold_covered": 99,
+            "no_teacher": 105,
+            "rare": 14,
+            "usual": 121
+          },
+          "ties": 0
+        },
+        "calibrated": {
+          "balanced": 0.7826179345516362,
+          "both": 257,
+          "changed": 28,
+          "folds": [
+            77,
+            65,
+            53,
+            62
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 99,
+              "n": 143
+            },
+            {
+              "both": 158,
+              "n": 181
+            }
+          ],
+          "mse": 0.5778436065527149,
+          "n": 324,
+          "orders": [
+            267,
+            275
+          ],
+          "subsets": {
+            "covered": 142,
+            "hold": 188,
+            "hold_covered": 100,
+            "no_teacher": 115,
+            "rare": 15,
+            "usual": 127
+          },
+          "ties": 0
+        },
+        "combined": {
+          "balanced": 0.7505891898157091,
+          "both": 247,
+          "changed": 34,
+          "folds": [
+            73,
+            64,
+            53,
+            57
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 93,
+              "n": 143
+            },
+            {
+              "both": 154,
+              "n": 181
+            }
+          ],
+          "mse": 0.5878961782440844,
+          "n": 324,
+          "orders": [
+            265,
+            263
+          ],
+          "subsets": {
+            "covered": 141,
+            "hold": 181,
+            "hold_covered": 101,
+            "no_teacher": 106,
+            "rare": 16,
+            "usual": 125
+          },
+          "ties": 0
+        },
+        "compact": {
+          "balanced": 0.7261136653401847,
+          "both": 240,
+          "changed": 41,
+          "folds": [
+            73,
+            63,
+            52,
+            52
+          ],
+          "four": 8,
+          "levels": [
+            {
+              "both": 86,
+              "n": 143
+            },
+            {
+              "both": 154,
+              "n": 181
+            }
+          ],
+          "mse": 0.5917439041403544,
+          "n": 324,
+          "orders": [
+            258,
+            263
+          ],
+          "subsets": {
+            "covered": 133,
+            "hold": 179,
+            "hold_covered": 98,
+            "no_teacher": 107,
+            "rare": 15,
+            "usual": 118
+          },
+          "ties": 0
+        },
+        "cross": {
+          "balanced": 0.7275818104547387,
+          "both": 240,
+          "changed": 42,
+          "folds": [
+            69,
+            64,
+            54,
+            53
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 88,
+              "n": 143
+            },
+            {
+              "both": 152,
+              "n": 181
+            }
+          ],
+          "mse": 0.6028299991873526,
+          "n": 324,
+          "orders": [
+            260,
+            262
+          ],
+          "subsets": {
+            "covered": 135,
+            "hold": 178,
+            "hold_covered": 99,
+            "no_teacher": 105,
+            "rare": 15,
+            "usual": 120
+          },
+          "ties": 0
+        },
+        "direct": {
+          "balanced": 0.7726886373295213,
+          "both": 255,
+          "changed": 24,
+          "folds": [
+            74,
+            64,
+            55,
+            62
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 93,
+              "n": 143
+            },
+            {
+              "both": 162,
+              "n": 181
+            }
+          ],
+          "mse": 0.5789759410860158,
+          "n": 324,
+          "orders": [
+            265,
+            269
+          ],
+          "subsets": {
+            "covered": 143,
+            "hold": 187,
+            "hold_covered": 102,
+            "no_teacher": 112,
+            "rare": 16,
+            "usual": 127
+          },
+          "ties": 0
+        },
+        "free": {
+          "balanced": 0.7296101688366883,
+          "both": 241,
+          "changed": 39,
+          "folds": [
+            70,
+            64,
+            54,
+            53
+          ],
+          "four": 8,
+          "levels": [
+            {
+              "both": 87,
+              "n": 143
+            },
+            {
+              "both": 154,
+              "n": 181
+            }
+          ],
+          "mse": 0.6085593833108022,
+          "n": 324,
+          "orders": [
+            260,
+            261
+          ],
+          "subsets": {
+            "covered": 136,
+            "hold": 178,
+            "hold_covered": 99,
+            "no_teacher": 105,
+            "rare": 15,
+            "usual": 121
+          },
+          "ties": 0
+        },
+        "hand": {
+          "balanced": 0.7303442413939651,
+          "both": 241,
+          "changed": 35,
+          "folds": [
+            70,
+            62,
+            54,
+            55
+          ],
+          "four": 7,
+          "levels": [
+            {
+              "both": 88,
+              "n": 143
+            },
+            {
+              "both": 153,
+              "n": 181
+            }
+          ],
+          "mse": 0.5872956608239546,
+          "n": 324,
+          "orders": [
+            254,
+            263
+          ],
+          "subsets": {
+            "covered": 138,
+            "hold": 174,
+            "hold_covered": 98,
+            "no_teacher": 103,
+            "rare": 18,
+            "usual": 120
+          },
+          "ties": 0
+        },
+        "product": {
+          "balanced": 0.7296101688366883,
+          "both": 241,
+          "changed": 39,
+          "folds": [
+            70,
+            64,
+            54,
+            53
+          ],
+          "four": 8,
+          "levels": [
+            {
+              "both": 87,
+              "n": 143
+            },
+            {
+              "both": 154,
+              "n": 181
+            }
+          ],
+          "mse": 0.6072701339461122,
+          "n": 324,
+          "orders": [
+            260,
+            261
+          ],
+          "subsets": {
+            "covered": 136,
+            "hold": 178,
+            "hold_covered": 99,
+            "no_teacher": 105,
+            "rare": 15,
+            "usual": 121
+          },
+          "ties": 0
+        },
+        "q": {
+          "balanced": 0.6690491828613376,
+          "both": 222,
+          "changed": 49,
+          "folds": [
+            71,
+            57,
+            45,
+            49
+          ],
+          "four": 8,
+          "levels": [
+            {
+              "both": 76,
+              "n": 143
+            },
+            {
+              "both": 146,
+              "n": 181
+            }
+          ],
+          "mse": 0.6940305327339747,
+          "n": 324,
+          "orders": [
+            241,
+            252
+          ],
+          "subsets": {
+            "covered": 128,
+            "hold": 162,
+            "hold_covered": 93,
+            "no_teacher": 94,
+            "rare": 14,
+            "usual": 114
+          },
+          "ties": 0
+        },
+        "quadratic": {
+          "balanced": 0.7518834756403817,
+          "both": 248,
+          "changed": 32,
+          "folds": [
+            73,
+            66,
+            53,
+            56
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 91,
+              "n": 143
+            },
+            {
+              "both": 157,
+              "n": 181
+            }
+          ],
+          "mse": 0.5988728401287525,
+          "n": 324,
+          "orders": [
+            260,
+            268
+          ],
+          "subsets": {
+            "covered": 143,
+            "hold": 179,
+            "hold_covered": 99,
+            "no_teacher": 105,
+            "rare": 16,
+            "usual": 127
+          },
+          "ties": 0
+        },
+        "raw": {
+          "balanced": 0.6432793725611405,
+          "both": 214,
+          "changed": 54,
+          "folds": [
+            68,
+            58,
+            47,
+            41
+          ],
+          "four": 7,
+          "levels": [
+            {
+              "both": 71,
+              "n": 143
+            },
+            {
+              "both": 143,
+              "n": 181
+            }
+          ],
+          "mse": 0.7596510168955921,
+          "n": 324,
+          "orders": [
+            239,
+            243
+          ],
+          "subsets": {
+            "covered": 120,
+            "hold": 158,
+            "hold_covered": 89,
+            "no_teacher": 94,
+            "rare": 16,
+            "usual": 104
+          },
+          "ties": 0
+        },
+        "reverse": {
+          "balanced": 0.6488042344395936,
+          "both": 216,
+          "changed": 52,
+          "folds": [
+            69,
+            58,
+            47,
+            42
+          ],
+          "four": 7,
+          "levels": [
+            {
+              "both": 71,
+              "n": 143
+            },
+            {
+              "both": 145,
+              "n": 181
+            }
+          ],
+          "mse": 0.719458572902882,
+          "n": 324,
+          "orders": [
+            239,
+            245
+          ],
+          "subsets": {
+            "covered": 120,
+            "hold": 160,
+            "hold_covered": 89,
+            "no_teacher": 96,
+            "rare": 16,
+            "usual": 104
+          },
+          "ties": 0
+        },
+        "rotated": {
+          "balanced": 0.7198547309044546,
+          "both": 238,
+          "changed": 45,
+          "folds": [
+            71,
+            63,
+            50,
+            54
+          ],
+          "four": 7,
+          "levels": [
+            {
+              "both": 85,
+              "n": 143
+            },
+            {
+              "both": 153,
+              "n": 181
+            }
+          ],
+          "mse": 0.5985885057887999,
+          "n": 324,
+          "orders": [
+            260,
+            261
+          ],
+          "subsets": {
+            "covered": 135,
+            "hold": 176,
+            "hold_covered": 99,
+            "no_teacher": 103,
+            "rare": 14,
+            "usual": 121
+          },
+          "ties": 0
+        },
+        "same": {
+          "balanced": 0.7006915736197504,
+          "both": 230,
+          "changed": 48,
+          "folds": [
+            72,
+            59,
+            49,
+            50
+          ],
+          "four": 6,
+          "levels": [
+            {
+              "both": 89,
+              "n": 143
+            },
+            {
+              "both": 141,
+              "n": 181
+            }
+          ],
+          "mse": 0.6233141838975954,
+          "n": 324,
+          "orders": [
+            257,
+            251
+          ],
+          "subsets": {
+            "covered": 130,
+            "hold": 166,
+            "hold_covered": 94,
+            "no_teacher": 100,
+            "rare": 17,
+            "usual": 113
+          },
+          "ties": 0
+        },
+        "small": {
+          "balanced": 0.7288760962794112,
+          "both": 241,
+          "changed": 37,
+          "folds": [
+            73,
+            64,
+            52,
+            52
+          ],
+          "four": 8,
+          "levels": [
+            {
+              "both": 86,
+              "n": 143
+            },
+            {
+              "both": 155,
+              "n": 181
+            }
+          ],
+          "mse": 0.5976544897879599,
+          "n": 324,
+          "orders": [
+            256,
+            263
+          ],
+          "subsets": {
+            "covered": 134,
+            "hold": 179,
+            "hold_covered": 98,
+            "no_teacher": 107,
+            "rare": 16,
+            "usual": 118
+          },
+          "ties": 0
+        },
+        "square": {
+          "balanced": 0.7255534520727891,
+          "both": 239,
+          "changed": 43,
+          "folds": [
+            69,
+            63,
+            54,
+            53
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 89,
+              "n": 143
+            },
+            {
+              "both": 150,
+              "n": 181
+            }
+          ],
+          "mse": 0.6004832223128481,
+          "n": 324,
+          "orders": [
+            261,
+            260
+          ],
+          "subsets": {
+            "covered": 134,
+            "hold": 178,
+            "hold_covered": 99,
+            "no_teacher": 105,
+            "rare": 14,
+            "usual": 120
+          },
+          "ties": 0
+        },
+        "teacher": {
+          "balanced": 0.7423018969980295,
+          "both": 244,
+          "changed": 38,
+          "folds": [
+            71,
+            64,
+            52,
+            57
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 93,
+              "n": 143
+            },
+            {
+              "both": 151,
+              "n": 181
+            }
+          ],
+          "mse": 0.5834988520997101,
+          "n": 324,
+          "orders": [
+            263,
+            263
+          ],
+          "subsets": {
+            "covered": 140,
+            "hold": 177,
+            "hold_covered": 99,
+            "no_teacher": 104,
+            "rare": 16,
+            "usual": 124
+          },
+          "ties": 0
+        },
+        "y_curve": {
+          "balanced": 0.759784414480547,
+          "both": 249,
+          "changed": 32,
+          "folds": [
+            73,
+            65,
+            53,
+            58
+          ],
+          "four": 8,
+          "levels": [
+            {
+              "both": 98,
+              "n": 143
+            },
+            {
+              "both": 151,
+              "n": 181
+            }
+          ],
+          "mse": 0.5916118423599768,
+          "n": 324,
+          "orders": [
+            264,
+            266
+          ],
+          "subsets": {
+            "covered": 141,
+            "hold": 183,
+            "hold_covered": 101,
+            "no_teacher": 108,
+            "rare": 16,
+            "usual": 125
+          },
+          "ties": 0
+        },
+        "y_only": {
+          "balanced": 0.7435961828227022,
+          "both": 245,
+          "changed": 35,
+          "folds": [
+            73,
+            64,
+            53,
+            55
+          ],
+          "four": 8,
+          "levels": [
+            {
+              "both": 91,
+              "n": 143
+            },
+            {
+              "both": 154,
+              "n": 181
+            }
+          ],
+          "mse": 0.5760630419486371,
+          "n": 324,
+          "orders": [
+            261,
+            264
+          ],
+          "subsets": {
+            "covered": 140,
+            "hold": 178,
+            "hold_covered": 99,
+            "no_teacher": 105,
+            "rare": 17,
+            "usual": 123
+          },
+          "ties": 0
+        }
+      },
+      "fit": [
+        {
+          "auxiliary": 117,
+          "held": 0,
+          "n_test": 101,
+          "n_train": 804,
+          "power": 3.527099747010802,
+          "shuffled_fraction": 0.26849693516360185,
+          "slope": -0.21585427851623837,
+          "train_hands": 223,
+          "used_slope": 0.0
+        },
+        {
+          "auxiliary": 146,
+          "held": 1,
+          "n_test": 78,
+          "n_train": 804,
+          "power": 2.7098495173160386,
+          "shuffled_fraction": 0.21820949218209493,
+          "slope": 0.6631395492836435,
+          "train_hands": 246,
+          "used_slope": 0.6631395492836435
+        },
+        {
+          "auxiliary": 150,
+          "held": 2,
+          "n_test": 70,
+          "n_train": 804,
+          "power": 2.4359971129502163,
+          "shuffled_fraction": 0.22734006734006734,
+          "slope": 0.49632372036246597,
+          "train_hands": 254,
+          "used_slope": 0.49632372036246597
+        },
+        {
+          "auxiliary": 139,
+          "held": 3,
+          "n_test": 75,
+          "n_train": 804,
+          "power": 5.624392353137067,
+          "shuffled_fraction": 0.2496911561659763,
+          "slope": 0.16475852383682843,
+          "train_hands": 249,
+          "used_slope": 0.16475852383682843
+        }
+      ],
+      "gate": {
+        "criteria": {
+          "controls": false,
+          "gains": false,
+          "mechanism": false,
+          "pairs": false,
+          "rare": false,
+          "shuffled": false
+        },
+        "passed": false
+      },
+      "pairs": 17,
+      "permutation": {
+        "gain": {
+          "ge": 30,
+          "max": 4,
+          "mean": 0.050505050505050504,
+          "median": 0.0,
+          "min": -4,
+          "observed": 1,
+          "p95": 2.0
+        },
+        "total": {
+          "ge": 75,
+          "max": 252,
+          "mean": 242.32323232323233,
+          "median": 243.0,
+          "min": 233,
+          "observed": 241,
+          "p95": 247.0
+        }
+      },
+      "questions": 252,
+      "subsets": {
+        "covered": 184,
+        "hold": 239,
+        "hold_covered": 131,
+        "no_teacher": 140,
+        "rare": 26,
+        "usual": 158
+      },
+      "teacher": {
+        "composed": 158,
+        "mismatch": 26,
+        "rare_composed": 23,
+        "rare_reverse": 3,
+        "reverse": 138
+      },
+      "versus": {
+        "base": {
+          "ci_pp": [
+            -0.6430868167202572,
+            1.466275659824047
+          ],
+          "delta_pp": 0.30864197530864196,
+          "gains": 2,
+          "losses": 1
+        },
+        "calibrated": {
+          "ci_pp": [
+            -8.746355685131196,
+            -1.2698412698412698
+          ],
+          "delta_pp": -4.938271604938271,
+          "gains": 10,
+          "losses": 26
+        },
+        "combined": {
+          "ci_pp": [
+            -4.70248461627772,
+            0.6473017273988141
+          ],
+          "delta_pp": -1.8518518518518516,
+          "gains": 6,
+          "losses": 12
+        },
+        "compact": {
+          "ci_pp": [
+            -1.8867924528301887,
+            2.484472049689441
+          ],
+          "delta_pp": 0.30864197530864196,
+          "gains": 7,
+          "losses": 6
+        },
+        "cross": {
+          "ci_pp": [
+            -0.6451612903225806,
+            1.4450867052023122
+          ],
+          "delta_pp": 0.30864197530864196,
+          "gains": 2,
+          "losses": 1
+        },
+        "direct": {
+          "ci_pp": [
+            -7.552870090634441,
+            -1.2194195270220192
+          ],
+          "delta_pp": -4.320987654320987,
+          "gains": 6,
+          "losses": 20
+        },
+        "free": {
+          "ci_pp": [
+            0.0,
+            0.0
+          ],
+          "delta_pp": 0.0,
+          "gains": 0,
+          "losses": 0
+        },
+        "hand": {
+          "ci_pp": [
+            -3.481012658227848,
+            3.4375000000000004
+          ],
+          "delta_pp": 0.0,
+          "gains": 16,
+          "losses": 16
+        },
+        "q": {
+          "ci_pp": [
+            0.949292217386096,
+            10.714285714285714
+          ],
+          "delta_pp": 5.864197530864197,
+          "gains": 40,
+          "losses": 21
+        },
+        "quadratic": {
+          "ci_pp": [
+            -5.722916920206077,
+            1.2861736334405145
+          ],
+          "delta_pp": -2.1604938271604937,
+          "gains": 13,
+          "losses": 20
+        },
+        "raw": {
+          "ci_pp": [
+            3.2467532467532463,
+            13.370514024745741
+          ],
+          "delta_pp": 8.333333333333332,
+          "gains": 49,
+          "losses": 22
+        },
+        "reverse": {
+          "ci_pp": [
+            2.5804377139300905,
+            12.72202797202797
+          ],
+          "delta_pp": 7.716049382716049,
+          "gains": 48,
+          "losses": 23
+        },
+        "rotated": {
+          "ci_pp": [
+            -0.9678202317569683,
+            2.9850746268656714
+          ],
+          "delta_pp": 0.9259259259259258,
+          "gains": 7,
+          "losses": 4
+        },
+        "same": {
+          "ci_pp": [
+            -0.6116207951070336,
+            7.3718657817109134
+          ],
+          "delta_pp": 3.3950617283950617,
+          "gains": 27,
+          "losses": 16
+        },
+        "small": {
+          "ci_pp": [
+            -2.147239263803681,
+            2.0895522388059704
+          ],
+          "delta_pp": 0.0,
+          "gains": 6,
+          "losses": 6
+        },
+        "square": {
+          "ci_pp": [
+            -0.9091599889472229,
+            2.1671826625387
+          ],
+          "delta_pp": 0.6172839506172839,
+          "gains": 4,
+          "losses": 2
+        },
+        "teacher": {
+          "ci_pp": [
+            -4.1269841269841265,
+            2.1021021021021022
+          ],
+          "delta_pp": -0.9259259259259258,
+          "gains": 11,
+          "losses": 14
+        },
+        "y_curve": {
+          "ci_pp": [
+            -5.802157877353298,
+            0.6349206349206349
+          ],
+          "delta_pp": -2.4691358024691357,
+          "gains": 10,
+          "losses": 18
+        },
+        "y_only": {
+          "ci_pp": [
+            -4.166666666666666,
+            1.5479876160990713
+          ],
+          "delta_pp": -1.2345679012345678,
+          "gains": 9,
+          "losses": 13
+        }
+      }
+    },
+    "q8": {
+      "agreement": {
+        "centered": {
+          "action": {
+            "balanced": 0.6919266055045872,
+            "both": 125,
+            "changed": 11,
+            "levels": [
+              {
+                "both": 68,
+                "n": 109
+              },
+              {
+                "both": 57,
+                "n": 75
+              }
+            ],
+            "n": 184,
+            "orders": [
+              130,
+              131
+            ],
+            "ties": 0
+          },
+          "both_steps": 56,
+          "composed": {
+            "balanced": 0.4398297974349754,
+            "both": 83,
+            "changed": 27,
+            "levels": [
+              {
+                "both": 28,
+                "n": 81
+              },
+              {
+                "both": 55,
+                "n": 103
+              }
+            ],
+            "n": 184,
+            "orders": [
+              99,
+              94
+            ],
+            "ties": 0
+          },
+          "identity": {
+            "balanced": 0.49099318403115866,
+            "both": 79,
+            "changed": 18,
+            "levels": [
+              {
+                "both": 64,
+                "n": 158
+              },
+              {
+                "both": 15,
+                "n": 26
+              }
+            ],
+            "n": 184,
+            "orders": [
+              89,
+              87
+            ],
+            "ties": 0
+          },
+          "one_each": 1,
+          "two_wrong": 26
+        },
+        "roll": {
+          "action": {
+            "balanced": 0.6673394495412843,
+            "both": 121,
+            "changed": 27,
+            "levels": [
+              {
+                "both": 67,
+                "n": 109
+              },
+              {
+                "both": 54,
+                "n": 75
+              }
+            ],
+            "n": 184,
+            "orders": [
+              137,
+              132
+            ],
+            "ties": 0
+          },
+          "both_steps": 108,
+          "composed": {
+            "balanced": 0.6647488912861081,
+            "both": 122,
+            "changed": 29,
+            "levels": [
+              {
+                "both": 55,
+                "n": 81
+              },
+              {
+                "both": 67,
+                "n": 103
+              }
+            ],
+            "n": 184,
+            "orders": [
+              137,
+              136
+            ],
+            "ties": 0
+          },
+          "identity": {
+            "balanced": 0.5068159688412853,
+            "both": 150,
+            "changed": 4,
+            "levels": [
+              {
+                "both": 148,
+                "n": 158
+              },
+              {
+                "both": 2,
+                "n": 26
+              }
+            ],
+            "n": 184,
+            "orders": [
+              152,
+              152
+            ],
+            "ties": 0
+          },
+          "one_each": 1,
+          "two_wrong": 13
+        },
+        "text": {
+          "action": {
+            "balanced": 0.5957798165137614,
+            "both": 119,
+            "changed": 0,
+            "levels": [
+              {
+                "both": 95,
+                "n": 109
+              },
+              {
+                "both": 24,
+                "n": 75
+              }
+            ],
+            "n": 184,
+            "orders": [
+              119,
+              119
+            ],
+            "ties": 0
+          },
+          "both_steps": 106,
+          "composed": {
+            "balanced": 0.6194414479204123,
+            "both": 120,
+            "changed": 0,
+            "levels": [
+              {
+                "both": 28,
+                "n": 81
+              },
+              {
+                "both": 92,
+                "n": 103
+              }
+            ],
+            "n": 184,
+            "orders": [
+              120,
+              120
+            ],
+            "ties": 0
+          },
+          "identity": {
+            "balanced": 0.49683544303797467,
+            "both": 157,
+            "changed": 0,
+            "levels": [
+              {
+                "both": 157,
+                "n": 158
+              },
+              {
+                "both": 0,
+                "n": 26
+              }
+            ],
+            "n": 184,
+            "orders": [
+              157,
+              157
+            ],
+            "ties": 0
+          },
+          "one_each": 0,
+          "two_wrong": 14
+        },
+        "uv": {
+          "action": {
+            "balanced": 0.5724159021406727,
+            "both": 113,
+            "changed": 16,
+            "levels": [
+              {
+                "both": 87,
+                "n": 109
+              },
+              {
+                "both": 26,
+                "n": 75
+              }
+            ],
+            "n": 184,
+            "orders": [
+              119,
+              123
+            ],
+            "ties": 0
+          },
+          "both_steps": 102,
+          "composed": {
+            "balanced": 0.5964880738343521,
+            "both": 115,
+            "changed": 16,
+            "levels": [
+              {
+                "both": 29,
+                "n": 81
+              },
+              {
+                "both": 86,
+                "n": 103
+              }
+            ],
+            "n": 184,
+            "orders": [
+              119,
+              127
+            ],
+            "ties": 0
+          },
+          "identity": {
+            "balanced": 0.5,
+            "both": 158,
+            "changed": 0,
+            "levels": [
+              {
+                "both": 158,
+                "n": 158
+              },
+              {
+                "both": 0,
+                "n": 26
+              }
+            ],
+            "n": 184,
+            "orders": [
+              158,
+              158
+            ],
+            "ties": 0
+          },
+          "one_each": 0,
+          "two_wrong": 13
+        }
+      },
+      "arms": {
+        "base": {
+          "balanced": 0.7717420700846116,
+          "both": 252,
+          "changed": 13,
+          "folds": [
+            79,
+            63,
+            52,
+            58
+          ],
+          "four": 10,
+          "levels": [
+            {
+              "both": 103,
+              "n": 143
+            },
+            {
+              "both": 149,
+              "n": 181
+            }
+          ],
+          "mse": 0.6260550812465292,
+          "n": 324,
+          "orders": [
+            258,
+            259
+          ],
+          "subsets": {
+            "covered": 149,
+            "hold": 186,
+            "hold_covered": 106,
+            "no_teacher": 103,
+            "rare": 14,
+            "usual": 135
+          },
+          "ties": 0
+        },
+        "calibrated": {
+          "balanced": 0.7724761426418885,
+          "both": 252,
+          "changed": 18,
+          "folds": [
+            77,
+            65,
+            49,
+            61
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 104,
+              "n": 143
+            },
+            {
+              "both": 148,
+              "n": 181
+            }
+          ],
+          "mse": 0.6046579241507137,
+          "n": 324,
+          "orders": [
+            261,
+            261
+          ],
+          "subsets": {
+            "covered": 149,
+            "hold": 184,
+            "hold_covered": 104,
+            "no_teacher": 103,
+            "rare": 13,
+            "usual": 136
+          },
+          "ties": 0
+        },
+        "combined": {
+          "balanced": 0.7765328594057876,
+          "both": 254,
+          "changed": 15,
+          "folds": [
+            79,
+            67,
+            49,
+            59
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 102,
+              "n": 143
+            },
+            {
+              "both": 152,
+              "n": 181
+            }
+          ],
+          "mse": 0.6132658855001505,
+          "n": 324,
+          "orders": [
+            259,
+            264
+          ],
+          "subsets": {
+            "covered": 148,
+            "hold": 186,
+            "hold_covered": 104,
+            "no_teacher": 106,
+            "rare": 13,
+            "usual": 135
+          },
+          "ties": 0
+        },
+        "compact": {
+          "balanced": 0.770447784259939,
+          "both": 251,
+          "changed": 14,
+          "folds": [
+            79,
+            63,
+            51,
+            58
+          ],
+          "four": 10,
+          "levels": [
+            {
+              "both": 105,
+              "n": 143
+            },
+            {
+              "both": 146,
+              "n": 181
+            }
+          ],
+          "mse": 0.6160542372049389,
+          "n": 324,
+          "orders": [
+            258,
+            258
+          ],
+          "subsets": {
+            "covered": 149,
+            "hold": 188,
+            "hold_covered": 108,
+            "no_teacher": 102,
+            "rare": 14,
+            "usual": 135
+          },
+          "ties": 0
+        },
+        "cross": {
+          "balanced": 0.7780010045203416,
+          "both": 254,
+          "changed": 9,
+          "folds": [
+            80,
+            64,
+            52,
+            58
+          ],
+          "four": 10,
+          "levels": [
+            {
+              "both": 104,
+              "n": 143
+            },
+            {
+              "both": 150,
+              "n": 181
+            }
+          ],
+          "mse": 0.6299739540903653,
+          "n": 324,
+          "orders": [
+            259,
+            258
+          ],
+          "subsets": {
+            "covered": 150,
+            "hold": 187,
+            "hold_covered": 106,
+            "no_teacher": 104,
+            "rare": 14,
+            "usual": 136
+          },
+          "ties": 0
+        },
+        "direct": {
+          "balanced": 0.7757987868485106,
+          "both": 254,
+          "changed": 16,
+          "folds": [
+            76,
+            65,
+            50,
+            63
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 101,
+              "n": 143
+            },
+            {
+              "both": 153,
+              "n": 181
+            }
+          ],
+          "mse": 0.6209863169743142,
+          "n": 324,
+          "orders": [
+            262,
+            262
+          ],
+          "subsets": {
+            "covered": 149,
+            "hold": 186,
+            "hold_covered": 105,
+            "no_teacher": 105,
+            "rare": 12,
+            "usual": 137
+          },
+          "ties": 0
+        },
+        "free": {
+          "balanced": 0.768979639145385,
+          "both": 251,
+          "changed": 16,
+          "folds": [
+            80,
+            62,
+            52,
+            57
+          ],
+          "four": 11,
+          "levels": [
+            {
+              "both": 103,
+              "n": 143
+            },
+            {
+              "both": 148,
+              "n": 181
+            }
+          ],
+          "mse": 0.6273974763965244,
+          "n": 324,
+          "orders": [
+            258,
+            260
+          ],
+          "subsets": {
+            "covered": 149,
+            "hold": 185,
+            "hold_covered": 106,
+            "no_teacher": 102,
+            "rare": 14,
+            "usual": 135
+          },
+          "ties": 0
+        },
+        "hand": {
+          "balanced": 0.7463586137619287,
+          "both": 246,
+          "changed": 15,
+          "folds": [
+            72,
+            66,
+            50,
+            58
+          ],
+          "four": 8,
+          "levels": [
+            {
+              "both": 91,
+              "n": 143
+            },
+            {
+              "both": 155,
+              "n": 181
+            }
+          ],
+          "mse": 0.6809885811186003,
+          "n": 324,
+          "orders": [
+            255,
+            252
+          ],
+          "subsets": {
+            "covered": 141,
+            "hold": 181,
+            "hold_covered": 102,
+            "no_teacher": 105,
+            "rare": 14,
+            "usual": 127
+          },
+          "ties": 0
+        },
+        "product": {
+          "balanced": 0.768245566588108,
+          "both": 251,
+          "changed": 15,
+          "folds": [
+            79,
+            63,
+            52,
+            57
+          ],
+          "four": 10,
+          "levels": [
+            {
+              "both": 102,
+              "n": 143
+            },
+            {
+              "both": 149,
+              "n": 181
+            }
+          ],
+          "mse": 0.6315788505831323,
+          "n": 324,
+          "orders": [
+            258,
+            259
+          ],
+          "subsets": {
+            "covered": 149,
+            "hold": 185,
+            "hold_covered": 106,
+            "no_teacher": 102,
+            "rare": 14,
+            "usual": 135
+          },
+          "ties": 0
+        },
+        "q": {
+          "balanced": 0.7408337518834756,
+          "both": 244,
+          "changed": 18,
+          "folds": [
+            74,
+            65,
+            51,
+            54
+          ],
+          "four": 11,
+          "levels": [
+            {
+              "both": 91,
+              "n": 143
+            },
+            {
+              "both": 153,
+              "n": 181
+            }
+          ],
+          "mse": 0.7638700298168455,
+          "n": 324,
+          "orders": [
+            254,
+            252
+          ],
+          "subsets": {
+            "covered": 138,
+            "hold": 177,
+            "hold_covered": 98,
+            "no_teacher": 106,
+            "rare": 13,
+            "usual": 125
+          },
+          "ties": 0
+        },
+        "quadratic": {
+          "balanced": 0.7702739249700575,
+          "both": 252,
+          "changed": 22,
+          "folds": [
+            78,
+            62,
+            49,
+            63
+          ],
+          "four": 7,
+          "levels": [
+            {
+              "both": 101,
+              "n": 143
+            },
+            {
+              "both": 151,
+              "n": 181
+            }
+          ],
+          "mse": 0.6110572900736887,
+          "n": 324,
+          "orders": [
+            265,
+            261
+          ],
+          "subsets": {
+            "covered": 143,
+            "hold": 188,
+            "hold_covered": 103,
+            "no_teacher": 109,
+            "rare": 13,
+            "usual": 130
+          },
+          "ties": 0
+        },
+        "raw": {
+          "balanced": 0.6727581810454739,
+          "both": 226,
+          "changed": 22,
+          "folds": [
+            66,
+            65,
+            44,
+            51
+          ],
+          "four": 4,
+          "levels": [
+            {
+              "both": 66,
+              "n": 143
+            },
+            {
+              "both": 160,
+              "n": 181
+            }
+          ],
+          "mse": 0.810882265831894,
+          "n": 324,
+          "orders": [
+            231,
+            243
+          ],
+          "subsets": {
+            "covered": 126,
+            "hold": 166,
+            "hold_covered": 89,
+            "no_teacher": 100,
+            "rare": 14,
+            "usual": 112
+          },
+          "ties": 0
+        },
+        "reverse": {
+          "balanced": 0.6727581810454739,
+          "both": 226,
+          "changed": 22,
+          "folds": [
+            66,
+            65,
+            44,
+            51
+          ],
+          "four": 4,
+          "levels": [
+            {
+              "both": 66,
+              "n": 143
+            },
+            {
+              "both": 160,
+              "n": 181
+            }
+          ],
+          "mse": 0.7642089300355119,
+          "n": 324,
+          "orders": [
+            231,
+            243
+          ],
+          "subsets": {
+            "covered": 126,
+            "hold": 166,
+            "hold_covered": 89,
+            "no_teacher": 100,
+            "rare": 14,
+            "usual": 112
+          },
+          "ties": 0
+        },
+        "rotated": {
+          "balanced": 0.775238573581115,
+          "both": 253,
+          "changed": 11,
+          "folds": [
+            79,
+            64,
+            52,
+            58
+          ],
+          "four": 10,
+          "levels": [
+            {
+              "both": 104,
+              "n": 143
+            },
+            {
+              "both": 149,
+              "n": 181
+            }
+          ],
+          "mse": 0.6217224252490167,
+          "n": 324,
+          "orders": [
+            259,
+            258
+          ],
+          "subsets": {
+            "covered": 149,
+            "hold": 188,
+            "hold_covered": 107,
+            "no_teacher": 104,
+            "rare": 14,
+            "usual": 135
+          },
+          "ties": 0
+        },
+        "same": {
+          "balanced": 0.7087663717497972,
+          "both": 230,
+          "changed": 19,
+          "folds": [
+            59,
+            63,
+            48,
+            60
+          ],
+          "four": 8,
+          "levels": [
+            {
+              "both": 100,
+              "n": 143
+            },
+            {
+              "both": 130,
+              "n": 181
+            }
+          ],
+          "mse": 0.7346275124698202,
+          "n": 324,
+          "orders": [
+            242,
+            237
+          ],
+          "subsets": {
+            "covered": 135,
+            "hold": 168,
+            "hold_covered": 97,
+            "no_teacher": 95,
+            "rare": 12,
+            "usual": 123
+          },
+          "ties": 0
+        },
+        "small": {
+          "balanced": 0.770447784259939,
+          "both": 251,
+          "changed": 14,
+          "folds": [
+            79,
+            63,
+            51,
+            58
+          ],
+          "four": 10,
+          "levels": [
+            {
+              "both": 105,
+              "n": 143
+            },
+            {
+              "both": 146,
+              "n": 181
+            }
+          ],
+          "mse": 0.6160542372049389,
+          "n": 324,
+          "orders": [
+            258,
+            258
+          ],
+          "subsets": {
+            "covered": 149,
+            "hold": 188,
+            "hold_covered": 108,
+            "no_teacher": 102,
+            "rare": 14,
+            "usual": 135
+          },
+          "ties": 0
+        },
+        "square": {
+          "balanced": 0.775238573581115,
+          "both": 253,
+          "changed": 10,
+          "folds": [
+            80,
+            63,
+            52,
+            58
+          ],
+          "four": 10,
+          "levels": [
+            {
+              "both": 104,
+              "n": 143
+            },
+            {
+              "both": 149,
+              "n": 181
+            }
+          ],
+          "mse": 0.628702817717714,
+          "n": 324,
+          "orders": [
+            258,
+            258
+          ],
+          "subsets": {
+            "covered": 150,
+            "hold": 186,
+            "hold_covered": 106,
+            "no_teacher": 103,
+            "rare": 14,
+            "usual": 136
+          },
+          "ties": 0
+        },
+        "teacher": {
+          "balanced": 0.7702739249700575,
+          "both": 252,
+          "changed": 14,
+          "folds": [
+            78,
+            67,
+            49,
+            58
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 101,
+              "n": 143
+            },
+            {
+              "both": 151,
+              "n": 181
+            }
+          ],
+          "mse": 0.6069573634641121,
+          "n": 324,
+          "orders": [
+            257,
+            261
+          ],
+          "subsets": {
+            "covered": 146,
+            "hold": 184,
+            "hold_covered": 102,
+            "no_teacher": 106,
+            "rare": 13,
+            "usual": 133
+          },
+          "ties": 0
+        },
+        "y_curve": {
+          "balanced": 0.767511494030831,
+          "both": 251,
+          "changed": 15,
+          "folds": [
+            76,
+            67,
+            50,
+            58
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 101,
+              "n": 143
+            },
+            {
+              "both": 150,
+              "n": 181
+            }
+          ],
+          "mse": 0.6139768613630225,
+          "n": 324,
+          "orders": [
+            259,
+            258
+          ],
+          "subsets": {
+            "covered": 146,
+            "hold": 185,
+            "hold_covered": 102,
+            "no_teacher": 105,
+            "rare": 13,
+            "usual": 133
+          },
+          "ties": 0
+        },
+        "y_only": {
+          "balanced": 0.7695398524127806,
+          "both": 252,
+          "changed": 18,
+          "folds": [
+            76,
+            65,
+            49,
+            62
+          ],
+          "four": 9,
+          "levels": [
+            {
+              "both": 100,
+              "n": 143
+            },
+            {
+              "both": 152,
+              "n": 181
+            }
+          ],
+          "mse": 0.6078792829939995,
+          "n": 324,
+          "orders": [
+            260,
+            262
+          ],
+          "subsets": {
+            "covered": 146,
+            "hold": 186,
+            "hold_covered": 103,
+            "no_teacher": 106,
+            "rare": 12,
+            "usual": 134
+          },
+          "ties": 0
+        }
+      },
+      "fit": [
+        {
+          "auxiliary": 117,
+          "held": 0,
+          "n_test": 101,
+          "n_train": 804,
+          "power": 0.47311521611708807,
+          "shuffled_fraction": 0.26314426314426315,
+          "slope": -2.204352330006651,
+          "train_hands": 223,
+          "used_slope": 0.0
+        },
+        {
+          "auxiliary": 146,
+          "held": 1,
+          "n_test": 78,
+          "n_train": 804,
+          "power": 0.35403737253943435,
+          "shuffled_fraction": 0.21530372215303722,
+          "slope": -1.959150110790169,
+          "train_hands": 246,
+          "used_slope": 0.0
+        },
+        {
+          "auxiliary": 150,
+          "held": 2,
+          "n_test": 70,
+          "n_train": 804,
+          "power": 0.4152230242852218,
+          "shuffled_fraction": 0.22707070707070706,
+          "slope": 0.2338011071320819,
+          "train_hands": 254,
+          "used_slope": 0.2338011071320819
+        },
+        {
+          "auxiliary": 139,
+          "held": 3,
+          "n_test": 75,
+          "n_train": 804,
+          "power": 0.3547207049645496,
+          "shuffled_fraction": 0.2478017585931255,
+          "slope": 2.7360989855023345,
+          "train_hands": 249,
+          "used_slope": 2.7360989855023345
+        }
+      ],
+      "gate": {
+        "criteria": {
+          "controls": false,
+          "gains": false,
+          "mechanism": false,
+          "pairs": true,
+          "rare": false,
+          "shuffled": false
+        },
+        "passed": false
+      },
+      "pairs": 17,
+      "permutation": {
+        "gain": {
+          "ge": 84,
+          "max": 7,
+          "mean": -0.13131313131313133,
+          "median": 0.0,
+          "min": -5,
+          "observed": -1,
+          "p95": 2.0
+        },
+        "total": {
+          "ge": 67,
+          "max": 261,
+          "mean": 251.67676767676767,
+          "median": 252.0,
+          "min": 240,
+          "observed": 251,
+          "p95": 258.0
+        }
+      },
+      "questions": 252,
+      "subsets": {
+        "covered": 184,
+        "hold": 239,
+        "hold_covered": 131,
+        "no_teacher": 140,
+        "rare": 26,
+        "usual": 158
+      },
+      "teacher": {
+        "composed": 154,
+        "mismatch": 30,
+        "rare_composed": 19,
+        "rare_reverse": 7,
+        "reverse": 142
+      },
+      "versus": {
+        "base": {
+          "ci_pp": [
+            -0.9708737864077669,
+            0.0
+          ],
+          "delta_pp": -0.30864197530864196,
+          "gains": 0,
+          "losses": 1
+        },
+        "calibrated": {
+          "ci_pp": [
+            -3.048780487804878,
+            2.3462135587372757
+          ],
+          "delta_pp": -0.30864197530864196,
+          "gains": 9,
+          "losses": 10
+        },
+        "combined": {
+          "ci_pp": [
+            -3.1347962382445136,
+            1.2698412698412698
+          ],
+          "delta_pp": -0.9259259259259258,
+          "gains": 5,
+          "losses": 8
+        },
+        "compact": {
+          "ci_pp": [
+            -1.510688455552504,
+            1.5197568389057752
+          ],
+          "delta_pp": 0.0,
+          "gains": 3,
+          "losses": 3
+        },
+        "cross": {
+          "ci_pp": [
+            -2.1021021021021022,
+            0.0
+          ],
+          "delta_pp": -0.9259259259259258,
+          "gains": 0,
+          "losses": 3
+        },
+        "direct": {
+          "ci_pp": [
+            -3.8834951456310676,
+            1.9232093663911827
+          ],
+          "delta_pp": -0.9259259259259258,
+          "gains": 10,
+          "losses": 13
+        },
+        "free": {
+          "ci_pp": [
+            -0.9146341463414633,
+            0.9202453987730062
+          ],
+          "delta_pp": 0.0,
+          "gains": 1,
+          "losses": 1
+        },
+        "hand": {
+          "ci_pp": [
+            -2.0409655090106216,
+            5.279503105590062
+          ],
+          "delta_pp": 1.5432098765432098,
+          "gains": 20,
+          "losses": 15
+        },
+        "q": {
+          "ci_pp": [
+            -1.7857142857142856,
+            6.050955414012739
+          ],
+          "delta_pp": 2.1604938271604937,
+          "gains": 24,
+          "losses": 17
+        },
+        "quadratic": {
+          "ci_pp": [
+            -3.939393939393939,
+            3.2679738562091507
+          ],
+          "delta_pp": -0.30864197530864196,
+          "gains": 18,
+          "losses": 19
+        },
+        "raw": {
+          "ci_pp": [
+            2.9237634903585494,
+            12.698412698412698
+          ],
+          "delta_pp": 7.716049382716049,
+          "gains": 45,
+          "losses": 20
+        },
+        "reverse": {
+          "ci_pp": [
+            2.9237634903585494,
+            12.698412698412698
+          ],
+          "delta_pp": 7.716049382716049,
+          "gains": 45,
+          "losses": 20
+        },
+        "rotated": {
+          "ci_pp": [
+            -1.8867924528301887,
+            0.6006006006006006
+          ],
+          "delta_pp": -0.6172839506172839,
+          "gains": 1,
+          "losses": 3
+        },
+        "same": {
+          "ci_pp": [
+            2.1806853582554515,
+            10.86261980830671
+          ],
+          "delta_pp": 6.481481481481481,
+          "gains": 36,
+          "losses": 15
+        },
+        "small": {
+          "ci_pp": [
+            -1.510688455552504,
+            1.5197568389057752
+          ],
+          "delta_pp": 0.0,
+          "gains": 3,
+          "losses": 3
+        },
+        "square": {
+          "ci_pp": [
+            -1.5822784810126582,
+            0.0
+          ],
+          "delta_pp": -0.6172839506172839,
+          "gains": 0,
+          "losses": 2
+        },
+        "teacher": {
+          "ci_pp": [
+            -2.6471075185040904,
+            2.1148036253776437
+          ],
+          "delta_pp": -0.30864197530864196,
+          "gains": 7,
+          "losses": 8
+        },
+        "y_curve": {
+          "ci_pp": [
+            -2.8846153846153846,
+            2.8215384160406902
+          ],
+          "delta_pp": 0.0,
+          "gains": 11,
+          "losses": 11
+        },
+        "y_only": {
+          "ci_pp": [
+            -3.125,
+            2.484472049689441
+          ],
+          "delta_pp": -0.30864197530864196,
+          "gains": 10,
+          "losses": 11
+        }
+      }
+    }
+  },
+  "passed": false,
+  "randomizations": 99,
+  "scorer": "e715d5719af00b0a8f94f655b9507c5b0ae1c1eecf64a6cdf9ae787f019de58c",
+  "seed": 20261226
+}
