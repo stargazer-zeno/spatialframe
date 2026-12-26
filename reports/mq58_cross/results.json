@@ -1,0 +1,765 @@
+{
+  "cost": {
+    "q4": {
+      "forward": 63.19694375433028,
+      "inputs": 392,
+      "peak_mib": 8939.068359375,
+      "seconds": 85.36425373889506,
+      "smoke": 8,
+      "tokens": 126760
+    },
+    "q8": {
+      "forward": 293.6798122320324,
+      "inputs": 392,
+      "peak_mib": 16920.95849609375,
+      "seconds": 318.785797547549,
+      "smoke": 8,
+      "tokens": 124800
+    }
+  },
+  "decision": {
+    "advance": false,
+    "checks": {
+      "q4": {
+        "D": true,
+        "F": false,
+        "R": false,
+        "alignment": true,
+        "coverage": true,
+        "unfiltered": false
+      },
+      "q8": {
+        "D": true,
+        "F": false,
+        "R": true,
+        "alignment": true,
+        "coverage": true,
+        "unfiltered": false
+      }
+    },
+    "raw_supported": true
+  },
+  "models": {
+    "q4": {
+      "gaps": {
+        "C-D": {
+          "ci": [
+            13.392857142857142,
+            32.142857142857146
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 10,
+          "positive": 36,
+          "pp": 23.214285714285715
+        },
+        "C-F": {
+          "ci": [
+            0.0,
+            10.714285714285714
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 2,
+          "positive": 8,
+          "pp": 5.357142857142857
+        },
+        "C-P": {
+          "ci": [
+            -3.571428571428571,
+            8.928571428571429
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 6,
+          "positive": 9,
+          "pp": 2.6785714285714284
+        },
+        "C-R": {
+          "ci": [
+            0.0,
+            10.714285714285714
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 1,
+          "positive": 7,
+          "pp": 5.357142857142857
+        },
+        "C-U": {
+          "ci": [
+            -3.571428571428571,
+            1.7857142857142856
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 2,
+          "positive": 1,
+          "pp": -0.8928571428571428
+        },
+        "F-D": {
+          "ci": [
+            8.928571428571429,
+            26.785714285714285
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 10,
+          "positive": 30,
+          "pp": 17.857142857142858
+        },
+        "R-D": {
+          "ci": [
+            8.928571428571429,
+            26.785714285714285
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 9,
+          "positive": 29,
+          "pp": 17.857142857142858
+        },
+        "R-P": {
+          "ci": [
+            -6.25,
+            0.8928571428571428
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 5,
+          "positive": 2,
+          "pp": -2.6785714285714284
+        },
+        "U-D": {
+          "ci": [
+            14.285714285714285,
+            33.035714285714285
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 11,
+          "positive": 38,
+          "pp": 24.107142857142858
+        }
+      },
+      "overall": {
+        "C": {
+          "action": 85,
+          "action_only_wrong": 15,
+          "all_four": 12,
+          "both_right": 84,
+          "both_wrong": 4,
+          "correct": 93,
+          "fallback": 8,
+          "fallback_correct": 5,
+          "identity": 99,
+          "identity_only_wrong": 1,
+          "located": 94,
+          "located_identity": 91,
+          "n": 112,
+          "strict": 88,
+          "ties": 0,
+          "unique": 104,
+          "unresolved": 0,
+          "used": 104
+        },
+        "D": {
+          "all_four": 3,
+          "correct": 67,
+          "n": 112,
+          "ties": 0
+        },
+        "F": {
+          "action": 70,
+          "action_only_wrong": 16,
+          "all_four": 10,
+          "both_right": 69,
+          "both_wrong": 0,
+          "correct": 87,
+          "fallback": 26,
+          "fallback_correct": 18,
+          "identity": 85,
+          "identity_only_wrong": 1,
+          "located": 81,
+          "located_identity": 80,
+          "n": 112,
+          "strict": 69,
+          "ties": 0,
+          "unique": 86,
+          "unresolved": 0,
+          "used": 86
+        },
+        "P": {
+          "all_four": 12,
+          "correct": 90,
+          "n": 112,
+          "ties": 0
+        },
+        "R": {
+          "action": 69,
+          "action_only_wrong": 14,
+          "all_four": 10,
+          "both_right": 68,
+          "both_wrong": 1,
+          "correct": 87,
+          "fallback": 28,
+          "fallback_correct": 18,
+          "identity": 82,
+          "identity_only_wrong": 1,
+          "located": 79,
+          "located_identity": 78,
+          "n": 112,
+          "strict": 69,
+          "ties": 0,
+          "unique": 84,
+          "unresolved": 0,
+          "used": 84
+        },
+        "U": {
+          "action": 89,
+          "action_only_wrong": 17,
+          "all_four": 12,
+          "both_right": 88,
+          "both_wrong": 4,
+          "correct": 94,
+          "fallback": 2,
+          "fallback_correct": 2,
+          "identity": 105,
+          "identity_only_wrong": 1,
+          "located": 97,
+          "located_identity": 94,
+          "n": 112,
+          "strict": 92,
+          "ties": 0,
+          "unique": 110,
+          "unresolved": 0,
+          "used": 110
+        }
+      },
+      "subsets": {
+        "recovered": {
+          "C": {
+            "action": 16,
+            "action_only_wrong": 1,
+            "both_right": 16,
+            "both_wrong": 3,
+            "correct": 19,
+            "fallback": 0,
+            "fallback_correct": 0,
+            "identity": 17,
+            "identity_only_wrong": 0,
+            "located": 15,
+            "located_identity": 13,
+            "n": 20,
+            "strict": 19,
+            "ties": 0,
+            "unique": 20,
+            "unresolved": 0,
+            "used": 20
+          },
+          "D": {
+            "correct": 13,
+            "n": 20,
+            "ties": 0
+          },
+          "F": {
+            "action": 1,
+            "action_only_wrong": 0,
+            "both_right": 1,
+            "both_wrong": 0,
+            "correct": 14,
+            "fallback": 19,
+            "fallback_correct": 13,
+            "identity": 1,
+            "identity_only_wrong": 0,
+            "located": 1,
+            "located_identity": 1,
+            "n": 20,
+            "strict": 1,
+            "ties": 0,
+            "unique": 1,
+            "unresolved": 0,
+            "used": 1
+          },
+          "P": {
+            "correct": 13,
+            "n": 20,
+            "ties": 0
+          },
+          "R": {
+            "correct": 13,
+            "fallback": 20,
+            "fallback_correct": 13,
+            "located_identity": 0,
+            "n": 20,
+            "strict": 0,
+            "ties": 0,
+            "unresolved": 0,
+            "used": 0
+          },
+          "U": {
+            "action": 16,
+            "action_only_wrong": 1,
+            "both_right": 16,
+            "both_wrong": 3,
+            "correct": 19,
+            "fallback": 0,
+            "fallback_correct": 0,
+            "identity": 17,
+            "identity_only_wrong": 0,
+            "located": 15,
+            "located_identity": 13,
+            "n": 20,
+            "strict": 19,
+            "ties": 0,
+            "unique": 20,
+            "unresolved": 0,
+            "used": 20
+          }
+        },
+        "rejected": {
+          "C": {
+            "correct": 3,
+            "fallback": 6,
+            "fallback_correct": 3,
+            "located_identity": 0,
+            "n": 6,
+            "strict": 0,
+            "ties": 0,
+            "unresolved": 0,
+            "used": 0
+          },
+          "D": {
+            "correct": 3,
+            "n": 6,
+            "ties": 0
+          },
+          "F": {
+            "action": 0,
+            "action_only_wrong": 1,
+            "both_right": 0,
+            "both_wrong": 0,
+            "correct": 3,
+            "fallback": 5,
+            "fallback_correct": 3,
+            "identity": 1,
+            "identity_only_wrong": 0,
+            "located": 0,
+            "located_identity": 0,
+            "n": 6,
+            "strict": 0,
+            "ties": 0,
+            "unique": 1,
+            "unresolved": 0,
+            "used": 1
+          },
+          "P": {
+            "correct": 3,
+            "n": 6,
+            "ties": 0
+          },
+          "R": {
+            "correct": 3,
+            "fallback": 6,
+            "fallback_correct": 3,
+            "located_identity": 0,
+            "n": 6,
+            "strict": 0,
+            "ties": 0,
+            "unresolved": 0,
+            "used": 0
+          },
+          "U": {
+            "action": 4,
+            "action_only_wrong": 2,
+            "both_right": 4,
+            "both_wrong": 0,
+            "correct": 4,
+            "fallback": 0,
+            "fallback_correct": 0,
+            "identity": 6,
+            "identity_only_wrong": 0,
+            "located": 3,
+            "located_identity": 3,
+            "n": 6,
+            "strict": 4,
+            "ties": 0,
+            "unique": 6,
+            "unresolved": 0,
+            "used": 6
+          }
+        }
+      }
+    },
+    "q8": {
+      "gaps": {
+        "C-D": {
+          "ci": [
+            15.178571428571427,
+            33.92857142857143
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 11,
+          "positive": 39,
+          "pp": 25.0
+        },
+        "C-F": {
+          "ci": [
+            -1.7857142857142856,
+            12.5
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 7,
+          "positive": 13,
+          "pp": 5.357142857142857
+        },
+        "C-P": {
+          "ci": [
+            -1.7857142857142856,
+            14.285714285714285
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 5,
+          "positive": 12,
+          "pp": 6.25
+        },
+        "C-R": {
+          "ci": [
+            2.6785714285714284,
+            14.285714285714285
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 1,
+          "positive": 10,
+          "pp": 8.035714285714286
+        },
+        "C-U": {
+          "ci": [
+            -4.464285714285714,
+            2.6785714285714284
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 3,
+          "positive": 2,
+          "pp": -0.8928571428571428
+        },
+        "F-D": {
+          "ci": [
+            10.714285714285714,
+            28.57142857142857
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 8,
+          "positive": 30,
+          "pp": 19.642857142857142
+        },
+        "R-D": {
+          "ci": [
+            8.035714285714286,
+            25.0
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 10,
+          "positive": 29,
+          "pp": 16.964285714285715
+        },
+        "R-P": {
+          "ci": [
+            -6.25,
+            2.6785714285714284
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 4,
+          "positive": 2,
+          "pp": -1.7857142857142856
+        },
+        "U-D": {
+          "ci": [
+            15.178571428571427,
+            35.714285714285715
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 13,
+          "positive": 42,
+          "pp": 25.892857142857146
+        }
+      },
+      "overall": {
+        "C": {
+          "action": 78,
+          "action_only_wrong": 22,
+          "all_four": 8,
+          "both_right": 77,
+          "both_wrong": 4,
+          "correct": 84,
+          "fallback": 8,
+          "fallback_correct": 3,
+          "identity": 99,
+          "identity_only_wrong": 1,
+          "located": 94,
+          "located_identity": 91,
+          "n": 112,
+          "strict": 81,
+          "ties": 0,
+          "unique": 104,
+          "unresolved": 0,
+          "used": 104
+        },
+        "D": {
+          "all_four": 0,
+          "correct": 56,
+          "n": 112,
+          "ties": 0
+        },
+        "F": {
+          "action": 66,
+          "action_only_wrong": 19,
+          "all_four": 6,
+          "both_right": 66,
+          "both_wrong": 1,
+          "correct": 78,
+          "fallback": 26,
+          "fallback_correct": 11,
+          "identity": 85,
+          "identity_only_wrong": 0,
+          "located": 81,
+          "located_identity": 80,
+          "n": 112,
+          "strict": 67,
+          "ties": 0,
+          "unique": 86,
+          "unresolved": 0,
+          "used": 86
+        },
+        "P": {
+          "all_four": 5,
+          "correct": 77,
+          "n": 112,
+          "ties": 0
+        },
+        "R": {
+          "action": 63,
+          "action_only_wrong": 20,
+          "all_four": 4,
+          "both_right": 62,
+          "both_wrong": 1,
+          "correct": 75,
+          "fallback": 28,
+          "fallback_correct": 12,
+          "identity": 82,
+          "identity_only_wrong": 1,
+          "located": 79,
+          "located_identity": 78,
+          "n": 112,
+          "strict": 63,
+          "ties": 0,
+          "unique": 84,
+          "unresolved": 0,
+          "used": 84
+        },
+        "U": {
+          "action": 82,
+          "action_only_wrong": 24,
+          "all_four": 9,
+          "both_right": 81,
+          "both_wrong": 4,
+          "correct": 85,
+          "fallback": 2,
+          "fallback_correct": 0,
+          "identity": 105,
+          "identity_only_wrong": 1,
+          "located": 97,
+          "located_identity": 94,
+          "n": 112,
+          "strict": 85,
+          "ties": 0,
+          "unique": 110,
+          "unresolved": 0,
+          "used": 110
+        }
+      },
+      "subsets": {
+        "recovered": {
+          "C": {
+            "action": 15,
+            "action_only_wrong": 2,
+            "both_right": 15,
+            "both_wrong": 3,
+            "correct": 18,
+            "fallback": 0,
+            "fallback_correct": 0,
+            "identity": 17,
+            "identity_only_wrong": 0,
+            "located": 15,
+            "located_identity": 13,
+            "n": 20,
+            "strict": 18,
+            "ties": 0,
+            "unique": 20,
+            "unresolved": 0,
+            "used": 20
+          },
+          "D": {
+            "correct": 9,
+            "n": 20,
+            "ties": 0
+          },
+          "F": {
+            "action": 1,
+            "action_only_wrong": 0,
+            "both_right": 1,
+            "both_wrong": 0,
+            "correct": 10,
+            "fallback": 19,
+            "fallback_correct": 9,
+            "identity": 1,
+            "identity_only_wrong": 0,
+            "located": 1,
+            "located_identity": 1,
+            "n": 20,
+            "strict": 1,
+            "ties": 0,
+            "unique": 1,
+            "unresolved": 0,
+            "used": 1
+          },
+          "P": {
+            "correct": 9,
+            "n": 20,
+            "ties": 0
+          },
+          "R": {
+            "correct": 9,
+            "fallback": 20,
+            "fallback_correct": 9,
+            "located_identity": 0,
+            "n": 20,
+            "strict": 0,
+            "ties": 0,
+            "unresolved": 0,
+            "used": 0
+          },
+          "U": {
+            "action": 15,
+            "action_only_wrong": 2,
+            "both_right": 15,
+            "both_wrong": 3,
+            "correct": 18,
+            "fallback": 0,
+            "fallback_correct": 0,
+            "identity": 17,
+            "identity_only_wrong": 0,
+            "located": 15,
+            "located_identity": 13,
+            "n": 20,
+            "strict": 18,
+            "ties": 0,
+            "unique": 20,
+            "unresolved": 0,
+            "used": 20
+          }
+        },
+        "rejected": {
+          "C": {
+            "correct": 3,
+            "fallback": 6,
+            "fallback_correct": 3,
+            "located_identity": 0,
+            "n": 6,
+            "strict": 0,
+            "ties": 0,
+            "unresolved": 0,
+            "used": 0
+          },
+          "D": {
+            "correct": 3,
+            "n": 6,
+            "ties": 0
+          },
+          "F": {
+            "action": 0,
+            "action_only_wrong": 1,
+            "both_right": 0,
+            "both_wrong": 0,
+            "correct": 2,
+            "fallback": 5,
+            "fallback_correct": 2,
+            "identity": 1,
+            "identity_only_wrong": 0,
+            "located": 0,
+            "located_identity": 0,
+            "n": 6,
+            "strict": 0,
+            "ties": 0,
+            "unique": 1,
+            "unresolved": 0,
+            "used": 1
+          },
+          "P": {
+            "correct": 3,
+            "n": 6,
+            "ties": 0
+          },
+          "R": {
+            "correct": 3,
+            "fallback": 6,
+            "fallback_correct": 3,
+            "located_identity": 0,
+            "n": 6,
+            "strict": 0,
+            "ties": 0,
+            "unresolved": 0,
+            "used": 0
+          },
+          "U": {
+            "action": 4,
+            "action_only_wrong": 2,
+            "both_right": 4,
+            "both_wrong": 0,
+            "correct": 4,
+            "fallback": 0,
+            "fallback_correct": 0,
+            "identity": 6,
+            "identity_only_wrong": 0,
+            "located": 3,
+            "located_identity": 3,
+            "n": 6,
+            "strict": 4,
+            "ties": 0,
+            "unique": 6,
+            "unresolved": 0,
+            "used": 6
+          }
+        }
+      }
+    }
+  },
+  "pose_seconds": 13.39019313082099
+}
