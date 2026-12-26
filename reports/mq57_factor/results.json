@@ -1,0 +1,511 @@
+{
+  "cost": {
+    "q4": {
+      "forward": 167.91035560145974,
+      "inputs": 896,
+      "peak_mib": 9217.32861328125,
+      "seconds": 204.19553404860198,
+      "smoke": 32,
+      "tokens": 289720
+    },
+    "q8": {
+      "forward": 38.46414739638567,
+      "inputs": 896,
+      "peak_mib": 17109.59619140625,
+      "seconds": 65.42979605682194,
+      "smoke": 32,
+      "tokens": 285240
+    }
+  },
+  "decision": {
+    "box_supported": false,
+    "coverage_ok": false,
+    "priority": null
+  },
+  "models": {
+    "q4": {
+      "combinations": {
+        "action_identity": {
+          "action_only_wrong": 6,
+          "both_right": 56,
+          "both_wrong": 15,
+          "correct": 71,
+          "fallback": 0,
+          "fallback_correct": 0,
+          "identity_only_wrong": 35,
+          "strict_correct": 71
+        },
+        "action_pose": {
+          "action_only_wrong": 12,
+          "both_right": 70,
+          "both_wrong": 2,
+          "correct": 90,
+          "fallback": 28,
+          "fallback_correct": 18,
+          "identity_only_wrong": 0,
+          "strict_correct": 72
+        },
+        "boxed_pose": {
+          "action_only_wrong": 16,
+          "both_right": 66,
+          "both_wrong": 0,
+          "correct": 84,
+          "fallback": 28,
+          "fallback_correct": 18,
+          "identity_only_wrong": 2,
+          "strict_correct": 66
+        },
+        "nearest_pose": {
+          "action_only_wrong": 12,
+          "both_right": 70,
+          "both_wrong": 0,
+          "correct": 88,
+          "fallback": 28,
+          "fallback_correct": 18,
+          "identity_only_wrong": 2,
+          "strict_correct": 70
+        }
+      },
+      "counts": {
+        "action": {
+          "by_left": [
+            47,
+            44
+          ],
+          "by_target": [
+            45,
+            46
+          ],
+          "correct": 91,
+          "missing": 0,
+          "on_pose": 70
+        },
+        "boxed": {
+          "by_left": [
+            46,
+            43
+          ],
+          "by_target": [
+            46,
+            43
+          ],
+          "correct": 89,
+          "missing": 0,
+          "on_pose": 68
+        },
+        "direct": {
+          "by_left": [
+            27,
+            40
+          ],
+          "by_target": [
+            34,
+            33
+          ],
+          "correct": 67,
+          "missing": 0,
+          "on_pose": 49
+        },
+        "identity": {
+          "by_left": [
+            33,
+            29
+          ],
+          "by_target": [
+            30,
+            32
+          ],
+          "correct": 62,
+          "missing": 0,
+          "on_pose": 48
+        },
+        "nearest": {
+          "by_left": [
+            46,
+            47
+          ],
+          "by_target": [
+            43,
+            50
+          ],
+          "correct": 93,
+          "missing": 0,
+          "on_pose": 72
+        },
+        "pose": {
+          "by_left": [
+            32,
+            50
+          ],
+          "by_target": [
+            38,
+            44
+          ],
+          "correct": 82,
+          "missing": 28,
+          "on_pose": 82
+        },
+        "screen": {
+          "by_left": [
+            31,
+            50
+          ],
+          "by_target": [
+            38,
+            43
+          ],
+          "correct": 81,
+          "missing": 28,
+          "on_pose": 81
+        }
+      },
+      "gaps": {
+        "action_error_minus_pose_error": {
+          "ci": [
+            -17.857142857142858,
+            1.7857142857142856
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 21,
+          "positive": 12,
+          "pp": -8.035714285714286
+        },
+        "both_vlm_minus_direct": {
+          "ci": [
+            -8.928571428571429,
+            15.178571428571427
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 26,
+          "positive": 30,
+          "pp": 3.571428571428571
+        },
+        "box_gain": {
+          "ci": [
+            -9.821428571428571,
+            6.25
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 10,
+          "positive": 8,
+          "pp": -1.7857142857142856
+        },
+        "joint_box_gain": {
+          "ci": [
+            -11.607142857142858,
+            1.7857142857142856
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 11,
+          "positive": 5,
+          "pp": -5.357142857142857
+        },
+        "joint_minus_direct": {
+          "ci": [
+            12.5,
+            27.67857142857143
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 8,
+          "positive": 31,
+          "pp": 20.535714285714285
+        },
+        "nearest_minus_action": {
+          "ci": [
+            -5.357142857142857,
+            8.928571428571429
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 12,
+          "positive": 14,
+          "pp": 1.7857142857142856
+        },
+        "pose_minus_identity": {
+          "ci": [
+            6.25,
+            28.57142857142857
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 15,
+          "positive": 35,
+          "pp": 17.857142857142858
+        },
+        "primary": {
+          "ci": [
+            7.777777777777778,
+            21.740523968784817
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 84,
+          "negative": 0,
+          "positive": 12,
+          "pp": 14.285714285714285
+        }
+      },
+      "n": 112,
+      "usable": 84
+    },
+    "q8": {
+      "combinations": {
+        "action_identity": {
+          "action_only_wrong": 13,
+          "both_right": 33,
+          "both_wrong": 16,
+          "correct": 49,
+          "fallback": 0,
+          "fallback_correct": 0,
+          "identity_only_wrong": 50,
+          "strict_correct": 49
+        },
+        "action_pose": {
+          "action_only_wrong": 19,
+          "both_right": 63,
+          "both_wrong": 2,
+          "correct": 77,
+          "fallback": 28,
+          "fallback_correct": 12,
+          "identity_only_wrong": 0,
+          "strict_correct": 65
+        },
+        "boxed_pose": {
+          "action_only_wrong": 20,
+          "both_right": 62,
+          "both_wrong": 2,
+          "correct": 76,
+          "fallback": 28,
+          "fallback_correct": 12,
+          "identity_only_wrong": 0,
+          "strict_correct": 64
+        },
+        "nearest_pose": {
+          "action_only_wrong": 12,
+          "both_right": 70,
+          "both_wrong": 0,
+          "correct": 82,
+          "fallback": 28,
+          "fallback_correct": 12,
+          "identity_only_wrong": 2,
+          "strict_correct": 70
+        }
+      },
+      "counts": {
+        "action": {
+          "by_left": [
+            42,
+            41
+          ],
+          "by_target": [
+            43,
+            40
+          ],
+          "correct": 83,
+          "missing": 0,
+          "on_pose": 63
+        },
+        "boxed": {
+          "by_left": [
+            39,
+            41
+          ],
+          "by_target": [
+            40,
+            40
+          ],
+          "correct": 80,
+          "missing": 0,
+          "on_pose": 62
+        },
+        "direct": {
+          "by_left": [
+            29,
+            27
+          ],
+          "by_target": [
+            27,
+            29
+          ],
+          "correct": 56,
+          "missing": 0,
+          "on_pose": 44
+        },
+        "identity": {
+          "by_left": [
+            32,
+            14
+          ],
+          "by_target": [
+            24,
+            22
+          ],
+          "correct": 46,
+          "missing": 0,
+          "on_pose": 28
+        },
+        "nearest": {
+          "by_left": [
+            46,
+            47
+          ],
+          "by_target": [
+            43,
+            50
+          ],
+          "correct": 93,
+          "missing": 0,
+          "on_pose": 72
+        },
+        "pose": {
+          "by_left": [
+            32,
+            50
+          ],
+          "by_target": [
+            38,
+            44
+          ],
+          "correct": 82,
+          "missing": 28,
+          "on_pose": 82
+        },
+        "screen": {
+          "by_left": [
+            31,
+            50
+          ],
+          "by_target": [
+            38,
+            43
+          ],
+          "correct": 81,
+          "missing": 28,
+          "on_pose": 81
+        }
+      },
+      "gaps": {
+        "action_error_minus_pose_error": {
+          "ci": [
+            -11.607142857142858,
+            9.821428571428571
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 20,
+          "positive": 19,
+          "pp": -0.8928571428571428
+        },
+        "both_vlm_minus_direct": {
+          "ci": [
+            -15.178571428571427,
+            2.6785714285714284
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 40,
+          "positive": 33,
+          "pp": -6.25
+        },
+        "box_gain": {
+          "ci": [
+            -8.035714285714286,
+            2.6785714285714284
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 6,
+          "positive": 3,
+          "pp": -2.6785714285714284
+        },
+        "joint_box_gain": {
+          "ci": [
+            -5.357142857142857,
+            3.571428571428571
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 4,
+          "positive": 3,
+          "pp": -0.8928571428571428
+        },
+        "joint_minus_direct": {
+          "ci": [
+            10.714285714285714,
+            26.785714285714285
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 11,
+          "positive": 32,
+          "pp": 18.75
+        },
+        "nearest_minus_action": {
+          "ci": [
+            0.8928571428571428,
+            16.964285714285715
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 11,
+          "positive": 21,
+          "pp": 8.928571428571429
+        },
+        "pose_minus_identity": {
+          "ci": [
+            18.75,
+            44.642857142857146
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 112,
+          "negative": 19,
+          "positive": 55,
+          "pp": 32.142857142857146
+        },
+        "primary": {
+          "ci": [
+            14.457831325301203,
+            31.32530120481928
+          ],
+          "draws": 10000,
+          "groups": 28,
+          "n": 84,
+          "negative": 0,
+          "positive": 19,
+          "pp": 22.61904761904762
+        }
+      },
+      "n": 112,
+      "usable": 84
+    }
+  },
+  "pose": {
+    "median_conf": 0.7177582383155823,
+    "median_matched_error": 0.004392392159707458,
+    "status": {
+      "bounds": 0,
+      "confidence": 28,
+      "ok": 84,
+      "tie": 0
+    }
+  }
+}
