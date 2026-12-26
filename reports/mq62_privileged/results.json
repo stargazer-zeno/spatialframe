@@ -1,0 +1,4269 @@
+{
+  "advance": false,
+  "archives": {
+    "q4": {
+      "legacy": 8.281087502837181e-06,
+      "legacy_drift": 14,
+      "n": 198,
+      "projection": [
+        9.175390005111694e-06,
+        6.699527148157358e-06,
+        8.196075214073062e-06
+      ],
+      "width": 2560
+    },
+    "q8": {
+      "legacy": 1.051474828273058e-05,
+      "legacy_drift": 13,
+      "n": 198,
+      "projection": [
+        1.0830692190211266e-05,
+        1.1593918316066265e-05,
+        1.009809784591198e-05
+      ],
+      "width": 4096
+    }
+  },
+  "audit": {
+    "q4": {
+      "max_error": 7.837661541998386e-06,
+      "max_score_drift": 0.49675941467285156,
+      "score_changes": 480,
+      "vs_mq16": 15,
+      "vs_mq48": 3
+    },
+    "q8": {
+      "max_error": 8.23565642349422e-06,
+      "max_score_drift": 0.8183097839355469,
+      "score_changes": 480,
+      "vs_mq16": 14,
+      "vs_mq48": 1
+    }
+  },
+  "checks": {
+    "q4": false,
+    "q8": false
+  },
+  "models": {
+    "q4": {
+      "high": {
+        "M": {
+          "aligned": {
+            "all": 19,
+            "mean": 22.5
+          },
+          "all": {
+            "all": 198,
+            "mean": 209.25
+          },
+          "other": {
+            "all": 12,
+            "mean": 12.0
+          },
+          "pair": {
+            "all": 154,
+            "mean": 165.25
+          },
+          "reverse": {
+            "all": 135,
+            "mean": 142.75
+          },
+          "single": {
+            "all": 32,
+            "mean": 32.0
+          }
+        },
+        "counts": {
+          "aligned": {
+            "A": {
+              "correct": 17,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 22,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 22,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 22,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 17,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 17,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "n": 26
+          },
+          "all": {
+            "A": {
+              "correct": 185,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 196,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 200,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 187,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 203,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 203,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 191,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 186,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 191,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 185,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 189,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 189,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 177,
+              "unanswered": 0
+            },
+            "n": 240
+          },
+          "left": {
+            "A": {
+              "correct": 87,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 95,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 82,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 97,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 88,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 88,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 72,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 90,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 87,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 85,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 90,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 87,
+              "unanswered": 0
+            },
+            "n": 109
+          },
+          "other": {
+            "A": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "n": 15
+          },
+          "pair": {
+            "A": {
+              "correct": 139,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 150,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 156,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 150,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 157,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 157,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 147,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 140,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 145,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 139,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 143,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 143,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 131,
+              "unanswered": 0
+            },
+            "n": 184
+          },
+          "reverse": {
+            "A": {
+              "correct": 122,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 138,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 134,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 138,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 135,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 135,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 129,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 121,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 127,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 122,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 125,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 126,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 119,
+              "unanswered": 0
+            },
+            "n": 158
+          },
+          "right": {
+            "A": {
+              "correct": 98,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 101,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 118,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 90,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 115,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 115,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 119,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 100,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 101,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 98,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 104,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 99,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 90,
+              "unanswered": 0
+            },
+            "n": 131
+          },
+          "single": {
+            "A": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 32,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 26,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 32,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "n": 41
+          }
+        },
+        "gaps": {
+          "all": {
+            "A": {
+              "changed": 6,
+              "ci": [
+                0.4273504273504274,
+                5.106382978723404
+              ],
+              "gained": 6,
+              "groups": 199,
+              "hurt": 0,
+              "pp": 2.5
+            },
+            "B": {
+              "changed": 37,
+              "ci": [
+                -7.017543859649122,
+                2.904564315352697
+              ],
+              "gained": 16,
+              "groups": 199,
+              "hurt": 21,
+              "pp": -2.083333333333333
+            },
+            "BBh": {
+              "changed": 65,
+              "ci": [
+                -10.0,
+                2.7238238415281204
+              ],
+              "gained": 28,
+              "groups": 199,
+              "hurt": 37,
+              "pp": -3.75
+            },
+            "D": {
+              "changed": 56,
+              "ci": [
+                -4.4644671893147505,
+                7.924652979802176
+              ],
+              "gained": 30,
+              "groups": 199,
+              "hurt": 26,
+              "pp": 1.6666666666666667
+            },
+            "F": {
+              "changed": 48,
+              "ci": [
+                -10.460251046025103,
+                0.40816326530612246
+              ],
+              "gained": 18,
+              "groups": 199,
+              "hurt": 30,
+              "pp": -5.0
+            },
+            "Fstar": {
+              "changed": 48,
+              "ci": [
+                -10.460251046025103,
+                0.40816326530612246
+              ],
+              "gained": 18,
+              "groups": 199,
+              "hurt": 30,
+              "pp": -5.0
+            },
+            "H": {
+              "changed": 68,
+              "ci": [
+                -6.757160547001185,
+                6.882591093117409
+              ],
+              "gained": 34,
+              "groups": 199,
+              "hurt": 34,
+              "pp": 0.0
+            },
+            "J": {
+              "changed": 9,
+              "ci": [
+                -0.4166666666666667,
+                5.042016806722689
+              ],
+              "gained": 7,
+              "groups": 199,
+              "hurt": 2,
+              "pp": 2.083333333333333
+            },
+            "N": {
+              "changed": 6,
+              "ci": [
+                0.4273504273504274,
+                5.106382978723404
+              ],
+              "gained": 6,
+              "groups": 199,
+              "hurt": 0,
+              "pp": 2.5
+            },
+            "Q": {
+              "changed": 12,
+              "ci": [
+                -2.11864406779661,
+                4.032348473889772
+              ],
+              "gained": 7,
+              "groups": 199,
+              "hurt": 5,
+              "pp": 0.8333333333333334
+            },
+            "S": {
+              "changed": 4,
+              "ci": [
+                -0.8163265306122449,
+                2.5316455696202533
+              ],
+              "gained": 3,
+              "groups": 199,
+              "hurt": 1,
+              "pp": 0.8333333333333334
+            },
+            "Y": {
+              "changed": 46,
+              "ci": [
+                0.4,
+                11.73913043478261
+              ],
+              "gained": 30,
+              "groups": 199,
+              "hurt": 16,
+              "pp": 5.833333333333333
+            }
+          },
+          "pair": {
+            "A": {
+              "changed": 6,
+              "ci": [
+                0.5524861878453038,
+                6.593406593406594
+              ],
+              "gained": 6,
+              "groups": 158,
+              "hurt": 0,
+              "pp": 3.260869565217391
+            },
+            "B": {
+              "changed": 37,
+              "ci": [
+                -9.18381136238279,
+                3.7037037037037033
+              ],
+              "gained": 16,
+              "groups": 158,
+              "hurt": 21,
+              "pp": -2.717391304347826
+            },
+            "BBh": {
+              "changed": 47,
+              "ci": [
+                -13.068181818181818,
+                1.0869565217391304
+              ],
+              "gained": 18,
+              "groups": 158,
+              "hurt": 29,
+              "pp": -5.978260869565218
+            },
+            "D": {
+              "changed": 37,
+              "ci": [
+                -9.18381136238279,
+                3.7037037037037033
+              ],
+              "gained": 16,
+              "groups": 158,
+              "hurt": 21,
+              "pp": -2.717391304347826
+            },
+            "F": {
+              "changed": 48,
+              "ci": [
+                -13.661777394305437,
+                0.5524861878453038
+              ],
+              "gained": 18,
+              "groups": 158,
+              "hurt": 30,
+              "pp": -6.521739130434782
+            },
+            "Fstar": {
+              "changed": 48,
+              "ci": [
+                -13.661777394305437,
+                0.5524861878453038
+              ],
+              "gained": 18,
+              "groups": 158,
+              "hurt": 30,
+              "pp": -6.521739130434782
+            },
+            "H": {
+              "changed": 50,
+              "ci": [
+                -8.696209587513934,
+                6.25
+              ],
+              "gained": 24,
+              "groups": 158,
+              "hurt": 26,
+              "pp": -1.0869565217391304
+            },
+            "J": {
+              "changed": 9,
+              "ci": [
+                -0.5524861878453038,
+                6.486486486486487
+              ],
+              "gained": 7,
+              "groups": 158,
+              "hurt": 2,
+              "pp": 2.717391304347826
+            },
+            "N": {
+              "changed": 6,
+              "ci": [
+                0.5524861878453038,
+                6.593406593406594
+              ],
+              "gained": 6,
+              "groups": 158,
+              "hurt": 0,
+              "pp": 3.260869565217391
+            },
+            "Q": {
+              "changed": 12,
+              "ci": [
+                -2.7624309392265194,
+                5.208938953488364
+              ],
+              "gained": 7,
+              "groups": 158,
+              "hurt": 5,
+              "pp": 1.0869565217391304
+            },
+            "S": {
+              "changed": 4,
+              "ci": [
+                -1.0638297872340425,
+                3.260869565217391
+              ],
+              "gained": 3,
+              "groups": 158,
+              "hurt": 1,
+              "pp": 1.0869565217391304
+            },
+            "Y": {
+              "changed": 46,
+              "ci": [
+                0.5181347150259068,
+                14.917127071823206
+              ],
+              "gained": 30,
+              "groups": 158,
+              "hurt": 16,
+              "pp": 7.608695652173914
+            }
+          }
+        },
+        "inputs": {
+          "A": 398,
+          "B": 398,
+          "BBh": 480,
+          "D": 480,
+          "F": 398,
+          "Fstar": 398,
+          "H": 480,
+          "J": 398,
+          "K": 398,
+          "M": 480,
+          "N": 398,
+          "Q": 398,
+          "S": 398,
+          "Y": 398
+        },
+        "same_text": {
+          "change": {
+            "both": {
+              "A": {
+                "macro": 0.65,
+                "raw": 10
+              },
+              "B": {
+                "macro": 0.75,
+                "raw": 10
+              },
+              "BBh": {
+                "macro": 0.8,
+                "raw": 12
+              },
+              "D": {
+                "macro": 0.65,
+                "raw": 9
+              },
+              "F": {
+                "macro": 0.85,
+                "raw": 12
+              },
+              "Fstar": {
+                "macro": 0.85,
+                "raw": 12
+              },
+              "H": {
+                "macro": 0.6,
+                "raw": 7
+              },
+              "J": {
+                "macro": 0.65,
+                "raw": 10
+              },
+              "K": {
+                "macro": 0.75,
+                "raw": 11
+              },
+              "N": {
+                "macro": 0.65,
+                "raw": 10
+              },
+              "Q": {
+                "macro": 0.7,
+                "raw": 11
+              },
+              "S": {
+                "macro": 0.65,
+                "raw": 9
+              },
+              "Y": {
+                "macro": 0.65,
+                "raw": 9
+              }
+            },
+            "pairs": 14,
+            "prompts": 10
+          },
+          "keep": {
+            "both": {
+              "A": {
+                "macro": 0.615,
+                "raw": 34
+              },
+              "B": {
+                "macro": 0.5633333333333332,
+                "raw": 37
+              },
+              "BBh": {
+                "macro": 0.6633333333333333,
+                "raw": 39
+              },
+              "D": {
+                "macro": 0.6033333333333333,
+                "raw": 27
+              },
+              "F": {
+                "macro": 0.6,
+                "raw": 34
+              },
+              "Fstar": {
+                "macro": 0.6,
+                "raw": 34
+              },
+              "H": {
+                "macro": 0.8,
+                "raw": 44
+              },
+              "J": {
+                "macro": 0.615,
+                "raw": 34
+              },
+              "K": {
+                "macro": 0.615,
+                "raw": 34
+              },
+              "N": {
+                "macro": 0.615,
+                "raw": 34
+              },
+              "Q": {
+                "macro": 0.665,
+                "raw": 35
+              },
+              "S": {
+                "macro": 0.5650000000000001,
+                "raw": 33
+              },
+              "Y": {
+                "macro": 0.5966666666666667,
+                "raw": 41
+              }
+            },
+            "pairs": 54,
+            "prompts": 20
+          }
+        }
+      },
+      "low": {
+        "M": {
+          "aligned": {
+            "all": 19,
+            "mean": 22.5
+          },
+          "all": {
+            "all": 198,
+            "mean": 209.25
+          },
+          "other": {
+            "all": 12,
+            "mean": 12.0
+          },
+          "pair": {
+            "all": 154,
+            "mean": 165.25
+          },
+          "reverse": {
+            "all": 135,
+            "mean": 142.75
+          },
+          "single": {
+            "all": 32,
+            "mean": 32.0
+          }
+        },
+        "counts": {
+          "aligned": {
+            "A": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 22,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 22,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 22,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 20,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "n": 26
+          },
+          "all": {
+            "A": {
+              "correct": 180,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 187,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 200,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 178,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 203,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 202,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 191,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 183,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 186,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 181,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 185,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 184,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 169,
+              "unanswered": 0
+            },
+            "n": 240
+          },
+          "left": {
+            "A": {
+              "correct": 80,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 93,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 82,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 96,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 88,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 88,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 72,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 84,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 81,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 79,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 80,
+              "unanswered": 0
+            },
+            "n": 109
+          },
+          "other": {
+            "A": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 10,
+              "unanswered": 0
+            },
+            "n": 15
+          },
+          "pair": {
+            "A": {
+              "correct": 135,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 142,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 156,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 142,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 157,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 157,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 147,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 138,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 141,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 140,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 139,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 124,
+              "unanswered": 0
+            },
+            "n": 184
+          },
+          "reverse": {
+            "A": {
+              "correct": 116,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 130,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 134,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 130,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 135,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 135,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 129,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 118,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 122,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 117,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 121,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 121,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 113,
+              "unanswered": 0
+            },
+            "n": 158
+          },
+          "right": {
+            "A": {
+              "correct": 100,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 94,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 118,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 82,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 115,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 114,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 119,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 99,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 100,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 100,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 106,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 98,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 89,
+              "unanswered": 0
+            },
+            "n": 131
+          },
+          "single": {
+            "A": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 32,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 26,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 32,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "n": 41
+          }
+        },
+        "gaps": {
+          "all": {
+            "A": {
+              "changed": 8,
+              "ci": [
+                0.4132231404958678,
+                5.0
+              ],
+              "gained": 7,
+              "groups": 199,
+              "hurt": 1,
+              "pp": 2.5
+            },
+            "B": {
+              "changed": 41,
+              "ci": [
+                -5.603448275862069,
+                4.721030042918455
+              ],
+              "gained": 20,
+              "groups": 199,
+              "hurt": 21,
+              "pp": -0.4166666666666667
+            },
+            "BBh": {
+              "changed": 66,
+              "ci": [
+                -12.134187657750749,
+                0.7968924302788832
+              ],
+              "gained": 26,
+              "groups": 199,
+              "hurt": 40,
+              "pp": -5.833333333333333
+            },
+            "D": {
+              "changed": 62,
+              "ci": [
+                -3.09743088426974,
+                9.95850622406639
+              ],
+              "gained": 35,
+              "groups": 199,
+              "hurt": 27,
+              "pp": 3.3333333333333335
+            },
+            "F": {
+              "changed": 51,
+              "ci": [
+                -12.704918032786885,
+                -1.5808720550247446
+              ],
+              "gained": 17,
+              "groups": 199,
+              "hurt": 34,
+              "pp": -7.083333333333333
+            },
+            "Fstar": {
+              "changed": 50,
+              "ci": [
+                -12.217441561777548,
+                -1.2095559657986803
+              ],
+              "gained": 17,
+              "groups": 199,
+              "hurt": 33,
+              "pp": -6.666666666666667
+            },
+            "H": {
+              "changed": 67,
+              "ci": [
+                -8.898519522404447,
+                4.615546218487393
+              ],
+              "gained": 31,
+              "groups": 199,
+              "hurt": 36,
+              "pp": -2.083333333333333
+            },
+            "J": {
+              "changed": 7,
+              "ci": [
+                -0.8511547554100745,
+                3.4334763948497855
+              ],
+              "gained": 5,
+              "groups": 199,
+              "hurt": 2,
+              "pp": 1.25
+            },
+            "N": {
+              "changed": 7,
+              "ci": [
+                0.0,
+                4.435483870967742
+              ],
+              "gained": 6,
+              "groups": 199,
+              "hurt": 1,
+              "pp": 2.083333333333333
+            },
+            "Q": {
+              "changed": 15,
+              "ci": [
+                -2.608695652173913,
+                3.5999999999999996
+              ],
+              "gained": 8,
+              "groups": 199,
+              "hurt": 7,
+              "pp": 0.4166666666666667
+            },
+            "S": {
+              "changed": 4,
+              "ci": [
+                -0.8333333333333334,
+                2.5210084033613445
+              ],
+              "gained": 3,
+              "groups": 199,
+              "hurt": 1,
+              "pp": 0.8333333333333334
+            },
+            "Y": {
+              "changed": 49,
+              "ci": [
+                1.6129032258064515,
+                12.903225806451612
+              ],
+              "gained": 33,
+              "groups": 199,
+              "hurt": 16,
+              "pp": 7.083333333333333
+            }
+          },
+          "pair": {
+            "A": {
+              "changed": 8,
+              "ci": [
+                0.5319148936170213,
+                6.417112299465241
+              ],
+              "gained": 7,
+              "groups": 158,
+              "hurt": 1,
+              "pp": 3.260869565217391
+            },
+            "B": {
+              "changed": 41,
+              "ci": [
+                -7.368421052631578,
+                6.315789473684211
+              ],
+              "gained": 20,
+              "groups": 158,
+              "hurt": 21,
+              "pp": -0.5434782608695652
+            },
+            "BBh": {
+              "changed": 49,
+              "ci": [
+                -15.384615384615385,
+                -1.098901098901099
+              ],
+              "gained": 17,
+              "groups": 158,
+              "hurt": 32,
+              "pp": -8.152173913043478
+            },
+            "D": {
+              "changed": 41,
+              "ci": [
+                -7.368421052631578,
+                6.315789473684211
+              ],
+              "gained": 20,
+              "groups": 158,
+              "hurt": 21,
+              "pp": -0.5434782608695652
+            },
+            "F": {
+              "changed": 50,
+              "ci": [
+                -15.934065934065933,
+                -1.6042780748663104
+              ],
+              "gained": 17,
+              "groups": 158,
+              "hurt": 33,
+              "pp": -8.695652173913043
+            },
+            "Fstar": {
+              "changed": 50,
+              "ci": [
+                -15.934065934065933,
+                -1.6042780748663104
+              ],
+              "gained": 17,
+              "groups": 158,
+              "hurt": 33,
+              "pp": -8.695652173913043
+            },
+            "H": {
+              "changed": 50,
+              "ci": [
+                -10.869846812345124,
+                3.932584269662921
+              ],
+              "gained": 22,
+              "groups": 158,
+              "hurt": 28,
+              "pp": -3.260869565217391
+            },
+            "J": {
+              "changed": 7,
+              "ci": [
+                -1.1111111111111112,
+                4.519774011299435
+              ],
+              "gained": 5,
+              "groups": 158,
+              "hurt": 2,
+              "pp": 1.6304347826086956
+            },
+            "N": {
+              "changed": 7,
+              "ci": [
+                0.0,
+                5.649717514124294
+              ],
+              "gained": 6,
+              "groups": 158,
+              "hurt": 1,
+              "pp": 2.717391304347826
+            },
+            "Q": {
+              "changed": 15,
+              "ci": [
+                -3.763440860215054,
+                4.678362573099415
+              ],
+              "gained": 8,
+              "groups": 158,
+              "hurt": 7,
+              "pp": 0.5434782608695652
+            },
+            "S": {
+              "changed": 4,
+              "ci": [
+                -1.0752688172043012,
+                3.2971586424625037
+              ],
+              "gained": 3,
+              "groups": 158,
+              "hurt": 1,
+              "pp": 1.0869565217391304
+            },
+            "Y": {
+              "changed": 49,
+              "ci": [
+                2.094240837696335,
+                16.574585635359114
+              ],
+              "gained": 33,
+              "groups": 158,
+              "hurt": 16,
+              "pp": 9.239130434782608
+            }
+          }
+        },
+        "inputs": {
+          "A": 398,
+          "B": 398,
+          "BBh": 480,
+          "D": 480,
+          "F": 398,
+          "Fstar": 398,
+          "H": 480,
+          "J": 398,
+          "K": 398,
+          "M": 480,
+          "N": 398,
+          "Q": 398,
+          "S": 398,
+          "Y": 398
+        },
+        "same_text": {
+          "change": {
+            "both": {
+              "A": {
+                "macro": 0.55,
+                "raw": 9
+              },
+              "B": {
+                "macro": 0.75,
+                "raw": 10
+              },
+              "BBh": {
+                "macro": 0.8,
+                "raw": 12
+              },
+              "D": {
+                "macro": 0.65,
+                "raw": 9
+              },
+              "F": {
+                "macro": 0.85,
+                "raw": 12
+              },
+              "Fstar": {
+                "macro": 0.85,
+                "raw": 12
+              },
+              "H": {
+                "macro": 0.6,
+                "raw": 7
+              },
+              "J": {
+                "macro": 0.5,
+                "raw": 8
+              },
+              "K": {
+                "macro": 0.65,
+                "raw": 10
+              },
+              "N": {
+                "macro": 0.55,
+                "raw": 9
+              },
+              "Q": {
+                "macro": 0.6,
+                "raw": 10
+              },
+              "S": {
+                "macro": 0.6,
+                "raw": 9
+              },
+              "Y": {
+                "macro": 0.65,
+                "raw": 9
+              }
+            },
+            "pairs": 14,
+            "prompts": 10
+          },
+          "keep": {
+            "both": {
+              "A": {
+                "macro": 0.615,
+                "raw": 34
+              },
+              "B": {
+                "macro": 0.46333333333333326,
+                "raw": 35
+              },
+              "BBh": {
+                "macro": 0.6633333333333333,
+                "raw": 39
+              },
+              "D": {
+                "macro": 0.5033333333333333,
+                "raw": 25
+              },
+              "F": {
+                "macro": 0.6,
+                "raw": 34
+              },
+              "Fstar": {
+                "macro": 0.6,
+                "raw": 34
+              },
+              "H": {
+                "macro": 0.8,
+                "raw": 44
+              },
+              "J": {
+                "macro": 0.5650000000000001,
+                "raw": 33
+              },
+              "K": {
+                "macro": 0.615,
+                "raw": 34
+              },
+              "N": {
+                "macro": 0.615,
+                "raw": 34
+              },
+              "Q": {
+                "macro": 0.665,
+                "raw": 35
+              },
+              "S": {
+                "macro": 0.615,
+                "raw": 34
+              },
+              "Y": {
+                "macro": 0.53,
+                "raw": 35
+              }
+            },
+            "pairs": 54,
+            "prompts": 20
+          }
+        }
+      },
+      "source": {
+        "action": {
+          "A": 146,
+          "J": 147,
+          "K": 145,
+          "N": 145,
+          "Q": 146,
+          "S": 144
+        },
+        "counts": {
+          "aligned": {
+            "A": {
+              "correct": 34,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 24,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 32,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 34,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 34,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 32,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 23,
+              "unanswered": 0
+            },
+            "n": 49
+          },
+          "all": {
+            "A": {
+              "correct": 146,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 125,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 147,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 145,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 145,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 146,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 144,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 137,
+              "unanswered": 0
+            },
+            "n": 198
+          },
+          "first": {
+            "A": {
+              "correct": 57,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 49,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 59,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 55,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 56,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 57,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 53,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 54,
+              "unanswered": 0
+            },
+            "n": 84
+          },
+          "left": {
+            "A": {
+              "correct": 60,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 60,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 61,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 58,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 60,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 60,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 58,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 63,
+              "unanswered": 0
+            },
+            "n": 81
+          },
+          "reverse": {
+            "A": {
+              "correct": 112,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 101,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 115,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 111,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 111,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 111,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 112,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 114,
+              "unanswered": 0
+            },
+            "n": 149
+          },
+          "right": {
+            "A": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 65,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 87,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 85,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 74,
+              "unanswered": 0
+            },
+            "n": 117
+          },
+          "second": {
+            "A": {
+              "correct": 89,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 76,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 88,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 90,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 89,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 89,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 91,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 83,
+              "unanswered": 0
+            },
+            "n": 114
+          }
+        },
+        "full": {
+          "K": {
+            "energy": 119.82674370773391,
+            "label": 0.7508217690308157,
+            "second": 13.179186660624934
+          },
+          "N": {
+            "energy": 94.31506093581201,
+            "label": 0.9859512225218283,
+            "second": 31.946171322274996
+          },
+          "Q": {
+            "energy": 116.3465300234232,
+            "label": 0.7801801655458346,
+            "second": 10.805171162547161
+          },
+          "S": {
+            "energy": 164.79052424314597,
+            "label": 0.505721658474383,
+            "second": 19.629495819236325
+          }
+        },
+        "gaps": {
+          "all": {
+            "A": {
+              "changed": 9,
+              "ci": [
+                -3.930192335999215,
+                2.575107296137339
+              ],
+              "gained": 4,
+              "groups": 50,
+              "hurt": 5,
+              "pp": -0.5050505050505051
+            },
+            "D": {
+              "changed": 66,
+              "ci": [
+                3.260869565217391,
+                17.061611374407583
+              ],
+              "gained": 43,
+              "groups": 50,
+              "hurt": 23,
+              "pp": 10.1010101010101
+            },
+            "J": {
+              "changed": 10,
+              "ci": [
+                -4.2424957118353355,
+                2.083333333333333
+              ],
+              "gained": 4,
+              "groups": 50,
+              "hurt": 6,
+              "pp": -1.0101010101010102
+            },
+            "N": {
+              "changed": 8,
+              "ci": [
+                -3.260869565217391,
+                2.955665024630542
+              ],
+              "gained": 4,
+              "groups": 50,
+              "hurt": 4,
+              "pp": 0.0
+            },
+            "Q": {
+              "changed": 11,
+              "ci": [
+                -3.9132566069906227,
+                2.6455026455026456
+              ],
+              "gained": 5,
+              "groups": 50,
+              "hurt": 6,
+              "pp": -0.5050505050505051
+            },
+            "S": {
+              "changed": 3,
+              "ci": [
+                -1.0582010582010581,
+                2.395570305172782
+              ],
+              "gained": 2,
+              "groups": 50,
+              "hurt": 1,
+              "pp": 0.5050505050505051
+            },
+            "Y": {
+              "changed": 66,
+              "ci": [
+                -3.4482758620689653,
+                11.76470588235294
+              ],
+              "gained": 37,
+              "groups": 50,
+              "hurt": 29,
+              "pp": 4.040404040404041
+            }
+          }
+        }
+      }
+    },
+    "q8": {
+      "high": {
+        "M": {
+          "aligned": {
+            "all": 19,
+            "mean": 21.5
+          },
+          "all": {
+            "all": 194,
+            "mean": 203.0
+          },
+          "other": {
+            "all": 11,
+            "mean": 11.0
+          },
+          "pair": {
+            "all": 153,
+            "mean": 162.0
+          },
+          "reverse": {
+            "all": 134,
+            "mean": 140.5
+          },
+          "single": {
+            "all": 30,
+            "mean": 30.0
+          }
+        },
+        "counts": {
+          "aligned": {
+            "A": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 22,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 16,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 17,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 16,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 16,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 16,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 13,
+              "unanswered": 0
+            },
+            "n": 26
+          },
+          "all": {
+            "A": {
+              "correct": 189,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 160,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 199,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 153,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 202,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 202,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 187,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 187,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 189,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 184,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 189,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 189,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 183,
+              "unanswered": 0
+            },
+            "n": 240
+          },
+          "left": {
+            "A": {
+              "correct": 87,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 49,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 83,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 45,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 85,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 85,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 71,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 88,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 87,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 89,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 88,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 88,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 89,
+              "unanswered": 0
+            },
+            "n": 109
+          },
+          "other": {
+            "A": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "n": 15
+          },
+          "pair": {
+            "A": {
+              "correct": 142,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 113,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 158,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 113,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 155,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 155,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 146,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 140,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 142,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 137,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 142,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 142,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "n": 184
+          },
+          "reverse": {
+            "A": {
+              "correct": 124,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 94,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 94,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 130,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 123,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 126,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 121,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 124,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 126,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 123,
+              "unanswered": 0
+            },
+            "n": 158
+          },
+          "right": {
+            "A": {
+              "correct": 102,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 111,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 116,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 108,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 117,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 117,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 116,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 99,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 102,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 95,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 101,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 101,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 94,
+              "unanswered": 0
+            },
+            "n": 131
+          },
+          "single": {
+            "A": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 30,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 28,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 30,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "n": 41
+          }
+        },
+        "gaps": {
+          "all": {
+            "A": {
+              "changed": 4,
+              "ci": [
+                -1.6877637130801686,
+                1.6666666666666667
+              ],
+              "gained": 2,
+              "groups": 199,
+              "hurt": 2,
+              "pp": 0.0
+            },
+            "B": {
+              "changed": 91,
+              "ci": [
+                4.132231404958678,
+                20.089285714285715
+              ],
+              "gained": 60,
+              "groups": 199,
+              "hurt": 31,
+              "pp": 12.083333333333334
+            },
+            "BBh": {
+              "changed": 70,
+              "ci": [
+                -11.475758632717126,
+                3.043727182210418
+              ],
+              "gained": 30,
+              "groups": 199,
+              "hurt": 40,
+              "pp": -4.166666666666666
+            },
+            "D": {
+              "changed": 106,
+              "ci": [
+                6.692913385826772,
+                23.40446639648767
+              ],
+              "gained": 71,
+              "groups": 199,
+              "hurt": 35,
+              "pp": 15.0
+            },
+            "F": {
+              "changed": 51,
+              "ci": [
+                -11.618749105737587,
+                0.8064516129032258
+              ],
+              "gained": 19,
+              "groups": 199,
+              "hurt": 32,
+              "pp": -5.416666666666667
+            },
+            "Fstar": {
+              "changed": 51,
+              "ci": [
+                -11.618749105737587,
+                0.8064516129032258
+              ],
+              "gained": 19,
+              "groups": 199,
+              "hurt": 32,
+              "pp": -5.416666666666667
+            },
+            "H": {
+              "changed": 74,
+              "ci": [
+                -6.097560975609756,
+                8.11965811965812
+              ],
+              "gained": 38,
+              "groups": 199,
+              "hurt": 36,
+              "pp": 0.8333333333333334
+            },
+            "J": {
+              "changed": 6,
+              "ci": [
+                -1.2195121951219512,
+                2.966417237648751
+              ],
+              "gained": 4,
+              "groups": 199,
+              "hurt": 2,
+              "pp": 0.8333333333333334
+            },
+            "N": {
+              "changed": 15,
+              "ci": [
+                -0.8928571428571428,
+                5.327868852459016
+              ],
+              "gained": 10,
+              "groups": 199,
+              "hurt": 5,
+              "pp": 2.083333333333333
+            },
+            "Q": {
+              "changed": 10,
+              "ci": [
+                -2.6200873362445414,
+                2.575107296137339
+              ],
+              "gained": 5,
+              "groups": 199,
+              "hurt": 5,
+              "pp": 0.0
+            },
+            "S": {
+              "changed": 8,
+              "ci": [
+                -2.262486126526082,
+                2.4098814613291846
+              ],
+              "gained": 4,
+              "groups": 199,
+              "hurt": 4,
+              "pp": 0.0
+            },
+            "Y": {
+              "changed": 48,
+              "ci": [
+                -3.200321285140562,
+                8.4070796460177
+              ],
+              "gained": 27,
+              "groups": 199,
+              "hurt": 21,
+              "pp": 2.5
+            }
+          },
+          "pair": {
+            "A": {
+              "changed": 4,
+              "ci": [
+                -2.209944751381215,
+                2.185792349726776
+              ],
+              "gained": 2,
+              "groups": 158,
+              "hurt": 2,
+              "pp": 0.0
+            },
+            "B": {
+              "changed": 91,
+              "ci": [
+                5.3185231539424285,
+                26.064407955596664
+              ],
+              "gained": 60,
+              "groups": 158,
+              "hurt": 31,
+              "pp": 15.760869565217392
+            },
+            "BBh": {
+              "changed": 50,
+              "ci": [
+                -16.75977653631285,
+                -0.5494505494505495
+              ],
+              "gained": 17,
+              "groups": 158,
+              "hurt": 33,
+              "pp": -8.695652173913043
+            },
+            "D": {
+              "changed": 91,
+              "ci": [
+                5.3185231539424285,
+                26.064407955596664
+              ],
+              "gained": 60,
+              "groups": 158,
+              "hurt": 31,
+              "pp": 15.760869565217392
+            },
+            "F": {
+              "changed": 51,
+              "ci": [
+                -15.254460303300624,
+                1.0810810810810811
+              ],
+              "gained": 19,
+              "groups": 158,
+              "hurt": 32,
+              "pp": -7.065217391304348
+            },
+            "Fstar": {
+              "changed": 51,
+              "ci": [
+                -15.254460303300624,
+                1.0810810810810811
+              ],
+              "gained": 19,
+              "groups": 158,
+              "hurt": 32,
+              "pp": -7.065217391304348
+            },
+            "H": {
+              "changed": 54,
+              "ci": [
+                -10.101144422952933,
+                5.747126436781609
+              ],
+              "gained": 25,
+              "groups": 158,
+              "hurt": 29,
+              "pp": -2.1739130434782608
+            },
+            "J": {
+              "changed": 6,
+              "ci": [
+                -1.5957446808510638,
+                3.825136612021858
+              ],
+              "gained": 4,
+              "groups": 158,
+              "hurt": 2,
+              "pp": 1.0869565217391304
+            },
+            "N": {
+              "changed": 15,
+              "ci": [
+                -1.1428571428571428,
+                6.951871657754011
+              ],
+              "gained": 10,
+              "groups": 158,
+              "hurt": 5,
+              "pp": 2.717391304347826
+            },
+            "Q": {
+              "changed": 10,
+              "ci": [
+                -3.296703296703297,
+                3.389830508474576
+              ],
+              "gained": 5,
+              "groups": 158,
+              "hurt": 5,
+              "pp": 0.0
+            },
+            "S": {
+              "changed": 8,
+              "ci": [
+                -3.061224489795918,
+                2.9415386844392875
+              ],
+              "gained": 4,
+              "groups": 158,
+              "hurt": 4,
+              "pp": 0.0
+            },
+            "Y": {
+              "changed": 48,
+              "ci": [
+                -4.167212041884816,
+                10.919540229885058
+              ],
+              "gained": 27,
+              "groups": 158,
+              "hurt": 21,
+              "pp": 3.260869565217391
+            }
+          }
+        },
+        "inputs": {
+          "A": 398,
+          "B": 398,
+          "BBh": 480,
+          "D": 480,
+          "F": 398,
+          "Fstar": 398,
+          "H": 480,
+          "J": 398,
+          "K": 398,
+          "M": 480,
+          "N": 398,
+          "Q": 398,
+          "S": 398,
+          "Y": 398
+        },
+        "same_text": {
+          "change": {
+            "both": {
+              "A": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "B": {
+                "macro": 0.3,
+                "raw": 5
+              },
+              "BBh": {
+                "macro": 0.65,
+                "raw": 9
+              },
+              "D": {
+                "macro": 0.15,
+                "raw": 3
+              },
+              "F": {
+                "macro": 0.6,
+                "raw": 9
+              },
+              "Fstar": {
+                "macro": 0.6,
+                "raw": 9
+              },
+              "H": {
+                "macro": 0.4,
+                "raw": 6
+              },
+              "J": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "K": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "N": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "Q": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "S": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "Y": {
+                "macro": 0.55,
+                "raw": 8
+              }
+            },
+            "pairs": 14,
+            "prompts": 10
+          },
+          "keep": {
+            "both": {
+              "A": {
+                "macro": 0.5316666666666666,
+                "raw": 37
+              },
+              "B": {
+                "macro": 0.4533333333333333,
+                "raw": 28
+              },
+              "BBh": {
+                "macro": 0.8099999999999999,
+                "raw": 39
+              },
+              "D": {
+                "macro": 0.3833333333333333,
+                "raw": 23
+              },
+              "F": {
+                "macro": 0.71,
+                "raw": 37
+              },
+              "Fstar": {
+                "macro": 0.71,
+                "raw": 37
+              },
+              "H": {
+                "macro": 0.8666666666666666,
+                "raw": 50
+              },
+              "J": {
+                "macro": 0.5816666666666667,
+                "raw": 38
+              },
+              "K": {
+                "macro": 0.5316666666666666,
+                "raw": 37
+              },
+              "N": {
+                "macro": 0.615,
+                "raw": 40
+              },
+              "Q": {
+                "macro": 0.615,
+                "raw": 40
+              },
+              "S": {
+                "macro": 0.6316666666666666,
+                "raw": 39
+              },
+              "Y": {
+                "macro": 0.7,
+                "raw": 48
+              }
+            },
+            "pairs": 54,
+            "prompts": 20
+          }
+        }
+      },
+      "low": {
+        "M": {
+          "aligned": {
+            "all": 19,
+            "mean": 21.5
+          },
+          "all": {
+            "all": 194,
+            "mean": 203.0
+          },
+          "other": {
+            "all": 11,
+            "mean": 11.0
+          },
+          "pair": {
+            "all": 153,
+            "mean": 162.0
+          },
+          "reverse": {
+            "all": 134,
+            "mean": 140.5
+          },
+          "single": {
+            "all": 30,
+            "mean": 30.0
+          }
+        },
+        "counts": {
+          "aligned": {
+            "A": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 22,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 18,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 19,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 16,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 17,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 17,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 16,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 17,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 17,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "n": 26
+          },
+          "all": {
+            "A": {
+              "correct": 182,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 160,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 199,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 155,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 202,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 201,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 187,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 183,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 185,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 181,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 184,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 187,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 178,
+              "unanswered": 0
+            },
+            "n": 240
+          },
+          "left": {
+            "A": {
+              "correct": 84,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 49,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 83,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 46,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 85,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 84,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 71,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 85,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 87,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 85,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 88,
+              "unanswered": 0
+            },
+            "n": 109
+          },
+          "other": {
+            "A": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 12,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 11,
+              "unanswered": 0
+            },
+            "n": 15
+          },
+          "pair": {
+            "A": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 114,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 158,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 114,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 155,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 155,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 146,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 137,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 139,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 135,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 138,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 141,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 132,
+              "unanswered": 0
+            },
+            "n": 184
+          },
+          "reverse": {
+            "A": {
+              "correct": 118,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 96,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 96,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 130,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 120,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 122,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 119,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 121,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 124,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 120,
+              "unanswered": 0
+            },
+            "n": 158
+          },
+          "right": {
+            "A": {
+              "correct": 98,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 111,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 116,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 109,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 117,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 117,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 116,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 97,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 100,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 94,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 98,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 102,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 90,
+              "unanswered": 0
+            },
+            "n": 131
+          },
+          "single": {
+            "A": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "B": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "BBh": {
+              "correct": 30,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 30,
+              "unanswered": 0
+            },
+            "F": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Fstar": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "H": {
+              "correct": 30,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 35,
+              "unanswered": 0
+            },
+            "n": 41
+          }
+        },
+        "gaps": {
+          "all": {
+            "A": {
+              "changed": 5,
+              "ci": [
+                -0.42194092827004215,
+                3.1533757077235305
+              ],
+              "gained": 4,
+              "groups": 199,
+              "hurt": 1,
+              "pp": 1.25
+            },
+            "B": {
+              "changed": 93,
+              "ci": [
+                2.127659574468085,
+                18.803418803418804
+              ],
+              "gained": 59,
+              "groups": 199,
+              "hurt": 34,
+              "pp": 10.416666666666668
+            },
+            "BBh": {
+              "changed": 76,
+              "ci": [
+                -13.191489361702127,
+                1.3100436681222707
+              ],
+              "gained": 31,
+              "groups": 199,
+              "hurt": 45,
+              "pp": -5.833333333333333
+            },
+            "D": {
+              "changed": 108,
+              "ci": [
+                3.6885245901639343,
+                21.45922746781116
+              ],
+              "gained": 69,
+              "groups": 199,
+              "hurt": 39,
+              "pp": 12.5
+            },
+            "F": {
+              "changed": 59,
+              "ci": [
+                -13.333333333333334,
+                -0.851063829787234
+              ],
+              "gained": 21,
+              "groups": 199,
+              "hurt": 38,
+              "pp": -7.083333333333333
+            },
+            "Fstar": {
+              "changed": 58,
+              "ci": [
+                -13.169293406882058,
+                0.0
+              ],
+              "gained": 21,
+              "groups": 199,
+              "hurt": 37,
+              "pp": -6.666666666666667
+            },
+            "H": {
+              "changed": 74,
+              "ci": [
+                -7.723577235772358,
+                6.585042342618091
+              ],
+              "gained": 36,
+              "groups": 199,
+              "hurt": 38,
+              "pp": -0.8333333333333334
+            },
+            "J": {
+              "changed": 6,
+              "ci": [
+                -1.2195121951219512,
+                2.941176470588235
+              ],
+              "gained": 4,
+              "groups": 199,
+              "hurt": 2,
+              "pp": 0.8333333333333334
+            },
+            "N": {
+              "changed": 14,
+              "ci": [
+                -1.2711864406779663,
+                4.918400352863333
+              ],
+              "gained": 9,
+              "groups": 199,
+              "hurt": 5,
+              "pp": 1.6666666666666667
+            },
+            "Q": {
+              "changed": 7,
+              "ci": [
+                -1.7094017094017095,
+                2.608695652173913
+              ],
+              "gained": 4,
+              "groups": 199,
+              "hurt": 3,
+              "pp": 0.4166666666666667
+            },
+            "S": {
+              "changed": 4,
+              "ci": [
+                -2.553191489361702,
+                0.8130081300813009
+              ],
+              "gained": 1,
+              "groups": 199,
+              "hurt": 3,
+              "pp": -0.8333333333333334
+            },
+            "Y": {
+              "changed": 47,
+              "ci": [
+                -2.4896265560165975,
+                8.511286974571863
+              ],
+              "gained": 27,
+              "groups": 199,
+              "hurt": 20,
+              "pp": 2.9166666666666665
+            }
+          },
+          "pair": {
+            "A": {
+              "changed": 5,
+              "ci": [
+                -0.5524861878453038,
+                4.232804232804233
+              ],
+              "gained": 4,
+              "groups": 158,
+              "hurt": 1,
+              "pp": 1.6304347826086956
+            },
+            "B": {
+              "changed": 93,
+              "ci": [
+                2.824858757062147,
+                24.176267281105982
+              ],
+              "gained": 59,
+              "groups": 158,
+              "hurt": 34,
+              "pp": 13.586956521739129
+            },
+            "BBh": {
+              "changed": 55,
+              "ci": [
+                -18.784530386740332,
+                -1.7140422077922115
+              ],
+              "gained": 18,
+              "groups": 158,
+              "hurt": 37,
+              "pp": -10.326086956521738
+            },
+            "D": {
+              "changed": 93,
+              "ci": [
+                2.824858757062147,
+                24.176267281105982
+              ],
+              "gained": 59,
+              "groups": 158,
+              "hurt": 34,
+              "pp": 13.586956521739129
+            },
+            "F": {
+              "changed": 58,
+              "ci": [
+                -17.582417582417584,
+                0.0
+              ],
+              "gained": 21,
+              "groups": 158,
+              "hurt": 37,
+              "pp": -8.695652173913043
+            },
+            "Fstar": {
+              "changed": 58,
+              "ci": [
+                -17.582417582417584,
+                0.0
+              ],
+              "gained": 21,
+              "groups": 158,
+              "hurt": 37,
+              "pp": -8.695652173913043
+            },
+            "H": {
+              "changed": 53,
+              "ci": [
+                -11.64021164021164,
+                4.00057471264367
+              ],
+              "gained": 23,
+              "groups": 158,
+              "hurt": 30,
+              "pp": -3.804347826086957
+            },
+            "J": {
+              "changed": 6,
+              "ci": [
+                -1.5625,
+                3.867403314917127
+              ],
+              "gained": 4,
+              "groups": 158,
+              "hurt": 2,
+              "pp": 1.0869565217391304
+            },
+            "N": {
+              "changed": 14,
+              "ci": [
+                -1.6483516483516485,
+                6.383287976249377
+              ],
+              "gained": 9,
+              "groups": 158,
+              "hurt": 5,
+              "pp": 2.1739130434782608
+            },
+            "Q": {
+              "changed": 7,
+              "ci": [
+                -2.197802197802198,
+                3.389830508474576
+              ],
+              "gained": 4,
+              "groups": 158,
+              "hurt": 3,
+              "pp": 0.5434782608695652
+            },
+            "S": {
+              "changed": 4,
+              "ci": [
+                -3.35195530726257,
+                1.0582010582010581
+              ],
+              "gained": 1,
+              "groups": 158,
+              "hurt": 3,
+              "pp": -1.0869565217391304
+            },
+            "Y": {
+              "changed": 47,
+              "ci": [
+                -3.260869565217391,
+                11.11111111111111
+              ],
+              "gained": 27,
+              "groups": 158,
+              "hurt": 20,
+              "pp": 3.804347826086957
+            }
+          }
+        },
+        "inputs": {
+          "A": 398,
+          "B": 398,
+          "BBh": 480,
+          "D": 480,
+          "F": 398,
+          "Fstar": 398,
+          "H": 480,
+          "J": 398,
+          "K": 398,
+          "M": 480,
+          "N": 398,
+          "Q": 398,
+          "S": 398,
+          "Y": 398
+        },
+        "same_text": {
+          "change": {
+            "both": {
+              "A": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "B": {
+                "macro": 0.3,
+                "raw": 5
+              },
+              "BBh": {
+                "macro": 0.65,
+                "raw": 9
+              },
+              "D": {
+                "macro": 0.3,
+                "raw": 5
+              },
+              "F": {
+                "macro": 0.6,
+                "raw": 9
+              },
+              "Fstar": {
+                "macro": 0.6,
+                "raw": 9
+              },
+              "H": {
+                "macro": 0.4,
+                "raw": 6
+              },
+              "J": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "K": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "N": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "Q": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "S": {
+                "macro": 0.6,
+                "raw": 8
+              },
+              "Y": {
+                "macro": 0.45,
+                "raw": 7
+              }
+            },
+            "pairs": 14,
+            "prompts": 10
+          },
+          "keep": {
+            "both": {
+              "A": {
+                "macro": 0.515,
+                "raw": 32
+              },
+              "B": {
+                "macro": 0.55,
+                "raw": 29
+              },
+              "BBh": {
+                "macro": 0.8099999999999999,
+                "raw": 39
+              },
+              "D": {
+                "macro": 0.53,
+                "raw": 25
+              },
+              "F": {
+                "macro": 0.71,
+                "raw": 37
+              },
+              "Fstar": {
+                "macro": 0.7033333333333334,
+                "raw": 35
+              },
+              "H": {
+                "macro": 0.8666666666666666,
+                "raw": 50
+              },
+              "J": {
+                "macro": 0.5650000000000001,
+                "raw": 33
+              },
+              "K": {
+                "macro": 0.515,
+                "raw": 32
+              },
+              "N": {
+                "macro": 0.5983333333333333,
+                "raw": 35
+              },
+              "Q": {
+                "macro": 0.5483333333333333,
+                "raw": 34
+              },
+              "S": {
+                "macro": 0.515,
+                "raw": 32
+              },
+              "Y": {
+                "macro": 0.5633333333333332,
+                "raw": 37
+              }
+            },
+            "pairs": 54,
+            "prompts": 20
+          }
+        }
+      },
+      "source": {
+        "action": {
+          "A": 133,
+          "J": 136,
+          "K": 137,
+          "N": 134,
+          "Q": 131,
+          "S": 142
+        },
+        "counts": {
+          "aligned": {
+            "A": {
+              "correct": 31,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 30,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 32,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 33,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 32,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 30,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 33,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 21,
+              "unanswered": 0
+            },
+            "n": 49
+          },
+          "all": {
+            "A": {
+              "correct": 135,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 101,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 138,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 139,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 136,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 133,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 144,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 121,
+              "unanswered": 0
+            },
+            "n": 198
+          },
+          "first": {
+            "A": {
+              "correct": 61,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 44,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 64,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 63,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 59,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 61,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 68,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 47,
+              "unanswered": 0
+            },
+            "n": 84
+          },
+          "left": {
+            "A": {
+              "correct": 56,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 17,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 57,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 56,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 57,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 56,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 58,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 59,
+              "unanswered": 0
+            },
+            "n": 81
+          },
+          "reverse": {
+            "A": {
+              "correct": 104,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 71,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 106,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 106,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 104,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 103,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 111,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 100,
+              "unanswered": 0
+            },
+            "n": 149
+          },
+          "right": {
+            "A": {
+              "correct": 79,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 84,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 81,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 83,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 79,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 77,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 86,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 62,
+              "unanswered": 0
+            },
+            "n": 117
+          },
+          "second": {
+            "A": {
+              "correct": 74,
+              "unanswered": 0
+            },
+            "D": {
+              "correct": 57,
+              "unanswered": 0
+            },
+            "J": {
+              "correct": 74,
+              "unanswered": 0
+            },
+            "K": {
+              "correct": 76,
+              "unanswered": 0
+            },
+            "N": {
+              "correct": 77,
+              "unanswered": 0
+            },
+            "Q": {
+              "correct": 72,
+              "unanswered": 0
+            },
+            "S": {
+              "correct": 76,
+              "unanswered": 0
+            },
+            "Y": {
+              "correct": 74,
+              "unanswered": 0
+            },
+            "n": 114
+          }
+        },
+        "full": {
+          "K": {
+            "energy": 49.92830658534183,
+            "label": 0.7125365040195398,
+            "second": 4.243283017466032
+          },
+          "N": {
+            "energy": 38.73881454998817,
+            "label": 0.9083934311106447,
+            "second": 26.978063748968935
+          },
+          "Q": {
+            "energy": 42.055691101532595,
+            "label": 0.8578568872347586,
+            "second": 4.411601850914789
+          },
+          "S": {
+            "energy": 66.84804956612133,
+            "label": 0.5057505017241438,
+            "second": 5.7457653581354675
+          }
+        },
+        "gaps": {
+          "all": {
+            "A": {
+              "changed": 10,
+              "ci": [
+                -0.5376344086021506,
+                4.918032786885246
+              ],
+              "gained": 7,
+              "groups": 50,
+              "hurt": 3,
+              "pp": 2.0202020202020203
+            },
+            "D": {
+              "changed": 104,
+              "ci": [
+                9.090909090909092,
+                28.846153846153843
+              ],
+              "gained": 71,
+              "groups": 50,
+              "hurt": 33,
+              "pp": 19.19191919191919
+            },
+            "J": {
+              "changed": 7,
+              "ci": [
+                -1.7543859649122806,
+                2.5906735751295336
+              ],
+              "gained": 4,
+              "groups": 50,
+              "hurt": 3,
+              "pp": 0.5050505050505051
+            },
+            "N": {
+              "changed": 19,
+              "ci": [
+                -2.183465769441859,
+                5.58145437374572
+              ],
+              "gained": 11,
+              "groups": 50,
+              "hurt": 8,
+              "pp": 1.5151515151515151
+            },
+            "Q": {
+              "changed": 10,
+              "ci": [
+                0.5102040816326531,
+                5.769230769230769
+              ],
+              "gained": 8,
+              "groups": 50,
+              "hurt": 2,
+              "pp": 3.0303030303030303
+            },
+            "S": {
+              "changed": 9,
+              "ci": [
+                -5.027932960893855,
+                -0.5208333333333333
+              ],
+              "gained": 2,
+              "groups": 50,
+              "hurt": 7,
+              "pp": -2.525252525252525
+            },
+            "Y": {
+              "changed": 72,
+              "ci": [
+                1.5542038352652103,
+                17.98999309868874
+              ],
+              "gained": 45,
+              "groups": 50,
+              "hurt": 27,
+              "pp": 9.090909090909092
+            }
+          }
+        }
+      }
+    }
+  }
+}
