@@ -1,0 +1,2364 @@
+{
+  "geometry": {
+    "active_foot": {
+      "cross": 24,
+      "majority": 6,
+      "moved_overlap": 20,
+      "moved_self": 2,
+      "n": 154,
+      "overlap": 37,
+      "same": 0
+    },
+    "active_hand": {
+      "cross": 48,
+      "majority": 2,
+      "moved_overlap": 5,
+      "moved_self": 0,
+      "n": 163,
+      "overlap": 9,
+      "same": 0
+    },
+    "active_leg": {
+      "cross": 11,
+      "majority": 2,
+      "moved_overlap": 4,
+      "moved_self": 2,
+      "n": 82,
+      "overlap": 6,
+      "same": 1
+    },
+    "eligible": {
+      "cross": 83,
+      "majority": 10,
+      "moved_overlap": 29,
+      "moved_self": 4,
+      "n": 399,
+      "overlap": 52,
+      "same": 1
+    },
+    "foot": {
+      "cross": 24,
+      "majority": 6,
+      "moved_overlap": 20,
+      "moved_self": 2,
+      "n": 168,
+      "overlap": 40,
+      "same": 0
+    },
+    "hand": {
+      "cross": 53,
+      "majority": 3,
+      "moved_overlap": 5,
+      "moved_self": 0,
+      "n": 184,
+      "overlap": 10,
+      "same": 0
+    },
+    "leg": {
+      "cross": 11,
+      "majority": 2,
+      "moved_overlap": 4,
+      "moved_self": 2,
+      "n": 83,
+      "overlap": 6,
+      "same": 1
+    },
+    "pairs": {
+      "cross": 88,
+      "majority": 11,
+      "moved_overlap": 29,
+      "moved_self": 4,
+      "n": 435,
+      "overlap": 56,
+      "same": 1
+    }
+  },
+  "perturbation": {
+    "0.0625": {
+      "C_E": {
+        "high": 24,
+        "low": -6,
+        "sensitive": [
+          14,
+          16
+        ]
+      },
+      "binding": {
+        "high": 53,
+        "low": -24,
+        "sensitive": [
+          14,
+          17,
+          16,
+          30
+        ]
+      }
+    },
+    "0.125": {
+      "C_E": {
+        "high": 41,
+        "low": -21,
+        "sensitive": [
+          28,
+          34
+        ]
+      },
+      "binding": {
+        "high": 80,
+        "low": -67,
+        "sensitive": [
+          28,
+          38,
+          36,
+          45
+        ]
+      }
+    },
+    "0.25": {
+      "C_E": {
+        "high": 79,
+        "low": -49,
+        "sensitive": [
+          58,
+          70
+        ]
+      },
+      "binding": {
+        "high": 153,
+        "low": -131,
+        "sensitive": [
+          54,
+          64,
+          74,
+          92
+        ]
+      }
+    },
+    "0.5": {
+      "C_E": {
+        "high": 121,
+        "low": -98,
+        "sensitive": [
+          96,
+          123
+        ]
+      },
+      "binding": {
+        "high": 270,
+        "low": -238,
+        "sensitive": [
+          89,
+          116,
+          137,
+          166
+        ]
+      }
+    },
+    "1.0": {
+      "C_E": {
+        "high": 197,
+        "low": -166,
+        "sensitive": [
+          166,
+          197
+        ]
+      },
+      "binding": {
+        "high": 429,
+        "low": -385,
+        "sensitive": [
+          153,
+          195,
+          213,
+          253
+        ]
+      }
+    }
+  },
+  "subsets": {
+    "across_tile": {
+      "C_E": {
+        "ci": [
+          0.0,
+          10.5882
+        ],
+        "correct": 67,
+        "gain": 6,
+        "groups": 46,
+        "harm": 2,
+        "lower_positive": false,
+        "min_drop_net": 3,
+        "n": 83,
+        "net": 4,
+        "pp": 4.8193,
+        "reference": 63,
+        "ties": 0,
+        "wrong_together": 14
+      },
+      "binding": {
+        "correct": [
+          67,
+          40,
+          61,
+          38
+        ],
+        "interaction": {
+          "ci": [
+            -2.7778,
+            12.3839
+          ],
+          "groups": 46,
+          "lower_positive": false,
+          "min_drop_net": 2,
+          "n": 83,
+          "net": 4,
+          "pp": 4.8193
+        },
+        "placement": {
+          "ci": [
+            0.0,
+            14.7727
+          ],
+          "groups": 46,
+          "lower_positive": false,
+          "min_drop_net": 4,
+          "n": 83,
+          "net": 6,
+          "pp": 7.2289
+        },
+        "placement_wrong": {
+          "ci": [
+            -2.2989,
+            7.6923
+          ],
+          "groups": 46,
+          "lower_positive": false,
+          "min_drop_net": 1,
+          "n": 83,
+          "net": 2,
+          "pp": 2.4096
+        },
+        "question": {
+          "ci": [
+            18.4211,
+            45.8824
+          ],
+          "groups": 46,
+          "lower_positive": true,
+          "min_drop_net": 23,
+          "n": 83,
+          "net": 27,
+          "pp": 32.5301
+        },
+        "question_moved": {
+          "ci": [
+            14.8138,
+            40.6593
+          ],
+          "groups": 46,
+          "lower_positive": true,
+          "min_drop_net": 19,
+          "n": 83,
+          "net": 23,
+          "pp": 27.7108
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          67,
+          40,
+          65,
+          42
+        ],
+        "interaction": {
+          "ci": [
+            0.0,
+            10.1266
+          ],
+          "groups": 46,
+          "lower_positive": false,
+          "min_drop_net": 3,
+          "n": 83,
+          "net": 4,
+          "pp": 4.8193
+        },
+        "placement": {
+          "ci": [
+            0.0,
+            6.1224
+          ],
+          "groups": 46,
+          "lower_positive": false,
+          "min_drop_net": 1,
+          "n": 83,
+          "net": 2,
+          "pp": 2.4096
+        },
+        "placement_wrong": {
+          "ci": [
+            -7.8947,
+            3.6585
+          ],
+          "groups": 46,
+          "lower_positive": false,
+          "min_drop_net": -3,
+          "n": 83,
+          "net": -2,
+          "pp": -2.4096
+        },
+        "question": {
+          "ci": [
+            18.4211,
+            45.8824
+          ],
+          "groups": 46,
+          "lower_positive": true,
+          "min_drop_net": 23,
+          "n": 83,
+          "net": 27,
+          "pp": 32.5301
+        },
+        "question_moved": {
+          "ci": [
+            15.2937,
+            40.0
+          ],
+          "groups": 46,
+          "lower_positive": true,
+          "min_drop_net": 20,
+          "n": 83,
+          "net": 23,
+          "pp": 27.7108
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "disjoint": {
+      "C_E": {
+        "ci": [
+          0.6472,
+          7.0473
+        ],
+        "correct": 271,
+        "gain": 24,
+        "groups": 88,
+        "harm": 11,
+        "lower_positive": true,
+        "min_drop_net": 10,
+        "n": 347,
+        "net": 13,
+        "pp": 3.7464,
+        "reference": 258,
+        "ties": 0,
+        "wrong_together": 65
+      },
+      "binding": {
+        "correct": [
+          271,
+          175,
+          247,
+          167
+        ],
+        "interaction": {
+          "ci": [
+            0.271,
+            8.8398
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 13,
+          "n": 347,
+          "net": 16,
+          "pp": 4.611
+        },
+        "placement": {
+          "ci": [
+            3.2345,
+            10.7955
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 20,
+          "n": 347,
+          "net": 24,
+          "pp": 6.9164
+        },
+        "placement_wrong": {
+          "ci": [
+            -1.0472,
+            5.8202
+          ],
+          "groups": 88,
+          "lower_positive": false,
+          "min_drop_net": 6,
+          "n": 347,
+          "net": 8,
+          "pp": 2.3055
+        },
+        "question": {
+          "ci": [
+            19.8777,
+            34.8029
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 85,
+          "n": 347,
+          "net": 96,
+          "pp": 27.6657
+        },
+        "question_moved": {
+          "ci": [
+            15.5402,
+            29.9686
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 69,
+          "n": 347,
+          "net": 80,
+          "pp": 23.0548
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          271,
+          175,
+          258,
+          173
+        ],
+        "interaction": {
+          "ci": [
+            -1.1697,
+            7.3879
+          ],
+          "groups": 88,
+          "lower_positive": false,
+          "min_drop_net": 7,
+          "n": 347,
+          "net": 11,
+          "pp": 3.17
+        },
+        "placement": {
+          "ci": [
+            0.8929,
+            6.9486
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 10,
+          "n": 347,
+          "net": 13,
+          "pp": 3.7464
+        },
+        "placement_wrong": {
+          "ci": [
+            -3.4853,
+            5.0708
+          ],
+          "groups": 88,
+          "lower_positive": false,
+          "min_drop_net": -1,
+          "n": 347,
+          "net": 2,
+          "pp": 0.5764
+        },
+        "question": {
+          "ci": [
+            19.8777,
+            34.8029
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 85,
+          "n": 347,
+          "net": 96,
+          "pp": 27.6657
+        },
+        "question_moved": {
+          "ci": [
+            17.4038,
+            31.3283
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 74,
+          "n": 347,
+          "net": 85,
+          "pp": 24.4957
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "down": {
+      "C_E": {
+        "ci": [
+          -5.3032,
+          3.4483
+        ],
+        "correct": 97,
+        "gain": 4,
+        "groups": 49,
+        "harm": 5,
+        "lower_positive": false,
+        "min_drop_net": -2,
+        "n": 117,
+        "net": -1,
+        "pp": -0.8547,
+        "reference": 98,
+        "ties": 0,
+        "wrong_together": 15
+      },
+      "binding": {
+        "correct": [
+          97,
+          59,
+          87,
+          56
+        ],
+        "interaction": {
+          "ci": [
+            -1.8868,
+            13.0769
+          ],
+          "groups": 49,
+          "lower_positive": false,
+          "min_drop_net": 4,
+          "n": 117,
+          "net": 7,
+          "pp": 5.9829
+        },
+        "placement": {
+          "ci": [
+            2.458,
+            14.4928
+          ],
+          "groups": 49,
+          "lower_positive": true,
+          "min_drop_net": 7,
+          "n": 117,
+          "net": 10,
+          "pp": 8.547
+        },
+        "placement_wrong": {
+          "ci": [
+            -3.6772,
+            8.6022
+          ],
+          "groups": 49,
+          "lower_positive": false,
+          "min_drop_net": 2,
+          "n": 117,
+          "net": 3,
+          "pp": 2.5641
+        },
+        "question": {
+          "ci": [
+            21.8972,
+            43.1818
+          ],
+          "groups": 49,
+          "lower_positive": true,
+          "min_drop_net": 32,
+          "n": 117,
+          "net": 38,
+          "pp": 32.4786
+        },
+        "question_moved": {
+          "ci": [
+            16.2333,
+            37.607
+          ],
+          "groups": 49,
+          "lower_positive": true,
+          "min_drop_net": 27,
+          "n": 117,
+          "net": 31,
+          "pp": 26.4957
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          97,
+          59,
+          97,
+          62
+        ],
+        "interaction": {
+          "ci": [
+            -5.5556,
+            10.3176
+          ],
+          "groups": 49,
+          "lower_positive": false,
+          "min_drop_net": 0,
+          "n": 117,
+          "net": 3,
+          "pp": 2.5641
+        },
+        "placement": {
+          "ci": [
+            -5.0422,
+            4.7619
+          ],
+          "groups": 49,
+          "lower_positive": false,
+          "min_drop_net": -1,
+          "n": 117,
+          "net": 0,
+          "pp": 0.0
+        },
+        "placement_wrong": {
+          "ci": [
+            -10.1852,
+            4.8077
+          ],
+          "groups": 49,
+          "lower_positive": false,
+          "min_drop_net": -4,
+          "n": 117,
+          "net": -3,
+          "pp": -2.5641
+        },
+        "question": {
+          "ci": [
+            21.8972,
+            43.1818
+          ],
+          "groups": 49,
+          "lower_positive": true,
+          "min_drop_net": 32,
+          "n": 117,
+          "net": 38,
+          "pp": 32.4786
+        },
+        "question_moved": {
+          "ci": [
+            21.3675,
+            38.4615
+          ],
+          "groups": 49,
+          "lower_positive": true,
+          "min_drop_net": 31,
+          "n": 117,
+          "net": 35,
+          "pp": 29.9145
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "foot": {
+      "C_E": {
+        "ci": [
+          -6.0004,
+          6.6176
+        ],
+        "correct": 104,
+        "gain": 10,
+        "groups": 40,
+        "harm": 10,
+        "lower_positive": false,
+        "min_drop_net": -3,
+        "n": 154,
+        "net": 0,
+        "pp": 0.0,
+        "reference": 104,
+        "ties": 0,
+        "wrong_together": 40
+      },
+      "binding": {
+        "correct": [
+          104,
+          88,
+          101,
+          82
+        ],
+        "interaction": {
+          "ci": [
+            -8.3925,
+            4.2861
+          ],
+          "groups": 40,
+          "lower_positive": false,
+          "min_drop_net": -5,
+          "n": 154,
+          "net": -3,
+          "pp": -1.9481
+        },
+        "placement": {
+          "ci": [
+            -3.5461,
+            8.1085
+          ],
+          "groups": 40,
+          "lower_positive": false,
+          "min_drop_net": 0,
+          "n": 154,
+          "net": 3,
+          "pp": 1.9481
+        },
+        "placement_wrong": {
+          "ci": [
+            -1.6667,
+            9.7902
+          ],
+          "groups": 40,
+          "lower_positive": false,
+          "min_drop_net": 4,
+          "n": 154,
+          "net": 6,
+          "pp": 3.8961
+        },
+        "question": {
+          "ci": [
+            3.4243,
+            17.3913
+          ],
+          "groups": 40,
+          "lower_positive": true,
+          "min_drop_net": 13,
+          "n": 154,
+          "net": 16,
+          "pp": 10.3896
+        },
+        "question_moved": {
+          "ci": [
+            5.2971,
+            19.7279
+          ],
+          "groups": 40,
+          "lower_positive": true,
+          "min_drop_net": 16,
+          "n": 154,
+          "net": 19,
+          "pp": 12.3377
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          104,
+          88,
+          102,
+          82
+        ],
+        "interaction": {
+          "ci": [
+            -8.2759,
+            3.0303
+          ],
+          "groups": 40,
+          "lower_positive": false,
+          "min_drop_net": -6,
+          "n": 154,
+          "net": -4,
+          "pp": -2.5974
+        },
+        "placement": {
+          "ci": [
+            -3.6587,
+            6.9933
+          ],
+          "groups": 40,
+          "lower_positive": false,
+          "min_drop_net": -1,
+          "n": 154,
+          "net": 2,
+          "pp": 1.2987
+        },
+        "placement_wrong": {
+          "ci": [
+            -2.198,
+            10.5963
+          ],
+          "groups": 40,
+          "lower_positive": false,
+          "min_drop_net": 3,
+          "n": 154,
+          "net": 6,
+          "pp": 3.8961
+        },
+        "question": {
+          "ci": [
+            3.4243,
+            17.3913
+          ],
+          "groups": 40,
+          "lower_positive": true,
+          "min_drop_net": 13,
+          "n": 154,
+          "net": 16,
+          "pp": 10.3896
+        },
+        "question_moved": {
+          "ci": [
+            6.1726,
+            20.349
+          ],
+          "groups": 40,
+          "lower_positive": true,
+          "min_drop_net": 17,
+          "n": 154,
+          "net": 20,
+          "pp": 12.987
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "hand": {
+      "C_E": {
+        "ci": [
+          0.4694,
+          7.8571
+        ],
+        "correct": 144,
+        "gain": 10,
+        "groups": 22,
+        "harm": 4,
+        "lower_positive": true,
+        "min_drop_net": 4,
+        "n": 163,
+        "net": 6,
+        "pp": 3.681,
+        "reference": 138,
+        "ties": 0,
+        "wrong_together": 15
+      },
+      "binding": {
+        "correct": [
+          144,
+          74,
+          126,
+          73
+        ],
+        "interaction": {
+          "ci": [
+            4.2553,
+            17.0068
+          ],
+          "groups": 22,
+          "lower_positive": true,
+          "min_drop_net": 14,
+          "n": 163,
+          "net": 17,
+          "pp": 10.4294
+        },
+        "placement": {
+          "ci": [
+            5.851,
+            18.0556
+          ],
+          "groups": 22,
+          "lower_positive": true,
+          "min_drop_net": 14,
+          "n": 163,
+          "net": 18,
+          "pp": 11.0429
+        },
+        "placement_wrong": {
+          "ci": [
+            -3.9549,
+            5.5048
+          ],
+          "groups": 22,
+          "lower_positive": false,
+          "min_drop_net": 0,
+          "n": 163,
+          "net": 1,
+          "pp": 0.6135
+        },
+        "question": {
+          "ci": [
+            34.3135,
+            50.3598
+          ],
+          "groups": 22,
+          "lower_positive": true,
+          "min_drop_net": 59,
+          "n": 163,
+          "net": 70,
+          "pp": 42.9448
+        },
+        "question_moved": {
+          "ci": [
+            22.2972,
+            41.3175
+          ],
+          "groups": 22,
+          "lower_positive": true,
+          "min_drop_net": 42,
+          "n": 163,
+          "net": 53,
+          "pp": 32.5153
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          144,
+          74,
+          136,
+          78
+        ],
+        "interaction": {
+          "ci": [
+            1.4815,
+            13.2913
+          ],
+          "groups": 22,
+          "lower_positive": true,
+          "min_drop_net": 8,
+          "n": 163,
+          "net": 12,
+          "pp": 7.362
+        },
+        "placement": {
+          "ci": [
+            1.9608,
+            8.7591
+          ],
+          "groups": 22,
+          "lower_positive": true,
+          "min_drop_net": 6,
+          "n": 163,
+          "net": 8,
+          "pp": 4.908
+        },
+        "placement_wrong": {
+          "ci": [
+            -7.9097,
+            3.9066
+          ],
+          "groups": 22,
+          "lower_positive": false,
+          "min_drop_net": -6,
+          "n": 163,
+          "net": -4,
+          "pp": -2.454
+        },
+        "question": {
+          "ci": [
+            34.3135,
+            50.3598
+          ],
+          "groups": 22,
+          "lower_positive": true,
+          "min_drop_net": 59,
+          "n": 163,
+          "net": 70,
+          "pp": 42.9448
+        },
+        "question_moved": {
+          "ci": [
+            25.6881,
+            44.828
+          ],
+          "groups": 22,
+          "lower_positive": true,
+          "min_drop_net": 47,
+          "n": 163,
+          "net": 58,
+          "pp": 35.5828
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "leg": {
+      "C_E": {
+        "ci": [
+          0.0,
+          12.987
+        ],
+        "correct": 60,
+        "gain": 7,
+        "groups": 28,
+        "harm": 2,
+        "lower_positive": false,
+        "min_drop_net": 4,
+        "n": 82,
+        "net": 5,
+        "pp": 6.0976,
+        "reference": 55,
+        "ties": 0,
+        "wrong_together": 20
+      },
+      "binding": {
+        "correct": [
+          60,
+          46,
+          55,
+          41
+        ],
+        "interaction": {
+          "ci": [
+            -8.9552,
+            7.7778
+          ],
+          "groups": 28,
+          "lower_positive": false,
+          "min_drop_net": -1,
+          "n": 82,
+          "net": 0,
+          "pp": 0.0
+        },
+        "placement": {
+          "ci": [
+            1.3884,
+            11.4286
+          ],
+          "groups": 28,
+          "lower_positive": true,
+          "min_drop_net": 4,
+          "n": 82,
+          "net": 5,
+          "pp": 6.0976
+        },
+        "placement_wrong": {
+          "ci": [
+            0.0,
+            14.0845
+          ],
+          "groups": 28,
+          "lower_positive": false,
+          "min_drop_net": 4,
+          "n": 82,
+          "net": 5,
+          "pp": 6.0976
+        },
+        "question": {
+          "ci": [
+            5.1282,
+            29.2683
+          ],
+          "groups": 28,
+          "lower_positive": true,
+          "min_drop_net": 11,
+          "n": 82,
+          "net": 14,
+          "pp": 17.0732
+        },
+        "question_moved": {
+          "ci": [
+            3.7488,
+            32.0
+          ],
+          "groups": 28,
+          "lower_positive": true,
+          "min_drop_net": 10,
+          "n": 82,
+          "net": 14,
+          "pp": 17.0732
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          60,
+          46,
+          58,
+          44
+        ],
+        "interaction": {
+          "ci": [
+            -6.4935,
+            7.4074
+          ],
+          "groups": 28,
+          "lower_positive": false,
+          "min_drop_net": -2,
+          "n": 82,
+          "net": 0,
+          "pp": 0.0
+        },
+        "placement": {
+          "ci": [
+            -3.2267,
+            8.9744
+          ],
+          "groups": 28,
+          "lower_positive": false,
+          "min_drop_net": 1,
+          "n": 82,
+          "net": 2,
+          "pp": 2.439
+        },
+        "placement_wrong": {
+          "ci": [
+            -3.0928,
+            8.8608
+          ],
+          "groups": 28,
+          "lower_positive": false,
+          "min_drop_net": 1,
+          "n": 82,
+          "net": 2,
+          "pp": 2.439
+        },
+        "question": {
+          "ci": [
+            5.1282,
+            29.2683
+          ],
+          "groups": 28,
+          "lower_positive": true,
+          "min_drop_net": 11,
+          "n": 82,
+          "net": 14,
+          "pp": 17.0732
+        },
+        "question_moved": {
+          "ci": [
+            5.8806,
+            29.4118
+          ],
+          "groups": 28,
+          "lower_positive": true,
+          "min_drop_net": 10,
+          "n": 82,
+          "net": 14,
+          "pp": 17.0732
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "overlap": {
+      "C_E": {
+        "ci": [
+          -14.8148,
+          6.8182
+        ],
+        "correct": 37,
+        "gain": 3,
+        "groups": 38,
+        "harm": 5,
+        "lower_positive": false,
+        "min_drop_net": -3,
+        "n": 52,
+        "net": -2,
+        "pp": -3.8462,
+        "reference": 39,
+        "ties": 0,
+        "wrong_together": 10
+      },
+      "binding": {
+        "correct": [
+          37,
+          33,
+          35,
+          29
+        ],
+        "interaction": {
+          "ci": [
+            -20.0,
+            12.6984
+          ],
+          "groups": 38,
+          "lower_positive": false,
+          "min_drop_net": -5,
+          "n": 52,
+          "net": -2,
+          "pp": -3.8462
+        },
+        "placement": {
+          "ci": [
+            -6.1224,
+            14.0625
+          ],
+          "groups": 38,
+          "lower_positive": false,
+          "min_drop_net": 0,
+          "n": 52,
+          "net": 2,
+          "pp": 3.8462
+        },
+        "placement_wrong": {
+          "ci": [
+            -3.4498,
+            20.0
+          ],
+          "groups": 38,
+          "lower_positive": false,
+          "min_drop_net": 2,
+          "n": 52,
+          "net": 4,
+          "pp": 7.6923
+        },
+        "question": {
+          "ci": [
+            -2.1288,
+            18.3673
+          ],
+          "groups": 38,
+          "lower_positive": false,
+          "min_drop_net": 3,
+          "n": 52,
+          "net": 4,
+          "pp": 7.6923
+        },
+        "question_moved": {
+          "ci": [
+            -4.1681,
+            28.5714
+          ],
+          "groups": 38,
+          "lower_positive": false,
+          "min_drop_net": 4,
+          "n": 52,
+          "net": 6,
+          "pp": 11.5385
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          37,
+          33,
+          38,
+          31
+        ],
+        "interaction": {
+          "ci": [
+            -14.8936,
+            2.0
+          ],
+          "groups": 38,
+          "lower_positive": false,
+          "min_drop_net": -4,
+          "n": 52,
+          "net": -3,
+          "pp": -5.7692
+        },
+        "placement": {
+          "ci": [
+            -11.1111,
+            6.383
+          ],
+          "groups": 38,
+          "lower_positive": false,
+          "min_drop_net": -2,
+          "n": 52,
+          "net": -1,
+          "pp": -1.9231
+        },
+        "placement_wrong": {
+          "ci": [
+            -3.5103,
+            11.9048
+          ],
+          "groups": 38,
+          "lower_positive": false,
+          "min_drop_net": 1,
+          "n": 52,
+          "net": 2,
+          "pp": 3.8462
+        },
+        "question": {
+          "ci": [
+            -2.1288,
+            18.3673
+          ],
+          "groups": 38,
+          "lower_positive": false,
+          "min_drop_net": 3,
+          "n": 52,
+          "net": 4,
+          "pp": 7.6923
+        },
+        "question_moved": {
+          "ci": [
+            3.6364,
+            25.0
+          ],
+          "groups": 38,
+          "lower_positive": true,
+          "min_drop_net": 6,
+          "n": 52,
+          "net": 7,
+          "pp": 13.4615
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "same_length": {
+      "C_E": {
+        "ci": [
+          -0.2842,
+          6.4708
+        ],
+        "correct": 286,
+        "gain": 25,
+        "groups": 86,
+        "harm": 14,
+        "lower_positive": false,
+        "min_drop_net": 8,
+        "n": 366,
+        "net": 11,
+        "pp": 3.0055,
+        "reference": 275,
+        "ties": 0,
+        "wrong_together": 66
+      },
+      "binding": {
+        "correct": [
+          286,
+          188,
+          263,
+          175
+        ],
+        "interaction": {
+          "ci": [
+            -1.7813,
+            7.1429
+          ],
+          "groups": 86,
+          "lower_positive": false,
+          "min_drop_net": 7,
+          "n": 366,
+          "net": 10,
+          "pp": 2.7322
+        },
+        "placement": {
+          "ci": [
+            2.6881,
+            10.0796
+          ],
+          "groups": 86,
+          "lower_positive": true,
+          "min_drop_net": 19,
+          "n": 366,
+          "net": 23,
+          "pp": 6.2842
+        },
+        "placement_wrong": {
+          "ci": [
+            0.0,
+            7.3171
+          ],
+          "groups": 86,
+          "lower_positive": false,
+          "min_drop_net": 11,
+          "n": 366,
+          "net": 13,
+          "pp": 3.5519
+        },
+        "question": {
+          "ci": [
+            19.2526,
+            33.4254
+          ],
+          "groups": 86,
+          "lower_positive": true,
+          "min_drop_net": 87,
+          "n": 366,
+          "net": 98,
+          "pp": 26.776
+        },
+        "question_moved": {
+          "ci": [
+            17.1918,
+            30.2383
+          ],
+          "groups": 86,
+          "lower_positive": true,
+          "min_drop_net": 77,
+          "n": 366,
+          "net": 88,
+          "pp": 24.0437
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          286,
+          188,
+          274,
+          182
+        ],
+        "interaction": {
+          "ci": [
+            -2.6628,
+            5.5944
+          ],
+          "groups": 86,
+          "lower_positive": false,
+          "min_drop_net": 2,
+          "n": 366,
+          "net": 6,
+          "pp": 1.6393
+        },
+        "placement": {
+          "ci": [
+            0.2785,
+            6.3662
+          ],
+          "groups": 86,
+          "lower_positive": true,
+          "min_drop_net": 9,
+          "n": 366,
+          "net": 12,
+          "pp": 3.2787
+        },
+        "placement_wrong": {
+          "ci": [
+            -2.2222,
+            6.0172
+          ],
+          "groups": 86,
+          "lower_positive": false,
+          "min_drop_net": 3,
+          "n": 366,
+          "net": 6,
+          "pp": 1.6393
+        },
+        "question": {
+          "ci": [
+            19.2526,
+            33.4254
+          ],
+          "groups": 86,
+          "lower_positive": true,
+          "min_drop_net": 87,
+          "n": 366,
+          "net": 98,
+          "pp": 26.776
+        },
+        "question_moved": {
+          "ci": [
+            18.678,
+            31.2821
+          ],
+          "groups": 86,
+          "lower_positive": true,
+          "min_drop_net": 81,
+          "n": 366,
+          "net": 92,
+          "pp": 25.1366
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "up": {
+      "C_E": {
+        "ci": [
+          0.0,
+          8.6022
+        ],
+        "correct": 211,
+        "gain": 23,
+        "groups": 85,
+        "harm": 11,
+        "lower_positive": false,
+        "min_drop_net": 9,
+        "n": 282,
+        "net": 12,
+        "pp": 4.2553,
+        "reference": 199,
+        "ties": 0,
+        "wrong_together": 60
+      },
+      "binding": {
+        "correct": [
+          211,
+          149,
+          195,
+          140
+        ],
+        "interaction": {
+          "ci": [
+            -2.3077,
+            7.2993
+          ],
+          "groups": 85,
+          "lower_positive": false,
+          "min_drop_net": 5,
+          "n": 282,
+          "net": 7,
+          "pp": 2.4823
+        },
+        "placement": {
+          "ci": [
+            1.8939,
+            10.0008
+          ],
+          "groups": 85,
+          "lower_positive": true,
+          "min_drop_net": 13,
+          "n": 282,
+          "net": 16,
+          "pp": 5.6738
+        },
+        "placement_wrong": {
+          "ci": [
+            -0.7753,
+            7.3958
+          ],
+          "groups": 85,
+          "lower_positive": false,
+          "min_drop_net": 7,
+          "n": 282,
+          "net": 9,
+          "pp": 3.1915
+        },
+        "question": {
+          "ci": [
+            14.3999,
+            29.45
+          ],
+          "groups": 85,
+          "lower_positive": true,
+          "min_drop_net": 55,
+          "n": 282,
+          "net": 62,
+          "pp": 21.9858
+        },
+        "question_moved": {
+          "ci": [
+            12.1336,
+            26.4985
+          ],
+          "groups": 85,
+          "lower_positive": true,
+          "min_drop_net": 48,
+          "n": 282,
+          "net": 55,
+          "pp": 19.5035
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          211,
+          149,
+          199,
+          142
+        ],
+        "interaction": {
+          "ci": [
+            -2.7399,
+            6.5893
+          ],
+          "groups": 85,
+          "lower_positive": false,
+          "min_drop_net": 1,
+          "n": 282,
+          "net": 5,
+          "pp": 1.773
+        },
+        "placement": {
+          "ci": [
+            0.9613,
+            7.9861
+          ],
+          "groups": 85,
+          "lower_positive": true,
+          "min_drop_net": 9,
+          "n": 282,
+          "net": 12,
+          "pp": 4.2553
+        },
+        "placement_wrong": {
+          "ci": [
+            -1.7126,
+            6.8969
+          ],
+          "groups": 85,
+          "lower_positive": false,
+          "min_drop_net": 4,
+          "n": 282,
+          "net": 7,
+          "pp": 2.4823
+        },
+        "question": {
+          "ci": [
+            14.3999,
+            29.45
+          ],
+          "groups": 85,
+          "lower_positive": true,
+          "min_drop_net": 55,
+          "n": 282,
+          "net": 62,
+          "pp": 21.9858
+        },
+        "question_moved": {
+          "ci": [
+            12.9921,
+            27.5513
+          ],
+          "groups": 85,
+          "lower_positive": true,
+          "min_drop_net": 50,
+          "n": 282,
+          "net": 57,
+          "pp": 20.2128
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "within_tile": {
+      "C_E": {
+        "ci": [
+          -1.5723,
+          6.2295
+        ],
+        "correct": 241,
+        "gain": 21,
+        "groups": 88,
+        "harm": 14,
+        "lower_positive": false,
+        "min_drop_net": 4,
+        "n": 316,
+        "net": 7,
+        "pp": 2.2152,
+        "reference": 234,
+        "ties": 0,
+        "wrong_together": 61
+      },
+      "binding": {
+        "correct": [
+          241,
+          168,
+          221,
+          158
+        ],
+        "interaction": {
+          "ci": [
+            -1.7362,
+            7.8947
+          ],
+          "groups": 88,
+          "lower_positive": false,
+          "min_drop_net": 7,
+          "n": 316,
+          "net": 10,
+          "pp": 3.1646
+        },
+        "placement": {
+          "ci": [
+            2.9703,
+            10.0
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 17,
+          "n": 316,
+          "net": 20,
+          "pp": 6.3291
+        },
+        "placement_wrong": {
+          "ci": [
+            -0.9741,
+            7.5812
+          ],
+          "groups": 88,
+          "lower_positive": false,
+          "min_drop_net": 8,
+          "n": 316,
+          "net": 10,
+          "pp": 3.1646
+        },
+        "question": {
+          "ci": [
+            16.3987,
+            29.6179
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 66,
+          "n": 316,
+          "net": 73,
+          "pp": 23.1013
+        },
+        "question_moved": {
+          "ci": [
+            13.1204,
+            26.4369
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 56,
+          "n": 316,
+          "net": 63,
+          "pp": 19.9367
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          241,
+          168,
+          231,
+          162
+        ],
+        "interaction": {
+          "ci": [
+            -3.6306,
+            6.1048
+          ],
+          "groups": 88,
+          "lower_positive": false,
+          "min_drop_net": 0,
+          "n": 316,
+          "net": 4,
+          "pp": 1.2658
+        },
+        "placement": {
+          "ci": [
+            0.0,
+            6.7251
+          ],
+          "groups": 88,
+          "lower_positive": false,
+          "min_drop_net": 7,
+          "n": 316,
+          "net": 10,
+          "pp": 3.1646
+        },
+        "placement_wrong": {
+          "ci": [
+            -2.7357,
+            7.1187
+          ],
+          "groups": 88,
+          "lower_positive": false,
+          "min_drop_net": 3,
+          "n": 316,
+          "net": 6,
+          "pp": 1.8987
+        },
+        "question": {
+          "ci": [
+            16.3987,
+            29.6179
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 66,
+          "n": 316,
+          "net": 73,
+          "pp": 23.1013
+        },
+        "question_moved": {
+          "ci": [
+            15.4604,
+            28.3136
+          ],
+          "groups": 88,
+          "lower_positive": true,
+          "min_drop_net": 61,
+          "n": 316,
+          "net": 69,
+          "pp": 21.8354
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "without_foot": {
+      "C_E": {
+        "ci": [
+          1.4563,
+          7.9832
+        ],
+        "correct": 204,
+        "gain": 17,
+        "groups": 50,
+        "harm": 6,
+        "lower_positive": true,
+        "min_drop_net": 9,
+        "n": 245,
+        "net": 11,
+        "pp": 4.4898,
+        "reference": 193,
+        "ties": 0,
+        "wrong_together": 35
+      },
+      "binding": {
+        "correct": [
+          204,
+          120,
+          181,
+          114
+        ],
+        "interaction": {
+          "ci": [
+            1.6665,
+            11.9149
+          ],
+          "groups": 50,
+          "lower_positive": true,
+          "min_drop_net": 14,
+          "n": 245,
+          "net": 17,
+          "pp": 6.9388
+        },
+        "placement": {
+          "ci": [
+            5.4793,
+            14.0353
+          ],
+          "groups": 50,
+          "lower_positive": true,
+          "min_drop_net": 19,
+          "n": 245,
+          "net": 23,
+          "pp": 9.3878
+        },
+        "placement_wrong": {
+          "ci": [
+            -1.4548,
+            6.8421
+          ],
+          "groups": 50,
+          "lower_positive": false,
+          "min_drop_net": 5,
+          "n": 245,
+          "net": 6,
+          "pp": 2.449
+        },
+        "question": {
+          "ci": [
+            25.3659,
+            41.3793
+          ],
+          "groups": 50,
+          "lower_positive": true,
+          "min_drop_net": 73,
+          "n": 245,
+          "net": 84,
+          "pp": 34.2857
+        },
+        "question_moved": {
+          "ci": [
+            18.1818,
+            35.2424
+          ],
+          "groups": 50,
+          "lower_positive": true,
+          "min_drop_net": 56,
+          "n": 245,
+          "net": 67,
+          "pp": 27.3469
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          204,
+          120,
+          194,
+          122
+        ],
+        "interaction": {
+          "ci": [
+            0.0,
+            9.6386
+          ],
+          "groups": 50,
+          "lower_positive": false,
+          "min_drop_net": 8,
+          "n": 245,
+          "net": 12,
+          "pp": 4.898
+        },
+        "placement": {
+          "ci": [
+            1.2658,
+            7.3913
+          ],
+          "groups": 50,
+          "lower_positive": true,
+          "min_drop_net": 8,
+          "n": 245,
+          "net": 10,
+          "pp": 4.0816
+        },
+        "placement_wrong": {
+          "ci": [
+            -5.042,
+            4.1289
+          ],
+          "groups": 50,
+          "lower_positive": false,
+          "min_drop_net": -4,
+          "n": 245,
+          "net": -2,
+          "pp": -0.8163
+        },
+        "question": {
+          "ci": [
+            25.3659,
+            41.3793
+          ],
+          "groups": 50,
+          "lower_positive": true,
+          "min_drop_net": 73,
+          "n": 245,
+          "net": 84,
+          "pp": 34.2857
+        },
+        "question_moved": {
+          "ci": [
+            20.9302,
+            36.9749
+          ],
+          "groups": 50,
+          "lower_positive": true,
+          "min_drop_net": 61,
+          "n": 245,
+          "net": 72,
+          "pp": 29.3878
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "without_hand": {
+      "C_E": {
+        "ci": [
+          -2.3166,
+          6.9675
+        ],
+        "correct": 164,
+        "gain": 17,
+        "groups": 68,
+        "harm": 12,
+        "lower_positive": false,
+        "min_drop_net": 2,
+        "n": 236,
+        "net": 5,
+        "pp": 2.1186,
+        "reference": 159,
+        "ties": 0,
+        "wrong_together": 60
+      },
+      "binding": {
+        "correct": [
+          164,
+          134,
+          156,
+          123
+        ],
+        "interaction": {
+          "ci": [
+            -6.5729,
+            3.629
+          ],
+          "groups": 68,
+          "lower_positive": false,
+          "min_drop_net": -5,
+          "n": 236,
+          "net": -3,
+          "pp": -1.2712
+        },
+        "placement": {
+          "ci": [
+            -0.4425,
+            7.6596
+          ],
+          "groups": 68,
+          "lower_positive": false,
+          "min_drop_net": 5,
+          "n": 236,
+          "net": 8,
+          "pp": 3.3898
+        },
+        "placement_wrong": {
+          "ci": [
+            0.3759,
+            9.3498
+          ],
+          "groups": 68,
+          "lower_positive": true,
+          "min_drop_net": 9,
+          "n": 236,
+          "net": 11,
+          "pp": 4.661
+        },
+        "question": {
+          "ci": [
+            6.5987,
+            19.0702
+          ],
+          "groups": 68,
+          "lower_positive": true,
+          "min_drop_net": 27,
+          "n": 236,
+          "net": 30,
+          "pp": 12.7119
+        },
+        "question_moved": {
+          "ci": [
+            7.2871,
+            21.0728
+          ],
+          "groups": 68,
+          "lower_positive": true,
+          "min_drop_net": 29,
+          "n": 236,
+          "net": 33,
+          "pp": 13.9831
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          164,
+          134,
+          160,
+          126
+        ],
+        "interaction": {
+          "ci": [
+            -5.9831,
+            2.7889
+          ],
+          "groups": 68,
+          "lower_positive": false,
+          "min_drop_net": -6,
+          "n": 236,
+          "net": -4,
+          "pp": -1.6949
+        },
+        "placement": {
+          "ci": [
+            -2.1368,
+            5.9056
+          ],
+          "groups": 68,
+          "lower_positive": false,
+          "min_drop_net": 1,
+          "n": 236,
+          "net": 4,
+          "pp": 1.6949
+        },
+        "placement_wrong": {
+          "ci": [
+            -0.9852,
+            8.1084
+          ],
+          "groups": 68,
+          "lower_positive": false,
+          "min_drop_net": 5,
+          "n": 236,
+          "net": 8,
+          "pp": 3.3898
+        },
+        "question": {
+          "ci": [
+            6.5987,
+            19.0702
+          ],
+          "groups": 68,
+          "lower_positive": true,
+          "min_drop_net": 27,
+          "n": 236,
+          "net": 30,
+          "pp": 12.7119
+        },
+        "question_moved": {
+          "ci": [
+            8.292,
+            20.8511
+          ],
+          "groups": 68,
+          "lower_positive": true,
+          "min_drop_net": 30,
+          "n": 236,
+          "net": 34,
+          "pp": 14.4068
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "without_leg": {
+      "C_E": {
+        "ci": [
+          -1.6622,
+          5.5901
+        ],
+        "correct": 248,
+        "gain": 20,
+        "groups": 62,
+        "harm": 14,
+        "lower_positive": false,
+        "min_drop_net": 3,
+        "n": 317,
+        "net": 6,
+        "pp": 1.8927,
+        "reference": 242,
+        "ties": 0,
+        "wrong_together": 55
+      },
+      "binding": {
+        "correct": [
+          248,
+          162,
+          227,
+          155
+        ],
+        "interaction": {
+          "ci": [
+            -0.5731,
+            9.066
+          ],
+          "groups": 62,
+          "lower_positive": false,
+          "min_drop_net": 11,
+          "n": 317,
+          "net": 14,
+          "pp": 4.4164
+        },
+        "placement": {
+          "ci": [
+            2.5641,
+            10.9325
+          ],
+          "groups": 62,
+          "lower_positive": true,
+          "min_drop_net": 17,
+          "n": 317,
+          "net": 21,
+          "pp": 6.6246
+        },
+        "placement_wrong": {
+          "ci": [
+            -1.4706,
+            6.1372
+          ],
+          "groups": 62,
+          "lower_positive": false,
+          "min_drop_net": 5,
+          "n": 317,
+          "net": 7,
+          "pp": 2.2082
+        },
+        "question": {
+          "ci": [
+            18.9922,
+            34.4538
+          ],
+          "groups": 62,
+          "lower_positive": true,
+          "min_drop_net": 75,
+          "n": 317,
+          "net": 86,
+          "pp": 27.1293
+        },
+        "question_moved": {
+          "ci": [
+            15.3522,
+            29.4799
+          ],
+          "groups": 62,
+          "lower_positive": true,
+          "min_drop_net": 61,
+          "n": 317,
+          "net": 72,
+          "pp": 22.7129
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "shift": {
+        "correct": [
+          248,
+          162,
+          238,
+          160
+        ],
+        "interaction": {
+          "ci": [
+            -1.9085,
+            6.8853
+          ],
+          "groups": 62,
+          "lower_positive": false,
+          "min_drop_net": 4,
+          "n": 317,
+          "net": 8,
+          "pp": 2.5237
+        },
+        "placement": {
+          "ci": [
+            0.0,
+            6.4726
+          ],
+          "groups": 62,
+          "lower_positive": false,
+          "min_drop_net": 7,
+          "n": 317,
+          "net": 10,
+          "pp": 3.1546
+        },
+        "placement_wrong": {
+          "ci": [
+            -3.6913,
+            5.3382
+          ],
+          "groups": 62,
+          "lower_positive": false,
+          "min_drop_net": -1,
+          "n": 317,
+          "net": 2,
+          "pp": 0.6309
+        },
+        "question": {
+          "ci": [
+            18.9922,
+            34.4538
+          ],
+          "groups": 62,
+          "lower_positive": true,
+          "min_drop_net": 75,
+          "n": 317,
+          "net": 86,
+          "pp": 27.1293
+        },
+        "question_moved": {
+          "ci": [
+            17.3332,
+            31.4288
+          ],
+          "groups": 62,
+          "lower_positive": true,
+          "min_drop_net": 67,
+          "n": 317,
+          "net": 78,
+          "pp": 24.6057
+        },
+        "ties": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}
