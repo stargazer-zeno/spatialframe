@@ -1,0 +1,910 @@
+{
+  "decisions": {
+    "advance": false,
+    "checks": {
+      "q4": {
+        "above_R": false,
+        "above_S": true,
+        "matches_P": false,
+        "parts": false,
+        "remaining": false
+      },
+      "q8": {
+        "above_R": false,
+        "above_S": true,
+        "matches_P": false,
+        "parts": false,
+        "remaining": false
+      }
+    }
+  },
+  "models": {
+    "q4": {
+      "arms": {
+        "D": {
+          "correct": 373,
+          "inputs": 1218,
+          "unanswered": 0
+        },
+        "F": {
+          "correct": 438,
+          "inputs": 1136,
+          "unanswered": 0
+        },
+        "L": {
+          "correct": 436,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "M": {
+          "correct": 436,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "P": {
+          "correct": 447,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "R": {
+          "correct": 439,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "S": {
+          "correct": 429,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "guard": {
+          "correct": 449,
+          "inputs": 1026,
+          "unanswered": 0
+        }
+      },
+      "breakdown": {
+        "active": {
+          "L": 26,
+          "M": 26,
+          "P": 30,
+          "R": 29,
+          "S": 19,
+          "both_right": 28,
+          "both_wrong": 2,
+          "gain": 2,
+          "harm": 5,
+          "live": 33,
+          "n": 33,
+          "saved": 0,
+          "spoiled": 5
+        },
+        "all": {
+          "L": 436,
+          "M": 436,
+          "P": 447,
+          "R": 439,
+          "S": 429,
+          "both_right": 304,
+          "both_wrong": 82,
+          "gain": 2,
+          "harm": 5,
+          "live": 33,
+          "n": 609,
+          "saved": 0,
+          "spoiled": 5
+        },
+        "both": {
+          "L": 17,
+          "M": 17,
+          "P": 17,
+          "R": 16,
+          "S": 14,
+          "both_right": 15,
+          "both_wrong": 2,
+          "gain": 2,
+          "harm": 1,
+          "live": 20,
+          "n": 20,
+          "saved": 0,
+          "spoiled": 1
+        },
+        "different": {
+          "L": 0,
+          "M": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0,
+          "both_right": 0,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 0,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "foot": {
+          "L": 146,
+          "M": 146,
+          "P": 157,
+          "R": 145,
+          "S": 146,
+          "both_right": 95,
+          "both_wrong": 46,
+          "gain": 2,
+          "harm": 1,
+          "live": 7,
+          "n": 245,
+          "saved": 0,
+          "spoiled": 1
+        },
+        "hand": {
+          "L": 200,
+          "M": 200,
+          "P": 203,
+          "R": 204,
+          "S": 193,
+          "both_right": 149,
+          "both_wrong": 23,
+          "gain": 0,
+          "harm": 4,
+          "live": 19,
+          "n": 240,
+          "saved": 0,
+          "spoiled": 4
+        },
+        "leg": {
+          "L": 90,
+          "M": 90,
+          "P": 87,
+          "R": 90,
+          "S": 90,
+          "both_right": 60,
+          "both_wrong": 13,
+          "gain": 0,
+          "harm": 0,
+          "live": 7,
+          "n": 124,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "new_live": {
+          "L": 9,
+          "M": 9,
+          "P": 13,
+          "R": 13,
+          "S": 5,
+          "both_right": 13,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 4,
+          "live": 13,
+          "n": 13,
+          "saved": 0,
+          "spoiled": 4
+        },
+        "new_only": {
+          "L": 9,
+          "M": 9,
+          "P": 13,
+          "R": 13,
+          "S": 5,
+          "both_right": 13,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 4,
+          "live": 13,
+          "n": 13,
+          "saved": 0,
+          "spoiled": 4
+        },
+        "old_only": {
+          "L": 118,
+          "M": 118,
+          "P": 125,
+          "R": 118,
+          "S": 118,
+          "both_right": 107,
+          "both_wrong": 18,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 140,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "rest": {
+          "L": 344,
+          "M": 344,
+          "P": 345,
+          "R": 348,
+          "S": 337,
+          "both_right": 221,
+          "both_wrong": 66,
+          "gain": 0,
+          "harm": 4,
+          "live": 26,
+          "n": 497,
+          "saved": 0,
+          "spoiled": 4
+        },
+        "singleton": {
+          "L": 295,
+          "M": 295,
+          "P": 299,
+          "R": 298,
+          "S": 289,
+          "both_right": 210,
+          "both_wrong": 59,
+          "gain": 1,
+          "harm": 4,
+          "live": 18,
+          "n": 417,
+          "saved": 0,
+          "spoiled": 4
+        },
+        "uncovered_wording": {
+          "L": 270,
+          "M": 270,
+          "P": 274,
+          "R": 274,
+          "S": 266,
+          "both_right": 182,
+          "both_wrong": 62,
+          "gain": 0,
+          "harm": 4,
+          "live": 13,
+          "n": 396,
+          "saved": 0,
+          "spoiled": 4
+        },
+        "use_bent": {
+          "L": 5,
+          "M": 5,
+          "P": 5,
+          "R": 5,
+          "S": 5,
+          "both_right": 4,
+          "both_wrong": 2,
+          "gain": 0,
+          "harm": 0,
+          "live": 7,
+          "n": 7,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "use_down": {
+          "L": 0,
+          "M": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0,
+          "both_right": 0,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 0,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "use_face": {
+          "L": 9,
+          "M": 9,
+          "P": 13,
+          "R": 13,
+          "S": 6,
+          "both_right": 13,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 4,
+          "live": 13,
+          "n": 13,
+          "saved": 0,
+          "spoiled": 4
+        },
+        "use_knee": {
+          "L": 2,
+          "M": 2,
+          "P": 2,
+          "R": 2,
+          "S": 2,
+          "both_right": 2,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 2,
+          "n": 2,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "use_raised_heel": {
+          "L": 6,
+          "M": 6,
+          "P": 6,
+          "R": 5,
+          "S": 6,
+          "both_right": 5,
+          "both_wrong": 0,
+          "gain": 2,
+          "harm": 1,
+          "live": 7,
+          "n": 7,
+          "saved": 0,
+          "spoiled": 1
+        },
+        "use_straight": {
+          "L": 0,
+          "M": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0,
+          "both_right": 0,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 0,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "use_up": {
+          "L": 0,
+          "M": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0,
+          "both_right": 0,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 0,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "use_waist": {
+          "L": 4,
+          "M": 4,
+          "P": 4,
+          "R": 4,
+          "S": 0,
+          "both_right": 4,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 4,
+          "n": 4,
+          "saved": 0,
+          "spoiled": 0
+        }
+      },
+      "gaps": {
+        "D": {
+          "changed": 187,
+          "ci": [
+            5.88235294117647,
+            14.84996011449486
+          ],
+          "gain": 125,
+          "harm": 62,
+          "pp": 10.344827586206897
+        },
+        "F": {
+          "changed": 8,
+          "ci": [
+            -1.2558869701726845,
+            0.5226708867687028
+          ],
+          "gain": 3,
+          "harm": 5,
+          "pp": -0.3284072249589491
+        },
+        "M": {
+          "changed": 0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "gain": 0,
+          "harm": 0,
+          "pp": 0.0
+        },
+        "M_vs_R": {
+          "changed": 7,
+          "ci": [
+            -1.36986301369863,
+            0.33003300330033003
+          ],
+          "gain": 2,
+          "harm": 5,
+          "pp": -0.49261083743842365
+        },
+        "P": {
+          "changed": 29,
+          "ci": [
+            -3.6125289334678614,
+            0.0
+          ],
+          "gain": 9,
+          "harm": 20,
+          "pp": -1.8062397372742198
+        },
+        "R": {
+          "changed": 7,
+          "ci": [
+            -1.36986301369863,
+            0.33003300330033003
+          ],
+          "gain": 2,
+          "harm": 5,
+          "pp": -0.49261083743842365
+        },
+        "S": {
+          "changed": 7,
+          "ci": [
+            0.3448275862068966,
+            2.069054850812934
+          ],
+          "gain": 7,
+          "harm": 0,
+          "pp": 1.1494252873563218
+        },
+        "guard": {
+          "changed": 25,
+          "ci": [
+            -3.820598006644518,
+            -0.49829761721414334
+          ],
+          "gain": 6,
+          "harm": 19,
+          "pp": -2.134646962233169
+        }
+      }
+    },
+    "q8": {
+      "arms": {
+        "D": {
+          "correct": 349,
+          "inputs": 1218,
+          "unanswered": 0
+        },
+        "F": {
+          "correct": 433,
+          "inputs": 1136,
+          "unanswered": 0
+        },
+        "L": {
+          "correct": 433,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "M": {
+          "correct": 434,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "P": {
+          "correct": 452,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "R": {
+          "correct": 433,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "S": {
+          "correct": 426,
+          "inputs": 1026,
+          "unanswered": 0
+        },
+        "guard": {
+          "correct": 454,
+          "inputs": 1026,
+          "unanswered": 0
+        }
+      },
+      "breakdown": {
+        "active": {
+          "L": 26,
+          "M": 27,
+          "P": 29,
+          "R": 26,
+          "S": 19,
+          "both_right": 20,
+          "both_wrong": 6,
+          "gain": 4,
+          "harm": 4,
+          "live": 33,
+          "n": 33,
+          "saved": 3,
+          "spoiled": 3
+        },
+        "all": {
+          "L": 433,
+          "M": 434,
+          "P": 452,
+          "R": 433,
+          "S": 426,
+          "both_right": 284,
+          "both_wrong": 93,
+          "gain": 4,
+          "harm": 4,
+          "live": 33,
+          "n": 609,
+          "saved": 3,
+          "spoiled": 3
+        },
+        "both": {
+          "L": 17,
+          "M": 18,
+          "P": 17,
+          "R": 14,
+          "S": 14,
+          "both_right": 10,
+          "both_wrong": 5,
+          "gain": 4,
+          "harm": 1,
+          "live": 20,
+          "n": 20,
+          "saved": 3,
+          "spoiled": 1
+        },
+        "different": {
+          "L": 0,
+          "M": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0,
+          "both_right": 0,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 0,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "foot": {
+          "L": 150,
+          "M": 150,
+          "P": 164,
+          "R": 148,
+          "S": 150,
+          "both_right": 87,
+          "both_wrong": 49,
+          "gain": 2,
+          "harm": 0,
+          "live": 7,
+          "n": 245,
+          "saved": 2,
+          "spoiled": 0
+        },
+        "hand": {
+          "L": 200,
+          "M": 200,
+          "P": 202,
+          "R": 202,
+          "S": 193,
+          "both_right": 142,
+          "both_wrong": 23,
+          "gain": 1,
+          "harm": 3,
+          "live": 19,
+          "n": 240,
+          "saved": 0,
+          "spoiled": 2
+        },
+        "leg": {
+          "L": 83,
+          "M": 84,
+          "P": 86,
+          "R": 83,
+          "S": 83,
+          "both_right": 55,
+          "both_wrong": 21,
+          "gain": 1,
+          "harm": 1,
+          "live": 7,
+          "n": 124,
+          "saved": 1,
+          "spoiled": 1
+        },
+        "new_live": {
+          "L": 9,
+          "M": 9,
+          "P": 12,
+          "R": 12,
+          "S": 5,
+          "both_right": 10,
+          "both_wrong": 1,
+          "gain": 0,
+          "harm": 3,
+          "live": 13,
+          "n": 13,
+          "saved": 0,
+          "spoiled": 2
+        },
+        "new_only": {
+          "L": 9,
+          "M": 9,
+          "P": 12,
+          "R": 12,
+          "S": 5,
+          "both_right": 10,
+          "both_wrong": 1,
+          "gain": 0,
+          "harm": 3,
+          "live": 13,
+          "n": 13,
+          "saved": 0,
+          "spoiled": 2
+        },
+        "old_only": {
+          "L": 109,
+          "M": 109,
+          "P": 125,
+          "R": 109,
+          "S": 109,
+          "both_right": 99,
+          "both_wrong": 26,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 140,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "rest": {
+          "L": 344,
+          "M": 345,
+          "P": 350,
+          "R": 346,
+          "S": 337,
+          "both_right": 208,
+          "both_wrong": 72,
+          "gain": 2,
+          "harm": 4,
+          "live": 26,
+          "n": 497,
+          "saved": 1,
+          "spoiled": 3
+        },
+        "singleton": {
+          "L": 304,
+          "M": 305,
+          "P": 314,
+          "R": 305,
+          "S": 298,
+          "both_right": 195,
+          "both_wrong": 64,
+          "gain": 2,
+          "harm": 3,
+          "live": 18,
+          "n": 417,
+          "saved": 2,
+          "spoiled": 2
+        },
+        "uncovered_wording": {
+          "L": 275,
+          "M": 275,
+          "P": 278,
+          "R": 278,
+          "S": 271,
+          "both_right": 175,
+          "both_wrong": 62,
+          "gain": 0,
+          "harm": 3,
+          "live": 13,
+          "n": 396,
+          "saved": 0,
+          "spoiled": 2
+        },
+        "use_bent": {
+          "L": 5,
+          "M": 6,
+          "P": 5,
+          "R": 5,
+          "S": 5,
+          "both_right": 5,
+          "both_wrong": 2,
+          "gain": 1,
+          "harm": 1,
+          "live": 7,
+          "n": 7,
+          "saved": 1,
+          "spoiled": 1
+        },
+        "use_down": {
+          "L": 0,
+          "M": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0,
+          "both_right": 0,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 0,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "use_face": {
+          "L": 9,
+          "M": 9,
+          "P": 12,
+          "R": 12,
+          "S": 6,
+          "both_right": 10,
+          "both_wrong": 1,
+          "gain": 0,
+          "harm": 3,
+          "live": 13,
+          "n": 13,
+          "saved": 0,
+          "spoiled": 2
+        },
+        "use_knee": {
+          "L": 2,
+          "M": 2,
+          "P": 2,
+          "R": 1,
+          "S": 2,
+          "both_right": 0,
+          "both_wrong": 0,
+          "gain": 1,
+          "harm": 0,
+          "live": 2,
+          "n": 2,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "use_raised_heel": {
+          "L": 6,
+          "M": 6,
+          "P": 6,
+          "R": 4,
+          "S": 6,
+          "both_right": 1,
+          "both_wrong": 3,
+          "gain": 2,
+          "harm": 0,
+          "live": 7,
+          "n": 7,
+          "saved": 2,
+          "spoiled": 0
+        },
+        "use_straight": {
+          "L": 0,
+          "M": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0,
+          "both_right": 0,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 0,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "use_up": {
+          "L": 0,
+          "M": 0,
+          "P": 0,
+          "R": 0,
+          "S": 0,
+          "both_right": 0,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 0,
+          "n": 0,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "use_waist": {
+          "L": 4,
+          "M": 4,
+          "P": 4,
+          "R": 4,
+          "S": 0,
+          "both_right": 4,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "live": 4,
+          "n": 4,
+          "saved": 0,
+          "spoiled": 0
+        }
+      },
+      "gaps": {
+        "D": {
+          "changed": 226,
+          "ci": [
+            8.647603773584905,
+            19.05613408330799
+          ],
+          "gain": 155,
+          "harm": 71,
+          "pp": 13.793103448275861
+        },
+        "F": {
+          "changed": 8,
+          "ci": [
+            -0.928900904718112,
+            0.9554140127388535
+          ],
+          "gain": 4,
+          "harm": 4,
+          "pp": 0.0
+        },
+        "M": {
+          "changed": 1,
+          "ci": [
+            -0.5172413793103449,
+            0.0
+          ],
+          "gain": 0,
+          "harm": 1,
+          "pp": -0.16420361247947454
+        },
+        "M_vs_R": {
+          "changed": 7,
+          "ci": [
+            -0.6711409395973155,
+            1.0292037276087067
+          ],
+          "gain": 4,
+          "harm": 3,
+          "pp": 0.16420361247947454
+        },
+        "P": {
+          "changed": 35,
+          "ci": [
+            -5.2981995698558375,
+            -1.119955271565496
+          ],
+          "gain": 8,
+          "harm": 27,
+          "pp": -3.1198686371100166
+        },
+        "R": {
+          "changed": 8,
+          "ci": [
+            -0.928900904718112,
+            0.9554140127388535
+          ],
+          "gain": 4,
+          "harm": 4,
+          "pp": 0.0
+        },
+        "S": {
+          "changed": 7,
+          "ci": [
+            0.3448275862068966,
+            2.069054850812934
+          ],
+          "gain": 7,
+          "harm": 0,
+          "pp": 1.1494252873563218
+        },
+        "guard": {
+          "changed": 31,
+          "ci": [
+            -5.442261062840978,
+            -1.618057625045094
+          ],
+          "gain": 5,
+          "harm": 26,
+          "pp": -3.4482758620689653
+        }
+      }
+    }
+  },
+  "predictions": "0f3731db943770a1b05d5e7402ef312509fe3918276ccd108c8195aa2433e96a"
+}
