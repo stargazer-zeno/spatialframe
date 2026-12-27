@@ -1,0 +1,150 @@
+{
+  "q4": {
+    "main_seconds": 184.66483296267688,
+    "model": "Qwen3.5-4B",
+    "panels": {
+      "mirror": {
+        "calls_per_policy": 398,
+        "direct_calls": 480,
+        "drift": {
+          "changed_answers": 0,
+          "changed_margins": 184,
+          "changed_vectors": 368,
+          "max_abs_delta": 0.2845474719736458,
+          "mean_abs_delta": 0.050277489882414025
+        },
+        "pairs": 184,
+        "seconds": {
+          "E": 20.214441064745188,
+          "L": 19.481978334486485,
+          "N": 20.213759034872055,
+          "X": 20.225218549370766
+        },
+        "tokens": {
+          "E": 108604,
+          "L": 102348,
+          "N": 108604,
+          "X": 108604
+        }
+      },
+      "transfer": {
+        "calls_per_policy": 354,
+        "direct_calls": 484,
+        "drift": {
+          "changed_answers": 0,
+          "changed_margins": 0,
+          "changed_vectors": 0,
+          "max_abs_delta": 0.0,
+          "mean_abs_delta": 0.0
+        },
+        "pairs": 128,
+        "seconds": {
+          "E": 15.157625688239932,
+          "L": 14.552211308851838,
+          "N": 15.164713349193335,
+          "X": 15.152995580807328
+        },
+        "tokens": {
+          "E": 88922,
+          "L": 84570,
+          "N": 88922,
+          "X": 88922
+        }
+      }
+    },
+    "peak_mib": 8939.86865234375,
+    "pilot": {
+      "mirror_seconds": 0.8572861887514591,
+      "seconds": {
+        "E": 0.44117162376642227,
+        "L": 0.4453240614384413,
+        "N": 0.4422040116041899,
+        "X": 0.4407793264836073
+      },
+      "tokens": {
+        "E": 2392,
+        "L": 2256,
+        "N": 2392,
+        "X": 2392
+      }
+    },
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "seal": "0f840a61c9d76a106f1b99ca02fb267cd229745c01978bdd6b23902927c8f0fc",
+    "seed": 20261225,
+    "total_seconds": 202.37180768884718
+  },
+  "q8": {
+    "main_seconds": 144.39829730056226,
+    "model": "Qwen3-VL-8B-Instruct",
+    "panels": {
+      "mirror": {
+        "calls_per_policy": 398,
+        "direct_calls": 480,
+        "drift": {
+          "changed_answers": 4,
+          "changed_margins": 163,
+          "changed_vectors": 326,
+          "max_abs_delta": 0.3628985903466848,
+          "mean_abs_delta": 0.07995373596225218
+        },
+        "pairs": 184,
+        "seconds": {
+          "E": 16.115555565804243,
+          "L": 15.980129657313228,
+          "N": 16.110579980537295,
+          "X": 16.116261687129736
+        },
+        "tokens": {
+          "E": 106396,
+          "L": 100508,
+          "N": 106396,
+          "X": 106396
+        }
+      },
+      "transfer": {
+        "calls_per_policy": 354,
+        "direct_calls": 484,
+        "drift": {
+          "changed_answers": 0,
+          "changed_margins": 0,
+          "changed_vectors": 0,
+          "max_abs_delta": 0.0,
+          "mean_abs_delta": 0.0
+        },
+        "pairs": 128,
+        "seconds": {
+          "E": 12.395799823105335,
+          "L": 12.266867980360985,
+          "N": 12.404906377196312,
+          "X": 12.40135083720088
+        },
+        "tokens": {
+          "E": 87410,
+          "L": 83314,
+          "N": 87410,
+          "X": 87410
+        }
+      }
+    },
+    "peak_mib": 16921.2568359375,
+    "pilot": {
+      "mirror_seconds": 0.8058443646878004,
+      "seconds": {
+        "E": 0.3509334195405245,
+        "L": 0.3732073735445738,
+        "N": 0.3496745880693197,
+        "X": 0.3500846941024065
+      },
+      "tokens": {
+        "E": 2344,
+        "L": 2216,
+        "N": 2344,
+        "X": 2344
+      }
+    },
+    "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+    "seal": "36b01e5ebbf1e41c198d8e144f44fb43d6e3197e532f2349f4b3901fffcfd5b8",
+    "seed": 20261225,
+    "total_seconds": 256.60563122853637
+  }
+}
