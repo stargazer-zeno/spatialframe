@@ -1,0 +1,2052 @@
+{
+  "gates": {
+    "allow_detector": true,
+    "association_gain": true,
+    "coverage": true,
+    "stress": true,
+    "transfer": false
+  },
+  "panels": {
+    "all": {
+      "boxes": {
+        "1": 126,
+        "2": 179,
+        "3": 76,
+        "4": 19,
+        "5": 8,
+        "6": 6,
+        "7": 1,
+        "8": 1,
+        "9": 2,
+        "10": 1,
+        "12": 1,
+        "14": 1,
+        "16": 1
+      },
+      "costs": {
+        "D_inputs": 844,
+        "L_inputs": 640,
+        "pose": 422
+      },
+      "groups": 53,
+      "linked": 422,
+      "models": {
+        "q4": {
+          "full": {
+            "LD": {
+              "base": 264,
+              "both_wrong": 53,
+              "candidate": 343,
+              "either": 369,
+              "gain": 105,
+              "groups": 53,
+              "harm": 26,
+              "interval": [
+                13.656,
+                23.866
+              ],
+              "macro_pp": 19.283,
+              "min_delete_net": 73,
+              "n": 422,
+              "negative": 5,
+              "net": 79,
+              "positive": 36,
+              "pp": 18.72
+            },
+            "PL": {
+              "base": 343,
+              "both_wrong": 64,
+              "candidate": 335,
+              "either": 358,
+              "gain": 15,
+              "groups": 53,
+              "harm": 23,
+              "interval": [
+                -4.5,
+                0.895
+              ],
+              "macro_pp": -2.248,
+              "min_delete_net": -10,
+              "n": 422,
+              "negative": 16,
+              "net": -8,
+              "positive": 8,
+              "pp": -1.896
+            },
+            "TL": {
+              "base": 343,
+              "both_wrong": 60,
+              "candidate": 341,
+              "either": 362,
+              "gain": 19,
+              "groups": 53,
+              "harm": 21,
+              "interval": [
+                -3.039,
+                2.222
+              ],
+              "macro_pp": -1.331,
+              "min_delete_net": -4,
+              "n": 422,
+              "negative": 12,
+              "net": -2,
+              "positive": 8,
+              "pp": -0.474
+            },
+            "TP": {
+              "base": 335,
+              "both_wrong": 79,
+              "candidate": 341,
+              "either": 343,
+              "gain": 8,
+              "groups": 53,
+              "harm": 2,
+              "interval": [
+                0.0,
+                2.784
+              ],
+              "macro_pp": 0.917,
+              "min_delete_net": 5,
+              "n": 422,
+              "negative": 2,
+              "net": 6,
+              "positive": 8,
+              "pp": 1.422
+            },
+            "UL": {
+              "base": 343,
+              "both_wrong": 66,
+              "candidate": 338,
+              "either": 356,
+              "gain": 13,
+              "groups": 53,
+              "harm": 18,
+              "interval": [
+                -3.596,
+                1.292
+              ],
+              "macro_pp": -1.776,
+              "min_delete_net": -7,
+              "n": 422,
+              "negative": 13,
+              "net": -5,
+              "positive": 7,
+              "pp": -1.185
+            }
+          },
+          "selector": {
+            "1": {
+              "attainable": true,
+              "min_gains_if_no_harm": 1,
+              "min_harms_to_avoid_if_all_gains": 3
+            },
+            "8": {
+              "attainable": true,
+              "min_gains_if_no_harm": 8,
+              "min_harms_to_avoid_if_all_gains": 10
+            }
+          },
+          "strata_TL": {
+            "far": {
+              "base": 66,
+              "both_wrong": 9,
+              "candidate": 66,
+              "either": 72,
+              "gain": 6,
+              "harm": 6,
+              "n": 81,
+              "net": 0
+            },
+            "multiple": {
+              "base": 244,
+              "both_wrong": 39,
+              "candidate": 242,
+              "either": 257,
+              "gain": 13,
+              "harm": 15,
+              "n": 296,
+              "net": -2
+            },
+            "opposite": {
+              "base": 11,
+              "both_wrong": 1,
+              "candidate": 13,
+              "either": 15,
+              "gain": 4,
+              "harm": 2,
+              "n": 16,
+              "net": 2
+            },
+            "pair": {
+              "base": 226,
+              "both_wrong": 23,
+              "candidate": 224,
+              "either": 245,
+              "gain": 19,
+              "harm": 21,
+              "n": 268,
+              "net": -2
+            },
+            "rare": {
+              "base": 98,
+              "both_wrong": 16,
+              "candidate": 97,
+              "either": 102,
+              "gain": 4,
+              "harm": 5,
+              "n": 118,
+              "net": -1
+            },
+            "split": {
+              "base": 17,
+              "both_wrong": 2,
+              "candidate": 20,
+              "either": 23,
+              "gain": 6,
+              "harm": 3,
+              "n": 25,
+              "net": 3
+            },
+            "unknown": {
+              "base": 84,
+              "both_wrong": 20,
+              "candidate": 83,
+              "either": 84,
+              "gain": 0,
+              "harm": 1,
+              "n": 104,
+              "net": -1
+            },
+            "usual": {
+              "base": 161,
+              "both_wrong": 24,
+              "candidate": 161,
+              "either": 176,
+              "gain": 15,
+              "harm": 15,
+              "n": 200,
+              "net": 0
+            }
+          }
+        },
+        "q8": {
+          "full": {
+            "LD": {
+              "base": 219,
+              "both_wrong": 65,
+              "candidate": 314,
+              "either": 357,
+              "gain": 138,
+              "groups": 53,
+              "harm": 43,
+              "interval": [
+                14.213,
+                30.118
+              ],
+              "macro_pp": 19.616,
+              "min_delete_net": 87,
+              "n": 422,
+              "negative": 6,
+              "net": 95,
+              "positive": 40,
+              "pp": 22.512
+            },
+            "PL": {
+              "base": 314,
+              "both_wrong": 65,
+              "candidate": 332,
+              "either": 357,
+              "gain": 43,
+              "groups": 53,
+              "harm": 25,
+              "interval": [
+                -0.279,
+                9.113
+              ],
+              "macro_pp": 2.513,
+              "min_delete_net": 12,
+              "n": 422,
+              "negative": 12,
+              "net": 18,
+              "positive": 20,
+              "pp": 4.265
+            },
+            "TL": {
+              "base": 314,
+              "both_wrong": 63,
+              "candidate": 337,
+              "either": 359,
+              "gain": 45,
+              "groups": 53,
+              "harm": 22,
+              "interval": [
+                1.064,
+                10.055
+              ],
+              "macro_pp": 3.194,
+              "min_delete_net": 17,
+              "n": 422,
+              "negative": 9,
+              "net": 23,
+              "positive": 20,
+              "pp": 5.45
+            },
+            "TP": {
+              "base": 332,
+              "both_wrong": 83,
+              "candidate": 337,
+              "either": 339,
+              "gain": 7,
+              "groups": 53,
+              "harm": 2,
+              "interval": [
+                -0.223,
+                2.489
+              ],
+              "macro_pp": 0.681,
+              "min_delete_net": 4,
+              "n": 422,
+              "negative": 2,
+              "net": 5,
+              "positive": 7,
+              "pp": 1.185
+            },
+            "UL": {
+              "base": 314,
+              "both_wrong": 70,
+              "candidate": 333,
+              "either": 352,
+              "gain": 38,
+              "groups": 53,
+              "harm": 19,
+              "interval": [
+                0.233,
+                9.013
+              ],
+              "macro_pp": 2.099,
+              "min_delete_net": 13,
+              "n": 422,
+              "negative": 11,
+              "net": 19,
+              "positive": 18,
+              "pp": 4.502
+            }
+          },
+          "selector": {
+            "1": {
+              "attainable": true,
+              "min_gains_if_no_harm": 1,
+              "min_harms_to_avoid_if_all_gains": 0
+            },
+            "8": {
+              "attainable": true,
+              "min_gains_if_no_harm": 8,
+              "min_harms_to_avoid_if_all_gains": 0
+            }
+          },
+          "strata_TL": {
+            "far": {
+              "base": 55,
+              "both_wrong": 12,
+              "candidate": 64,
+              "either": 69,
+              "gain": 14,
+              "harm": 5,
+              "n": 81,
+              "net": 9
+            },
+            "multiple": {
+              "base": 222,
+              "both_wrong": 38,
+              "candidate": 242,
+              "either": 258,
+              "gain": 36,
+              "harm": 16,
+              "n": 296,
+              "net": 20
+            },
+            "opposite": {
+              "base": 8,
+              "both_wrong": 2,
+              "candidate": 13,
+              "either": 14,
+              "gain": 6,
+              "harm": 1,
+              "n": 16,
+              "net": 5
+            },
+            "pair": {
+              "base": 201,
+              "both_wrong": 22,
+              "candidate": 224,
+              "either": 246,
+              "gain": 45,
+              "harm": 22,
+              "n": 268,
+              "net": 23
+            },
+            "rare": {
+              "base": 88,
+              "both_wrong": 18,
+              "candidate": 96,
+              "either": 100,
+              "gain": 12,
+              "harm": 4,
+              "n": 118,
+              "net": 8
+            },
+            "split": {
+              "base": 16,
+              "both_wrong": 2,
+              "candidate": 20,
+              "either": 23,
+              "gain": 7,
+              "harm": 3,
+              "n": 25,
+              "net": 4
+            },
+            "unknown": {
+              "base": 81,
+              "both_wrong": 22,
+              "candidate": 81,
+              "either": 82,
+              "gain": 1,
+              "harm": 1,
+              "n": 104,
+              "net": 0
+            },
+            "usual": {
+              "base": 145,
+              "both_wrong": 23,
+              "candidate": 160,
+              "either": 177,
+              "gain": 32,
+              "harm": 17,
+              "n": 200,
+              "net": 15
+            }
+          }
+        }
+      },
+      "n": 422,
+      "reuse": {
+        "unique": 422
+      },
+      "routes": {
+        "direct": 52,
+        "pair": 268,
+        "single": 102
+      },
+      "support": {
+        "far": {
+          "groups": 41,
+          "n": 81,
+          "pairs": 57
+        },
+        "multiple": {
+          "groups": 51,
+          "n": 296,
+          "pairs": 195
+        },
+        "opposite": {
+          "groups": 12,
+          "n": 16,
+          "pairs": 16
+        },
+        "pair": {
+          "groups": 50,
+          "n": 268,
+          "pairs": 268
+        },
+        "rare": {
+          "groups": 42,
+          "n": 118,
+          "pairs": 79
+        },
+        "split": {
+          "groups": 17,
+          "n": 25,
+          "pairs": 25
+        },
+        "unknown": {
+          "groups": 19,
+          "n": 104,
+          "pairs": 11
+        },
+        "usual": {
+          "groups": 51,
+          "n": 200,
+          "pairs": 178
+        }
+      }
+    },
+    "crossed": {
+      "boxes": {
+        "1": 26,
+        "2": 23,
+        "3": 15,
+        "4": 2,
+        "5": 1,
+        "6": 1
+      },
+      "costs": {
+        "D_inputs": 136,
+        "L_inputs": 114,
+        "pose": 68
+      },
+      "groups": 17,
+      "linked": 68,
+      "models": {
+        "q4": {
+          "full": {
+            "LD": {
+              "base": 38,
+              "both_wrong": 7,
+              "candidate": 58,
+              "either": 61,
+              "gain": 23,
+              "groups": 17,
+              "harm": 3,
+              "interval": [
+                17.647,
+                39.706
+              ],
+              "macro_pp": 29.412,
+              "min_delete_net": 18,
+              "n": 68,
+              "negative": 1,
+              "net": 20,
+              "positive": 13,
+              "pp": 29.412
+            },
+            "PL": {
+              "base": 58,
+              "both_wrong": 7,
+              "candidate": 58,
+              "either": 61,
+              "gain": 3,
+              "groups": 17,
+              "harm": 3,
+              "interval": [
+                -7.353,
+                7.353
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": -1,
+              "n": 68,
+              "negative": 3,
+              "net": 0,
+              "positive": 3,
+              "pp": 0.0
+            },
+            "TE": {
+              "base": 56,
+              "both_wrong": 8,
+              "candidate": 59,
+              "either": 60,
+              "gain": 4,
+              "groups": 17,
+              "harm": 1,
+              "interval": [
+                -1.471,
+                10.294
+              ],
+              "macro_pp": 4.412,
+              "min_delete_net": 2,
+              "n": 68,
+              "negative": 1,
+              "net": 3,
+              "positive": 4,
+              "pp": 4.412
+            },
+            "TL": {
+              "base": 58,
+              "both_wrong": 6,
+              "candidate": 59,
+              "either": 62,
+              "gain": 4,
+              "groups": 17,
+              "harm": 3,
+              "interval": [
+                -5.882,
+                8.824
+              ],
+              "macro_pp": 1.471,
+              "min_delete_net": 0,
+              "n": 68,
+              "negative": 3,
+              "net": 1,
+              "positive": 4,
+              "pp": 1.471
+            },
+            "TN": {
+              "base": 54,
+              "both_wrong": 8,
+              "candidate": 59,
+              "either": 60,
+              "gain": 6,
+              "groups": 17,
+              "harm": 1,
+              "interval": [
+                0.0,
+                13.235
+              ],
+              "macro_pp": 7.353,
+              "min_delete_net": 4,
+              "n": 68,
+              "negative": 1,
+              "net": 5,
+              "positive": 6,
+              "pp": 7.353
+            },
+            "TP": {
+              "base": 58,
+              "both_wrong": 9,
+              "candidate": 59,
+              "either": 59,
+              "gain": 1,
+              "groups": 17,
+              "harm": 0,
+              "interval": [
+                0.0,
+                4.412
+              ],
+              "macro_pp": 1.471,
+              "min_delete_net": 0,
+              "n": 68,
+              "negative": 0,
+              "net": 1,
+              "positive": 1,
+              "pp": 1.471
+            },
+            "UL": {
+              "base": 58,
+              "both_wrong": 7,
+              "candidate": 58,
+              "either": 61,
+              "gain": 3,
+              "groups": 17,
+              "harm": 3,
+              "interval": [
+                -7.353,
+                7.353
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": -1,
+              "n": 68,
+              "negative": 3,
+              "net": 0,
+              "positive": 3,
+              "pp": 0.0
+            }
+          },
+          "selector": {
+            "1": {
+              "attainable": true,
+              "min_gains_if_no_harm": 1,
+              "min_harms_to_avoid_if_all_gains": 0
+            },
+            "8": {
+              "attainable": false,
+              "min_gains_if_no_harm": 8,
+              "min_harms_to_avoid_if_all_gains": null
+            }
+          },
+          "strata_TL": {
+            "far": {
+              "base": 7,
+              "both_wrong": 0,
+              "candidate": 8,
+              "either": 8,
+              "gain": 1,
+              "harm": 0,
+              "n": 8,
+              "net": 1
+            },
+            "multiple": {
+              "base": 38,
+              "both_wrong": 1,
+              "candidate": 39,
+              "either": 41,
+              "gain": 3,
+              "harm": 2,
+              "n": 42,
+              "net": 1
+            },
+            "opposite": {
+              "base": 0,
+              "both_wrong": 0,
+              "candidate": 1,
+              "either": 1,
+              "gain": 1,
+              "harm": 0,
+              "n": 1,
+              "net": 1
+            },
+            "pair": {
+              "base": 49,
+              "both_wrong": 3,
+              "candidate": 50,
+              "either": 53,
+              "gain": 4,
+              "harm": 3,
+              "n": 56,
+              "net": 1
+            },
+            "rare": {
+              "base": 30,
+              "both_wrong": 3,
+              "candidate": 31,
+              "either": 31,
+              "gain": 1,
+              "harm": 0,
+              "n": 34,
+              "net": 1
+            },
+            "split": {
+              "base": 1,
+              "both_wrong": 0,
+              "candidate": 2,
+              "either": 2,
+              "gain": 1,
+              "harm": 0,
+              "n": 2,
+              "net": 1
+            },
+            "unknown": {
+              "base": 0,
+              "both_wrong": 0,
+              "candidate": 0,
+              "either": 0,
+              "gain": 0,
+              "harm": 0,
+              "n": 0,
+              "net": 0
+            },
+            "usual": {
+              "base": 28,
+              "both_wrong": 3,
+              "candidate": 28,
+              "either": 31,
+              "gain": 3,
+              "harm": 3,
+              "n": 34,
+              "net": 0
+            }
+          }
+        },
+        "q8": {
+          "full": {
+            "LD": {
+              "base": 34,
+              "both_wrong": 7,
+              "candidate": 54,
+              "either": 61,
+              "gain": 27,
+              "groups": 17,
+              "harm": 7,
+              "interval": [
+                14.706,
+                44.118
+              ],
+              "macro_pp": 29.412,
+              "min_delete_net": 17,
+              "n": 68,
+              "negative": 1,
+              "net": 20,
+              "positive": 13,
+              "pp": 29.412
+            },
+            "PL": {
+              "base": 54,
+              "both_wrong": 5,
+              "candidate": 59,
+              "either": 63,
+              "gain": 9,
+              "groups": 17,
+              "harm": 4,
+              "interval": [
+                -5.882,
+                20.588
+              ],
+              "macro_pp": 7.353,
+              "min_delete_net": 2,
+              "n": 68,
+              "negative": 3,
+              "net": 5,
+              "positive": 6,
+              "pp": 7.353
+            },
+            "TE": {
+              "base": 57,
+              "both_wrong": 6,
+              "candidate": 59,
+              "either": 62,
+              "gain": 5,
+              "groups": 17,
+              "harm": 3,
+              "interval": [
+                -4.412,
+                10.294
+              ],
+              "macro_pp": 2.941,
+              "min_delete_net": 1,
+              "n": 68,
+              "negative": 2,
+              "net": 2,
+              "positive": 4,
+              "pp": 2.941
+            },
+            "TL": {
+              "base": 54,
+              "both_wrong": 5,
+              "candidate": 59,
+              "either": 63,
+              "gain": 9,
+              "groups": 17,
+              "harm": 4,
+              "interval": [
+                -5.882,
+                20.588
+              ],
+              "macro_pp": 7.353,
+              "min_delete_net": 2,
+              "n": 68,
+              "negative": 3,
+              "net": 5,
+              "positive": 6,
+              "pp": 7.353
+            },
+            "TN": {
+              "base": 59,
+              "both_wrong": 6,
+              "candidate": 59,
+              "either": 62,
+              "gain": 3,
+              "groups": 17,
+              "harm": 3,
+              "interval": [
+                -7.353,
+                7.353
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": -1,
+              "n": 68,
+              "negative": 3,
+              "net": 0,
+              "positive": 3,
+              "pp": 0.0
+            },
+            "TP": {
+              "base": 59,
+              "both_wrong": 9,
+              "candidate": 59,
+              "either": 59,
+              "gain": 0,
+              "groups": 17,
+              "harm": 0,
+              "interval": [
+                0.0,
+                0.0
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": 0,
+              "n": 68,
+              "negative": 0,
+              "net": 0,
+              "positive": 0,
+              "pp": 0.0
+            },
+            "UL": {
+              "base": 54,
+              "both_wrong": 6,
+              "candidate": 58,
+              "either": 62,
+              "gain": 8,
+              "groups": 17,
+              "harm": 4,
+              "interval": [
+                -5.882,
+                19.118
+              ],
+              "macro_pp": 5.882,
+              "min_delete_net": 1,
+              "n": 68,
+              "negative": 3,
+              "net": 4,
+              "positive": 5,
+              "pp": 5.882
+            }
+          },
+          "selector": {
+            "1": {
+              "attainable": true,
+              "min_gains_if_no_harm": 1,
+              "min_harms_to_avoid_if_all_gains": 0
+            },
+            "8": {
+              "attainable": true,
+              "min_gains_if_no_harm": 8,
+              "min_harms_to_avoid_if_all_gains": 3
+            }
+          },
+          "strata_TL": {
+            "far": {
+              "base": 6,
+              "both_wrong": 0,
+              "candidate": 8,
+              "either": 8,
+              "gain": 2,
+              "harm": 0,
+              "n": 8,
+              "net": 2
+            },
+            "multiple": {
+              "base": 34,
+              "both_wrong": 1,
+              "candidate": 39,
+              "either": 41,
+              "gain": 7,
+              "harm": 2,
+              "n": 42,
+              "net": 5
+            },
+            "opposite": {
+              "base": 0,
+              "both_wrong": 0,
+              "candidate": 1,
+              "either": 1,
+              "gain": 1,
+              "harm": 0,
+              "n": 1,
+              "net": 1
+            },
+            "pair": {
+              "base": 45,
+              "both_wrong": 2,
+              "candidate": 50,
+              "either": 54,
+              "gain": 9,
+              "harm": 4,
+              "n": 56,
+              "net": 5
+            },
+            "rare": {
+              "base": 28,
+              "both_wrong": 2,
+              "candidate": 31,
+              "either": 32,
+              "gain": 4,
+              "harm": 1,
+              "n": 34,
+              "net": 3
+            },
+            "split": {
+              "base": 1,
+              "both_wrong": 0,
+              "candidate": 2,
+              "either": 2,
+              "gain": 1,
+              "harm": 0,
+              "n": 2,
+              "net": 1
+            },
+            "unknown": {
+              "base": 0,
+              "both_wrong": 0,
+              "candidate": 0,
+              "either": 0,
+              "gain": 0,
+              "harm": 0,
+              "n": 0,
+              "net": 0
+            },
+            "usual": {
+              "base": 26,
+              "both_wrong": 3,
+              "candidate": 28,
+              "either": 31,
+              "gain": 5,
+              "harm": 3,
+              "n": 34,
+              "net": 2
+            }
+          }
+        }
+      },
+      "n": 68,
+      "reuse": {
+        "unique": 68
+      },
+      "routes": {
+        "direct": 1,
+        "pair": 56,
+        "single": 11
+      },
+      "support": {
+        "far": {
+          "groups": 8,
+          "n": 8,
+          "pairs": 6
+        },
+        "multiple": {
+          "groups": 16,
+          "n": 42,
+          "pairs": 34
+        },
+        "opposite": {
+          "groups": 1,
+          "n": 1,
+          "pairs": 1
+        },
+        "pair": {
+          "groups": 17,
+          "n": 56,
+          "pairs": 56
+        },
+        "rare": {
+          "groups": 17,
+          "n": 34,
+          "pairs": 27
+        },
+        "split": {
+          "groups": 2,
+          "n": 2,
+          "pairs": 2
+        },
+        "unknown": {
+          "groups": 0,
+          "n": 0,
+          "pairs": 0
+        },
+        "usual": {
+          "groups": 17,
+          "n": 34,
+          "pairs": 29
+        }
+      }
+    },
+    "source": {
+      "boxes": {
+        "1": 33,
+        "2": 47,
+        "3": 19,
+        "4": 7,
+        "5": 3,
+        "6": 1,
+        "8": 1,
+        "14": 1
+      },
+      "costs": {
+        "D_inputs": 224,
+        "L_inputs": 172,
+        "pose": 112
+      },
+      "groups": 28,
+      "linked": 112,
+      "models": {
+        "q4": {
+          "full": {
+            "LD": {
+              "base": 67,
+              "both_wrong": 9,
+              "candidate": 90,
+              "either": 103,
+              "gain": 36,
+              "groups": 28,
+              "harm": 13,
+              "interval": [
+                10.714,
+                30.357
+              ],
+              "macro_pp": 20.536,
+              "min_delete_net": 21,
+              "n": 112,
+              "negative": 4,
+              "net": 23,
+              "positive": 17,
+              "pp": 20.536
+            },
+            "PL": {
+              "base": 90,
+              "both_wrong": 14,
+              "candidate": 90,
+              "either": 98,
+              "gain": 8,
+              "groups": 28,
+              "harm": 8,
+              "interval": [
+                -6.25,
+                6.25
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": -1,
+              "n": 112,
+              "negative": 6,
+              "net": 0,
+              "positive": 6,
+              "pp": 0.0
+            },
+            "TL": {
+              "base": 90,
+              "both_wrong": 13,
+              "candidate": 90,
+              "either": 99,
+              "gain": 9,
+              "groups": 28,
+              "harm": 9,
+              "interval": [
+                -6.25,
+                6.25
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": -1,
+              "n": 112,
+              "negative": 7,
+              "net": 0,
+              "positive": 7,
+              "pp": 0.0
+            },
+            "TP": {
+              "base": 90,
+              "both_wrong": 21,
+              "candidate": 90,
+              "either": 91,
+              "gain": 1,
+              "groups": 28,
+              "harm": 1,
+              "interval": [
+                -2.679,
+                2.679
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": -1,
+              "n": 112,
+              "negative": 1,
+              "net": 0,
+              "positive": 1,
+              "pp": 0.0
+            },
+            "UL": {
+              "base": 90,
+              "both_wrong": 14,
+              "candidate": 91,
+              "either": 98,
+              "gain": 8,
+              "groups": 28,
+              "harm": 7,
+              "interval": [
+                -5.357,
+                7.143
+              ],
+              "macro_pp": 0.893,
+              "min_delete_net": 0,
+              "n": 112,
+              "negative": 6,
+              "net": 1,
+              "positive": 7,
+              "pp": 0.893
+            }
+          },
+          "selector": {
+            "1": {
+              "attainable": true,
+              "min_gains_if_no_harm": 1,
+              "min_harms_to_avoid_if_all_gains": 1
+            },
+            "8": {
+              "attainable": true,
+              "min_gains_if_no_harm": 8,
+              "min_harms_to_avoid_if_all_gains": 8
+            }
+          },
+          "strata_TL": {
+            "far": {
+              "base": 20,
+              "both_wrong": 2,
+              "candidate": 20,
+              "either": 23,
+              "gain": 3,
+              "harm": 3,
+              "n": 25,
+              "net": 0
+            },
+            "multiple": {
+              "base": 64,
+              "both_wrong": 10,
+              "candidate": 64,
+              "either": 69,
+              "gain": 5,
+              "harm": 5,
+              "n": 79,
+              "net": 0
+            },
+            "opposite": {
+              "base": 3,
+              "both_wrong": 1,
+              "candidate": 3,
+              "either": 4,
+              "gain": 1,
+              "harm": 1,
+              "n": 5,
+              "net": 0
+            },
+            "pair": {
+              "base": 69,
+              "both_wrong": 6,
+              "candidate": 69,
+              "either": 78,
+              "gain": 9,
+              "harm": 9,
+              "n": 84,
+              "net": 0
+            },
+            "rare": {
+              "base": 45,
+              "both_wrong": 9,
+              "candidate": 44,
+              "either": 47,
+              "gain": 2,
+              "harm": 3,
+              "n": 56,
+              "net": -1
+            },
+            "split": {
+              "base": 4,
+              "both_wrong": 1,
+              "candidate": 3,
+              "either": 5,
+              "gain": 1,
+              "harm": 2,
+              "n": 6,
+              "net": -1
+            },
+            "unknown": {
+              "base": 0,
+              "both_wrong": 0,
+              "candidate": 0,
+              "either": 0,
+              "gain": 0,
+              "harm": 0,
+              "n": 0,
+              "net": 0
+            },
+            "usual": {
+              "base": 45,
+              "both_wrong": 4,
+              "candidate": 46,
+              "either": 52,
+              "gain": 7,
+              "harm": 6,
+              "n": 56,
+              "net": 1
+            }
+          }
+        },
+        "q8": {
+          "full": {
+            "LD": {
+              "base": 56,
+              "both_wrong": 16,
+              "candidate": 82,
+              "either": 96,
+              "gain": 40,
+              "groups": 28,
+              "harm": 14,
+              "interval": [
+                14.286,
+                31.25
+              ],
+              "macro_pp": 23.214,
+              "min_delete_net": 24,
+              "n": 112,
+              "negative": 2,
+              "net": 26,
+              "positive": 19,
+              "pp": 23.214
+            },
+            "PL": {
+              "base": 82,
+              "both_wrong": 16,
+              "candidate": 88,
+              "either": 96,
+              "gain": 14,
+              "groups": 28,
+              "harm": 8,
+              "interval": [
+                -2.679,
+                13.393
+              ],
+              "macro_pp": 5.357,
+              "min_delete_net": 3,
+              "n": 112,
+              "negative": 5,
+              "net": 6,
+              "positive": 9,
+              "pp": 5.357
+            },
+            "TL": {
+              "base": 82,
+              "both_wrong": 15,
+              "candidate": 88,
+              "either": 97,
+              "gain": 15,
+              "groups": 28,
+              "harm": 9,
+              "interval": [
+                -2.679,
+                13.393
+              ],
+              "macro_pp": 5.357,
+              "min_delete_net": 3,
+              "n": 112,
+              "negative": 5,
+              "net": 6,
+              "positive": 9,
+              "pp": 5.357
+            },
+            "TP": {
+              "base": 88,
+              "both_wrong": 23,
+              "candidate": 88,
+              "either": 89,
+              "gain": 1,
+              "groups": 28,
+              "harm": 1,
+              "interval": [
+                -2.679,
+                2.679
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": -1,
+              "n": 112,
+              "negative": 1,
+              "net": 0,
+              "positive": 1,
+              "pp": 0.0
+            },
+            "UL": {
+              "base": 82,
+              "both_wrong": 17,
+              "candidate": 88,
+              "either": 95,
+              "gain": 13,
+              "groups": 28,
+              "harm": 7,
+              "interval": [
+                -1.786,
+                13.393
+              ],
+              "macro_pp": 5.357,
+              "min_delete_net": 3,
+              "n": 112,
+              "negative": 4,
+              "net": 6,
+              "positive": 8,
+              "pp": 5.357
+            }
+          },
+          "selector": {
+            "1": {
+              "attainable": true,
+              "min_gains_if_no_harm": 1,
+              "min_harms_to_avoid_if_all_gains": 0
+            },
+            "8": {
+              "attainable": true,
+              "min_gains_if_no_harm": 8,
+              "min_harms_to_avoid_if_all_gains": 2
+            }
+          },
+          "strata_TL": {
+            "far": {
+              "base": 17,
+              "both_wrong": 3,
+              "candidate": 19,
+              "either": 22,
+              "gain": 5,
+              "harm": 3,
+              "n": 25,
+              "net": 2
+            },
+            "multiple": {
+              "base": 58,
+              "both_wrong": 10,
+              "candidate": 63,
+              "either": 69,
+              "gain": 11,
+              "harm": 6,
+              "n": 79,
+              "net": 5
+            },
+            "opposite": {
+              "base": 2,
+              "both_wrong": 1,
+              "candidate": 3,
+              "either": 4,
+              "gain": 2,
+              "harm": 1,
+              "n": 5,
+              "net": 1
+            },
+            "pair": {
+              "base": 63,
+              "both_wrong": 6,
+              "candidate": 69,
+              "either": 78,
+              "gain": 15,
+              "harm": 9,
+              "n": 84,
+              "net": 6
+            },
+            "rare": {
+              "base": 42,
+              "both_wrong": 10,
+              "candidate": 43,
+              "either": 46,
+              "gain": 4,
+              "harm": 3,
+              "n": 56,
+              "net": 1
+            },
+            "split": {
+              "base": 3,
+              "both_wrong": 1,
+              "candidate": 3,
+              "either": 5,
+              "gain": 2,
+              "harm": 2,
+              "n": 6,
+              "net": 0
+            },
+            "unknown": {
+              "base": 0,
+              "both_wrong": 0,
+              "candidate": 0,
+              "either": 0,
+              "gain": 0,
+              "harm": 0,
+              "n": 0,
+              "net": 0
+            },
+            "usual": {
+              "base": 40,
+              "both_wrong": 5,
+              "candidate": 45,
+              "either": 51,
+              "gain": 11,
+              "harm": 6,
+              "n": 56,
+              "net": 5
+            }
+          }
+        }
+      },
+      "n": 112,
+      "reuse": {
+        "unique": 112
+      },
+      "routes": {
+        "direct": 2,
+        "pair": 84,
+        "single": 26
+      },
+      "support": {
+        "far": {
+          "groups": 17,
+          "n": 25,
+          "pairs": 22
+        },
+        "multiple": {
+          "groups": 27,
+          "n": 79,
+          "pairs": 61
+        },
+        "opposite": {
+          "groups": 5,
+          "n": 5,
+          "pairs": 5
+        },
+        "pair": {
+          "groups": 28,
+          "n": 84,
+          "pairs": 84
+        },
+        "rare": {
+          "groups": 28,
+          "n": 56,
+          "pairs": 34
+        },
+        "split": {
+          "groups": 6,
+          "n": 6,
+          "pairs": 6
+        },
+        "unknown": {
+          "groups": 0,
+          "n": 0,
+          "pairs": 0
+        },
+        "usual": {
+          "groups": 28,
+          "n": 56,
+          "pairs": 50
+        }
+      }
+    },
+    "transfer": {
+      "boxes": {
+        "1": 67,
+        "2": 109,
+        "3": 42,
+        "4": 10,
+        "5": 4,
+        "6": 4,
+        "7": 1,
+        "9": 2,
+        "10": 1,
+        "12": 1,
+        "16": 1
+      },
+      "costs": {
+        "D_inputs": 484,
+        "L_inputs": 354,
+        "pose": 242
+      },
+      "groups": 25,
+      "linked": 242,
+      "models": {
+        "q4": {
+          "full": {
+            "LD": {
+              "base": 159,
+              "both_wrong": 37,
+              "candidate": 195,
+              "either": 205,
+              "gain": 46,
+              "groups": 25,
+              "harm": 10,
+              "interval": [
+                8.257,
+                21.56
+              ],
+              "macro_pp": 13.88,
+              "min_delete_net": 30,
+              "n": 242,
+              "negative": 4,
+              "net": 36,
+              "positive": 16,
+              "pp": 14.876
+            },
+            "PL": {
+              "base": 195,
+              "both_wrong": 43,
+              "candidate": 187,
+              "either": 199,
+              "gain": 4,
+              "groups": 25,
+              "harm": 12,
+              "interval": [
+                -6.466,
+                0.0
+              ],
+              "macro_pp": -4.266,
+              "min_delete_net": -10,
+              "n": 242,
+              "negative": 8,
+              "net": -8,
+              "positive": 1,
+              "pp": -3.306
+            },
+            "TE": {
+              "base": 193,
+              "both_wrong": 41,
+              "candidate": 192,
+              "either": 201,
+              "gain": 8,
+              "groups": 25,
+              "harm": 9,
+              "interval": [
+                -3.044,
+                2.083
+              ],
+              "macro_pp": -2.406,
+              "min_delete_net": -2,
+              "n": 242,
+              "negative": 5,
+              "net": -1,
+              "positive": 4,
+              "pp": -0.413
+            },
+            "TL": {
+              "base": 195,
+              "both_wrong": 41,
+              "candidate": 192,
+              "either": 201,
+              "gain": 6,
+              "groups": 25,
+              "harm": 9,
+              "interval": [
+                -4.167,
+                1.619
+              ],
+              "macro_pp": -2.821,
+              "min_delete_net": -5,
+              "n": 242,
+              "negative": 5,
+              "net": -3,
+              "positive": 2,
+              "pp": -1.24
+            },
+            "TN": {
+              "base": 195,
+              "both_wrong": 39,
+              "candidate": 192,
+              "either": 203,
+              "gain": 8,
+              "groups": 25,
+              "harm": 11,
+              "interval": [
+                -4.28,
+                1.676
+              ],
+              "macro_pp": -2.906,
+              "min_delete_net": -4,
+              "n": 242,
+              "negative": 6,
+              "net": -3,
+              "positive": 4,
+              "pp": -1.24
+            },
+            "TP": {
+              "base": 187,
+              "both_wrong": 49,
+              "candidate": 192,
+              "either": 193,
+              "gain": 6,
+              "groups": 25,
+              "harm": 1,
+              "interval": [
+                0.0,
+                4.0
+              ],
+              "macro_pp": 1.444,
+              "min_delete_net": 4,
+              "n": 242,
+              "negative": 1,
+              "net": 5,
+              "positive": 6,
+              "pp": 2.066
+            },
+            "UL": {
+              "base": 195,
+              "both_wrong": 45,
+              "candidate": 189,
+              "either": 197,
+              "gain": 2,
+              "groups": 25,
+              "harm": 8,
+              "interval": [
+                -5.364,
+                0.426
+              ],
+              "macro_pp": -3.766,
+              "min_delete_net": -8,
+              "n": 242,
+              "negative": 7,
+              "net": -6,
+              "positive": 1,
+              "pp": -2.479
+            }
+          },
+          "selector": {
+            "1": {
+              "attainable": true,
+              "min_gains_if_no_harm": 1,
+              "min_harms_to_avoid_if_all_gains": 4
+            },
+            "8": {
+              "attainable": false,
+              "min_gains_if_no_harm": 8,
+              "min_harms_to_avoid_if_all_gains": null
+            }
+          },
+          "strata_TL": {
+            "far": {
+              "base": 39,
+              "both_wrong": 7,
+              "candidate": 38,
+              "either": 41,
+              "gain": 2,
+              "harm": 3,
+              "n": 48,
+              "net": -1
+            },
+            "multiple": {
+              "base": 142,
+              "both_wrong": 28,
+              "candidate": 139,
+              "either": 147,
+              "gain": 5,
+              "harm": 8,
+              "n": 175,
+              "net": -3
+            },
+            "opposite": {
+              "base": 8,
+              "both_wrong": 0,
+              "candidate": 9,
+              "either": 10,
+              "gain": 2,
+              "harm": 1,
+              "n": 10,
+              "net": 1
+            },
+            "pair": {
+              "base": 108,
+              "both_wrong": 14,
+              "candidate": 105,
+              "either": 114,
+              "gain": 6,
+              "harm": 9,
+              "n": 128,
+              "net": -3
+            },
+            "rare": {
+              "base": 23,
+              "both_wrong": 4,
+              "candidate": 22,
+              "either": 24,
+              "gain": 1,
+              "harm": 2,
+              "n": 28,
+              "net": -1
+            },
+            "split": {
+              "base": 12,
+              "both_wrong": 1,
+              "candidate": 15,
+              "either": 16,
+              "gain": 4,
+              "harm": 1,
+              "n": 17,
+              "net": 3
+            },
+            "unknown": {
+              "base": 84,
+              "both_wrong": 20,
+              "candidate": 83,
+              "either": 84,
+              "gain": 0,
+              "harm": 1,
+              "n": 104,
+              "net": -1
+            },
+            "usual": {
+              "base": 88,
+              "both_wrong": 17,
+              "candidate": 87,
+              "either": 93,
+              "gain": 5,
+              "harm": 6,
+              "n": 110,
+              "net": -1
+            }
+          }
+        },
+        "q8": {
+          "full": {
+            "LD": {
+              "base": 129,
+              "both_wrong": 42,
+              "candidate": 178,
+              "either": 200,
+              "gain": 71,
+              "groups": 25,
+              "harm": 22,
+              "interval": [
+                7.171,
+                31.688
+              ],
+              "macro_pp": 13.586,
+              "min_delete_net": 41,
+              "n": 242,
+              "negative": 4,
+              "net": 49,
+              "positive": 18,
+              "pp": 20.248
+            },
+            "PL": {
+              "base": 178,
+              "both_wrong": 44,
+              "candidate": 185,
+              "either": 198,
+              "gain": 20,
+              "groups": 25,
+              "harm": 13,
+              "interval": [
+                -2.718,
+                8.364
+              ],
+              "macro_pp": -0.673,
+              "min_delete_net": 3,
+              "n": 242,
+              "negative": 7,
+              "net": 7,
+              "positive": 9,
+              "pp": 2.893
+            },
+            "TE": {
+              "base": 177,
+              "both_wrong": 46,
+              "candidate": 190,
+              "either": 196,
+              "gain": 19,
+              "groups": 25,
+              "harm": 6,
+              "interval": [
+                0.913,
+                9.639
+              ],
+              "macro_pp": 3.544,
+              "min_delete_net": 9,
+              "n": 242,
+              "negative": 3,
+              "net": 13,
+              "positive": 12,
+              "pp": 5.372
+            },
+            "TL": {
+              "base": 178,
+              "both_wrong": 43,
+              "candidate": 190,
+              "either": 199,
+              "gain": 21,
+              "groups": 25,
+              "harm": 9,
+              "interval": [
+                0.0,
+                9.77
+              ],
+              "macro_pp": 0.771,
+              "min_delete_net": 8,
+              "n": 242,
+              "negative": 4,
+              "net": 12,
+              "positive": 9,
+              "pp": 4.959
+            },
+            "TN": {
+              "base": 189,
+              "both_wrong": 44,
+              "candidate": 190,
+              "either": 198,
+              "gain": 9,
+              "groups": 25,
+              "harm": 8,
+              "interval": [
+                -3.271,
+                3.543
+              ],
+              "macro_pp": -3.444,
+              "min_delete_net": -1,
+              "n": 242,
+              "negative": 5,
+              "net": 1,
+              "positive": 6,
+              "pp": 0.413
+            },
+            "TP": {
+              "base": 185,
+              "both_wrong": 51,
+              "candidate": 190,
+              "either": 191,
+              "gain": 6,
+              "groups": 25,
+              "harm": 1,
+              "interval": [
+                0.0,
+                4.0
+              ],
+              "macro_pp": 1.444,
+              "min_delete_net": 4,
+              "n": 242,
+              "negative": 1,
+              "net": 5,
+              "positive": 6,
+              "pp": 2.066
+            },
+            "UL": {
+              "base": 178,
+              "both_wrong": 47,
+              "candidate": 187,
+              "either": 195,
+              "gain": 17,
+              "groups": 25,
+              "harm": 8,
+              "interval": [
+                -1.443,
+                8.642
+              ],
+              "macro_pp": -1.05,
+              "min_delete_net": 5,
+              "n": 242,
+              "negative": 6,
+              "net": 9,
+              "positive": 9,
+              "pp": 3.719
+            }
+          },
+          "selector": {
+            "1": {
+              "attainable": true,
+              "min_gains_if_no_harm": 1,
+              "min_harms_to_avoid_if_all_gains": 0
+            },
+            "8": {
+              "attainable": true,
+              "min_gains_if_no_harm": 8,
+              "min_harms_to_avoid_if_all_gains": 0
+            }
+          },
+          "strata_TL": {
+            "far": {
+              "base": 32,
+              "both_wrong": 9,
+              "candidate": 37,
+              "either": 39,
+              "gain": 7,
+              "harm": 2,
+              "n": 48,
+              "net": 5
+            },
+            "multiple": {
+              "base": 130,
+              "both_wrong": 27,
+              "candidate": 140,
+              "either": 148,
+              "gain": 18,
+              "harm": 8,
+              "n": 175,
+              "net": 10
+            },
+            "opposite": {
+              "base": 6,
+              "both_wrong": 1,
+              "candidate": 9,
+              "either": 9,
+              "gain": 3,
+              "harm": 0,
+              "n": 10,
+              "net": 3
+            },
+            "pair": {
+              "base": 93,
+              "both_wrong": 14,
+              "candidate": 105,
+              "either": 114,
+              "gain": 21,
+              "harm": 9,
+              "n": 128,
+              "net": 12
+            },
+            "rare": {
+              "base": 18,
+              "both_wrong": 6,
+              "candidate": 22,
+              "either": 22,
+              "gain": 4,
+              "harm": 0,
+              "n": 28,
+              "net": 4
+            },
+            "split": {
+              "base": 12,
+              "both_wrong": 1,
+              "candidate": 15,
+              "either": 16,
+              "gain": 4,
+              "harm": 1,
+              "n": 17,
+              "net": 3
+            },
+            "unknown": {
+              "base": 81,
+              "both_wrong": 22,
+              "candidate": 81,
+              "either": 82,
+              "gain": 1,
+              "harm": 1,
+              "n": 104,
+              "net": 0
+            },
+            "usual": {
+              "base": 79,
+              "both_wrong": 15,
+              "candidate": 87,
+              "either": 95,
+              "gain": 16,
+              "harm": 8,
+              "n": 110,
+              "net": 8
+            }
+          }
+        }
+      },
+      "n": 242,
+      "reuse": {
+        "unique": 242
+      },
+      "routes": {
+        "direct": 49,
+        "pair": 128,
+        "single": 65
+      },
+      "support": {
+        "far": {
+          "groups": 20,
+          "n": 48,
+          "pairs": 29
+        },
+        "multiple": {
+          "groups": 24,
+          "n": 175,
+          "pairs": 100
+        },
+        "opposite": {
+          "groups": 7,
+          "n": 10,
+          "pairs": 10
+        },
+        "pair": {
+          "groups": 22,
+          "n": 128,
+          "pairs": 128
+        },
+        "rare": {
+          "groups": 14,
+          "n": 28,
+          "pairs": 18
+        },
+        "split": {
+          "groups": 10,
+          "n": 17,
+          "pairs": 17
+        },
+        "unknown": {
+          "groups": 19,
+          "n": 104,
+          "pairs": 11
+        },
+        "usual": {
+          "groups": 23,
+          "n": 110,
+          "pairs": 99
+        }
+      }
+    }
+  },
+  "protocol": "33d320031f47c9e221f590d09ff9857bdccc03ca0a94049ec54b20227d88fc36",
+  "seal": "f9be143c4a8cf8ad1f3c6ca251f705a799b9b23f5386beffd6c303e789815f3d",
+  "seed": 20261227
+}

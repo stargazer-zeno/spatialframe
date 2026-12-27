@@ -1,0 +1,1215 @@
+{
+  "capture": "0b3301f1617ca4cf6eef6b11f3bb575540dea7462c878316691ae22c064d61f0",
+  "gates": {
+    "reranking_room": false,
+    "rules": {
+      "P": false,
+      "S": false,
+      "U": false
+    },
+    "stop_local": true
+  },
+  "independent_votes_checked": 422,
+  "metrics": {
+    "calls": 422,
+    "device": "NVIDIA A100-SXM4-80GB",
+    "elapsed_s": 78.013,
+    "init_s": 5.807,
+    "inputs": "86155e0da0a445e231fd24f6f2e70645db7fd130ccf26c01ea173be110ccb2da",
+    "model": "grounding-dino-tiny",
+    "peak_MiB": 2024.67,
+    "rejected": {
+      "duplicate": 38,
+      "score_or_label": 9
+    },
+    "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "seed": 20261227,
+    "spec": "092d2b7ef5be3de7df93b8d99a2ded2d037985d0c0d9fa036bb793941309ec03",
+    "versions": {
+      "numpy": "2.2.6",
+      "pillow": "10.4.0",
+      "torch": "2.6.0+cu124",
+      "torchvision": "0.21.0+cu124",
+      "transformers": "5.14.1"
+    }
+  },
+  "panels": {
+    "all": {
+      "applied": {
+        "P": 244,
+        "S": 244,
+        "U": 199
+      },
+      "boxes": 841,
+      "flags": {
+        "best": 296,
+        "coverage": 338,
+        "miss": 30,
+        "multiple": 150,
+        "pair": 268,
+        "pair_best": 182,
+        "pair_coverage": 208,
+        "pair_miss": 24,
+        "pair_multiple": 98,
+        "pair_split": 45,
+        "pair_tied": 0,
+        "split": 45,
+        "tied": 0
+      },
+      "models": {
+        "q4": {
+          "full": {
+            "PL": {
+              "base": 343,
+              "both_wrong": 63,
+              "candidate": 327,
+              "either": 359,
+              "gain": 16,
+              "groups": 53,
+              "harm": 32,
+              "interval": [
+                -6.512,
+                -1.149
+              ],
+              "macro_pp": -4.739,
+              "min_delete_net": -17,
+              "n": 422,
+              "negative": 17,
+              "net": -16,
+              "positive": 6,
+              "pp": -3.791
+            },
+            "SL": {
+              "base": 343,
+              "both_wrong": 62,
+              "candidate": 331,
+              "either": 360,
+              "gain": 17,
+              "groups": 53,
+              "harm": 29,
+              "interval": [
+                -5.769,
+                -0.21
+              ],
+              "macro_pp": -5.38,
+              "min_delete_net": -14,
+              "n": 422,
+              "negative": 15,
+              "net": -12,
+              "positive": 6,
+              "pp": -2.844
+            },
+            "UL": {
+              "base": 343,
+              "both_wrong": 67,
+              "candidate": 336,
+              "either": 355,
+              "gain": 12,
+              "groups": 53,
+              "harm": 19,
+              "interval": [
+                -4.124,
+                0.542
+              ],
+              "macro_pp": -3.257,
+              "min_delete_net": -9,
+              "n": 422,
+              "negative": 11,
+              "net": -7,
+              "positive": 5,
+              "pp": -1.659
+            }
+          },
+          "upper": {
+            "rerank": {
+              "groups": 11,
+              "n": 12
+            },
+            "rescue": {
+              "groups": 15,
+              "n": 19
+            }
+          }
+        },
+        "q8": {
+          "full": {
+            "PL": {
+              "base": 314,
+              "both_wrong": 78,
+              "candidate": 315,
+              "either": 344,
+              "gain": 30,
+              "groups": 53,
+              "harm": 29,
+              "interval": [
+                -3.456,
+                3.688
+              ],
+              "macro_pp": -2.646,
+              "min_delete_net": -1,
+              "n": 422,
+              "negative": 15,
+              "net": 1,
+              "positive": 14,
+              "pp": 0.237
+            },
+            "SL": {
+              "base": 314,
+              "both_wrong": 77,
+              "candidate": 319,
+              "either": 345,
+              "gain": 31,
+              "groups": 53,
+              "harm": 26,
+              "interval": [
+                -2.703,
+                4.698
+              ],
+              "macro_pp": -3.286,
+              "min_delete_net": 1,
+              "n": 422,
+              "negative": 14,
+              "net": 5,
+              "positive": 14,
+              "pp": 1.185
+            },
+            "UL": {
+              "base": 314,
+              "both_wrong": 88,
+              "candidate": 314,
+              "either": 334,
+              "gain": 20,
+              "groups": 53,
+              "harm": 20,
+              "interval": [
+                -3.241,
+                2.902
+              ],
+              "macro_pp": -3.084,
+              "min_delete_net": -2,
+              "n": 422,
+              "negative": 12,
+              "net": 0,
+              "positive": 11,
+              "pp": 0.0
+            }
+          },
+          "upper": {
+            "rerank": {
+              "groups": 11,
+              "n": 12
+            },
+            "rescue": {
+              "groups": 21,
+              "n": 37
+            }
+          }
+        }
+      },
+      "n": 422
+    },
+    "crossed": {
+      "applied": {
+        "P": 50,
+        "S": 50,
+        "U": 43
+      },
+      "boxes": 164,
+      "flags": {
+        "best": 44,
+        "coverage": 52,
+        "miss": 8,
+        "multiple": 26,
+        "pair": 56,
+        "pair_best": 36,
+        "pair_coverage": 42,
+        "pair_miss": 6,
+        "pair_multiple": 22,
+        "pair_split": 7,
+        "pair_tied": 0,
+        "split": 7,
+        "tied": 0
+      },
+      "models": {
+        "q4": {
+          "full": {
+            "PE": {
+              "base": 56,
+              "both_wrong": 7,
+              "candidate": 59,
+              "either": 61,
+              "gain": 5,
+              "groups": 17,
+              "harm": 2,
+              "interval": [
+                -2.941,
+                11.765
+              ],
+              "macro_pp": 4.412,
+              "min_delete_net": 2,
+              "n": 68,
+              "negative": 2,
+              "net": 3,
+              "positive": 5,
+              "pp": 4.412
+            },
+            "PL": {
+              "base": 58,
+              "both_wrong": 7,
+              "candidate": 59,
+              "either": 61,
+              "gain": 3,
+              "groups": 17,
+              "harm": 2,
+              "interval": [
+                -4.412,
+                7.353
+              ],
+              "macro_pp": 1.471,
+              "min_delete_net": 0,
+              "n": 68,
+              "negative": 2,
+              "net": 1,
+              "positive": 3,
+              "pp": 1.471
+            },
+            "PN": {
+              "base": 54,
+              "both_wrong": 7,
+              "candidate": 59,
+              "either": 61,
+              "gain": 7,
+              "groups": 17,
+              "harm": 2,
+              "interval": [
+                -1.471,
+                14.706
+              ],
+              "macro_pp": 7.353,
+              "min_delete_net": 4,
+              "n": 68,
+              "negative": 2,
+              "net": 5,
+              "positive": 7,
+              "pp": 7.353
+            },
+            "SE": {
+              "base": 56,
+              "both_wrong": 8,
+              "candidate": 55,
+              "either": 60,
+              "gain": 4,
+              "groups": 17,
+              "harm": 5,
+              "interval": [
+                -10.294,
+                7.353
+              ],
+              "macro_pp": -1.471,
+              "min_delete_net": -2,
+              "n": 68,
+              "negative": 5,
+              "net": -1,
+              "positive": 4,
+              "pp": -1.471
+            },
+            "SL": {
+              "base": 58,
+              "both_wrong": 8,
+              "candidate": 55,
+              "either": 60,
+              "gain": 2,
+              "groups": 17,
+              "harm": 5,
+              "interval": [
+                -11.765,
+                2.941
+              ],
+              "macro_pp": -4.412,
+              "min_delete_net": -4,
+              "n": 68,
+              "negative": 5,
+              "net": -3,
+              "positive": 2,
+              "pp": -4.412
+            },
+            "SN": {
+              "base": 54,
+              "both_wrong": 9,
+              "candidate": 55,
+              "either": 59,
+              "gain": 5,
+              "groups": 17,
+              "harm": 4,
+              "interval": [
+                -7.353,
+                10.294
+              ],
+              "macro_pp": 1.471,
+              "min_delete_net": 0,
+              "n": 68,
+              "negative": 4,
+              "net": 1,
+              "positive": 5,
+              "pp": 1.471
+            },
+            "UE": {
+              "base": 56,
+              "both_wrong": 9,
+              "candidate": 57,
+              "either": 59,
+              "gain": 3,
+              "groups": 17,
+              "harm": 2,
+              "interval": [
+                -4.412,
+                7.353
+              ],
+              "macro_pp": 1.471,
+              "min_delete_net": 0,
+              "n": 68,
+              "negative": 2,
+              "net": 1,
+              "positive": 3,
+              "pp": 1.471
+            },
+            "UL": {
+              "base": 58,
+              "both_wrong": 9,
+              "candidate": 57,
+              "either": 59,
+              "gain": 1,
+              "groups": 17,
+              "harm": 2,
+              "interval": [
+                -5.882,
+                2.941
+              ],
+              "macro_pp": -1.471,
+              "min_delete_net": -2,
+              "n": 68,
+              "negative": 2,
+              "net": -1,
+              "positive": 1,
+              "pp": -1.471
+            },
+            "UN": {
+              "base": 54,
+              "both_wrong": 9,
+              "candidate": 57,
+              "either": 59,
+              "gain": 5,
+              "groups": 17,
+              "harm": 2,
+              "interval": [
+                -2.941,
+                11.765
+              ],
+              "macro_pp": 4.412,
+              "min_delete_net": 2,
+              "n": 68,
+              "negative": 2,
+              "net": 3,
+              "positive": 5,
+              "pp": 4.412
+            }
+          },
+          "upper": {
+            "rerank": {
+              "groups": 4,
+              "n": 4
+            },
+            "rescue": {
+              "groups": 3,
+              "n": 3
+            }
+          }
+        },
+        "q8": {
+          "full": {
+            "PE": {
+              "base": 57,
+              "both_wrong": 7,
+              "candidate": 56,
+              "either": 61,
+              "gain": 4,
+              "groups": 17,
+              "harm": 5,
+              "interval": [
+                -11.765,
+                7.353
+              ],
+              "macro_pp": -1.471,
+              "min_delete_net": -2,
+              "n": 68,
+              "negative": 4,
+              "net": -1,
+              "positive": 4,
+              "pp": -1.471
+            },
+            "PL": {
+              "base": 54,
+              "both_wrong": 9,
+              "candidate": 56,
+              "either": 59,
+              "gain": 5,
+              "groups": 17,
+              "harm": 3,
+              "interval": [
+                -7.353,
+                13.235
+              ],
+              "macro_pp": 2.941,
+              "min_delete_net": 0,
+              "n": 68,
+              "negative": 2,
+              "net": 2,
+              "positive": 4,
+              "pp": 2.941
+            },
+            "PN": {
+              "base": 59,
+              "both_wrong": 7,
+              "candidate": 56,
+              "either": 61,
+              "gain": 2,
+              "groups": 17,
+              "harm": 5,
+              "interval": [
+                -13.235,
+                2.941
+              ],
+              "macro_pp": -4.412,
+              "min_delete_net": -4,
+              "n": 68,
+              "negative": 4,
+              "net": -3,
+              "positive": 2,
+              "pp": -4.412
+            },
+            "SE": {
+              "base": 57,
+              "both_wrong": 7,
+              "candidate": 52,
+              "either": 61,
+              "gain": 4,
+              "groups": 17,
+              "harm": 9,
+              "interval": [
+                -17.647,
+                2.941
+              ],
+              "macro_pp": -7.353,
+              "min_delete_net": -6,
+              "n": 68,
+              "negative": 8,
+              "net": -5,
+              "positive": 4,
+              "pp": -7.353
+            },
+            "SL": {
+              "base": 54,
+              "both_wrong": 11,
+              "candidate": 52,
+              "either": 57,
+              "gain": 3,
+              "groups": 17,
+              "harm": 5,
+              "interval": [
+                -11.765,
+                4.412
+              ],
+              "macro_pp": -2.941,
+              "min_delete_net": -3,
+              "n": 68,
+              "negative": 3,
+              "net": -2,
+              "positive": 2,
+              "pp": -2.941
+            },
+            "SN": {
+              "base": 59,
+              "both_wrong": 7,
+              "candidate": 52,
+              "either": 61,
+              "gain": 2,
+              "groups": 17,
+              "harm": 9,
+              "interval": [
+                -19.118,
+                -1.471
+              ],
+              "macro_pp": -10.294,
+              "min_delete_net": -8,
+              "n": 68,
+              "negative": 8,
+              "net": -7,
+              "positive": 2,
+              "pp": -10.294
+            },
+            "UE": {
+              "base": 57,
+              "both_wrong": 8,
+              "candidate": 53,
+              "either": 60,
+              "gain": 3,
+              "groups": 17,
+              "harm": 7,
+              "interval": [
+                -16.176,
+                2.941
+              ],
+              "macro_pp": -5.882,
+              "min_delete_net": -5,
+              "n": 68,
+              "negative": 6,
+              "net": -4,
+              "positive": 3,
+              "pp": -5.882
+            },
+            "UL": {
+              "base": 54,
+              "both_wrong": 12,
+              "candidate": 53,
+              "either": 56,
+              "gain": 2,
+              "groups": 17,
+              "harm": 3,
+              "interval": [
+                -8.824,
+                5.882
+              ],
+              "macro_pp": -1.471,
+              "min_delete_net": -2,
+              "n": 68,
+              "negative": 2,
+              "net": -1,
+              "positive": 2,
+              "pp": -1.471
+            },
+            "UN": {
+              "base": 59,
+              "both_wrong": 8,
+              "candidate": 53,
+              "either": 60,
+              "gain": 1,
+              "groups": 17,
+              "harm": 7,
+              "interval": [
+                -17.647,
+                -1.471
+              ],
+              "macro_pp": -8.824,
+              "min_delete_net": -7,
+              "n": 68,
+              "negative": 6,
+              "net": -6,
+              "positive": 1,
+              "pp": -8.824
+            }
+          },
+          "upper": {
+            "rerank": {
+              "groups": 4,
+              "n": 4
+            },
+            "rescue": {
+              "groups": 4,
+              "n": 5
+            }
+          }
+        }
+      },
+      "n": 68
+    },
+    "source": {
+      "applied": {
+        "P": 74,
+        "S": 74,
+        "U": 62
+      },
+      "boxes": 227,
+      "flags": {
+        "best": 73,
+        "coverage": 83,
+        "miss": 13,
+        "multiple": 36,
+        "pair": 84,
+        "pair_best": 55,
+        "pair_coverage": 64,
+        "pair_miss": 10,
+        "pair_multiple": 27,
+        "pair_split": 12,
+        "pair_tied": 0,
+        "split": 12,
+        "tied": 0
+      },
+      "models": {
+        "q4": {
+          "full": {
+            "PL": {
+              "base": 90,
+              "both_wrong": 15,
+              "candidate": 84,
+              "either": 97,
+              "gain": 7,
+              "groups": 28,
+              "harm": 13,
+              "interval": [
+                -13.393,
+                2.679
+              ],
+              "macro_pp": -5.357,
+              "min_delete_net": -7,
+              "n": 112,
+              "negative": 8,
+              "net": -6,
+              "positive": 5,
+              "pp": -5.357
+            },
+            "SL": {
+              "base": 90,
+              "both_wrong": 14,
+              "candidate": 86,
+              "either": 98,
+              "gain": 8,
+              "groups": 28,
+              "harm": 12,
+              "interval": [
+                -11.607,
+                4.464
+              ],
+              "macro_pp": -3.571,
+              "min_delete_net": -5,
+              "n": 112,
+              "negative": 9,
+              "net": -4,
+              "positive": 7,
+              "pp": -3.571
+            },
+            "UL": {
+              "base": 90,
+              "both_wrong": 16,
+              "candidate": 87,
+              "either": 96,
+              "gain": 6,
+              "groups": 28,
+              "harm": 9,
+              "interval": [
+                -9.821,
+                4.464
+              ],
+              "macro_pp": -2.679,
+              "min_delete_net": -4,
+              "n": 112,
+              "negative": 6,
+              "net": -3,
+              "positive": 5,
+              "pp": -2.679
+            }
+          },
+          "upper": {
+            "rerank": {
+              "groups": 3,
+              "n": 3
+            },
+            "rescue": {
+              "groups": 8,
+              "n": 8
+            }
+          }
+        },
+        "q8": {
+          "full": {
+            "PL": {
+              "base": 82,
+              "both_wrong": 20,
+              "candidate": 80,
+              "either": 92,
+              "gain": 10,
+              "groups": 28,
+              "harm": 12,
+              "interval": [
+                -9.821,
+                6.25
+              ],
+              "macro_pp": -1.786,
+              "min_delete_net": -4,
+              "n": 112,
+              "negative": 7,
+              "net": -2,
+              "positive": 6,
+              "pp": -1.786
+            },
+            "SL": {
+              "base": 82,
+              "both_wrong": 20,
+              "candidate": 82,
+              "either": 92,
+              "gain": 10,
+              "groups": 28,
+              "harm": 10,
+              "interval": [
+                -7.143,
+                7.143
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": -2,
+              "n": 112,
+              "negative": 6,
+              "net": 0,
+              "positive": 6,
+              "pp": 0.0
+            },
+            "UL": {
+              "base": 82,
+              "both_wrong": 22,
+              "candidate": 82,
+              "either": 90,
+              "gain": 8,
+              "groups": 28,
+              "harm": 8,
+              "interval": [
+                -6.25,
+                6.25
+              ],
+              "macro_pp": 0.0,
+              "min_delete_net": -2,
+              "n": 112,
+              "negative": 4,
+              "net": 0,
+              "positive": 4,
+              "pp": 0.0
+            }
+          },
+          "upper": {
+            "rerank": {
+              "groups": 3,
+              "n": 3
+            },
+            "rescue": {
+              "groups": 10,
+              "n": 11
+            }
+          }
+        }
+      },
+      "n": 112
+    },
+    "transfer": {
+      "applied": {
+        "P": 120,
+        "S": 120,
+        "U": 94
+      },
+      "boxes": 450,
+      "flags": {
+        "best": 179,
+        "coverage": 203,
+        "miss": 9,
+        "multiple": 88,
+        "pair": 128,
+        "pair_best": 91,
+        "pair_coverage": 102,
+        "pair_miss": 8,
+        "pair_multiple": 49,
+        "pair_split": 26,
+        "pair_tied": 0,
+        "split": 26,
+        "tied": 0
+      },
+      "models": {
+        "q4": {
+          "full": {
+            "PE": {
+              "base": 193,
+              "both_wrong": 41,
+              "candidate": 184,
+              "either": 201,
+              "gain": 8,
+              "groups": 25,
+              "harm": 17,
+              "interval": [
+                -6.987,
+                -0.714
+              ],
+              "macro_pp": -6.133,
+              "min_delete_net": -10,
+              "n": 242,
+              "negative": 11,
+              "net": -9,
+              "positive": 3,
+              "pp": -3.719
+            },
+            "PL": {
+              "base": 195,
+              "both_wrong": 41,
+              "candidate": 184,
+              "either": 201,
+              "gain": 6,
+              "groups": 25,
+              "harm": 17,
+              "interval": [
+                -7.605,
+                -1.786
+              ],
+              "macro_pp": -6.548,
+              "min_delete_net": -12,
+              "n": 242,
+              "negative": 10,
+              "net": -11,
+              "positive": 1,
+              "pp": -4.545
+            },
+            "PN": {
+              "base": 195,
+              "both_wrong": 40,
+              "candidate": 184,
+              "either": 202,
+              "gain": 7,
+              "groups": 25,
+              "harm": 18,
+              "interval": [
+                -7.531,
+                -1.695
+              ],
+              "macro_pp": -6.633,
+              "min_delete_net": -12,
+              "n": 242,
+              "negative": 12,
+              "net": -11,
+              "positive": 2,
+              "pp": -4.545
+            },
+            "SE": {
+              "base": 193,
+              "both_wrong": 39,
+              "candidate": 190,
+              "either": 203,
+              "gain": 10,
+              "groups": 25,
+              "harm": 13,
+              "interval": [
+                -5.093,
+                2.137
+              ],
+              "macro_pp": -6.49,
+              "min_delete_net": -5,
+              "n": 242,
+              "negative": 9,
+              "net": -3,
+              "positive": 5,
+              "pp": -1.24
+            },
+            "SL": {
+              "base": 195,
+              "both_wrong": 40,
+              "candidate": 190,
+              "either": 202,
+              "gain": 7,
+              "groups": 25,
+              "harm": 12,
+              "interval": [
+                -5.825,
+                1.141
+              ],
+              "macro_pp": -6.905,
+              "min_delete_net": -7,
+              "n": 242,
+              "negative": 8,
+              "net": -5,
+              "positive": 3,
+              "pp": -2.066
+            },
+            "SN": {
+              "base": 195,
+              "both_wrong": 38,
+              "candidate": 190,
+              "either": 204,
+              "gain": 9,
+              "groups": 25,
+              "harm": 14,
+              "interval": [
+                -5.769,
+                1.316
+              ],
+              "macro_pp": -6.99,
+              "min_delete_net": -7,
+              "n": 242,
+              "negative": 10,
+              "net": -5,
+              "positive": 4,
+              "pp": -2.066
+            },
+            "UE": {
+              "base": 193,
+              "both_wrong": 40,
+              "candidate": 192,
+              "either": 202,
+              "gain": 9,
+              "groups": 25,
+              "harm": 10,
+              "interval": [
+                -3.797,
+                2.745
+              ],
+              "macro_pp": -3.49,
+              "min_delete_net": -3,
+              "n": 242,
+              "negative": 7,
+              "net": -1,
+              "positive": 5,
+              "pp": -0.413
+            },
+            "UL": {
+              "base": 195,
+              "both_wrong": 42,
+              "candidate": 192,
+              "either": 200,
+              "gain": 5,
+              "groups": 25,
+              "harm": 8,
+              "interval": [
+                -4.04,
+                1.434
+              ],
+              "macro_pp": -3.905,
+              "min_delete_net": -5,
+              "n": 242,
+              "negative": 6,
+              "net": -3,
+              "positive": 2,
+              "pp": -1.24
+            },
+            "UN": {
+              "base": 195,
+              "both_wrong": 39,
+              "candidate": 192,
+              "either": 203,
+              "gain": 8,
+              "groups": 25,
+              "harm": 11,
+              "interval": [
+                -4.5,
+                2.007
+              ],
+              "macro_pp": -3.99,
+              "min_delete_net": -5,
+              "n": 242,
+              "negative": 8,
+              "net": -3,
+              "positive": 4,
+              "pp": -1.24
+            }
+          },
+          "upper": {
+            "rerank": {
+              "groups": 5,
+              "n": 5
+            },
+            "rescue": {
+              "groups": 5,
+              "n": 8
+            }
+          }
+        },
+        "q8": {
+          "full": {
+            "PE": {
+              "base": 177,
+              "both_wrong": 51,
+              "candidate": 179,
+              "either": 191,
+              "gain": 14,
+              "groups": 25,
+              "harm": 12,
+              "interval": [
+                -3.409,
+                4.528
+              ],
+              "macro_pp": -2.337,
+              "min_delete_net": 0,
+              "n": 242,
+              "negative": 7,
+              "net": 2,
+              "positive": 8,
+              "pp": 0.826
+            },
+            "PL": {
+              "base": 178,
+              "both_wrong": 49,
+              "candidate": 179,
+              "either": 193,
+              "gain": 15,
+              "groups": 25,
+              "harm": 14,
+              "interval": [
+                -4.306,
+                4.531
+              ],
+              "macro_pp": -5.11,
+              "min_delete_net": -1,
+              "n": 242,
+              "negative": 8,
+              "net": 1,
+              "positive": 6,
+              "pp": 0.413
+            },
+            "PN": {
+              "base": 189,
+              "both_wrong": 48,
+              "candidate": 179,
+              "either": 194,
+              "gain": 5,
+              "groups": 25,
+              "harm": 15,
+              "interval": [
+                -8.636,
+                -0.355
+              ],
+              "macro_pp": -9.325,
+              "min_delete_net": -12,
+              "n": 242,
+              "negative": 11,
+              "net": -10,
+              "positive": 3,
+              "pp": -4.132
+            },
+            "SE": {
+              "base": 177,
+              "both_wrong": 46,
+              "candidate": 185,
+              "either": 196,
+              "gain": 19,
+              "groups": 25,
+              "harm": 11,
+              "interval": [
+                -1.87,
+                7.836
+              ],
+              "macro_pp": -2.694,
+              "min_delete_net": 4,
+              "n": 242,
+              "negative": 6,
+              "net": 8,
+              "positive": 9,
+              "pp": 3.306
+            },
+            "SL": {
+              "base": 178,
+              "both_wrong": 46,
+              "candidate": 185,
+              "either": 196,
+              "gain": 18,
+              "groups": 25,
+              "harm": 11,
+              "interval": [
+                -2.294,
+                7.553
+              ],
+              "macro_pp": -5.467,
+              "min_delete_net": 3,
+              "n": 242,
+              "negative": 6,
+              "net": 7,
+              "positive": 7,
+              "pp": 2.893
+            },
+            "SN": {
+              "base": 189,
+              "both_wrong": 44,
+              "candidate": 185,
+              "either": 198,
+              "gain": 9,
+              "groups": 25,
+              "harm": 13,
+              "interval": [
+                -6.4,
+                2.167
+              ],
+              "macro_pp": -9.683,
+              "min_delete_net": -6,
+              "n": 242,
+              "negative": 10,
+              "net": -4,
+              "positive": 5,
+              "pp": -1.653
+            },
+            "UE": {
+              "base": 177,
+              "both_wrong": 52,
+              "candidate": 179,
+              "either": 190,
+              "gain": 13,
+              "groups": 25,
+              "harm": 11,
+              "interval": [
+                -3.93,
+                4.642
+              ],
+              "macro_pp": -2.766,
+              "min_delete_net": 0,
+              "n": 242,
+              "negative": 5,
+              "net": 2,
+              "positive": 6,
+              "pp": 0.826
+            },
+            "UL": {
+              "base": 178,
+              "both_wrong": 54,
+              "candidate": 179,
+              "either": 188,
+              "gain": 10,
+              "groups": 25,
+              "harm": 9,
+              "interval": [
+                -3.941,
+                4.0
+              ],
+              "macro_pp": -5.538,
+              "min_delete_net": -1,
+              "n": 242,
+              "negative": 6,
+              "net": 1,
+              "positive": 5,
+              "pp": 0.413
+            },
+            "UN": {
+              "base": 189,
+              "both_wrong": 50,
+              "candidate": 179,
+              "either": 192,
+              "gain": 3,
+              "groups": 25,
+              "harm": 13,
+              "interval": [
+                -8.374,
+                -0.685
+              ],
+              "macro_pp": -9.754,
+              "min_delete_net": -12,
+              "n": 242,
+              "negative": 11,
+              "net": -10,
+              "positive": 2,
+              "pp": -4.132
+            }
+          },
+          "upper": {
+            "rerank": {
+              "groups": 5,
+              "n": 5
+            },
+            "rescue": {
+              "groups": 10,
+              "n": 21
+            }
+          }
+        }
+      },
+      "n": 242
+    }
+  },
+  "replay": "84eb42c9dbd495fc766e767229f4026ed554016deb2666418946c78660fef35e"
+}
