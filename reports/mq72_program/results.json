@@ -1,0 +1,740 @@
+{
+  "decisions": {
+    "advance": false,
+    "eligible": false,
+    "fixed": {
+      "q4": false,
+      "q8": true
+    },
+    "nonnegative": true,
+    "train": false
+  },
+  "evidence": {
+    "folds": [
+      1,
+      2,
+      3
+    ],
+    "reverse": 0,
+    "strict": {
+      "neither": 10,
+      "support": 6
+    },
+    "support": 6,
+    "types": [
+      "down",
+      "raised_heel",
+      "up"
+    ],
+    "wide": {
+      "neither": 391,
+      "reverse": 7,
+      "support": 199
+    },
+    "wide_by_rule": {
+      "foot_down": {
+        "neither": 13,
+        "support": 9
+      },
+      "foot_raised_heel": {
+        "neither": 28,
+        "reverse": 4,
+        "support": 5
+      },
+      "foot_up": {
+        "neither": 233,
+        "support": 110
+      },
+      "hand_face": {
+        "neither": 1
+      },
+      "hand_up": {
+        "neither": 1,
+        "support": 1
+      },
+      "hand_waist": {
+        "neither": 1
+      },
+      "leg_bent": {
+        "neither": 3,
+        "support": 3
+      },
+      "leg_down": {
+        "neither": 1
+      },
+      "leg_straight": {
+        "neither": 4,
+        "support": 7
+      },
+      "leg_up": {
+        "neither": 106,
+        "reverse": 3,
+        "support": 64
+      }
+    },
+    "wide_groups": 120
+  },
+  "models": {
+    "q4": {
+      "arms": {
+        "D": {
+          "active": 89,
+          "correct": 373,
+          "foot": 121,
+          "hand": 190,
+          "inputs": 1218,
+          "leg": 62,
+          "unanswered": 0
+        },
+        "F": {
+          "active": 133,
+          "correct": 438,
+          "foot": 145,
+          "hand": 203,
+          "inputs": 1136,
+          "leg": 90,
+          "unanswered": 0
+        },
+        "H": {
+          "active": 116,
+          "correct": 421,
+          "foot": 143,
+          "hand": 197,
+          "inputs": 1026,
+          "leg": 81,
+          "unanswered": 0
+        },
+        "M": {
+          "active": 144,
+          "correct": 449,
+          "foot": 156,
+          "hand": 203,
+          "inputs": 1026,
+          "leg": 90,
+          "unanswered": 0
+        },
+        "P": {
+          "active": 142,
+          "correct": 447,
+          "foot": 157,
+          "hand": 203,
+          "inputs": 1026,
+          "leg": 87,
+          "unanswered": 0
+        },
+        "R": {
+          "active": 134,
+          "correct": 439,
+          "foot": 145,
+          "hand": 204,
+          "inputs": 1026,
+          "leg": 90,
+          "unanswered": 0
+        },
+        "S": {
+          "active": 101,
+          "correct": 406,
+          "foot": 131,
+          "hand": 199,
+          "inputs": 1026,
+          "leg": 76,
+          "unanswered": 0
+        },
+        "W": {
+          "active": 103,
+          "correct": 408,
+          "foot": 142,
+          "hand": 196,
+          "inputs": 1026,
+          "leg": 70,
+          "unanswered": 0
+        }
+      },
+      "breakdown": {
+        "active": {
+          "P": 142,
+          "R": 134,
+          "both_wrong": 20,
+          "gain": 18,
+          "harm": 10,
+          "n": 160,
+          "saved": 12,
+          "spoiled": 9
+        },
+        "all": {
+          "P": 447,
+          "R": 439,
+          "both_wrong": 82,
+          "gain": 18,
+          "harm": 10,
+          "n": 609,
+          "saved": 12,
+          "spoiled": 9
+        },
+        "bent": {
+          "P": 9,
+          "R": 8,
+          "both_wrong": 3,
+          "gain": 1,
+          "harm": 0,
+          "n": 11,
+          "saved": 1,
+          "spoiled": 0
+        },
+        "down": {
+          "P": 16,
+          "R": 19,
+          "both_wrong": 1,
+          "gain": 1,
+          "harm": 4,
+          "n": 20,
+          "saved": 1,
+          "spoiled": 4
+        },
+        "face": {
+          "P": 2,
+          "R": 3,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 1,
+          "n": 3,
+          "saved": 0,
+          "spoiled": 1
+        },
+        "fold0": {
+          "P": 124,
+          "R": 126,
+          "both_wrong": 17,
+          "gain": 1,
+          "harm": 3,
+          "n": 162,
+          "saved": 1,
+          "spoiled": 2
+        },
+        "fold1": {
+          "P": 105,
+          "R": 105,
+          "both_wrong": 20,
+          "gain": 4,
+          "harm": 4,
+          "n": 144,
+          "saved": 3,
+          "spoiled": 4
+        },
+        "fold2": {
+          "P": 106,
+          "R": 100,
+          "both_wrong": 23,
+          "gain": 6,
+          "harm": 0,
+          "n": 144,
+          "saved": 4,
+          "spoiled": 0
+        },
+        "fold3": {
+          "P": 112,
+          "R": 108,
+          "both_wrong": 22,
+          "gain": 7,
+          "harm": 3,
+          "n": 159,
+          "saved": 4,
+          "spoiled": 3
+        },
+        "foot": {
+          "P": 157,
+          "R": 145,
+          "both_wrong": 46,
+          "gain": 15,
+          "harm": 3,
+          "n": 245,
+          "saved": 10,
+          "spoiled": 3
+        },
+        "hand": {
+          "P": 203,
+          "R": 204,
+          "both_wrong": 23,
+          "gain": 0,
+          "harm": 1,
+          "n": 240,
+          "saved": 0,
+          "spoiled": 1
+        },
+        "knee": {
+          "P": 2,
+          "R": 2,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "n": 2,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "leg": {
+          "P": 87,
+          "R": 90,
+          "both_wrong": 13,
+          "gain": 3,
+          "harm": 6,
+          "n": 124,
+          "saved": 2,
+          "spoiled": 5
+        },
+        "raised_heel": {
+          "P": 19,
+          "R": 14,
+          "both_wrong": 4,
+          "gain": 7,
+          "harm": 2,
+          "n": 21,
+          "saved": 4,
+          "spoiled": 2
+        },
+        "straight": {
+          "P": 8,
+          "R": 8,
+          "both_wrong": 0,
+          "gain": 1,
+          "harm": 1,
+          "n": 9,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "up": {
+          "P": 83,
+          "R": 77,
+          "both_wrong": 12,
+          "gain": 8,
+          "harm": 2,
+          "n": 91,
+          "saved": 6,
+          "spoiled": 2
+        },
+        "waist": {
+          "P": 3,
+          "R": 3,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "n": 3,
+          "saved": 0,
+          "spoiled": 0
+        }
+      },
+      "gaps": {
+        "D": {
+          "changed": 182,
+          "ci": [
+            7.745237805478769,
+            16.694293771419673
+          ],
+          "gain": 128,
+          "harm": 54,
+          "pp": 12.151067323481117
+        },
+        "F": {
+          "changed": 29,
+          "ci": [
+            -0.31545741324921134,
+            3.276067323481114
+          ],
+          "gain": 19,
+          "harm": 10,
+          "pp": 1.477832512315271
+        },
+        "H": {
+          "changed": 38,
+          "ci": [
+            1.7798633875496024,
+            7.255584105016791
+          ],
+          "gain": 32,
+          "harm": 6,
+          "pp": 4.269293924466338
+        },
+        "M": {
+          "changed": 4,
+          "ci": [
+            -1.0118043844856661,
+            0.3210401903454396
+          ],
+          "gain": 1,
+          "harm": 3,
+          "pp": -0.3284072249589491
+        },
+        "M_vs_R": {
+          "changed": 24,
+          "ci": [
+            0.0,
+            3.322259136212625
+          ],
+          "gain": 17,
+          "harm": 7,
+          "pp": 1.6420361247947455
+        },
+        "R": {
+          "changed": 28,
+          "ci": [
+            -0.3571909463965119,
+            3.103448275862069
+          ],
+          "gain": 18,
+          "harm": 10,
+          "pp": 1.3136288998357963
+        },
+        "S": {
+          "changed": 61,
+          "ci": [
+            3.902381948936494,
+            9.708779213046427
+          ],
+          "gain": 51,
+          "harm": 10,
+          "pp": 6.732348111658457
+        },
+        "W": {
+          "changed": 49,
+          "ci": [
+            4.107417907921462,
+            8.862876254180602
+          ],
+          "gain": 44,
+          "harm": 5,
+          "pp": 6.403940886699508
+        }
+      }
+    },
+    "q8": {
+      "arms": {
+        "D": {
+          "active": 76,
+          "correct": 349,
+          "foot": 128,
+          "hand": 152,
+          "inputs": 1218,
+          "leg": 69,
+          "unanswered": 0
+        },
+        "F": {
+          "active": 123,
+          "correct": 433,
+          "foot": 148,
+          "hand": 202,
+          "inputs": 1136,
+          "leg": 83,
+          "unanswered": 0
+        },
+        "H": {
+          "active": 116,
+          "correct": 426,
+          "foot": 150,
+          "hand": 196,
+          "inputs": 1026,
+          "leg": 80,
+          "unanswered": 0
+        },
+        "M": {
+          "active": 144,
+          "correct": 454,
+          "foot": 162,
+          "hand": 202,
+          "inputs": 1026,
+          "leg": 90,
+          "unanswered": 0
+        },
+        "P": {
+          "active": 142,
+          "correct": 452,
+          "foot": 164,
+          "hand": 202,
+          "inputs": 1026,
+          "leg": 86,
+          "unanswered": 0
+        },
+        "R": {
+          "active": 123,
+          "correct": 433,
+          "foot": 148,
+          "hand": 202,
+          "inputs": 1026,
+          "leg": 83,
+          "unanswered": 0
+        },
+        "S": {
+          "active": 101,
+          "correct": 411,
+          "foot": 138,
+          "hand": 198,
+          "inputs": 1026,
+          "leg": 75,
+          "unanswered": 0
+        },
+        "W": {
+          "active": 103,
+          "correct": 413,
+          "foot": 149,
+          "hand": 195,
+          "inputs": 1026,
+          "leg": 69,
+          "unanswered": 0
+        }
+      },
+      "breakdown": {
+        "active": {
+          "P": 142,
+          "R": 123,
+          "both_wrong": 31,
+          "gain": 28,
+          "harm": 9,
+          "n": 160,
+          "saved": 24,
+          "spoiled": 7
+        },
+        "all": {
+          "P": 452,
+          "R": 433,
+          "both_wrong": 93,
+          "gain": 28,
+          "harm": 9,
+          "n": 609,
+          "saved": 24,
+          "spoiled": 7
+        },
+        "bent": {
+          "P": 9,
+          "R": 7,
+          "both_wrong": 4,
+          "gain": 3,
+          "harm": 1,
+          "n": 11,
+          "saved": 3,
+          "spoiled": 1
+        },
+        "down": {
+          "P": 16,
+          "R": 18,
+          "both_wrong": 2,
+          "gain": 2,
+          "harm": 4,
+          "n": 20,
+          "saved": 2,
+          "spoiled": 3
+        },
+        "face": {
+          "P": 2,
+          "R": 3,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 1,
+          "n": 3,
+          "saved": 0,
+          "spoiled": 1
+        },
+        "fold0": {
+          "P": 122,
+          "R": 119,
+          "both_wrong": 21,
+          "gain": 5,
+          "harm": 2,
+          "n": 162,
+          "saved": 4,
+          "spoiled": 1
+        },
+        "fold1": {
+          "P": 100,
+          "R": 94,
+          "both_wrong": 26,
+          "gain": 9,
+          "harm": 3,
+          "n": 144,
+          "saved": 8,
+          "spoiled": 2
+        },
+        "fold2": {
+          "P": 114,
+          "R": 108,
+          "both_wrong": 20,
+          "gain": 7,
+          "harm": 1,
+          "n": 144,
+          "saved": 6,
+          "spoiled": 1
+        },
+        "fold3": {
+          "P": 116,
+          "R": 112,
+          "both_wrong": 26,
+          "gain": 7,
+          "harm": 3,
+          "n": 159,
+          "saved": 6,
+          "spoiled": 3
+        },
+        "foot": {
+          "P": 164,
+          "R": 148,
+          "both_wrong": 49,
+          "gain": 18,
+          "harm": 2,
+          "n": 245,
+          "saved": 16,
+          "spoiled": 0
+        },
+        "hand": {
+          "P": 202,
+          "R": 202,
+          "both_wrong": 23,
+          "gain": 1,
+          "harm": 1,
+          "n": 240,
+          "saved": 0,
+          "spoiled": 1
+        },
+        "knee": {
+          "P": 2,
+          "R": 1,
+          "both_wrong": 0,
+          "gain": 1,
+          "harm": 0,
+          "n": 2,
+          "saved": 0,
+          "spoiled": 0
+        },
+        "leg": {
+          "P": 86,
+          "R": 83,
+          "both_wrong": 21,
+          "gain": 9,
+          "harm": 6,
+          "n": 124,
+          "saved": 8,
+          "spoiled": 6
+        },
+        "raised_heel": {
+          "P": 19,
+          "R": 11,
+          "both_wrong": 9,
+          "gain": 9,
+          "harm": 1,
+          "n": 21,
+          "saved": 8,
+          "spoiled": 0
+        },
+        "straight": {
+          "P": 8,
+          "R": 4,
+          "both_wrong": 4,
+          "gain": 4,
+          "harm": 0,
+          "n": 9,
+          "saved": 3,
+          "spoiled": 0
+        },
+        "up": {
+          "P": 83,
+          "R": 76,
+          "both_wrong": 12,
+          "gain": 9,
+          "harm": 2,
+          "n": 91,
+          "saved": 8,
+          "spoiled": 2
+        },
+        "waist": {
+          "P": 3,
+          "R": 3,
+          "both_wrong": 0,
+          "gain": 0,
+          "harm": 0,
+          "n": 3,
+          "saved": 0,
+          "spoiled": 0
+        }
+      },
+      "gaps": {
+        "D": {
+          "changed": 225,
+          "ci": [
+            11.81959564541213,
+            21.99391121573029
+          ],
+          "gain": 164,
+          "harm": 61,
+          "pp": 16.912972085385878
+        },
+        "F": {
+          "changed": 37,
+          "ci": [
+            1.0488596769084575,
+            5.35118335327749
+          ],
+          "gain": 28,
+          "harm": 9,
+          "pp": 3.1198686371100166
+        },
+        "H": {
+          "changed": 38,
+          "ci": [
+            1.7798633875496024,
+            7.255584105016791
+          ],
+          "gain": 32,
+          "harm": 6,
+          "pp": 4.269293924466338
+        },
+        "M": {
+          "changed": 6,
+          "ci": [
+            -1.1608623548922055,
+            0.4608294930875576
+          ],
+          "gain": 2,
+          "harm": 4,
+          "pp": -0.3284072249589491
+        },
+        "M_vs_R": {
+          "changed": 31,
+          "ci": [
+            1.6419688282322542,
+            5.445544554455446
+          ],
+          "gain": 26,
+          "harm": 5,
+          "pp": 3.4482758620689653
+        },
+        "R": {
+          "changed": 37,
+          "ci": [
+            1.0488596769084575,
+            5.35118335327749
+          ],
+          "gain": 28,
+          "harm": 9,
+          "pp": 3.1198686371100166
+        },
+        "S": {
+          "changed": 61,
+          "ci": [
+            3.902381948936494,
+            9.708779213046427
+          ],
+          "gain": 51,
+          "harm": 10,
+          "pp": 6.732348111658457
+        },
+        "W": {
+          "changed": 49,
+          "ci": [
+            4.107417907921462,
+            8.862876254180602
+          ],
+          "gain": 44,
+          "harm": 5,
+          "pp": 6.403940886699508
+        }
+      }
+    }
+  },
+  "predictions": "a9d1bc9c543169bbaa098568799241eea782666e52151748b96e5b5a977ca756"
+}
