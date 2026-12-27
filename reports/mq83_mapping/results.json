@@ -1,0 +1,2267 @@
+{
+  "blind": "947cbfb4640ef63ee05d81dd965feec6164dd8da8bf10564233886a5e84ab31c",
+  "criteria": {
+    "mirror": {
+      "blocked": false,
+      "geometry": true,
+      "per_image": true,
+      "sufficient": false
+    },
+    "primary": {
+      "blocked": false,
+      "geometry": false,
+      "per_image": false,
+      "sufficient": false
+    },
+    "source": {
+      "blocked": true,
+      "geometry": true,
+      "per_image": true,
+      "sufficient": true
+    },
+    "transfer": {
+      "blocked": false,
+      "geometry": false,
+      "per_image": false,
+      "sufficient": true
+    }
+  },
+  "panels": {
+    "mirror": {
+      "q4": {
+        "blocked": {
+          "assignments": "96",
+          "blocks": 158,
+          "draws": 10000,
+          "equal": 0.0625,
+          "exchangeable": 13,
+          "expected": 199.0,
+          "expected_changes": 6.333333333333333,
+          "interval": [
+            195,
+            203
+          ],
+          "mixed": 6,
+          "net": 4.0,
+          "observed": 203,
+          "seed": 20261227,
+          "simulated_changes": 6.278,
+          "simulated_mean": 199.0234,
+          "unchanged": 0.010416666666666666,
+          "upper": 0.0625,
+          "variable": 4
+        },
+        "contrasts": {
+          "common": {
+            "ci": [
+              3.524013973017621,
+              11.69409670670805
+            ],
+            "gain": 22,
+            "group_losses": 4,
+            "group_wins": 22,
+            "harm": 4,
+            "leave_one_group": [
+              17,
+              19
+            ],
+            "net": 18,
+            "pp": 7.5
+          },
+          "direct": {
+            "ci": [
+              -0.8928571428571429,
+              12.017167381974248
+            ],
+            "gain": 36,
+            "group_losses": 22,
+            "group_wins": 32,
+            "harm": 23,
+            "leave_one_group": [
+              10,
+              14
+            ],
+            "net": 13,
+            "pp": 5.416666666666667
+          },
+          "elbow": {
+            "ci": [
+              0.4098360655737705,
+              5.622489959839357
+            ],
+            "gain": 9,
+            "group_losses": 2,
+            "group_wins": 9,
+            "harm": 2,
+            "leave_one_group": [
+              6,
+              8
+            ],
+            "net": 7,
+            "pp": 2.9166666666666665
+          },
+          "quality": {
+            "ci": [
+              18.061112550747172,
+              30.923694779116467
+            ],
+            "gain": 71,
+            "group_losses": 10,
+            "group_wins": 65,
+            "harm": 12,
+            "leave_one_group": [
+              57,
+              60
+            ],
+            "net": 59,
+            "pp": 24.583333333333332
+          },
+          "reverse": {
+            "ci": [
+              38.157762629465225,
+              54.95504802322984
+            ],
+            "gain": 135,
+            "group_losses": 19,
+            "group_wins": 118,
+            "harm": 23,
+            "leave_one_group": [
+              109,
+              113
+            ],
+            "net": 112,
+            "pp": 46.666666666666664
+          },
+          "shoulder": {
+            "ci": [
+              0.8097165991902834,
+              7.031680203744487
+            ],
+            "gain": 12,
+            "group_losses": 3,
+            "group_wins": 12,
+            "harm": 3,
+            "leave_one_group": [
+              8,
+              10
+            ],
+            "net": 9,
+            "pp": 3.75
+          },
+          "wrist": {
+            "ci": [
+              -1.2195121951219512,
+              3.7656903765690375
+            ],
+            "gain": 6,
+            "group_losses": 3,
+            "group_wins": 6,
+            "harm": 3,
+            "leave_one_group": [
+              2,
+              4
+            ],
+            "net": 3,
+            "pp": 1.25
+          }
+        },
+        "full": {
+          "correct": {
+            "common": 185,
+            "direct": 190,
+            "elbow": 196,
+            "hand": 203,
+            "quality": 144,
+            "reverse": 91,
+            "shoulder": 194,
+            "wrist": 200
+          },
+          "groups": 199,
+          "n": 240
+        },
+        "parts": {
+          "fallback": {
+            "correct": {
+              "common": 11,
+              "direct": 11,
+              "elbow": 11,
+              "hand": 11,
+              "quality": 11,
+              "reverse": 11,
+              "shoulder": 11,
+              "wrist": 11
+            },
+            "groups": 15,
+            "n": 15,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            }
+          },
+          "pair": {
+            "correct": {
+              "common": 139,
+              "direct": 152,
+              "elbow": 150,
+              "hand": 157,
+              "quality": 98,
+              "reverse": 45,
+              "shoulder": 148,
+              "wrist": 154
+            },
+            "groups": 158,
+            "n": 184,
+            "vs_common": {
+              "gain": 22,
+              "harm": 4,
+              "net": 18
+            },
+            "vs_direct": {
+              "gain": 23,
+              "harm": 18,
+              "net": 5
+            }
+          },
+          "rare": {
+            "correct": {
+              "common": 4,
+              "direct": 13,
+              "elbow": 17,
+              "hand": 22,
+              "quality": 17,
+              "reverse": 22,
+              "shoulder": 14,
+              "wrist": 19
+            },
+            "groups": 26,
+            "n": 26,
+            "vs_common": {
+              "gain": 22,
+              "harm": 4,
+              "net": 18
+            },
+            "vs_direct": {
+              "gain": 10,
+              "harm": 1,
+              "net": 9
+            }
+          },
+          "single": {
+            "correct": {
+              "common": 35,
+              "direct": 27,
+              "elbow": 35,
+              "hand": 35,
+              "quality": 35,
+              "reverse": 35,
+              "shoulder": 35,
+              "wrist": 35
+            },
+            "groups": 38,
+            "n": 41,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 13,
+              "harm": 5,
+              "net": 8
+            }
+          },
+          "usual": {
+            "correct": {
+              "common": 135,
+              "direct": 139,
+              "elbow": 133,
+              "hand": 135,
+              "quality": 81,
+              "reverse": 23,
+              "shoulder": 134,
+              "wrist": 135
+            },
+            "groups": 138,
+            "n": 158,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 13,
+              "harm": 17,
+              "net": -4
+            }
+          }
+        },
+        "pooled": {
+          "assignments": "29814816439565041031591950488528",
+          "blocks": 1,
+          "draws": 10000,
+          "equal": 2.056178533596831e-12,
+          "exchangeable": 184,
+          "expected": 171.7173913043478,
+          "expected_changes": 44.65217391304348,
+          "interval": [
+            165,
+            179
+          ],
+          "mixed": 1,
+          "net": 31.282608695652186,
+          "observed": 203,
+          "seed": 20261227,
+          "simulated_changes": 44.5946,
+          "simulated_mean": 171.725,
+          "unchanged": 3.3540370843034063e-32,
+          "upper": 2.1178831639745416e-12,
+          "variable": 1
+        },
+        "support": {
+          "elbow": {
+            "correct": {
+              "common": 122,
+              "direct": 131,
+              "elbow": 133,
+              "hand": 137,
+              "quality": 84,
+              "reverse": 38,
+              "shoulder": 131,
+              "wrist": 134
+            },
+            "groups": 136,
+            "n": 160
+          },
+          "joint": {
+            "correct": {
+              "common": 121,
+              "direct": 128,
+              "elbow": 131,
+              "hand": 135,
+              "quality": 81,
+              "reverse": 35,
+              "shoulder": 130,
+              "wrist": 132
+            },
+            "groups": 134,
+            "n": 156
+          },
+          "shoulder": {
+            "correct": {
+              "common": 132,
+              "direct": 142,
+              "elbow": 142,
+              "hand": 147,
+              "quality": 91,
+              "reverse": 41,
+              "shoulder": 141,
+              "wrist": 145
+            },
+            "groups": 147,
+            "n": 173
+          },
+          "wrist": {
+            "correct": {
+              "common": 134,
+              "direct": 143,
+              "elbow": 145,
+              "hand": 152,
+              "quality": 90,
+              "reverse": 39,
+              "shoulder": 143,
+              "wrist": 149
+            },
+            "groups": 149,
+            "n": 173
+          }
+        },
+        "ties": {
+          "common": 0,
+          "direct": 0,
+          "elbow": 0,
+          "hand": 0,
+          "quality": 0,
+          "reverse": 0,
+          "shoulder": 0,
+          "wrist": 0
+        }
+      },
+      "q8": {
+        "blocked": {
+          "assignments": "96",
+          "blocks": 158,
+          "draws": 10000,
+          "equal": 0.20833333333333334,
+          "exchangeable": 13,
+          "expected": 199.66666666666666,
+          "expected_changes": 6.333333333333333,
+          "interval": [
+            196,
+            204
+          ],
+          "mixed": 6,
+          "net": 2.333333333333343,
+          "observed": 202,
+          "seed": 20261227,
+          "simulated_changes": 6.278,
+          "simulated_mean": 199.6756,
+          "unchanged": 0.010416666666666666,
+          "upper": 0.25,
+          "variable": 4
+        },
+        "contrasts": {
+          "common": {
+            "ci": [
+              0.8403361344537815,
+              9.24426527367703
+            ],
+            "gain": 19,
+            "group_losses": 7,
+            "group_wins": 19,
+            "harm": 7,
+            "leave_one_group": [
+              11,
+              13
+            ],
+            "net": 12,
+            "pp": 5.0
+          },
+          "direct": {
+            "ci": [
+              13.983050847457626,
+              27.80146130254374
+            ],
+            "gain": 72,
+            "group_losses": 17,
+            "group_wins": 65,
+            "harm": 22,
+            "leave_one_group": [
+              48,
+              51
+            ],
+            "net": 50,
+            "pp": 20.833333333333336
+          },
+          "elbow": {
+            "ci": [
+              -0.4310811315121659,
+              4.761904761904762
+            ],
+            "gain": 8,
+            "group_losses": 3,
+            "group_wins": 8,
+            "harm": 3,
+            "leave_one_group": [
+              4,
+              6
+            ],
+            "net": 5,
+            "pp": 2.083333333333333
+          },
+          "quality": {
+            "ci": [
+              17.04035874439462,
+              30.172607952780364
+            ],
+            "gain": 71,
+            "group_losses": 12,
+            "group_wins": 65,
+            "harm": 14,
+            "leave_one_group": [
+              55,
+              58
+            ],
+            "net": 57,
+            "pp": 23.75
+          },
+          "reverse": {
+            "ci": [
+              38.888888888888886,
+              55.87044534412956
+            ],
+            "gain": 136,
+            "group_losses": 17,
+            "group_wins": 118,
+            "harm": 22,
+            "leave_one_group": [
+              110,
+              115
+            ],
+            "net": 114,
+            "pp": 47.5
+          },
+          "shoulder": {
+            "ci": [
+              -0.8696601480918928,
+              5.333744855967072
+            ],
+            "gain": 10,
+            "group_losses": 5,
+            "group_wins": 10,
+            "harm": 5,
+            "leave_one_group": [
+              4,
+              6
+            ],
+            "net": 5,
+            "pp": 2.083333333333333
+          },
+          "wrist": {
+            "ci": [
+              -2.904564315352697,
+              2.074688796680498
+            ],
+            "gain": 4,
+            "group_losses": 5,
+            "group_wins": 4,
+            "harm": 5,
+            "leave_one_group": [
+              -2,
+              0
+            ],
+            "net": -1,
+            "pp": -0.4166666666666667
+          }
+        },
+        "full": {
+          "correct": {
+            "common": 190,
+            "direct": 152,
+            "elbow": 197,
+            "hand": 202,
+            "quality": 145,
+            "reverse": 88,
+            "shoulder": 197,
+            "wrist": 203
+          },
+          "groups": 199,
+          "n": 240
+        },
+        "parts": {
+          "fallback": {
+            "correct": {
+              "common": 12,
+              "direct": 12,
+              "elbow": 12,
+              "hand": 12,
+              "quality": 12,
+              "reverse": 12,
+              "shoulder": 12,
+              "wrist": 12
+            },
+            "groups": 15,
+            "n": 15,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            }
+          },
+          "pair": {
+            "correct": {
+              "common": 143,
+              "direct": 113,
+              "elbow": 150,
+              "hand": 155,
+              "quality": 98,
+              "reverse": 41,
+              "shoulder": 150,
+              "wrist": 156
+            },
+            "groups": 158,
+            "n": 184,
+            "vs_common": {
+              "gain": 19,
+              "harm": 7,
+              "net": 12
+            },
+            "vs_direct": {
+              "gain": 60,
+              "harm": 18,
+              "net": 42
+            }
+          },
+          "rare": {
+            "correct": {
+              "common": 7,
+              "direct": 19,
+              "elbow": 16,
+              "hand": 19,
+              "quality": 17,
+              "reverse": 19,
+              "shoulder": 15,
+              "wrist": 20
+            },
+            "groups": 26,
+            "n": 26,
+            "vs_common": {
+              "gain": 19,
+              "harm": 7,
+              "net": 12
+            },
+            "vs_direct": {
+              "gain": 7,
+              "harm": 7,
+              "net": 0
+            }
+          },
+          "single": {
+            "correct": {
+              "common": 35,
+              "direct": 27,
+              "elbow": 35,
+              "hand": 35,
+              "quality": 35,
+              "reverse": 35,
+              "shoulder": 35,
+              "wrist": 35
+            },
+            "groups": 38,
+            "n": 41,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 12,
+              "harm": 4,
+              "net": 8
+            }
+          },
+          "usual": {
+            "correct": {
+              "common": 136,
+              "direct": 94,
+              "elbow": 134,
+              "hand": 136,
+              "quality": 81,
+              "reverse": 22,
+              "shoulder": 135,
+              "wrist": 136
+            },
+            "groups": 138,
+            "n": 158,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 53,
+              "harm": 11,
+              "net": 42
+            }
+          }
+        },
+        "pooled": {
+          "assignments": "29814816439565041031591950488528",
+          "blocks": 1,
+          "draws": 10000,
+          "equal": 1.7151062079638947e-09,
+          "exchangeable": 184,
+          "expected": 175.58695652173913,
+          "expected_changes": 44.65217391304348,
+          "interval": [
+            168,
+            184
+          ],
+          "mixed": 1,
+          "net": 26.413043478260875,
+          "observed": 202,
+          "seed": 20261227,
+          "simulated_changes": 44.5946,
+          "simulated_mean": 175.5758,
+          "unchanged": 3.3540370843034063e-32,
+          "upper": 1.8158341818531107e-09,
+          "variable": 1
+        },
+        "support": {
+          "elbow": {
+            "correct": {
+              "common": 126,
+              "direct": 98,
+              "elbow": 133,
+              "hand": 135,
+              "quality": 84,
+              "reverse": 34,
+              "shoulder": 133,
+              "wrist": 136
+            },
+            "groups": 136,
+            "n": 160
+          },
+          "joint": {
+            "correct": {
+              "common": 125,
+              "direct": 97,
+              "elbow": 131,
+              "hand": 133,
+              "quality": 81,
+              "reverse": 31,
+              "shoulder": 132,
+              "wrist": 134
+            },
+            "groups": 134,
+            "n": 156
+          },
+          "shoulder": {
+            "correct": {
+              "common": 136,
+              "direct": 106,
+              "elbow": 142,
+              "hand": 145,
+              "quality": 91,
+              "reverse": 37,
+              "shoulder": 143,
+              "wrist": 147
+            },
+            "groups": 147,
+            "n": 173
+          },
+          "wrist": {
+            "correct": {
+              "common": 138,
+              "direct": 107,
+              "elbow": 145,
+              "hand": 150,
+              "quality": 90,
+              "reverse": 35,
+              "shoulder": 145,
+              "wrist": 151
+            },
+            "groups": 149,
+            "n": 173
+          }
+        },
+        "ties": {
+          "common": 0,
+          "direct": 0,
+          "elbow": 0,
+          "hand": 0,
+          "quality": 0,
+          "reverse": 0,
+          "shoulder": 0,
+          "wrist": 0
+        }
+      }
+    },
+    "source": {
+      "q4": {
+        "blocked": {
+          "assignments": "16926659444736",
+          "blocks": 28,
+          "draws": 10000,
+          "equal": 1.8375746319911336e-09,
+          "exchangeable": 77,
+          "expected": 64.66666666666666,
+          "expected_changes": 35.5,
+          "interval": [
+            56,
+            74
+          ],
+          "mixed": 23,
+          "net": 25.333333333333343,
+          "observed": 90,
+          "seed": 20261227,
+          "simulated_changes": 35.4486,
+          "simulated_mean": 64.6768,
+          "unchanged": 5.907840252029107e-14,
+          "upper": 1.8375746319911336e-09,
+          "variable": 20
+        },
+        "contrasts": {
+          "common": {
+            "ci": [
+              16.071428571428573,
+              32.142857142857146
+            ],
+            "gain": 29,
+            "group_losses": 2,
+            "group_wins": 21,
+            "harm": 2,
+            "leave_one_group": [
+              25,
+              28
+            ],
+            "net": 27,
+            "pp": 24.107142857142858
+          },
+          "direct": {
+            "ci": [
+              10.714285714285714,
+              30.357142857142858
+            ],
+            "gain": 36,
+            "group_losses": 4,
+            "group_wins": 17,
+            "harm": 13,
+            "leave_one_group": [
+              21,
+              24
+            ],
+            "net": 23,
+            "pp": 20.535714285714285
+          },
+          "elbow": {
+            "ci": [
+              0.0,
+              8.035714285714286
+            ],
+            "gain": 5,
+            "group_losses": 1,
+            "group_wins": 5,
+            "harm": 1,
+            "leave_one_group": [
+              3,
+              5
+            ],
+            "net": 4,
+            "pp": 3.571428571428571
+          },
+          "quality": {
+            "ci": [
+              0.8928571428571429,
+              23.214285714285715
+            ],
+            "gain": 24,
+            "group_losses": 5,
+            "group_wins": 11,
+            "harm": 11,
+            "leave_one_group": [
+              10,
+              15
+            ],
+            "net": 13,
+            "pp": 11.607142857142858
+          },
+          "reverse": {
+            "ci": [
+              13.392857142857142,
+              33.92857142857143
+            ],
+            "gain": 40,
+            "group_losses": 3,
+            "group_wins": 19,
+            "harm": 13,
+            "leave_one_group": [
+              25,
+              29
+            ],
+            "net": 27,
+            "pp": 24.107142857142858
+          },
+          "shoulder": {
+            "ci": [
+              2.6785714285714284,
+              13.392857142857142
+            ],
+            "gain": 10,
+            "group_losses": 1,
+            "group_wins": 9,
+            "harm": 1,
+            "leave_one_group": [
+              7,
+              10
+            ],
+            "net": 9,
+            "pp": 8.035714285714286
+          },
+          "wrist": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "gain": 0,
+            "group_losses": 0,
+            "group_wins": 0,
+            "harm": 0,
+            "leave_one_group": [
+              0,
+              0
+            ],
+            "net": 0,
+            "pp": 0.0
+          }
+        },
+        "full": {
+          "correct": {
+            "common": 63,
+            "direct": 67,
+            "elbow": 86,
+            "hand": 90,
+            "quality": 77,
+            "reverse": 63,
+            "shoulder": 81,
+            "wrist": 90
+          },
+          "groups": 28,
+          "n": 112
+        },
+        "parts": {
+          "fallback": {
+            "correct": {
+              "common": 2,
+              "direct": 2,
+              "elbow": 2,
+              "hand": 2,
+              "quality": 2,
+              "reverse": 2,
+              "shoulder": 2,
+              "wrist": 2
+            },
+            "groups": 2,
+            "n": 2,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            }
+          },
+          "pair": {
+            "correct": {
+              "common": 42,
+              "direct": 49,
+              "elbow": 65,
+              "hand": 69,
+              "quality": 56,
+              "reverse": 42,
+              "shoulder": 60,
+              "wrist": 69
+            },
+            "groups": 28,
+            "n": 84,
+            "vs_common": {
+              "gain": 29,
+              "harm": 2,
+              "net": 27
+            },
+            "vs_direct": {
+              "gain": 29,
+              "harm": 9,
+              "net": 20
+            }
+          },
+          "rare": {
+            "correct": {
+              "common": 2,
+              "direct": 13,
+              "elbow": 25,
+              "hand": 29,
+              "quality": 19,
+              "reverse": 29,
+              "shoulder": 20,
+              "wrist": 29
+            },
+            "groups": 23,
+            "n": 31,
+            "vs_common": {
+              "gain": 29,
+              "harm": 2,
+              "net": 27
+            },
+            "vs_direct": {
+              "gain": 18,
+              "harm": 2,
+              "net": 16
+            }
+          },
+          "single": {
+            "correct": {
+              "common": 19,
+              "direct": 16,
+              "elbow": 19,
+              "hand": 19,
+              "quality": 19,
+              "reverse": 19,
+              "shoulder": 19,
+              "wrist": 19
+            },
+            "groups": 16,
+            "n": 26,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 7,
+              "harm": 4,
+              "net": 3
+            }
+          },
+          "usual": {
+            "correct": {
+              "common": 40,
+              "direct": 36,
+              "elbow": 40,
+              "hand": 40,
+              "quality": 37,
+              "reverse": 13,
+              "shoulder": 40,
+              "wrist": 40
+            },
+            "groups": 28,
+            "n": 53,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 11,
+              "harm": 7,
+              "net": 4
+            }
+          }
+        },
+        "pooled": {
+          "assignments": "94283987504301478078272",
+          "blocks": 1,
+          "draws": 10000,
+          "equal": 2.330366821946049e-10,
+          "exchangeable": 84,
+          "expected": 63.0,
+          "expected_changes": 39.11904761904762,
+          "interval": [
+            54,
+            72
+          ],
+          "mixed": 1,
+          "net": 27.0,
+          "observed": 90,
+          "seed": 20261227,
+          "simulated_changes": 39.0294,
+          "simulated_mean": 63.092,
+          "unchanged": 1.0606254852706324e-23,
+          "upper": 2.380080615674874e-10,
+          "variable": 1
+        },
+        "support": {
+          "elbow": {
+            "correct": {
+              "common": 39,
+              "direct": 43,
+              "elbow": 62,
+              "hand": 63,
+              "quality": 51,
+              "reverse": 36,
+              "shoulder": 57,
+              "wrist": 63
+            },
+            "groups": 27,
+            "n": 75
+          },
+          "joint": {
+            "correct": {
+              "common": 39,
+              "direct": 43,
+              "elbow": 61,
+              "hand": 62,
+              "quality": 50,
+              "reverse": 34,
+              "shoulder": 57,
+              "wrist": 62
+            },
+            "groups": 26,
+            "n": 73
+          },
+          "shoulder": {
+            "correct": {
+              "common": 39,
+              "direct": 45,
+              "elbow": 61,
+              "hand": 62,
+              "quality": 51,
+              "reverse": 36,
+              "shoulder": 57,
+              "wrist": 62
+            },
+            "groups": 27,
+            "n": 75
+          },
+          "wrist": {
+            "correct": {
+              "common": 42,
+              "direct": 49,
+              "elbow": 65,
+              "hand": 69,
+              "quality": 56,
+              "reverse": 42,
+              "shoulder": 60,
+              "wrist": 69
+            },
+            "groups": 28,
+            "n": 84
+          }
+        },
+        "ties": {
+          "common": 0,
+          "direct": 0,
+          "elbow": 0,
+          "hand": 0,
+          "quality": 0,
+          "reverse": 0,
+          "shoulder": 0,
+          "wrist": 0
+        }
+      },
+      "q8": {
+        "blocked": {
+          "assignments": "16926659444736",
+          "blocks": 28,
+          "draws": 10000,
+          "equal": 7.167345003666917e-06,
+          "exchangeable": 77,
+          "expected": 61.833333333333336,
+          "expected_changes": 35.5,
+          "interval": [
+            52,
+            70
+          ],
+          "mixed": 23,
+          "net": 20.166666666666664,
+          "observed": 82,
+          "seed": 20261227,
+          "simulated_changes": 35.4486,
+          "simulated_mean": 61.9366,
+          "unchanged": 5.907840252029107e-14,
+          "upper": 7.841505196778664e-06,
+          "variable": 21
+        },
+        "contrasts": {
+          "common": {
+            "ci": [
+              12.5,
+              28.571428571428573
+            ],
+            "gain": 27,
+            "group_losses": 2,
+            "group_wins": 19,
+            "harm": 4,
+            "leave_one_group": [
+              21,
+              24
+            ],
+            "net": 23,
+            "pp": 20.535714285714285
+          },
+          "direct": {
+            "ci": [
+              14.285714285714286,
+              31.25
+            ],
+            "gain": 40,
+            "group_losses": 2,
+            "group_wins": 19,
+            "harm": 14,
+            "leave_one_group": [
+              24,
+              27
+            ],
+            "net": 26,
+            "pp": 23.214285714285715
+          },
+          "elbow": {
+            "ci": [
+              1.7857142857142858,
+              9.821428571428571
+            ],
+            "gain": 6,
+            "group_losses": 0,
+            "group_wins": 6,
+            "harm": 0,
+            "leave_one_group": [
+              5,
+              6
+            ],
+            "net": 6,
+            "pp": 5.357142857142857
+          },
+          "quality": {
+            "ci": [
+              -4.464285714285714,
+              17.857142857142858
+            ],
+            "gain": 20,
+            "group_losses": 6,
+            "group_wins": 9,
+            "harm": 13,
+            "leave_one_group": [
+              4,
+              9
+            ],
+            "net": 7,
+            "pp": 6.25
+          },
+          "reverse": {
+            "ci": [
+              5.357142857142857,
+              27.678571428571427
+            ],
+            "gain": 36,
+            "group_losses": 4,
+            "group_wins": 16,
+            "harm": 17,
+            "leave_one_group": [
+              17,
+              21
+            ],
+            "net": 19,
+            "pp": 16.964285714285715
+          },
+          "shoulder": {
+            "ci": [
+              3.5714285714285716,
+              12.5
+            ],
+            "gain": 10,
+            "group_losses": 0,
+            "group_wins": 9,
+            "harm": 1,
+            "leave_one_group": [
+              8,
+              9
+            ],
+            "net": 9,
+            "pp": 8.035714285714286
+          },
+          "wrist": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "gain": 0,
+            "group_losses": 0,
+            "group_wins": 0,
+            "harm": 0,
+            "leave_one_group": [
+              0,
+              0
+            ],
+            "net": 0,
+            "pp": 0.0
+          }
+        },
+        "full": {
+          "correct": {
+            "common": 59,
+            "direct": 56,
+            "elbow": 76,
+            "hand": 82,
+            "quality": 75,
+            "reverse": 63,
+            "shoulder": 73,
+            "wrist": 82
+          },
+          "groups": 28,
+          "n": 112
+        },
+        "parts": {
+          "fallback": {
+            "correct": {
+              "common": 0,
+              "direct": 0,
+              "elbow": 0,
+              "hand": 0,
+              "quality": 0,
+              "reverse": 0,
+              "shoulder": 0,
+              "wrist": 0
+            },
+            "groups": 2,
+            "n": 2,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            }
+          },
+          "pair": {
+            "correct": {
+              "common": 40,
+              "direct": 44,
+              "elbow": 57,
+              "hand": 63,
+              "quality": 56,
+              "reverse": 44,
+              "shoulder": 54,
+              "wrist": 63
+            },
+            "groups": 28,
+            "n": 84,
+            "vs_common": {
+              "gain": 27,
+              "harm": 4,
+              "net": 23
+            },
+            "vs_direct": {
+              "gain": 29,
+              "harm": 10,
+              "net": 19
+            }
+          },
+          "rare": {
+            "correct": {
+              "common": 4,
+              "direct": 18,
+              "elbow": 21,
+              "hand": 27,
+              "quality": 19,
+              "reverse": 27,
+              "shoulder": 18,
+              "wrist": 27
+            },
+            "groups": 23,
+            "n": 31,
+            "vs_common": {
+              "gain": 27,
+              "harm": 4,
+              "net": 23
+            },
+            "vs_direct": {
+              "gain": 9,
+              "harm": 0,
+              "net": 9
+            }
+          },
+          "single": {
+            "correct": {
+              "common": 19,
+              "direct": 12,
+              "elbow": 19,
+              "hand": 19,
+              "quality": 19,
+              "reverse": 19,
+              "shoulder": 19,
+              "wrist": 19
+            },
+            "groups": 16,
+            "n": 26,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 11,
+              "harm": 4,
+              "net": 7
+            }
+          },
+          "usual": {
+            "correct": {
+              "common": 36,
+              "direct": 26,
+              "elbow": 36,
+              "hand": 36,
+              "quality": 37,
+              "reverse": 17,
+              "shoulder": 36,
+              "wrist": 36
+            },
+            "groups": 28,
+            "n": 53,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 20,
+              "harm": 10,
+              "net": 10
+            }
+          }
+        },
+        "pooled": {
+          "assignments": "94283987504301478078272",
+          "blocks": 1,
+          "draws": 10000,
+          "equal": 6.652866012287073e-07,
+          "exchangeable": 84,
+          "expected": 60.476190476190474,
+          "expected_changes": 39.11904761904762,
+          "interval": [
+            52,
+            70
+          ],
+          "mixed": 1,
+          "net": 21.523809523809526,
+          "observed": 82,
+          "seed": 20261227,
+          "simulated_changes": 39.0294,
+          "simulated_mean": 60.5708,
+          "unchanged": 1.0606254852706324e-23,
+          "upper": 7.109054131335954e-07,
+          "variable": 1
+        },
+        "support": {
+          "elbow": {
+            "correct": {
+              "common": 37,
+              "direct": 39,
+              "elbow": 54,
+              "hand": 57,
+              "quality": 51,
+              "reverse": 38,
+              "shoulder": 51,
+              "wrist": 57
+            },
+            "groups": 27,
+            "n": 75
+          },
+          "joint": {
+            "correct": {
+              "common": 35,
+              "direct": 38,
+              "elbow": 53,
+              "hand": 56,
+              "quality": 50,
+              "reverse": 38,
+              "shoulder": 49,
+              "wrist": 56
+            },
+            "groups": 26,
+            "n": 73
+          },
+          "shoulder": {
+            "correct": {
+              "common": 36,
+              "direct": 39,
+              "elbow": 54,
+              "hand": 57,
+              "quality": 51,
+              "reverse": 39,
+              "shoulder": 50,
+              "wrist": 57
+            },
+            "groups": 27,
+            "n": 75
+          },
+          "wrist": {
+            "correct": {
+              "common": 40,
+              "direct": 44,
+              "elbow": 57,
+              "hand": 63,
+              "quality": 56,
+              "reverse": 44,
+              "shoulder": 54,
+              "wrist": 63
+            },
+            "groups": 28,
+            "n": 84
+          }
+        },
+        "ties": {
+          "common": 0,
+          "direct": 0,
+          "elbow": 0,
+          "hand": 0,
+          "quality": 0,
+          "reverse": 0,
+          "shoulder": 0,
+          "wrist": 0
+        }
+      }
+    },
+    "transfer": {
+      "q4": {
+        "blocked": {
+          "assignments": "40540500000",
+          "blocks": 22,
+          "draws": 10000,
+          "equal": 9.637251637251638e-05,
+          "exchangeable": 70,
+          "expected": 182.0,
+          "expected_changes": 21.933333333333337,
+          "interval": [
+            177,
+            189
+          ],
+          "mixed": 10,
+          "net": 13.0,
+          "observed": 195,
+          "seed": 20261227,
+          "simulated_changes": 21.918,
+          "simulated_mean": 182.024,
+          "unchanged": 2.4666691333358e-11,
+          "upper": 0.0001029010989010989,
+          "variable": 10
+        },
+        "contrasts": {
+          "common": {
+            "ci": [
+              0.7691570881226055,
+              9.152602052995942
+            ],
+            "gain": 15,
+            "group_losses": 1,
+            "group_wins": 9,
+            "harm": 4,
+            "leave_one_group": [
+              7,
+              13
+            ],
+            "net": 11,
+            "pp": 4.545454545454546
+          },
+          "direct": {
+            "ci": [
+              8.25676939520798,
+              21.559633027522935
+            ],
+            "gain": 46,
+            "group_losses": 4,
+            "group_wins": 16,
+            "harm": 10,
+            "leave_one_group": [
+              30,
+              37
+            ],
+            "net": 36,
+            "pp": 14.87603305785124
+          },
+          "elbow": {
+            "ci": [
+              -0.7380073800738007,
+              2.500224014336914
+            ],
+            "gain": 3,
+            "group_losses": 1,
+            "group_wins": 3,
+            "harm": 1,
+            "leave_one_group": [
+              1,
+              3
+            ],
+            "net": 2,
+            "pp": 0.8264462809917356
+          },
+          "quality": {
+            "ci": [
+              6.57861509835194,
+              24.468197324714964
+            ],
+            "gain": 48,
+            "group_losses": 3,
+            "group_wins": 13,
+            "harm": 11,
+            "leave_one_group": [
+              28,
+              39
+            ],
+            "net": 37,
+            "pp": 15.289256198347106
+          },
+          "reverse": {
+            "ci": [
+              19.7874722655929,
+              43.12267657992565
+            ],
+            "gain": 93,
+            "group_losses": 1,
+            "group_wins": 19,
+            "harm": 16,
+            "leave_one_group": [
+              67,
+              80
+            ],
+            "net": 77,
+            "pp": 31.818181818181817
+          },
+          "shoulder": {
+            "ci": [
+              0.966183574879227,
+              6.417234950694204
+            ],
+            "gain": 8,
+            "group_losses": 0,
+            "group_wins": 6,
+            "harm": 0,
+            "leave_one_group": [
+              5,
+              8
+            ],
+            "net": 8,
+            "pp": 3.3057851239669422
+          },
+          "wrist": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "gain": 0,
+            "group_losses": 0,
+            "group_wins": 0,
+            "harm": 0,
+            "leave_one_group": [
+              0,
+              0
+            ],
+            "net": 0,
+            "pp": 0.0
+          }
+        },
+        "full": {
+          "correct": {
+            "common": 184,
+            "direct": 159,
+            "elbow": 193,
+            "hand": 195,
+            "quality": 158,
+            "reverse": 118,
+            "shoulder": 187,
+            "wrist": 195
+          },
+          "groups": 25,
+          "n": 242
+        },
+        "parts": {
+          "fallback": {
+            "correct": {
+              "common": 32,
+              "direct": 32,
+              "elbow": 32,
+              "hand": 32,
+              "quality": 32,
+              "reverse": 32,
+              "shoulder": 32,
+              "wrist": 32
+            },
+            "groups": 15,
+            "n": 49,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            }
+          },
+          "pair": {
+            "correct": {
+              "common": 97,
+              "direct": 85,
+              "elbow": 106,
+              "hand": 108,
+              "quality": 71,
+              "reverse": 31,
+              "shoulder": 100,
+              "wrist": 108
+            },
+            "groups": 22,
+            "n": 128,
+            "vs_common": {
+              "gain": 15,
+              "harm": 4,
+              "net": 11
+            },
+            "vs_direct": {
+              "gain": 31,
+              "harm": 8,
+              "net": 23
+            }
+          },
+          "rare": {
+            "correct": {
+              "common": 4,
+              "direct": 12,
+              "elbow": 13,
+              "hand": 15,
+              "quality": 12,
+              "reverse": 15,
+              "shoulder": 7,
+              "wrist": 15
+            },
+            "groups": 10,
+            "n": 19,
+            "vs_common": {
+              "gain": 15,
+              "harm": 4,
+              "net": 11
+            },
+            "vs_direct": {
+              "gain": 5,
+              "harm": 2,
+              "net": 3
+            }
+          },
+          "single": {
+            "correct": {
+              "common": 55,
+              "direct": 42,
+              "elbow": 55,
+              "hand": 55,
+              "quality": 55,
+              "reverse": 55,
+              "shoulder": 55,
+              "wrist": 55
+            },
+            "groups": 21,
+            "n": 65,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 15,
+              "harm": 2,
+              "net": 13
+            }
+          },
+          "usual": {
+            "correct": {
+              "common": 93,
+              "direct": 73,
+              "elbow": 93,
+              "hand": 93,
+              "quality": 59,
+              "reverse": 16,
+              "shoulder": 93,
+              "wrist": 93
+            },
+            "groups": 22,
+            "n": 109,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 26,
+              "harm": 6,
+              "net": 20
+            }
+          }
+        },
+        "pooled": {
+          "assignments": "21955357473882018032000",
+          "blocks": 1,
+          "draws": 10000,
+          "equal": 4.742913844525435e-08,
+          "exchangeable": 128,
+          "expected": 174.203125,
+          "expected_changes": 32.359375,
+          "interval": [
+            167,
+            181
+          ],
+          "mixed": 1,
+          "net": 20.796875,
+          "observed": 195,
+          "seed": 20261227,
+          "simulated_changes": 32.4028,
+          "simulated_mean": 174.185,
+          "unchanged": 4.5546969626415557e-23,
+          "upper": 4.9504553701426136e-08,
+          "variable": 1
+        },
+        "support": {
+          "elbow": {
+            "correct": {
+              "common": 88,
+              "direct": 74,
+              "elbow": 97,
+              "hand": 98,
+              "quality": 62,
+              "reverse": 27,
+              "shoulder": 91,
+              "wrist": 98
+            },
+            "groups": 22,
+            "n": 115
+          },
+          "joint": {
+            "correct": {
+              "common": 85,
+              "direct": 71,
+              "elbow": 94,
+              "hand": 95,
+              "quality": 61,
+              "reverse": 27,
+              "shoulder": 88,
+              "wrist": 95
+            },
+            "groups": 21,
+            "n": 112
+          },
+          "shoulder": {
+            "correct": {
+              "common": 93,
+              "direct": 81,
+              "elbow": 102,
+              "hand": 104,
+              "quality": 68,
+              "reverse": 30,
+              "shoulder": 96,
+              "wrist": 104
+            },
+            "groups": 21,
+            "n": 123
+          },
+          "wrist": {
+            "correct": {
+              "common": 97,
+              "direct": 85,
+              "elbow": 106,
+              "hand": 108,
+              "quality": 71,
+              "reverse": 31,
+              "shoulder": 100,
+              "wrist": 108
+            },
+            "groups": 22,
+            "n": 128
+          }
+        },
+        "ties": {
+          "common": 0,
+          "direct": 0,
+          "elbow": 0,
+          "hand": 0,
+          "quality": 0,
+          "reverse": 0,
+          "shoulder": 0,
+          "wrist": 0
+        }
+      },
+      "q8": {
+        "blocked": {
+          "assignments": "40540500000",
+          "blocks": 22,
+          "draws": 10000,
+          "equal": 0.19791645687645687,
+          "exchangeable": 70,
+          "expected": 176.2,
+          "expected_changes": 21.933333333333337,
+          "interval": [
+            170,
+            182
+          ],
+          "mixed": 10,
+          "net": 1.8000000000000114,
+          "observed": 178,
+          "seed": 20261227,
+          "simulated_changes": 21.918,
+          "simulated_mean": 176.2212,
+          "unchanged": 2.4666691333358e-11,
+          "upper": 0.39866875524475526,
+          "variable": 10
+        },
+        "contrasts": {
+          "common": {
+            "ci": [
+              -4.444444444444445,
+              5.179334475569225
+            ],
+            "gain": 10,
+            "group_losses": 4,
+            "group_wins": 5,
+            "harm": 9,
+            "leave_one_group": [
+              -2,
+              5
+            ],
+            "net": 1,
+            "pp": 0.4132231404958678
+          },
+          "direct": {
+            "ci": [
+              7.171159598366658,
+              31.68751455858374
+            ],
+            "gain": 71,
+            "group_losses": 4,
+            "group_wins": 18,
+            "harm": 22,
+            "leave_one_group": [
+              41,
+              56
+            ],
+            "net": 49,
+            "pp": 20.24793388429752
+          },
+          "elbow": {
+            "ci": [
+              -1.5327144120247567,
+              1.7392568250758322
+            ],
+            "gain": 2,
+            "group_losses": 2,
+            "group_wins": 2,
+            "harm": 2,
+            "leave_one_group": [
+              -1,
+              1
+            ],
+            "net": 0,
+            "pp": 0.0
+          },
+          "quality": {
+            "ci": [
+              2.5528537656197234,
+              16.5855299135951
+            ],
+            "gain": 44,
+            "group_losses": 4,
+            "group_wins": 11,
+            "harm": 22,
+            "leave_one_group": [
+              15,
+              23
+            ],
+            "net": 22,
+            "pp": 9.090909090909092
+          },
+          "reverse": {
+            "ci": [
+              16.216216216216218,
+              30.660534591194967
+            ],
+            "gain": 83,
+            "group_losses": 2,
+            "group_wins": 19,
+            "harm": 26,
+            "leave_one_group": [
+              50,
+              58
+            ],
+            "net": 57,
+            "pp": 23.553719008264462
+          },
+          "shoulder": {
+            "ci": [
+              -1.1407932545787014,
+              3.0
+            ],
+            "gain": 5,
+            "group_losses": 2,
+            "group_wins": 4,
+            "harm": 3,
+            "leave_one_group": [
+              1,
+              3
+            ],
+            "net": 2,
+            "pp": 0.8264462809917356
+          },
+          "wrist": {
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "gain": 0,
+            "group_losses": 0,
+            "group_wins": 0,
+            "harm": 0,
+            "leave_one_group": [
+              0,
+              0
+            ],
+            "net": 0,
+            "pp": 0.0
+          }
+        },
+        "full": {
+          "correct": {
+            "common": 177,
+            "direct": 129,
+            "elbow": 178,
+            "hand": 178,
+            "quality": 156,
+            "reverse": 121,
+            "shoulder": 176,
+            "wrist": 178
+          },
+          "groups": 25,
+          "n": 242
+        },
+        "parts": {
+          "fallback": {
+            "correct": {
+              "common": 30,
+              "direct": 30,
+              "elbow": 30,
+              "hand": 30,
+              "quality": 30,
+              "reverse": 30,
+              "shoulder": 30,
+              "wrist": 30
+            },
+            "groups": 15,
+            "n": 49,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            }
+          },
+          "pair": {
+            "correct": {
+              "common": 92,
+              "direct": 65,
+              "elbow": 93,
+              "hand": 93,
+              "quality": 71,
+              "reverse": 36,
+              "shoulder": 91,
+              "wrist": 93
+            },
+            "groups": 22,
+            "n": 128,
+            "vs_common": {
+              "gain": 10,
+              "harm": 9,
+              "net": 1
+            },
+            "vs_direct": {
+              "gain": 44,
+              "harm": 16,
+              "net": 28
+            }
+          },
+          "rare": {
+            "correct": {
+              "common": 9,
+              "direct": 12,
+              "elbow": 10,
+              "hand": 10,
+              "quality": 12,
+              "reverse": 10,
+              "shoulder": 8,
+              "wrist": 10
+            },
+            "groups": 10,
+            "n": 19,
+            "vs_common": {
+              "gain": 10,
+              "harm": 9,
+              "net": 1
+            },
+            "vs_direct": {
+              "gain": 3,
+              "harm": 5,
+              "net": -2
+            }
+          },
+          "single": {
+            "correct": {
+              "common": 55,
+              "direct": 34,
+              "elbow": 55,
+              "hand": 55,
+              "quality": 55,
+              "reverse": 55,
+              "shoulder": 55,
+              "wrist": 55
+            },
+            "groups": 21,
+            "n": 65,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 27,
+              "harm": 6,
+              "net": 21
+            }
+          },
+          "usual": {
+            "correct": {
+              "common": 83,
+              "direct": 53,
+              "elbow": 83,
+              "hand": 83,
+              "quality": 59,
+              "reverse": 26,
+              "shoulder": 83,
+              "wrist": 83
+            },
+            "groups": 22,
+            "n": 109,
+            "vs_common": {
+              "gain": 0,
+              "harm": 0,
+              "net": 0
+            },
+            "vs_direct": {
+              "gain": 41,
+              "harm": 11,
+              "net": 30
+            }
+          }
+        },
+        "pooled": {
+          "assignments": "21955357473882018032000",
+          "blocks": 1,
+          "draws": 10000,
+          "equal": 0.010057959151442714,
+          "exchangeable": 128,
+          "expected": 168.6875,
+          "expected_changes": 32.359375,
+          "interval": [
+            162,
+            176
+          ],
+          "mixed": 1,
+          "net": 9.3125,
+          "observed": 178,
+          "seed": 20261227,
+          "simulated_changes": 32.4028,
+          "simulated_mean": 168.703,
+          "unchanged": 4.5546969626415557e-23,
+          "upper": 0.013188850293750222,
+          "variable": 1
+        },
+        "support": {
+          "elbow": {
+            "correct": {
+              "common": 81,
+              "direct": 60,
+              "elbow": 82,
+              "hand": 83,
+              "quality": 62,
+              "reverse": 34,
+              "shoulder": 82,
+              "wrist": 83
+            },
+            "groups": 22,
+            "n": 115
+          },
+          "joint": {
+            "correct": {
+              "common": 78,
+              "direct": 59,
+              "elbow": 79,
+              "hand": 80,
+              "quality": 61,
+              "reverse": 34,
+              "shoulder": 79,
+              "wrist": 80
+            },
+            "groups": 21,
+            "n": 112
+          },
+          "shoulder": {
+            "correct": {
+              "common": 88,
+              "direct": 64,
+              "elbow": 89,
+              "hand": 89,
+              "quality": 68,
+              "reverse": 35,
+              "shoulder": 87,
+              "wrist": 89
+            },
+            "groups": 21,
+            "n": 123
+          },
+          "wrist": {
+            "correct": {
+              "common": 92,
+              "direct": 65,
+              "elbow": 93,
+              "hand": 93,
+              "quality": 71,
+              "reverse": 36,
+              "shoulder": 91,
+              "wrist": 93
+            },
+            "groups": 22,
+            "n": 128
+          }
+        },
+        "ties": {
+          "common": 0,
+          "direct": 0,
+          "elbow": 0,
+          "hand": 0,
+          "quality": 0,
+          "reverse": 0,
+          "shoulder": 0,
+          "wrist": 0
+        }
+      }
+    }
+  },
+  "plan": "6a79d375d9a21fa024d541c9f26fbfc489ccfea3d476ffc6aaf2b8a2723f3339",
+  "routing": {
+    "mirror": {
+      "blocks": 199,
+      "calls": {
+        "direct": 480,
+        "hand": 398,
+        "quality": 30
+      },
+      "fallback": 15,
+      "groups": 199,
+      "n": 240,
+      "pair": 184,
+      "single": 41
+    },
+    "source": {
+      "blocks": 28,
+      "calls": {
+        "direct": 224,
+        "hand": 172,
+        "quality": 4
+      },
+      "fallback": 2,
+      "groups": 28,
+      "n": 112,
+      "pair": 84,
+      "single": 26
+    },
+    "transfer": {
+      "blocks": 25,
+      "calls": {
+        "direct": 484,
+        "hand": 354,
+        "quality": 98
+      },
+      "fallback": 49,
+      "groups": 25,
+      "n": 242,
+      "pair": 128,
+      "single": 65
+    }
+  },
+  "versions": {
+    "q4": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "q8": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b"
+  }
+}
