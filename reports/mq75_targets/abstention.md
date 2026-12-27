@@ -1,0 +1,7 @@
+# MQ75 · Follow-up on when to ask for help
+
+Use this exploratory addendum to separate perception quality from response selection. Written after the main comparison failed its screen and before calculating routing results. It cannot rescue X. No new fit, benchmark or RGB. Keep the original population, joins and target order.
+
+Try one single-query decision rule. On the same hand supports and distance field, allow each candidate an unknown contact tolerance between the two already extracted radii 3 and 10. The fraction near the target is monotone in radius. Accept only if one's lower fraction exceeds the other's upper fraction by more than 1e−10. Otherwise defer. This certifies the winner of a geometric rule for these radii, never physical contact, grounding quality or the correct anatomical side. No adjustable confidence threshold. Count accepted, correct, errors caught by deferral and the perfect-referral ceiling. On deferred queries also replay B and X without refitting. No new model call.
+
+Repeat the audit on filled bounding rectangles for both hands and the object, with unchanged centers, using the public training polygons to compute boxes. Verify polygon replay before reporting. This is a stress test for lost shape information, not simulated detector accuracy. Measure all responses, pair success, coverage and errors on the exact same inputs. Report where coarse and fine decisions differ and the rare reversed order stratum separately. Never choose among rules based on this result.

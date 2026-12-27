@@ -1,0 +1,21 @@
+# MQ75 · Does a matched pair teach a single-target contact selector?
+
+This pre-fit design fixes a development diagnostic using existing [MQ22](../mq22_contact/protocol.md) public VISOR **training** annotations. Use it to interpret the aggregate report. No image, benchmark, validation or test inference. The population and earlier distance results were already known. This is internal cross-validation with privileged masks. It cannot establish anatomical identity, automatic grounding, independent transfer or the novelty of a VLM.
+
+## Population and isolation
+
+Keep all 11,431 MQ22 usable frames (7,585 with two distinct targets), both anonymous hands, one queried object at a time. Recover links from in_contact_object to mask ID and check against the sealed extraction after joining. Retain empty raster evidence as zeros. No body side, object class, name, identity, file key, slot, second query or label enters the score. Use all 28 participant IDs sorted then permuted with NumPy default_rng(20261227), rank modulo four for held-out folds. Guard person, video, clip within video and exact raster hand-pair plus queried object duplicates across folds. Fail on overlap. No model selection, threshold search, fine-tuning on held-out participants or pooled refit.
+
+## Same single-query budget
+
+For each candidate use negative center distance divided by 1920 and negative log1p(distance / 100) in native units. Also use a quarter-scale object distance transform sampled inside that hand. For distances D in reduced pixels take exp(−min(D)/3), fraction D ≤ 3, square root of fraction D ≤ 10, exp(−mean(D)/30). Round polygon vertices to nearest, fill each component, OpenCV Euclidean mask size three. The signed logit m is the difference of shared linear scores (second minus first). A tie within 1e−10 is wrong. No intercept or normalization.
+
+Compare C (nearest center), G (fraction within 3 then C), B (per-target logistic), P (B plus paired matching), I (B plus separate effects), S (B plus shuffled effects), X (B plus matched effects). A minimizes summed center distance over assignments on duals only. A sees both targets, so report it separately. All fits use all training targets, same six weights, mean logistic loss and 0.001 times half squared norm. Zero-init L-BFGS-B, max 100 iterations, ftol 1e−12, gtol 1e−8, record convergence. Auxiliary terms have weight 0.1, averaged within dual frames. Keep fixed even under a negative result.
+
+- P adds softplus(−sum of two signed margins). A large margin can hide a wrong partner.
+- For X remove only the four local features of candidate j. Retain centers and competing evidence. For each j let u be the drop in the correct raw margin on its linked target and v the absolute change on the other target. X adds softplus((0.2 − u + v)/0.2). Smooth |z| as sqrt(z² + 1e−6) − 0.001 in optimization. Use unsmoothed raw effects in diagnostics. This is feature ablation, with interactions already encoded by relative geometry. It tests the value of extra supervision.
+- I averages softplus((0.2 − 2u)/0.2) and softplus((0.2 + 2v)/0.2). This matches X in value and first derivatives at zero in u,v space. S permutes the complete other-target effects across training frames with a seeded random cycle (seed plus fold), preserving the candidate index and its marginal. No interventions or pair access at inference.
+
+## Decision
+
+Primary metric is both queries correct when answered separately. Also report single frames, all targets, both wrong and selectivity (u > v on each hand and simultaneously on both). Compare paired micro-rate differences in percentage points, resampling entire participants 10,000 times with replacement, same seed, 2.5 and 97.5 percentiles. Intervals describe fixed out-of-fold predictions with shared training data, with no multiplicity or refit correction. Advance X to an image study only if its primary lower endpoint is positive against B, P, I, S and G and neither single-frame nor all-target point accuracy drops against any of those controls. A positive screen still requires independent annotations, image overlap checks and a frozen automatic-input comparison, including matched background interventions. Otherwise stop this loss variant. No P1 or benchmark run.
