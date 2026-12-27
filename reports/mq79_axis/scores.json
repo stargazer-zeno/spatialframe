@@ -1,0 +1,1602 @@
+{
+  "models": {
+    "q4": {
+      "gate": {
+        "fixed": false,
+        "improvement": true,
+        "no_top": false,
+        "swapped": false
+      },
+      "scores": {
+        "H": {
+          "groups": 7,
+          "hits": {
+            "B": 5,
+            "C": 5,
+            "D": 2,
+            "H": 7,
+            "M": 5,
+            "T": 6,
+            "head": 7,
+            "left": 5,
+            "low": 3,
+            "right": 2,
+            "semantic": 7,
+            "swapped": 6
+          },
+          "n": 7
+        },
+        "T": {
+          "groups": 16,
+          "hits": {
+            "B": 12,
+            "C": 16,
+            "D": 11,
+            "H": 12,
+            "M": 12,
+            "T": 11,
+            "head": 14,
+            "left": 6,
+            "low": 15,
+            "right": 12,
+            "semantic": 11,
+            "swapped": 12
+          },
+          "n": 18
+        },
+        "all": {
+          "groups": 484,
+          "hits": {
+            "B": 438,
+            "C": 453,
+            "D": 373,
+            "H": 451,
+            "M": 449,
+            "T": 449,
+            "head": 453,
+            "left": 443,
+            "low": 450,
+            "right": 446,
+            "semantic": 450,
+            "swapped": 450
+          },
+          "n": 609,
+          "vs": {
+            "B": {
+              "gain": 23,
+              "groups": 484,
+              "harm": 11,
+              "n": 609,
+              "net": 12,
+              "tied": 575
+            },
+            "C": {
+              "ci": [
+                -1.4705882352941178,
+                0.4909983633387889
+              ],
+              "gain": 3,
+              "groups": 484,
+              "harm": 6,
+              "n": 609,
+              "net": -3,
+              "pp": -0.49261083743842365,
+              "tied": 600
+            },
+            "D": {
+              "gain": 132,
+              "groups": 484,
+              "harm": 55,
+              "n": 609,
+              "net": 77,
+              "tied": 422
+            },
+            "H": {
+              "ci": [
+                -0.7518796992481203,
+                0.34071550255536626
+              ],
+              "gain": 1,
+              "groups": 484,
+              "harm": 2,
+              "n": 609,
+              "net": -1,
+              "pp": -0.16420361247947454,
+              "tied": 606
+            },
+            "M": {
+              "ci": [
+                -0.8090614886731392,
+                1.1364098300073904
+              ],
+              "gain": 5,
+              "groups": 484,
+              "harm": 4,
+              "n": 609,
+              "net": 1,
+              "pp": 0.16420361247947454,
+              "tied": 600
+            },
+            "T": {
+              "ci": [
+                0.0,
+                0.5190536302195459
+              ],
+              "gain": 1,
+              "groups": 484,
+              "harm": 0,
+              "n": 609,
+              "net": 1,
+              "pp": 0.16420361247947454,
+              "tied": 608
+            },
+            "head": {
+              "gain": 2,
+              "groups": 484,
+              "harm": 5,
+              "n": 609,
+              "net": -3,
+              "tied": 602
+            },
+            "left": {
+              "gain": 9,
+              "groups": 484,
+              "harm": 2,
+              "n": 609,
+              "net": 7,
+              "tied": 598
+            },
+            "low": {
+              "gain": 5,
+              "groups": 484,
+              "harm": 5,
+              "n": 609,
+              "net": 0,
+              "tied": 599
+            },
+            "right": {
+              "gain": 9,
+              "groups": 484,
+              "harm": 5,
+              "n": 609,
+              "net": 4,
+              "tied": 595
+            },
+            "swapped": {
+              "ci": [
+                -0.6578947368421053,
+                0.6622516556291391
+              ],
+              "gain": 2,
+              "groups": 484,
+              "harm": 2,
+              "n": 609,
+              "net": 0,
+              "pp": 0.0,
+              "tied": 605
+            }
+          }
+        },
+        "available": {
+          "groups": 23,
+          "hits": {
+            "B": 17,
+            "C": 21,
+            "D": 13,
+            "H": 19,
+            "M": 17,
+            "T": 17,
+            "head": 21,
+            "left": 11,
+            "low": 18,
+            "right": 14,
+            "semantic": 18,
+            "swapped": 18
+          },
+          "n": 25,
+          "vs": {
+            "B": {
+              "gain": 5,
+              "groups": 23,
+              "harm": 4,
+              "n": 25,
+              "net": 1,
+              "tied": 16
+            },
+            "C": {
+              "ci": [
+                -34.61538461538461,
+                12.0
+              ],
+              "gain": 3,
+              "groups": 23,
+              "harm": 6,
+              "n": 25,
+              "net": -3,
+              "pp": -12.0,
+              "tied": 16
+            },
+            "D": {
+              "gain": 10,
+              "groups": 23,
+              "harm": 5,
+              "n": 25,
+              "net": 5,
+              "tied": 10
+            },
+            "H": {
+              "ci": [
+                -17.391304347826086,
+                8.333333333333334
+              ],
+              "gain": 1,
+              "groups": 23,
+              "harm": 2,
+              "n": 25,
+              "net": -1,
+              "pp": -4.0,
+              "tied": 22
+            },
+            "M": {
+              "ci": [
+                -20.0,
+                26.923076923076923
+              ],
+              "gain": 5,
+              "groups": 23,
+              "harm": 4,
+              "n": 25,
+              "net": 1,
+              "pp": 4.0,
+              "tied": 16
+            },
+            "T": {
+              "ci": [
+                0.0,
+                12.5
+              ],
+              "gain": 1,
+              "groups": 23,
+              "harm": 0,
+              "n": 25,
+              "net": 1,
+              "pp": 4.0,
+              "tied": 24
+            },
+            "head": {
+              "gain": 2,
+              "groups": 23,
+              "harm": 5,
+              "n": 25,
+              "net": -3,
+              "tied": 18
+            },
+            "left": {
+              "gain": 9,
+              "groups": 23,
+              "harm": 2,
+              "n": 25,
+              "net": 7,
+              "tied": 14
+            },
+            "low": {
+              "gain": 5,
+              "groups": 23,
+              "harm": 5,
+              "n": 25,
+              "net": 0,
+              "tied": 15
+            },
+            "right": {
+              "gain": 9,
+              "groups": 23,
+              "harm": 5,
+              "n": 25,
+              "net": 4,
+              "tied": 11
+            },
+            "swapped": {
+              "ci": [
+                -16.0,
+                16.0
+              ],
+              "gain": 2,
+              "groups": 23,
+              "harm": 2,
+              "n": 25,
+              "net": 0,
+              "pp": 0.0,
+              "tied": 21
+            }
+          }
+        },
+        "board": {
+          "groups": 10,
+          "hits": {
+            "B": 9,
+            "C": 12,
+            "D": 7,
+            "H": 8,
+            "M": 9,
+            "T": 8,
+            "head": 9,
+            "left": 5,
+            "low": 12,
+            "right": 7,
+            "semantic": 8,
+            "swapped": 8
+          },
+          "n": 12
+        },
+        "captured": {
+          "groups": 75,
+          "hits": {
+            "B": 47,
+            "C": 51,
+            "D": 41,
+            "H": 49,
+            "M": 47,
+            "T": 47,
+            "head": 51,
+            "left": 41,
+            "low": 48,
+            "right": 44,
+            "semantic": 48,
+            "swapped": 48
+          },
+          "n": 91
+        },
+        "fallback": {
+          "groups": 468,
+          "hits": {
+            "B": 421,
+            "C": 432,
+            "D": 360,
+            "H": 432,
+            "M": 432,
+            "T": 432,
+            "head": 432,
+            "left": 432,
+            "low": 432,
+            "right": 432,
+            "semantic": 432,
+            "swapped": 432
+          },
+          "n": 584
+        },
+        "multiple": {
+          "groups": 9,
+          "hits": {
+            "B": 4,
+            "C": 7,
+            "D": 7,
+            "H": 6,
+            "M": 4,
+            "T": 4,
+            "head": 6,
+            "left": 2,
+            "low": 6,
+            "right": 7,
+            "semantic": 4,
+            "swapped": 6
+          },
+          "n": 9
+        },
+        "no_top": {
+          "groups": 21,
+          "hits": {
+            "B": 15,
+            "C": 17,
+            "D": 11,
+            "H": 16,
+            "M": 15,
+            "T": 14,
+            "head": 18,
+            "left": 9,
+            "low": 14,
+            "right": 12,
+            "semantic": 15,
+            "swapped": 15
+          },
+          "n": 21
+        },
+        "one": {
+          "groups": 15,
+          "hits": {
+            "B": 13,
+            "C": 14,
+            "D": 6,
+            "H": 13,
+            "M": 13,
+            "T": 13,
+            "head": 15,
+            "left": 9,
+            "low": 12,
+            "right": 7,
+            "semantic": 14,
+            "swapped": 12
+          },
+          "n": 16
+        },
+        "rare": {
+          "groups": 482,
+          "hits": {
+            "B": 426,
+            "C": 439,
+            "D": 360,
+            "H": 438,
+            "M": 437,
+            "T": 436,
+            "head": 440,
+            "left": 431,
+            "low": 436,
+            "right": 434,
+            "semantic": 437,
+            "swapped": 437
+          },
+          "n": 582,
+          "vs": {
+            "B": {
+              "gain": 22,
+              "groups": 482,
+              "harm": 11,
+              "n": 582,
+              "net": 11,
+              "tied": 549
+            },
+            "C": {
+              "gain": 3,
+              "groups": 482,
+              "harm": 5,
+              "n": 582,
+              "net": -2,
+              "tied": 574
+            },
+            "D": {
+              "gain": 129,
+              "groups": 482,
+              "harm": 52,
+              "n": 582,
+              "net": 77,
+              "tied": 401
+            },
+            "H": {
+              "gain": 1,
+              "groups": 482,
+              "harm": 2,
+              "n": 582,
+              "net": -1,
+              "tied": 579
+            },
+            "M": {
+              "gain": 4,
+              "groups": 482,
+              "harm": 4,
+              "n": 582,
+              "net": 0,
+              "tied": 574
+            },
+            "T": {
+              "gain": 1,
+              "groups": 482,
+              "harm": 0,
+              "n": 582,
+              "net": 1,
+              "tied": 581
+            },
+            "head": {
+              "gain": 2,
+              "groups": 482,
+              "harm": 5,
+              "n": 582,
+              "net": -3,
+              "tied": 575
+            },
+            "left": {
+              "gain": 8,
+              "groups": 482,
+              "harm": 2,
+              "n": 582,
+              "net": 6,
+              "tied": 572
+            },
+            "low": {
+              "gain": 5,
+              "groups": 482,
+              "harm": 4,
+              "n": 582,
+              "net": 1,
+              "tied": 573
+            },
+            "right": {
+              "gain": 7,
+              "groups": 482,
+              "harm": 4,
+              "n": 582,
+              "net": 3,
+              "tied": 571
+            },
+            "swapped": {
+              "gain": 2,
+              "groups": 482,
+              "harm": 2,
+              "n": 582,
+              "net": 0,
+              "tied": 578
+            }
+          }
+        },
+        "reversal": {
+          "groups": 4,
+          "hits": {
+            "B": 4,
+            "C": 4,
+            "D": 2,
+            "H": 3,
+            "M": 4,
+            "T": 1,
+            "head": 4,
+            "left": 1,
+            "low": 4,
+            "right": 3,
+            "semantic": 2,
+            "swapped": 2
+          },
+          "n": 4,
+          "vs": {
+            "B": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "C": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "D": {
+              "gain": 2,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": 0,
+              "tied": 0
+            },
+            "H": {
+              "gain": 1,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -1,
+              "tied": 1
+            },
+            "M": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "T": {
+              "gain": 1,
+              "groups": 4,
+              "harm": 0,
+              "n": 4,
+              "net": 1,
+              "tied": 3
+            },
+            "head": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "left": {
+              "gain": 1,
+              "groups": 4,
+              "harm": 0,
+              "n": 4,
+              "net": 1,
+              "tied": 3
+            },
+            "low": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "right": {
+              "gain": 1,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -1,
+              "tied": 1
+            },
+            "swapped": {
+              "gain": 2,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": 0,
+              "tied": 0
+            }
+          }
+        },
+        "same": {
+          "groups": 19,
+          "hits": {
+            "B": 13,
+            "C": 17,
+            "D": 11,
+            "H": 16,
+            "M": 13,
+            "T": 16,
+            "head": 17,
+            "left": 10,
+            "low": 14,
+            "right": 11,
+            "semantic": 16,
+            "swapped": 16
+          },
+          "n": 21
+        },
+        "step": {
+          "groups": 6,
+          "hits": {
+            "B": 3,
+            "C": 4,
+            "D": 4,
+            "H": 4,
+            "M": 3,
+            "T": 3,
+            "head": 5,
+            "left": 1,
+            "low": 3,
+            "right": 5,
+            "semantic": 3,
+            "swapped": 4
+          },
+          "n": 6
+        },
+        "triple": {
+          "groups": 21,
+          "hits": {
+            "B": 16,
+            "C": 20,
+            "D": 12,
+            "H": 19,
+            "M": 16,
+            "T": 17,
+            "head": 19,
+            "left": 10,
+            "low": 17,
+            "right": 13,
+            "semantic": 18,
+            "swapped": 18
+          },
+          "n": 23,
+          "vs": {
+            "B": {
+              "gain": 5,
+              "groups": 21,
+              "harm": 3,
+              "n": 23,
+              "net": 2,
+              "tied": 15
+            },
+            "C": {
+              "gain": 3,
+              "groups": 21,
+              "harm": 5,
+              "n": 23,
+              "net": -2,
+              "tied": 15
+            },
+            "D": {
+              "gain": 10,
+              "groups": 21,
+              "harm": 4,
+              "n": 23,
+              "net": 6,
+              "tied": 9
+            },
+            "H": {
+              "gain": 1,
+              "groups": 21,
+              "harm": 2,
+              "n": 23,
+              "net": -1,
+              "tied": 20
+            },
+            "M": {
+              "gain": 5,
+              "groups": 21,
+              "harm": 3,
+              "n": 23,
+              "net": 2,
+              "tied": 15
+            },
+            "T": {
+              "gain": 1,
+              "groups": 21,
+              "harm": 0,
+              "n": 23,
+              "net": 1,
+              "tied": 22
+            },
+            "head": {
+              "gain": 2,
+              "groups": 21,
+              "harm": 3,
+              "n": 23,
+              "net": -1,
+              "tied": 18
+            },
+            "left": {
+              "gain": 9,
+              "groups": 21,
+              "harm": 1,
+              "n": 23,
+              "net": 8,
+              "tied": 13
+            },
+            "low": {
+              "gain": 5,
+              "groups": 21,
+              "harm": 4,
+              "n": 23,
+              "net": 1,
+              "tied": 14
+            },
+            "right": {
+              "gain": 9,
+              "groups": 21,
+              "harm": 4,
+              "n": 23,
+              "net": 5,
+              "tied": 10
+            },
+            "swapped": {
+              "gain": 2,
+              "groups": 21,
+              "harm": 2,
+              "n": 23,
+              "net": 0,
+              "tied": 19
+            }
+          }
+        },
+        "wording": {
+          "groups": 112,
+          "hits": {
+            "B": 77,
+            "C": 81,
+            "D": 71,
+            "H": 79,
+            "M": 77,
+            "T": 77,
+            "head": 81,
+            "left": 71,
+            "low": 78,
+            "right": 74,
+            "semantic": 78,
+            "swapped": 78
+          },
+          "n": 154
+        }
+      }
+    },
+    "q8": {
+      "gate": {
+        "fixed": false,
+        "improvement": true,
+        "no_top": false,
+        "swapped": false
+      },
+      "scores": {
+        "H": {
+          "groups": 7,
+          "hits": {
+            "B": 6,
+            "C": 5,
+            "D": 5,
+            "H": 7,
+            "M": 6,
+            "T": 6,
+            "head": 7,
+            "left": 5,
+            "low": 3,
+            "right": 2,
+            "semantic": 7,
+            "swapped": 6
+          },
+          "n": 7
+        },
+        "T": {
+          "groups": 16,
+          "hits": {
+            "B": 11,
+            "C": 16,
+            "D": 11,
+            "H": 12,
+            "M": 11,
+            "T": 11,
+            "head": 14,
+            "left": 6,
+            "low": 15,
+            "right": 12,
+            "semantic": 11,
+            "swapped": 12
+          },
+          "n": 18
+        },
+        "all": {
+          "groups": 484,
+          "hits": {
+            "B": 433,
+            "C": 458,
+            "D": 349,
+            "H": 456,
+            "M": 454,
+            "T": 454,
+            "head": 458,
+            "left": 448,
+            "low": 455,
+            "right": 451,
+            "semantic": 455,
+            "swapped": 455
+          },
+          "n": 609,
+          "vs": {
+            "B": {
+              "gain": 31,
+              "groups": 484,
+              "harm": 9,
+              "n": 609,
+              "net": 22,
+              "tied": 569
+            },
+            "C": {
+              "ci": [
+                -1.4705882352941178,
+                0.4909983633387889
+              ],
+              "gain": 3,
+              "groups": 484,
+              "harm": 6,
+              "n": 609,
+              "net": -3,
+              "pp": -0.49261083743842365,
+              "tied": 600
+            },
+            "D": {
+              "gain": 166,
+              "groups": 484,
+              "harm": 60,
+              "n": 609,
+              "net": 106,
+              "tied": 383
+            },
+            "H": {
+              "ci": [
+                -0.7518796992481203,
+                0.34071550255536626
+              ],
+              "gain": 1,
+              "groups": 484,
+              "harm": 2,
+              "n": 609,
+              "net": -1,
+              "pp": -0.16420361247947454,
+              "tied": 606
+            },
+            "M": {
+              "ci": [
+                -0.8,
+                1.1570247933884297
+              ],
+              "gain": 5,
+              "groups": 484,
+              "harm": 4,
+              "n": 609,
+              "net": 1,
+              "pp": 0.16420361247947454,
+              "tied": 600
+            },
+            "T": {
+              "ci": [
+                0.0,
+                0.5190536302195459
+              ],
+              "gain": 1,
+              "groups": 484,
+              "harm": 0,
+              "n": 609,
+              "net": 1,
+              "pp": 0.16420361247947454,
+              "tied": 608
+            },
+            "head": {
+              "gain": 2,
+              "groups": 484,
+              "harm": 5,
+              "n": 609,
+              "net": -3,
+              "tied": 602
+            },
+            "left": {
+              "gain": 9,
+              "groups": 484,
+              "harm": 2,
+              "n": 609,
+              "net": 7,
+              "tied": 598
+            },
+            "low": {
+              "gain": 5,
+              "groups": 484,
+              "harm": 5,
+              "n": 609,
+              "net": 0,
+              "tied": 599
+            },
+            "right": {
+              "gain": 9,
+              "groups": 484,
+              "harm": 5,
+              "n": 609,
+              "net": 4,
+              "tied": 595
+            },
+            "swapped": {
+              "ci": [
+                -0.6578947368421053,
+                0.6622516556291391
+              ],
+              "gain": 2,
+              "groups": 484,
+              "harm": 2,
+              "n": 609,
+              "net": 0,
+              "pp": 0.0,
+              "tied": 605
+            }
+          }
+        },
+        "available": {
+          "groups": 23,
+          "hits": {
+            "B": 17,
+            "C": 21,
+            "D": 16,
+            "H": 19,
+            "M": 17,
+            "T": 17,
+            "head": 21,
+            "left": 11,
+            "low": 18,
+            "right": 14,
+            "semantic": 18,
+            "swapped": 18
+          },
+          "n": 25,
+          "vs": {
+            "B": {
+              "gain": 5,
+              "groups": 23,
+              "harm": 4,
+              "n": 25,
+              "net": 1,
+              "tied": 16
+            },
+            "C": {
+              "ci": [
+                -34.61538461538461,
+                12.0
+              ],
+              "gain": 3,
+              "groups": 23,
+              "harm": 6,
+              "n": 25,
+              "net": -3,
+              "pp": -12.0,
+              "tied": 16
+            },
+            "D": {
+              "gain": 5,
+              "groups": 23,
+              "harm": 3,
+              "n": 25,
+              "net": 2,
+              "tied": 17
+            },
+            "H": {
+              "ci": [
+                -17.391304347826086,
+                8.333333333333334
+              ],
+              "gain": 1,
+              "groups": 23,
+              "harm": 2,
+              "n": 25,
+              "net": -1,
+              "pp": -4.0,
+              "tied": 22
+            },
+            "M": {
+              "ci": [
+                -20.0,
+                28.0
+              ],
+              "gain": 5,
+              "groups": 23,
+              "harm": 4,
+              "n": 25,
+              "net": 1,
+              "pp": 4.0,
+              "tied": 16
+            },
+            "T": {
+              "ci": [
+                0.0,
+                12.5
+              ],
+              "gain": 1,
+              "groups": 23,
+              "harm": 0,
+              "n": 25,
+              "net": 1,
+              "pp": 4.0,
+              "tied": 24
+            },
+            "head": {
+              "gain": 2,
+              "groups": 23,
+              "harm": 5,
+              "n": 25,
+              "net": -3,
+              "tied": 18
+            },
+            "left": {
+              "gain": 9,
+              "groups": 23,
+              "harm": 2,
+              "n": 25,
+              "net": 7,
+              "tied": 14
+            },
+            "low": {
+              "gain": 5,
+              "groups": 23,
+              "harm": 5,
+              "n": 25,
+              "net": 0,
+              "tied": 15
+            },
+            "right": {
+              "gain": 9,
+              "groups": 23,
+              "harm": 5,
+              "n": 25,
+              "net": 4,
+              "tied": 11
+            },
+            "swapped": {
+              "ci": [
+                -16.0,
+                16.0
+              ],
+              "gain": 2,
+              "groups": 23,
+              "harm": 2,
+              "n": 25,
+              "net": 0,
+              "pp": 0.0,
+              "tied": 21
+            }
+          }
+        },
+        "board": {
+          "groups": 10,
+          "hits": {
+            "B": 10,
+            "C": 12,
+            "D": 10,
+            "H": 8,
+            "M": 10,
+            "T": 8,
+            "head": 9,
+            "left": 5,
+            "low": 12,
+            "right": 7,
+            "semantic": 8,
+            "swapped": 8
+          },
+          "n": 12
+        },
+        "captured": {
+          "groups": 75,
+          "hits": {
+            "B": 46,
+            "C": 50,
+            "D": 52,
+            "H": 48,
+            "M": 46,
+            "T": 46,
+            "head": 50,
+            "left": 40,
+            "low": 47,
+            "right": 43,
+            "semantic": 47,
+            "swapped": 47
+          },
+          "n": 91
+        },
+        "fallback": {
+          "groups": 468,
+          "hits": {
+            "B": 416,
+            "C": 437,
+            "D": 333,
+            "H": 437,
+            "M": 437,
+            "T": 437,
+            "head": 437,
+            "left": 437,
+            "low": 437,
+            "right": 437,
+            "semantic": 437,
+            "swapped": 437
+          },
+          "n": 584
+        },
+        "multiple": {
+          "groups": 9,
+          "hits": {
+            "B": 3,
+            "C": 7,
+            "D": 3,
+            "H": 6,
+            "M": 3,
+            "T": 4,
+            "head": 6,
+            "left": 2,
+            "low": 6,
+            "right": 7,
+            "semantic": 4,
+            "swapped": 6
+          },
+          "n": 9
+        },
+        "no_top": {
+          "groups": 21,
+          "hits": {
+            "B": 14,
+            "C": 17,
+            "D": 13,
+            "H": 16,
+            "M": 14,
+            "T": 14,
+            "head": 18,
+            "left": 9,
+            "low": 14,
+            "right": 12,
+            "semantic": 15,
+            "swapped": 15
+          },
+          "n": 21
+        },
+        "one": {
+          "groups": 15,
+          "hits": {
+            "B": 14,
+            "C": 14,
+            "D": 13,
+            "H": 13,
+            "M": 14,
+            "T": 13,
+            "head": 15,
+            "left": 9,
+            "low": 12,
+            "right": 7,
+            "semantic": 14,
+            "swapped": 12
+          },
+          "n": 16
+        },
+        "rare": {
+          "groups": 482,
+          "hits": {
+            "B": 425,
+            "C": 449,
+            "D": 336,
+            "H": 448,
+            "M": 446,
+            "T": 446,
+            "head": 450,
+            "left": 441,
+            "low": 446,
+            "right": 444,
+            "semantic": 447,
+            "swapped": 447
+          },
+          "n": 582,
+          "vs": {
+            "B": {
+              "gain": 31,
+              "groups": 482,
+              "harm": 9,
+              "n": 582,
+              "net": 22,
+              "tied": 542
+            },
+            "C": {
+              "gain": 3,
+              "groups": 482,
+              "harm": 5,
+              "n": 582,
+              "net": -2,
+              "tied": 574
+            },
+            "D": {
+              "gain": 165,
+              "groups": 482,
+              "harm": 54,
+              "n": 582,
+              "net": 111,
+              "tied": 363
+            },
+            "H": {
+              "gain": 1,
+              "groups": 482,
+              "harm": 2,
+              "n": 582,
+              "net": -1,
+              "tied": 579
+            },
+            "M": {
+              "gain": 5,
+              "groups": 482,
+              "harm": 4,
+              "n": 582,
+              "net": 1,
+              "tied": 573
+            },
+            "T": {
+              "gain": 1,
+              "groups": 482,
+              "harm": 0,
+              "n": 582,
+              "net": 1,
+              "tied": 581
+            },
+            "head": {
+              "gain": 2,
+              "groups": 482,
+              "harm": 5,
+              "n": 582,
+              "net": -3,
+              "tied": 575
+            },
+            "left": {
+              "gain": 8,
+              "groups": 482,
+              "harm": 2,
+              "n": 582,
+              "net": 6,
+              "tied": 572
+            },
+            "low": {
+              "gain": 5,
+              "groups": 482,
+              "harm": 4,
+              "n": 582,
+              "net": 1,
+              "tied": 573
+            },
+            "right": {
+              "gain": 7,
+              "groups": 482,
+              "harm": 4,
+              "n": 582,
+              "net": 3,
+              "tied": 571
+            },
+            "swapped": {
+              "gain": 2,
+              "groups": 482,
+              "harm": 2,
+              "n": 582,
+              "net": 0,
+              "tied": 578
+            }
+          }
+        },
+        "reversal": {
+          "groups": 4,
+          "hits": {
+            "B": 4,
+            "C": 4,
+            "D": 3,
+            "H": 3,
+            "M": 4,
+            "T": 1,
+            "head": 4,
+            "left": 1,
+            "low": 4,
+            "right": 3,
+            "semantic": 2,
+            "swapped": 2
+          },
+          "n": 4,
+          "vs": {
+            "B": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "C": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "D": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 1,
+              "n": 4,
+              "net": -1,
+              "tied": 3
+            },
+            "H": {
+              "gain": 1,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -1,
+              "tied": 1
+            },
+            "M": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "T": {
+              "gain": 1,
+              "groups": 4,
+              "harm": 0,
+              "n": 4,
+              "net": 1,
+              "tied": 3
+            },
+            "head": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "left": {
+              "gain": 1,
+              "groups": 4,
+              "harm": 0,
+              "n": 4,
+              "net": 1,
+              "tied": 3
+            },
+            "low": {
+              "gain": 0,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -2,
+              "tied": 2
+            },
+            "right": {
+              "gain": 1,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": -1,
+              "tied": 1
+            },
+            "swapped": {
+              "gain": 2,
+              "groups": 4,
+              "harm": 2,
+              "n": 4,
+              "net": 0,
+              "tied": 0
+            }
+          }
+        },
+        "same": {
+          "groups": 19,
+          "hits": {
+            "B": 13,
+            "C": 17,
+            "D": 13,
+            "H": 16,
+            "M": 13,
+            "T": 16,
+            "head": 17,
+            "left": 10,
+            "low": 14,
+            "right": 11,
+            "semantic": 16,
+            "swapped": 16
+          },
+          "n": 21
+        },
+        "step": {
+          "groups": 6,
+          "hits": {
+            "B": 1,
+            "C": 4,
+            "D": 1,
+            "H": 4,
+            "M": 1,
+            "T": 3,
+            "head": 5,
+            "left": 1,
+            "low": 3,
+            "right": 5,
+            "semantic": 3,
+            "swapped": 4
+          },
+          "n": 6
+        },
+        "triple": {
+          "groups": 21,
+          "hits": {
+            "B": 16,
+            "C": 20,
+            "D": 15,
+            "H": 19,
+            "M": 16,
+            "T": 17,
+            "head": 19,
+            "left": 10,
+            "low": 17,
+            "right": 13,
+            "semantic": 18,
+            "swapped": 18
+          },
+          "n": 23,
+          "vs": {
+            "B": {
+              "gain": 5,
+              "groups": 21,
+              "harm": 3,
+              "n": 23,
+              "net": 2,
+              "tied": 15
+            },
+            "C": {
+              "gain": 3,
+              "groups": 21,
+              "harm": 5,
+              "n": 23,
+              "net": -2,
+              "tied": 15
+            },
+            "D": {
+              "gain": 5,
+              "groups": 21,
+              "harm": 2,
+              "n": 23,
+              "net": 3,
+              "tied": 16
+            },
+            "H": {
+              "gain": 1,
+              "groups": 21,
+              "harm": 2,
+              "n": 23,
+              "net": -1,
+              "tied": 20
+            },
+            "M": {
+              "gain": 5,
+              "groups": 21,
+              "harm": 3,
+              "n": 23,
+              "net": 2,
+              "tied": 15
+            },
+            "T": {
+              "gain": 1,
+              "groups": 21,
+              "harm": 0,
+              "n": 23,
+              "net": 1,
+              "tied": 22
+            },
+            "head": {
+              "gain": 2,
+              "groups": 21,
+              "harm": 3,
+              "n": 23,
+              "net": -1,
+              "tied": 18
+            },
+            "left": {
+              "gain": 9,
+              "groups": 21,
+              "harm": 1,
+              "n": 23,
+              "net": 8,
+              "tied": 13
+            },
+            "low": {
+              "gain": 5,
+              "groups": 21,
+              "harm": 4,
+              "n": 23,
+              "net": 1,
+              "tied": 14
+            },
+            "right": {
+              "gain": 9,
+              "groups": 21,
+              "harm": 4,
+              "n": 23,
+              "net": 5,
+              "tied": 10
+            },
+            "swapped": {
+              "gain": 2,
+              "groups": 21,
+              "harm": 2,
+              "n": 23,
+              "net": 0,
+              "tied": 19
+            }
+          }
+        },
+        "wording": {
+          "groups": 112,
+          "hits": {
+            "B": 78,
+            "C": 82,
+            "D": 84,
+            "H": 80,
+            "M": 78,
+            "T": 78,
+            "head": 82,
+            "left": 72,
+            "low": 79,
+            "right": 75,
+            "semantic": 79,
+            "swapped": 79
+          },
+          "n": 154
+        }
+      }
+    }
+  },
+  "proceed": false,
+  "supported": false
+}
