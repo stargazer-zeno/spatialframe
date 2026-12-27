@@ -1,0 +1,307 @@
+{
+  "failure_cases": [
+    {
+      "correct": {
+        "BB": true,
+        "HH": true,
+        "HS": false,
+        "RR": true,
+        "RS": true,
+        "SH": true,
+        "SR": true,
+        "SS": false
+      },
+      "object_iou": 0.462,
+      "review": {
+        "radius": false,
+        "shape": true
+      },
+      "signed_fraction_gap": {
+        "BB": 0.0,
+        "HH": 0.18677,
+        "HS": -0.45618,
+        "RR": 0.0,
+        "RS": 0.12066,
+        "SH": 0.15467,
+        "SR": 0.0,
+        "SS": -0.54098
+      },
+      "trained_correct": false
+    },
+    {
+      "correct": {
+        "BB": false,
+        "HH": false,
+        "HS": false,
+        "RR": false,
+        "RS": false,
+        "SH": false,
+        "SR": false,
+        "SS": false
+      },
+      "object_iou": 0.6983,
+      "review": {
+        "radius": true,
+        "shape": true
+      },
+      "signed_fraction_gap": {
+        "BB": -0.34606,
+        "HH": -0.07458,
+        "HS": -0.02036,
+        "RR": -0.32822,
+        "RS": -0.0382,
+        "SH": -0.07874,
+        "SR": -0.39618,
+        "SS": -0.02637
+      },
+      "trained_correct": false
+    },
+    {
+      "correct": {
+        "BB": false,
+        "HH": true,
+        "HS": false,
+        "RR": false,
+        "RS": true,
+        "SH": true,
+        "SR": false,
+        "SS": false
+      },
+      "object_iou": 0.8031,
+      "review": {
+        "radius": true,
+        "shape": true
+      },
+      "signed_fraction_gap": {
+        "BB": -0.0,
+        "HH": 0.5421,
+        "HS": -0.0,
+        "RR": -0.0,
+        "RS": 0.18103,
+        "SH": 0.46563,
+        "SR": -0.0,
+        "SS": -0.0
+      },
+      "trained_correct": true
+    },
+    {
+      "correct": {
+        "BB": true,
+        "HH": true,
+        "HS": false,
+        "RR": true,
+        "RS": true,
+        "SH": true,
+        "SR": true,
+        "SS": false
+      },
+      "object_iou": 0.8478,
+      "review": {
+        "radius": true,
+        "shape": true
+      },
+      "signed_fraction_gap": {
+        "BB": 0.07752,
+        "HH": 0.02184,
+        "HS": -0.04456,
+        "RR": 0.01953,
+        "RS": 0.00336,
+        "SH": 0.03765,
+        "SR": 0.0378,
+        "SS": -0.00673
+      },
+      "trained_correct": false
+    },
+    {
+      "correct": {
+        "BB": false,
+        "HH": true,
+        "HS": false,
+        "RR": false,
+        "RS": false,
+        "SH": true,
+        "SR": false,
+        "SS": false
+      },
+      "object_iou": 0.9377,
+      "review": {
+        "radius": true,
+        "shape": true
+      },
+      "signed_fraction_gap": {
+        "BB": -0.04309,
+        "HH": 0.01857,
+        "HS": -0.00961,
+        "RR": -0.02947,
+        "RS": -0.01833,
+        "SH": 0.01632,
+        "SR": -0.01515,
+        "SS": -0.00723
+      },
+      "trained_correct": false
+    },
+    {
+      "correct": {
+        "BB": false,
+        "HH": false,
+        "HS": false,
+        "RR": false,
+        "RS": false,
+        "SH": false,
+        "SR": false,
+        "SS": false
+      },
+      "object_iou": 0.9387,
+      "review": {
+        "radius": true,
+        "shape": true
+      },
+      "signed_fraction_gap": {
+        "BB": -0.02888,
+        "HH": -0.00764,
+        "HS": -0.00939,
+        "RR": -0.02563,
+        "RS": -0.00994,
+        "SH": -0.00501,
+        "SR": -0.06821,
+        "SS": -0.00603
+      },
+      "trained_correct": false
+    }
+  ],
+  "hands_near_target": {
+    "0": {
+      "deferred": 0,
+      "errors": 0,
+      "n": 0
+    },
+    "1": {
+      "deferred": 2,
+      "errors": 0,
+      "n": 32
+    },
+    "2": {
+      "deferred": 9,
+      "errors": 6,
+      "n": 10
+    }
+  },
+  "reviews": {
+    "radius": {
+      "expected_found": {
+        "agreement": 1.7317073170731705,
+        "clearance": 5.0,
+        "confidence": 2.0,
+        "gap": 2.0,
+        "object_score": 2.0,
+        "random": 0.9999999999999999,
+        "support": 4.2
+      },
+      "human_object": {
+        "correct": 39,
+        "gain": 3,
+        "harm": 0,
+        "uniform_gain": 0.6666666666666666,
+        "uniform_harm": 0.0
+      },
+      "k": 7,
+      "leave_one_out": [
+        {
+          "clearance": 4.0,
+          "found": 4,
+          "k": 5,
+          "net": 0.0
+        },
+        {
+          "clearance": 4.0,
+          "found": 4,
+          "k": 6,
+          "net": 0.0
+        },
+        {
+          "clearance": 4.0,
+          "found": 4,
+          "k": 6,
+          "net": 0.0
+        },
+        {
+          "clearance": 5.0,
+          "found": 5,
+          "k": 7,
+          "net": 0.0
+        },
+        {
+          "clearance": 3.0,
+          "found": 3,
+          "k": 4,
+          "net": 0.0
+        }
+      ],
+      "trained": {
+        "correct": 37,
+        "gain": 1,
+        "harm": 0,
+        "uniform_gain": 0.16666666666666666,
+        "uniform_harm": 0.0
+      }
+    },
+    "shape": {
+      "expected_found": {
+        "agreement": 2.2195121951219514,
+        "clearance": 5.0,
+        "confidence": 3.0,
+        "gap": 4.0,
+        "object_score": 3.0,
+        "random": 1.5714285714285714,
+        "support": 6.0
+      },
+      "human_object": {
+        "correct": 40,
+        "gain": 4,
+        "harm": 0,
+        "uniform_gain": 1.0476190476190477,
+        "uniform_harm": 0.0
+      },
+      "k": 11,
+      "leave_one_out": [
+        {
+          "clearance": 4.0,
+          "found": 4,
+          "k": 8,
+          "net": 0.0
+        },
+        {
+          "clearance": 4.0,
+          "found": 5,
+          "k": 9,
+          "net": 1.0
+        },
+        {
+          "clearance": 4.0,
+          "found": 5,
+          "k": 9,
+          "net": 1.0
+        },
+        {
+          "clearance": 5.0,
+          "found": 6,
+          "k": 11,
+          "net": 1.0
+        },
+        {
+          "clearance": 3.0,
+          "found": 4,
+          "k": 7,
+          "net": 1.0
+        }
+      ],
+      "trained": {
+        "correct": 37,
+        "gain": 1,
+        "harm": 0,
+        "uniform_gain": 0.2619047619047619,
+        "uniform_harm": 0.0
+      }
+    }
+  }
+}
