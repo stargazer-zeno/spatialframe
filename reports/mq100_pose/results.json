@@ -1,0 +1,1762 @@
+{
+  "decisions": "f70722434c96e6e3f894dd0d836405c887b5e66fe7123e3575a795806d34bd9e",
+  "draws": 10000,
+  "gate": {
+    "checks": {
+      "iv": {
+        "error": true,
+        "uncertain": true
+      },
+      "q4": {
+        "error": false,
+        "uncertain": false
+      },
+      "q8": {
+        "error": false,
+        "uncertain": false
+      }
+    },
+    "passed": false
+  },
+  "mirror": {
+    "iv": {
+      "hash": {
+        "all_gain": 68,
+        "all_harm": 15,
+        "comparisons": {
+          "error": {
+            "ci": [
+              0.4484,
+              7.8343
+            ],
+            "gain": 16,
+            "harm": 6,
+            "net": 10,
+            "positive": true,
+            "pp": 4.1667
+          },
+          "random": {
+            "ci": [
+              2.1097,
+              12.0833
+            ],
+            "gain": 29,
+            "harm": 12,
+            "net": 17,
+            "positive": true,
+            "pp": 7.0833
+          },
+          "uncertain": {
+            "ci": [
+              0.0,
+              9.0918
+            ],
+            "gain": 23,
+            "harm": 12,
+            "net": 11,
+            "positive": false,
+            "pp": 4.5833
+          }
+        },
+        "direct_ties": 7,
+        "direct_two": 145,
+        "full_E": {
+          "correct": 191,
+          "inputs": 480,
+          "pose": 240,
+          "ties": 3
+        },
+        "groups": 199,
+        "n": 240,
+        "oracle": 206,
+        "policies": {
+          "benefit": {
+            "correct": 174,
+            "cost": {
+              "fallback": 23,
+              "inputs": 457,
+              "pair": 97,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 41,
+            "harm": 5,
+            "ties": 4,
+            "unchanged": 74
+          },
+          "error": {
+            "correct": 164,
+            "cost": {
+              "fallback": 26,
+              "inputs": 454,
+              "pair": 94,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 36,
+            "harm": 10,
+            "ties": 5,
+            "unchanged": 74
+          },
+          "random": {
+            "correct": 157,
+            "cost": {
+              "fallback": 29,
+              "inputs": 451,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 29,
+            "harm": 10,
+            "ties": 5,
+            "unchanged": 81
+          },
+          "uncertain": {
+            "correct": 163,
+            "cost": {
+              "fallback": 28,
+              "inputs": 452,
+              "pair": 92,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 36,
+            "harm": 11,
+            "ties": 3,
+            "unchanged": 73
+          }
+        },
+        "stop": 138,
+        "stop_ties": 6,
+        "uniform_expected": 164.5
+      },
+      "left": {
+        "all_gain": 67,
+        "all_harm": 16,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -2.0578,
+              6.1731
+            ],
+            "gain": 16,
+            "harm": 11,
+            "net": 5,
+            "positive": false,
+            "pp": 2.0833
+          },
+          "random": {
+            "ci": [
+              -1.9166,
+              8.5106
+            ],
+            "gain": 24,
+            "harm": 16,
+            "net": 8,
+            "positive": false,
+            "pp": 3.3333
+          },
+          "uncertain": {
+            "ci": [
+              -4.292,
+              5.1067
+            ],
+            "gain": 17,
+            "harm": 16,
+            "net": 1,
+            "positive": false,
+            "pp": 0.4167
+          }
+        },
+        "direct_ties": 7,
+        "direct_two": 145,
+        "full_E": {
+          "correct": 191,
+          "inputs": 480,
+          "pose": 240,
+          "ties": 3
+        },
+        "groups": 199,
+        "n": 240,
+        "oracle": 207,
+        "policies": {
+          "benefit": {
+            "correct": 167,
+            "cost": {
+              "fallback": 30,
+              "inputs": 450,
+              "pair": 90,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 32,
+            "harm": 5,
+            "ties": 4,
+            "unchanged": 83
+          },
+          "error": {
+            "correct": 162,
+            "cost": {
+              "fallback": 29,
+              "inputs": 451,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 34,
+            "harm": 12,
+            "ties": 4,
+            "unchanged": 74
+          },
+          "random": {
+            "correct": 159,
+            "cost": {
+              "fallback": 29,
+              "inputs": 451,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 29,
+            "harm": 10,
+            "ties": 6,
+            "unchanged": 81
+          },
+          "uncertain": {
+            "correct": 166,
+            "cost": {
+              "fallback": 30,
+              "inputs": 450,
+              "pair": 90,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 37,
+            "harm": 11,
+            "ties": 3,
+            "unchanged": 72
+          }
+        },
+        "stop": 140,
+        "stop_ties": 9,
+        "uniform_expected": 165.5
+      },
+      "right": {
+        "all_gain": 72,
+        "all_harm": 14,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -1.7701,
+              4.4447
+            ],
+            "gain": 10,
+            "harm": 7,
+            "net": 3,
+            "positive": false,
+            "pp": 1.25
+          },
+          "random": {
+            "ci": [
+              -5.3573,
+              5.4167
+            ],
+            "gain": 22,
+            "harm": 22,
+            "net": 0,
+            "positive": false,
+            "pp": 0.0
+          },
+          "uncertain": {
+            "ci": [
+              -5.0209,
+              3.3058
+            ],
+            "gain": 13,
+            "harm": 15,
+            "net": -2,
+            "positive": false,
+            "pp": -0.8333
+          }
+        },
+        "direct_ties": 7,
+        "direct_two": 145,
+        "full_E": {
+          "correct": 191,
+          "inputs": 480,
+          "pose": 240,
+          "ties": 3
+        },
+        "groups": 199,
+        "n": 240,
+        "oracle": 205,
+        "policies": {
+          "benefit": {
+            "correct": 159,
+            "cost": {
+              "fallback": 22,
+              "inputs": 458,
+              "pair": 98,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 37,
+            "harm": 11,
+            "ties": 5,
+            "unchanged": 72
+          },
+          "error": {
+            "correct": 156,
+            "cost": {
+              "fallback": 25,
+              "inputs": 455,
+              "pair": 95,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 36,
+            "harm": 13,
+            "ties": 4,
+            "unchanged": 71
+          },
+          "random": {
+            "correct": 159,
+            "cost": {
+              "fallback": 29,
+              "inputs": 451,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 35,
+            "harm": 9,
+            "ties": 7,
+            "unchanged": 76
+          },
+          "uncertain": {
+            "correct": 161,
+            "cost": {
+              "fallback": 26,
+              "inputs": 454,
+              "pair": 94,
+              "pose": 120,
+              "reserved": 480,
+              "single": 0
+            },
+            "gain": 39,
+            "harm": 11,
+            "ties": 3,
+            "unchanged": 70
+          }
+        },
+        "stop": 133,
+        "stop_ties": 10,
+        "uniform_expected": 162.0
+      }
+    },
+    "q4": {
+      "hash": {
+        "all_gain": 64,
+        "all_harm": 11,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -6.0086,
+              0.0
+            ],
+            "gain": 4,
+            "harm": 11,
+            "net": -7,
+            "positive": false,
+            "pp": -2.9167
+          },
+          "random": {
+            "ci": [
+              -1.2554,
+              8.6585
+            ],
+            "gain": 23,
+            "harm": 14,
+            "net": 9,
+            "positive": false,
+            "pp": 3.75
+          },
+          "uncertain": {
+            "ci": [
+              -3.8462,
+              5.6034
+            ],
+            "gain": 19,
+            "harm": 17,
+            "net": 2,
+            "positive": false,
+            "pp": 0.8333
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 190,
+        "full_E": {
+          "correct": 213,
+          "inputs": 398,
+          "pose": 240,
+          "ties": 0
+        },
+        "groups": 199,
+        "n": 240,
+        "oracle": 224,
+        "policies": {
+          "benefit": {
+            "correct": 193,
+            "cost": {
+              "fallback": 9,
+              "inputs": 435,
+              "pair": 93,
+              "pose": 120,
+              "reserved": 480,
+              "single": 18
+            },
+            "gain": 40,
+            "harm": 7,
+            "ties": 0,
+            "unchanged": 73
+          },
+          "error": {
+            "correct": 200,
+            "cost": {
+              "fallback": 8,
+              "inputs": 436,
+              "pair": 94,
+              "pose": 120,
+              "reserved": 480,
+              "single": 18
+            },
+            "gain": 46,
+            "harm": 6,
+            "ties": 0,
+            "unchanged": 68
+          },
+          "random": {
+            "correct": 184,
+            "cost": {
+              "fallback": 9,
+              "inputs": 431,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 32,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 80
+          },
+          "uncertain": {
+            "correct": 191,
+            "cost": {
+              "fallback": 4,
+              "inputs": 430,
+              "pair": 93,
+              "pose": 120,
+              "reserved": 480,
+              "single": 23
+            },
+            "gain": 39,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 73
+          }
+        },
+        "stop": 160,
+        "stop_ties": 0,
+        "uniform_expected": 186.5
+      },
+      "left": {
+        "all_gain": 50,
+        "all_harm": 13,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -1.7393,
+              4.4053
+            ],
+            "gain": 9,
+            "harm": 6,
+            "net": 3,
+            "positive": false,
+            "pp": 1.25
+          },
+          "random": {
+            "ci": [
+              -2.0245,
+              6.9964
+            ],
+            "gain": 18,
+            "harm": 12,
+            "net": 6,
+            "positive": false,
+            "pp": 2.5
+          },
+          "uncertain": {
+            "ci": [
+              -3.0837,
+              2.1459
+            ],
+            "gain": 5,
+            "harm": 6,
+            "net": -1,
+            "positive": false,
+            "pp": -0.4167
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 190,
+        "full_E": {
+          "correct": 213,
+          "inputs": 398,
+          "pose": 240,
+          "ties": 0
+        },
+        "groups": 199,
+        "n": 240,
+        "oracle": 226,
+        "policies": {
+          "benefit": {
+            "correct": 201,
+            "cost": {
+              "fallback": 7,
+              "inputs": 433,
+              "pair": 93,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 31,
+            "harm": 6,
+            "ties": 0,
+            "unchanged": 83
+          },
+          "error": {
+            "correct": 198,
+            "cost": {
+              "fallback": 8,
+              "inputs": 438,
+              "pair": 95,
+              "pose": 120,
+              "reserved": 480,
+              "single": 17
+            },
+            "gain": 31,
+            "harm": 9,
+            "ties": 0,
+            "unchanged": 80
+          },
+          "random": {
+            "correct": 195,
+            "cost": {
+              "fallback": 9,
+              "inputs": 431,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 26,
+            "harm": 7,
+            "ties": 0,
+            "unchanged": 87
+          },
+          "uncertain": {
+            "correct": 202,
+            "cost": {
+              "fallback": 8,
+              "inputs": 428,
+              "pair": 90,
+              "pose": 120,
+              "reserved": 480,
+              "single": 22
+            },
+            "gain": 34,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 78
+          }
+        },
+        "stop": 176,
+        "stop_ties": 0,
+        "uniform_expected": 194.5
+      },
+      "right": {
+        "all_gain": 92,
+        "all_harm": 13,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -15.5844,
+              -4.7243
+            ],
+            "gain": 12,
+            "harm": 36,
+            "net": -24,
+            "positive": false,
+            "pp": -10.0
+          },
+          "random": {
+            "ci": [
+              -7.3647,
+              3.3198
+            ],
+            "gain": 23,
+            "harm": 28,
+            "net": -5,
+            "positive": false,
+            "pp": -2.0833
+          },
+          "uncertain": {
+            "ci": [
+              -18.9723,
+              -6.0084
+            ],
+            "gain": 21,
+            "harm": 51,
+            "net": -30,
+            "positive": false,
+            "pp": -12.5
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 190,
+        "full_E": {
+          "correct": 213,
+          "inputs": 398,
+          "pose": 240,
+          "ties": 0
+        },
+        "groups": 199,
+        "n": 240,
+        "oracle": 226,
+        "policies": {
+          "benefit": {
+            "correct": 168,
+            "cost": {
+              "fallback": 4,
+              "inputs": 426,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 25
+            },
+            "gain": 42,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 70
+          },
+          "error": {
+            "correct": 192,
+            "cost": {
+              "fallback": 6,
+              "inputs": 434,
+              "pair": 94,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 65,
+            "harm": 7,
+            "ties": 0,
+            "unchanged": 48
+          },
+          "random": {
+            "correct": 173,
+            "cost": {
+              "fallback": 9,
+              "inputs": 431,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 47,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 65
+          },
+          "uncertain": {
+            "correct": 198,
+            "cost": {
+              "fallback": 7,
+              "inputs": 435,
+              "pair": 94,
+              "pose": 120,
+              "reserved": 480,
+              "single": 19
+            },
+            "gain": 69,
+            "harm": 5,
+            "ties": 0,
+            "unchanged": 46
+          }
+        },
+        "stop": 134,
+        "stop_ties": 0,
+        "uniform_expected": 173.5
+      }
+    },
+    "q8": {
+      "hash": {
+        "all_gain": 68,
+        "all_harm": 16,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -2.9289,
+              3.7815
+            ],
+            "gain": 9,
+            "harm": 8,
+            "net": 1,
+            "positive": false,
+            "pp": 0.4167
+          },
+          "random": {
+            "ci": [
+              -4.7826,
+              4.9587
+            ],
+            "gain": 18,
+            "harm": 18,
+            "net": 0,
+            "positive": false,
+            "pp": 0.0
+          },
+          "uncertain": {
+            "ci": [
+              -5.6522,
+              4.2375
+            ],
+            "gain": 17,
+            "harm": 19,
+            "net": -2,
+            "positive": false,
+            "pp": -0.8333
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 152,
+        "full_E": {
+          "correct": 213,
+          "inputs": 398,
+          "pose": 240,
+          "ties": 0
+        },
+        "groups": 199,
+        "n": 240,
+        "oracle": 229,
+        "policies": {
+          "benefit": {
+            "correct": 181,
+            "cost": {
+              "fallback": 11,
+              "inputs": 427,
+              "pair": 88,
+              "pose": 120,
+              "reserved": 480,
+              "single": 21
+            },
+            "gain": 31,
+            "harm": 11,
+            "ties": 0,
+            "unchanged": 78
+          },
+          "error": {
+            "correct": 180,
+            "cost": {
+              "fallback": 9,
+              "inputs": 429,
+              "pair": 90,
+              "pose": 120,
+              "reserved": 480,
+              "single": 21
+            },
+            "gain": 32,
+            "harm": 13,
+            "ties": 0,
+            "unchanged": 75
+          },
+          "random": {
+            "correct": 181,
+            "cost": {
+              "fallback": 9,
+              "inputs": 431,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 28,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 84
+          },
+          "uncertain": {
+            "correct": 183,
+            "cost": {
+              "fallback": 10,
+              "inputs": 424,
+              "pair": 87,
+              "pose": 120,
+              "reserved": 480,
+              "single": 23
+            },
+            "gain": 33,
+            "harm": 11,
+            "ties": 0,
+            "unchanged": 76
+          }
+        },
+        "stop": 161,
+        "stop_ties": 0,
+        "uniform_expected": 187.0
+      },
+      "left": {
+        "all_gain": 71,
+        "all_harm": 13,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -5.0781,
+              2.6432
+            ],
+            "gain": 11,
+            "harm": 14,
+            "net": -3,
+            "positive": false,
+            "pp": -1.25
+          },
+          "random": {
+            "ci": [
+              -6.3242,
+              3.0568
+            ],
+            "gain": 16,
+            "harm": 20,
+            "net": -4,
+            "positive": false,
+            "pp": -1.6667
+          },
+          "uncertain": {
+            "ci": [
+              -8.6278,
+              2.2026
+            ],
+            "gain": 18,
+            "harm": 26,
+            "net": -8,
+            "positive": false,
+            "pp": -3.3333
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 152,
+        "full_E": {
+          "correct": 213,
+          "inputs": 398,
+          "pose": 240,
+          "ties": 0
+        },
+        "groups": 199,
+        "n": 240,
+        "oracle": 226,
+        "policies": {
+          "benefit": {
+            "correct": 179,
+            "cost": {
+              "fallback": 9,
+              "inputs": 431,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 32,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 80
+          },
+          "error": {
+            "correct": 182,
+            "cost": {
+              "fallback": 9,
+              "inputs": 431,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 36,
+            "harm": 9,
+            "ties": 0,
+            "unchanged": 75
+          },
+          "random": {
+            "correct": 183,
+            "cost": {
+              "fallback": 9,
+              "inputs": 431,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 35,
+            "harm": 7,
+            "ties": 0,
+            "unchanged": 78
+          },
+          "uncertain": {
+            "correct": 187,
+            "cost": {
+              "fallback": 9,
+              "inputs": 431,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 40,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 72
+          }
+        },
+        "stop": 155,
+        "stop_ties": 0,
+        "uniform_expected": 184.0
+      },
+      "right": {
+        "all_gain": 76,
+        "all_harm": 14,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -4.898,
+              1.6393
+            ],
+            "gain": 6,
+            "harm": 10,
+            "net": -4,
+            "positive": false,
+            "pp": -1.6667
+          },
+          "random": {
+            "ci": [
+              -4.9798,
+              4.2017
+            ],
+            "gain": 16,
+            "harm": 17,
+            "net": -1,
+            "positive": false,
+            "pp": -0.4167
+          },
+          "uncertain": {
+            "ci": [
+              -6.6929,
+              3.3613
+            ],
+            "gain": 16,
+            "harm": 20,
+            "net": -4,
+            "positive": false,
+            "pp": -1.6667
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 152,
+        "full_E": {
+          "correct": 213,
+          "inputs": 398,
+          "pose": 240,
+          "ties": 0
+        },
+        "groups": 199,
+        "n": 240,
+        "oracle": 227,
+        "policies": {
+          "benefit": {
+            "correct": 176,
+            "cost": {
+              "fallback": 9,
+              "inputs": 425,
+              "pair": 88,
+              "pose": 120,
+              "reserved": 480,
+              "single": 23
+            },
+            "gain": 37,
+            "harm": 12,
+            "ties": 0,
+            "unchanged": 71
+          },
+          "error": {
+            "correct": 180,
+            "cost": {
+              "fallback": 9,
+              "inputs": 425,
+              "pair": 88,
+              "pose": 120,
+              "reserved": 480,
+              "single": 23
+            },
+            "gain": 41,
+            "harm": 12,
+            "ties": 0,
+            "unchanged": 67
+          },
+          "random": {
+            "correct": 177,
+            "cost": {
+              "fallback": 9,
+              "inputs": 431,
+              "pair": 91,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 32,
+            "harm": 6,
+            "ties": 0,
+            "unchanged": 82
+          },
+          "uncertain": {
+            "correct": 180,
+            "cost": {
+              "fallback": 10,
+              "inputs": 430,
+              "pair": 90,
+              "pose": 120,
+              "reserved": 480,
+              "single": 20
+            },
+            "gain": 37,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 75
+          }
+        },
+        "stop": 151,
+        "stop_ties": 0,
+        "uniform_expected": 182.0
+      }
+    }
+  },
+  "plan": "f8bb62f5f1ccb2b448d700f1b86a80fdbe372696b60f3d763dca597a5b660177",
+  "seed": 20261228,
+  "source_in_sample": {
+    "q4": {
+      "hash": {
+        "all_gain": 83,
+        "all_harm": 17,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -3.3336,
+              4.6222
+            ],
+            "gain": 11,
+            "harm": 9,
+            "net": 2,
+            "positive": false,
+            "pp": 0.8264
+          },
+          "random": {
+            "ci": [
+              -7.3737,
+              8.9606
+            ],
+            "gain": 29,
+            "harm": 27,
+            "net": 2,
+            "positive": false,
+            "pp": 0.8264
+          },
+          "uncertain": {
+            "ci": [
+              -8.1819,
+              7.7171
+            ],
+            "gain": 28,
+            "harm": 28,
+            "net": 0,
+            "positive": false,
+            "pp": 0.0
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 159,
+        "full_E": {
+          "correct": 193,
+          "inputs": 354,
+          "pose": 242,
+          "ties": 0
+        },
+        "groups": 25,
+        "n": 242,
+        "oracle": 210,
+        "policies": {
+          "benefit": {
+            "correct": 165,
+            "cost": {
+              "fallback": 21,
+              "inputs": 399,
+              "pair": 68,
+              "pose": 121,
+              "reserved": 484,
+              "single": 32
+            },
+            "gain": 44,
+            "harm": 6,
+            "ties": 0,
+            "unchanged": 71
+          },
+          "error": {
+            "correct": 163,
+            "cost": {
+              "fallback": 29,
+              "inputs": 389,
+              "pair": 59,
+              "pose": 121,
+              "reserved": 484,
+              "single": 33
+            },
+            "gain": 48,
+            "harm": 12,
+            "ties": 0,
+            "unchanged": 61
+          },
+          "random": {
+            "correct": 163,
+            "cost": {
+              "fallback": 24,
+              "inputs": 400,
+              "pair": 67,
+              "pose": 121,
+              "reserved": 484,
+              "single": 30
+            },
+            "gain": 44,
+            "harm": 8,
+            "ties": 0,
+            "unchanged": 69
+          },
+          "uncertain": {
+            "correct": 165,
+            "cost": {
+              "fallback": 27,
+              "inputs": 381,
+              "pair": 56,
+              "pose": 121,
+              "reserved": 484,
+              "single": 38
+            },
+            "gain": 51,
+            "harm": 13,
+            "ties": 0,
+            "unchanged": 57
+          }
+        },
+        "stop": 127,
+        "stop_ties": 0,
+        "uniform_expected": 160.0
+      },
+      "left": {
+        "all_gain": 73,
+        "all_harm": 30,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -8.5714,
+              -1.1999
+            ],
+            "gain": 5,
+            "harm": 17,
+            "net": -12,
+            "positive": false,
+            "pp": -4.9587
+          },
+          "random": {
+            "ci": [
+              -6.25,
+              1.5873
+            ],
+            "gain": 24,
+            "harm": 29,
+            "net": -5,
+            "positive": false,
+            "pp": -2.0661
+          },
+          "uncertain": {
+            "ci": [
+              -6.8966,
+              -0.8772
+            ],
+            "gain": 3,
+            "harm": 12,
+            "net": -9,
+            "positive": false,
+            "pp": -3.719
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 159,
+        "full_E": {
+          "correct": 193,
+          "inputs": 354,
+          "pose": 242,
+          "ties": 0
+        },
+        "groups": 25,
+        "n": 242,
+        "oracle": 223,
+        "policies": {
+          "benefit": {
+            "correct": 171,
+            "cost": {
+              "fallback": 40,
+              "inputs": 394,
+              "pair": 56,
+              "pose": 121,
+              "reserved": 484,
+              "single": 25
+            },
+            "gain": 42,
+            "harm": 21,
+            "ties": 0,
+            "unchanged": 58
+          },
+          "error": {
+            "correct": 183,
+            "cost": {
+              "fallback": 29,
+              "inputs": 395,
+              "pair": 62,
+              "pose": 121,
+              "reserved": 484,
+              "single": 30
+            },
+            "gain": 52,
+            "harm": 19,
+            "ties": 0,
+            "unchanged": 50
+          },
+          "random": {
+            "correct": 176,
+            "cost": {
+              "fallback": 24,
+              "inputs": 400,
+              "pair": 67,
+              "pose": 121,
+              "reserved": 484,
+              "single": 30
+            },
+            "gain": 41,
+            "harm": 15,
+            "ties": 0,
+            "unchanged": 65
+          },
+          "uncertain": {
+            "correct": 180,
+            "cost": {
+              "fallback": 35,
+              "inputs": 387,
+              "pair": 55,
+              "pose": 121,
+              "reserved": 484,
+              "single": 31
+            },
+            "gain": 49,
+            "harm": 19,
+            "ties": 0,
+            "unchanged": 53
+          }
+        },
+        "stop": 150,
+        "stop_ties": 0,
+        "uniform_expected": 171.5
+      },
+      "right": {
+        "all_gain": 80,
+        "all_harm": 17,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -4.902,
+              7.93
+            ],
+            "gain": 21,
+            "harm": 18,
+            "net": 3,
+            "positive": false,
+            "pp": 1.2397
+          },
+          "random": {
+            "ci": [
+              -1.6807,
+              7.451
+            ],
+            "gain": 28,
+            "harm": 21,
+            "net": 7,
+            "positive": false,
+            "pp": 2.8926
+          },
+          "uncertain": {
+            "ci": [
+              -5.2045,
+              7.6613
+            ],
+            "gain": 29,
+            "harm": 27,
+            "net": 2,
+            "positive": false,
+            "pp": 0.8264
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 159,
+        "full_E": {
+          "correct": 193,
+          "inputs": 354,
+          "pose": 242,
+          "ties": 0
+        },
+        "groups": 25,
+        "n": 242,
+        "oracle": 210,
+        "policies": {
+          "benefit": {
+            "correct": 168,
+            "cost": {
+              "fallback": 17,
+              "inputs": 399,
+              "pair": 70,
+              "pose": 121,
+              "reserved": 484,
+              "single": 34
+            },
+            "gain": 47,
+            "harm": 9,
+            "ties": 0,
+            "unchanged": 65
+          },
+          "error": {
+            "correct": 165,
+            "cost": {
+              "fallback": 28,
+              "inputs": 382,
+              "pair": 56,
+              "pose": 121,
+              "reserved": 484,
+              "single": 37
+            },
+            "gain": 50,
+            "harm": 15,
+            "ties": 0,
+            "unchanged": 56
+          },
+          "random": {
+            "correct": 161,
+            "cost": {
+              "fallback": 24,
+              "inputs": 400,
+              "pair": 67,
+              "pose": 121,
+              "reserved": 484,
+              "single": 30
+            },
+            "gain": 37,
+            "harm": 6,
+            "ties": 0,
+            "unchanged": 78
+          },
+          "uncertain": {
+            "correct": 166,
+            "cost": {
+              "fallback": 23,
+              "inputs": 389,
+              "pair": 62,
+              "pose": 121,
+              "reserved": 484,
+              "single": 36
+            },
+            "gain": 52,
+            "harm": 16,
+            "ties": 0,
+            "unchanged": 53
+          }
+        },
+        "stop": 130,
+        "stop_ties": 0,
+        "uniform_expected": 161.5
+      }
+    },
+    "q8": {
+      "hash": {
+        "all_gain": 70,
+        "all_harm": 20,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -2.143,
+              7.1799
+            ],
+            "gain": 16,
+            "harm": 10,
+            "net": 6,
+            "positive": false,
+            "pp": 2.4793
+          },
+          "random": {
+            "ci": [
+              -3.2002,
+              7.6613
+            ],
+            "gain": 23,
+            "harm": 18,
+            "net": 5,
+            "positive": false,
+            "pp": 2.0661
+          },
+          "uncertain": {
+            "ci": [
+              -2.1645,
+              8.3333
+            ],
+            "gain": 21,
+            "harm": 14,
+            "net": 7,
+            "positive": false,
+            "pp": 2.8926
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 129,
+        "full_E": {
+          "correct": 177,
+          "inputs": 354,
+          "pose": 242,
+          "ties": 0
+        },
+        "groups": 25,
+        "n": 242,
+        "oracle": 197,
+        "policies": {
+          "benefit": {
+            "correct": 160,
+            "cost": {
+              "fallback": 27,
+              "inputs": 391,
+              "pair": 61,
+              "pose": 121,
+              "reserved": 484,
+              "single": 33
+            },
+            "gain": 42,
+            "harm": 9,
+            "ties": 0,
+            "unchanged": 70
+          },
+          "error": {
+            "correct": 154,
+            "cost": {
+              "fallback": 33,
+              "inputs": 393,
+              "pair": 59,
+              "pose": 121,
+              "reserved": 484,
+              "single": 29
+            },
+            "gain": 37,
+            "harm": 10,
+            "ties": 0,
+            "unchanged": 74
+          },
+          "random": {
+            "correct": 155,
+            "cost": {
+              "fallback": 24,
+              "inputs": 400,
+              "pair": 67,
+              "pose": 121,
+              "reserved": 484,
+              "single": 30
+            },
+            "gain": 38,
+            "harm": 10,
+            "ties": 0,
+            "unchanged": 73
+          },
+          "uncertain": {
+            "correct": 153,
+            "cost": {
+              "fallback": 30,
+              "inputs": 396,
+              "pair": 62,
+              "pose": 121,
+              "reserved": 484,
+              "single": 29
+            },
+            "gain": 38,
+            "harm": 12,
+            "ties": 0,
+            "unchanged": 71
+          }
+        },
+        "stop": 127,
+        "stop_ties": 0,
+        "uniform_expected": 152.0
+      },
+      "left": {
+        "all_gain": 63,
+        "all_harm": 25,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -4.0409,
+              5.1643
+            ],
+            "gain": 11,
+            "harm": 10,
+            "net": 1,
+            "positive": false,
+            "pp": 0.4132
+          },
+          "random": {
+            "ci": [
+              -6.0917,
+              5.1662
+            ],
+            "gain": 21,
+            "harm": 22,
+            "net": -1,
+            "positive": false,
+            "pp": -0.4132
+          },
+          "uncertain": {
+            "ci": [
+              -0.7845,
+              11.6183
+            ],
+            "gain": 26,
+            "harm": 14,
+            "net": 12,
+            "positive": false,
+            "pp": 4.9587
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 129,
+        "full_E": {
+          "correct": 177,
+          "inputs": 354,
+          "pose": 242,
+          "ties": 0
+        },
+        "groups": 25,
+        "n": 242,
+        "oracle": 202,
+        "policies": {
+          "benefit": {
+            "correct": 164,
+            "cost": {
+              "fallback": 25,
+              "inputs": 391,
+              "pair": 62,
+              "pose": 121,
+              "reserved": 484,
+              "single": 34
+            },
+            "gain": 41,
+            "harm": 16,
+            "ties": 0,
+            "unchanged": 64
+          },
+          "error": {
+            "correct": 163,
+            "cost": {
+              "fallback": 35,
+              "inputs": 397,
+              "pair": 60,
+              "pose": 121,
+              "reserved": 484,
+              "single": 26
+            },
+            "gain": 37,
+            "harm": 13,
+            "ties": 0,
+            "unchanged": 71
+          },
+          "random": {
+            "correct": 165,
+            "cost": {
+              "fallback": 24,
+              "inputs": 400,
+              "pair": 67,
+              "pose": 121,
+              "reserved": 484,
+              "single": 30
+            },
+            "gain": 37,
+            "harm": 11,
+            "ties": 0,
+            "unchanged": 73
+          },
+          "uncertain": {
+            "correct": 152,
+            "cost": {
+              "fallback": 37,
+              "inputs": 401,
+              "pair": 61,
+              "pose": 121,
+              "reserved": 484,
+              "single": 23
+            },
+            "gain": 31,
+            "harm": 18,
+            "ties": 0,
+            "unchanged": 72
+          }
+        },
+        "stop": 139,
+        "stop_ties": 0,
+        "uniform_expected": 158.0
+      },
+      "right": {
+        "all_gain": 75,
+        "all_harm": 21,
+        "comparisons": {
+          "error": {
+            "ci": [
+              -3.9526,
+              2.9046
+            ],
+            "gain": 7,
+            "harm": 8,
+            "net": -1,
+            "positive": false,
+            "pp": -0.4132
+          },
+          "random": {
+            "ci": [
+              -6.9308,
+              6.1779
+            ],
+            "gain": 26,
+            "harm": 27,
+            "net": -1,
+            "positive": false,
+            "pp": -0.4132
+          },
+          "uncertain": {
+            "ci": [
+              -6.7736,
+              4.8311
+            ],
+            "gain": 17,
+            "harm": 19,
+            "net": -2,
+            "positive": false,
+            "pp": -0.8264
+          }
+        },
+        "direct_ties": 0,
+        "direct_two": 129,
+        "full_E": {
+          "correct": 177,
+          "inputs": 354,
+          "pose": 242,
+          "ties": 0
+        },
+        "groups": 25,
+        "n": 242,
+        "oracle": 198,
+        "policies": {
+          "benefit": {
+            "correct": 151,
+            "cost": {
+              "fallback": 31,
+              "inputs": 377,
+              "pair": 52,
+              "pose": 121,
+              "reserved": 484,
+              "single": 38
+            },
+            "gain": 39,
+            "harm": 11,
+            "ties": 0,
+            "unchanged": 71
+          },
+          "error": {
+            "correct": 152,
+            "cost": {
+              "fallback": 36,
+              "inputs": 384,
+              "pair": 53,
+              "pose": 121,
+              "reserved": 484,
+              "single": 32
+            },
+            "gain": 40,
+            "harm": 11,
+            "ties": 0,
+            "unchanged": 70
+          },
+          "random": {
+            "correct": 152,
+            "cost": {
+              "fallback": 24,
+              "inputs": 400,
+              "pair": 67,
+              "pose": 121,
+              "reserved": 484,
+              "single": 30
+            },
+            "gain": 41,
+            "harm": 12,
+            "ties": 0,
+            "unchanged": 68
+          },
+          "uncertain": {
+            "correct": 153,
+            "cost": {
+              "fallback": 34,
+              "inputs": 386,
+              "pair": 55,
+              "pose": 121,
+              "reserved": 484,
+              "single": 32
+            },
+            "gain": 42,
+            "harm": 12,
+            "ties": 0,
+            "unchanged": 67
+          }
+        },
+        "stop": 123,
+        "stop_ties": 0,
+        "uniform_expected": 150.0
+      }
+    }
+  }
+}
