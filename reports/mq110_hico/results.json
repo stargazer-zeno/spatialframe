@@ -1,0 +1,4204 @@
+{
+  "draws": 10000,
+  "order": [
+    "object",
+    "side",
+    "joint"
+  ],
+  "panels": {
+    "crossed": {
+      "coverage": {
+        "hand": {
+          "available": 43,
+          "multiple": 18,
+          "split": 6
+        },
+        "pose": {
+          "available": 48,
+          "multiple": 21,
+          "split": 7
+        }
+      },
+      "groups": 17,
+      "n": 68,
+      "q4": {
+        "controls": {
+          "D": 38,
+          "E": 56,
+          "L": 58,
+          "N": 54,
+          "person": 59
+        },
+        "tips": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                44,
+                59,
+                41
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 7,
+              "count": [
+                47,
+                60,
+                44
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 12,
+              "count": [
+                45,
+                60,
+                42
+              ],
+              "gain": [
+                4,
+                3,
+                4
+              ],
+              "harm": [
+                3,
+                2,
+                3
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                47,
+                60,
+                44
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 6,
+              "count": [
+                48,
+                61,
+                45
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 41,
+                  "both_wrong": 23,
+                  "candidate": 45,
+                  "either": 45,
+                  "gain": 4,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    1.471,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 4,
+                  "pp": 5.882
+                },
+                "object": {
+                  "base": 44,
+                  "both_wrong": 20,
+                  "candidate": 48,
+                  "either": 48,
+                  "gain": 4,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    1.471,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 4,
+                  "pp": 5.882
+                },
+                "side": {
+                  "base": 59,
+                  "both_wrong": 7,
+                  "candidate": 61,
+                  "either": 61,
+                  "gain": 2,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    7.353
+                  ],
+                  "macro_pp": 2.941,
+                  "min_delete_net": 1,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 2,
+                  "positive": 2,
+                  "pp": 2.941
+                }
+              },
+              "transitions": {
+                "00>01": 1,
+                "00>11": 1,
+                "01>01": 1,
+                "01>11": 3
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                44,
+                59,
+                41
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 8,
+              "count": [
+                48,
+                60,
+                45
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 12,
+              "count": [
+                46,
+                61,
+                43
+              ],
+              "gain": [
+                5,
+                3,
+                5
+              ],
+              "harm": [
+                3,
+                1,
+                3
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                47,
+                59,
+                44
+              ],
+              "gain": [
+                5,
+                1,
+                5
+              ],
+              "harm": [
+                2,
+                1,
+                2
+              ]
+            },
+            "P": {
+              "changed": 7,
+              "count": [
+                48,
+                60,
+                45
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ],
+              "paired": {
+                "joint": {
+                  "base": 41,
+                  "both_wrong": 22,
+                  "candidate": 45,
+                  "either": 46,
+                  "gain": 5,
+                  "groups": 17,
+                  "harm": 1,
+                  "interval": [
+                    0.0,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 1,
+                  "net": 4,
+                  "positive": 5,
+                  "pp": 5.882
+                },
+                "object": {
+                  "base": 44,
+                  "both_wrong": 19,
+                  "candidate": 48,
+                  "either": 49,
+                  "gain": 5,
+                  "groups": 17,
+                  "harm": 1,
+                  "interval": [
+                    0.0,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 1,
+                  "net": 4,
+                  "positive": 5,
+                  "pp": 5.882
+                },
+                "side": {
+                  "base": 59,
+                  "both_wrong": 7,
+                  "candidate": 60,
+                  "either": 61,
+                  "gain": 2,
+                  "groups": 17,
+                  "harm": 1,
+                  "interval": [
+                    -2.941,
+                    5.882
+                  ],
+                  "macro_pp": 1.471,
+                  "min_delete_net": 0,
+                  "n": 68,
+                  "negative": 1,
+                  "net": 1,
+                  "positive": 2,
+                  "pp": 1.471
+                }
+              },
+              "transitions": {
+                "00>01": 1,
+                "00>11": 1,
+                "01>11": 4,
+                "11>00": 1
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              50,
+              63,
+              47
+            ],
+            "hand": [
+              48,
+              62,
+              45
+            ],
+            "pose": [
+              50,
+              63,
+              47
+            ]
+          }
+        },
+        "wrist": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                44,
+                55,
+                37
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 7,
+              "count": [
+                47,
+                57,
+                41
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                1,
+                0,
+                0
+              ]
+            },
+            "N": {
+              "changed": 12,
+              "count": [
+                45,
+                58,
+                39
+              ],
+              "gain": [
+                4,
+                3,
+                4
+              ],
+              "harm": [
+                3,
+                0,
+                2
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                47,
+                57,
+                41
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                1,
+                0,
+                0
+              ]
+            },
+            "P": {
+              "changed": 6,
+              "count": [
+                48,
+                57,
+                41
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 37,
+                  "both_wrong": 27,
+                  "candidate": 41,
+                  "either": 41,
+                  "gain": 4,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    1.471,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 4,
+                  "pp": 5.882
+                },
+                "object": {
+                  "base": 44,
+                  "both_wrong": 20,
+                  "candidate": 48,
+                  "either": 48,
+                  "gain": 4,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    1.471,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 4,
+                  "pp": 5.882
+                },
+                "side": {
+                  "base": 55,
+                  "both_wrong": 11,
+                  "candidate": 57,
+                  "either": 57,
+                  "gain": 2,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    7.353
+                  ],
+                  "macro_pp": 2.941,
+                  "min_delete_net": 1,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 2,
+                  "positive": 2,
+                  "pp": 2.941
+                }
+              },
+              "transitions": {
+                "00>01": 1,
+                "00>11": 1,
+                "01>01": 1,
+                "01>11": 3
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                44,
+                55,
+                37
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 8,
+              "count": [
+                48,
+                57,
+                42
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                1,
+                0,
+                0
+              ]
+            },
+            "N": {
+              "changed": 12,
+              "count": [
+                46,
+                58,
+                40
+              ],
+              "gain": [
+                5,
+                3,
+                5
+              ],
+              "harm": [
+                3,
+                0,
+                2
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                47,
+                56,
+                41
+              ],
+              "gain": [
+                5,
+                1,
+                5
+              ],
+              "harm": [
+                2,
+                0,
+                1
+              ]
+            },
+            "P": {
+              "changed": 7,
+              "count": [
+                48,
+                57,
+                42
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                1,
+                0,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 37,
+                  "both_wrong": 26,
+                  "candidate": 42,
+                  "either": 42,
+                  "gain": 5,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    2.941,
+                    13.235
+                  ],
+                  "macro_pp": 7.353,
+                  "min_delete_net": 4,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 5,
+                  "pp": 7.353
+                },
+                "object": {
+                  "base": 44,
+                  "both_wrong": 19,
+                  "candidate": 48,
+                  "either": 49,
+                  "gain": 5,
+                  "groups": 17,
+                  "harm": 1,
+                  "interval": [
+                    0.0,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 1,
+                  "net": 4,
+                  "positive": 5,
+                  "pp": 5.882
+                },
+                "side": {
+                  "base": 55,
+                  "both_wrong": 11,
+                  "candidate": 57,
+                  "either": 57,
+                  "gain": 2,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    7.353
+                  ],
+                  "macro_pp": 2.941,
+                  "min_delete_net": 1,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 2,
+                  "positive": 2,
+                  "pp": 2.941
+                }
+              },
+              "transitions": {
+                "00>01": 1,
+                "00>11": 1,
+                "01>11": 4,
+                "10>00": 1
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              50,
+              59,
+              43
+            ],
+            "hand": [
+              48,
+              58,
+              41
+            ],
+            "pose": [
+              50,
+              59,
+              43
+            ]
+          }
+        }
+      },
+      "q8": {
+        "controls": {
+          "D": 34,
+          "E": 57,
+          "L": 54,
+          "N": 59,
+          "person": 56
+        },
+        "tips": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                44,
+                56,
+                41
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 7,
+              "count": [
+                47,
+                57,
+                44
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 12,
+              "count": [
+                45,
+                57,
+                42
+              ],
+              "gain": [
+                4,
+                3,
+                4
+              ],
+              "harm": [
+                3,
+                2,
+                3
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                47,
+                57,
+                44
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 6,
+              "count": [
+                48,
+                58,
+                45
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 41,
+                  "both_wrong": 23,
+                  "candidate": 45,
+                  "either": 45,
+                  "gain": 4,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    1.471,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 4,
+                  "pp": 5.882
+                },
+                "object": {
+                  "base": 44,
+                  "both_wrong": 20,
+                  "candidate": 48,
+                  "either": 48,
+                  "gain": 4,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    1.471,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 4,
+                  "pp": 5.882
+                },
+                "side": {
+                  "base": 56,
+                  "both_wrong": 10,
+                  "candidate": 58,
+                  "either": 58,
+                  "gain": 2,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    7.353
+                  ],
+                  "macro_pp": 2.941,
+                  "min_delete_net": 1,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 2,
+                  "positive": 2,
+                  "pp": 2.941
+                }
+              },
+              "transitions": {
+                "00>01": 1,
+                "00>11": 1,
+                "01>01": 1,
+                "01>11": 3
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                44,
+                56,
+                41
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 8,
+              "count": [
+                48,
+                57,
+                45
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 12,
+              "count": [
+                46,
+                58,
+                43
+              ],
+              "gain": [
+                5,
+                3,
+                5
+              ],
+              "harm": [
+                3,
+                1,
+                3
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                47,
+                56,
+                44
+              ],
+              "gain": [
+                5,
+                1,
+                5
+              ],
+              "harm": [
+                2,
+                1,
+                2
+              ]
+            },
+            "P": {
+              "changed": 7,
+              "count": [
+                48,
+                57,
+                45
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ],
+              "paired": {
+                "joint": {
+                  "base": 41,
+                  "both_wrong": 22,
+                  "candidate": 45,
+                  "either": 46,
+                  "gain": 5,
+                  "groups": 17,
+                  "harm": 1,
+                  "interval": [
+                    0.0,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 1,
+                  "net": 4,
+                  "positive": 5,
+                  "pp": 5.882
+                },
+                "object": {
+                  "base": 44,
+                  "both_wrong": 19,
+                  "candidate": 48,
+                  "either": 49,
+                  "gain": 5,
+                  "groups": 17,
+                  "harm": 1,
+                  "interval": [
+                    0.0,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 1,
+                  "net": 4,
+                  "positive": 5,
+                  "pp": 5.882
+                },
+                "side": {
+                  "base": 56,
+                  "both_wrong": 10,
+                  "candidate": 57,
+                  "either": 58,
+                  "gain": 2,
+                  "groups": 17,
+                  "harm": 1,
+                  "interval": [
+                    -2.941,
+                    5.882
+                  ],
+                  "macro_pp": 1.471,
+                  "min_delete_net": 0,
+                  "n": 68,
+                  "negative": 1,
+                  "net": 1,
+                  "positive": 2,
+                  "pp": 1.471
+                }
+              },
+              "transitions": {
+                "00>01": 1,
+                "00>11": 1,
+                "01>11": 4,
+                "11>00": 1
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              50,
+              60,
+              47
+            ],
+            "hand": [
+              48,
+              59,
+              45
+            ],
+            "pose": [
+              50,
+              60,
+              47
+            ]
+          }
+        },
+        "wrist": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                44,
+                52,
+                37
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 7,
+              "count": [
+                47,
+                54,
+                41
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                1,
+                0,
+                0
+              ]
+            },
+            "N": {
+              "changed": 12,
+              "count": [
+                45,
+                55,
+                39
+              ],
+              "gain": [
+                4,
+                3,
+                4
+              ],
+              "harm": [
+                3,
+                0,
+                2
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                47,
+                54,
+                41
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                1,
+                0,
+                0
+              ]
+            },
+            "P": {
+              "changed": 6,
+              "count": [
+                48,
+                54,
+                41
+              ],
+              "gain": [
+                4,
+                2,
+                4
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 37,
+                  "both_wrong": 27,
+                  "candidate": 41,
+                  "either": 41,
+                  "gain": 4,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    1.471,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 4,
+                  "pp": 5.882
+                },
+                "object": {
+                  "base": 44,
+                  "both_wrong": 20,
+                  "candidate": 48,
+                  "either": 48,
+                  "gain": 4,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    1.471,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 4,
+                  "pp": 5.882
+                },
+                "side": {
+                  "base": 52,
+                  "both_wrong": 14,
+                  "candidate": 54,
+                  "either": 54,
+                  "gain": 2,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    7.353
+                  ],
+                  "macro_pp": 2.941,
+                  "min_delete_net": 1,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 2,
+                  "positive": 2,
+                  "pp": 2.941
+                }
+              },
+              "transitions": {
+                "00>01": 1,
+                "00>11": 1,
+                "01>01": 1,
+                "01>11": 3
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                44,
+                52,
+                37
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 8,
+              "count": [
+                48,
+                54,
+                42
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                1,
+                0,
+                0
+              ]
+            },
+            "N": {
+              "changed": 12,
+              "count": [
+                46,
+                55,
+                40
+              ],
+              "gain": [
+                5,
+                3,
+                5
+              ],
+              "harm": [
+                3,
+                0,
+                2
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                47,
+                53,
+                41
+              ],
+              "gain": [
+                5,
+                1,
+                5
+              ],
+              "harm": [
+                2,
+                0,
+                1
+              ]
+            },
+            "P": {
+              "changed": 7,
+              "count": [
+                48,
+                54,
+                42
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                1,
+                0,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 37,
+                  "both_wrong": 26,
+                  "candidate": 42,
+                  "either": 42,
+                  "gain": 5,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    2.941,
+                    13.235
+                  ],
+                  "macro_pp": 7.353,
+                  "min_delete_net": 4,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 5,
+                  "pp": 7.353
+                },
+                "object": {
+                  "base": 44,
+                  "both_wrong": 19,
+                  "candidate": 48,
+                  "either": 49,
+                  "gain": 5,
+                  "groups": 17,
+                  "harm": 1,
+                  "interval": [
+                    0.0,
+                    11.765
+                  ],
+                  "macro_pp": 5.882,
+                  "min_delete_net": 3,
+                  "n": 68,
+                  "negative": 1,
+                  "net": 4,
+                  "positive": 5,
+                  "pp": 5.882
+                },
+                "side": {
+                  "base": 52,
+                  "both_wrong": 14,
+                  "candidate": 54,
+                  "either": 54,
+                  "gain": 2,
+                  "groups": 17,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    7.353
+                  ],
+                  "macro_pp": 2.941,
+                  "min_delete_net": 1,
+                  "n": 68,
+                  "negative": 0,
+                  "net": 2,
+                  "positive": 2,
+                  "pp": 2.941
+                }
+              },
+              "transitions": {
+                "00>01": 1,
+                "00>11": 1,
+                "01>11": 4,
+                "10>00": 1
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              50,
+              56,
+              43
+            ],
+            "hand": [
+              48,
+              55,
+              41
+            ],
+            "pose": [
+              50,
+              56,
+              43
+            ]
+          }
+        }
+      },
+      "routed": 50
+    },
+    "source": {
+      "coverage": {
+        "hand": {
+          "available": 66,
+          "multiple": 24,
+          "split": 11
+        },
+        "pose": {
+          "available": 65,
+          "multiple": 25,
+          "split": 12
+        }
+      },
+      "groups": 28,
+      "n": 112,
+      "q4": {
+        "controls": {
+          "D": 67,
+          "L": 90,
+          "person": 84
+        },
+        "tips": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                73,
+                91,
+                61
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 6,
+              "count": [
+                73,
+                90,
+                61
+              ],
+              "gain": [
+                1,
+                0,
+                1
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 10,
+              "count": [
+                73,
+                90,
+                61
+              ],
+              "gain": [
+                3,
+                0,
+                3
+              ],
+              "harm": [
+                3,
+                1,
+                3
+              ]
+            },
+            "O": {
+              "changed": 7,
+              "count": [
+                75,
+                90,
+                63
+              ],
+              "gain": [
+                3,
+                0,
+                3
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 2,
+              "count": [
+                74,
+                91,
+                62
+              ],
+              "gain": [
+                1,
+                1,
+                1
+              ],
+              "harm": [
+                0,
+                1,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 61,
+                  "both_wrong": 50,
+                  "candidate": 62,
+                  "either": 62,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    2.679
+                  ],
+                  "macro_pp": 0.893,
+                  "min_delete_net": 0,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 1,
+                  "positive": 1,
+                  "pp": 0.893
+                },
+                "object": {
+                  "base": 73,
+                  "both_wrong": 38,
+                  "candidate": 74,
+                  "either": 74,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    2.679
+                  ],
+                  "macro_pp": 0.893,
+                  "min_delete_net": 0,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 1,
+                  "positive": 1,
+                  "pp": 0.893
+                },
+                "side": {
+                  "base": 91,
+                  "both_wrong": 20,
+                  "candidate": 91,
+                  "either": 92,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 1,
+                  "interval": [
+                    -2.679,
+                    2.679
+                  ],
+                  "macro_pp": 0.0,
+                  "min_delete_net": -1,
+                  "n": 112,
+                  "negative": 1,
+                  "net": 0,
+                  "positive": 1,
+                  "pp": 0.0
+                }
+              },
+              "transitions": {
+                "00>11": 1,
+                "01>00": 1
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                73,
+                91,
+                61
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 9,
+              "count": [
+                77,
+                90,
+                64
+              ],
+              "gain": [
+                5,
+                0,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 14,
+              "count": [
+                75,
+                89,
+                62
+              ],
+              "gain": [
+                6,
+                1,
+                5
+              ],
+              "harm": [
+                4,
+                3,
+                4
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                77,
+                90,
+                64
+              ],
+              "gain": [
+                5,
+                0,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 6,
+              "count": [
+                78,
+                91,
+                65
+              ],
+              "gain": [
+                5,
+                1,
+                4
+              ],
+              "harm": [
+                0,
+                1,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 61,
+                  "both_wrong": 47,
+                  "candidate": 65,
+                  "either": 65,
+                  "gain": 4,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    8.036
+                  ],
+                  "macro_pp": 3.571,
+                  "min_delete_net": 2,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 3,
+                  "pp": 3.571
+                },
+                "object": {
+                  "base": 73,
+                  "both_wrong": 34,
+                  "candidate": 78,
+                  "either": 78,
+                  "gain": 5,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.893,
+                    8.929
+                  ],
+                  "macro_pp": 4.464,
+                  "min_delete_net": 3,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 4.464
+                },
+                "side": {
+                  "base": 91,
+                  "both_wrong": 20,
+                  "candidate": 91,
+                  "either": 92,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 1,
+                  "interval": [
+                    -2.679,
+                    2.679
+                  ],
+                  "macro_pp": 0.0,
+                  "min_delete_net": -1,
+                  "n": 112,
+                  "negative": 1,
+                  "net": 0,
+                  "positive": 1,
+                  "pp": 0.0
+                }
+              },
+              "transitions": {
+                "00>11": 1,
+                "01>01": 1,
+                "01>10": 1,
+                "01>11": 3
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              82,
+              93,
+              68
+            ],
+            "hand": [
+              80,
+              92,
+              67
+            ],
+            "pose": [
+              81,
+              93,
+              68
+            ]
+          }
+        },
+        "wrist": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                73,
+                86,
+                56
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 6,
+              "count": [
+                73,
+                85,
+                56
+              ],
+              "gain": [
+                1,
+                0,
+                1
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 10,
+              "count": [
+                73,
+                86,
+                57
+              ],
+              "gain": [
+                3,
+                1,
+                3
+              ],
+              "harm": [
+                3,
+                1,
+                2
+              ]
+            },
+            "O": {
+              "changed": 7,
+              "count": [
+                75,
+                85,
+                58
+              ],
+              "gain": [
+                3,
+                0,
+                3
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 2,
+              "count": [
+                74,
+                85,
+                56
+              ],
+              "gain": [
+                1,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                1,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 56,
+                  "both_wrong": 56,
+                  "candidate": 56,
+                  "either": 56,
+                  "gain": 0,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "macro_pp": 0.0,
+                  "min_delete_net": 0,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 0,
+                  "positive": 0,
+                  "pp": 0.0
+                },
+                "object": {
+                  "base": 73,
+                  "both_wrong": 38,
+                  "candidate": 74,
+                  "either": 74,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    2.679
+                  ],
+                  "macro_pp": 0.893,
+                  "min_delete_net": 0,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 1,
+                  "positive": 1,
+                  "pp": 0.893
+                },
+                "side": {
+                  "base": 86,
+                  "both_wrong": 26,
+                  "candidate": 85,
+                  "either": 86,
+                  "gain": 0,
+                  "groups": 28,
+                  "harm": 1,
+                  "interval": [
+                    -2.679,
+                    0.0
+                  ],
+                  "macro_pp": -0.893,
+                  "min_delete_net": -1,
+                  "n": 112,
+                  "negative": 1,
+                  "net": -1,
+                  "positive": 0,
+                  "pp": -0.893
+                }
+              },
+              "transitions": {
+                "00>10": 1,
+                "01>00": 1
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                73,
+                86,
+                56
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 9,
+              "count": [
+                77,
+                85,
+                59
+              ],
+              "gain": [
+                5,
+                0,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 14,
+              "count": [
+                75,
+                85,
+                58
+              ],
+              "gain": [
+                6,
+                2,
+                5
+              ],
+              "harm": [
+                4,
+                3,
+                3
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                77,
+                85,
+                59
+              ],
+              "gain": [
+                5,
+                0,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 6,
+              "count": [
+                78,
+                85,
+                59
+              ],
+              "gain": [
+                5,
+                0,
+                3
+              ],
+              "harm": [
+                0,
+                1,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 56,
+                  "both_wrong": 53,
+                  "candidate": 59,
+                  "either": 59,
+                  "gain": 3,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    7.143
+                  ],
+                  "macro_pp": 2.679,
+                  "min_delete_net": 1,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 3,
+                  "positive": 2,
+                  "pp": 2.679
+                },
+                "object": {
+                  "base": 73,
+                  "both_wrong": 34,
+                  "candidate": 78,
+                  "either": 78,
+                  "gain": 5,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.893,
+                    8.929
+                  ],
+                  "macro_pp": 4.464,
+                  "min_delete_net": 3,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 4.464
+                },
+                "side": {
+                  "base": 86,
+                  "both_wrong": 26,
+                  "candidate": 85,
+                  "either": 86,
+                  "gain": 0,
+                  "groups": 28,
+                  "harm": 1,
+                  "interval": [
+                    -2.679,
+                    0.0
+                  ],
+                  "macro_pp": -0.893,
+                  "min_delete_net": -1,
+                  "n": 112,
+                  "negative": 1,
+                  "net": -1,
+                  "positive": 0,
+                  "pp": -0.893
+                }
+              },
+              "transitions": {
+                "00>10": 1,
+                "01>01": 1,
+                "01>10": 1,
+                "01>11": 3
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              82,
+              89,
+              63
+            ],
+            "hand": [
+              80,
+              88,
+              62
+            ],
+            "pose": [
+              81,
+              89,
+              63
+            ]
+          }
+        }
+      },
+      "q8": {
+        "controls": {
+          "D": 56,
+          "L": 82,
+          "person": 80
+        },
+        "tips": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                73,
+                87,
+                60
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 6,
+              "count": [
+                73,
+                86,
+                60
+              ],
+              "gain": [
+                1,
+                0,
+                1
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 10,
+              "count": [
+                73,
+                86,
+                60
+              ],
+              "gain": [
+                3,
+                0,
+                3
+              ],
+              "harm": [
+                3,
+                1,
+                3
+              ]
+            },
+            "O": {
+              "changed": 7,
+              "count": [
+                75,
+                86,
+                62
+              ],
+              "gain": [
+                3,
+                0,
+                3
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 2,
+              "count": [
+                74,
+                87,
+                61
+              ],
+              "gain": [
+                1,
+                1,
+                1
+              ],
+              "harm": [
+                0,
+                1,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 60,
+                  "both_wrong": 51,
+                  "candidate": 61,
+                  "either": 61,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    2.679
+                  ],
+                  "macro_pp": 0.893,
+                  "min_delete_net": 0,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 1,
+                  "positive": 1,
+                  "pp": 0.893
+                },
+                "object": {
+                  "base": 73,
+                  "both_wrong": 38,
+                  "candidate": 74,
+                  "either": 74,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    2.679
+                  ],
+                  "macro_pp": 0.893,
+                  "min_delete_net": 0,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 1,
+                  "positive": 1,
+                  "pp": 0.893
+                },
+                "side": {
+                  "base": 87,
+                  "both_wrong": 24,
+                  "candidate": 87,
+                  "either": 88,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 1,
+                  "interval": [
+                    -2.679,
+                    2.679
+                  ],
+                  "macro_pp": 0.0,
+                  "min_delete_net": -1,
+                  "n": 112,
+                  "negative": 1,
+                  "net": 0,
+                  "positive": 1,
+                  "pp": 0.0
+                }
+              },
+              "transitions": {
+                "00>11": 1,
+                "01>00": 1
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                73,
+                87,
+                60
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 9,
+              "count": [
+                77,
+                86,
+                63
+              ],
+              "gain": [
+                5,
+                0,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 14,
+              "count": [
+                75,
+                85,
+                61
+              ],
+              "gain": [
+                6,
+                1,
+                5
+              ],
+              "harm": [
+                4,
+                3,
+                4
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                77,
+                86,
+                63
+              ],
+              "gain": [
+                5,
+                0,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 6,
+              "count": [
+                78,
+                87,
+                64
+              ],
+              "gain": [
+                5,
+                1,
+                4
+              ],
+              "harm": [
+                0,
+                1,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 60,
+                  "both_wrong": 48,
+                  "candidate": 64,
+                  "either": 64,
+                  "gain": 4,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    8.036
+                  ],
+                  "macro_pp": 3.571,
+                  "min_delete_net": 2,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 4,
+                  "positive": 3,
+                  "pp": 3.571
+                },
+                "object": {
+                  "base": 73,
+                  "both_wrong": 34,
+                  "candidate": 78,
+                  "either": 78,
+                  "gain": 5,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.893,
+                    8.929
+                  ],
+                  "macro_pp": 4.464,
+                  "min_delete_net": 3,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 4.464
+                },
+                "side": {
+                  "base": 87,
+                  "both_wrong": 24,
+                  "candidate": 87,
+                  "either": 88,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 1,
+                  "interval": [
+                    -2.679,
+                    2.679
+                  ],
+                  "macro_pp": 0.0,
+                  "min_delete_net": -1,
+                  "n": 112,
+                  "negative": 1,
+                  "net": 0,
+                  "positive": 1,
+                  "pp": 0.0
+                }
+              },
+              "transitions": {
+                "00>11": 1,
+                "01>01": 1,
+                "01>10": 1,
+                "01>11": 3
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              82,
+              89,
+              67
+            ],
+            "hand": [
+              80,
+              88,
+              66
+            ],
+            "pose": [
+              81,
+              89,
+              67
+            ]
+          }
+        },
+        "wrist": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                73,
+                82,
+                55
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 6,
+              "count": [
+                73,
+                81,
+                55
+              ],
+              "gain": [
+                1,
+                0,
+                1
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 10,
+              "count": [
+                73,
+                82,
+                56
+              ],
+              "gain": [
+                3,
+                1,
+                3
+              ],
+              "harm": [
+                3,
+                1,
+                2
+              ]
+            },
+            "O": {
+              "changed": 7,
+              "count": [
+                75,
+                81,
+                57
+              ],
+              "gain": [
+                3,
+                0,
+                3
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 2,
+              "count": [
+                74,
+                81,
+                55
+              ],
+              "gain": [
+                1,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                1,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 55,
+                  "both_wrong": 57,
+                  "candidate": 55,
+                  "either": 55,
+                  "gain": 0,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    0.0
+                  ],
+                  "macro_pp": 0.0,
+                  "min_delete_net": 0,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 0,
+                  "positive": 0,
+                  "pp": 0.0
+                },
+                "object": {
+                  "base": 73,
+                  "both_wrong": 38,
+                  "candidate": 74,
+                  "either": 74,
+                  "gain": 1,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    2.679
+                  ],
+                  "macro_pp": 0.893,
+                  "min_delete_net": 0,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 1,
+                  "positive": 1,
+                  "pp": 0.893
+                },
+                "side": {
+                  "base": 82,
+                  "both_wrong": 30,
+                  "candidate": 81,
+                  "either": 82,
+                  "gain": 0,
+                  "groups": 28,
+                  "harm": 1,
+                  "interval": [
+                    -2.679,
+                    0.0
+                  ],
+                  "macro_pp": -0.893,
+                  "min_delete_net": -1,
+                  "n": 112,
+                  "negative": 1,
+                  "net": -1,
+                  "positive": 0,
+                  "pp": -0.893
+                }
+              },
+              "transitions": {
+                "00>10": 1,
+                "01>00": 1
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                73,
+                82,
+                55
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 9,
+              "count": [
+                77,
+                81,
+                58
+              ],
+              "gain": [
+                5,
+                0,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "N": {
+              "changed": 14,
+              "count": [
+                75,
+                81,
+                57
+              ],
+              "gain": [
+                6,
+                2,
+                5
+              ],
+              "harm": [
+                4,
+                3,
+                3
+              ]
+            },
+            "O": {
+              "changed": 8,
+              "count": [
+                77,
+                81,
+                58
+              ],
+              "gain": [
+                5,
+                0,
+                4
+              ],
+              "harm": [
+                1,
+                1,
+                1
+              ]
+            },
+            "P": {
+              "changed": 6,
+              "count": [
+                78,
+                81,
+                58
+              ],
+              "gain": [
+                5,
+                0,
+                3
+              ],
+              "harm": [
+                0,
+                1,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 55,
+                  "both_wrong": 54,
+                  "candidate": 58,
+                  "either": 58,
+                  "gain": 3,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    7.143
+                  ],
+                  "macro_pp": 2.679,
+                  "min_delete_net": 1,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 3,
+                  "positive": 2,
+                  "pp": 2.679
+                },
+                "object": {
+                  "base": 73,
+                  "both_wrong": 34,
+                  "candidate": 78,
+                  "either": 78,
+                  "gain": 5,
+                  "groups": 28,
+                  "harm": 0,
+                  "interval": [
+                    0.893,
+                    8.929
+                  ],
+                  "macro_pp": 4.464,
+                  "min_delete_net": 3,
+                  "n": 112,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 4.464
+                },
+                "side": {
+                  "base": 82,
+                  "both_wrong": 30,
+                  "candidate": 81,
+                  "either": 82,
+                  "gain": 0,
+                  "groups": 28,
+                  "harm": 1,
+                  "interval": [
+                    -2.679,
+                    0.0
+                  ],
+                  "macro_pp": -0.893,
+                  "min_delete_net": -1,
+                  "n": 112,
+                  "negative": 1,
+                  "net": -1,
+                  "positive": 0,
+                  "pp": -0.893
+                }
+              },
+              "transitions": {
+                "00>10": 1,
+                "01>01": 1,
+                "01>10": 1,
+                "01>11": 3
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              82,
+              85,
+              62
+            ],
+            "hand": [
+              80,
+              84,
+              61
+            ],
+            "pose": [
+              81,
+              85,
+              62
+            ]
+          }
+        }
+      },
+      "routed": 74
+    },
+    "transfer": {
+      "coverage": {
+        "hand": {
+          "available": 100,
+          "multiple": 43,
+          "split": 23
+        },
+        "pose": {
+          "available": 109,
+          "multiple": 44,
+          "split": 24
+        }
+      },
+      "groups": 25,
+      "n": 242,
+      "q4": {
+        "controls": {
+          "D": 159,
+          "E": 193,
+          "L": 195,
+          "N": 195,
+          "person": 184
+        },
+        "tips": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                179,
+                193,
+                144
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 16,
+              "count": [
+                180,
+                186,
+                143
+              ],
+              "gain": [
+                5,
+                0,
+                3
+              ],
+              "harm": [
+                4,
+                7,
+                4
+              ]
+            },
+            "N": {
+              "changed": 18,
+              "count": [
+                174,
+                186,
+                139
+              ],
+              "gain": [
+                1,
+                1,
+                1
+              ],
+              "harm": [
+                6,
+                8,
+                6
+              ]
+            },
+            "O": {
+              "changed": 19,
+              "count": [
+                176,
+                183,
+                139
+              ],
+              "gain": [
+                4,
+                0,
+                2
+              ],
+              "harm": [
+                7,
+                10,
+                7
+              ]
+            },
+            "P": {
+              "changed": 7,
+              "count": [
+                181,
+                188,
+                144
+              ],
+              "gain": [
+                3,
+                0,
+                1
+              ],
+              "harm": [
+                1,
+                5,
+                1
+              ],
+              "paired": {
+                "joint": {
+                  "base": 144,
+                  "both_wrong": 97,
+                  "candidate": 144,
+                  "either": 145,
+                  "gain": 1,
+                  "groups": 25,
+                  "harm": 1,
+                  "interval": [
+                    -1.163,
+                    1.154
+                  ],
+                  "macro_pp": 0.0,
+                  "min_delete_net": -1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 0,
+                  "positive": 1,
+                  "pp": 0.0
+                },
+                "object": {
+                  "base": 179,
+                  "both_wrong": 60,
+                  "candidate": 181,
+                  "either": 182,
+                  "gain": 3,
+                  "groups": 25,
+                  "harm": 1,
+                  "interval": [
+                    -0.778,
+                    2.469
+                  ],
+                  "macro_pp": 0.694,
+                  "min_delete_net": 1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 2,
+                  "positive": 3,
+                  "pp": 0.826
+                },
+                "side": {
+                  "base": 193,
+                  "both_wrong": 49,
+                  "candidate": 188,
+                  "either": 193,
+                  "gain": 0,
+                  "groups": 25,
+                  "harm": 5,
+                  "interval": [
+                    -4.186,
+                    -0.403
+                  ],
+                  "macro_pp": -1.766,
+                  "min_delete_net": -5,
+                  "n": 242,
+                  "negative": 4,
+                  "net": -5,
+                  "positive": 0,
+                  "pp": -2.066
+                }
+              },
+              "transitions": {
+                "01>00": 2,
+                "01>01": 1,
+                "01>10": 2,
+                "01>11": 1,
+                "11>00": 1
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                179,
+                193,
+                144
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 16,
+              "count": [
+                184,
+                190,
+                147
+              ],
+              "gain": [
+                8,
+                2,
+                6
+              ],
+              "harm": [
+                3,
+                5,
+                3
+              ]
+            },
+            "N": {
+              "changed": 22,
+              "count": [
+                175,
+                192,
+                141
+              ],
+              "gain": [
+                4,
+                4,
+                4
+              ],
+              "harm": [
+                8,
+                5,
+                7
+              ]
+            },
+            "O": {
+              "changed": 18,
+              "count": [
+                183,
+                189,
+                146
+              ],
+              "gain": [
+                8,
+                2,
+                6
+              ],
+              "harm": [
+                4,
+                6,
+                4
+              ]
+            },
+            "P": {
+              "changed": 10,
+              "count": [
+                184,
+                192,
+                147
+              ],
+              "gain": [
+                5,
+                2,
+                3
+              ],
+              "harm": [
+                0,
+                3,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 144,
+                  "both_wrong": 95,
+                  "candidate": 147,
+                  "either": 147,
+                  "gain": 3,
+                  "groups": 25,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    3.239
+                  ],
+                  "macro_pp": 1.071,
+                  "min_delete_net": 1,
+                  "n": 242,
+                  "negative": 0,
+                  "net": 3,
+                  "positive": 2,
+                  "pp": 1.24
+                },
+                "object": {
+                  "base": 179,
+                  "both_wrong": 58,
+                  "candidate": 184,
+                  "either": 184,
+                  "gain": 5,
+                  "groups": 25,
+                  "harm": 0,
+                  "interval": [
+                    0.403,
+                    4.167
+                  ],
+                  "macro_pp": 1.766,
+                  "min_delete_net": 3,
+                  "n": 242,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 2.066
+                },
+                "side": {
+                  "base": 193,
+                  "both_wrong": 47,
+                  "candidate": 192,
+                  "either": 195,
+                  "gain": 2,
+                  "groups": 25,
+                  "harm": 3,
+                  "interval": [
+                    -1.826,
+                    1.01
+                  ],
+                  "macro_pp": 0.306,
+                  "min_delete_net": -2,
+                  "n": 242,
+                  "negative": 2,
+                  "net": -1,
+                  "positive": 1,
+                  "pp": -0.413
+                }
+              },
+              "transitions": {
+                "00>00": 1,
+                "00>01": 1,
+                "00>11": 1,
+                "01>00": 1,
+                "01>01": 2,
+                "01>10": 2,
+                "01>11": 2
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              190,
+              199,
+              154
+            ],
+            "hand": [
+              187,
+              196,
+              151
+            ],
+            "pose": [
+              188,
+              198,
+              152
+            ]
+          }
+        },
+        "wrist": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                179,
+                190,
+                145
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 16,
+              "count": [
+                180,
+                184,
+                144
+              ],
+              "gain": [
+                5,
+                0,
+                3
+              ],
+              "harm": [
+                4,
+                6,
+                4
+              ]
+            },
+            "N": {
+              "changed": 18,
+              "count": [
+                174,
+                183,
+                140
+              ],
+              "gain": [
+                1,
+                0,
+                1
+              ],
+              "harm": [
+                6,
+                7,
+                6
+              ]
+            },
+            "O": {
+              "changed": 19,
+              "count": [
+                176,
+                183,
+                141
+              ],
+              "gain": [
+                4,
+                0,
+                3
+              ],
+              "harm": [
+                7,
+                7,
+                7
+              ]
+            },
+            "P": {
+              "changed": 7,
+              "count": [
+                181,
+                187,
+                147
+              ],
+              "gain": [
+                3,
+                0,
+                3
+              ],
+              "harm": [
+                1,
+                3,
+                1
+              ],
+              "paired": {
+                "joint": {
+                  "base": 145,
+                  "both_wrong": 94,
+                  "candidate": 147,
+                  "either": 148,
+                  "gain": 3,
+                  "groups": 25,
+                  "harm": 1,
+                  "interval": [
+                    -0.778,
+                    2.469
+                  ],
+                  "macro_pp": 0.694,
+                  "min_delete_net": 1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 2,
+                  "positive": 3,
+                  "pp": 0.826
+                },
+                "object": {
+                  "base": 179,
+                  "both_wrong": 60,
+                  "candidate": 181,
+                  "either": 182,
+                  "gain": 3,
+                  "groups": 25,
+                  "harm": 1,
+                  "interval": [
+                    -0.778,
+                    2.469
+                  ],
+                  "macro_pp": 0.694,
+                  "min_delete_net": 1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 2,
+                  "positive": 3,
+                  "pp": 0.826
+                },
+                "side": {
+                  "base": 190,
+                  "both_wrong": 52,
+                  "candidate": 187,
+                  "either": 190,
+                  "gain": 0,
+                  "groups": 25,
+                  "harm": 3,
+                  "interval": [
+                    -3.226,
+                    0.0
+                  ],
+                  "macro_pp": -1.071,
+                  "min_delete_net": -3,
+                  "n": 242,
+                  "negative": 2,
+                  "net": -3,
+                  "positive": 0,
+                  "pp": -1.24
+                }
+              },
+              "transitions": {
+                "01>00": 2,
+                "01>01": 1,
+                "01>11": 3,
+                "11>00": 1
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                179,
+                190,
+                145
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 16,
+              "count": [
+                184,
+                188,
+                149
+              ],
+              "gain": [
+                8,
+                2,
+                7
+              ],
+              "harm": [
+                3,
+                4,
+                3
+              ]
+            },
+            "N": {
+              "changed": 22,
+              "count": [
+                175,
+                188,
+                142
+              ],
+              "gain": [
+                4,
+                3,
+                4
+              ],
+              "harm": [
+                8,
+                5,
+                7
+              ]
+            },
+            "O": {
+              "changed": 18,
+              "count": [
+                183,
+                188,
+                148
+              ],
+              "gain": [
+                8,
+                2,
+                7
+              ],
+              "harm": [
+                4,
+                4,
+                4
+              ]
+            },
+            "P": {
+              "changed": 10,
+              "count": [
+                184,
+                190,
+                150
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                0,
+                2,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 145,
+                  "both_wrong": 92,
+                  "candidate": 150,
+                  "either": 150,
+                  "gain": 5,
+                  "groups": 25,
+                  "harm": 0,
+                  "interval": [
+                    0.403,
+                    4.167
+                  ],
+                  "macro_pp": 1.766,
+                  "min_delete_net": 3,
+                  "n": 242,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 2.066
+                },
+                "object": {
+                  "base": 179,
+                  "both_wrong": 58,
+                  "candidate": 184,
+                  "either": 184,
+                  "gain": 5,
+                  "groups": 25,
+                  "harm": 0,
+                  "interval": [
+                    0.403,
+                    4.167
+                  ],
+                  "macro_pp": 1.766,
+                  "min_delete_net": 3,
+                  "n": 242,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 2.066
+                },
+                "side": {
+                  "base": 190,
+                  "both_wrong": 50,
+                  "candidate": 190,
+                  "either": 192,
+                  "gain": 2,
+                  "groups": 25,
+                  "harm": 2,
+                  "interval": [
+                    -1.128,
+                    1.316
+                  ],
+                  "macro_pp": 0.75,
+                  "min_delete_net": -1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 0,
+                  "positive": 1,
+                  "pp": 0.0
+                }
+              },
+              "transitions": {
+                "00>00": 1,
+                "00>01": 1,
+                "00>11": 1,
+                "01>00": 2,
+                "01>01": 1,
+                "01>11": 4
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              190,
+              195,
+              154
+            ],
+            "hand": [
+              187,
+              192,
+              151
+            ],
+            "pose": [
+              188,
+              194,
+              152
+            ]
+          }
+        }
+      },
+      "q8": {
+        "controls": {
+          "D": 129,
+          "E": 177,
+          "L": 178,
+          "N": 189,
+          "person": 179
+        },
+        "tips": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                179,
+                188,
+                145
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 16,
+              "count": [
+                180,
+                181,
+                144
+              ],
+              "gain": [
+                5,
+                0,
+                3
+              ],
+              "harm": [
+                4,
+                7,
+                4
+              ]
+            },
+            "N": {
+              "changed": 18,
+              "count": [
+                174,
+                181,
+                140
+              ],
+              "gain": [
+                1,
+                1,
+                1
+              ],
+              "harm": [
+                6,
+                8,
+                6
+              ]
+            },
+            "O": {
+              "changed": 19,
+              "count": [
+                176,
+                178,
+                140
+              ],
+              "gain": [
+                4,
+                0,
+                2
+              ],
+              "harm": [
+                7,
+                10,
+                7
+              ]
+            },
+            "P": {
+              "changed": 7,
+              "count": [
+                181,
+                183,
+                145
+              ],
+              "gain": [
+                3,
+                0,
+                1
+              ],
+              "harm": [
+                1,
+                5,
+                1
+              ],
+              "paired": {
+                "joint": {
+                  "base": 145,
+                  "both_wrong": 96,
+                  "candidate": 145,
+                  "either": 146,
+                  "gain": 1,
+                  "groups": 25,
+                  "harm": 1,
+                  "interval": [
+                    -1.163,
+                    1.154
+                  ],
+                  "macro_pp": 0.0,
+                  "min_delete_net": -1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 0,
+                  "positive": 1,
+                  "pp": 0.0
+                },
+                "object": {
+                  "base": 179,
+                  "both_wrong": 60,
+                  "candidate": 181,
+                  "either": 182,
+                  "gain": 3,
+                  "groups": 25,
+                  "harm": 1,
+                  "interval": [
+                    -0.778,
+                    2.469
+                  ],
+                  "macro_pp": 0.694,
+                  "min_delete_net": 1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 2,
+                  "positive": 3,
+                  "pp": 0.826
+                },
+                "side": {
+                  "base": 188,
+                  "both_wrong": 54,
+                  "candidate": 183,
+                  "either": 188,
+                  "gain": 0,
+                  "groups": 25,
+                  "harm": 5,
+                  "interval": [
+                    -4.186,
+                    -0.403
+                  ],
+                  "macro_pp": -1.766,
+                  "min_delete_net": -5,
+                  "n": 242,
+                  "negative": 4,
+                  "net": -5,
+                  "positive": 0,
+                  "pp": -2.066
+                }
+              },
+              "transitions": {
+                "01>00": 2,
+                "01>01": 1,
+                "01>10": 2,
+                "01>11": 1,
+                "11>00": 1
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                179,
+                188,
+                145
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 16,
+              "count": [
+                184,
+                185,
+                148
+              ],
+              "gain": [
+                8,
+                2,
+                6
+              ],
+              "harm": [
+                3,
+                5,
+                3
+              ]
+            },
+            "N": {
+              "changed": 22,
+              "count": [
+                175,
+                187,
+                142
+              ],
+              "gain": [
+                4,
+                4,
+                4
+              ],
+              "harm": [
+                8,
+                5,
+                7
+              ]
+            },
+            "O": {
+              "changed": 18,
+              "count": [
+                183,
+                184,
+                147
+              ],
+              "gain": [
+                8,
+                2,
+                6
+              ],
+              "harm": [
+                4,
+                6,
+                4
+              ]
+            },
+            "P": {
+              "changed": 10,
+              "count": [
+                184,
+                187,
+                148
+              ],
+              "gain": [
+                5,
+                2,
+                3
+              ],
+              "harm": [
+                0,
+                3,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 145,
+                  "both_wrong": 94,
+                  "candidate": 148,
+                  "either": 148,
+                  "gain": 3,
+                  "groups": 25,
+                  "harm": 0,
+                  "interval": [
+                    0.0,
+                    3.239
+                  ],
+                  "macro_pp": 1.071,
+                  "min_delete_net": 1,
+                  "n": 242,
+                  "negative": 0,
+                  "net": 3,
+                  "positive": 2,
+                  "pp": 1.24
+                },
+                "object": {
+                  "base": 179,
+                  "both_wrong": 58,
+                  "candidate": 184,
+                  "either": 184,
+                  "gain": 5,
+                  "groups": 25,
+                  "harm": 0,
+                  "interval": [
+                    0.403,
+                    4.167
+                  ],
+                  "macro_pp": 1.766,
+                  "min_delete_net": 3,
+                  "n": 242,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 2.066
+                },
+                "side": {
+                  "base": 188,
+                  "both_wrong": 52,
+                  "candidate": 187,
+                  "either": 190,
+                  "gain": 2,
+                  "groups": 25,
+                  "harm": 3,
+                  "interval": [
+                    -1.826,
+                    1.01
+                  ],
+                  "macro_pp": 0.306,
+                  "min_delete_net": -2,
+                  "n": 242,
+                  "negative": 2,
+                  "net": -1,
+                  "positive": 1,
+                  "pp": -0.413
+                }
+              },
+              "transitions": {
+                "00>00": 1,
+                "00>01": 1,
+                "00>11": 1,
+                "01>00": 1,
+                "01>01": 2,
+                "01>10": 2,
+                "01>11": 2
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              190,
+              194,
+              155
+            ],
+            "hand": [
+              187,
+              191,
+              152
+            ],
+            "pose": [
+              188,
+              193,
+              153
+            ]
+          }
+        },
+        "wrist": {
+          "hand": {
+            "F": {
+              "changed": 0,
+              "count": [
+                179,
+                185,
+                146
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 16,
+              "count": [
+                180,
+                179,
+                145
+              ],
+              "gain": [
+                5,
+                0,
+                3
+              ],
+              "harm": [
+                4,
+                6,
+                4
+              ]
+            },
+            "N": {
+              "changed": 18,
+              "count": [
+                174,
+                178,
+                141
+              ],
+              "gain": [
+                1,
+                0,
+                1
+              ],
+              "harm": [
+                6,
+                7,
+                6
+              ]
+            },
+            "O": {
+              "changed": 19,
+              "count": [
+                176,
+                178,
+                142
+              ],
+              "gain": [
+                4,
+                0,
+                3
+              ],
+              "harm": [
+                7,
+                7,
+                7
+              ]
+            },
+            "P": {
+              "changed": 7,
+              "count": [
+                181,
+                182,
+                148
+              ],
+              "gain": [
+                3,
+                0,
+                3
+              ],
+              "harm": [
+                1,
+                3,
+                1
+              ],
+              "paired": {
+                "joint": {
+                  "base": 146,
+                  "both_wrong": 93,
+                  "candidate": 148,
+                  "either": 149,
+                  "gain": 3,
+                  "groups": 25,
+                  "harm": 1,
+                  "interval": [
+                    -0.778,
+                    2.469
+                  ],
+                  "macro_pp": 0.694,
+                  "min_delete_net": 1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 2,
+                  "positive": 3,
+                  "pp": 0.826
+                },
+                "object": {
+                  "base": 179,
+                  "both_wrong": 60,
+                  "candidate": 181,
+                  "either": 182,
+                  "gain": 3,
+                  "groups": 25,
+                  "harm": 1,
+                  "interval": [
+                    -0.778,
+                    2.469
+                  ],
+                  "macro_pp": 0.694,
+                  "min_delete_net": 1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 2,
+                  "positive": 3,
+                  "pp": 0.826
+                },
+                "side": {
+                  "base": 185,
+                  "both_wrong": 57,
+                  "candidate": 182,
+                  "either": 185,
+                  "gain": 0,
+                  "groups": 25,
+                  "harm": 3,
+                  "interval": [
+                    -3.226,
+                    0.0
+                  ],
+                  "macro_pp": -1.071,
+                  "min_delete_net": -3,
+                  "n": 242,
+                  "negative": 2,
+                  "net": -3,
+                  "positive": 0,
+                  "pp": -1.24
+                }
+              },
+              "transitions": {
+                "01>00": 2,
+                "01>01": 1,
+                "01>11": 3,
+                "11>00": 1
+              }
+            }
+          },
+          "pose": {
+            "F": {
+              "changed": 0,
+              "count": [
+                179,
+                185,
+                146
+              ],
+              "gain": [
+                0,
+                0,
+                0
+              ],
+              "harm": [
+                0,
+                0,
+                0
+              ]
+            },
+            "G": {
+              "changed": 16,
+              "count": [
+                184,
+                183,
+                150
+              ],
+              "gain": [
+                8,
+                2,
+                7
+              ],
+              "harm": [
+                3,
+                4,
+                3
+              ]
+            },
+            "N": {
+              "changed": 22,
+              "count": [
+                175,
+                183,
+                143
+              ],
+              "gain": [
+                4,
+                3,
+                4
+              ],
+              "harm": [
+                8,
+                5,
+                7
+              ]
+            },
+            "O": {
+              "changed": 18,
+              "count": [
+                183,
+                183,
+                149
+              ],
+              "gain": [
+                8,
+                2,
+                7
+              ],
+              "harm": [
+                4,
+                4,
+                4
+              ]
+            },
+            "P": {
+              "changed": 10,
+              "count": [
+                184,
+                185,
+                151
+              ],
+              "gain": [
+                5,
+                2,
+                5
+              ],
+              "harm": [
+                0,
+                2,
+                0
+              ],
+              "paired": {
+                "joint": {
+                  "base": 146,
+                  "both_wrong": 91,
+                  "candidate": 151,
+                  "either": 151,
+                  "gain": 5,
+                  "groups": 25,
+                  "harm": 0,
+                  "interval": [
+                    0.403,
+                    4.167
+                  ],
+                  "macro_pp": 1.766,
+                  "min_delete_net": 3,
+                  "n": 242,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 2.066
+                },
+                "object": {
+                  "base": 179,
+                  "both_wrong": 58,
+                  "candidate": 184,
+                  "either": 184,
+                  "gain": 5,
+                  "groups": 25,
+                  "harm": 0,
+                  "interval": [
+                    0.403,
+                    4.167
+                  ],
+                  "macro_pp": 1.766,
+                  "min_delete_net": 3,
+                  "n": 242,
+                  "negative": 0,
+                  "net": 5,
+                  "positive": 4,
+                  "pp": 2.066
+                },
+                "side": {
+                  "base": 185,
+                  "both_wrong": 55,
+                  "candidate": 185,
+                  "either": 187,
+                  "gain": 2,
+                  "groups": 25,
+                  "harm": 2,
+                  "interval": [
+                    -1.128,
+                    1.316
+                  ],
+                  "macro_pp": 0.75,
+                  "min_delete_net": -1,
+                  "n": 242,
+                  "negative": 1,
+                  "net": 0,
+                  "positive": 1,
+                  "pp": 0.0
+                }
+              },
+              "transitions": {
+                "00>00": 1,
+                "00>01": 1,
+                "00>11": 1,
+                "01>00": 2,
+                "01>01": 1,
+                "01>11": 4
+              }
+            }
+          },
+          "upper": {
+            "any": [
+              190,
+              190,
+              155
+            ],
+            "hand": [
+              187,
+              187,
+              152
+            ],
+            "pose": [
+              188,
+              189,
+              153
+            ]
+          }
+        }
+      },
+      "routed": 120
+    }
+  },
+  "pins": {
+    "choices": "6fb3a8667fd4983548e68585acf751b6ee94a81a56f600ce6eb3305998be763a",
+    "files": {
+      "choices.json": "2a2219b33dc8b8f04749dfa0889b385051c3d1617c67143bcf1e2e4ffae6e8af"
+    },
+    "hand": "9ef545f509e9cd43dc8f08dc45c5ab089f107b167ac46b855f14df775549a43c",
+    "labels": "ecbcecfa2f7a86e0d21a3914ad864e012f780dd99c820c9b850a91bda1202537",
+    "locked": "f9be143c4a8cf8ad1f3c6ca251f705a799b9b23f5386beffd6c303e789815f3d",
+    "objects": "0b3301f1617ca4cf6eef6b11f3bb575540dea7462c878316691ae22c064d61f0",
+    "old": "f2aa45e4b63a10d8ebd30da6b1d98f4a8f6404b7b0d5200b406ccd97d9ee6b4c",
+    "poses": [
+      "f8131ed997aa1c14c4f605ac1acab7dad01a079cf288800a318904af4f796a1a",
+      "fc70647f4720c296bebaa1fd4681cad207f1af52a13a80806f4a51da996a1dba",
+      "ac427aa6b5613eb0f1ed690f3eb9175ef2263d5c2c4e85876f2a547948ffbe03"
+    ],
+    "protocol": "8f95d0e22e3e8b62ab01212ca899ccb8c859d13b5da7d74f93e203b912933979",
+    "replay": "84eb42c9dbd495fc766e767229f4026ed554016deb2666418946c78660fef35e",
+    "scoring": "95ec9a4f265aca9a69107b2452aeed6869110946ce0a842d7685e3795c7347d6",
+    "selector": "088b1e5d22fba66c3e9eebd670bc9a881f8bf5d76441ae728a189ad1444d2c1b"
+  },
+  "seed": 20261227
+}
