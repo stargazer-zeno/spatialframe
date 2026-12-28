@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="534" viewBox="0 0 1090 534" role="img" aria-labelledby="title desc">
+<title id="title">Do more correct answers come with more shared failures?</title>
+<desc id="desc">On 609 MirrorQA training questions, single-first fallback increases correct answers by 11, 16 and 20. All-model failures rise from 55 to 68. Six questions move from all correct to no model correct.</desc>
+<rect width="1090" height="534" fill="#f8faf8"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#193348">
+<text x="32" y="42" font-size="24" font-weight="bold">Single-side fallback raises accuracy and concentrates errors</text>
+<text x="33" y="74" font-size="16" fill="#486174">MirrorQA training replay    /    609 questions    /    V compared with original two-candidate policy L</text>
+<rect x="26" y="99" width="549" height="368" rx="12" fill="#ffffff" stroke="#dbe5e7"/>
+<rect x="590" y="99" width="474" height="368" rx="12" fill="#ffffff" stroke="#dbe5e7"/>
+<text x="47" y="134" font-size="18" font-weight="bold">Net change in accuracy (percentage points)</text>
+<text x="613" y="134" font-size="18" font-weight="bold">How many models answered correctly?</text>
+<g font-size="15" fill="#546778">
+<text x="48" y="162">95% intervals, resampled by source group</text>
+<text x="613" y="162">Rows show L. Columns show V. Cells count questions.</text>
+<path d="M 48 177 H 550 M 612 177 H 1042" stroke="#dbe5e7"/>
+<text x="632" y="207" font-weight="bold">L ↓  V →</text>
+<text x="47" y="442">1,218 → 1,048 image-text inputs per model</text>
+<text x="612" y="442">None correct    55 → 68       All correct    285 → 331</text>
+</g>
+<path d="M177 195 V 380" stroke="#dae4e8" /><text x="177" y="404" text-anchor="middle" font-size="14">-1</text>
+<path d="M217 195 V 380" stroke="#536b7c" stroke-width="1.8"/><text x="217" y="404" text-anchor="middle" font-size="14">0</text>
+<path d="M257 195 V 380" stroke="#dae4e8" /><text x="257" y="404" text-anchor="middle" font-size="14">1</text>
+<path d="M297 195 V 380" stroke="#dae4e8" /><text x="297" y="404" text-anchor="middle" font-size="14">2</text>
+<path d="M337 195 V 380" stroke="#dae4e8" /><text x="337" y="404" text-anchor="middle" font-size="14">3</text>
+<path d="M377 195 V 380" stroke="#dae4e8" /><text x="377" y="404" text-anchor="middle" font-size="14">4</text>
+<path d="M417 195 V 380" stroke="#dae4e8" /><text x="417" y="404" text-anchor="middle" font-size="14">5</text>
+<path d="M457 195 V 380" stroke="#dae4e8" /><text x="457" y="404" text-anchor="middle" font-size="14">6</text>
+<g fill="#115e64" font-size="16" data-model="q4" data-delta="11"><text x="47" y="228" fill="#193348">Qwen 4B</text>
+<path d="M189.88 222 H388 M189.88 216 v12 M388 216 v12" stroke="#15817c" stroke-width="2"/>
+<circle cx="289.24" cy="222" r="6"/><text x="492" y="228" font-weight="bold">+1.81</text></g>
+<g fill="#115e64" font-size="16" data-model="q8" data-delta="16"><text x="47" y="292" fill="#193348">Qwen 8B</text>
+<path d="M230.36 286 H411.8 M230.36 280 v12 M411.8 280 v12" stroke="#15817c" stroke-width="2"/>
+<circle cx="322.08" cy="286" r="6"/><text x="492" y="292" font-weight="bold">+2.63</text></g>
+<g fill="#115e64" font-size="16" data-model="iv" data-delta="20"><text x="47" y="356" fill="#193348">InternVL 8B</text>
+<path d="M261.6 350 H435.32 M261.6 344 v12 M435.32 344 v12" stroke="#15817c" stroke-width="2"/>
+<circle cx="348.36" cy="350" r="6"/><text x="492" y="356" font-weight="bold">+3.28</text></g>
+<g text-anchor="middle" font-weight="bold" font-size="16"><text x="737" y="207">0</text><text x="655" y="251">0</text></g>
+<rect x="699" y="223" width="76" height="44" rx="5" fill="#dce5ec"/><text data-before="0" data-after="0" x="737" y="251" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">50</text>
+<rect x="781" y="223" width="76" height="44" rx="5" fill="#cdece6"/><text data-before="0" data-after="1" x="819" y="251" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">1</text>
+<rect x="863" y="223" width="76" height="44" rx="5" fill="#cdece6"/><text data-before="0" data-after="2" x="901" y="251" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">1</text>
+<rect x="945" y="223" width="76" height="44" rx="5" fill="#086d67"/><text data-before="0" data-after="3" x="983" y="251" fill="#fff" text-anchor="middle" font-size="17" font-weight="bold">3</text>
+<g text-anchor="middle" font-weight="bold" font-size="16"><text x="819" y="207">1</text><text x="655" y="300">1</text></g>
+<rect x="699" y="272" width="76" height="44" rx="5" fill="#ffe6d9"/><text data-before="1" data-after="0" x="737" y="300" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">9</text>
+<rect x="781" y="272" width="76" height="44" rx="5" fill="#dce5ec"/><text data-before="1" data-after="1" x="819" y="300" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">98</text>
+<rect x="863" y="272" width="76" height="44" rx="5" fill="#cdece6"/><text data-before="1" data-after="2" x="901" y="300" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">4</text>
+<rect x="945" y="272" width="76" height="44" rx="5" fill="#cdece6"/><text data-before="1" data-after="3" x="983" y="300" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">19</text>
+<g text-anchor="middle" font-weight="bold" font-size="16"><text x="901" y="207">2</text><text x="655" y="349">2</text></g>
+<rect x="699" y="321" width="76" height="44" rx="5" fill="#ffe6d9"/><text data-before="2" data-after="0" x="737" y="349" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">3</text>
+<rect x="781" y="321" width="76" height="44" rx="5" fill="#ffe6d9"/><text data-before="2" data-after="1" x="819" y="349" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">2</text>
+<rect x="863" y="321" width="76" height="44" rx="5" fill="#dce5ec"/><text data-before="2" data-after="2" x="901" y="349" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">101</text>
+<rect x="945" y="321" width="76" height="44" rx="5" fill="#cdece6"/><text data-before="2" data-after="3" x="983" y="349" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">33</text>
+<g text-anchor="middle" font-weight="bold" font-size="16"><text x="983" y="207">3</text><text x="655" y="398">3</text></g>
+<rect x="699" y="370" width="76" height="44" rx="5" fill="#aa432a"/><text data-before="3" data-after="0" x="737" y="398" fill="#fff" text-anchor="middle" font-size="17" font-weight="bold">6</text>
+<rect x="781" y="370" width="76" height="44" rx="5" fill="#ffe6d9"/><text data-before="3" data-after="1" x="819" y="398" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">2</text>
+<rect x="863" y="370" width="76" height="44" rx="5" fill="#ffe6d9"/><text data-before="3" data-after="2" x="901" y="398" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">1</text>
+<rect x="945" y="370" width="76" height="44" rx="5" fill="#dce5ec"/><text data-before="3" data-after="3" x="983" y="398" fill="#1d3544" text-anchor="middle" font-size="17" font-weight="bold">276</text>
+<text x="33" y="505" fill="#475f71" font-size="15">Shared failure means no model was correct, including ties. The historical sample has already been used for development.</text></g></svg>
