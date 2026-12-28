@@ -1,0 +1,3923 @@
+{
+  "budget": {
+    "D85": {
+      "extra_rows": 85,
+      "extra_tokens": [
+        35902,
+        35054,
+        249072
+      ],
+      "inputs": 794,
+      "iv_encoded": 4249,
+      "qwen_logged": 558,
+      "qwen_rebuilt": 236,
+      "tokens": [
+        193748,
+        189784,
+        1376704
+      ]
+    },
+    "P": {
+      "extra_rows": 32,
+      "extra_tokens": [
+        12442,
+        12122,
+        83754
+      ],
+      "inputs": 688,
+      "iv_encoded": 3942,
+      "qwen_logged": 486,
+      "qwen_rebuilt": 202,
+      "tokens": [
+        170288,
+        166852,
+        1211386
+      ]
+    },
+    "S": {
+      "extra_rows": 0,
+      "extra_tokens": [
+        0,
+        0,
+        0
+      ],
+      "inputs": 624,
+      "iv_encoded": 3788,
+      "qwen_logged": 476,
+      "qwen_rebuilt": 148,
+      "tokens": [
+        157846,
+        154730,
+        1127632
+      ]
+    }
+  },
+  "control": {
+    "extra_tokens": [
+      11675.537,
+      11356.537,
+      72517.854
+    ],
+    "joint": {
+      "actual": [
+        -13,
+        6
+      ],
+      "assignments": "31418686976756352",
+      "maintain_sum_reduce_failures": 0.072173188,
+      "mean": [
+        -8.670732,
+        7.359756
+      ],
+      "strictly_better_both": 0.636356429,
+      "tail_both": 0.767216191,
+      "tail_sum": 0.805262798
+    },
+    "marginal": {
+      "fewer_failed": {
+        "above_mean": -1.359756,
+        "actual": 6,
+        "assignments": "31418686976756352",
+        "counts": {
+          "-1": "18940329408",
+          "0": "681162193712",
+          "1": "9843794176216",
+          "10": "2455040977627758",
+          "11": "961781919974746",
+          "12": "268354864097918",
+          "13": "51104932785634",
+          "14": "6221645128842",
+          "15": "435398576184",
+          "16": "14478851244",
+          "17": "150177456",
+          "2": "78001493539970",
+          "3": "386402215975230",
+          "4": "1289244087593670",
+          "5": "3039478021021286",
+          "6": "5224161135410438",
+          "7": "6671244254230192",
+          "8": "6387623643934624",
+          "9": "4589033861131824"
+        },
+        "mean": 7.359756,
+        "tail_ge": 0.84710788
+      },
+      "iv": {
+        "above_mean": -2.530488,
+        "actual": -7,
+        "assignments": "31418686976756352",
+        "counts": {
+          "-1": "1811209066038580",
+          "-10": "323514556410864",
+          "-11": "100637009308251",
+          "-12": "24493234771954",
+          "-13": "4518138800604",
+          "-14": "603771630462",
+          "-15": "54559889527",
+          "-16": "2953980744",
+          "-17": "71775990",
+          "-2": "3089620709148324",
+          "-3": "4386991901579950",
+          "-4": "5209581476818264",
+          "-5": "5184955833779046",
+          "-6": "4323820468806748",
+          "-7": "3012842237619838",
+          "-8": "1744720760502057",
+          "-9": "832630249309027",
+          "0": "877106727662152",
+          "1": "347026614172875",
+          "2": "110474010832822",
+          "3": "27716639880150",
+          "4": "5329455919554",
+          "5": "756315503203",
+          "6": "75183669756",
+          "7": "4847932635",
+          "8": "178224475",
+          "9": "2788500"
+        },
+        "mean": -4.469512,
+        "tail_ge": 0.90352317
+      },
+      "q4": {
+        "above_mean": 0.72561,
+        "actual": -1,
+        "assignments": "31418686976756352",
+        "counts": {
+          "-1": "4764058591821372",
+          "-10": "15334518058387",
+          "-11": "2907353824397",
+          "-12": "411635553186",
+          "-13": "41367026272",
+          "-14": "2734896021",
+          "-15": "104355966",
+          "-16": "1698840",
+          "-2": "4950561920800876",
+          "-3": "4405315853427021",
+          "-4": "3348418172237186",
+          "-5": "2164173348541732",
+          "-6": "1181512655058615",
+          "-7": "539856126476777",
+          "-8": "203924345411169",
+          "-9": "62660046266811",
+          "0": "3928761804438600",
+          "1": "2773410845772414",
+          "10": "26043004065",
+          "11": "1840444408",
+          "12": "79969098",
+          "13": "1770835",
+          "14": "12100",
+          "2": "1670909493612831",
+          "3": "854797536274128",
+          "4": "368539140054326",
+          "5": "132519420580775",
+          "6": "39185171895201",
+          "7": "9350225780237",
+          "8": "1755752184971",
+          "9": "250845507735"
+        },
+        "mean": -1.72561,
+        "tail_ge": 0.46289544
+      },
+      "q8": {
+        "above_mean": -2.52439,
+        "actual": -5,
+        "assignments": "31418686976756352",
+        "counts": {
+          "-1": "4519041963978360",
+          "-10": "12659515854128",
+          "-11": "1760938082904",
+          "-12": "160650145656",
+          "-13": "8406436896",
+          "-14": "184833792",
+          "-2": "5480144310229160",
+          "-3": "5461804669871160",
+          "-4": "4470836782926696",
+          "-5": "2993586929118968",
+          "-6": "1627014659645544",
+          "-7": "709208614428912",
+          "-8": "243679734866048",
+          "-9": "64413001671304",
+          "0": "3054448556794440",
+          "1": "1681609435914200",
+          "10": "5834400",
+          "2": "746283701984808",
+          "3": "262879216580760",
+          "4": "71902095008432",
+          "5": "14808343149600",
+          "6": "2199496289016",
+          "7": "221512101200",
+          "8": "13793966056",
+          "9": "457043912"
+        },
+        "mean": -2.47561,
+        "tail_ge": 0.91537184
+      }
+    }
+  },
+  "draws": 10000,
+  "evidence_verified": false,
+  "models": [
+    "q4",
+    "q8",
+    "iv"
+  ],
+  "panels": {
+    "all": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 39,
+              "ci95_pp": [
+                -3.974,
+                0.336
+              ],
+              "gain": 14,
+              "group_pp": -1.696,
+              "harm": 25,
+              "max_drop": -8,
+              "min_drop": -13,
+              "negative": 23,
+              "net": -11,
+              "positive": 13,
+              "pp": -1.806,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 31,
+              "ci95_pp": [
+                -3.64,
+                0.0
+              ],
+              "gain": 10,
+              "group_pp": -1.896,
+              "harm": 21,
+              "max_drop": -10,
+              "min_drop": -13,
+              "negative": 21,
+              "net": -11,
+              "positive": 9,
+              "pp": -1.806,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 36,
+              "ci95_pp": [
+                -4.592,
+                -0.668
+              ],
+              "gain": 9,
+              "group_pp": -3.094,
+              "harm": 25,
+              "max_drop": -15,
+              "min_drop": -18,
+              "negative": 25,
+              "net": -16,
+              "positive": 8,
+              "pp": -2.627,
+              "tie_harm": 2,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 57,
+            "before": 72,
+            "both": 54,
+            "ci95_pp": [
+              -4.089,
+              -1.0
+            ],
+            "correct_delta": [
+              -11,
+              -11,
+              -16
+            ],
+            "groups": 484,
+            "max_new": 1,
+            "n": 609,
+            "net": -15,
+            "net_leave_one": [
+              -16,
+              -13
+            ],
+            "new": 3,
+            "new_explicit": 3,
+            "new_from_hits": [
+              0,
+              0,
+              3
+            ],
+            "new_groups": 3,
+            "pp": -2.463,
+            "rescued": 18
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 24,
+              "ci95_pp": [
+                0.0,
+                3.393
+              ],
+              "gain": 17,
+              "group_pp": 1.138,
+              "harm": 7,
+              "max_drop": 11,
+              "min_drop": 7,
+              "negative": 7,
+              "net": 10,
+              "positive": 15,
+              "pp": 1.642,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 22,
+              "ci95_pp": [
+                -0.498,
+                2.496
+              ],
+              "gain": 14,
+              "group_pp": 0.966,
+              "harm": 8,
+              "max_drop": 7,
+              "min_drop": 5,
+              "negative": 8,
+              "net": 6,
+              "positive": 14,
+              "pp": 0.985,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 24,
+              "ci95_pp": [
+                0.0,
+                3.021
+              ],
+              "gain": 16,
+              "group_pp": 1.751,
+              "harm": 7,
+              "max_drop": 10,
+              "min_drop": 8,
+              "negative": 7,
+              "net": 9,
+              "positive": 16,
+              "pp": 1.478,
+              "tie_harm": 0,
+              "tie_rescued": 2
+            }
+          ],
+          "shared": {
+            "after": 66,
+            "before": 57,
+            "both": 55,
+            "ci95_pp": [
+              0.338,
+              2.698
+            ],
+            "correct_delta": [
+              10,
+              6,
+              9
+            ],
+            "groups": 484,
+            "max_new": 1,
+            "n": 609,
+            "net": 9,
+            "net_leave_one": [
+              8,
+              10
+            ],
+            "new": 11,
+            "new_explicit": 11,
+            "new_from_hits": [
+              4,
+              3,
+              4
+            ],
+            "new_groups": 11,
+            "pp": 1.478,
+            "rescued": 2
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 15,
+              "ci95_pp": [
+                -1.413,
+                1.087
+              ],
+              "gain": 7,
+              "group_pp": -0.558,
+              "harm": 8,
+              "max_drop": 0,
+              "min_drop": -2,
+              "negative": 8,
+              "net": -1,
+              "positive": 7,
+              "pp": -0.164,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 9,
+              "ci95_pp": [
+                -1.868,
+                0.153
+              ],
+              "gain": 2,
+              "group_pp": -0.93,
+              "harm": 7,
+              "max_drop": -4,
+              "min_drop": -6,
+              "negative": 7,
+              "net": -5,
+              "positive": 2,
+              "pp": -0.821,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 12,
+              "ci95_pp": [
+                -2.333,
+                -0.162
+              ],
+              "gain": 2,
+              "group_pp": -1.343,
+              "harm": 9,
+              "max_drop": -6,
+              "min_drop": -8,
+              "negative": 9,
+              "net": -7,
+              "positive": 2,
+              "pp": -1.149,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 66,
+            "before": 72,
+            "both": 65,
+            "ci95_pp": [
+              -1.932,
+              -0.162
+            ],
+            "correct_delta": [
+              -1,
+              -5,
+              -7
+            ],
+            "groups": 484,
+            "max_new": 1,
+            "n": 609,
+            "net": -6,
+            "net_leave_one": [
+              -7,
+              -5
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "pp": -0.985,
+            "rescued": 7
+          }
+        }
+      },
+      "direct_tokens": [
+        35902,
+        35054,
+        249072
+      ],
+      "groups": 484,
+      "n": 609,
+      "scores": {
+        "D85": {
+          "all_correct": 370,
+          "correct": [
+            460,
+            467,
+            450
+          ],
+          "explicit_wrong": 56,
+          "failed": 57,
+          "unanswered": [
+            0,
+            0,
+            10
+          ]
+        },
+        "P": {
+          "all_correct": 398,
+          "correct": [
+            470,
+            473,
+            459
+          ],
+          "explicit_wrong": 65,
+          "failed": 66,
+          "unanswered": [
+            0,
+            0,
+            7
+          ]
+        },
+        "S": {
+          "all_correct": 412,
+          "correct": [
+            471,
+            478,
+            466
+          ],
+          "explicit_wrong": 71,
+          "failed": 72,
+          "unanswered": [
+            0,
+            0,
+            6
+          ]
+        }
+      }
+    },
+    "foot": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 12,
+              "ci95_pp": [
+                -50.0,
+                0.0
+              ],
+              "gain": 3,
+              "group_pp": -25.0,
+              "harm": 9,
+              "max_drop": -5,
+              "min_drop": -7,
+              "negative": 9,
+              "net": -6,
+              "positive": 3,
+              "pp": -25.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 7,
+              "ci95_pp": [
+                -33.333,
+                8.333
+              ],
+              "gain": 2,
+              "group_pp": -12.5,
+              "harm": 5,
+              "max_drop": -2,
+              "min_drop": -4,
+              "negative": 5,
+              "net": -3,
+              "positive": 2,
+              "pp": -12.5,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 12,
+              "ci95_pp": [
+                -45.833,
+                4.167
+              ],
+              "gain": 3,
+              "group_pp": -20.833,
+              "harm": 8,
+              "max_drop": -4,
+              "min_drop": -6,
+              "negative": 8,
+              "net": -5,
+              "positive": 3,
+              "pp": -20.833,
+              "tie_harm": 1,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 3,
+            "before": 6,
+            "both": 1,
+            "ci95_pp": [
+              -33.333,
+              8.333
+            ],
+            "correct_delta": [
+              -6,
+              -3,
+              -5
+            ],
+            "groups": 24,
+            "max_new": 1,
+            "n": 24,
+            "net": -3,
+            "net_leave_one": [
+              -4,
+              -2
+            ],
+            "new": 2,
+            "new_explicit": 2,
+            "new_from_hits": [
+              0,
+              0,
+              2
+            ],
+            "new_groups": 2,
+            "pp": -12.5,
+            "rescued": 5
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 6,
+              "ci95_pp": [
+                0.0,
+                37.5
+              ],
+              "gain": 5,
+              "group_pp": 16.667,
+              "harm": 1,
+              "max_drop": 5,
+              "min_drop": 3,
+              "negative": 1,
+              "net": 4,
+              "positive": 5,
+              "pp": 16.667,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 5,
+              "ci95_pp": [
+                -12.5,
+                20.833
+              ],
+              "gain": 3,
+              "group_pp": 4.167,
+              "harm": 2,
+              "max_drop": 2,
+              "min_drop": 0,
+              "negative": 2,
+              "net": 1,
+              "positive": 3,
+              "pp": 4.167,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 8,
+              "ci95_pp": [
+                -12.5,
+                29.167
+              ],
+              "gain": 5,
+              "group_pp": 8.333,
+              "harm": 3,
+              "max_drop": 3,
+              "min_drop": 1,
+              "negative": 3,
+              "net": 2,
+              "positive": 5,
+              "pp": 8.333,
+              "tie_harm": 0,
+              "tie_rescued": 1
+            }
+          ],
+          "shared": {
+            "after": 5,
+            "before": 3,
+            "both": 2,
+            "ci95_pp": [
+              -8.333,
+              25.0
+            ],
+            "correct_delta": [
+              4,
+              1,
+              2
+            ],
+            "groups": 24,
+            "max_new": 1,
+            "n": 24,
+            "net": 2,
+            "net_leave_one": [
+              1,
+              3
+            ],
+            "new": 3,
+            "new_explicit": 3,
+            "new_from_hits": [
+              1,
+              1,
+              1
+            ],
+            "new_groups": 3,
+            "pp": 8.333,
+            "rescued": 1
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 6,
+              "ci95_pp": [
+                -29.167,
+                12.5
+              ],
+              "gain": 2,
+              "group_pp": -8.333,
+              "harm": 4,
+              "max_drop": -1,
+              "min_drop": -3,
+              "negative": 4,
+              "net": -2,
+              "positive": 2,
+              "pp": -8.333,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 2,
+              "ci95_pp": [
+                -20.833,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": -8.333,
+              "harm": 2,
+              "max_drop": -1,
+              "min_drop": -2,
+              "negative": 2,
+              "net": -2,
+              "positive": 0,
+              "pp": -8.333,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 4,
+              "ci95_pp": [
+                -29.167,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": -12.5,
+              "harm": 3,
+              "max_drop": -2,
+              "min_drop": -3,
+              "negative": 3,
+              "net": -3,
+              "positive": 0,
+              "pp": -12.5,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 5,
+            "before": 6,
+            "both": 4,
+            "ci95_pp": [
+              -20.833,
+              8.333
+            ],
+            "correct_delta": [
+              -2,
+              -2,
+              -3
+            ],
+            "groups": 24,
+            "max_new": 1,
+            "n": 24,
+            "net": -1,
+            "net_leave_one": [
+              -2,
+              0
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "pp": -4.167,
+            "rescued": 2
+          }
+        }
+      },
+      "direct_tokens": [
+        9740,
+        9502,
+        62122
+      ],
+      "groups": 24,
+      "n": 24,
+      "scores": {
+        "D85": {
+          "all_correct": 6,
+          "correct": [
+            12,
+            15,
+            13
+          ],
+          "explicit_wrong": 3,
+          "failed": 3,
+          "unanswered": [
+            0,
+            0,
+            2
+          ]
+        },
+        "P": {
+          "all_correct": 12,
+          "correct": [
+            16,
+            16,
+            15
+          ],
+          "explicit_wrong": 5,
+          "failed": 5,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "S": {
+          "all_correct": 18,
+          "correct": [
+            18,
+            18,
+            18
+          ],
+          "explicit_wrong": 6,
+          "failed": 6,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "foot_none": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 6,
+              "gain": 1,
+              "harm": 5,
+              "net": -4,
+              "pp": -33.333,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 5,
+              "gain": 2,
+              "harm": 3,
+              "net": -1,
+              "pp": -8.333,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 8,
+              "gain": 3,
+              "harm": 5,
+              "net": -2,
+              "pp": -16.667,
+              "tie_harm": 1,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 1,
+            "before": 3,
+            "both": 0,
+            "correct_delta": [
+              -4,
+              -1,
+              -2
+            ],
+            "groups": 12,
+            "max_new": 1,
+            "n": 12,
+            "net": -2,
+            "net_leave_one": [
+              -3,
+              -1
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "rescued": 3
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 6,
+              "gain": 5,
+              "harm": 1,
+              "net": 4,
+              "pp": 33.333,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 5,
+              "gain": 3,
+              "harm": 2,
+              "net": 1,
+              "pp": 8.333,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 8,
+              "gain": 5,
+              "harm": 3,
+              "net": 2,
+              "pp": 16.667,
+              "tie_harm": 0,
+              "tie_rescued": 1
+            }
+          ],
+          "shared": {
+            "after": 3,
+            "before": 1,
+            "both": 0,
+            "correct_delta": [
+              4,
+              1,
+              2
+            ],
+            "groups": 12,
+            "max_new": 1,
+            "n": 12,
+            "net": 2,
+            "net_leave_one": [
+              1,
+              3
+            ],
+            "new": 3,
+            "new_explicit": 3,
+            "new_from_hits": [
+              1,
+              1,
+              1
+            ],
+            "new_groups": 3,
+            "rescued": 1
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 3,
+            "before": 3,
+            "both": 3,
+            "correct_delta": [
+              0,
+              0,
+              0
+            ],
+            "groups": 12,
+            "max_new": 0,
+            "n": 12,
+            "net": 0,
+            "net_leave_one": [
+              0,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 0
+          }
+        }
+      },
+      "direct_tokens": [
+        4328,
+        4210,
+        23402
+      ],
+      "groups": 12,
+      "n": 12,
+      "scores": {
+        "D85": {
+          "all_correct": 3,
+          "correct": [
+            5,
+            8,
+            7
+          ],
+          "explicit_wrong": 1,
+          "failed": 1,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "P": {
+          "all_correct": 9,
+          "correct": [
+            9,
+            9,
+            9
+          ],
+          "explicit_wrong": 3,
+          "failed": 3,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "all_correct": 9,
+          "correct": [
+            9,
+            9,
+            9
+          ],
+          "explicit_wrong": 3,
+          "failed": 3,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "foot_partial": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 6,
+              "gain": 2,
+              "harm": 4,
+              "net": -2,
+              "pp": -16.667,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 2,
+              "gain": 0,
+              "harm": 2,
+              "net": -2,
+              "pp": -16.667,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 4,
+              "gain": 0,
+              "harm": 3,
+              "net": -3,
+              "pp": -25.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 2,
+            "before": 3,
+            "both": 1,
+            "correct_delta": [
+              -2,
+              -2,
+              -3
+            ],
+            "groups": 12,
+            "max_new": 1,
+            "n": 12,
+            "net": -1,
+            "net_leave_one": [
+              -2,
+              0
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "rescued": 2
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 2,
+            "before": 2,
+            "both": 2,
+            "correct_delta": [
+              0,
+              0,
+              0
+            ],
+            "groups": 12,
+            "max_new": 0,
+            "n": 12,
+            "net": 0,
+            "net_leave_one": [
+              0,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 0
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 6,
+              "gain": 2,
+              "harm": 4,
+              "net": -2,
+              "pp": -16.667,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 2,
+              "gain": 0,
+              "harm": 2,
+              "net": -2,
+              "pp": -16.667,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 4,
+              "gain": 0,
+              "harm": 3,
+              "net": -3,
+              "pp": -25.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 2,
+            "before": 3,
+            "both": 1,
+            "correct_delta": [
+              -2,
+              -2,
+              -3
+            ],
+            "groups": 12,
+            "max_new": 1,
+            "n": 12,
+            "net": -1,
+            "net_leave_one": [
+              -2,
+              0
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "rescued": 2
+          }
+        }
+      },
+      "direct_tokens": [
+        5412,
+        5292,
+        38720
+      ],
+      "groups": 12,
+      "n": 12,
+      "scores": {
+        "D85": {
+          "all_correct": 3,
+          "correct": [
+            7,
+            7,
+            6
+          ],
+          "explicit_wrong": 2,
+          "failed": 2,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "P": {
+          "all_correct": 3,
+          "correct": [
+            7,
+            7,
+            6
+          ],
+          "explicit_wrong": 2,
+          "failed": 2,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "S": {
+          "all_correct": 9,
+          "correct": [
+            9,
+            9,
+            9
+          ],
+          "explicit_wrong": 3,
+          "failed": 3,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "hand": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 18,
+              "ci95_pp": [
+                -40.909,
+                2.564
+              ],
+              "gain": 5,
+              "group_pp": -15.789,
+              "harm": 13,
+              "max_drop": -5,
+              "min_drop": -9,
+              "negative": 11,
+              "net": -8,
+              "positive": 5,
+              "pp": -19.512,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 16,
+              "ci95_pp": [
+                -36.842,
+                -2.439
+              ],
+              "gain": 4,
+              "group_pp": -17.982,
+              "harm": 12,
+              "max_drop": -7,
+              "min_drop": -9,
+              "negative": 12,
+              "net": -8,
+              "positive": 4,
+              "pp": -19.512,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 16,
+              "ci95_pp": [
+                -42.5,
+                -7.143
+              ],
+              "gain": 3,
+              "group_pp": -25.0,
+              "harm": 13,
+              "max_drop": -9,
+              "min_drop": -11,
+              "negative": 13,
+              "net": -10,
+              "positive": 3,
+              "pp": -24.39,
+              "tie_harm": 1,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 1,
+            "before": 6,
+            "both": 0,
+            "ci95_pp": [
+              -25.0,
+              0.0
+            ],
+            "correct_delta": [
+              -8,
+              -8,
+              -10
+            ],
+            "groups": 38,
+            "max_new": 1,
+            "n": 41,
+            "net": -5,
+            "net_leave_one": [
+              -6,
+              -4
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "pp": -12.195,
+            "rescued": 6
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 16,
+              "ci95_pp": [
+                0.0,
+                40.0
+              ],
+              "gain": 12,
+              "group_pp": 15.789,
+              "harm": 4,
+              "max_drop": 9,
+              "min_drop": 5,
+              "negative": 4,
+              "net": 8,
+              "positive": 10,
+              "pp": 19.512,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 13,
+              "ci95_pp": [
+                0.0,
+                32.558
+              ],
+              "gain": 10,
+              "group_pp": 15.351,
+              "harm": 3,
+              "max_drop": 8,
+              "min_drop": 6,
+              "negative": 3,
+              "net": 7,
+              "positive": 10,
+              "pp": 17.073,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 13,
+              "ci95_pp": [
+                6.818,
+                38.095
+              ],
+              "gain": 11,
+              "group_pp": 22.368,
+              "harm": 2,
+              "max_drop": 10,
+              "min_drop": 8,
+              "negative": 2,
+              "net": 9,
+              "positive": 11,
+              "pp": 21.951,
+              "tie_harm": 0,
+              "tie_rescued": 1
+            }
+          ],
+          "shared": {
+            "after": 5,
+            "before": 1,
+            "both": 0,
+            "ci95_pp": [
+              0.0,
+              21.951
+            ],
+            "correct_delta": [
+              8,
+              7,
+              9
+            ],
+            "groups": 38,
+            "max_new": 1,
+            "n": 41,
+            "net": 4,
+            "net_leave_one": [
+              3,
+              5
+            ],
+            "new": 5,
+            "new_explicit": 5,
+            "new_from_hits": [
+              2,
+              2,
+              1
+            ],
+            "new_groups": 5,
+            "pp": 9.756,
+            "rescued": 1
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 2,
+              "ci95_pp": [
+                -7.317,
+                7.317
+              ],
+              "gain": 1,
+              "group_pp": 0.0,
+              "harm": 1,
+              "max_drop": 1,
+              "min_drop": -1,
+              "negative": 1,
+              "net": 0,
+              "positive": 1,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 3,
+              "ci95_pp": [
+                -10.526,
+                5.128
+              ],
+              "gain": 1,
+              "group_pp": -2.632,
+              "harm": 2,
+              "max_drop": 0,
+              "min_drop": -2,
+              "negative": 2,
+              "net": -1,
+              "positive": 1,
+              "pp": -2.439,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 3,
+              "ci95_pp": [
+                -10.526,
+                5.128
+              ],
+              "gain": 1,
+              "group_pp": -2.632,
+              "harm": 2,
+              "max_drop": 0,
+              "min_drop": -2,
+              "negative": 2,
+              "net": -1,
+              "positive": 1,
+              "pp": -2.439,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 5,
+            "before": 6,
+            "both": 5,
+            "ci95_pp": [
+              -7.895,
+              0.0
+            ],
+            "correct_delta": [
+              0,
+              -1,
+              -1
+            ],
+            "groups": 38,
+            "max_new": 0,
+            "n": 41,
+            "net": -1,
+            "net_leave_one": [
+              -1,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "pp": -2.439,
+            "rescued": 1
+          }
+        }
+      },
+      "direct_tokens": [
+        20406,
+        19996,
+        157242
+      ],
+      "groups": 38,
+      "n": 41,
+      "scores": {
+        "D85": {
+          "all_correct": 10,
+          "correct": [
+            27,
+            27,
+            25
+          ],
+          "explicit_wrong": 1,
+          "failed": 1,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "P": {
+          "all_correct": 33,
+          "correct": [
+            35,
+            34,
+            34
+          ],
+          "explicit_wrong": 5,
+          "failed": 5,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "all_correct": 35,
+          "correct": [
+            35,
+            35,
+            35
+          ],
+          "explicit_wrong": 6,
+          "failed": 6,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "hand_none": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 16,
+              "gain": 4,
+              "harm": 12,
+              "net": -8,
+              "pp": -22.222,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 13,
+              "gain": 3,
+              "harm": 10,
+              "net": -7,
+              "pp": -19.444,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 13,
+              "gain": 2,
+              "harm": 11,
+              "net": -9,
+              "pp": -25.0,
+              "tie_harm": 1,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 1,
+            "before": 5,
+            "both": 0,
+            "correct_delta": [
+              -8,
+              -7,
+              -9
+            ],
+            "groups": 33,
+            "max_new": 1,
+            "n": 36,
+            "net": -4,
+            "net_leave_one": [
+              -5,
+              -3
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "rescued": 5
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 16,
+              "gain": 12,
+              "harm": 4,
+              "net": 8,
+              "pp": 22.222,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 13,
+              "gain": 10,
+              "harm": 3,
+              "net": 7,
+              "pp": 19.444,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 13,
+              "gain": 11,
+              "harm": 2,
+              "net": 9,
+              "pp": 25.0,
+              "tie_harm": 0,
+              "tie_rescued": 1
+            }
+          ],
+          "shared": {
+            "after": 5,
+            "before": 1,
+            "both": 0,
+            "correct_delta": [
+              8,
+              7,
+              9
+            ],
+            "groups": 33,
+            "max_new": 1,
+            "n": 36,
+            "net": 4,
+            "net_leave_one": [
+              3,
+              5
+            ],
+            "new": 5,
+            "new_explicit": 5,
+            "new_from_hits": [
+              2,
+              2,
+              1
+            ],
+            "new_groups": 5,
+            "rescued": 1
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 5,
+            "before": 5,
+            "both": 5,
+            "correct_delta": [
+              0,
+              0,
+              0
+            ],
+            "groups": 33,
+            "max_new": 0,
+            "n": 36,
+            "net": 0,
+            "net_leave_one": [
+              0,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 0
+          }
+        }
+      },
+      "direct_tokens": [
+        17162,
+        16802,
+        129344
+      ],
+      "groups": 33,
+      "n": 36,
+      "scores": {
+        "D85": {
+          "all_correct": 8,
+          "correct": [
+            23,
+            24,
+            22
+          ],
+          "explicit_wrong": 1,
+          "failed": 1,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "P": {
+          "all_correct": 31,
+          "correct": [
+            31,
+            31,
+            31
+          ],
+          "explicit_wrong": 5,
+          "failed": 5,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "all_correct": 31,
+          "correct": [
+            31,
+            31,
+            31
+          ],
+          "explicit_wrong": 5,
+          "failed": 5,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "hand_partial": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 2,
+              "gain": 1,
+              "harm": 1,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 3,
+              "gain": 1,
+              "harm": 2,
+              "net": -1,
+              "pp": -20.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 3,
+              "gain": 1,
+              "harm": 2,
+              "net": -1,
+              "pp": -20.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 0,
+            "before": 1,
+            "both": 0,
+            "correct_delta": [
+              0,
+              -1,
+              -1
+            ],
+            "groups": 5,
+            "max_new": 0,
+            "n": 5,
+            "net": -1,
+            "net_leave_one": [
+              -1,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 1
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 0,
+            "before": 0,
+            "both": 0,
+            "correct_delta": [
+              0,
+              0,
+              0
+            ],
+            "groups": 5,
+            "max_new": 0,
+            "n": 5,
+            "net": 0,
+            "net_leave_one": [
+              0,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 0
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 2,
+              "gain": 1,
+              "harm": 1,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 3,
+              "gain": 1,
+              "harm": 2,
+              "net": -1,
+              "pp": -20.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 3,
+              "gain": 1,
+              "harm": 2,
+              "net": -1,
+              "pp": -20.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 0,
+            "before": 1,
+            "both": 0,
+            "correct_delta": [
+              0,
+              -1,
+              -1
+            ],
+            "groups": 5,
+            "max_new": 0,
+            "n": 5,
+            "net": -1,
+            "net_leave_one": [
+              -1,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 1
+          }
+        }
+      },
+      "direct_tokens": [
+        3244,
+        3194,
+        27898
+      ],
+      "groups": 5,
+      "n": 5,
+      "scores": {
+        "D85": {
+          "all_correct": 2,
+          "correct": [
+            4,
+            3,
+            3
+          ],
+          "explicit_wrong": 0,
+          "failed": 0,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "P": {
+          "all_correct": 2,
+          "correct": [
+            4,
+            3,
+            3
+          ],
+          "explicit_wrong": 0,
+          "failed": 0,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "all_correct": 4,
+          "correct": [
+            4,
+            4,
+            4
+          ],
+          "explicit_wrong": 1,
+          "failed": 1,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "leg": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 9,
+              "ci95_pp": [
+                -16.667,
+                45.0
+              ],
+              "gain": 6,
+              "group_pp": 11.111,
+              "harm": 3,
+              "max_drop": 4,
+              "min_drop": 1,
+              "negative": 3,
+              "net": 3,
+              "positive": 5,
+              "pp": 15.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 8,
+              "ci95_pp": [
+                -30.0,
+                31.579
+              ],
+              "gain": 4,
+              "group_pp": -2.778,
+              "harm": 4,
+              "max_drop": 1,
+              "min_drop": -2,
+              "negative": 4,
+              "net": 0,
+              "positive": 3,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 8,
+              "ci95_pp": [
+                -33.333,
+                25.0
+              ],
+              "gain": 3,
+              "group_pp": -8.333,
+              "harm": 4,
+              "max_drop": 0,
+              "min_drop": -3,
+              "negative": 4,
+              "net": -1,
+              "positive": 2,
+              "pp": -5.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 1,
+            "before": 8,
+            "both": 1,
+            "ci95_pp": [
+              -59.091,
+              -11.111
+            ],
+            "correct_delta": [
+              3,
+              0,
+              -1
+            ],
+            "groups": 18,
+            "max_new": 0,
+            "n": 20,
+            "net": -7,
+            "net_leave_one": [
+              -7,
+              -5
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "pp": -35.0,
+            "rescued": 7
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 2,
+              "ci95_pp": [
+                -23.81,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": -8.333,
+              "harm": 2,
+              "max_drop": -1,
+              "min_drop": -2,
+              "negative": 2,
+              "net": -2,
+              "positive": 0,
+              "pp": -10.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 4,
+              "ci95_pp": [
+                -28.571,
+                10.0
+              ],
+              "gain": 1,
+              "group_pp": -8.333,
+              "harm": 3,
+              "max_drop": -1,
+              "min_drop": -3,
+              "negative": 3,
+              "net": -2,
+              "positive": 1,
+              "pp": -10.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 3,
+              "ci95_pp": [
+                -23.81,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": -8.333,
+              "harm": 2,
+              "max_drop": -1,
+              "min_drop": -2,
+              "negative": 2,
+              "net": -2,
+              "positive": 0,
+              "pp": -10.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 4,
+            "before": 1,
+            "both": 1,
+            "ci95_pp": [
+              0.0,
+              31.579
+            ],
+            "correct_delta": [
+              -2,
+              -2,
+              -2
+            ],
+            "groups": 18,
+            "max_new": 1,
+            "n": 20,
+            "net": 3,
+            "net_leave_one": [
+              2,
+              3
+            ],
+            "new": 3,
+            "new_explicit": 3,
+            "new_from_hits": [
+              1,
+              0,
+              2
+            ],
+            "new_groups": 3,
+            "pp": 15.0,
+            "rescued": 0
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 7,
+              "ci95_pp": [
+                -21.053,
+                30.0
+              ],
+              "gain": 4,
+              "group_pp": 2.778,
+              "harm": 3,
+              "max_drop": 2,
+              "min_drop": 0,
+              "negative": 3,
+              "net": 1,
+              "positive": 4,
+              "pp": 5.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 4,
+              "ci95_pp": [
+                -30.0,
+                9.091
+              ],
+              "gain": 1,
+              "group_pp": -11.111,
+              "harm": 3,
+              "max_drop": -1,
+              "min_drop": -3,
+              "negative": 3,
+              "net": -2,
+              "positive": 1,
+              "pp": -10.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 5,
+              "ci95_pp": [
+                -36.376,
+                5.0
+              ],
+              "gain": 1,
+              "group_pp": -16.667,
+              "harm": 4,
+              "max_drop": -2,
+              "min_drop": -4,
+              "negative": 4,
+              "net": -3,
+              "positive": 1,
+              "pp": -15.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 4,
+            "before": 8,
+            "both": 4,
+            "ci95_pp": [
+              -38.095,
+              -5.0
+            ],
+            "correct_delta": [
+              1,
+              -2,
+              -3
+            ],
+            "groups": 18,
+            "max_new": 0,
+            "n": 20,
+            "net": -4,
+            "net_leave_one": [
+              -4,
+              -3
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "pp": -20.0,
+            "rescued": 4
+          }
+        }
+      },
+      "direct_tokens": [
+        5756,
+        5556,
+        29708
+      ],
+      "groups": 18,
+      "n": 20,
+      "scores": {
+        "D85": {
+          "all_correct": 7,
+          "correct": [
+            15,
+            12,
+            11
+          ],
+          "explicit_wrong": 1,
+          "failed": 1,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "P": {
+          "all_correct": 6,
+          "correct": [
+            13,
+            10,
+            9
+          ],
+          "explicit_wrong": 4,
+          "failed": 4,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "all_correct": 12,
+          "correct": [
+            12,
+            12,
+            12
+          ],
+          "explicit_wrong": 8,
+          "failed": 8,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "leg_none": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 2,
+              "gain": 2,
+              "harm": 0,
+              "net": 2,
+              "pp": 40.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 4,
+              "gain": 3,
+              "harm": 1,
+              "net": 2,
+              "pp": 40.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 3,
+              "gain": 2,
+              "harm": 0,
+              "net": 2,
+              "pp": 40.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 1,
+            "before": 4,
+            "both": 1,
+            "correct_delta": [
+              2,
+              2,
+              2
+            ],
+            "groups": 5,
+            "max_new": 0,
+            "n": 5,
+            "net": -3,
+            "net_leave_one": [
+              -3,
+              -2
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 3
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 2,
+              "gain": 0,
+              "harm": 2,
+              "net": -2,
+              "pp": -40.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 4,
+              "gain": 1,
+              "harm": 3,
+              "net": -2,
+              "pp": -40.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 3,
+              "gain": 0,
+              "harm": 2,
+              "net": -2,
+              "pp": -40.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 4,
+            "before": 1,
+            "both": 1,
+            "correct_delta": [
+              -2,
+              -2,
+              -2
+            ],
+            "groups": 5,
+            "max_new": 1,
+            "n": 5,
+            "net": 3,
+            "net_leave_one": [
+              2,
+              3
+            ],
+            "new": 3,
+            "new_explicit": 3,
+            "new_from_hits": [
+              1,
+              0,
+              2
+            ],
+            "new_groups": 3,
+            "rescued": 0
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 4,
+            "before": 4,
+            "both": 4,
+            "correct_delta": [
+              0,
+              0,
+              0
+            ],
+            "groups": 5,
+            "max_new": 0,
+            "n": 5,
+            "net": 0,
+            "net_leave_one": [
+              0,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 0
+          }
+        }
+      },
+      "direct_tokens": [
+        1970,
+        1920,
+        12572
+      ],
+      "groups": 5,
+      "n": 5,
+      "scores": {
+        "D85": {
+          "all_correct": 2,
+          "correct": [
+            3,
+            3,
+            3
+          ],
+          "explicit_wrong": 1,
+          "failed": 1,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "P": {
+          "all_correct": 1,
+          "correct": [
+            1,
+            1,
+            1
+          ],
+          "explicit_wrong": 4,
+          "failed": 4,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "all_correct": 1,
+          "correct": [
+            1,
+            1,
+            1
+          ],
+          "explicit_wrong": 4,
+          "failed": 4,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "leg_partial": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 7,
+              "gain": 4,
+              "harm": 3,
+              "net": 1,
+              "pp": 6.667,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 4,
+              "gain": 1,
+              "harm": 3,
+              "net": -2,
+              "pp": -13.333,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 5,
+              "gain": 1,
+              "harm": 4,
+              "net": -3,
+              "pp": -20.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 0,
+            "before": 4,
+            "both": 0,
+            "correct_delta": [
+              1,
+              -2,
+              -3
+            ],
+            "groups": 14,
+            "max_new": 0,
+            "n": 15,
+            "net": -4,
+            "net_leave_one": [
+              -4,
+              -3
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 4
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "gain": 0,
+              "harm": 0,
+              "net": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 0,
+            "before": 0,
+            "both": 0,
+            "correct_delta": [
+              0,
+              0,
+              0
+            ],
+            "groups": 14,
+            "max_new": 0,
+            "n": 15,
+            "net": 0,
+            "net_leave_one": [
+              0,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 0
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 7,
+              "gain": 4,
+              "harm": 3,
+              "net": 1,
+              "pp": 6.667,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 4,
+              "gain": 1,
+              "harm": 3,
+              "net": -2,
+              "pp": -13.333,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 5,
+              "gain": 1,
+              "harm": 4,
+              "net": -3,
+              "pp": -20.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 0,
+            "before": 4,
+            "both": 0,
+            "correct_delta": [
+              1,
+              -2,
+              -3
+            ],
+            "groups": 14,
+            "max_new": 0,
+            "n": 15,
+            "net": -4,
+            "net_leave_one": [
+              -4,
+              -3
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "rescued": 4
+          }
+        }
+      },
+      "direct_tokens": [
+        3786,
+        3636,
+        17136
+      ],
+      "groups": 14,
+      "n": 15,
+      "scores": {
+        "D85": {
+          "all_correct": 5,
+          "correct": [
+            12,
+            9,
+            8
+          ],
+          "explicit_wrong": 0,
+          "failed": 0,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "P": {
+          "all_correct": 5,
+          "correct": [
+            12,
+            9,
+            8
+          ],
+          "explicit_wrong": 0,
+          "failed": 0,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "all_correct": 11,
+          "correct": [
+            11,
+            11,
+            11
+          ],
+          "explicit_wrong": 4,
+          "failed": 4,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "none": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 24,
+              "ci95_pp": [
+                -37.293,
+                0.0
+              ],
+              "gain": 7,
+              "group_pp": -16.0,
+              "harm": 17,
+              "max_drop": -7,
+              "min_drop": -11,
+              "negative": 15,
+              "net": -10,
+              "positive": 7,
+              "pp": -18.868,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 22,
+              "ci95_pp": [
+                -28.302,
+                5.882
+              ],
+              "gain": 8,
+              "group_pp": -9.667,
+              "harm": 14,
+              "max_drop": -5,
+              "min_drop": -7,
+              "negative": 14,
+              "net": -6,
+              "positive": 8,
+              "pp": -11.321,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 24,
+              "ci95_pp": [
+                -34.0,
+                0.0
+              ],
+              "gain": 7,
+              "group_pp": -17.0,
+              "harm": 16,
+              "max_drop": -8,
+              "min_drop": -10,
+              "negative": 16,
+              "net": -9,
+              "positive": 7,
+              "pp": -16.981,
+              "tie_harm": 2,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 3,
+            "before": 12,
+            "both": 1,
+            "ci95_pp": [
+              -30.0,
+              -5.355
+            ],
+            "correct_delta": [
+              -10,
+              -6,
+              -9
+            ],
+            "groups": 50,
+            "max_new": 1,
+            "n": 53,
+            "net": -9,
+            "net_leave_one": [
+              -10,
+              -8
+            ],
+            "new": 2,
+            "new_explicit": 2,
+            "new_from_hits": [
+              0,
+              0,
+              2
+            ],
+            "new_groups": 2,
+            "pp": -16.981,
+            "rescued": 11
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 24,
+              "ci95_pp": [
+                0.0,
+                37.293
+              ],
+              "gain": 17,
+              "group_pp": 16.0,
+              "harm": 7,
+              "max_drop": 11,
+              "min_drop": 7,
+              "negative": 7,
+              "net": 10,
+              "positive": 15,
+              "pp": 18.868,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 22,
+              "ci95_pp": [
+                -5.882,
+                28.302
+              ],
+              "gain": 14,
+              "group_pp": 9.667,
+              "harm": 8,
+              "max_drop": 7,
+              "min_drop": 5,
+              "negative": 8,
+              "net": 6,
+              "positive": 14,
+              "pp": 11.321,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 24,
+              "ci95_pp": [
+                0.0,
+                34.0
+              ],
+              "gain": 16,
+              "group_pp": 17.0,
+              "harm": 7,
+              "max_drop": 10,
+              "min_drop": 8,
+              "negative": 7,
+              "net": 9,
+              "positive": 16,
+              "pp": 16.981,
+              "tie_harm": 0,
+              "tie_rescued": 2
+            }
+          ],
+          "shared": {
+            "after": 12,
+            "before": 3,
+            "both": 1,
+            "ci95_pp": [
+              5.355,
+              30.0
+            ],
+            "correct_delta": [
+              10,
+              6,
+              9
+            ],
+            "groups": 50,
+            "max_new": 1,
+            "n": 53,
+            "net": 9,
+            "net_leave_one": [
+              8,
+              10
+            ],
+            "new": 11,
+            "new_explicit": 11,
+            "new_from_hits": [
+              4,
+              3,
+              4
+            ],
+            "new_groups": 11,
+            "pp": 16.981,
+            "rescued": 2
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": 0.0,
+              "harm": 0,
+              "max_drop": 0,
+              "min_drop": 0,
+              "negative": 0,
+              "net": 0,
+              "positive": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": 0.0,
+              "harm": 0,
+              "max_drop": 0,
+              "min_drop": 0,
+              "negative": 0,
+              "net": 0,
+              "positive": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": 0.0,
+              "harm": 0,
+              "max_drop": 0,
+              "min_drop": 0,
+              "negative": 0,
+              "net": 0,
+              "positive": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 12,
+            "before": 12,
+            "both": 12,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "correct_delta": [
+              0,
+              0,
+              0
+            ],
+            "groups": 50,
+            "max_new": 0,
+            "n": 53,
+            "net": 0,
+            "net_leave_one": [
+              0,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "pp": 0.0,
+            "rescued": 0
+          }
+        }
+      },
+      "direct_tokens": [
+        23460,
+        22932,
+        165318
+      ],
+      "groups": 50,
+      "n": 53,
+      "scores": {
+        "D85": {
+          "all_correct": 13,
+          "correct": [
+            31,
+            35,
+            32
+          ],
+          "explicit_wrong": 3,
+          "failed": 3,
+          "unanswered": [
+            0,
+            0,
+            3
+          ]
+        },
+        "P": {
+          "all_correct": 41,
+          "correct": [
+            41,
+            41,
+            41
+          ],
+          "explicit_wrong": 12,
+          "failed": 12,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        },
+        "S": {
+          "all_correct": 41,
+          "correct": [
+            41,
+            41,
+            41
+          ],
+          "explicit_wrong": 12,
+          "failed": 12,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "partial": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 15,
+              "ci95_pp": [
+                -25.806,
+                21.212
+              ],
+              "gain": 7,
+              "group_pp": -3.226,
+              "harm": 8,
+              "max_drop": 0,
+              "min_drop": -2,
+              "negative": 8,
+              "net": -1,
+              "positive": 7,
+              "pp": -3.125,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 9,
+              "ci95_pp": [
+                -32.258,
+                3.03
+              ],
+              "gain": 2,
+              "group_pp": -14.516,
+              "harm": 7,
+              "max_drop": -4,
+              "min_drop": -6,
+              "negative": 7,
+              "net": -5,
+              "positive": 2,
+              "pp": -15.625,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 12,
+              "ci95_pp": [
+                -39.394,
+                -3.125
+              ],
+              "gain": 2,
+              "group_pp": -20.968,
+              "harm": 9,
+              "max_drop": -6,
+              "min_drop": -8,
+              "negative": 9,
+              "net": -7,
+              "positive": 2,
+              "pp": -21.875,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 2,
+            "before": 8,
+            "both": 1,
+            "ci95_pp": [
+              -35.484,
+              -3.125
+            ],
+            "correct_delta": [
+              -1,
+              -5,
+              -7
+            ],
+            "groups": 31,
+            "max_new": 1,
+            "n": 32,
+            "net": -6,
+            "net_leave_one": [
+              -7,
+              -5
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "pp": -18.75,
+            "rescued": 7
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": 0.0,
+              "harm": 0,
+              "max_drop": 0,
+              "min_drop": 0,
+              "negative": 0,
+              "net": 0,
+              "positive": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": 0.0,
+              "harm": 0,
+              "max_drop": 0,
+              "min_drop": 0,
+              "negative": 0,
+              "net": 0,
+              "positive": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 0,
+              "ci95_pp": [
+                0.0,
+                0.0
+              ],
+              "gain": 0,
+              "group_pp": 0.0,
+              "harm": 0,
+              "max_drop": 0,
+              "min_drop": 0,
+              "negative": 0,
+              "net": 0,
+              "positive": 0,
+              "pp": 0.0,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 2,
+            "before": 2,
+            "both": 2,
+            "ci95_pp": [
+              0.0,
+              0.0
+            ],
+            "correct_delta": [
+              0,
+              0,
+              0
+            ],
+            "groups": 31,
+            "max_new": 0,
+            "n": 32,
+            "net": 0,
+            "net_leave_one": [
+              0,
+              0
+            ],
+            "new": 0,
+            "new_explicit": 0,
+            "new_from_hits": [
+              0,
+              0,
+              0
+            ],
+            "new_groups": 0,
+            "pp": 0.0,
+            "rescued": 0
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 15,
+              "ci95_pp": [
+                -25.806,
+                21.212
+              ],
+              "gain": 7,
+              "group_pp": -3.226,
+              "harm": 8,
+              "max_drop": 0,
+              "min_drop": -2,
+              "negative": 8,
+              "net": -1,
+              "positive": 7,
+              "pp": -3.125,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 9,
+              "ci95_pp": [
+                -32.258,
+                3.03
+              ],
+              "gain": 2,
+              "group_pp": -14.516,
+              "harm": 7,
+              "max_drop": -4,
+              "min_drop": -6,
+              "negative": 7,
+              "net": -5,
+              "positive": 2,
+              "pp": -15.625,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 12,
+              "ci95_pp": [
+                -39.394,
+                -3.125
+              ],
+              "gain": 2,
+              "group_pp": -20.968,
+              "harm": 9,
+              "max_drop": -6,
+              "min_drop": -8,
+              "negative": 9,
+              "net": -7,
+              "positive": 2,
+              "pp": -21.875,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 2,
+            "before": 8,
+            "both": 1,
+            "ci95_pp": [
+              -35.484,
+              -3.125
+            ],
+            "correct_delta": [
+              -1,
+              -5,
+              -7
+            ],
+            "groups": 31,
+            "max_new": 1,
+            "n": 32,
+            "net": -6,
+            "net_leave_one": [
+              -7,
+              -5
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "pp": -18.75,
+            "rescued": 7
+          }
+        }
+      },
+      "direct_tokens": [
+        12442,
+        12122,
+        83754
+      ],
+      "groups": 31,
+      "n": 32,
+      "scores": {
+        "D85": {
+          "all_correct": 10,
+          "correct": [
+            23,
+            19,
+            17
+          ],
+          "explicit_wrong": 2,
+          "failed": 2,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "P": {
+          "all_correct": 10,
+          "correct": [
+            23,
+            19,
+            17
+          ],
+          "explicit_wrong": 2,
+          "failed": 2,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "S": {
+          "all_correct": 24,
+          "correct": [
+            24,
+            24,
+            24
+          ],
+          "explicit_wrong": 8,
+          "failed": 8,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "single": {
+      "changes": {
+        "D85-S": {
+          "models": [
+            {
+              "changed": 39,
+              "ci95_pp": [
+                -28.049,
+                2.41
+              ],
+              "gain": 14,
+              "group_pp": -12.5,
+              "harm": 25,
+              "max_drop": -8,
+              "min_drop": -13,
+              "negative": 23,
+              "net": -11,
+              "positive": 13,
+              "pp": -12.941,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 31,
+              "ci95_pp": [
+                -25.61,
+                0.0
+              ],
+              "gain": 10,
+              "group_pp": -12.917,
+              "harm": 21,
+              "max_drop": -10,
+              "min_drop": -13,
+              "negative": 21,
+              "net": -11,
+              "positive": 9,
+              "pp": -12.941,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 36,
+              "ci95_pp": [
+                -32.144,
+                -5.814
+              ],
+              "gain": 9,
+              "group_pp": -20.0,
+              "harm": 25,
+              "max_drop": -15,
+              "min_drop": -18,
+              "negative": 25,
+              "net": -16,
+              "positive": 8,
+              "pp": -18.824,
+              "tie_harm": 2,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 5,
+            "before": 20,
+            "both": 2,
+            "ci95_pp": [
+              -28.235,
+              -7.229
+            ],
+            "correct_delta": [
+              -11,
+              -11,
+              -16
+            ],
+            "groups": 80,
+            "max_new": 1,
+            "n": 85,
+            "net": -15,
+            "net_leave_one": [
+              -16,
+              -13
+            ],
+            "new": 3,
+            "new_explicit": 3,
+            "new_from_hits": [
+              0,
+              0,
+              3
+            ],
+            "new_groups": 3,
+            "pp": -17.647,
+            "rescued": 18
+          }
+        },
+        "P-D85": {
+          "models": [
+            {
+              "changed": 24,
+              "ci95_pp": [
+                0.0,
+                23.596
+              ],
+              "gain": 17,
+              "group_pp": 10.625,
+              "harm": 7,
+              "max_drop": 11,
+              "min_drop": 7,
+              "negative": 7,
+              "net": 10,
+              "positive": 15,
+              "pp": 11.765,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 22,
+              "ci95_pp": [
+                -3.571,
+                17.647
+              ],
+              "gain": 14,
+              "group_pp": 6.667,
+              "harm": 8,
+              "max_drop": 7,
+              "min_drop": 5,
+              "negative": 8,
+              "net": 6,
+              "positive": 14,
+              "pp": 7.059,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 24,
+              "ci95_pp": [
+                0.0,
+                21.687
+              ],
+              "gain": 16,
+              "group_pp": 11.25,
+              "harm": 7,
+              "max_drop": 10,
+              "min_drop": 8,
+              "negative": 7,
+              "net": 9,
+              "positive": 16,
+              "pp": 10.588,
+              "tie_harm": 0,
+              "tie_rescued": 2
+            }
+          ],
+          "shared": {
+            "after": 14,
+            "before": 5,
+            "both": 3,
+            "ci95_pp": [
+              2.439,
+              18.752
+            ],
+            "correct_delta": [
+              10,
+              6,
+              9
+            ],
+            "groups": 80,
+            "max_new": 1,
+            "n": 85,
+            "net": 9,
+            "net_leave_one": [
+              8,
+              10
+            ],
+            "new": 11,
+            "new_explicit": 11,
+            "new_from_hits": [
+              4,
+              3,
+              4
+            ],
+            "new_groups": 11,
+            "pp": 10.588,
+            "rescued": 2
+          }
+        },
+        "P-S": {
+          "models": [
+            {
+              "changed": 15,
+              "ci95_pp": [
+                -10.227,
+                7.692
+              ],
+              "gain": 7,
+              "group_pp": -1.875,
+              "harm": 8,
+              "max_drop": 0,
+              "min_drop": -2,
+              "negative": 8,
+              "net": -1,
+              "positive": 7,
+              "pp": -1.176,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 9,
+              "ci95_pp": [
+                -12.941,
+                1.124
+              ],
+              "gain": 2,
+              "group_pp": -6.25,
+              "harm": 7,
+              "max_drop": -4,
+              "min_drop": -6,
+              "negative": 7,
+              "net": -5,
+              "positive": 2,
+              "pp": -5.882,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            },
+            {
+              "changed": 12,
+              "ci95_pp": [
+                -16.049,
+                -1.163
+              ],
+              "gain": 2,
+              "group_pp": -8.75,
+              "harm": 9,
+              "max_drop": -6,
+              "min_drop": -8,
+              "negative": 9,
+              "net": -7,
+              "positive": 2,
+              "pp": -8.235,
+              "tie_harm": 0,
+              "tie_rescued": 0
+            }
+          ],
+          "shared": {
+            "after": 14,
+            "before": 20,
+            "both": 13,
+            "ci95_pp": [
+              -13.58,
+              -1.163
+            ],
+            "correct_delta": [
+              -1,
+              -5,
+              -7
+            ],
+            "groups": 80,
+            "max_new": 1,
+            "n": 85,
+            "net": -6,
+            "net_leave_one": [
+              -7,
+              -5
+            ],
+            "new": 1,
+            "new_explicit": 1,
+            "new_from_hits": [
+              0,
+              0,
+              1
+            ],
+            "new_groups": 1,
+            "pp": -7.059,
+            "rescued": 7
+          }
+        }
+      },
+      "direct_tokens": [
+        35902,
+        35054,
+        249072
+      ],
+      "groups": 80,
+      "n": 85,
+      "scores": {
+        "D85": {
+          "all_correct": 23,
+          "correct": [
+            54,
+            54,
+            49
+          ],
+          "explicit_wrong": 5,
+          "failed": 5,
+          "unanswered": [
+            0,
+            0,
+            4
+          ]
+        },
+        "P": {
+          "all_correct": 51,
+          "correct": [
+            64,
+            60,
+            58
+          ],
+          "explicit_wrong": 14,
+          "failed": 14,
+          "unanswered": [
+            0,
+            0,
+            1
+          ]
+        },
+        "S": {
+          "all_correct": 65,
+          "correct": [
+            65,
+            65,
+            65
+          ],
+          "explicit_wrong": 20,
+          "failed": 20,
+          "unanswered": [
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "pins": {
+    "D85": "df9b429a1fcb83d99af785d24ee43837609476c9cf9f2ee6f4e36166911aa90c",
+    "P": "f49ef25cb7bcbacba83b104f5b3e3636a2e81cdfcdb3cef9feabd158ab90927f",
+    "S": "dbf64ba21adffb3ea21e625cb80ec1ada465078c2bfa4ba0ba0d296f20984276"
+  },
+  "protocol": "84cbfb967b0f102c27c5443035c7f29143f8acd65913d668242fdf875fa75875",
+  "seed": 17,
+  "selected": "2bd4a5ac63e885c4e71456c45542c52b9ca129b77570a4c79dfd5d3b7a0c679e",
+  "split": "exposed_mirrorqa_train"
+}
