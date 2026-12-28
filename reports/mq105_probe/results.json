@@ -1,0 +1,629 @@
+{
+  "action": {
+    "all": {
+      "E_to_Z": {
+        "after": 330,
+        "before": 325,
+        "ci95_pp": [
+          -3.139,
+          5.568
+        ],
+        "gain": 47,
+        "harm": 42,
+        "net": 5,
+        "pp": 1.149
+      },
+      "F_to_Z": {
+        "after": 330,
+        "before": 300,
+        "ci95_pp": [
+          2.127,
+          11.816
+        ],
+        "gain": 66,
+        "harm": 36,
+        "net": 30,
+        "pp": 6.897
+      },
+      "n": 435,
+      "unknown": {
+        "full": 0,
+        "zoom": 0
+      }
+    },
+    "foot": {
+      "E_to_Z": {
+        "after": 118,
+        "before": 114,
+        "ci95_pp": [
+          -5.495,
+          10.345
+        ],
+        "gain": 25,
+        "harm": 21,
+        "net": 4,
+        "pp": 2.381
+      },
+      "F_to_Z": {
+        "after": 118,
+        "before": 110,
+        "ci95_pp": [
+          -3.822,
+          13.245
+        ],
+        "gain": 29,
+        "harm": 21,
+        "net": 8,
+        "pp": 4.762
+      },
+      "n": 168,
+      "unknown": {
+        "full": 0,
+        "zoom": 0
+      }
+    },
+    "hand": {
+      "E_to_Z": {
+        "after": 153,
+        "before": 156,
+        "ci95_pp": [
+          -7.429,
+          4.082
+        ],
+        "gain": 11,
+        "harm": 14,
+        "net": -3,
+        "pp": -1.63
+      },
+      "F_to_Z": {
+        "after": 153,
+        "before": 138,
+        "ci95_pp": [
+          2.222,
+          14.516
+        ],
+        "gain": 22,
+        "harm": 7,
+        "net": 15,
+        "pp": 8.152
+      },
+      "n": 184,
+      "unknown": {
+        "full": 0,
+        "zoom": 0
+      }
+    },
+    "leg": {
+      "E_to_Z": {
+        "after": 59,
+        "before": 55,
+        "ci95_pp": [
+          -5.882,
+          15.217
+        ],
+        "gain": 11,
+        "harm": 7,
+        "net": 4,
+        "pp": 4.819
+      },
+      "F_to_Z": {
+        "after": 59,
+        "before": 52,
+        "ci95_pp": [
+          -3.659,
+          20.238
+        ],
+        "gain": 15,
+        "harm": 8,
+        "net": 7,
+        "pp": 8.434
+      },
+      "n": 83,
+      "unknown": {
+        "full": 0,
+        "zoom": 0
+      }
+    }
+  },
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 17
+  },
+  "capture": {
+    "cuda": "12.4",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "inputs": 1824,
+    "load_s": 18.82,
+    "peak_mib": 18285.6,
+    "probe_s": 126.89,
+    "rows": 477,
+    "tiles": 2096,
+    "versions": {
+      "numpy": "1.26.4",
+      "pillow": "10.4.0",
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.3"
+    }
+  },
+  "comparisons": {
+    "E_to_agent": {
+      "after": 418,
+      "before": 414,
+      "ci95_pp": [
+        -2.073,
+        3.472
+      ],
+      "gain": 36,
+      "harm": 32,
+      "net": 4,
+      "pp": 0.657
+    },
+    "all_to_agent": {
+      "after": 418,
+      "before": 421,
+      "ci95_pp": [
+        -2.729,
+        1.672
+      ],
+      "gain": 20,
+      "harm": 23,
+      "net": -3,
+      "pp": -0.493
+    },
+    "control_to_agent": {
+      "after": 418,
+      "before": 410,
+      "ci95_pp": [
+        -0.659,
+        3.405
+      ],
+      "gain": 24,
+      "harm": 16,
+      "net": 8,
+      "pp": 1.314
+    },
+    "identity_to_agent": {
+      "after": 418,
+      "before": 417,
+      "ci95_pp": [
+        -2.0,
+        2.402
+      ],
+      "gain": 23,
+      "harm": 22,
+      "net": 1,
+      "pp": 0.164
+    },
+    "margin_to_agent": {
+      "after": 418,
+      "before": 420,
+      "ci95_pp": [
+        -1.97,
+        1.305
+      ],
+      "gain": 12,
+      "harm": 14,
+      "net": -2,
+      "pp": -0.328
+    },
+    "random_to_agent": {
+      "after": 418,
+      "before": 423,
+      "ci95_pp": [
+        -2.932,
+        1.336
+      ],
+      "gain": 17,
+      "harm": 22,
+      "net": -5,
+      "pp": -0.821
+    },
+    "restore_to_agent": {
+      "after": 418,
+      "before": 417,
+      "ci95_pp": [
+        -2.097,
+        2.53
+      ],
+      "gain": 25,
+      "harm": 24,
+      "net": 1,
+      "pp": 0.164
+    },
+    "restore_to_identity": {
+      "after": 417,
+      "before": 417,
+      "ci95_pp": [
+        -0.646,
+        0.669
+      ],
+      "gain": 2,
+      "harm": 2,
+      "net": 0,
+      "pp": 0.0
+    }
+  },
+  "design": {
+    "code": "3f23930dee7e60402a190677cc70c8cba90adb7e31dbee30371b0ebe94566a61",
+    "protocol": "681beba031f3c9d5dfb0e75b24278a11f44ec969c65c53cf46c88d4113c9e949",
+    "sources": {
+      "body": "dd1d05f55e830cb1d63c769c3e83df83957c1716a7292cff896315aef64e5cfa",
+      "decode": "99def0275e77b0c4c2a218df3b8f3e11b91a5ca00ebc59682979aa682f344946",
+      "hands": "a2a18dae3500a380b4ce86b6271d2be76709e31fb61cb5a771af6247738471ea",
+      "index": "2a90eb33cf5e66751db06e147f626236b4ff20661772c6d8b17fce881e490b64",
+      "lower": "1ee941ebe7e70bdf69ec03261df15649704b84ecbad9d3b21137d282b648ce10",
+      "qwen": "2b6bdd7d23a1801d407304fb0311260fae5ddd8f991d75dd7590a002cc875146"
+    }
+  },
+  "input_sha": "2ba1cdbcd8f9d485bdd6f83e3896a0841e10a18887bf3f572553b8cbde464180",
+  "localization": {
+    "all": {
+      "intern": {
+        "after": 417,
+        "before": 414,
+        "ci95_pp": [
+          -0.865,
+          1.896
+        ],
+        "gain": 11,
+        "harm": 8,
+        "net": 3,
+        "pp": 0.493,
+        "rescued_subset": [
+          24,
+          27
+        ]
+      },
+      "n": 609,
+      "paired": 435,
+      "q4": {
+        "after": 428,
+        "before": 430,
+        "ci95_pp": [
+          -1.98,
+          1.286
+        ],
+        "gain": 11,
+        "harm": 13,
+        "net": -2,
+        "pp": -0.328,
+        "rescued_subset": [
+          26,
+          24
+        ]
+      },
+      "q8": {
+        "after": 428,
+        "before": 425,
+        "ci95_pp": [
+          -1.305,
+          2.265
+        ],
+        "gain": 15,
+        "harm": 12,
+        "net": 3,
+        "pp": 0.493,
+        "rescued_subset": [
+          22,
+          25
+        ]
+      },
+      "reasons": {
+        "close": 10,
+        "left": 13,
+        "missing": 97,
+        "no_pair": 21,
+        "none": 5,
+        "right": 28
+      },
+      "recovered": 42,
+      "remaining": 132
+    },
+    "foot": {
+      "intern": {
+        "after": 152,
+        "before": 148,
+        "ci95_pp": [
+          -0.797,
+          4.255
+        ],
+        "gain": 7,
+        "harm": 3,
+        "net": 4,
+        "pp": 1.633,
+        "rescued_subset": [
+          13,
+          17
+        ]
+      },
+      "n": 245,
+      "paired": 168,
+      "q4": {
+        "after": 149,
+        "before": 145,
+        "ci95_pp": [
+          -1.667,
+          4.762
+        ],
+        "gain": 10,
+        "harm": 6,
+        "net": 4,
+        "pp": 1.633,
+        "rescued_subset": [
+          12,
+          16
+        ]
+      },
+      "q8": {
+        "after": 153,
+        "before": 148,
+        "ci95_pp": [
+          -1.277,
+          5.405
+        ],
+        "gain": 10,
+        "harm": 5,
+        "net": 5,
+        "pp": 2.041,
+        "rescued_subset": [
+          13,
+          18
+        ]
+      },
+      "reasons": {
+        "missing": 60,
+        "no_pair": 17
+      },
+      "recovered": 24,
+      "remaining": 53
+    },
+    "hand": {
+      "intern": {
+        "after": 189,
+        "before": 191,
+        "ci95_pp": [
+          -2.137,
+          0.0
+        ],
+        "gain": 0,
+        "harm": 2,
+        "net": -2,
+        "pp": -0.833,
+        "rescued_subset": [
+          6,
+          4
+        ]
+      },
+      "n": 240,
+      "paired": 184,
+      "q4": {
+        "after": 194,
+        "before": 195,
+        "ci95_pp": [
+          -1.31,
+          0.0
+        ],
+        "gain": 0,
+        "harm": 1,
+        "net": -1,
+        "pp": -0.417,
+        "rescued_subset": [
+          4,
+          3
+        ]
+      },
+      "q8": {
+        "after": 191,
+        "before": 194,
+        "ci95_pp": [
+          -3.2,
+          0.422
+        ],
+        "gain": 1,
+        "harm": 4,
+        "net": -3,
+        "pp": -1.25,
+        "rescued_subset": [
+          4,
+          1
+        ]
+      },
+      "reasons": {
+        "close": 10,
+        "left": 13,
+        "none": 5,
+        "right": 28
+      },
+      "recovered": 6,
+      "remaining": 50
+    },
+    "leg": {
+      "intern": {
+        "after": 76,
+        "before": 75,
+        "ci95_pp": [
+          -3.333,
+          4.918
+        ],
+        "gain": 4,
+        "harm": 3,
+        "net": 1,
+        "pp": 0.806,
+        "rescued_subset": [
+          5,
+          6
+        ]
+      },
+      "n": 124,
+      "paired": 83,
+      "q4": {
+        "after": 85,
+        "before": 90,
+        "ci95_pp": [
+          -8.333,
+          0.0
+        ],
+        "gain": 1,
+        "harm": 6,
+        "net": -5,
+        "pp": -4.032,
+        "rescued_subset": [
+          10,
+          5
+        ]
+      },
+      "q8": {
+        "after": 84,
+        "before": 83,
+        "ci95_pp": [
+          -3.252,
+          5.0
+        ],
+        "gain": 4,
+        "harm": 3,
+        "net": 1,
+        "pp": 0.806,
+        "rescued_subset": [
+          5,
+          6
+        ]
+      },
+      "reasons": {
+        "missing": 37,
+        "no_pair": 4
+      },
+      "recovered": 12,
+      "remaining": 29
+    }
+  },
+  "model": "9bb6a56ad9cc69db95e2d4eeb15a52bbcac4ef79",
+  "policies": {
+    "E": {
+      "correct": 414,
+      "inputs": 1218,
+      "parts": {
+        "foot": 148,
+        "hand": 191,
+        "leg": 75
+      },
+      "requests": 0,
+      "tokens": 1915042,
+      "unknown": 13
+    },
+    "agent": {
+      "correct": 418,
+      "inputs": 1540,
+      "parts": {
+        "foot": 153,
+        "hand": 189,
+        "leg": 76
+      },
+      "requests": 119,
+      "tokens": 2098938,
+      "unknown": 10
+    },
+    "all": {
+      "correct": 421,
+      "inputs": 2164,
+      "parts": {
+        "foot": 154,
+        "hand": 186,
+        "leg": 81
+      },
+      "requests": 431,
+      "tokens": 2320084,
+      "unknown": 10
+    },
+    "control": {
+      "correct": 410,
+      "inputs": 1540,
+      "parts": {
+        "foot": 148,
+        "hand": 186,
+        "leg": 76
+      },
+      "requests": 119,
+      "tokens": 2098938,
+      "unknown": 10
+    },
+    "identity": {
+      "correct": 417,
+      "inputs": 1302,
+      "parts": {
+        "foot": 151,
+        "hand": 189,
+        "leg": 77
+      },
+      "requests": 0,
+      "tokens": 2014568,
+      "unknown": 10
+    },
+    "margin": {
+      "correct": 420,
+      "inputs": 1540,
+      "parts": {
+        "foot": 152,
+        "hand": 192,
+        "leg": 76
+      },
+      "requests": 119,
+      "tokens": 2099152,
+      "unknown": 10
+    },
+    "random": {
+      "correct": 423,
+      "inputs": 1540,
+      "parts": {
+        "foot": 157,
+        "hand": 188,
+        "leg": 78
+      },
+      "requests": 119,
+      "tokens": 2098992,
+      "unknown": 10
+    },
+    "restore": {
+      "correct": 417,
+      "inputs": 1302,
+      "parts": {
+        "foot": 152,
+        "hand": 189,
+        "leg": 76
+      },
+      "requests": 0,
+      "tokens": 2014568,
+      "unknown": 10
+    }
+  },
+  "raw_sha": "7f6d7670ea607f668901ecc12e16b902cab6fc70571eddab68a17e4b99efeb68",
+  "scorer": "78ca41d40e8a8a8cc276e1d15635863ad6088fc1509ff9c8dc7f22298d176088",
+  "support": {
+    "agent": 119,
+    "eligible": 431,
+    "identity": 4,
+    "margin": 119,
+    "matched": 262,
+    "pair": 435,
+    "random": 119,
+    "recovered": 42
+  },
+  "upper": {
+    "both_budget": {
+      "available": 56,
+      "correct": 473,
+      "gain": 56,
+      "selected": 26
+    },
+    "fallback_errors": 85,
+    "residual": 126,
+    "residual_pair": 52,
+    "restored_errors": 82,
+    "unconstrained": 483,
+    "zoom_budget": {
+      "available": 46,
+      "correct": 463,
+      "gain": 46,
+      "selected": 23
+    }
+  }
+}
