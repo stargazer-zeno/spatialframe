@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 375" width="980" height="375" role="img" aria-labelledby="title desc">
+<title id="title">HICO 训练组的遮挡响应与全量持物侧准确率差</title>
+<desc id="desc">4B 和 8B 的目标证据响应均值为正，置信区间都跨过零。将该响应加回原图后两模型都少答对两张，仅遮对照区分别多答对两张和一张。</desc>
+<rect width="980" height="375" rx="14" fill="#f5f8fa"/>
+<g font-family="system-ui,'Noto Sans CJK SC',sans-serif" fill="#16324c">
+<text x="26" y="39" font-weight="700" font-size="22">遮挡对模型有影响，直接加回分差却多错了两张</text>
+<rect x="22" y="62" width="408" height="246" rx="8" fill="white"/>
+<rect x="444" y="62" width="514" height="246" rx="8" fill="white"/>
+<g font-size="16" font-weight="600">
+<text x="44" y="93">76 张可干预照片 · 正确侧分差变化</text>
+<text x="464" y="93">242 张完整迁移组 · 持物侧准确率差（百分点）</text>
+</g>
+<g stroke="#c5d1da" stroke-dasharray="4 4"><path d="M156 111V265M774 111V265"/></g>
+<g fill="#3e596c" font-size="15">
+<text x="47" y="157">4B</text><text x="47" y="230">8B</text>
+<text x="462" y="135">4B　加回分差</text><text x="462" y="169">8B　加回分差</text>
+<text x="462" y="219">4B　只遮对照</text><text x="462" y="253">8B　只遮对照</text>
+<g text-anchor="middle"><text x="156" y="289">0</text><text x="256" y="289">0.5</text><text x="356" y="289">1</text>
+<text x="590" y="289">−4</text><text x="682" y="289">−2</text><text x="774" y="289">0</text><text x="866" y="289">+2</text></g>
+</g>
+<g stroke-width="3" stroke-linecap="round">
+<g stroke="#316694" fill="#316694"><path d="M142.76 152H229.16M152.02 225H368.49"/><circle cx="184" cy="152" r="5"/><circle cx="267.09" cy="225" r="5"/></g>
+<g stroke="#b8432e" fill="#b8432e"><path d="M652.28 130H805.42M616.91 164H854.68"/><circle cx="736" cy="130" r="4"/><circle cx="736" cy="164" r="4"/></g>
+<g stroke="#08765d" fill="#08765d"><path d="M774 214H864.62M689.59 248H885.04"/><circle cx="812" cy="214" r="4"/><circle cx="793" cy="248" r="4"/></g>
+</g>
+<g font-size="15" font-weight="600" text-anchor="middle">
+<text x="184" y="135">+0.14</text><text x="267" y="208">+0.56</text>
+<text x="920" y="135">−0.83</text><text x="920" y="169">−0.83</text>
+<text x="920" y="219">+0.83</text><text x="920" y="253">+0.41</text>
+</g>
+<text x="28" y="343" font-size="15">点为均值或准确率差，线为按物名重抽的 95% 区间。左右两图的单位和分母不同。右图以中性代号原图为基线。</text>
+</g>
+</svg>
