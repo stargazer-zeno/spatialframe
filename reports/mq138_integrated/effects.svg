@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="500" viewBox="0 0 1060 500" role="img">
+  <title>Accuracy gains and shared misses on MirrorQA</title>
+  <desc>Full improves on M by 8 to 10 questions. All three models miss 68 questions with Full, 70 with M and 52 with X.</desc>
+  <rect x="0" y="0" width="1060" height="500" fill="#f3f6f9" />
+  <text x="27" y="39" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" text-anchor="start">Pose assistance improves individual scores but leaves shared errors</text>
+  <text x="28" y="65" fill="#486176" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="start">MirrorQA training replay   /   609 questions   /   484 groups   /   all three models share the same pose observations</text>
+  <rect x="22" y="90" width="582" height="317" fill="white" />
+  <rect x="616" y="90" width="422" height="317" fill="white" />
+  <text x="42" y="122" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start">Accuracy gain over the previous policy M</text>
+  <text x="42" y="148" fill="#486176" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start">Percentage points with paired 95% group bootstrap intervals</text>
+  <text x="636" y="122" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="19" font-weight="700" text-anchor="start">Questions all three models missed</text>
+  <text x="636" y="148" fill="#486176" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start">Unanswered questions count as misses</text>
+  <line x1="193" x2="193" y1="165" y2="364" stroke="#8499ab" stroke-width="1" stroke-dasharray="5,4" />
+  <text x="193" y="388" fill="#486176" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle">0</text>
+  <line x1="293" x2="293" y1="165" y2="364" stroke="#e0e9f0" stroke-width="1" stroke-dasharray="5,4" />
+  <text x="293" y="388" fill="#486176" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle">1</text>
+  <line x1="393" x2="393" y1="165" y2="364" stroke="#e0e9f0" stroke-width="1" stroke-dasharray="5,4" />
+  <text x="393" y="388" fill="#486176" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle">2</text>
+  <line x1="493" x2="493" y1="165" y2="364" stroke="#e0e9f0" stroke-width="1" stroke-dasharray="5,4" />
+  <text x="493" y="388" fill="#486176" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" text-anchor="middle">3</text>
+  <text x="42" y="203" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start">Qwen3.5 4B</text>
+  <line x1="242.1" x2="495.13" y1="197" y2="197" stroke="#006c59" stroke-width="3" />
+  <line x1="242.1" x2="242.1" y1="191" y2="203" stroke="#006c59" stroke-width="2" />
+  <line x1="495.13" x2="495.13" y1="191" y2="203" stroke="#006c59" stroke-width="2" />
+  <circle cx="357.2" cy="197" r="8" fill="#006c59" />
+  <text x="582" y="203" fill="#006c59" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end">+1.64</text>
+  <text x="42" y="269" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start">Qwen3-VL 8B</text>
+  <line x1="209.98" x2="456.54" y1="263" y2="263" stroke="#006c59" stroke-width="3" />
+  <line x1="209.98" x2="209.98" y1="257" y2="269" stroke="#006c59" stroke-width="2" />
+  <line x1="456.54" x2="456.54" y1="257" y2="269" stroke="#006c59" stroke-width="2" />
+  <circle cx="324.36" cy="263" r="8" fill="#006c59" />
+  <text x="582" y="269" fill="#006c59" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end">+1.31</text>
+  <text x="42" y="335" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="600" text-anchor="start">InternVL3.5 8B</text>
+  <line x1="209.07999999999998" x2="451.37" y1="329" y2="329" stroke="#006c59" stroke-width="3" />
+  <line x1="209.07999999999998" x2="209.07999999999998" y1="323" y2="335" stroke="#006c59" stroke-width="2" />
+  <line x1="451.37" x2="451.37" y1="323" y2="335" stroke="#006c59" stroke-width="2" />
+  <circle cx="324.36" cy="329" r="8" fill="#006c59" />
+  <text x="582" y="335" fill="#006c59" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end">+1.31</text>
+  <text x="636" y="196" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start">Direct</text>
+  <rect x="802" y="182" width="175" height="18" fill="#eef3f7" />
+  <rect x="802" y="182" width="157.5" height="18" fill="#2d6096" />
+  <text x="1014" y="197" fill="#2d6096" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end">63</text>
+  <text x="636" y="242" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start">Anonymous marks</text>
+  <rect x="802" y="228" width="175" height="18" fill="#eef3f7" />
+  <rect x="802" y="228" width="137.5" height="18" fill="#2d6096" />
+  <text x="1014" y="243" fill="#2d6096" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end">55</text>
+  <text x="636" y="288" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start">Explicit for IV</text>
+  <rect x="802" y="274" width="175" height="18" fill="#eef3f7" />
+  <rect x="802" y="274" width="130.0" height="18" fill="#2d6096" />
+  <text x="1014" y="289" fill="#2d6096" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end">52</text>
+  <text x="636" y="334" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start">Previous policy</text>
+  <rect x="802" y="320" width="175" height="18" fill="#eef3f7" />
+  <rect x="802" y="320" width="175.0" height="18" fill="#a33814" />
+  <text x="1014" y="335" fill="#a33814" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end">70</text>
+  <text x="636" y="380" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="600" text-anchor="start">Full</text>
+  <rect x="802" y="366" width="175" height="18" fill="#eef3f7" />
+  <rect x="802" y="366" width="170.0" height="18" fill="#006c59" />
+  <text x="1014" y="381" fill="#006c59" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="end">68</text>
+  <text x="29" y="441" fill="#132d46" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="start">Full removes 6 shared misses from M and adds 4. Against X it removes 20 and adds 36.</text>
+  <text x="29" y="472" fill="#486176" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="start">These are development results. All three two-sided group tests for Full versus M have Holm-adjusted p &gt; 0.05.</text>
+</svg>
