@@ -1,0 +1,131 @@
+"""Score locked MQ136 votes on the MQ16 training whitelist and fixed pairs only.
+
+python -B scripts/mq136_score.py MQ16 MQ132 MQ134 RUN PIN NEW_JSON
+Aggregate paired changes by question, prompt and historical connected group.
+"""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from mq8_data import digest
+from mq61_score import array
+from mq77_inputs import seal
+from mq77_policy import require
+from mq101_audit import answers, SEED, REPS
+from mq132_score import pairs
+from mq132_stats import events
+from mq133_stats import bounds, by_prompt
+import mq136_lock as lock
+from mq136_select import scopes
+
+same = np.testing.assert_array_equal
+CONTRASTS = tuple(k+"-M" for k in lock.ARMS[1:]) + ("P-Q", "P-L", "E-EQ", "E-EL", "E-P")
+
+
+def sealed(prior, last, root, pin):
+    meta = seal(root/"blind", pin)
+    require(meta["code"] == digest(Path(lock.__file__)) and meta["prior"] == lock.LAST, "lock version")
+    d, z, old, bills = lock.inputs(prior, last, root, meta["selected"])
+    pred = array(root/"blind/votes.npz")
+    same(pred.pop("ids"), d["ids"])
+    require(tuple(pred) == lock.ARMS, "method set")
+    votes, costs = lock.replay(d, z, old, bills)
+    charged = array(root/"blind/costs.npz")
+    for k in votes:
+        same(votes[k], pred[k])
+        same(costs[k], charged[k])
+    return d, z, pred
+
+
+def sensitivity(delta, groups):
+    """Minimum and maximum net change in raw hits after dropping one group."""
+    labels = np.unique(groups)
+    if len(labels) < 2:
+        return None
+    sums = np.stack([delta[groups != g].sum(0) for g in labels])
+    return [sums.min(0).tolist(), sums.max(0).tolist()]
+
+
+def metrics(hit, groups, prompts=None, repeated=None, detailed=True):
+    total = len(groups)
+    result = dict(n=total, groups=len(set(groups)))
+    if not total:
+        return result
+    cube = np.stack(list(hit.values()), axis=1).astype(int)
+    keys = tuple(hit)
+    require(cube.shape == (total, len(keys), 2) and np.isin(cube, (0, 1)).all(), "binary panel")
+    result["scores"] = {}
+    for j, k in enumerate(keys):
+        row = dict(correct=cube[:, j].sum(0).tolist(), both_wrong=int((cube[:, j].sum(1) == 0).sum()))
+        if repeated is not None:
+            row["repeated"] = repeated[k].sum(0).tolist()
+        result["scores"][k] = row
+    if not detailed:
+        return result
+    comparisons = [tuple(keys.index(k) for k in key.split("-")) for key in CONTRASTS]
+    diff = np.stack([cube[:, i]-cube[:, j] for i, j in comparisons], axis=1)
+    limits = bounds(diff, groups)
+    if prompts is not None:
+        balanced, cluster = by_prompt(diff, prompts, groups)
+        robust = bounds(balanced, cluster)
+        result["prompts"] = len(balanced)
+    result["comparisons"] = {}
+    for t, (i, j) in enumerate(comparisons):
+        u = diff[:, t]
+        before, after = [cube[:, s].sum(1) == 0 for s in (j, i)]
+        row = dict(gain=(u > 0).sum(0).tolist(), harm=(u < 0).sum(0).tolist(),
+                   net=u.sum(0).tolist(), pp=(100*u.mean(0)).round(4).tolist(),
+                   ci95=limits[t] if limits else None, drop_group_range=sensitivity(u, groups),
+                   recovered=int((before & ~after).sum()), introduced=int((after & ~before).sum()))
+        if prompts is not None:
+            row.update(prompt_pp=(100*balanced[:, t].mean(0)).round(4).tolist(),
+                       prompt_ci95=robust[t] if robust else None)
+        result["comparisons"][CONTRASTS[t]] = row
+    return result
+
+
+def subgroups(d, z):
+    m = scopes(z)["main"]
+    out = dict(rare=m & ~z["frequent"], common=m & z["frequent"],
+               one=m & (z["people"] == 1), multiple=m & (z["people"] > 1))
+    for field, values in ((d["route"], ("single", "restored")), (d["part"], ("leg", "foot")),
+                          (z["category"], ("step", "board", "person"))):
+        for k in values:
+            out[k] = m & (field == k)
+    return out
+
+
+def main(source, prior, last, root, pin, out):
+    d, z, pred = sealed(prior, last, root, pin)
+    y, photos = answers(source, d["ids"])
+    require(set(d["sha"]) == photos and len(photos) == 609 and np.isin(y, [-1, 1]).all(), "train cohort")
+    hit = {k: a == y[:, None] for k, a in pred.items()}
+    masks = dict(all=d["ids"] >= 0, **scopes(z))
+    def panel(m, detailed):
+        return metrics({k: a[m] for k, a in hit.items()}, d["group"][m], d["prompt"][m], detailed=detailed)
+    single = {k: panel(m, k in ("all", "direction", "main", "extra", "extended")) for k, m in masks.items()}
+    split = {k: panel(m, False) for k, m in subgroups(d, z).items()}
+    fixed, _ = pairs(d, y, masks["all"])
+    require(len(fixed) == 34 and len(np.unique(fixed)) == 68, "pairs")
+    values = {k: events(v, fixed) for k, v in pred.items()}
+    paired = metrics({k: v["both"] for k, v in values.items()}, d["group"][fixed[:, 0]],
+                     repeated={k: v["repeated"] for k, v in values.items()})
+    paired["coverage"] = {k: int(masks[k][fixed].any(1).sum()) for k in ("main", "extra", "direction")}
+    same(single["all"]["scores"]["M"]["correct"], [473, 480])
+    same(paired["scores"]["M"]["correct"], [28, 23])
+    result = dict(models=["q4", "q8"], seed=SEED, reps=REPS, single=single, within_main=split, fixed=paired)
+    with out.open("x") as f:
+        json.dump(result, f, sort_keys=True, allow_nan=False, separators=(",", ":"))
+        f.write("\n")
+    print(out.resolve())
+    for k in ("all", "direction", "main", "extra", "extended"):
+        print(k, single[k]["n"], {a: r["correct"] for a, r in single[k]["scores"].items()})
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    for k in ("source", "prior", "last", "root", "pin", "out"):
+        cli.add_argument(k, type=str if k == "pin" else Path)
+    main(**vars(cli.parse_args()))
