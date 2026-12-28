@@ -1,0 +1,632 @@
+{
+  "code": "0e6c408f5f1374fefd1154a69eb87da44183bdf62fd9c0ca6c9fd4a372338100",
+  "detail": {
+    "absent": {
+      "joint": {
+        "F": 0,
+        "M": 0,
+        "PT": 0,
+        "Q": 0,
+        "W5": 0
+      },
+      "n": 99,
+      "paid": 26
+    },
+    "available": {
+      "joint": {
+        "F": 1,
+        "M": 0,
+        "PT": 0,
+        "Q": 0,
+        "W5": 3
+      },
+      "n": 23,
+      "paid": 9
+    },
+    "below_quarter": {
+      "joint": {
+        "F": 0,
+        "M": 0,
+        "PT": 0,
+        "Q": 0,
+        "W5": 0
+      },
+      "n": 51,
+      "paid": 16
+    },
+    "correct": {
+      "joint": {
+        "F": 261,
+        "M": 260,
+        "PT": 261,
+        "Q": 260,
+        "W5": 260
+      },
+      "n": 261,
+      "paid": 122
+    },
+    "quarter_to_half": {
+      "joint": {
+        "F": 0,
+        "M": 0,
+        "PT": 0,
+        "Q": 0,
+        "W5": 0
+      },
+      "n": 31,
+      "paid": 10
+    },
+    "zero": {
+      "joint": {
+        "F": 0,
+        "M": 0,
+        "PT": 0,
+        "Q": 0,
+        "W5": 0
+      },
+      "n": 17,
+      "paid": 0
+    }
+  },
+  "evidence_verified": false,
+  "paid": {
+    "F": {
+      "degraded": 24,
+      "improved": 14,
+      "joint": {
+        "gain": 1,
+        "loss": 0,
+        "net": 1
+      },
+      "mean_iou": 0.6846595113720465,
+      "object": {
+        "gain": 2,
+        "loss": 0,
+        "net": 2
+      }
+    },
+    "M": {
+      "degraded": 187,
+      "improved": 133,
+      "joint": {
+        "gain": 0,
+        "loss": 1,
+        "net": -1
+      },
+      "mean_iou": 0.680185918929067,
+      "object": {
+        "gain": 0,
+        "loss": 4,
+        "net": -4
+      }
+    },
+    "PT": {
+      "degraded": 0,
+      "improved": 0,
+      "joint": {
+        "gain": 0,
+        "loss": 0,
+        "net": 0
+      },
+      "mean_iou": 0.6871266259468849,
+      "object": {
+        "gain": 0,
+        "loss": 0,
+        "net": 0
+      }
+    },
+    "Q": {
+      "degraded": 235,
+      "improved": 85,
+      "joint": {
+        "gain": 0,
+        "loss": 1,
+        "net": -1
+      },
+      "mean_iou": 0.6780248710755236,
+      "object": {
+        "gain": 0,
+        "loss": 2,
+        "net": -2
+      }
+    },
+    "W5": {
+      "degraded": 2,
+      "improved": 1,
+      "joint": {
+        "gain": 0,
+        "loss": 0,
+        "net": 0
+      },
+      "mean_iou": 0.6871460525684594,
+      "object": {
+        "gain": 1,
+        "loss": 2,
+        "net": -1
+      }
+    }
+  },
+  "pairs": {
+    "changes": {
+      "F-PT": {
+        "joint": {
+          "changed": 1,
+          "ci_pp": [
+            0.0,
+            0.7518796992481203
+          ],
+          "gain": 1,
+          "harmed": 0,
+          "improved": 1,
+          "leave_out": [
+            0,
+            1
+          ],
+          "loss": 0,
+          "net": 1
+        },
+        "object": {
+          "gain": 2,
+          "loss": 0,
+          "net": 2
+        }
+      },
+      "F-W5": {
+        "joint": {
+          "changed": 1,
+          "ci_pp": [
+            0.0,
+            0.7518796992481203
+          ],
+          "gain": 1,
+          "harmed": 0,
+          "improved": 1,
+          "leave_out": [
+            0,
+            1
+          ],
+          "loss": 0,
+          "net": 1
+        },
+        "object": {
+          "gain": 4,
+          "loss": 2,
+          "net": 2
+        }
+      },
+      "M-F": {
+        "joint": {
+          "changed": 1,
+          "ci_pp": [
+            -0.7518796992481203,
+            0.0
+          ],
+          "gain": 0,
+          "harmed": 1,
+          "improved": 0,
+          "leave_out": [
+            -1,
+            0
+          ],
+          "loss": 1,
+          "net": -1
+        },
+        "object": {
+          "gain": 0,
+          "loss": 4,
+          "net": -4
+        }
+      },
+      "M-PT": {
+        "joint": {
+          "changed": 0,
+          "ci_pp": [
+            0.0,
+            0.0
+          ],
+          "gain": 0,
+          "harmed": 0,
+          "improved": 0,
+          "leave_out": [
+            0,
+            0
+          ],
+          "loss": 0,
+          "net": 0
+        },
+        "object": {
+          "gain": 0,
+          "loss": 2,
+          "net": -2
+        }
+      },
+      "M-Q": {
+        "joint": {
+          "changed": 1,
+          "ci_pp": [
+            0.0,
+            0.7425742574257426
+          ],
+          "gain": 1,
+          "harmed": 0,
+          "improved": 1,
+          "leave_out": [
+            0,
+            1
+          ],
+          "loss": 0,
+          "net": 1
+        },
+        "object": {
+          "gain": 1,
+          "loss": 1,
+          "net": 0
+        }
+      },
+      "M-W5": {
+        "joint": {
+          "changed": 0,
+          "ci_pp": [
+            0.0,
+            0.0
+          ],
+          "gain": 0,
+          "harmed": 0,
+          "improved": 0,
+          "leave_out": [
+            0,
+            0
+          ],
+          "loss": 0,
+          "net": 0
+        },
+        "object": {
+          "gain": 1,
+          "loss": 3,
+          "net": -2
+        }
+      },
+      "Q-PT": {
+        "joint": {
+          "changed": 1,
+          "ci_pp": [
+            -0.7425742574257426,
+            0.0
+          ],
+          "gain": 0,
+          "harmed": 1,
+          "improved": 0,
+          "leave_out": [
+            -1,
+            0
+          ],
+          "loss": 1,
+          "net": -1
+        },
+        "object": {
+          "gain": 0,
+          "loss": 2,
+          "net": -2
+        }
+      },
+      "Q-W5": {
+        "joint": {
+          "changed": 1,
+          "ci_pp": [
+            -0.7425742574257426,
+            0.0
+          ],
+          "gain": 0,
+          "harmed": 1,
+          "improved": 0,
+          "leave_out": [
+            -1,
+            0
+          ],
+          "loss": 1,
+          "net": -1
+        },
+        "object": {
+          "gain": 1,
+          "loss": 3,
+          "net": -2
+        }
+      },
+      "W5-PT": {
+        "joint": {
+          "changed": 0,
+          "ci_pp": [
+            0.0,
+            0.0
+          ],
+          "gain": 0,
+          "harmed": 0,
+          "improved": 0,
+          "leave_out": [
+            0,
+            0
+          ],
+          "loss": 0,
+          "net": 0
+        },
+        "object": {
+          "gain": 2,
+          "loss": 2,
+          "net": 0
+        }
+      }
+    },
+    "hits": {
+      "F": {
+        "hand": 107,
+        "joint": 58,
+        "object": 124
+      },
+      "M": {
+        "hand": 107,
+        "joint": 57,
+        "object": 120
+      },
+      "PT": {
+        "hand": 107,
+        "joint": 57,
+        "object": 122
+      },
+      "Q": {
+        "hand": 107,
+        "joint": 56,
+        "object": 120
+      },
+      "W5": {
+        "hand": 107,
+        "joint": 57,
+        "object": 122
+      }
+    },
+    "n": 397
+  },
+  "pin": "8f0d033bb1096d3afd1487ae98603242f9c6a626c74d9de98d9224741dd9b4e9",
+  "previous": "af85d2df0e360c91f66c27222babfe1f26cb6d242cce87b89c5ad02e98b0aa9c",
+  "protocol": "ac206a5ae41fab4edd527210db81a0b1baba4026261e98ccbc4743325cf5cb74",
+  "queries": {
+    "changes": {
+      "F-PT": {
+        "joint": {
+          "changed": 1,
+          "ci_pp": [
+            0.0,
+            0.37593984962406013
+          ],
+          "gain": 1,
+          "harmed": 0,
+          "improved": 1,
+          "leave_out": [
+            0,
+            1
+          ],
+          "loss": 0,
+          "net": 1
+        },
+        "object": {
+          "gain": 2,
+          "loss": 0,
+          "net": 2
+        }
+      },
+      "F-W5": {
+        "joint": {
+          "changed": 5,
+          "ci_pp": [
+            -0.6983240223463687,
+            0.4124209716922018
+          ],
+          "gain": 2,
+          "harmed": 3,
+          "improved": 2,
+          "leave_out": [
+            -2,
+            0
+          ],
+          "loss": 3,
+          "net": -1
+        },
+        "object": {
+          "gain": 5,
+          "loss": 4,
+          "net": 1
+        }
+      },
+      "M-F": {
+        "joint": {
+          "changed": 2,
+          "ci_pp": [
+            -0.6082725060827251,
+            0.0
+          ],
+          "gain": 0,
+          "harmed": 2,
+          "improved": 0,
+          "leave_out": [
+            -2,
+            -1
+          ],
+          "loss": 2,
+          "net": -2
+        },
+        "object": {
+          "gain": 0,
+          "loss": 6,
+          "net": -6
+        }
+      },
+      "M-PT": {
+        "joint": {
+          "changed": 1,
+          "ci_pp": [
+            -0.4424778761061947,
+            0.0
+          ],
+          "gain": 0,
+          "harmed": 1,
+          "improved": 0,
+          "leave_out": [
+            -1,
+            0
+          ],
+          "loss": 1,
+          "net": -1
+        },
+        "object": {
+          "gain": 0,
+          "loss": 4,
+          "net": -4
+        }
+      },
+      "M-Q": {
+        "joint": {
+          "changed": 2,
+          "ci_pp": [
+            -0.3875968992248062,
+            0.32051282051282054
+          ],
+          "gain": 1,
+          "harmed": 1,
+          "improved": 1,
+          "leave_out": [
+            -1,
+            1
+          ],
+          "loss": 1,
+          "net": 0
+        },
+        "object": {
+          "gain": 1,
+          "loss": 3,
+          "net": -2
+        }
+      },
+      "M-W5": {
+        "joint": {
+          "changed": 4,
+          "ci_pp": [
+            -0.8064516129032258,
+            0.0
+          ],
+          "gain": 1,
+          "harmed": 3,
+          "improved": 0,
+          "leave_out": [
+            -3,
+            -2
+          ],
+          "loss": 4,
+          "net": -3
+        },
+        "object": {
+          "gain": 2,
+          "loss": 7,
+          "net": -5
+        }
+      },
+      "Q-PT": {
+        "joint": {
+          "changed": 1,
+          "ci_pp": [
+            -0.3712871287128713,
+            0.0
+          ],
+          "gain": 0,
+          "harmed": 1,
+          "improved": 0,
+          "leave_out": [
+            -1,
+            0
+          ],
+          "loss": 1,
+          "net": -1
+        },
+        "object": {
+          "gain": 0,
+          "loss": 2,
+          "net": -2
+        }
+      },
+      "Q-W5": {
+        "joint": {
+          "changed": 5,
+          "ci_pp": [
+            -0.863728790372394,
+            0.1519756838905775
+          ],
+          "gain": 1,
+          "harmed": 4,
+          "improved": 1,
+          "leave_out": [
+            -4,
+            -2
+          ],
+          "loss": 4,
+          "net": -3
+        },
+        "object": {
+          "gain": 2,
+          "loss": 5,
+          "net": -3
+        }
+      },
+      "W5-PT": {
+        "joint": {
+          "changed": 4,
+          "ci_pp": [
+            -0.2445439435364399,
+            0.7374994550765067
+          ],
+          "gain": 3,
+          "harmed": 1,
+          "improved": 3,
+          "leave_out": [
+            1,
+            3
+          ],
+          "loss": 1,
+          "net": 2
+        },
+        "object": {
+          "gain": 4,
+          "loss": 3,
+          "net": 1
+        }
+      }
+    },
+    "hits": {
+      "F": {
+        "hand": 383,
+        "joint": 262,
+        "object": 391
+      },
+      "M": {
+        "hand": 383,
+        "joint": 260,
+        "object": 385
+      },
+      "PT": {
+        "hand": 383,
+        "joint": 261,
+        "object": 389
+      },
+      "Q": {
+        "hand": 383,
+        "joint": 260,
+        "object": 387
+      },
+      "W5": {
+        "hand": 383,
+        "joint": 263,
+        "object": 390
+      }
+    },
+    "n": 794
+  },
+  "seed": 20261227,
+  "split": "exposed_visor_train"
+}
