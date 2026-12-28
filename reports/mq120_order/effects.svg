@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 438" width="1000" height="438" role="img" aria-labelledby="title desc">
+<title id="title">Changing A/B order did not distinguish helpful from harmful revisions</title>
+<desc id="desc">Of 30 images, 4B prefers B both times in all 30. It rejects all 11 changes. 8B keeps 16 of 17 proposed changes and loses 6 correct answers relative to not reviewing.</desc>
+<rect width="1000" height="438" fill="#f7f8f5"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#16304a">
+<text x="32" y="42" font-size="24" font-weight="bold">What happens when the option order changes?</text>
+<text x="33" y="72" font-size="16" fill="#4d6171">HICO training archive   /   30 fixed review images   /   compare A and B scores only</text>
+<rect x="26" y="97" width="481" height="266" rx="12" fill="white" stroke="#dce4e7"/>
+<rect x="520" y="97" width="454" height="266" rx="12" fill="white" stroke="#dce4e7"/>
+<g font-size="18" font-weight="bold">
+<text x="49" y="132">Preference across two orders</text>
+<text x="542" y="132">Corrections kept and errors added</text>
+</g>
+<g font-size="15">
+<rect x="49" y="154" width="14" height="14" fill="#255575"/><text x="71" y="166">Same letter</text>
+<rect x="228" y="154" width="14" height="14" fill="#47a69d"/><text x="250" y="166">Same body side</text>
+<path d="M 48 184 h437 M540 184 h410" stroke="#dce4e7"/>
+<text x="546" y="166">Kept</text><text x="646" y="166">Harmed</text><text x="758" y="166">Fixed</text><text x="890" y="166">Net</text>
+</g>
+<g font-size="18" font-weight="bold">
+<text x="50" y="228">4B</text><text x="50" y="302">8B</text>
+<rect x="107" y="202" width="360" height="37" rx="3" fill="#255575"/>
+<text x="277" y="227" fill="white">30</text>
+<rect x="107" y="276" width="36" height="37" rx="3" fill="#255575"/>
+<rect x="143" y="276" width="324" height="37" rx="3" fill="#47a69d"/>
+<text x="118" y="301" fill="white">3</text><text x="293" y="301" fill="#082a32">27</text>
+<text x="545" y="228">0/11</text><text x="545" y="302">16/17</text>
+<path d="M 741 193 V 320" stroke="#8396a2"/>
+<text x="722" y="228" text-anchor="end">0</text><text x="751" y="228">0</text>
+<rect x="653" y="276" width="88" height="37" fill="#b24c2f"/>
+<rect x="741" y="276" width="40" height="37" fill="#167669"/>
+<text x="688" y="301" fill="white">11</text><text x="755" y="301" fill="white">5</text>
+<text x="897" y="228">0</text><text x="891" y="302" fill="#97361f">−6</text>
+</g>
+<g font-size="14" fill="#4d6171">
+<text x="50" y="343">Same letter means opposite anatomical sides.</text>
+<text x="544" y="343">Net change relative to no review on 422 images.</text>
+</g>
+<text x="32" y="407" font-size="16">Both models gain one answer over accepting all proposals. Neither improves on no review.</text>
+</g></svg>
