@@ -1,0 +1,107 @@
+{
+  "panels": {
+    "All": {
+      "groups": 484,
+      "n": 609,
+      "parts": {
+        "foot": 245,
+        "hand": 240,
+        "leg": 124
+      }
+    },
+    "C": {
+      "groups": 79,
+      "n": 83,
+      "parts": {
+        "foot": 24,
+        "hand": 41,
+        "leg": 18
+      }
+    },
+    "D": {
+      "groups": 57,
+      "n": 66,
+      "parts": {
+        "foot": 35,
+        "hand": 15,
+        "leg": 16
+      }
+    },
+    "R": {
+      "groups": 17,
+      "n": 17,
+      "parts": {
+        "foot": 9,
+        "hand": 5,
+        "leg": 3
+      }
+    },
+    "X": {
+      "groups": 20,
+      "n": 20,
+      "parts": {
+        "foot": 14,
+        "hand": 3,
+        "leg": 3
+      }
+    }
+  },
+  "profiles": {
+    "q4": {
+      "attention": "sdpa",
+      "dtype": "bfloat16",
+      "high": [
+        65536,
+        524288
+      ],
+      "high_batch": 4,
+      "high_seed": 20261225,
+      "ids": [
+        32,
+        33,
+        5247,
+        2282,
+        5791,
+        1246
+      ],
+      "low": [
+        65536,
+        196608
+      ],
+      "low_batch": 8,
+      "low_seed": 20261226,
+      "model": "Qwen3.5-4B",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "torch": "2.6.0+cu124",
+      "transformers": "5.17.0"
+    },
+    "q8": {
+      "attention": "sdpa",
+      "dtype": "bfloat16",
+      "high": [
+        65536,
+        524288
+      ],
+      "high_batch": 4,
+      "high_seed": 20261225,
+      "ids": [
+        32,
+        33,
+        5415,
+        2359,
+        5979,
+        1291
+      ],
+      "low": [
+        65536,
+        196608
+      ],
+      "low_batch": 8,
+      "low_seed": 20261226,
+      "model": "Qwen3-VL-8B-Instruct",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "torch": "2.6.0+cu124",
+      "transformers": "5.17.0"
+    }
+  }
+}
