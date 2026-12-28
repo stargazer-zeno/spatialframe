@@ -1,0 +1,780 @@
+{
+  "budget": 320,
+  "code": "14bf2b412b169c8b4472358a94d0edd74c3d564046e8f3e1c653c145a1e9696d",
+  "evidence_verified": false,
+  "pairs": {
+    "best": {
+      "hand": {
+        "hits": 107,
+        "methods": [
+          "PT",
+          "PC"
+        ]
+      },
+      "joint": {
+        "hits": 57,
+        "methods": [
+          "PT",
+          "PC"
+        ]
+      }
+    },
+    "budgets": {
+      "cap": {
+        "extrema": {
+          "h_max": 150,
+          "h_max_at_j": 150,
+          "j_max": 78,
+          "j_max_at_h": 78,
+          "j_min_at_h": 54
+        },
+        "hand_loss": 0,
+        "joint_loss": 0,
+        "width": 24,
+        "witnesses": {
+          "fewest_joint": {
+            "cost": 27,
+            "hand": 150,
+            "joint": 54
+          },
+          "most_hand": {
+            "cost": 35,
+            "hand": 150,
+            "joint": 78
+          },
+          "most_joint": {
+            "cost": 35,
+            "hand": 150,
+            "joint": 78
+          }
+        }
+      },
+      "exact": {
+        "extrema": {
+          "h_max": 150,
+          "h_max_at_j": 150,
+          "j_max": 78,
+          "j_max_at_h": 78,
+          "j_min_at_h": 54
+        },
+        "hand_loss": 0,
+        "joint_loss": 0,
+        "width": 24,
+        "witnesses": {
+          "fewest_joint": {
+            "cost": 320,
+            "hand": 150,
+            "joint": 54
+          },
+          "most_hand": {
+            "cost": 320,
+            "hand": 150,
+            "joint": 78
+          },
+          "most_joint": {
+            "cost": 320,
+            "hand": 150,
+            "joint": 78
+          }
+        }
+      },
+      "unlimited": {
+        "extrema": {
+          "h_max": 150,
+          "h_max_at_j": 150,
+          "j_max": 78,
+          "j_max_at_h": 78,
+          "j_min_at_h": 54
+        },
+        "hand_loss": 0,
+        "joint_loss": 0,
+        "width": 24,
+        "witnesses": {
+          "fewest_joint": {
+            "cost": 27,
+            "hand": 150,
+            "joint": 54
+          },
+          "most_hand": {
+            "cost": 35,
+            "hand": 150,
+            "joint": 78
+          },
+          "most_joint": {
+            "cost": 35,
+            "hand": 150,
+            "joint": 78
+          }
+        }
+      },
+      "zero": {
+        "extrema": {
+          "h_max": 125,
+          "h_max_at_j": 125,
+          "j_max": 52,
+          "j_max_at_h": 52,
+          "j_min_at_h": 39
+        },
+        "hand_loss": 0,
+        "joint_loss": 0,
+        "width": 13,
+        "witnesses": {
+          "fewest_joint": {
+            "cost": 0,
+            "hand": 125,
+            "joint": 39
+          },
+          "most_hand": {
+            "cost": 0,
+            "hand": 125,
+            "joint": 52
+          },
+          "most_joint": {
+            "cost": 0,
+            "hand": 125,
+            "joint": 52
+          }
+        }
+      }
+    },
+    "events": {
+      "ambiguous": {
+        "largest": 4,
+        "leave_one": [
+          20,
+          24
+        ],
+        "n": 24,
+        "participants": 12,
+        "top3": 10
+      },
+      "hidden_PT": {
+        "largest": 9,
+        "leave_one": [
+          41,
+          50
+        ],
+        "n": 50,
+        "participants": 15,
+        "top3": 23
+      },
+      "must_be_joint_when_hand_hits": {
+        "largest": 8,
+        "leave_one": [
+          46,
+          54
+        ],
+        "n": 54,
+        "participants": 15,
+        "top3": 20
+      },
+      "no_hand_hit": {
+        "largest": 29,
+        "leave_one": [
+          218,
+          247
+        ],
+        "n": 247,
+        "participants": 22,
+        "top3": 77
+      },
+      "recoverable_PT": {
+        "largest": 1,
+        "leave_one": [
+          1,
+          2
+        ],
+        "n": 2,
+        "participants": 2,
+        "top3": 2
+      },
+      "target_unrecoverable_given_hand": {
+        "largest": 13,
+        "leave_one": [
+          59,
+          72
+        ],
+        "n": 72,
+        "participants": 18,
+        "top3": 32
+      }
+    },
+    "fixed": {
+      "FB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 92,
+        "hidden": 53,
+        "joint": 39,
+        "target": 105
+      },
+      "FC": {
+        "cost": 282,
+        "eligible": true,
+        "hand": 102,
+        "hidden": 53,
+        "joint": 49,
+        "target": 105
+      },
+      "FS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 102,
+        "hidden": 53,
+        "joint": 49,
+        "target": 105
+      },
+      "FT": {
+        "cost": 282,
+        "eligible": true,
+        "hand": 102,
+        "hidden": 53,
+        "joint": 49,
+        "target": 105
+      },
+      "GB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 85,
+        "hidden": 50,
+        "joint": 35,
+        "target": 109
+      },
+      "GC": {
+        "cost": 320,
+        "eligible": true,
+        "hand": 99,
+        "hidden": 53,
+        "joint": 46,
+        "target": 109
+      },
+      "GS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 99,
+        "hidden": 53,
+        "joint": 46,
+        "target": 109
+      },
+      "GT": {
+        "cost": 329,
+        "eligible": false,
+        "hand": 99,
+        "hidden": 53,
+        "joint": 46,
+        "target": 109
+      },
+      "NB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 84,
+        "hidden": 52,
+        "joint": 32,
+        "target": 105
+      },
+      "NC": {
+        "cost": 314,
+        "eligible": true,
+        "hand": 99,
+        "hidden": 55,
+        "joint": 44,
+        "target": 105
+      },
+      "NS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 99,
+        "hidden": 55,
+        "joint": 44,
+        "target": 105
+      },
+      "NT": {
+        "cost": 314,
+        "eligible": true,
+        "hand": 99,
+        "hidden": 55,
+        "joint": 44,
+        "target": 105
+      },
+      "OB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 89,
+        "hidden": 55,
+        "joint": 34,
+        "target": 102
+      },
+      "OC": {
+        "cost": 320,
+        "eligible": true,
+        "hand": 101,
+        "hidden": 57,
+        "joint": 44,
+        "target": 102
+      },
+      "OS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 101,
+        "hidden": 57,
+        "joint": 44,
+        "target": 102
+      },
+      "OT": {
+        "cost": 335,
+        "eligible": false,
+        "hand": 101,
+        "hidden": 57,
+        "joint": 44,
+        "target": 102
+      },
+      "PB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 94,
+        "hidden": 49,
+        "joint": 45,
+        "target": 122
+      },
+      "PC": {
+        "cost": 320,
+        "eligible": true,
+        "hand": 107,
+        "hidden": 50,
+        "joint": 57,
+        "target": 122
+      },
+      "PS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 107,
+        "hidden": 50,
+        "joint": 57,
+        "target": 122
+      },
+      "PT": {
+        "cost": 320,
+        "eligible": true,
+        "hand": 107,
+        "hidden": 50,
+        "joint": 57,
+        "target": 122
+      }
+    },
+    "n": 397,
+    "oracle_room": 21,
+    "same_slot_cost": {
+      "improves": {
+        "largest": 1,
+        "leave_one": [
+          1,
+          2
+        ],
+        "n": 2,
+        "participants": 2,
+        "top3": 2
+      },
+      "lower": 43,
+      "risks": {
+        "largest": 3,
+        "leave_one": [
+          11,
+          14
+        ],
+        "n": 14,
+        "participants": 10,
+        "top3": 7
+      },
+      "upper": 59
+    }
+  },
+  "pin": "737351042e16e86675d0b619046cff66940f14e41f6b686f307ad25f7f582a8f",
+  "protocol": "9b032ab4d0355b3d7b5c1007da6fa87626480430d7de947ea89a7ddadd82a93c",
+  "queries": {
+    "best": {
+      "hand": {
+        "hits": 383,
+        "methods": [
+          "PT",
+          "PC"
+        ]
+      },
+      "joint": {
+        "hits": 261,
+        "methods": [
+          "PT",
+          "PC"
+        ]
+      }
+    },
+    "budgets": {
+      "cap": {
+        "extrema": {
+          "h_max": 463,
+          "h_max_at_j": 463,
+          "j_max": 314,
+          "j_max_at_h": 314,
+          "j_min_at_h": 251
+        },
+        "hand_loss": 0,
+        "joint_loss": 0,
+        "width": 63,
+        "witnesses": {
+          "fewest_joint": {
+            "cost": 49,
+            "hand": 463,
+            "joint": 251
+          },
+          "most_hand": {
+            "cost": 56,
+            "hand": 463,
+            "joint": 314
+          },
+          "most_joint": {
+            "cost": 56,
+            "hand": 463,
+            "joint": 314
+          }
+        }
+      },
+      "exact": {
+        "extrema": {
+          "h_max": 463,
+          "h_max_at_j": 463,
+          "j_max": 314,
+          "j_max_at_h": 314,
+          "j_min_at_h": 251
+        },
+        "hand_loss": 0,
+        "joint_loss": 0,
+        "width": 63,
+        "witnesses": {
+          "fewest_joint": {
+            "cost": 320,
+            "hand": 463,
+            "joint": 251
+          },
+          "most_hand": {
+            "cost": 320,
+            "hand": 463,
+            "joint": 314
+          },
+          "most_joint": {
+            "cost": 320,
+            "hand": 463,
+            "joint": 314
+          }
+        }
+      },
+      "unlimited": {
+        "extrema": {
+          "h_max": 463,
+          "h_max_at_j": 463,
+          "j_max": 314,
+          "j_max_at_h": 314,
+          "j_min_at_h": 251
+        },
+        "hand_loss": 0,
+        "joint_loss": 0,
+        "width": 63,
+        "witnesses": {
+          "fewest_joint": {
+            "cost": 49,
+            "hand": 463,
+            "joint": 251
+          },
+          "most_hand": {
+            "cost": 56,
+            "hand": 463,
+            "joint": 314
+          },
+          "most_joint": {
+            "cost": 56,
+            "hand": 463,
+            "joint": 314
+          }
+        }
+      },
+      "zero": {
+        "extrema": {
+          "h_max": 416,
+          "h_max_at_j": 416,
+          "j_max": 271,
+          "j_max_at_h": 271,
+          "j_min_at_h": 221
+        },
+        "hand_loss": 0,
+        "joint_loss": 0,
+        "width": 50,
+        "witnesses": {
+          "fewest_joint": {
+            "cost": 0,
+            "hand": 416,
+            "joint": 221
+          },
+          "most_hand": {
+            "cost": 0,
+            "hand": 416,
+            "joint": 271
+          },
+          "most_joint": {
+            "cost": 0,
+            "hand": 416,
+            "joint": 271
+          }
+        }
+      }
+    },
+    "events": {
+      "ambiguous": {
+        "largest": 9,
+        "leave_one": [
+          54,
+          63
+        ],
+        "n": 63,
+        "participants": 15,
+        "top3": 25
+      },
+      "hidden_PT": {
+        "largest": 19,
+        "leave_one": [
+          103,
+          122
+        ],
+        "n": 122,
+        "participants": 16,
+        "top3": 52
+      },
+      "must_be_joint_when_hand_hits": {
+        "largest": 32,
+        "leave_one": [
+          219,
+          251
+        ],
+        "n": 251,
+        "participants": 20,
+        "top3": 87
+      },
+      "no_hand_hit": {
+        "largest": 40,
+        "leave_one": [
+          291,
+          331
+        ],
+        "n": 331,
+        "participants": 22,
+        "top3": 105
+      },
+      "recoverable_PT": {
+        "largest": 3,
+        "leave_one": [
+          11,
+          14
+        ],
+        "n": 14,
+        "participants": 8,
+        "top3": 9
+      },
+      "target_unrecoverable_given_hand": {
+        "largest": 23,
+        "leave_one": [
+          126,
+          149
+        ],
+        "n": 149,
+        "participants": 19,
+        "top3": 59
+      }
+    },
+    "fixed": {
+      "FB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 360,
+        "hidden": 142,
+        "joint": 218,
+        "target": 350
+      },
+      "FC": {
+        "cost": 282,
+        "eligible": true,
+        "hand": 381,
+        "hidden": 147,
+        "joint": 234,
+        "target": 350
+      },
+      "FS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 381,
+        "hidden": 147,
+        "joint": 234,
+        "target": 350
+      },
+      "FT": {
+        "cost": 282,
+        "eligible": true,
+        "hand": 381,
+        "hidden": 147,
+        "joint": 234,
+        "target": 350
+      },
+      "GB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 351,
+        "hidden": 124,
+        "joint": 227,
+        "target": 372
+      },
+      "GC": {
+        "cost": 320,
+        "eligible": true,
+        "hand": 374,
+        "hidden": 130,
+        "joint": 244,
+        "target": 372
+      },
+      "GS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 374,
+        "hidden": 130,
+        "joint": 244,
+        "target": 372
+      },
+      "GT": {
+        "cost": 329,
+        "eligible": false,
+        "hand": 374,
+        "hidden": 130,
+        "joint": 244,
+        "target": 372
+      },
+      "NB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 349,
+        "hidden": 116,
+        "joint": 233,
+        "target": 368
+      },
+      "NC": {
+        "cost": 314,
+        "eligible": true,
+        "hand": 372,
+        "hidden": 124,
+        "joint": 248,
+        "target": 368
+      },
+      "NS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 372,
+        "hidden": 124,
+        "joint": 248,
+        "target": 368
+      },
+      "NT": {
+        "cost": 314,
+        "eligible": true,
+        "hand": 372,
+        "hidden": 124,
+        "joint": 248,
+        "target": 368
+      },
+      "OB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 355,
+        "hidden": 135,
+        "joint": 220,
+        "target": 359
+      },
+      "OC": {
+        "cost": 320,
+        "eligible": true,
+        "hand": 376,
+        "hidden": 140,
+        "joint": 236,
+        "target": 359
+      },
+      "OS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 376,
+        "hidden": 140,
+        "joint": 236,
+        "target": 359
+      },
+      "OT": {
+        "cost": 335,
+        "eligible": false,
+        "hand": 376,
+        "hidden": 140,
+        "joint": 236,
+        "target": 359
+      },
+      "PB": {
+        "cost": 0,
+        "eligible": true,
+        "hand": 361,
+        "hidden": 118,
+        "joint": 243,
+        "target": 389
+      },
+      "PC": {
+        "cost": 320,
+        "eligible": true,
+        "hand": 383,
+        "hidden": 122,
+        "joint": 261,
+        "target": 389
+      },
+      "PS": {
+        "cost": 680,
+        "eligible": false,
+        "hand": 383,
+        "hidden": 122,
+        "joint": 261,
+        "target": 389
+      },
+      "PT": {
+        "cost": 320,
+        "eligible": true,
+        "hand": 383,
+        "hidden": 122,
+        "joint": 261,
+        "target": 389
+      }
+    },
+    "n": 794,
+    "oracle_room": 53,
+    "same_slot_cost": {
+      "improves": {
+        "largest": 3,
+        "leave_one": [
+          10,
+          13
+        ],
+        "n": 13,
+        "participants": 7,
+        "top3": 9
+      },
+      "lower": 222,
+      "risks": {
+        "largest": 7,
+        "leave_one": [
+          32,
+          39
+        ],
+        "n": 39,
+        "participants": 14,
+        "top3": 16
+      },
+      "upper": 274
+    }
+  },
+  "split": "exposed_visor_train"
+}
