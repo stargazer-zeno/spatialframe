@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="486" viewBox="0 0 1080 486" role="img" aria-labelledby="title desc">
+<title id="title">Where does object disagreement flag an error?</title>
+<desc id="desc">MQ119 training replay. Source has six errors in eight conflicts. Transfer has five errors in twenty-nine conflicts. Replacing the old answer on a capped list of thirty costs one and seven correct predictions overall.</desc>
+<rect width="1080" height="486" fill="#fafaf7"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#12263c">
+<text x="34" y="43" font-size="25" font-weight="bold">When the nearest wrist disagrees</text>
+<text x="34" y="74" fill="#526475" font-size="16">HICO training archive  /  HAKE holding-side proxy  /  fixed inputs on 422 images</text>
+<rect x="28" y="95" width="568" height="327" rx="10" fill="#fff" stroke="#dce1e3"/>
+<rect x="612" y="95" width="440" height="327" rx="10" fill="#fff" stroke="#dce1e3"/>
+<text x="47" y="129" font-size="18" font-weight="bold">Original error rate on 93 eligible images</text>
+<text x="630" y="129" font-size="18" font-weight="bold">Net correct after 30 direct reviews</text>
+<g font-size="15"><rect x="48" y="147" width="14" height="14" fill="#23647f"/><text x="70" y="160">Conflict</text>
+<rect x="170" y="147" width="14" height="14" fill="#a9b7c4"/><text x="192" y="160">Agreement</text>
+<text x="399" y="160" fill="#526475">Errors / images</text>
+<circle cx="637" cy="155" r="6" fill="#0d7667"/><text x="652" y="160">4B</text>
+<rect x="706" y="149" width="12" height="12" fill="#a54d21"/><text x="728" y="160">8B</text>
+<text x="815" y="160" fill="#526475">vs. no review</text>
+<path d="M 913 175 V 404" stroke="#9caebc" stroke-dasharray="4,4"/>
+<text x="48" y="207" font-weight="bold">Source</text><text x="631" y="207">8 reviews</text>
+<rect x="151" y="187" width="230" height="13" fill="#f0f3f4"/><rect x="151" y="187" width="172.5" height="13" fill="#23647f"/><text x="399" y="199" data-panel="source" data-kind="conflict">6 / 8  (75.0%)</text>
+<path d="M 913 194 H 976" stroke="#0d7667" stroke-width="3"/><circle cx="976" cy="194" r="6" fill="#0d7667"/><text data-panel="source" data-model="q4" x="988" y="199" fill="#0d7667" text-anchor="start">+3</text>
+<rect x="151" y="207" width="230" height="13" fill="#f0f3f4"/><rect x="151" y="207" width="0.0" height="13" fill="#a9b7c4"/><text x="399" y="219" data-panel="source" data-kind="agree">0 / 15  (0.0%)</text>
+<path d="M 913 214 H 955" stroke="#a54d21" stroke-width="3"/><rect x="949" y="208" width="12" height="12" fill="#a54d21"/><text data-panel="source" data-model="q8" x="967" y="219" fill="#a54d21" text-anchor="start">+2</text>
+<text x="48" y="264" font-weight="bold">Transfer</text><text x="631" y="264">19 reviews</text>
+<rect x="151" y="244" width="230" height="13" fill="#f0f3f4"/><rect x="151" y="244" width="39.7" height="13" fill="#23647f"/><text x="399" y="256" data-panel="transfer" data-kind="conflict">5 / 29  (17.2%)</text>
+<path d="M 913 251 H 850" stroke="#0d7667" stroke-width="3"/><circle cx="850" cy="251" r="6" fill="#0d7667"/><text data-panel="transfer" data-model="q4" x="838" y="256" fill="#0d7667" text-anchor="end">-3</text>
+<rect x="151" y="264" width="230" height="13" fill="#f0f3f4"/><rect x="151" y="264" width="35.9" height="13" fill="#a9b7c4"/><text x="399" y="276" data-panel="transfer" data-kind="agree">5 / 32  (15.6%)</text>
+<path d="M 913 271 H 745" stroke="#a54d21" stroke-width="3"/><rect x="739" y="265" width="12" height="12" fill="#a54d21"/><text data-panel="transfer" data-model="q8" x="733" y="276" fill="#a54d21" text-anchor="end">-8</text>
+<text x="48" y="321" font-weight="bold">Balanced</text><text x="631" y="321">3 reviews</text>
+<rect x="151" y="301" width="230" height="13" fill="#f0f3f4"/><rect x="151" y="301" width="92.0" height="13" fill="#23647f"/><text x="399" y="313" data-panel="crossed" data-kind="conflict">2 / 5  (40.0%)</text>
+<path d="M 913 308 H 892" stroke="#0d7667" stroke-width="3"/><circle cx="892" cy="308" r="6" fill="#0d7667"/><text data-panel="crossed" data-model="q4" x="880" y="313" fill="#0d7667" text-anchor="end">-1</text>
+<rect x="151" y="321" width="230" height="13" fill="#f0f3f4"/><rect x="151" y="321" width="0.0" height="13" fill="#a9b7c4"/><text x="399" y="333" data-panel="crossed" data-kind="agree">0 / 4  (0.0%)</text>
+<path d="M 913 328 H 892" stroke="#a54d21" stroke-width="3"/><rect x="886" y="322" width="12" height="12" fill="#a54d21"/><text data-panel="crossed" data-model="q8" x="880" y="333" fill="#a54d21" text-anchor="end">-1</text>
+<path d="M 46 347 H 571 M 630 347 H 1032" stroke="#cad4dc"/>
+<text x="48" y="378" font-weight="bold">Pooled</text><text x="631" y="378">30 reviews</text>
+<rect x="151" y="358" width="230" height="13" fill="#f0f3f4"/><rect x="151" y="358" width="71.2" height="13" fill="#23647f"/><text x="399" y="370" data-panel="all" data-kind="conflict">13 / 42  (31.0%)</text>
+<path d="M 913 365 H 892" stroke="#0d7667" stroke-width="3"/><circle cx="892" cy="365" r="6" fill="#0d7667"/><text data-panel="all" data-model="q4" x="880" y="370" fill="#0d7667" text-anchor="end">-1</text>
+<rect x="151" y="378" width="230" height="13" fill="#f0f3f4"/><rect x="151" y="378" width="22.5" height="13" fill="#a9b7c4"/><text x="399" y="390" data-panel="all" data-kind="agree">5 / 51  (9.8%)</text>
+<path d="M 913 385 H 766" stroke="#a54d21" stroke-width="3"/><rect x="760" y="379" width="12" height="12" fill="#a54d21"/><text data-panel="all" data-model="q8" x="754" y="390" fill="#a54d21" text-anchor="end">-7</text>
+</g><text x="34" y="456" font-size="15" fill="#526475">9 single-wrist cases could not be compared. All 422 images remain in the score. Balanced panel is small.</text></g></svg>
