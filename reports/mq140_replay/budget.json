@@ -1,0 +1,436 @@
+{
+  "common": {
+    "D1": {
+      "circular_distinct": 1218,
+      "circular_logical": 1218,
+      "inputs": 609,
+      "routes": {
+        "native": 609
+      },
+      "tiles": 3520,
+      "tokens": [
+        138998,
+        135960,
+        948384
+      ],
+      "tools": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "D2": {
+      "circular_distinct": 1218,
+      "circular_logical": 2436,
+      "inputs": 1218,
+      "routes": {
+        "direct": 609
+      },
+      "tiles": 7040,
+      "tokens": [
+        277996,
+        271920,
+        1896768
+      ],
+      "tools": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Full": {
+      "circular_distinct": 574,
+      "circular_logical": 1148,
+      "inputs": 574,
+      "routes": {
+        "depth": 64,
+        "direct": 58,
+        "geometry": 150,
+        "local": 11,
+        "original": 223,
+        "projection": 23,
+        "restored": 6,
+        "single": 70,
+        "supplement": 4
+      },
+      "tiles": 3910,
+      "tokens": [
+        145456,
+        142586,
+        1054726
+      ],
+      "tools": [
+        609,
+        134,
+        114,
+        142,
+        68
+      ]
+    },
+    "L": {
+      "circular_distinct": 1218,
+      "circular_logical": 2436,
+      "inputs": 1218,
+      "routes": {
+        "direct": 174,
+        "original": 435
+      },
+      "tiles": 7040,
+      "tokens": [
+        282350,
+        276274,
+        1901122
+      ],
+      "tools": [
+        609,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "M": {
+      "circular_distinct": 624,
+      "circular_logical": 1248,
+      "inputs": 624,
+      "routes": {
+        "depth": 64,
+        "direct": 66,
+        "geometry": 150,
+        "original": 223,
+        "restored": 23,
+        "single": 83
+      },
+      "tiles": 4176,
+      "tokens": [
+        157846,
+        154730,
+        1127632
+      ],
+      "tools": [
+        609,
+        134,
+        74,
+        97,
+        40
+      ]
+    },
+    "Max": {
+      "circular_distinct": 562,
+      "circular_logical": 1124,
+      "inputs": 562,
+      "routes": {
+        "depth": 64,
+        "direct": 52,
+        "geometry": 150,
+        "local": 11,
+        "original": 223,
+        "projection": 23,
+        "restored": 6,
+        "single": 64,
+        "supplement": 16
+      },
+      "tiles": 3838,
+      "tokens": [
+        142516,
+        139706,
+        1035374
+      ],
+      "tools": [
+        609,
+        134,
+        114,
+        142,
+        84
+      ]
+    },
+    "X": {
+      "circular_distinct": 1218,
+      "circular_logical": 2436,
+      "inputs": 1218,
+      "routes": {
+        "direct": 174,
+        "original": 435
+      },
+      "tiles": 7040,
+      "tokens": [
+        282350,
+        276274,
+        1915042
+      ],
+      "tools": [
+        609,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "models": {
+    "iv": {
+      "model": "InternVL3.5-8B",
+      "revision": "9bb6a56ad9cc69db95e2d4eeb15a52bbcac4ef79",
+      "seed": 20261227,
+      "template": "internvl2_5",
+      "tile_size": 448,
+      "versions": {
+        "accelerate": "1.12.0",
+        "einops": "0.8.2",
+        "numpy": "1.26.4",
+        "pillow": "10.4.0",
+        "timm": "1.0.29",
+        "torch": "2.6.0+cu124",
+        "torchvision": "0.21.0+cu124",
+        "transformers": "4.57.3"
+      }
+    },
+    "q4": {
+      "attention": "sdpa",
+      "batch": 4,
+      "dtype": "bfloat16",
+      "ids": [
+        32,
+        33,
+        5247,
+        2282,
+        5791,
+        1246,
+        5844,
+        1114,
+        10025,
+        11855
+      ],
+      "model": "Qwen3.5-4B",
+      "pixels": [
+        65536,
+        524288
+      ],
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "seed": 20261225,
+      "thinking": false,
+      "torch": "2.6.0+cu124",
+      "transformers": "5.17.0"
+    },
+    "q8": {
+      "attention": "sdpa",
+      "batch": 4,
+      "dtype": "bfloat16",
+      "ids": [
+        32,
+        33,
+        5415,
+        2359,
+        5979,
+        1291,
+        6033,
+        1151,
+        10331,
+        12203
+      ],
+      "model": "Qwen3-VL-8B-Instruct",
+      "pixels": [
+        65536,
+        524288
+      ],
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "seed": 20261225,
+      "thinking": false,
+      "torch": "2.6.0+cu124",
+      "transformers": "5.17.0"
+    }
+  },
+  "side": {
+    "D1": {
+      "circular_distinct": 48,
+      "circular_logical": 48,
+      "inputs": 24,
+      "routes": {
+        "native": 24
+      },
+      "tiles": 0,
+      "tokens": [
+        6137,
+        6017
+      ],
+      "tools": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "D2": {
+      "circular_distinct": 48,
+      "circular_logical": 48,
+      "inputs": 24,
+      "routes": {
+        "native": 24
+      },
+      "tiles": 0,
+      "tokens": [
+        6137,
+        6017
+      ],
+      "tools": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Full": {
+      "circular_distinct": 48,
+      "circular_logical": 48,
+      "inputs": 24,
+      "routes": {
+        "native": 24
+      },
+      "tiles": 0,
+      "tokens": [
+        6137,
+        6017
+      ],
+      "tools": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "L": {
+      "circular_distinct": 48,
+      "circular_logical": 48,
+      "inputs": 24,
+      "routes": {
+        "native": 24
+      },
+      "tiles": 0,
+      "tokens": [
+        6137,
+        6017
+      ],
+      "tools": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "M": {
+      "circular_distinct": 48,
+      "circular_logical": 48,
+      "inputs": 24,
+      "routes": {
+        "native": 24
+      },
+      "tiles": 0,
+      "tokens": [
+        6137,
+        6017
+      ],
+      "tools": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "Max": {
+      "circular_distinct": 48,
+      "circular_logical": 48,
+      "inputs": 24,
+      "routes": {
+        "native": 24
+      },
+      "tiles": 0,
+      "tokens": [
+        6137,
+        6017
+      ],
+      "tools": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "X": {
+      "circular_distinct": 48,
+      "circular_logical": 48,
+      "inputs": 24,
+      "routes": {
+        "native": 24
+      },
+      "tiles": 0,
+      "tokens": [
+        6137,
+        6017
+      ],
+      "tools": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "token_check": {
+    "iv": {
+      "checks": 10784,
+      "extra_lengths": 0,
+      "model": "iv",
+      "orders": 2696,
+      "revision": "9bb6a56ad9cc69db95e2d4eeb15a52bbcac4ef79",
+      "slots": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.3"
+    },
+    "q4": {
+      "checks": 10784,
+      "extra_lengths": 24,
+      "model": "q4",
+      "orders": 2696,
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "slots": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "torch": "2.6.0+cu124",
+      "transformers": "5.17.0"
+    },
+    "q8": {
+      "checks": 10784,
+      "extra_lengths": 24,
+      "model": "q8",
+      "orders": 2696,
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "slots": [
+        32,
+        33,
+        34,
+        35
+      ],
+      "torch": "2.6.0+cu124",
+      "transformers": "5.17.0"
+    }
+  }
+}
