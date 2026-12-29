@@ -2,6 +2,16 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## TASK-MQ144 · InternVL 直答数值核查及原题成本 · 2026-12-29
+
+- [本轮报告](../reports/mq144_precision/README.md)列出观测、资源边界及运行命令。[预设方案](../reports/mq144_precision/protocol.md)说明待做的训练侧单卡对照以及停止条件。
+- [mq144_inputs.py](../scripts/mq144_inputs.py)按 MQ91、MQ141 及首次实测档案重建请求顺序，生成私有输入和[批次布局汇总](../reports/mq144_precision/layout.json)。
+- [mq144_readout.py](../scripts/mq144_readout.py)核对历史分数，生成[离线统计](../reports/mq144_precision/offline.json)。提供已封存的单卡输出时另算各条件改答及投影差异。
+- [mq144_budget.py](../scripts/mq144_budget.py)以真实训练请求校验词元与分块计数，按无答案原题估算费用。生成 [Qwen3.5-4B](../reports/mq144_precision/q4.json)、[Qwen3-VL-8B](../reports/mq144_precision/q8.json)、[InternVL3.5-8B](../reports/mq144_precision/iv.json) 的汇总及本机逐题预算。
+- [mq144_probe.py](../scripts/mq144_probe.py)按原始图文输入改变视觉批次、语言批次与末层精度，单卡输出各条件原始分数和计量，待实测。
+- [mq144_job.sh](../scripts/mq144_job.sh)读取本机环境与校验清单。用 bash 调用并追加 --check 可仅检查输入，正式任务成功后生成单独的数值报告。
+- [test_mq144_probe.py](../tests/test_mq144_probe.py)用 CPU 小模型核对批次拆分、复用、末层捕获和舍入。[test_mq144_diagnostics.py](../tests/test_mq144_diagnostics.py)以合成分数核对间距、平局、比较分母、分组和费用。两者由 unittest 运行。
+
 ## TASK-MQ143 · 原题单卡短测与四选接口 · 2026-12-29
 
 - [综合报告与命令](../reports/mq143_slots/README.md)汇总两项独立任务。参照[实测验收](../reports/mq143_slots/smoke.md)、[外部接口方案](../reports/mq143_slots/protocol.md)和[重配对照说明](../reports/mq143_slots/contrast.md)区分证据范围。
