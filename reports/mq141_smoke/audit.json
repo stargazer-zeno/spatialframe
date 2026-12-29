@@ -1,0 +1,123 @@
+{
+  "archive": {
+    "crops": 4,
+    "decisions": 63,
+    "depth_pairs": 1,
+    "detect": 5,
+    "frame": 9,
+    "slots": 378
+  },
+  "live": false,
+  "logical": {
+    "D1": {},
+    "D2": {},
+    "Full": {
+      "categories": 6,
+      "crop": 4,
+      "depth_pairs": 1,
+      "detection": 5,
+      "frame": 9
+    },
+    "L": {
+      "frame": 9
+    },
+    "M": {
+      "categories": 5,
+      "crop": 2,
+      "depth_pairs": 1,
+      "detection": 4,
+      "frame": 9
+    },
+    "Max": {
+      "categories": 6,
+      "crop": 4,
+      "depth_pairs": 1,
+      "detection": 5,
+      "frame": 9
+    },
+    "X": {
+      "frame": 9
+    }
+  },
+  "preflight": {
+    "iv": {
+      "model": "iv",
+      "revision": "9bb6a56ad9cc69db95e2d4eeb15a52bbcac4ef79",
+      "stats": {
+        "compared": 34,
+        "four_orders": 8,
+        "inputs": 62,
+        "letter_checks": 108,
+        "logical_tiles": 362,
+        "match": 34,
+        "ring_requests": 16,
+        "tokens": 97942,
+        "views": 31
+      },
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.3"
+    },
+    "q4": {
+      "model": "q4",
+      "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "stats": {
+        "compared": 32,
+        "four_orders": 8,
+        "inputs": 56,
+        "letter_checks": 108,
+        "logical_tiles": 0,
+        "match": 32,
+        "ring_requests": 10,
+        "tokens": 11588,
+        "views": 31
+      },
+      "torch": "2.6.0+cu124",
+      "transformers": "5.17.0"
+    },
+    "q8": {
+      "early": {
+        "eligible": {
+          "any_tie": 5,
+          "attention_mask": 168,
+          "image_grid_thw": 168,
+          "input_ids": 168,
+          "length": 168,
+          "matched": 168,
+          "pixel_values": 168,
+          "questions": 84,
+          "repeat_A": 9,
+          "repeat_B": 5,
+          "stable": 65
+        },
+        "side": {
+          "any_tie": 1,
+          "attention_mask": 24,
+          "image_grid_thw": 24,
+          "input_ids": 24,
+          "length": 24,
+          "matched": 24,
+          "pixel_values": 24,
+          "questions": 12,
+          "repeat_A": 0,
+          "repeat_B": 3,
+          "stable": 8
+        }
+      },
+      "model": "q8",
+      "revision": "0c351dd01ed87e9c1b53cbc748cba10e6187ff3b",
+      "stats": {
+        "compared": 32,
+        "four_orders": 8,
+        "inputs": 56,
+        "letter_checks": 108,
+        "logical_tiles": 0,
+        "match": 32,
+        "ring_requests": 10,
+        "tokens": 11310,
+        "views": 31
+      },
+      "torch": "2.6.0+cu124",
+      "transformers": "5.17.0"
+    }
+  }
+}
