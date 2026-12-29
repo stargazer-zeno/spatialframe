@@ -1,0 +1,133 @@
+{
+  "models": {
+    "iv": {
+      "changed": [
+        {
+          "arm": "D1",
+          "new_B_minus_A": -0.125,
+          "old_B_minus_A": 0.0,
+          "shift": 1,
+          "stratum": "common/local"
+        }
+      ],
+      "full_disagrees": {
+        "D1/depth": 1,
+        "D1/geometry": 1,
+        "D1/local": 1,
+        "D1/original": 2,
+        "D1/restored": 1,
+        "D1/single": 1,
+        "D1/supplement": 1,
+        "D2/depth": 1,
+        "D2/geometry": 1,
+        "D2/local": 1,
+        "D2/original": 2,
+        "D2/projection": 1,
+        "D2/single": 1
+      },
+      "history": {
+        "direct_requests": 18,
+        "direct_ties": 3
+      },
+      "ties": [
+        {
+          "gap": 0.0,
+          "shift": 0,
+          "stratum": "pending/animal4",
+          "uses": 7
+        },
+        {
+          "gap": 0.0,
+          "shift": 0,
+          "stratum": "common/depth",
+          "uses": 1
+        },
+        {
+          "gap": 0.0,
+          "shift": 1,
+          "stratum": "pending/human2",
+          "uses": 7
+        },
+        {
+          "gap": 0.0,
+          "shift": 1,
+          "stratum": "common/direct",
+          "uses": 1
+        }
+      ]
+    },
+    "q4": {
+      "changed": [],
+      "full_disagrees": {
+        "D1/geometry": 1,
+        "D1/local": 1,
+        "D1/original": 3,
+        "D1/projection": 1,
+        "D1/restored": 1,
+        "D1/single": 1,
+        "D1/supplement": 1,
+        "D2/depth": 1,
+        "D2/geometry": 1,
+        "D2/restored": 1,
+        "M/local": 1
+      },
+      "history": {
+        "direct_requests": 22,
+        "direct_ties": 0
+      },
+      "ties": []
+    },
+    "q8": {
+      "changed": [],
+      "full_disagrees": {
+        "D1/geometry": 1,
+        "D1/local": 1,
+        "D1/projection": 1,
+        "D1/restored": 1,
+        "D1/single": 1,
+        "D1/supplement": 1,
+        "D2/local": 1,
+        "D2/projection": 1,
+        "D2/restored": 1,
+        "D2/single": 1,
+        "M/local": 1
+      },
+      "history": {
+        "direct_requests": 22,
+        "direct_ties": 0
+      },
+      "ties": []
+    }
+  },
+  "tools_per_policy": {
+    "D1": {},
+    "D2": {},
+    "Full": {
+      "categories": 6,
+      "crop": 4,
+      "depth_pairs": 1,
+      "detection": 5,
+      "frame": 11
+    },
+    "L": {
+      "frame": 11
+    },
+    "M": {
+      "categories": 5,
+      "crop": 2,
+      "depth_pairs": 1,
+      "detection": 4,
+      "frame": 11
+    },
+    "Max": {
+      "categories": 6,
+      "crop": 4,
+      "depth_pairs": 1,
+      "detection": 5,
+      "frame": 11
+    },
+    "X": {
+      "frame": 11
+    }
+  }
+}

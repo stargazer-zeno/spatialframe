@@ -2,6 +2,20 @@
 
 用途：按路径定位源文件、数据生成入口和报告；历史资产与现行入口分别标明。
 
+## TASK-MQ143 · 原题单卡短测与四选接口 · 2026-12-29
+
+- [综合报告与命令](../reports/mq143_slots/README.md)汇总两项独立任务。参照[实测验收](../reports/mq143_slots/smoke.md)、[外部接口方案](../reports/mq143_slots/protocol.md)和[重配对照说明](../reports/mq143_slots/contrast.md)区分证据范围。
+- [mq143_smoke.py](../scripts/mq143_smoke.py) 复核已封存的 MQ141 GPU 观测、分数与两套提交，生成[真实运行汇总](../reports/mq143_slots/smoke.json)。
+- [mq143_drift.py](../scripts/mq143_drift.py) 追溯已核验短测中的未答、历史变化和策略费用，生成[事后检查](../reports/mq143_slots/drift.json)。
+- [mq143_frames.py](../scripts/mq143_frames.py) 从 MQ142 无答案题面生成私有题目清单、分组和[方向检查汇总](../reports/mq143_slots/frames.json)。
+- [mq143_shuffle.py](../scripts/mq143_shuffle.py) 对同图方向题进行两种随机重配，生成[可行变换数分布](../reports/mq143_slots/shuffle.json)。
+- [mq143_slots.py](../scripts/mq143_slots.py) 接收单图、原题、四个槽位及模型提供器，按原序返回直答或双配色结果、原始分数及费用。
+- [mq143_tokens.py](../scripts/mq143_tokens.py) 以训练题清单和本地分词器核验逐槽编码，输出私有模板摘要和长度。
+- [mq143_review.py](../scripts/mq143_review.py) 核对模板与七类确定性分数输入，输出[接口核验](../reports/mq143_slots/checks.json)。
+- [test_mq143_slots.py](../tests/test_mq143_slots.py) 检查识别范围、分组、全方向变换、渲染、回退、异常及错位保护。
+- [test_mq143_smoke.py](../tests/test_mq143_smoke.py) 检查解码、原序费用与外部换序比较。
+- [test_mq143_drift.py](../tests/test_mq143_drift.py) 检查旧分数列、四选字母与平局追溯。
+
 ## TASK-MQ51 MirrorQA 原图候选局部特征读取 · 2026-12-26
 
 - [方案](../reports/mq51_grid/protocol.md)规定几何可分判据、对照与范围。[实验报告](../reports/mq51_grid/README.md)解释默认和模拟预算下的可分性、模型先导限制与下一步。
