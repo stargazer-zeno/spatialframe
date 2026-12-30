@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 570" role="img" aria-labelledby="title detail">
+<title id="title">不同提示与模型原图判断的排序一致性</title>
+<desc id="detail">MQ165，点为同单元等权平均，横线为按题文或物名重抽区间。读取 summary.json 各 matched.score 与 matched.interval。分数衡量关联，不衡量对错。</desc>
+<rect width="960" height="570" fill="#f9fbfd"/>
+<g font-family="system-ui, sans-serif" fill="#142a3d">
+<text x="34" y="43" font-size="25" font-weight="bold">哪种信号和原图回答的变化更一致？</text>
+<text x="35" y="71" font-size="16" >每行只比较同题或同物名、腕序相同、原标记选择方向相同的不同图片。</text>
+<circle cx="55" cy="105" r="6" fill="#007667" stroke="#fff" stroke-width="1.4"/>
+<text x="72" y="111" font-size="16" >左右词反转 V</text>
+<circle cx="268" cy="105" r="6" fill="#6b55ad" stroke="#fff" stroke-width="1.4"/>
+<text x="285" y="111" font-size="16" >代号反转 W</text>
+<circle cx="481" cy="105" r="6" fill="#b45a1c" stroke="#fff" stroke-width="1.4"/>
+<text x="498" y="111" font-size="16" >动作分差 T</text>
+<path d="M 240.0 145 L 240.0 497" stroke="#dee6ea" stroke-linecap="round" stroke-width="1"/>
+<text x="240.0" y="139" font-size="14" text-anchor="middle">-1</text>
+<path d="M 382.5 145 L 382.5 497" stroke="#dee6ea" stroke-linecap="round" stroke-width="1"/>
+<text x="382.5" y="139" font-size="14" text-anchor="middle">-0.5</text>
+<path d="M 525.0 145 L 525.0 497" stroke="#758596" stroke-linecap="round" stroke-width="1.7"/>
+<text x="525.0" y="139" font-size="14" text-anchor="middle">0</text>
+<path d="M 667.5 145 L 667.5 497" stroke="#dee6ea" stroke-linecap="round" stroke-width="1"/>
+<text x="667.5" y="139" font-size="14" text-anchor="middle">0.5</text>
+<path d="M 810.0 145 L 810.0 497" stroke="#dee6ea" stroke-linecap="round" stroke-width="1"/>
+<text x="810.0" y="139" font-size="14" text-anchor="middle">1</text>
+<text x="35" y="185" font-size="17" font-weight="bold">MirrorQA 4B</text>
+<text x="35" y="208" font-size="14" >9 个题文或物名</text>
+<path d="M 577.8 168 L 810.0 168" stroke="#007667" stroke-linecap="round" stroke-width="3"/>
+<circle cx="715.0" cy="168" r="6" fill="#007667" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="173" font-size="15" fill="#007667" text-anchor="end">0.67</text>
+<path d="M 392.0 189 L 696.0 189" stroke="#6b55ad" stroke-linecap="round" stroke-width="3"/>
+<circle cx="544.0" cy="189" r="6" fill="#6b55ad" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="194" font-size="15" fill="#6b55ad" text-anchor="end">0.07</text>
+<path d="M 472.2 210 L 746.7 210" stroke="#b45a1c" stroke-linecap="round" stroke-width="3"/>
+<circle cx="620.0" cy="210" r="6" fill="#b45a1c" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="215" font-size="15" fill="#b45a1c" text-anchor="end">0.33</text>
+<path d="M 35 233 L 900 233" stroke="#d4dce2" stroke-linecap="round" stroke-width="1"/>
+<text x="35" y="273" font-size="17" font-weight="bold">MirrorQA 8B</text>
+<text x="35" y="296" font-size="14" >11 个题文或物名</text>
+<path d="M 350.8 256 L 620.0 256" stroke="#007667" stroke-linecap="round" stroke-width="3"/>
+<circle cx="493.3" cy="256" r="6" fill="#007667" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="261" font-size="15" fill="#007667" text-anchor="end">-0.11</text>
+<path d="M 481.8 277 L 758.2 277" stroke="#6b55ad" stroke-linecap="round" stroke-width="3"/>
+<circle cx="635.8" cy="277" r="6" fill="#6b55ad" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="282" font-size="15" fill="#6b55ad" text-anchor="end">0.39</text>
+<path d="M 556.7 298 L 810.0 298" stroke="#b45a1c" stroke-linecap="round" stroke-width="3"/>
+<circle cx="683.3" cy="298" r="6" fill="#b45a1c" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="303" font-size="15" fill="#b45a1c" text-anchor="end">0.56</text>
+<path d="M 35 321 L 900 321" stroke="#d4dce2" stroke-linecap="round" stroke-width="1"/>
+<text x="35" y="361" font-size="17" font-weight="bold">HICO 4B</text>
+<text x="35" y="384" font-size="14" >16 个题文或物名</text>
+<path d="M 562.9 344 L 703.7 344" stroke="#007667" stroke-linecap="round" stroke-width="3"/>
+<circle cx="640.3" cy="344" r="6" fill="#007667" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="349" font-size="15" fill="#007667" text-anchor="end">0.40</text>
+<path d="M 489.1 365 L 649.8 365" stroke="#6b55ad" stroke-linecap="round" stroke-width="3"/>
+<circle cx="573.3" cy="365" r="6" fill="#6b55ad" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="370" font-size="15" fill="#6b55ad" text-anchor="end">0.17</text>
+<path d="M 562.9 386 L 682.6 386" stroke="#b45a1c" stroke-linecap="round" stroke-width="3"/>
+<circle cx="626.9" cy="386" r="6" fill="#b45a1c" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="391" font-size="15" fill="#b45a1c" text-anchor="end">0.36</text>
+<path d="M 35 409 L 900 409" stroke="#d4dce2" stroke-linecap="round" stroke-width="1"/>
+<text x="35" y="449" font-size="17" font-weight="bold">HICO 8B</text>
+<text x="35" y="472" font-size="14" >16 个题文或物名</text>
+<path d="M 484.5 432 L 612.9 432" stroke="#007667" stroke-linecap="round" stroke-width="3"/>
+<circle cx="546.5" cy="432" r="6" fill="#007667" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="437" font-size="15" fill="#007667" text-anchor="end">0.08</text>
+<path d="M 545.1 453 L 661.5 453" stroke="#6b55ad" stroke-linecap="round" stroke-width="3"/>
+<circle cx="605.0" cy="453" r="6" fill="#6b55ad" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="458" font-size="15" fill="#6b55ad" text-anchor="end">0.28</text>
+<path d="M 434.5 474 L 566.2 474" stroke="#b45a1c" stroke-linecap="round" stroke-width="3"/>
+<circle cx="502.3" cy="474" r="6" fill="#b45a1c" stroke="#fff" stroke-width="1.4"/>
+<text x="888" y="479" font-size="15" fill="#b45a1c" text-anchor="end">-0.08</text>
+<path d="M 35 497 L 900 497" stroke="#d4dce2" stroke-linecap="round" stroke-width="1"/>
+<text x="35" y="530" font-size="15" >横线为按题文或物名成组重抽 10,000 次的 95% 区间。越靠右，变化方向越一致。</text>
+<text x="35" y="554" font-size="15" >关联不代表答对。MirrorQA 两个模型分别只有 16、21 对可比较图片。</text>
+</g></svg>
