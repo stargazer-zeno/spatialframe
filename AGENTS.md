@@ -18,6 +18,13 @@ Purpose: persistent Codex execution and handoff rules. Usage: read at session st
 - Keep model inputs separate from gold, filenames, option order and paired answers. Direct-answer baselines may explicitly receive options under a separately marked protocol. Existing splits have historical exposure; independent final claims need new-source data and a frozen protocol. See experiment protocol for research details.
 - Initially use at most one free GPU and never stop other users' processes. Unless the user explicitly requests otherwise, wait at most 60 seconds for a GPU; do not start prolonged polling or an hours-long CPU inference fallback. Complete independent CPU development/reporting, then record the resource dependency and hand off without leaving a waiter running. Do not mark unrun experiments or gated later stages complete.
 
+### GPU SSH recovery on a shared home
+
+1. If `vgpu` returns `Permission denied (publickey)`, check `ssh -G vgpu` for the current host, user, port, proxy and identity. Verify the known host key and that SSH offered the intended key. A rejection alone does not establish that access was revoked or the GPU lease expired.
+2. On the development host, confirm both hosts share this account's home and the expected public key is already registered. Compare `id -u` with `stat -c '%u %a %n' -- "$HOME" "$HOME/.ssh" "$HOME/.ssh/authorized_keys"`. OpenSSH can reject a valid key when others can write to the home directory.
+3. On this setup the home mode has repeatedly changed from `0755` to `0777`. Only for that confirmed regression, with an owned, non-symlink home and no conflicting ACL or shared-write requirement, run `chmod go-w -- "$HOME"` and verify `0755`. Change only the top directory. Never recurse, replace keys or disable host verification for this fix.
+4. Recheck `ssh -G vgpu` and retry once with the same key, the trusted compute known-hosts file and SSH multiplexing disabled. Verify the remote hostname, UID, shared project path and `nvidia-smi`. If login still fails, record the failure and check server-side authorization before further changes.
+
 ## Files and documentation
 
 - Maintain `docs/file_index.md` in the same commit whenever adding/moving/removing a file or changing its purpose. Individually index source, scripts, configs, docs and tests; batch datasets/images/generated outputs by directory with their generator/manifest. Include purpose, usage, inputs/outputs and active/archive/generated status.
