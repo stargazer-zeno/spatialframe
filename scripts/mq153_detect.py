@@ -1,0 +1,83 @@
+"""Single-card MQ153 training-side object detector check.
+
+python -B scripts/mq153_detect.py INPUTS PIN MODELS NEW
+Only image pixels and a sanitized noun phrase enter the local detector.
+"""
+import argparse
+from importlib.metadata import version
+import json
+from pathlib import Path
+import re
+import time
+
+from mq8_data import digest, dump
+from mq33_inputs import DETECTOR, REVISION, WEIGHTS, image
+from mq33_backends import processor, prepare, decode
+from mq33_routing import suppressed
+from mq77_inputs import load
+from mq77_policy import require
+
+SEED = 20261230
+PLAN = Path(__file__).resolve().parents[1]/"reports/mq153_native/probe.md"
+
+
+def requests(folder, pin):
+    meta = load(folder/"seal.json", pin)
+    require(meta["plan"] == digest(PLAN) and meta["code"] == digest(
+        Path(__file__).with_name("mq153_requests.py")), "request version")
+    rows = load(folder/"input.json", meta["files"]["input.json"])
+    require(len(rows) == len({r["sha"] for r in rows}) == 12, "unique requests")
+    for r in rows:
+        require(set(r) == {"name", "sha", "size", "noun"} and Path(r["name"]).name == r["name"]
+                and re.fullmatch(r"[a-z]+(?: [a-z]+){0,2}", r["noun"])
+                and not {"right", "left"}.intersection(r["noun"].split()), "request fields")
+    return rows
+
+
+def run(folder, pin, models, out):
+    import torch
+    from transformers import AutoModelForZeroShotObjectDetection
+    rows = requests(folder, pin)
+    require(torch.cuda.is_available() and torch.cuda.device_count() == 1, "single CUDA device")
+    torch.set_num_threads(2)
+    torch.manual_seed(SEED)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.cuda.set_per_process_memory_fraction(.16, 0)
+    weights = {k: v for k, v in WEIGHTS.items() if k.startswith(DETECTOR+"/")}
+    require(len(weights) == 8 and all(digest(models/k) == v for k, v in weights.items()), "model")
+    out.mkdir()
+    start = time.monotonic()
+    proc = processor(models)
+    model = AutoModelForZeroShotObjectDetection.from_pretrained(
+        str(models/DETECTOR), local_files_only=True, trust_remote_code=False,
+        use_safetensors=True, dtype=torch.float32).eval().to("cuda:0")
+    torch.cuda.synchronize()
+    ready = time.monotonic()
+    print("Initialized", torch.cuda.get_device_name(), round(ready-start, 3), flush=True)
+    with torch.inference_mode(), (out/"raw.jsonl").open("x") as f:
+        for i, r in enumerate(rows):
+            t = time.monotonic()
+            with image(r) as im:
+                batch = prepare(proc, im, r["noun"]).to("cuda:0")
+                raw = decode(proc, model(**batch), batch["input_ids"], im.size)
+            torch.cuda.synchronize()
+            boxes, rejected = suppressed(raw, r["noun"], r["size"])
+            row = dict(sha=r["sha"], raw=raw, boxes=boxes, rejected=rejected,
+                       seconds=round(time.monotonic()-t, 5))
+            print(json.dumps(row, allow_nan=False), file=f, flush=True)
+            print(i+1, len(raw), len(boxes), row["seconds"], flush=True)
+    stats = dict(init_s=round(ready-start, 5), elapsed_s=round(time.monotonic()-ready, 5),
+                 peak_MiB=round(torch.cuda.max_memory_allocated()/2**20, 2), calls=len(rows),
+                 device=torch.cuda.get_device_name(), model=DETECTOR, revision=REVISION, seed=SEED,
+                 versions={k: version(k) for k in ("torch", "numpy", "torchvision", "transformers", "pillow")})
+    dump(out/"seal.json", dict(inputs=pin, weights=weights, plan=digest(PLAN), metrics=stats,
+                               code=digest(Path(__file__)), files={"raw.jsonl": digest(out/"raw.jsonl")}))
+    print(stats, digest(out/"seal.json"), flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    for field in ("folder", "pin", "models", "out"):
+        p.add_argument(field, type=str if field == "pin" else Path)
+    run(**vars(p.parse_args()))
