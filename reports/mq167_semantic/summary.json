@@ -1,0 +1,1660 @@
+{
+  "columns": [
+    "camera",
+    "height",
+    "bend",
+    "heel",
+    "head",
+    "hip",
+    "knee",
+    "middle"
+  ],
+  "in_sample_only": {
+    "cells": {
+      "depth_foot": {
+        "hits": 39,
+        "order": [
+          [
+            "height",
+            -1
+          ],
+          [
+            "bend",
+            -1
+          ],
+          [
+            "camera",
+            1
+          ],
+          [
+            "heel",
+            1
+          ],
+          [
+            "head",
+            1
+          ],
+          [
+            "hip",
+            1
+          ],
+          [
+            "knee",
+            1
+          ],
+          [
+            "middle",
+            1
+          ]
+        ],
+        "semantic": 42,
+        "train": 50
+      },
+      "depth_leg": {
+        "hits": 14,
+        "order": [
+          [
+            "head",
+            1
+          ],
+          [
+            "hip",
+            1
+          ],
+          [
+            "knee",
+            1
+          ],
+          [
+            "middle",
+            1
+          ],
+          [
+            "height",
+            -1
+          ],
+          [
+            "bend",
+            -1
+          ],
+          [
+            "camera",
+            1
+          ],
+          [
+            "heel",
+            1
+          ]
+        ],
+        "semantic": 9,
+        "train": 14
+      },
+      "geometry_foot": {
+        "hits": 66,
+        "order": [
+          [
+            "height",
+            1
+          ],
+          [
+            "bend",
+            -1
+          ],
+          [
+            "heel",
+            1
+          ],
+          [
+            "head",
+            1
+          ],
+          [
+            "hip",
+            1
+          ],
+          [
+            "knee",
+            1
+          ],
+          [
+            "middle",
+            1
+          ]
+        ],
+        "semantic": 78,
+        "train": 83
+      },
+      "geometry_hand": {
+        "hits": 9,
+        "order": [
+          [
+            "heel",
+            1
+          ],
+          [
+            "hip",
+            -1
+          ],
+          [
+            "height",
+            -1
+          ],
+          [
+            "bend",
+            1
+          ],
+          [
+            "head",
+            1
+          ],
+          [
+            "knee",
+            1
+          ],
+          [
+            "middle",
+            1
+          ]
+        ],
+        "semantic": 11,
+        "train": 12
+      },
+      "geometry_leg": {
+        "hits": 45,
+        "order": [
+          [
+            "height",
+            1
+          ],
+          [
+            "heel",
+            -1
+          ],
+          [
+            "bend",
+            1
+          ],
+          [
+            "head",
+            1
+          ],
+          [
+            "hip",
+            1
+          ],
+          [
+            "knee",
+            1
+          ],
+          [
+            "middle",
+            1
+          ]
+        ],
+        "semantic": 49,
+        "train": 55
+      }
+    },
+    "max_fixed": 173,
+    "semantic": 189
+  },
+  "repetitions": 10000,
+  "sections": {
+    "active": {
+      "fixed": {
+        "changed": 57,
+        "ci_pp": [
+          9.545454545454547,
+          25.821596244131456
+        ],
+        "delta_pp": 17.289719626168225,
+        "fixed": 47,
+        "full": 189,
+        "groups": 174,
+        "harmed": 10,
+        "missing": 0,
+        "n": 214,
+        "net": 37,
+        "other": 152,
+        "other_missing": 0
+      },
+      "groups": 174,
+      "n": 214,
+      "naive": {
+        "changed": 39,
+        "ci_pp": [
+          7.8431372549019605,
+          22.041266506602636
+        ],
+        "delta_pp": 14.485981308411214,
+        "fixed": 35,
+        "full": 189,
+        "groups": 174,
+        "harmed": 4,
+        "missing": 0,
+        "n": 214,
+        "net": 31,
+        "other": 158,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 30,
+        "ci_pp": [
+          4.9504950495049505,
+          18.571428571428573
+        ],
+        "delta_pp": 11.214953271028037,
+        "fixed": 27,
+        "full": 189,
+        "groups": 174,
+        "harmed": 3,
+        "missing": 0,
+        "n": 214,
+        "net": 24,
+        "other": 165,
+        "other_missing": 0
+      }
+    },
+    "d_-1": {
+      "fixed": {
+        "changed": 3,
+        "fixed": 3,
+        "full": 4,
+        "harmed": 0,
+        "missing": 0,
+        "n": 4,
+        "net": 3,
+        "other": 1,
+        "other_missing": 0
+      },
+      "groups": 4,
+      "n": 4,
+      "naive": {
+        "changed": 4,
+        "fixed": 4,
+        "full": 4,
+        "harmed": 0,
+        "missing": 0,
+        "n": 4,
+        "net": 4,
+        "other": 0,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 4,
+        "fixed": 4,
+        "full": 4,
+        "harmed": 0,
+        "missing": 0,
+        "n": 4,
+        "net": 4,
+        "other": 0,
+        "other_missing": 0
+      }
+    },
+    "d_1": {
+      "fixed": {
+        "changed": 9,
+        "fixed": 4,
+        "full": 47,
+        "harmed": 5,
+        "missing": 0,
+        "n": 60,
+        "net": -1,
+        "other": 48,
+        "other_missing": 0
+      },
+      "groups": 47,
+      "n": 60,
+      "naive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 47,
+        "harmed": 0,
+        "missing": 0,
+        "n": 60,
+        "net": 0,
+        "other": 47,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 47,
+        "harmed": 0,
+        "missing": 0,
+        "n": 60,
+        "net": 0,
+        "other": 47,
+        "other_missing": 0
+      }
+    },
+    "depth": {
+      "fixed": {
+        "changed": 12,
+        "ci_pp": [
+          -7.547884505431675,
+          14.549465240641652
+        ],
+        "delta_pp": 3.125,
+        "fixed": 7,
+        "full": 51,
+        "groups": 51,
+        "harmed": 5,
+        "missing": 0,
+        "n": 64,
+        "net": 2,
+        "other": 49,
+        "other_missing": 0
+      },
+      "groups": 51,
+      "n": 64,
+      "naive": {
+        "changed": 4,
+        "ci_pp": [
+          1.4084507042253522,
+          13.333333333333334
+        ],
+        "delta_pp": 6.25,
+        "fixed": 4,
+        "full": 51,
+        "groups": 51,
+        "harmed": 0,
+        "missing": 0,
+        "n": 64,
+        "net": 4,
+        "other": 47,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 4,
+        "ci_pp": [
+          1.4084507042253522,
+          13.333333333333334
+        ],
+        "delta_pp": 6.25,
+        "fixed": 4,
+        "full": 51,
+        "groups": 51,
+        "harmed": 0,
+        "missing": 0,
+        "n": 64,
+        "net": 4,
+        "other": 47,
+        "other_missing": 0
+      }
+    },
+    "depth_foot": {
+      "fixed": {
+        "changed": 7,
+        "fixed": 6,
+        "full": 42,
+        "harmed": 1,
+        "missing": 0,
+        "n": 50,
+        "net": 5,
+        "other": 37,
+        "other_missing": 0
+      },
+      "groups": 38,
+      "n": 50,
+      "naive": {
+        "changed": 4,
+        "fixed": 4,
+        "full": 42,
+        "harmed": 0,
+        "missing": 0,
+        "n": 50,
+        "net": 4,
+        "other": 38,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 4,
+        "fixed": 4,
+        "full": 42,
+        "harmed": 0,
+        "missing": 0,
+        "n": 50,
+        "net": 4,
+        "other": 38,
+        "other_missing": 0
+      }
+    },
+    "depth_leg": {
+      "fixed": {
+        "changed": 5,
+        "fixed": 1,
+        "full": 9,
+        "harmed": 4,
+        "missing": 0,
+        "n": 14,
+        "net": -3,
+        "other": 12,
+        "other_missing": 0
+      },
+      "groups": 13,
+      "n": 14,
+      "naive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 9,
+        "harmed": 0,
+        "missing": 0,
+        "n": 14,
+        "net": 0,
+        "other": 9,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 9,
+        "harmed": 0,
+        "missing": 0,
+        "n": 14,
+        "net": 0,
+        "other": 9,
+        "other_missing": 0
+      }
+    },
+    "fold_0": {
+      "fixed": {
+        "changed": 11,
+        "ci_pp": [
+          -4.083758503401358,
+          28.26086956521739
+        ],
+        "delta_pp": 11.363636363636363,
+        "fixed": 8,
+        "full": 40,
+        "groups": 37,
+        "harmed": 3,
+        "missing": 0,
+        "n": 44,
+        "net": 5,
+        "other": 35,
+        "other_missing": 0
+      },
+      "groups": 37,
+      "n": 44,
+      "naive": {
+        "changed": 6,
+        "ci_pp": [
+          -2.3255813953488373,
+          22.448979591836736
+        ],
+        "delta_pp": 9.090909090909092,
+        "fixed": 5,
+        "full": 40,
+        "groups": 37,
+        "harmed": 1,
+        "missing": 0,
+        "n": 44,
+        "net": 4,
+        "other": 36,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 3,
+        "ci_pp": [
+          -5.0,
+          10.526315789473683
+        ],
+        "delta_pp": 2.272727272727273,
+        "fixed": 2,
+        "full": 40,
+        "groups": 37,
+        "harmed": 1,
+        "missing": 0,
+        "n": 44,
+        "net": 1,
+        "other": 39,
+        "other_missing": 0
+      }
+    },
+    "fold_1": {
+      "fixed": {
+        "changed": 23,
+        "ci_pp": [
+          1.8867924528301887,
+          44.44444444444444
+        ],
+        "delta_pp": 23.214285714285715,
+        "fixed": 18,
+        "full": 47,
+        "groups": 41,
+        "harmed": 5,
+        "missing": 0,
+        "n": 56,
+        "net": 13,
+        "other": 34,
+        "other_missing": 0
+      },
+      "groups": 41,
+      "n": 56,
+      "naive": {
+        "changed": 16,
+        "ci_pp": [
+          6.5182701202590225,
+          44.12126325940207
+        ],
+        "delta_pp": 25.0,
+        "fixed": 15,
+        "full": 47,
+        "groups": 41,
+        "harmed": 1,
+        "missing": 0,
+        "n": 56,
+        "net": 14,
+        "other": 33,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 14,
+        "ci_pp": [
+          6.896551724137931,
+          44.26229508196721
+        ],
+        "delta_pp": 25.0,
+        "fixed": 14,
+        "full": 47,
+        "groups": 41,
+        "harmed": 0,
+        "missing": 0,
+        "n": 56,
+        "net": 14,
+        "other": 33,
+        "other_missing": 0
+      }
+    },
+    "fold_2": {
+      "fixed": {
+        "changed": 11,
+        "ci_pp": [
+          4.542929292929296,
+          32.6530612244898
+        ],
+        "delta_pp": 18.367346938775512,
+        "fixed": 10,
+        "full": 47,
+        "groups": 44,
+        "harmed": 1,
+        "missing": 0,
+        "n": 49,
+        "net": 9,
+        "other": 38,
+        "other_missing": 0
+      },
+      "groups": 44,
+      "n": 49,
+      "naive": {
+        "changed": 7,
+        "ci_pp": [
+          4.166666666666666,
+          26.0
+        ],
+        "delta_pp": 14.285714285714285,
+        "fixed": 7,
+        "full": 47,
+        "groups": 44,
+        "harmed": 0,
+        "missing": 0,
+        "n": 49,
+        "net": 7,
+        "other": 40,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 5,
+        "ci_pp": [
+          2.0,
+          20.833333333333336
+        ],
+        "delta_pp": 10.204081632653061,
+        "fixed": 5,
+        "full": 47,
+        "groups": 44,
+        "harmed": 0,
+        "missing": 0,
+        "n": 49,
+        "net": 5,
+        "other": 42,
+        "other_missing": 0
+      }
+    },
+    "fold_3": {
+      "fixed": {
+        "changed": 12,
+        "ci_pp": [
+          5.970149253731343,
+          26.787713219616176
+        ],
+        "delta_pp": 15.384615384615385,
+        "fixed": 11,
+        "full": 55,
+        "groups": 52,
+        "harmed": 1,
+        "missing": 0,
+        "n": 65,
+        "net": 10,
+        "other": 45,
+        "other_missing": 0
+      },
+      "groups": 52,
+      "n": 65,
+      "naive": {
+        "changed": 10,
+        "ci_pp": [
+          0.0,
+          19.642857142857142
+        ],
+        "delta_pp": 9.230769230769232,
+        "fixed": 8,
+        "full": 55,
+        "groups": 52,
+        "harmed": 2,
+        "missing": 0,
+        "n": 65,
+        "net": 6,
+        "other": 49,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 8,
+        "ci_pp": [
+          -1.694915254237288,
+          15.254237288135593
+        ],
+        "delta_pp": 6.153846153846154,
+        "fixed": 6,
+        "full": 55,
+        "groups": 52,
+        "harmed": 2,
+        "missing": 0,
+        "n": 65,
+        "net": 4,
+        "other": 51,
+        "other_missing": 0
+      }
+    },
+    "foot": {
+      "fixed": {
+        "changed": 30,
+        "ci_pp": [
+          6.106870229007633,
+          27.94194775812422
+        ],
+        "delta_pp": 16.541353383458645,
+        "fixed": 26,
+        "full": 120,
+        "groups": 100,
+        "harmed": 4,
+        "missing": 0,
+        "n": 133,
+        "net": 22,
+        "other": 98,
+        "other_missing": 0
+      },
+      "groups": 100,
+      "n": 133,
+      "naive": {
+        "changed": 21,
+        "ci_pp": [
+          5.128205128205128,
+          25.0
+        ],
+        "delta_pp": 14.285714285714285,
+        "fixed": 20,
+        "full": 120,
+        "groups": 100,
+        "harmed": 1,
+        "missing": 0,
+        "n": 133,
+        "net": 19,
+        "other": 101,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 20,
+        "ci_pp": [
+          4.476782752902157,
+          24.265231092436967
+        ],
+        "delta_pp": 13.533834586466165,
+        "fixed": 19,
+        "full": 120,
+        "groups": 100,
+        "harmed": 1,
+        "missing": 0,
+        "n": 133,
+        "net": 18,
+        "other": 102,
+        "other_missing": 0
+      }
+    },
+    "g_bent": {
+      "fixed": {
+        "changed": 7,
+        "fixed": 6,
+        "full": 8,
+        "harmed": 1,
+        "missing": 0,
+        "n": 9,
+        "net": 5,
+        "other": 3,
+        "other_missing": 0
+      },
+      "groups": 6,
+      "n": 9,
+      "naive": {
+        "changed": 4,
+        "fixed": 3,
+        "full": 8,
+        "harmed": 1,
+        "missing": 0,
+        "n": 9,
+        "net": 2,
+        "other": 6,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 8,
+        "harmed": 0,
+        "missing": 0,
+        "n": 9,
+        "net": 0,
+        "other": 8,
+        "other_missing": 0
+      }
+    },
+    "g_down": {
+      "fixed": {
+        "changed": 16,
+        "fixed": 15,
+        "full": 15,
+        "harmed": 1,
+        "missing": 0,
+        "n": 18,
+        "net": 14,
+        "other": 1,
+        "other_missing": 0
+      },
+      "groups": 10,
+      "n": 18,
+      "naive": {
+        "changed": 18,
+        "fixed": 15,
+        "full": 15,
+        "harmed": 3,
+        "missing": 0,
+        "n": 18,
+        "net": 12,
+        "other": 3,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 18,
+        "fixed": 15,
+        "full": 15,
+        "harmed": 3,
+        "missing": 0,
+        "n": 18,
+        "net": 12,
+        "other": 3,
+        "other_missing": 0
+      }
+    },
+    "g_face": {
+      "fixed": {
+        "changed": 2,
+        "fixed": 1,
+        "full": 2,
+        "harmed": 1,
+        "missing": 0,
+        "n": 3,
+        "net": 0,
+        "other": 2,
+        "other_missing": 0
+      },
+      "groups": 3,
+      "n": 3,
+      "naive": {
+        "changed": 1,
+        "fixed": 1,
+        "full": 2,
+        "harmed": 0,
+        "missing": 0,
+        "n": 3,
+        "net": 1,
+        "other": 1,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 2,
+        "harmed": 0,
+        "missing": 0,
+        "n": 3,
+        "net": 0,
+        "other": 2,
+        "other_missing": 0
+      }
+    },
+    "g_knee": {
+      "fixed": {
+        "changed": 2,
+        "fixed": 2,
+        "full": 2,
+        "harmed": 0,
+        "missing": 0,
+        "n": 2,
+        "net": 2,
+        "other": 0,
+        "other_missing": 0
+      },
+      "groups": 1,
+      "n": 2,
+      "naive": {
+        "changed": 2,
+        "fixed": 2,
+        "full": 2,
+        "harmed": 0,
+        "missing": 0,
+        "n": 2,
+        "net": 2,
+        "other": 0,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 2,
+        "harmed": 0,
+        "missing": 0,
+        "n": 2,
+        "net": 0,
+        "other": 2,
+        "other_missing": 0
+      }
+    },
+    "g_raised_heel": {
+      "fixed": {
+        "changed": 3,
+        "fixed": 1,
+        "full": 18,
+        "harmed": 2,
+        "missing": 0,
+        "n": 20,
+        "net": -1,
+        "other": 19,
+        "other_missing": 0
+      },
+      "groups": 15,
+      "n": 20,
+      "naive": {
+        "changed": 1,
+        "fixed": 1,
+        "full": 18,
+        "harmed": 0,
+        "missing": 0,
+        "n": 20,
+        "net": 1,
+        "other": 17,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 18,
+        "harmed": 0,
+        "missing": 0,
+        "n": 20,
+        "net": 0,
+        "other": 18,
+        "other_missing": 0
+      }
+    },
+    "g_straight": {
+      "fixed": {
+        "changed": 6,
+        "fixed": 6,
+        "full": 8,
+        "harmed": 0,
+        "missing": 0,
+        "n": 8,
+        "net": 6,
+        "other": 2,
+        "other_missing": 0
+      },
+      "groups": 8,
+      "n": 8,
+      "naive": {
+        "changed": 6,
+        "fixed": 6,
+        "full": 8,
+        "harmed": 0,
+        "missing": 0,
+        "n": 8,
+        "net": 6,
+        "other": 2,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 8,
+        "fixed": 8,
+        "full": 8,
+        "harmed": 0,
+        "missing": 0,
+        "n": 8,
+        "net": 8,
+        "other": 0,
+        "other_missing": 0
+      }
+    },
+    "g_up": {
+      "fixed": {
+        "changed": 7,
+        "fixed": 7,
+        "full": 82,
+        "harmed": 0,
+        "missing": 0,
+        "n": 87,
+        "net": 7,
+        "other": 75,
+        "other_missing": 0
+      },
+      "groups": 77,
+      "n": 87,
+      "naive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 82,
+        "harmed": 0,
+        "missing": 0,
+        "n": 87,
+        "net": 0,
+        "other": 82,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 82,
+        "harmed": 0,
+        "missing": 0,
+        "n": 87,
+        "net": 0,
+        "other": 82,
+        "other_missing": 0
+      }
+    },
+    "g_waist": {
+      "fixed": {
+        "changed": 2,
+        "fixed": 2,
+        "full": 3,
+        "harmed": 0,
+        "missing": 0,
+        "n": 3,
+        "net": 2,
+        "other": 1,
+        "other_missing": 0
+      },
+      "groups": 3,
+      "n": 3,
+      "naive": {
+        "changed": 3,
+        "fixed": 3,
+        "full": 3,
+        "harmed": 0,
+        "missing": 0,
+        "n": 3,
+        "net": 3,
+        "other": 0,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 3,
+        "harmed": 0,
+        "missing": 0,
+        "n": 3,
+        "net": 0,
+        "other": 3,
+        "other_missing": 0
+      }
+    },
+    "geometry": {
+      "fixed": {
+        "changed": 45,
+        "ci_pp": [
+          13.422818791946309,
+          33.5483870967742
+        ],
+        "delta_pp": 23.333333333333332,
+        "fixed": 40,
+        "full": 138,
+        "groups": 123,
+        "harmed": 5,
+        "missing": 0,
+        "n": 150,
+        "net": 35,
+        "other": 103,
+        "other_missing": 0
+      },
+      "groups": 123,
+      "n": 150,
+      "naive": {
+        "changed": 35,
+        "ci_pp": [
+          8.57095864661654,
+          27.848101265822784
+        ],
+        "delta_pp": 18.0,
+        "fixed": 31,
+        "full": 138,
+        "groups": 123,
+        "harmed": 4,
+        "missing": 0,
+        "n": 150,
+        "net": 27,
+        "other": 111,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 26,
+        "ci_pp": [
+          4.3478260869565215,
+          23.078034682080908
+        ],
+        "delta_pp": 13.333333333333334,
+        "fixed": 23,
+        "full": 138,
+        "groups": 123,
+        "harmed": 3,
+        "missing": 0,
+        "n": 150,
+        "net": 20,
+        "other": 118,
+        "other_missing": 0
+      }
+    },
+    "geometry_foot": {
+      "fixed": {
+        "changed": 23,
+        "fixed": 20,
+        "full": 78,
+        "harmed": 3,
+        "missing": 0,
+        "n": 83,
+        "net": 17,
+        "other": 61,
+        "other_missing": 0
+      },
+      "groups": 62,
+      "n": 83,
+      "naive": {
+        "changed": 17,
+        "fixed": 16,
+        "full": 78,
+        "harmed": 1,
+        "missing": 0,
+        "n": 83,
+        "net": 15,
+        "other": 63,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 16,
+        "fixed": 15,
+        "full": 78,
+        "harmed": 1,
+        "missing": 0,
+        "n": 83,
+        "net": 14,
+        "other": 64,
+        "other_missing": 0
+      }
+    },
+    "geometry_hand": {
+      "fixed": {
+        "changed": 9,
+        "fixed": 8,
+        "full": 11,
+        "harmed": 1,
+        "missing": 0,
+        "n": 12,
+        "net": 7,
+        "other": 4,
+        "other_missing": 0
+      },
+      "groups": 11,
+      "n": 12,
+      "naive": {
+        "changed": 6,
+        "fixed": 6,
+        "full": 11,
+        "harmed": 0,
+        "missing": 0,
+        "n": 12,
+        "net": 6,
+        "other": 5,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 11,
+        "harmed": 0,
+        "missing": 0,
+        "n": 12,
+        "net": 0,
+        "other": 11,
+        "other_missing": 0
+      }
+    },
+    "geometry_leg": {
+      "fixed": {
+        "changed": 13,
+        "fixed": 12,
+        "full": 49,
+        "harmed": 1,
+        "missing": 0,
+        "n": 55,
+        "net": 11,
+        "other": 38,
+        "other_missing": 0
+      },
+      "groups": 50,
+      "n": 55,
+      "naive": {
+        "changed": 12,
+        "fixed": 9,
+        "full": 49,
+        "harmed": 3,
+        "missing": 0,
+        "n": 55,
+        "net": 6,
+        "other": 43,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 10,
+        "fixed": 8,
+        "full": 49,
+        "harmed": 2,
+        "missing": 0,
+        "n": 55,
+        "net": 6,
+        "other": 43,
+        "other_missing": 0
+      }
+    },
+    "hand": {
+      "fixed": {
+        "changed": 9,
+        "ci_pp": [
+          16.666666666666664,
+          91.66666666666666
+        ],
+        "delta_pp": 58.333333333333336,
+        "fixed": 8,
+        "full": 11,
+        "groups": 11,
+        "harmed": 1,
+        "missing": 0,
+        "n": 12,
+        "net": 7,
+        "other": 4,
+        "other_missing": 0
+      },
+      "groups": 11,
+      "n": 12,
+      "naive": {
+        "changed": 6,
+        "ci_pp": [
+          18.181818181818183,
+          78.57142857142857
+        ],
+        "delta_pp": 50.0,
+        "fixed": 6,
+        "full": 11,
+        "groups": 11,
+        "harmed": 0,
+        "missing": 0,
+        "n": 12,
+        "net": 6,
+        "other": 5,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "ci_pp": [
+          0.0,
+          0.0
+        ],
+        "delta_pp": 0.0,
+        "fixed": 0,
+        "full": 11,
+        "groups": 11,
+        "harmed": 0,
+        "missing": 0,
+        "n": 12,
+        "net": 0,
+        "other": 11,
+        "other_missing": 0
+      }
+    },
+    "leg": {
+      "fixed": {
+        "changed": 18,
+        "ci_pp": [
+          0.0,
+          23.4375
+        ],
+        "delta_pp": 11.594202898550725,
+        "fixed": 13,
+        "full": 58,
+        "groups": 63,
+        "harmed": 5,
+        "missing": 0,
+        "n": 69,
+        "net": 8,
+        "other": 50,
+        "other_missing": 0
+      },
+      "groups": 63,
+      "n": 69,
+      "naive": {
+        "changed": 12,
+        "ci_pp": [
+          0.0,
+          17.91044776119403
+        ],
+        "delta_pp": 8.695652173913043,
+        "fixed": 9,
+        "full": 58,
+        "groups": 63,
+        "harmed": 3,
+        "missing": 0,
+        "n": 69,
+        "net": 6,
+        "other": 52,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 10,
+        "ci_pp": [
+          0.0,
+          17.91044776119403
+        ],
+        "delta_pp": 8.695652173913043,
+        "fixed": 8,
+        "full": 58,
+        "groups": 63,
+        "harmed": 2,
+        "missing": 0,
+        "n": 69,
+        "net": 6,
+        "other": 52,
+        "other_missing": 0
+      }
+    },
+    "no_foot": {
+      "fixed": {
+        "changed": 27,
+        "ci_pp": [
+          6.172839506172839,
+          30.864197530864196
+        ],
+        "delta_pp": 18.51851851851852,
+        "fixed": 21,
+        "full": 69,
+        "groups": 74,
+        "harmed": 6,
+        "missing": 0,
+        "n": 81,
+        "net": 15,
+        "other": 54,
+        "other_missing": 0
+      },
+      "groups": 74,
+      "n": 81,
+      "naive": {
+        "changed": 18,
+        "ci_pp": [
+          5.617977528089887,
+          25.0
+        ],
+        "delta_pp": 14.814814814814813,
+        "fixed": 15,
+        "full": 69,
+        "groups": 74,
+        "harmed": 3,
+        "missing": 0,
+        "n": 81,
+        "net": 12,
+        "other": 57,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 10,
+        "ci_pp": [
+          0.0,
+          15.18987341772152
+        ],
+        "delta_pp": 7.4074074074074066,
+        "fixed": 8,
+        "full": 69,
+        "groups": 74,
+        "harmed": 2,
+        "missing": 0,
+        "n": 81,
+        "net": 6,
+        "other": 63,
+        "other_missing": 0
+      }
+    },
+    "no_up": {
+      "fixed": {
+        "changed": 50,
+        "ci_pp": [
+          11.016949152542372,
+          36.84303844718177
+        ],
+        "delta_pp": 23.62204724409449,
+        "fixed": 40,
+        "full": 107,
+        "groups": 97,
+        "harmed": 10,
+        "missing": 0,
+        "n": 127,
+        "net": 30,
+        "other": 77,
+        "other_missing": 0
+      },
+      "groups": 97,
+      "n": 127,
+      "naive": {
+        "changed": 39,
+        "ci_pp": [
+          13.512977262977264,
+          36.36363636363637
+        ],
+        "delta_pp": 24.409448818897637,
+        "fixed": 35,
+        "full": 107,
+        "groups": 97,
+        "harmed": 4,
+        "missing": 0,
+        "n": 127,
+        "net": 31,
+        "other": 76,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 30,
+        "ci_pp": [
+          8.47457627118644,
+          30.53435114503817
+        ],
+        "delta_pp": 18.89763779527559,
+        "fixed": 27,
+        "full": 107,
+        "groups": 97,
+        "harmed": 3,
+        "missing": 0,
+        "n": 127,
+        "net": 24,
+        "other": 83,
+        "other_missing": 0
+      }
+    },
+    "other_column_other_sign": {
+      "fixed": {
+        "changed": 17,
+        "fixed": 12,
+        "full": 33,
+        "harmed": 5,
+        "missing": 0,
+        "n": 41,
+        "net": 7,
+        "other": 26,
+        "other_missing": 0
+      },
+      "groups": 36,
+      "n": 41,
+      "naive": {
+        "changed": 11,
+        "fixed": 9,
+        "full": 33,
+        "harmed": 2,
+        "missing": 0,
+        "n": 41,
+        "net": 7,
+        "other": 26,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 11,
+        "fixed": 9,
+        "full": 33,
+        "harmed": 2,
+        "missing": 0,
+        "n": 41,
+        "net": 7,
+        "other": 26,
+        "other_missing": 0
+      }
+    },
+    "other_column_same_sign": {
+      "fixed": {
+        "changed": 16,
+        "fixed": 12,
+        "full": 52,
+        "harmed": 4,
+        "missing": 0,
+        "n": 58,
+        "net": 8,
+        "other": 44,
+        "other_missing": 0
+      },
+      "groups": 49,
+      "n": 58,
+      "naive": {
+        "changed": 10,
+        "fixed": 9,
+        "full": 52,
+        "harmed": 1,
+        "missing": 0,
+        "n": 58,
+        "net": 8,
+        "other": 44,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 3,
+        "fixed": 3,
+        "full": 52,
+        "harmed": 0,
+        "missing": 0,
+        "n": 58,
+        "net": 3,
+        "other": 49,
+        "other_missing": 0
+      }
+    },
+    "same_column_other_sign": {
+      "fixed": {
+        "changed": 24,
+        "fixed": 23,
+        "full": 23,
+        "harmed": 1,
+        "missing": 0,
+        "n": 24,
+        "net": 22,
+        "other": 1,
+        "other_missing": 0
+      },
+      "groups": 15,
+      "n": 24,
+      "naive": {
+        "changed": 18,
+        "fixed": 17,
+        "full": 23,
+        "harmed": 1,
+        "missing": 0,
+        "n": 24,
+        "net": 16,
+        "other": 7,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 16,
+        "fixed": 15,
+        "full": 23,
+        "harmed": 1,
+        "missing": 0,
+        "n": 24,
+        "net": 14,
+        "other": 9,
+        "other_missing": 0
+      }
+    },
+    "same_column_same_sign": {
+      "fixed": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 81,
+        "harmed": 0,
+        "missing": 0,
+        "n": 91,
+        "net": 0,
+        "other": 81,
+        "other_missing": 0
+      },
+      "groups": 78,
+      "n": 91,
+      "naive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 81,
+        "harmed": 0,
+        "missing": 0,
+        "n": 91,
+        "net": 0,
+        "other": 81,
+        "other_missing": 0
+      },
+      "positive": {
+        "changed": 0,
+        "fixed": 0,
+        "full": 81,
+        "harmed": 0,
+        "missing": 0,
+        "n": 91,
+        "net": 0,
+        "other": 81,
+        "other_missing": 0
+      }
+    }
+  },
+  "seed": 20261230,
+  "total": {
+    "changes": {
+      "fixed": {
+        "changed": 57,
+        "ci_pp": [
+          3.184660030513502,
+          9.379974861056741
+        ],
+        "delta_pp": 6.075533661740558,
+        "fixed": 47,
+        "groups": 484,
+        "harmed": 10,
+        "n": 609,
+        "net": 37
+      },
+      "naive": {
+        "changed": 39,
+        "ci_pp": [
+          2.6268554125384247,
+          8.024716128648713
+        ],
+        "delta_pp": 5.0903119868637114,
+        "fixed": 35,
+        "groups": 484,
+        "harmed": 4,
+        "n": 609,
+        "net": 31
+      },
+      "positive": {
+        "changed": 30,
+        "ci_pp": [
+          1.6366612111292964,
+          6.779661016949152
+        ],
+        "delta_pp": 3.9408866995073892,
+        "fixed": 27,
+        "groups": 484,
+        "harmed": 3,
+        "n": 609,
+        "net": 24
+      }
+    },
+    "counts": {
+      "Full": [
+        483,
+        488,
+        476
+      ],
+      "fixed": [
+        446,
+        451,
+        439
+      ],
+      "naive": [
+        452,
+        457,
+        445
+      ],
+      "positive": [
+        459,
+        464,
+        452
+      ]
+    },
+    "missing": {
+      "Full": [
+        0,
+        0,
+        6
+      ],
+      "fixed": [
+        0,
+        0,
+        6
+      ],
+      "naive": [
+        0,
+        0,
+        6
+      ],
+      "positive": [
+        0,
+        0,
+        6
+      ]
+    },
+    "models": [
+      "q4",
+      "q8",
+      "iv"
+    ]
+  }
+}
