@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="708" viewBox="0 0 1100 708">
+<title>MQ208 frozen camera models and reference frames</title>
+<desc>Camera order in both views. Compare unmodified and augmented training. Separately check assigned versus swapped outputs.</desc>
+<rect width="1100" height="708" fill="#f3f6f7"/>
+<text x="42" y="38" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#087766" font-weight="700" text-anchor="start">ASPset-510    /    TRAINING VIDEO     •     MQ208</text>
+<text x="42" y="80" font-family="DejaVu Sans, sans-serif" font-size="32" fill="#142d45" font-weight="700" text-anchor="start">Testing frozen models on 78 separate clips</text>
+<text x="42" y="113" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#435f75" font-weight="400" text-anchor="start">One moment per clip, two camera views, 13 people. All figures below use the eligible person nearest the center.</text>
+<rect x="30" y="139" width="1040" height="236" rx="12" fill="white"/>
+<text x="52" y="175" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#142d45" font-weight="700" text-anchor="start">1    Camera order correct in both images</text>
+<text x="52" y="203" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#435f75" font-weight="400" text-anchor="start">Each view uses a model trained without its side. The pair counts only when both answers are right.</text>
+<text x="52" y="245" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#142d45" font-weight="400" text-anchor="start">Original model</text>
+<rect x="311" y="226" width="590" height="23" rx="3" fill="#e3eaed"/>
+<rect x="311" y="226" width="234.48717948717947" height="23" rx="3" fill="#435f75"/>
+<text x="924" y="245" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#435f75" font-weight="700" text-anchor="start">31 / 78</text>
+<text x="52" y="291" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#142d45" font-weight="700" text-anchor="start">Rotation augmentation</text>
+<rect x="311" y="272" width="590" height="23" rx="3" fill="#e3eaed"/>
+<rect x="311" y="272" width="242.05128205128204" height="23" rx="3" fill="#087766"/>
+<text x="924" y="291" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#087766" font-weight="700" text-anchor="start">32 / 78</text>
+<text x="52" y="346" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#142d45" font-weight="700" text-anchor="start">Change    +1.28 pp      •      95% interval by person    [-3.85, +6.41]</text>
+<rect x="30" y="392" width="1040" height="241" rx="12" fill="white"/>
+<text x="52" y="431" font-family="DejaVu Sans, sans-serif" font-size="22" fill="#142d45" font-weight="700" text-anchor="start">2    Both questions correct in both images</text>
+<text x="52" y="459" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#435f75" font-weight="400" text-anchor="start">The original three-camera models stay fixed. Only the assignment to body and camera questions changes.</text>
+<text x="52" y="504" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#142d45" font-weight="700" text-anchor="start">Assigned as trained</text>
+<rect x="311" y="485" width="590" height="23" rx="3" fill="#e3eaed"/>
+<rect x="311" y="485" width="158.84615384615384" height="23" rx="3" fill="#087766"/>
+<text x="924" y="504" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#087766" font-weight="700" text-anchor="start">21 / 78</text>
+<text x="52" y="550" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#142d45" font-weight="400" text-anchor="start">Swapped outputs</text>
+<rect x="311" y="531" width="590" height="23" rx="3" fill="#e3eaed"/>
+<rect x="311" y="531" width="83.2051282051282" height="23" rx="3" fill="#b34226"/>
+<text x="924" y="550" font-family="DejaVu Sans, sans-serif" font-size="19" fill="#b34226" font-weight="700" text-anchor="start">11 / 78</text>
+<text x="52" y="602" font-family="DejaVu Sans, sans-serif" font-size="18" fill="#142d45" font-weight="700" text-anchor="start">Correct only when assigned    11      •      Correct only when swapped    1</text>
+<text x="40" y="675" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#435f75" font-weight="400" text-anchor="start">The panels use different outcomes. The assignment comparison is diagnostic and assumes the question type is known.</text>
+</svg>
