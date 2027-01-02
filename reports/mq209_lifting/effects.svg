@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="708" viewBox="0 0 1100 708">
+<title>MQ209 predicted joints and direct readouts</title>
+<desc>Compare 3D geometry, its shared direct head, scalar-only training and the previous polynomial fit. Show body-axis interventions below.</desc>
+<rect width="1100" height="708" fill="#f3f6f7"/>
+<text x="42" y="38" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#087766" font-weight="700" text-anchor="start">ASPset-510    /    TRAINING VIDEO     •     MQ209</text>
+<text x="42" y="78" font-family="DejaVu Sans, sans-serif" font-size="31" fill="#142d45" font-weight="700" text-anchor="start">Does recovering the joints improve both answers?</text>
+<text x="42" y="112" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#435f75" font-weight="400" text-anchor="start">The same network predicts ten 3D joints and two answers. All results use the same automatically selected poses.</text>
+<rect x="30" y="139" width="1040" height="280" rx="12" fill="white"/>
+<text x="52" y="176" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#142d45" font-weight="700" text-anchor="start">Both questions correct in both views</text>
+<text x="1000" y="176" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#435f75" font-weight="700" text-anchor="end">273 pairs</text>
+<text x="52" y="218" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#142d45" font-weight="400" text-anchor="start">Previous regression</text>
+<rect x="319" y="200" width="585" height="21" rx="4" fill="#e4eaec"/>
+<rect x="319" y="200" width="180.0" height="21" rx="4" fill="#435f75"/>
+<text x="945" y="218" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#435f75" font-weight="700" text-anchor="start">84</text>
+<text x="52" y="259" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#142d45" font-weight="400" text-anchor="start">Scalar training only</text>
+<rect x="319" y="241" width="585" height="21" rx="4" fill="#e4eaec"/>
+<rect x="319" y="241" width="225.0" height="21" rx="4" fill="#435f75"/>
+<text x="945" y="259" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#435f75" font-weight="700" text-anchor="start">105</text>
+<text x="52" y="300" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#142d45" font-weight="700" text-anchor="start">Joint training, direct</text>
+<rect x="319" y="282" width="585" height="21" rx="4" fill="#e4eaec"/>
+<rect x="319" y="282" width="233.57142857142858" height="21" rx="4" fill="#b34226"/>
+<text x="945" y="300" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#b34226" font-weight="700" text-anchor="start">109</text>
+<text x="52" y="341" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#142d45" font-weight="700" text-anchor="start">Joint training, geometry</text>
+<rect x="319" y="323" width="585" height="21" rx="4" fill="#e4eaec"/>
+<rect x="319" y="323" width="237.85714285714286" height="21" rx="4" fill="#087766"/>
+<text x="945" y="341" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#087766" font-weight="700" text-anchor="start">111</text>
+<text x="52" y="391" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#142d45" font-weight="700" text-anchor="start">Geometry minus direct    +0.73 pp      •      95% interval by person    [-1.83, +3.66]</text>
+<rect x="30" y="436" width="1040" height="204" rx="12" fill="white"/>
+<text x="52" y="473" font-family="DejaVu Sans, sans-serif" font-size="20" fill="#142d45" font-weight="700" text-anchor="start">Body order correct in both views</text>
+<text x="52" y="502" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#435f75" font-weight="400" text-anchor="start">Replace one predicted quantity with its reference value. These interventions are for diagnosis only.</text>
+<text x="52" y="545" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#142d45" font-weight="700" text-anchor="start">Both estimated</text>
+<text x="52" y="599" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#087766" font-weight="700" text-anchor="start">185 / 273</text>
+<text x="355" y="545" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#142d45" font-weight="700" text-anchor="start">Reference body axis</text>
+<text x="355" y="599" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#435f75" font-weight="700" text-anchor="start">166 / 273</text>
+<text x="670" y="545" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#142d45" font-weight="700" text-anchor="start">Reference ankle displacement</text>
+<text x="670" y="599" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#435f75" font-weight="700" text-anchor="start">197 / 273</text>
+<text x="40" y="677" font-family="DejaVu Sans, sans-serif" font-size="15" fill="#435f75" font-weight="400" text-anchor="start">Each fold holds out one person. The clips have been used for development. No question-answering scores are inferred.</text>
+</svg>
