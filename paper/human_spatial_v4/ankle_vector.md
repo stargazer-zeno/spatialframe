@@ -1,0 +1,9 @@
+# Can multiview vector consistency improve single-view depth ordering?
+
+This development note reports a mechanism check on known projections. It accompanies the [method draft](sections.md) and uses the [frozen protocol](../../reports/mq197_vector/protocol.md). It does not update image-question results.
+
+For each camera, we predicted the displacement from the left ankle to the right ankle in camera coordinates. During training we inverted each camera rotation and penalized disagreement among the resulting world vectors. At inference each model observed just one set of projected joints. We held out each of 13 people in turn on the official ASPset-510 training split.
+
+When the closer foot changed between the two outer cameras, the fraction of times that both predictions were correct increased from 33.03% to 34.26% after averaging over people. When the same foot was closer, accuracy fell from 64.97% to 64.41%. A control that removed all cross-camera terms reached 35.96% and 66.10%, respectively. These comparisons use large true offsets on both axes. On the time-subsampled reversal group the proposed constraint corrected five cases and broke four.
+
+**Why the control matters.** For orthogonal rotations the retained diagonal penalty is two thirds of the squared prediction norm. Completing the square gives an ordinary ridge model with its regularization coefficient scaled by three fifths, followed by a positive rescaling of its output. In a [post-hoc check](../../reports/mq197_vector/identity.md), the scalar model implied by this identity reproduced all 243,291 direction decisions of the control under the supplied calibrations. The control's gain therefore provides no evidence that synchronized views are necessary. We retain the original method. See [all contrasts and limitations](../../reports/mq197_vector/README.md).
